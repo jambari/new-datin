@@ -72,6 +72,19 @@
             th, td { border: 1px solid #000 !important; }
             .footer-ket { font-size: 10px !important; border-top: 1.5px solid #000 !important; }
         }
+        /* Popup peringatan / penolakan jadwal */
+        #notifOverlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:2000;
+                        align-items:center; justify-content:center; }
+        #notifBox { background:#fff; width:min(380px, 90vw); border-radius:10px; overflow:hidden;
+                    box-shadow:0 10px 30px rgba(0,0,0,.25); font-size:13px; }
+        #notifBox .notif-head { padding:10px 14px; font-weight:bold; font-size:14px; color:#fff; }
+        #notifBox.warn .notif-head { background:#e0a800; }
+        #notifBox.error .notif-head { background:#d63031; }
+        #notifBox .notif-body { padding:14px; line-height:1.45; }
+        #notifBox .notif-foot { padding:0 14px 12px; text-align:right; }
+        #notifBox button { padding:6px 18px; border:none; border-radius:5px; background:#2d3436; color:#fff;
+                           cursor:pointer; font-weight:bold; }
+        @media print { #notifOverlay { display:none !important; } }
     </style>
 {% include 'partials/_favicon.html' %}
 </head>
@@ -190,6 +203,14 @@
             </div>
         </div>
         
+        <div id="notifOverlay" onclick="if (event.target === this) closeNotif()">
+            <div id="notifBox">
+                <div class="notif-head" id="notifTitle"></div>
+                <div class="notif-body" id="notifText"></div>
+                <div class="notif-foot"><button onclick="closeNotif()">OK</button></div>
+            </div>
+        </div>
+
         {% if request.user|has_group:"koordinator" %}
         <div class="generator-section no-print" style="margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 20px;">
             {% include "jadwal/partial_generator.html" %} 
@@ -227,6 +248,16 @@
         };
     });
 
+    function showNotif(jenis, judul, teks) {
+        const box = document.getElementById('notifBox');
+        box.className = jenis;                       // 'warn' atau 'error'
+        document.getElementById('notifTitle').innerText = judul;
+        document.getElementById('notifText').innerText = teks;
+        document.getElementById('notifOverlay').style.display = 'flex';
+    }
+    function closeNotif() { document.getElementById('notifOverlay').style.display = 'none'; }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNotif(); });
+
     function closeModal() { document.getElementById('polaModal').style.display = 'none'; }
 
     function selectPola(kode) {
@@ -256,10 +287,13 @@
                 totalEl.style.color = data.new_total_jam > {{ max_jam_kerja|floatformat:0 }} ? '#d00' : '';
                 document.getElementById(`uang-makan-${currentPegawaiId}`).innerText = data.new_uang_makan;
                 closeModal();
+                if (data.peringatan) showNotif('warn', '⚠ Mendekati batas jam kerja', data.peringatan);
             } else if (data.status === 'error') {
-                alert(data.message);
+                closeModal();
+                showNotif('error', '⛔ Jadwal tidak disimpan', data.message);
             }
-        });
+        })
+        .catch(() => showNotif('error', '⛔ Jadwal tidak disimpan', 'Gagal menghubungi server. Coba lagi.'));
     }
 </script>
 </body>

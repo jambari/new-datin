@@ -19,6 +19,7 @@ from django.views.decorators.csrf import csrf_exempt
 
 # ---- Batas jadwal ----------------------------------------------------------
 MAX_JAM_KERJA = 180.0     # jam kerja maksimal per pegawai per bulan
+PERINGATAN_SISA_JAM = 12.5   # peringatan bila sisa jam < satu shift PS/MT
 MAX_PER_SHIFT = 3         # pegawai maksimal per pola shift per hari (Reguler tidak dibatasi)
 # Pola shift dan kelompok hitungnya. ST/MT ikut MT karena orangnya dinas malam.
 SHIFT_GROUP = {'PSM': 'PSM', 'PS': 'PS', 'MT': 'MT', 'ST/MT': 'MT', 'P': 'P', 'S': 'S', 'M': 'M'}
@@ -440,7 +441,17 @@ def update_jadwal_api(request):
             if kode_lama != (kode_pola or ''):
                 _kabarkan_perubahan(request.user, pegawai, tgl, kode_lama, kode_pola or '')
 
+            peringatan = ''
+            if kode_pola and MAX_JAM_KERJA - total_jam_baru < PERINGATAN_SISA_JAM:
+                sisa = MAX_JAM_KERJA - total_jam_baru
+                peringatan = (f"Jam kerja {pegawai.nama} bulan ini sudah {total_jam_baru:g} jam, "
+                              + (f"tinggal {sisa:g} jam lagi dari batas {MAX_JAM_KERJA:g} jam. "
+                                 f"Satu shift PS/MT ({PERINGATAN_SISA_JAM:g} jam) lagi akan melebihi batas."
+                                 if sisa > 0 else
+                                 f"sudah mencapai batas {MAX_JAM_KERJA:g} jam. Tidak bisa ditambah shift lagi."))
+
             return JsonResponse({
+                'peringatan': peringatan,
                 'status': status_res,
                 'pola': kode_res,
                 'warna': warna_res,
