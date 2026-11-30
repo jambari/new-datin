@@ -245,3 +245,26 @@ class GempaPublicCsvTest(TestCase):
         page = self.client.get(reverse('gempa_public'), {'start': '2026-11-01', 'end': '2026-11-20'})
         self.assertContains(page, reverse('gempa_public_csv') + '?start=2026-11-01&amp;end=2026-11-20')
         self.assertContains(page, 'Export CSV')
+
+
+class GempaPublicRangeAlertTest(TestCase):
+    """Popup 'melebihi batas maksimal queri data 31 hari' di /gempa/."""
+
+    PESAN = 'Anda melebihi batas maksimal queri data 31 hari, silahkan ubah rentang waktu'
+
+    def test_popup_markup_always_present(self):
+        page = self.client.get(reverse('gempa_public'))
+        self.assertContains(page, self.PESAN)
+        self.assertNotContains(page, "showRangeAlert();\n})();")    # tidak terbuka otomatis
+        self.assertFalse(page.context['melebihi_batas'])
+
+    def test_url_over_31_days_opens_popup(self):
+        page = self.client.get(reverse('gempa_public'), {'start': '2026-09-01', 'end': '2026-11-20'})
+        self.assertTrue(page.context['melebihi_batas'])
+        self.assertContains(page, "showRangeAlert();\n})();")
+
+    def test_31_days_inclusive_is_allowed(self):
+        page = self.client.get(reverse('gempa_public'), {'start': '2026-10-20', 'end': '2026-11-19'})
+        self.assertFalse(page.context['melebihi_batas'])
+        page = self.client.get(reverse('gempa_public'), {'start': '2026-10-19', 'end': '2026-11-19'})
+        self.assertTrue(page.context['melebihi_batas'])

@@ -563,6 +563,16 @@ def _gempa_public_range(request):
     return start_date, end_date
 
 
+def _gempa_public_melebihi(request):
+    """True bila ?start=&end= di URL lebih dari 31 hari (lalu dipotong oleh _gempa_public_range)."""
+    try:
+        start = datetime.date.fromisoformat(request.GET.get('start', ''))
+        end = datetime.date.fromisoformat(request.GET.get('end', ''))
+    except ValueError:
+        return False
+    return (end - start).days > 30
+
+
 def _gempa_public_qs(start_date, end_date):
     from qc_review.models import Event as QCEvent
     return QCEvent.objects.filter(
@@ -607,6 +617,7 @@ def gempa_public(request):
     from django.core.paginator import Paginator
 
     start_date, end_date = _gempa_public_range(request)
+    melebihi_batas = _gempa_public_melebihi(request)
     qs = _gempa_public_qs(start_date, end_date)
     paginator = Paginator(qs, 20)
     page_obj = paginator.get_page(request.GET.get('page', 1))
@@ -652,6 +663,7 @@ def gempa_public(request):
         'end_date':    end_date,
         'events_json': events_json,
         'felt_json':   felt_json,
+        'melebihi_batas': melebihi_batas,
     })
 
 

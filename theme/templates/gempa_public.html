@@ -108,6 +108,17 @@
   .btn-csv:hover { background: #166534; }
   .filter-note { font-size: 0.68rem; color: var(--muted); align-self: flex-end; }
 
+  /* ── Popup batas rentang query ── */
+  #range-alert { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(15,23,42,0.45);
+                 align-items: center; justify-content: center; padding: 1rem; }
+  .range-alert-box { background: #fff; width: min(400px, 100%); border-radius: 12px; overflow: hidden;
+                     box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+  .range-alert-head { background: #d97706; color: #fff; font-weight: 700; padding: 0.7rem 1rem; font-size: 0.9rem; }
+  .range-alert-body { padding: 1rem; font-size: 0.88rem; line-height: 1.5; color: var(--ink); }
+  .range-alert-foot { padding: 0 1rem 0.9rem; text-align: right; }
+  .range-alert-foot button { padding: 0.4rem 1.2rem; background: var(--blue); color: #fff; border: none;
+                             border-radius: 6px; font-weight: 600; cursor: pointer; }
+
   /* ── Footer ── */
   #site-footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; height: 36px; background: rgba(255,255,255,0.96); border-top: 1px solid rgba(0,0,0,0.08); box-shadow: 0 -1px 8px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; }
   #site-footer span { font-size: 0.65rem; color: #64748b; letter-spacing: 0.04em; }
@@ -302,23 +313,48 @@
   </div>
 </div>
 
+<div id="range-alert" role="alertdialog" aria-modal="true" aria-labelledby="range-alert-title"
+     onclick="if (event.target === this) closeRangeAlert()">
+  <div class="range-alert-box">
+    <div class="range-alert-head" id="range-alert-title">⚠ Rentang waktu terlalu panjang</div>
+    <div class="range-alert-body">Anda melebihi batas maksimal queri data 31 hari, silahkan ubah rentang waktu</div>
+    <div class="range-alert-foot"><button type="button" id="range-alert-ok" onclick="closeRangeAlert()">OK</button></div>
+  </div>
+</div>
+
 <footer id="site-footer">
   <span>© {% now "Y" %} Stasiun Geofisika Kelas I Jayapura — BMKG</span>
 </footer>
 
 <script>
+/* ── batas rentang query: 31 hari (tanggal mulai & akhir ikut dihitung) ── */
+var MAX_HARI_QUERY = 31;
+function showRangeAlert() {
+  document.getElementById('range-alert').style.display = 'flex';
+  document.getElementById('range-alert-ok').focus();
+}
+function closeRangeAlert() { document.getElementById('range-alert').style.display = 'none'; }
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeRangeAlert(); });
 (function(){
   var s = document.getElementById('inp-start');
   var e = document.getElementById('inp-end');
-  if (!s || !e) return;
-  function clamp() {
+  var form = document.getElementById('filter-form');
+  if (!s || !e || !form) return;
+  function melebihi() {
     var sd = new Date(s.value), ed = new Date(e.value);
-    if (isNaN(sd) || isNaN(ed)) return;
-    if ((ed - sd) / 86400000 > 30) { sd = new Date(ed); sd.setDate(sd.getDate() - 30); s.value = sd.toISOString().slice(0,10); }
-    if (ed < sd) e.value = s.value;
+    if (isNaN(sd) || isNaN(ed)) return false;
+    return Math.round((ed - sd) / 86400000) + 1 > MAX_HARI_QUERY;
   }
-  s.addEventListener('change', clamp);
-  e.addEventListener('change', clamp);
+  function cek() {
+    if (s.value && e.value && e.value < s.value) e.value = s.value;
+    if (melebihi()) showRangeAlert();
+  }
+  s.addEventListener('change', cek);
+  e.addEventListener('change', cek);
+  form.addEventListener('submit', function(ev){ if (melebihi()) { ev.preventDefault(); showRangeAlert(); } });
+  var csv = document.querySelector('.btn-csv');
+  if (csv) csv.addEventListener('click', function(ev){ if (melebihi()) { ev.preventDefault(); showRangeAlert(); } });
+  {% if melebihi_batas %}showRangeAlert();{% endif %}
 })();
 
 const EVENTS = {{ events_json|safe }};
