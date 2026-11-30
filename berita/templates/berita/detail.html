@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
-{% load static %}
+{% load static static_v %}
 
 {% block seo_title %}{{ berita.title }} · Berita BMKG Jayapura{% endblock %}
 {% block meta_description %}{{ berita.excerpt|default:berita.content|striptags|truncatewords:30 }}{% endblock %}
@@ -12,7 +12,7 @@
 {% block twitter_image %}{% if berita.cover %}{{ SITE_URL }}{{ berita.cover.url }}{% else %}{{ SITE_URL }}{% static 'repository/images/logo-bmkg.png' %}{% endif %}{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'berita/css/berita.css' %}">
+<link rel="stylesheet" href="{% static_v 'berita/css/berita.css' %}">
 {% endblock %}
 
 {% block content %}

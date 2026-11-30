@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static static_v %}
 
 {% block seo_title %}{% if is_update %}Ubah{% else %}Tulis{% endif %} Berita · Datin App{% endblock %}
 {% block meta_robots %}noindex, nofollow{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'berita/vendor/quill.snow.css' %}">
-<link rel="stylesheet" href="{% static 'berita/css/berita.css' %}">
+<link rel="stylesheet" href="{% static_v 'berita/css/berita.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -79,10 +79,13 @@
             <span class="mb-1 block text-sm font-semibold text-gray-700">Isi Berita</span>
             {{ form.content }}
             <div id="quill-editor"
-                 data-upload-url="{% url 'berita:upload_image' %}"></div>
+                 data-upload-url="{% url 'berita:upload_image' %}"
+                 data-video-upload-url="{% url 'berita:upload_video' %}"></div>
             <p class="mt-1 text-xs text-gray-500">
-              Gunakan tombol gambar pada toolbar untuk menyisipkan gambar (maks. 5 MB).
+              Gunakan tombol gambar pada toolbar untuk menyisipkan gambar (maks. 5 MB), dan tombol video untuk
+              menyisipkan video (maks. 100 MB; MOV/MP4/WebM diubah otomatis ke MP4 agar bisa diputar di semua browser).
             </p>
+            <p id="video-upload-status" class="mt-1 text-xs font-semibold" aria-live="polite"></p>
             {% if form.content.errors %}<p class="mt-1 text-xs text-red-600">{{ form.content.errors|join:" " }}</p>{% endif %}
           </div>
 
@@ -102,5 +105,5 @@
 
 {% block extra_scripts %}
 <script src="{% static 'berita/vendor/quill.js' %}"></script>
-<script src="{% static 'berita/js/editor.js' %}"></script>
+<script src="{% static_v 'berita/js/editor.js' %}"></script>
 {% endblock %}

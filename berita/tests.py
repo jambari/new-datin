@@ -278,3 +278,161 @@ class ImportLaravelArticlesTest(TestCase):
         self.assertFalse(Berita.objects.get(slug='nama-saja').cover)         # cocok nama saja: tidak dipakai
         self.assertIn('0 artikel diimpor; 2 sudah ada', self.run_import())
         self.assertEqual(self.client.get('/berita/kegiatan-ogd/').status_code, 200)
+
+
+class BeritaVideoTests(TestCase):
+    """Video di isi berita: unggah → konversi Celery (ffmpeg) → <video> dari /media/ saja."""
+
+    def setUp(self):
+        self.media = tempfile.mkdtemp()
+        self.override = override_settings(MEDIA_ROOT=self.media, MEDIA_URL='/media/')
+        self.override.enable()
+        self.user = User.objects.create_user('penulis', password='pass12345')
+        self.url = reverse('berita:upload_video')
+
+    def tearDown(self):
+        self.override.disable()
+        shutil.rmtree(self.media, ignore_errors=True)
+
+    def _mov(self, name='klip.MOV', ctype='video/quicktime', size=64):
+        return SimpleUploadedFile(name, b'\x00' * size, content_type=ctype)
+
+    # -- sanitizer --------------------------------------------------------
+    def test_sanitizer_keeps_local_video_only(self):
+        html = clean_html('<video src="/media/berita/video/a.mp4" poster="/media/berita/video/a.jpg" '
+                          'autoplay onplay="x()"></video>'
+                          '<video src="https://evil.example/x.mp4" poster="javascript:alert(1)"></video>'
+                          '<video src="/media/../../etc/passwd"></video>')
+        self.assertIn('<video src="/media/berita/video/a.mp4" poster="/media/berita/video/a.jpg" controls="">', html)
+        self.assertNotIn('evil.example', html)
+        self.assertNotIn('javascript', html)
+        self.assertNotIn('autoplay', html)
+        self.assertNotIn('onplay', html)
+        self.assertNotIn('passwd', html)
+
+    def test_saved_article_keeps_video(self):
+        self.client.force_login(self.user)
+        self.client.post(reverse('berita:create'), {
+            'title': 'Uji Video', 'excerpt': '', 'status': Berita.STATUS_PUBLISHED,
+            'content': '<p>Teks</p><video controls="" preload="metadata" playsinline="" '
+                       'src="/media/berita/video/abc.mp4" poster="/media/berita/video/abc.jpg"></video>'})
+        b = Berita.objects.get(title='Uji Video')
+        self.assertIn('<video controls="" preload="metadata" playsinline="" src="/media/berita/video/abc.mp4"',
+                      b.content)
+        page = self.client.get(b.get_absolute_url())
+        self.assertContains(page, 'src="/media/berita/video/abc.mp4"')
+
+    def test_editor_has_video_button_config(self):
+        self.client.force_login(self.user)
+        page = self.client.get(reverse('berita:create'))
+        self.assertContains(page, f'data-video-upload-url="{self.url}"')
+        self.assertContains(page, 'id="video-upload-status"')
+
+    # -- upload & status ---------------------------------------------------
+    def test_upload_requires_login(self):
+        self.assertEqual(self.client.post(self.url, {'video': self._mov()}).status_code, 302)
+
+    def test_upload_queues_conversion_and_reports_status(self):
+        from unittest import mock
+        from django.core.files.storage import default_storage
+        from . import video
+        self.client.force_login(self.user)
+        with mock.patch('berita.tasks.transcode_berita_video.delay') as delay:
+            resp = self.client.post(self.url, {'video': self._mov()})
+        self.assertEqual(resp.status_code, 200, resp.content)
+        job = resp.json()['job']
+        delay.assert_called_once_with(job, '.mov')
+        self.assertTrue(default_storage.exists(video.src_name(job, '.mov')))
+        status_url = resp.json()['status_url']
+        self.assertEqual(self.client.get(status_url).json(), {'status': 'processing'})
+
+        mp4, jpg, err = video.out_names(job)
+        default_storage.save(mp4, io.BytesIO(b'mp4'))
+        default_storage.save(jpg, io.BytesIO(b'jpg'))
+        self.assertEqual(self.client.get(status_url).json(),
+                         {'status': 'ready', 'url': f'/media/{mp4}', 'poster': f'/media/{jpg}'})
+
+    def test_upload_rejects_bad_files(self):
+        self.client.force_login(self.user)
+        r = self.client.post(self.url, {'video': self._mov('x.exe', 'application/x-msdownload')})
+        self.assertEqual(r.status_code, 400)
+        r = self.client.post(self.url, {'video': self._mov('foto.jpg', 'image/jpeg')})
+        self.assertEqual(r.status_code, 400)
+        from . import video
+        with self.settings():
+            orig = video.MAX_VIDEO_BYTES
+            video.MAX_VIDEO_BYTES = 10
+            try:
+                r = self.client.post(self.url, {'video': self._mov(size=64)})
+            finally:
+                video.MAX_VIDEO_BYTES = orig
+        self.assertEqual(r.status_code, 400)
+        self.assertIn('100 MB', r.json()['error'])
+
+    def test_broker_down_returns_503_and_cleans_up(self):
+        from unittest import mock
+        import os
+        self.client.force_login(self.user)
+        with mock.patch('berita.tasks.transcode_berita_video.delay', side_effect=OSError('redis mati')):
+            r = self.client.post(self.url, {'video': self._mov()})
+        self.assertEqual(r.status_code, 503)
+        src_dir = os.path.join(self.media, 'berita', 'video-src')
+        self.assertEqual(os.listdir(src_dir) if os.path.isdir(src_dir) else [], [])
+
+    def test_status_rejects_bad_job(self):
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(reverse('berita:video_status', args=['bukan-id..'])).json(),
+                         {'status': 'unknown'})
+
+    # -- konversi ------------------------------------------------------------
+    def test_transcode_success_and_failure(self):
+        from unittest import mock
+        import os
+        from django.core.files.storage import default_storage
+        from . import video
+
+        def fake_run(cmd, **kw):
+            open(cmd[-1], 'wb').write(b'out')               # berkas keluaran = argumen terakhir
+            return mock.Mock(returncode=0, stderr=b'')
+
+        job = 'a' * 32
+        default_storage.save(video.src_name(job, '.mov'), io.BytesIO(b'src'))
+        with mock.patch('berita.video.subprocess.run', side_effect=fake_run) as run:
+            self.assertTrue(video.transcode(job, '.mov'))
+        first = run.call_args_list[0][0][0]
+        self.assertIn('libx264', first)
+        self.assertIn('+faststart', first)
+        self.assertEqual(video.status(job)['status'], 'ready')
+        self.assertFalse(default_storage.exists(video.src_name(job, '.mov')))
+
+        job2 = 'b' * 32
+        default_storage.save(video.src_name(job2, '.mp4'), io.BytesIO(b'src'))
+        with mock.patch('berita.video.subprocess.run',
+                        return_value=mock.Mock(returncode=1, stderr=b'Invalid data found')):
+            self.assertFalse(video.transcode(job2, '.mp4'))
+        st = video.status(job2)
+        self.assertEqual(st['status'], 'error')
+        self.assertIn('Invalid data found', st['error'])
+        self.assertFalse(os.path.exists(default_storage.path(video.out_names(job2)[0]) + '.part.mp4'))
+
+    def test_transcode_real_ffmpeg(self):
+        """Konversi sungguhan bila ffmpeg tersedia (di server produksi ada)."""
+        import shutil as sh
+        import subprocess
+        from django.core.files.storage import default_storage
+        from . import video
+        if not sh.which(video.ffmpeg_bin()):
+            self.skipTest('ffmpeg tidak terpasang')
+        job = 'c' * 32
+        src = default_storage.path(video.src_name(job, '.mov'))
+        import os
+        os.makedirs(os.path.dirname(src), exist_ok=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=size=1920x1080:rate=10',
+                        '-t', '2', '-c:v', 'mpeg4', src], check=True)
+        self.assertTrue(video.transcode(job, '.mov'), video.status(job))
+        st = video.status(job)
+        self.assertEqual(st['status'], 'ready')
+        probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                                'stream=codec_name,width,height', '-of', 'csv=p=0',
+                                default_storage.path(video.out_names(job)[0])], capture_output=True, text=True)
+        self.assertEqual(probe.stdout.strip(), 'h264,1280,720')

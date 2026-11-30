@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
-{% load static %}
+{% load static static_v %}
 
 {% block seo_title %}Berita · Stasiun Geofisika Kelas I Jayapura{% endblock %}
 {% block meta_description %}Berita, kegiatan, dan informasi terbaru dari Stasiun Geofisika Kelas I Jayapura BMKG.{% endblock %}
 {% block og_title %}Berita · Stasiun Geofisika Kelas I Jayapura{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'berita/css/berita.css' %}">
+<link rel="stylesheet" href="{% static_v 'berita/css/berita.css' %}">
 {% endblock %}
 
 {% block content %}

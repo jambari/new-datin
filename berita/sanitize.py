@@ -19,8 +19,11 @@ ALLOWED_TAGS = {
     'p', 'br', 'hr', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 's',
     'strike', 'sub', 'sup', 'blockquote', 'pre', 'code', 'h1', 'h2', 'h3',
     'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'img', 'figure', 'figcaption',
-    'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+    'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'video',
 }
+
+# <video>: hanya berkas dari MEDIA situs sendiri (hasil unggah editor), selalu dengan kontrol.
+VIDEO_ATTRS = {'src', 'poster', 'controls', 'preload', 'playsinline', 'width', 'height', 'class'}
 
 VOID_TAGS = {'br', 'hr', 'img'}
 
@@ -41,7 +44,9 @@ class _Sanitizer(HTMLParser):
         self._skip_depth = 0
 
     # -- helper ---------------------------------------------------------
-    def _clean_attrs(self, attrs):
+    def _clean_attrs(self, attrs, tag=None):
+        if tag == 'video':
+            return self._clean_video_attrs(attrs)
         out = []
         for name, value in attrs:
             name = (name or '').lower()
@@ -57,6 +62,26 @@ class _Sanitizer(HTMLParser):
             out.append((name, value))
         return out
 
+    def _clean_video_attrs(self, attrs):
+        from django.conf import settings
+        media = getattr(settings, 'MEDIA_URL', '/media/') or '/media/'
+        out = []
+        for name, value in attrs:
+            name = (name or '').lower()
+            value = value or ''
+            if name not in VIDEO_ATTRS:
+                continue
+            if name in ('src', 'poster') and (not value.startswith(media) or '..' in value):
+                continue
+            if name == 'preload' and value not in ('none', 'metadata', 'auto'):
+                continue
+            if name in ('controls', 'playsinline'):
+                value = ''
+            out.append((name, value))
+        if not any(n == 'controls' for n, _v in out):
+            out.append(('controls', ''))
+        return out
+
     # -- parser callbacks ----------------------------------------------
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
@@ -68,7 +93,7 @@ class _Sanitizer(HTMLParser):
             return
         if tag not in ALLOWED_TAGS:
             return
-        cleaned = self._clean_attrs(attrs)
+        cleaned = self._clean_attrs(attrs, tag)
         attr_text = ''.join(
             f' {name}="{escape(value, quote=True)}"' for name, value in cleaned
         )
@@ -78,7 +103,7 @@ class _Sanitizer(HTMLParser):
         tag = tag.lower()
         if tag in BLOCKED_TAGS or tag not in ALLOWED_TAGS:
             return
-        cleaned = self._clean_attrs(attrs)
+        cleaned = self._clean_attrs(attrs, tag)
         attr_text = ''.join(
             f' {name}="{escape(value, quote=True)}"' for name, value in cleaned
         )

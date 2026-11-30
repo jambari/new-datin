@@ -10,6 +10,7 @@ from django.core.paginator import Paginator
 from django.db.models import F, Q
 from django.http import Http404, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
@@ -170,3 +171,40 @@ def berita_upload_image(request):
     name = f'berita/content/{timezone.now():%Y/%m}/{uuid.uuid4().hex[:16]}{ext}'
     saved = default_storage.save(name, ContentFile(upload.read()))
     return JsonResponse({'url': default_storage.url(saved)})
+
+
+@login_required
+@require_POST
+def berita_upload_video(request):
+    """Unggah video dari editor; konversi dijalankan Celery. Balas JSON {job, status_url}."""
+    import logging
+    from . import video
+    from .tasks import transcode_berita_video
+
+    upload = request.FILES.get('video')
+    if upload is None:
+        return JsonResponse({'error': 'Tidak ada berkas video.'}, status=400)
+    if upload.size > video.MAX_VIDEO_BYTES:
+        return JsonResponse({'error': 'Ukuran video maksimal 100 MB.'}, status=400)
+    ext = Path(upload.name).suffix.lower()
+    ctype = (upload.content_type or '').lower()
+    if ext not in video.VIDEO_EXTS or not (ctype.startswith('video/') or ctype == 'application/octet-stream'):
+        return JsonResponse({'error': 'Format video harus MP4, MOV, WebM, MKV, atau 3GP.'}, status=400)
+
+    job = uuid.uuid4().hex
+    default_storage.save(video.src_name(job, ext), upload)
+    try:
+        transcode_berita_video.delay(job, ext)
+    except Exception as exc:  # noqa: BLE001 — broker mati
+        logging.getLogger(__name__).warning('Antrean konversi video gagal: %s', exc)
+        default_storage.delete(video.src_name(job, ext))
+        return JsonResponse({'error': 'Server pemroses video sedang tidak tersedia. Coba lagi nanti.'},
+                            status=503)
+    return JsonResponse({'job': job, 'status_url': reverse('berita:video_status', args=[job])})
+
+
+@login_required
+def berita_video_status(request, job):
+    """Status konversi video: processing / ready (url, poster) / error."""
+    from . import video
+    return JsonResponse(video.status(job))
