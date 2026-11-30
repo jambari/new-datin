@@ -252,7 +252,7 @@ class JadwalUndoTest(TestCase):
         self.assertEqual(kode(5), self.malam)             # hapus dibatalkan
         undo()
         self.assertEqual(kode(5), self.pagi)              # kembali ke awal
-        self.assertFalse(RiwayatJadwal.objects.exists())
+        self.assertFalse(RiwayatJadwal.objects.filter(is_redo=False).exists())
         undo()                                            # tidak ada lagi: tidak berubah
         self.assertEqual(kode(5), self.pagi)
 
@@ -480,3 +480,89 @@ class PolaMalamM1M2Test(TestCase):
                 self.assertEqual(resp['status'], 'error')
         page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
         self.assertContains(page, 'color: #fff;')
+
+
+class JadwalRedoPdfTest(TestCase):
+    """Tombol REDO (ulangi yang di-undo) dan EXPORT PDF."""
+
+    def setUp(self):
+        from django.contrib.auth.models import Group
+        self.koor = make_user('koor')
+        self.koor.groups.add(Group.objects.create(name='koordinator'))
+        self.client.force_login(self.koor)
+        self.p = make_pola(kode='P')
+        self.m = make_pola(kode='M1', nama='Malam 1', warna='#2b4162')
+        self.peg = make_pegawai(make_user('officer'))
+
+    def _ubah(self, kode, tgl='2026-11-05'):
+        return self.client.post(reverse('api_update_jadwal'), content_type='application/json',
+                                data=json.dumps({'pegawai_id': self.peg.id, 'tanggal': tgl,
+                                                 'kode_pola': kode})).json()
+
+    def _kode(self, d=5):
+        j = JadwalHarian.objects.filter(tanggal=datetime.date(2026, 11, d)).select_related('pola').first()
+        return j.pola.kode if j and j.pola else None
+
+    def _undo(self):
+        return self.client.post(reverse('undo_jadwal'), {'month': 11, 'year': 2026})
+
+    def _redo(self):
+        return self.client.post(reverse('redo_jadwal'), {'month': 11, 'year': 2026})
+
+    def test_redo_steps_forward_after_undo(self):
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertContains(page, 'Belum ada perubahan yang di-undo')
+        self._ubah('P')
+        self._ubah('M1')
+        self._undo()
+        self._undo()
+        self.assertIsNone(self._kode())
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertContains(page, 'Ulangi: Sebelum ubah Jambari tgl 5: - → P')
+        self.assertRedirects(self._redo(), '/jadwal/?month=11&year=2026', fetch_redirect_response=False)
+        self.assertEqual(self._kode(), 'P')
+        self._redo()
+        self.assertEqual(self._kode(), 'M1')
+        self._redo()                                     # tumpukan habis: tidak berubah
+        self.assertEqual(self._kode(), 'M1')
+        self._undo()                                     # redo bisa di-undo lagi
+        self.assertEqual(self._kode(), 'P')
+
+    def test_new_edit_clears_redo(self):
+        self._ubah('P')
+        self._undo()
+        self.assertTrue(RiwayatJadwal.objects.filter(is_redo=True).exists())
+        self._ubah('M1', tgl='2026-11-06')
+        self.assertFalse(RiwayatJadwal.objects.filter(is_redo=True).exists())
+        self._redo()
+        self.assertIsNone(self._kode())
+        self.assertEqual(self._kode(6), 'M1')
+
+    def test_redo_entries_hidden_from_riwayat_and_restore(self):
+        self._ubah('P')
+        self._undo()
+        redo = RiwayatJadwal.objects.get(is_redo=True)
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertNotContains(page, reverse('restore_jadwal', args=[redo.id]))
+        self.assertEqual(self.client.post(reverse('restore_jadwal', args=[redo.id])).status_code, 404)
+
+    def test_redo_needs_post_and_koordinator(self):
+        self._ubah('P')
+        self._undo()
+        self.assertEqual(self.client.get(reverse('redo_jadwal')).status_code, 405)
+        self.client.force_login(make_user('operator'))
+        self.assertEqual(self._redo().status_code, 403)
+        self.assertIsNone(self._kode())
+
+    def test_export_pdf(self):
+        self._ubah('M1')
+        JadwalHarian.objects.filter(pegawai=self.peg).update(is_approved=False)
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertContains(page, reverse('jadwal_pdf') + '?month=11&year=2026')
+        resp = self.client.get(reverse('jadwal_pdf'), {'month': 11, 'year': 2026})
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp['Content-Type'], 'application/pdf')
+        self.assertIn('jadwal-dinas-2026-11.pdf', resp['Content-Disposition'])
+        self.assertTrue(resp.content.startswith(b'%PDF'))
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('jadwal_pdf')).status_code, 302)

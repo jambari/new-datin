@@ -63,6 +63,8 @@ class RiwayatJadwal(models.Model):
     tahun = models.IntegerField()
     keterangan = models.CharField(max_length=150) # Contoh: "Backup sebelum Generate"
     data_snapshot = models.JSONField() # Menyimpan seluruh jadwal dalam format JSON
+    # False = riwayat biasa (tumpukan Undo); True = keadaan yang bisa dikembalikan lewat Redo.
+    is_redo = models.BooleanField(default=False)
 
     class Meta:
         ordering = ['-created_at']

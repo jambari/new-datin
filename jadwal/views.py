@@ -84,29 +84,11 @@ def cek_batas_jadwal(pegawai, tanggal, pola):
     return None
 
 
-@login_required
-def tabel_jadwal(request):
-    # Ambil parameter bulan dan tahun dari URL, atau default ke bulan ini
-    today = date.today()
-    try:
-        selected_month = int(request.GET.get('month', today.month))
-        selected_year = int(request.GET.get('year', today.year))
-    except ValueError:
-        selected_month = today.month
-        selected_year = today.year
-
-    # Ganti dengan Dictionary Bahasa Indonesia:
-    NAMA_BULAN = {
-        1: 'JANUARI', 2: 'FEBRUARI', 3: 'MARET', 4: 'APRIL',
-        5: 'MEI', 6: 'JUNI', 7: 'JULI', 8: 'AGUSTUS',
-        9: 'SEPTEMBER', 10: 'OKTOBER', 11: 'NOVEMBER', 12: 'DESEMBER'
-    }
-
-    month_name = NAMA_BULAN[selected_month]
-    _, num_days = calendar.monthrange(selected_year, selected_month)
+def _laporan_bulan(year, month):
+    """Baris tabel jadwal sebulan (dipakai halaman & PDF): (pegawai_list, laporan)."""
+    _, num_days = calendar.monthrange(year, month)
     list_tanggal = range(1, num_days + 1)
-
-    start_of_month = date(selected_year, selected_month, 1)
+    start_of_month = date(year, month, 1)
     # Ambil semua pegawai
     pegawai_list = Pegawai.objects.filter(
         Q(tanggal_keluar__isnull=True) | Q(tanggal_keluar__gte=start_of_month)
@@ -126,15 +108,15 @@ def tabel_jadwal(request):
         # Ambil jadwal pegawai ini dalam bulan terpilih
         jadwal_bulan = JadwalHarian.objects.filter(
             pegawai=p,
-            tanggal__year=selected_year,
-            tanggal__month=selected_month
+            tanggal__year=year,
+            tanggal__month=month
         ).select_related('pola')
 
         # Map jadwal ke tanggal
         jadwal_map = {j.tanggal.day: j for j in jadwal_bulan}
 
         for tgl in list_tanggal:
-            current_date = date(selected_year, selected_month, tgl)
+            current_date = date(year, month, tgl)
             is_weekend = current_date.weekday() >= 5 # 5=Sat, 6=Sun
             
             data_sel = jadwal_map.get(tgl)
@@ -181,11 +163,40 @@ def tabel_jadwal(request):
             row['uang_makan'] = int(row['total_jam'] / 7.5)
         
         laporan.append(row)
+    return pegawai_list, laporan
+
+
+@login_required
+def tabel_jadwal(request):
+    # Ambil parameter bulan dan tahun dari URL, atau default ke bulan ini
+    today = date.today()
+    try:
+        selected_month = int(request.GET.get('month', today.month))
+        selected_year = int(request.GET.get('year', today.year))
+    except ValueError:
+        selected_month = today.month
+        selected_year = today.year
+
+    # Ganti dengan Dictionary Bahasa Indonesia:
+    NAMA_BULAN = {
+        1: 'JANUARI', 2: 'FEBRUARI', 3: 'MARET', 4: 'APRIL',
+        5: 'MEI', 6: 'JUNI', 7: 'JULI', 8: 'AGUSTUS',
+        9: 'SEPTEMBER', 10: 'OKTOBER', 11: 'NOVEMBER', 12: 'DESEMBER'
+    }
+
+    month_name = NAMA_BULAN[selected_month]
+    _, num_days = calendar.monthrange(selected_year, selected_month)
+    list_tanggal = range(1, num_days + 1)
+
+    pegawai_list, laporan = _laporan_bulan(selected_year, selected_month)
 
     history_list = RiwayatJadwal.objects.filter(
         bulan=selected_month,
-        tahun=selected_year
+        tahun=selected_year,
+        is_redo=False,
     ).select_related('user')[:RIWAYAT_TAMPIL]
+    redo_last = RiwayatJadwal.objects.filter(
+        bulan=selected_month, tahun=selected_year, is_redo=True).order_by('-created_at', '-id').first()
 
     context = {
         'month': selected_month,
@@ -200,6 +211,7 @@ def tabel_jadwal(request):
         'prev_month': selected_month - 1 if selected_month > 1 else 12,
         'prev_year': selected_year if selected_month > 1 else selected_year - 1,
         'history_list': history_list,
+        'redo_last': redo_last,
         'max_jam_kerja': MAX_JAM_KERJA,
         'keterangan_pola': keterangan_pola(),
     }
@@ -536,14 +548,139 @@ RIWAYAT_TAMPIL = 10     # entri riwayat yang ditampilkan per bulan
 RIWAYAT_SIMPAN = 50     # entri riwayat yang disimpan per bulan (yang lebih lama dihapus)
 
 
+NAMA_BULAN_UPPER = [b.upper() for b in NAMA_BULAN_ID]
+
+
+def build_jadwal_pdf(year, month):
+    """PDF jadwal dinas sebulan (A4 landscape), isinya sama dengan tabel di halaman."""
+    import io
+    import os
+    from django.contrib.staticfiles import finders
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4, landscape
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import cm
+    from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    _, num_days = calendar.monthrange(year, month)
+    _pegawai, laporan = _laporan_bulan(year, month)
+
+    def warna(hexstr, default=colors.white):
+        try:
+            return colors.HexColor(hexstr) if hexstr and hexstr != 'transparent' else default
+        except (ValueError, TypeError):
+            return default
+
+    kecil = ParagraphStyle('kecil', fontName='Helvetica', fontSize=6.5, leading=7.5)
+    nama_st = ParagraphStyle('nama', parent=kecil, fontName='Helvetica-Bold', fontSize=7, leading=8)
+    ket_st = ParagraphStyle('ket', parent=kecil, fontName='Helvetica-Bold', fontSize=7, leading=9)
+    judul = [ParagraphStyle(f'j{i}', fontName='Helvetica-Bold', fontSize=sz, leading=sz + 3, alignment=1)
+             for i, sz in enumerate((12, 10.5, 9.5))]
+
+    kop_teks = [Paragraph('BADAN METEOROLOGI KLIMATOLOGI DAN GEOFISIKA', judul[0]),
+                Paragraph('STASIUN GEOFISIKA KELAS I JAYAPURA', judul[1]),
+                Paragraph(f'Jadwal Dinas Operasional Bulan {NAMA_BULAN_UPPER[month]} {year}', judul[2])]
+    logo_path = finders.find('repository/images/logo-bmkg.png')
+    lebar = landscape(A4)[0] - 2 * cm
+    if logo_path and os.path.exists(logo_path):
+        kop = Table([[Image(logo_path, width=1.4 * cm, height=1.4 * cm), kop_teks, '']],
+                    colWidths=[2 * cm, lebar - 4 * cm, 2 * cm])
+    else:
+        kop = Table([[kop_teks]], colWidths=[lebar])
+    kop.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                             ('LINEBELOW', (0, 0), (-1, 0), 1.5, colors.black)]))
+
+    header = ['No', 'Nama Petugas / NIP'] + [str(d) for d in range(1, num_days + 1)] + ['Jam', 'UM']
+    data = [header]
+    style = [
+        ('FONT', (0, 0), (-1, 0), 'Helvetica-Bold', 6.5),
+        ('FONT', (0, 1), (-1, -1), 'Helvetica-Bold', 6.5),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.black),
+        ('BOX', (0, 0), (-1, -1), 1.2, colors.black),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#f8f9fa')),
+        ('LEFTPADDING', (0, 0), (-1, -1), 1), ('RIGHTPADDING', (0, 0), (-1, -1), 1),
+        ('TOPPADDING', (0, 0), (-1, -1), 1.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5),
+    ]
+    for d in range(1, num_days + 1):
+        if date(year, month, d).weekday() >= 5:
+            style += [('BACKGROUND', (d + 1, 0), (d + 1, 0), colors.HexColor('#ffcccc')),
+                      ('TEXTCOLOR', (d + 1, 0), (d + 1, 0), colors.red)]
+    for i, item in enumerate(laporan, start=1):
+        p = item['pegawai']
+        row = [str(i), Paragraph(f"{esc_pdf(p.nama)}<br/><font size=6 name=Helvetica color='#555555'>"
+                                 f"{esc_pdf(p.nip)}</font>", nama_st)]
+        for d in range(1, num_days + 1):
+            cell = item['hari'][d]
+            row.append(cell['kode'])
+            col = d + 1
+            style.append(('BACKGROUND', (col, i), (col, i), warna(cell['warna'])))
+            style.append(('TEXTCOLOR', (col, i), (col, i), warna(cell.get('teks'), colors.black)))
+        jam = item['total_jam']
+        row += [f"{jam:.0f}", str(item['uang_makan'])]
+        style.append(('BACKGROUND', (-2, i), (-1, i), colors.HexColor('#fffde7')))
+        if jam > MAX_JAM_KERJA:
+            style.append(('TEXTCOLOR', (-2, i), (-2, i), colors.HexColor('#dd0000')))
+        data.append(row)
+
+    w_no, w_nama, w_jam, w_um = 0.7 * cm, 5.2 * cm, 1.0 * cm, 0.8 * cm
+    w_tgl = (lebar - w_no - w_nama - w_jam - w_um) / num_days
+    tabel = Table(data, colWidths=[w_no, w_nama] + [w_tgl] * num_days + [w_jam, w_um], repeatRows=1)
+    tabel.setStyle(TableStyle(style))
+
+    from zoneinfo import ZoneInfo
+    dicetak = timezone.now().astimezone(ZoneInfo('Asia/Jayapura')).strftime('%d-%m-%Y %H:%M WIT')
+
+    def footer(canvas, doc):
+        canvas.saveState()
+        canvas.setFont('Helvetica', 6.5)
+        canvas.drawRightString(landscape(A4)[0] - cm, 0.5 * cm, f'Dicetak {dicetak} · halaman {doc.page}')
+        canvas.restoreState()
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=cm, rightMargin=cm,
+                            topMargin=0.8 * cm, bottomMargin=0.9 * cm,
+                            title=f'Jadwal Dinas {NAMA_BULAN_ID[month]} {year}')
+    doc.build([kop, Spacer(1, 6), tabel, Spacer(1, 6),
+               Paragraph('KETERANGAN : ' + esc_pdf(keterangan_pola()), ket_st)],
+              onFirstPage=footer, onLaterPages=footer)
+    return buf.getvalue()
+
+
+def esc_pdf(teks):
+    from xml.sax.saxutils import escape
+    return escape(str(teks or ''))
+
+
+@login_required
+def jadwal_pdf(request):
+    """Unduh jadwal sebulan sebagai PDF (?month=&year=)."""
+    from django.http import HttpResponse
+    today = date.today()
+    try:
+        month = int(request.GET.get('month', today.month))
+        year = int(request.GET.get('year', today.year))
+        date(year, month, 1)
+    except ValueError:
+        month, year = today.month, today.year
+    resp = HttpResponse(build_jadwal_pdf(year, month), content_type='application/pdf')
+    resp['Content-Disposition'] = f'attachment; filename="jadwal-dinas-{year}-{month:02d}.pdf"'
+    return resp
+
+
 def _boleh_kelola(user):
     """Koordinator (atau staff/superuser) boleh generate & restore, sama dengan kotak di halaman."""
     return user.is_authenticated and (
         user.is_staff or user.is_superuser or user.groups.filter(name='koordinator').exists())
 
 
-def create_backup(month, year, user, note="Backup Otomatis"):
-    """Simpan seluruh jadwal satu bulan ke RiwayatJadwal (juga bila bulan itu masih kosong)."""
+def create_backup(month, year, user, note="Backup Otomatis", is_redo=False, clear_redo=True):
+    """Simpan seluruh jadwal satu bulan ke RiwayatJadwal (juga bila bulan itu masih kosong).
+
+    Riwayat biasa (is_redo=False) adalah tumpukan UNDO; is_redo=True tumpukan REDO.
+    Perubahan baru (clear_redo=True) mengosongkan tumpukan REDO bulan itu, seperti editor biasa.
+    """
     data_list = [
         {
             'pegawai_id': j.pegawai_id,
@@ -555,14 +692,18 @@ def create_backup(month, year, user, note="Backup Otomatis"):
         }
         for j in JadwalHarian.objects.filter(tanggal__year=year, tanggal__month=month).select_related('pola')
     ]
+    if clear_redo and not is_redo:
+        RiwayatJadwal.objects.filter(bulan=month, tahun=year, is_redo=True).delete()
     RiwayatJadwal.objects.create(
         bulan=month,
         tahun=year,
         user=user if getattr(user, 'is_authenticated', False) else None,
         keterangan=note[:150],
         data_snapshot=data_list,
+        is_redo=is_redo,
     )
-    lama = RiwayatJadwal.objects.filter(bulan=month, tahun=year).values_list('id', flat=True)[RIWAYAT_SIMPAN:]
+    lama = (RiwayatJadwal.objects.filter(bulan=month, tahun=year, is_redo=is_redo)
+            .values_list('id', flat=True)[RIWAYAT_SIMPAN:])
     RiwayatJadwal.objects.filter(id__in=list(lama)).delete()
 
 
@@ -602,7 +743,7 @@ def restore_jadwal(request, backup_id):
     """Kembalikan jadwal satu bulan ke isi riwayat. Keadaan sekarang disimpan dulu, jadi restore bisa di-undo."""
     if not _boleh_kelola(request.user):
         return HttpResponseForbidden("Hanya koordinator yang bisa restore jadwal.")
-    backup = get_object_or_404(RiwayatJadwal, id=backup_id)
+    backup = get_object_or_404(RiwayatJadwal, id=backup_id, is_redo=False)
     with transaction.atomic():
         create_backup(backup.bulan, backup.tahun, request.user,
                       note=f"Sebelum restore ke {timezone.localtime(backup.created_at):%d %b %H:%M}")
@@ -626,10 +767,41 @@ def undo_jadwal(request):
         return HttpResponseForbidden("Bulan tidak valid.")
     with transaction.atomic():
         backup = (RiwayatJadwal.objects.select_for_update()
-                  .filter(bulan=month, tahun=year).order_by('-created_at', '-id').first())
+                  .filter(bulan=month, tahun=year, is_redo=False).order_by('-created_at', '-id').first())
         if backup is not None:
+            # Keadaan sekarang masuk tumpukan REDO dengan keterangan perubahan yang dibatalkan.
+            create_backup(month, year, request.user, note=backup.keterangan, is_redo=True)
             _apply_snapshot(backup)
             backup.delete()
+    return redirect(f'/jadwal/?month={month}&year={year}')
+
+
+def _bulan_dari_post(request):
+    month, year = int(request.POST.get('month')), int(request.POST.get('year'))
+    date(year, month, 1)
+    return month, year
+
+
+@require_POST
+@login_required
+def redo_jadwal(request):
+    """Tombol Redo: ulangi perubahan yang terakhir di-undo (satu langkah tiap klik).
+
+    Hanya tersedia setelah Undo; perubahan baru apa pun mengosongkan tumpukan Redo.
+    """
+    if not _boleh_kelola(request.user):
+        return HttpResponseForbidden("Hanya koordinator yang bisa redo jadwal.")
+    try:
+        month, year = _bulan_dari_post(request)
+    except (TypeError, ValueError):
+        return HttpResponseForbidden("Bulan tidak valid.")
+    with transaction.atomic():
+        redo = (RiwayatJadwal.objects.select_for_update()
+                .filter(bulan=month, tahun=year, is_redo=True).order_by('-created_at', '-id').first())
+        if redo is not None:
+            create_backup(month, year, request.user, note=redo.keterangan, clear_redo=False)
+            _apply_snapshot(redo)
+            redo.delete()
     return redirect(f'/jadwal/?month={month}&year={year}')
 
 

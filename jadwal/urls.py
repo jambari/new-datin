@@ -7,6 +7,8 @@ urlpatterns = [
     path('api/update/', views.update_jadwal_api, name='api_update_jadwal'),
     path('restore/<int:backup_id>/', views.restore_jadwal, name='restore_jadwal'),
     path('undo/', views.undo_jadwal, name='undo_jadwal'),
+    path('redo/', views.redo_jadwal, name='redo_jadwal'),
+    path('pdf/', views.jadwal_pdf, name='jadwal_pdf'),
     path('approve-all/', views.approve_all_jadwal, name='approve_all_jadwal'),
 
     # Pegawai CRUD

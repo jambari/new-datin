@@ -119,12 +119,25 @@
                     </button>
                 </form>
                 {% endwith %}
+                <form method="post" action="{% url 'redo_jadwal' %}" style="margin:0;"
+                      onsubmit="return confirm('Ulangi perubahan yang dibatalkan?\n\n{{ redo_last.keterangan|escapejs }}');">
+                    {% csrf_token %}
+                    <input type="hidden" name="month" value="{{ month }}">
+                    <input type="hidden" name="year" value="{{ year }}">
+                    <button type="submit" {% if not redo_last %}disabled{% endif %}
+                            title="{% if redo_last %}Ulangi: {{ redo_last.keterangan }}{% else %}Belum ada perubahan yang di-undo{% endif %}"
+                            style="padding: 8px 18px; font-weight:bold; background:{% if redo_last %}#8e44ad{% else %}#bdc3c7{% endif %}; color:white; border:none; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor:{% if redo_last %}pointer{% else %}not-allowed{% endif %};">
+                        ↷ REDO
+                    </button>
+                </form>
                 <a href="{% url 'approve_all_jadwal' %}?month={{ month }}&year={{ year }}" 
                    onclick="return confirm('Setujui semua jadwal pending?')"
                    style="padding: 8px 18px; text-decoration:none; font-weight:bold; background:#27ae60; color:white; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
                     ✅ SETUJUI SEMUA
                 </a>
                 {% endif %}
+                <a href="{% url 'jadwal_pdf' %}?month={{ month }}&year={{ year }}"
+                   style="padding: 8px 18px; text-decoration:none; font-weight:bold; background:#c0392b; color:white; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">📄 EXPORT PDF</a>
                 <button onclick="window.print()" style="padding: 8px 18px; cursor:pointer; font-weight:bold; background:#2c3e50; color:white; border:none; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">🖨️ CETAK JADWAL</button>
             </div>
         </div>
