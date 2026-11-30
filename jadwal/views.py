@@ -17,6 +17,47 @@ import json
 from django.views.decorators.csrf import csrf_exempt
 
 
+# ---- Batas jadwal ----------------------------------------------------------
+MAX_JAM_KERJA = 180.0     # jam kerja maksimal per pegawai per bulan
+MAX_PER_SHIFT = 3         # pegawai maksimal per pola shift per hari (Reguler tidak dibatasi)
+# Pola shift dan kelompok hitungnya. ST/MT ikut MT karena orangnya dinas malam.
+SHIFT_GROUP = {'PSM': 'PSM', 'PS': 'PS', 'MT': 'MT', 'ST/MT': 'MT', 'P': 'P', 'S': 'S', 'M': 'M'}
+
+
+def jam_kerja_bulan(pegawai, year, month, kecuali_tanggal=None):
+    """Total durasi pola pegawai dalam sebulan (sama dengan kolom Total Jam)."""
+    qs = JadwalHarian.objects.filter(pegawai=pegawai, tanggal__year=year, tanggal__month=month,
+                                     pola__isnull=False)
+    if kecuali_tanggal:
+        qs = qs.exclude(tanggal=kecuali_tanggal)
+    return float(qs.aggregate(t=Sum('pola__durasi'))['t'] or 0)
+
+
+def jumlah_shift(tanggal, kode, kecuali_pegawai=None):
+    """Banyak pegawai pada kelompok shift `kode` di tanggal itu (0 bila bukan pola shift)."""
+    grup = SHIFT_GROUP.get(kode)
+    if not grup:
+        return 0
+    kode_grup = [k for k, g in SHIFT_GROUP.items() if g == grup]
+    qs = JadwalHarian.objects.filter(tanggal=tanggal, pola__kode__in=kode_grup)
+    if kecuali_pegawai:
+        qs = qs.exclude(pegawai=kecuali_pegawai)
+    return qs.count()
+
+
+def cek_batas_jadwal(pegawai, tanggal, pola):
+    """Pesan kesalahan bila memberi `pola` ke pegawai di tanggal itu melanggar batas, atau None."""
+    jam = jam_kerja_bulan(pegawai, tanggal.year, tanggal.month, kecuali_tanggal=tanggal) + (pola.durasi or 0)
+    if jam > MAX_JAM_KERJA:
+        return (f"Jam kerja {pegawai.nama} bulan ini menjadi {jam:g} jam, "
+                f"melebihi batas {MAX_JAM_KERJA:g} jam.")
+    if pola.kode in SHIFT_GROUP and jumlah_shift(tanggal, pola.kode, kecuali_pegawai=pegawai) >= MAX_PER_SHIFT:
+        grup = SHIFT_GROUP[pola.kode]
+        return (f"Shift {grup} tanggal {tanggal.day} sudah diisi {MAX_PER_SHIFT} orang "
+                f"(maksimal {MAX_PER_SHIFT}, Reguler tidak dihitung).")
+    return None
+
+
 @login_required
 def tabel_jadwal(request):
     # Ambil parameter bulan dan tahun dari URL, atau default ke bulan ini
@@ -132,6 +173,7 @@ def tabel_jadwal(request):
         'prev_month': selected_month - 1 if selected_month > 1 else 12,
         'prev_year': selected_year if selected_month > 1 else selected_year - 1,
         'history_list': history_list,
+        'max_jam_kerja': MAX_JAM_KERJA,
     }
 
     return render(request, 'jadwal/tabel_dinas.html', context)
@@ -244,7 +286,10 @@ def generate_auto_schedule(request):
                     # Syarat 2: TIDAK DINAS KEMARIN (Aturan Istirahat)
                     worked_yesterday = p.id in id_petugas_kemarin
                     
-                    if not is_busy_today and not worked_yesterday:
+                    # Syarat 3: tidak melewati batas jam kerja bulanan
+                    within_max = jam_tracker[p.id] + (pola_main.durasi or 0) <= MAX_JAM_KERJA
+
+                    if not is_busy_today and not worked_yesterday and within_max:
                         # Masukkan ke daftar kandidat beserta jam kerjanya saat ini
                         candidates.append({
                             'pegawai': p,
@@ -265,13 +310,19 @@ def generate_auto_schedule(request):
                 # Petugas 1
                 p1_data = candidates[0]
                 p1 = p1_data['pegawai']
-                JadwalHarian.objects.create(pegawai=p1, tanggal=current_date, pola=pola_main)
-                jam_tracker[p1.id] += pola_main.durasi
-                
+                sisa = candidates
+                if jumlah_shift(current_date, pola_main.kode) < MAX_PER_SHIFT:   # shift utama belum penuh
+                    JadwalHarian.objects.create(pegawai=p1, tanggal=current_date, pola=pola_main)
+                    jam_tracker[p1.id] += pola_main.durasi
+                    sisa = candidates[1:]
+
                 # Petugas 2 (Jika PS-MT). Pegawai ST/MT hari itu sudah mengisi dinas malam.
                 malam_terisi = JadwalHarian.objects.filter(tanggal=current_date, pola__kode='ST/MT').exists()
-                if pola_type == 'PS-MT' and len(candidates) > 1 and not malam_terisi:
-                    p2_data = candidates[1]
+                cand_malam = [c for c in sisa if pola_sec and
+                              jam_tracker[c['pegawai'].id] + pola_sec.durasi <= MAX_JAM_KERJA]
+                if (pola_type == 'PS-MT' and cand_malam and not malam_terisi
+                        and jumlah_shift(current_date, pola_sec.kode) < MAX_PER_SHIFT):
+                    p2_data = cand_malam[0]
                     p2 = p2_data['pegawai']
                     JadwalHarian.objects.create(pegawai=p2, tanggal=current_date, pola=pola_sec)
                     jam_tracker[p2.id] += pola_sec.durasi
@@ -302,7 +353,9 @@ def generate_auto_schedule(request):
 
                         # Syarat Booster: Hari ini kosong, Kemarin Kosong, Besok Kosong (Ideal)
                         # Atau minimal Kemarin Kosong.
-                        if not busy_today and not busy_yesterday: 
+                        penuh = jumlah_shift(t_chk, pola_booster.kode) >= MAX_PER_SHIFT
+                        lewat_batas = jam_tracker[p.id] + (pola_booster.durasi or 0) > MAX_JAM_KERJA
+                        if not busy_today and not busy_yesterday and not penuh and not lewat_batas:
                              # Cek juga apakah slot di hari itu sudah penuh? (Max 2 atau 3 org)
                              # Optional: Jika ingin strict max 2 orang per hari, query count dulu.
                              
@@ -332,6 +385,12 @@ def update_jadwal_api(request):
 
             pegawai = Pegawai.objects.get(id=pegawai_id)
             tgl = datetime.strptime(tanggal_str, "%Y-%m-%d").date()
+
+            if kode_pola:
+                pola_cek = PolaDinas.objects.filter(kode=kode_pola).first()
+                pesan = pola_cek and cek_batas_jadwal(pegawai, tgl, pola_cek)
+                if pesan:
+                    return JsonResponse({'status': 'error', 'message': pesan})
 
             # Simpan keadaan bulan ini sebelum diubah, supaya bisa di-undo dari kotak Riwayat.
             lama = JadwalHarian.objects.filter(pegawai=pegawai, tanggal=tgl).select_related('pola').first()

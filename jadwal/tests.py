@@ -306,8 +306,10 @@ class PolaStMtTest(TestCase):
         }).json()
         self.assertEqual(resp['status'], 'success', resp)
         hari10 = JadwalHarian.objects.filter(tanggal=datetime.date(2026, 11, 10)).select_related('pola')
-        kode = sorted(j.pola.kode for j in hari10)
-        self.assertEqual(kode, ['PS', 'ST/MT'])                  # tidak ada MT kedua malam itu
+        kode = [j.pola.kode for j in hari10]
+        # Tidak ada MT kedua malam itu (PS boleh bertambah dari tahap booster yang acak).
+        self.assertEqual((kode.count('ST/MT'), kode.count('MT')), (1, 0))
+        self.assertIn('PS', kode)
         self.assertEqual(hari10.get(pola__kode='ST/MT').pegawai, staf[0])
         self.assertFalse(JadwalHarian.objects.filter(pegawai=staf[0],
                                                      tanggal=datetime.date(2026, 11, 11)).exists())
@@ -348,3 +350,71 @@ class JadwalTelegramTest(TestCase):
     def test_delete_message(self):
         self.assertEqual(self._ubah('').call_args[0][0],
                          'jambari menghapus pola dinas Anas tanggal 28 November (sebelumnya MT)')
+
+
+class BatasJadwalTest(TestCase):
+    """Maks 180 jam kerja per bulan per orang, maks 3 orang per shift per hari (Reguler bebas)."""
+
+    def setUp(self):
+        self.client.force_login(make_user('koor'))
+        self.ps = make_pola(kode='PS', nama='Pagi Siang', durasi=12.5)
+        self.mt = make_pola(kode='MT', nama='Malam', durasi=12.5)
+        self.psm = make_pola(kode='PSM', nama='24 jam', durasi=24.5)
+        self.r = make_pola(kode='R', nama='Reguler', durasi=7.5)
+        self.staf = [make_pegawai(make_user(f's{i}'), nama=f'Staf {i}', nip=f'300{i}') for i in range(5)]
+
+    def _ubah(self, pegawai, tgl, kode):
+        return self.client.post(reverse('api_update_jadwal'), content_type='application/json',
+                                data=json.dumps({'pegawai_id': pegawai.id, 'tanggal': tgl,
+                                                 'kode_pola': kode})).json()
+
+    def test_jam_kerja_over_180_rejected(self):
+        a = self.staf[0]
+        for d in range(1, 7):                                  # 6 x 24,5 = 147 jam
+            JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, d), pola=self.psm)
+        self.assertEqual(self._ubah(a, '2026-11-19', 'PS')['status'], 'saved')     # 159,5
+        self.assertEqual(self._ubah(a, '2026-11-20', 'PS')['status'], 'saved')     # 172
+        resp = self._ubah(a, '2026-11-21', 'PS')                                   # 184,5
+        self.assertEqual(resp['status'], 'error')
+        self.assertIn('180', resp['message'])
+        self.assertFalse(JadwalHarian.objects.filter(pegawai=a, tanggal=datetime.date(2026, 11, 21)).exists())
+        # Mengganti pola di tanggal yang sudah terisi tidak menghitung pola lamanya dua kali.
+        self.assertEqual(self._ubah(a, '2026-11-20', 'MT')['status'], 'saved')
+
+    def test_max_three_per_shift(self):
+        for p in self.staf[:3]:
+            self.assertEqual(self._ubah(p, '2026-11-10', 'PS')['status'], 'saved')
+        resp = self._ubah(self.staf[3], '2026-11-10', 'PS')
+        self.assertEqual(resp['status'], 'error')
+        self.assertIn('PS', resp['message'])
+        self.assertEqual(self._ubah(self.staf[3], '2026-11-10', 'MT')['status'], 'saved')
+        # Re-select oleh orang yang sudah di shift itu tetap boleh.
+        self.assertEqual(self._ubah(self.staf[0], '2026-11-10', 'PS')['status'], 'saved')
+
+    def test_st_mt_counts_as_mt(self):
+        stmt = PolaDinas.objects.get(kode='ST/MT')
+        JadwalHarian.objects.create(pegawai=self.staf[0], tanggal=datetime.date(2026, 11, 10), pola=stmt)
+        self._ubah(self.staf[1], '2026-11-10', 'MT')
+        self._ubah(self.staf[2], '2026-11-10', 'MT')
+        self.assertEqual(self._ubah(self.staf[3], '2026-11-10', 'MT')['status'], 'error')
+
+    def test_reguler_unlimited(self):
+        for p in self.staf:
+            self.assertEqual(self._ubah(p, '2026-11-10', 'R')['status'], 'saved')
+
+    def test_generator_respects_limits(self):
+        from django.db.models import Count
+        admin = User.objects.create_user('admin', password='x', is_staff=True, is_superuser=True)
+        self.client.force_login(admin)
+        self.staf += [make_pegawai(make_user(f't{i}'), nama=f'Tambahan {i}', nip=f'400{i}') for i in range(5)]
+        for pola_type in ('PSM', 'PS-MT'):
+            resp = self.client.post(reverse('api_generate_jadwal'), {
+                'month': 11, 'year': 2026, 'pola_type': pola_type, 'start_day': 1,
+                'exceptions_data': '[]'}).json()
+            self.assertEqual(resp['status'], 'success', resp)
+            for p in self.staf:
+                jam = sum(j.pola.durasi for j in JadwalHarian.objects.filter(pegawai=p).select_related('pola'))
+                self.assertLessEqual(jam, 180)
+            per_hari = (JadwalHarian.objects.exclude(pola__kode='R')
+                        .values('tanggal', 'pola__kode').annotate(n=Count('id')))
+            self.assertTrue(all(r['n'] <= 3 for r in per_hari), list(per_hari))

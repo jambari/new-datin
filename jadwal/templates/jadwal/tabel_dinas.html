@@ -148,7 +148,7 @@
                         </td>
                         {% endwith %}
                     {% endfor %}
-                    <td rowspan="2" style="font-weight: bold; background: #fffde7; font-size: 9.5px;" id="total-jam-{{ item.pegawai.id }}">{{ item.total_jam|floatformat:0 }}</td>
+                    <td rowspan="2" style="font-weight: bold; background: #fffde7; font-size: 9.5px;{% if item.total_jam > max_jam_kerja %} color: #d00;{% endif %}" id="total-jam-{{ item.pegawai.id }}" title="Maksimal {{ max_jam_kerja|floatformat:0 }} jam">{{ item.total_jam|floatformat:0 }}</td>
                     <td rowspan="2" style="font-weight: bold; background: #fffde7; font-size: 9.5px;" id="uang-makan-{{ item.pegawai.id }}">{{ item.uang_makan }}</td>
                 </tr>
                 <tr>
@@ -251,9 +251,13 @@
                     currentCell.setAttribute('title', 'Pending Approval Koordinator');
                 }
 
-                document.getElementById(`total-jam-${currentPegawaiId}`).innerText = data.new_total_jam;
+                const totalEl = document.getElementById(`total-jam-${currentPegawaiId}`);
+                totalEl.innerText = data.new_total_jam;
+                totalEl.style.color = data.new_total_jam > {{ max_jam_kerja|floatformat:0 }} ? '#d00' : '';
                 document.getElementById(`uang-makan-${currentPegawaiId}`).innerText = data.new_uang_makan;
                 closeModal();
+            } else if (data.status === 'error') {
+                alert(data.message);
             }
         });
     }
