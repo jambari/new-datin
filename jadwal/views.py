@@ -39,15 +39,24 @@ def warna_teks(warna):
 
 
 def keterangan_pola():
-    """Baris KETERANGAN di bawah tabel, dari semua PolaDinas di admin."""
+    """Isi KETERANGAN di bawah tabel, dari semua PolaDinas di admin: [(kode, uraian), ...]."""
     bagian = []
     for p in PolaDinas.objects.order_by('id'):
         if p.is_libur or not p.durasi:
-            bagian.append(f"{p.kode}={p.nama}")
+            bagian.append((p.kode, p.nama))
         else:
-            jam = f"{p.jam_mulai:%H.%M}-{p.jam_selesai:%H.%M}"
-            bagian.append(f"{p.kode}={p.nama} {jam} ({p.durasi:g} jam)")
-    return ' | '.join(bagian)
+            bagian.append((p.kode, f"{p.nama} {p.jam_mulai:%H.%M}-{p.jam_selesai:%H.%M} ({p.durasi:g} jam)"))
+    return bagian
+
+
+KETERANGAN_KOLOM = 3
+
+
+def keterangan_kolom(n_kolom=KETERANGAN_KOLOM):
+    """Keterangan dibagi n kolom, diisi dari atas ke bawah lalu ke kolom berikutnya."""
+    items = keterangan_pola()
+    per_kolom = -(-len(items) // n_kolom) if items else 0
+    return [items[i * per_kolom:(i + 1) * per_kolom] for i in range(n_kolom)]
 
 
 def jam_kerja_bulan(pegawai, year, month, kecuali_tanggal=None):
@@ -213,7 +222,7 @@ def tabel_jadwal(request):
         'history_list': history_list,
         'redo_last': redo_last,
         'max_jam_kerja': MAX_JAM_KERJA,
-        'keterangan_pola': keterangan_pola(),
+        'keterangan_kolom': keterangan_kolom(),
     }
 
     return render(request, 'jadwal/tabel_dinas.html', context)
@@ -630,6 +639,17 @@ def build_jadwal_pdf(year, month):
     tabel.setStyle(TableStyle(style))
 
     from zoneinfo import ZoneInfo
+    kolom = keterangan_kolom()
+    baris_ket = max((len(k) for k in kolom), default=0)
+    ket_data = [[Paragraph(f"<b>{esc_pdf(k[r][0])}</b> = {esc_pdf(k[r][1])}", kecil) if r < len(k) else ''
+                 for k in kolom] for r in range(baris_ket)]
+    ket_tabel = Table(ket_data or [['']], colWidths=[lebar / KETERANGAN_KOLOM] * KETERANGAN_KOLOM, hAlign='LEFT')
+    ket_tabel.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                                   ('FONTSIZE', (0, 0), (-1, -1), 6.5), ('LEADING', (0, 0), (-1, -1), 7.5),
+                                   ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                                   ('TOPPADDING', (0, 0), (-1, -1), 0.5),
+                                   ('BOTTOMPADDING', (0, 0), (-1, -1), 0.5)]))
+
     dicetak = timezone.now().astimezone(ZoneInfo('Asia/Jayapura')).strftime('%d-%m-%Y %H:%M WIT')
 
     def footer(canvas, doc):
@@ -643,7 +663,7 @@ def build_jadwal_pdf(year, month):
                             topMargin=0.8 * cm, bottomMargin=0.9 * cm,
                             title=f'Jadwal Dinas {NAMA_BULAN_ID[month]} {year}')
     doc.build([kop, Spacer(1, 6), tabel, Spacer(1, 6),
-               Paragraph('KETERANGAN : ' + esc_pdf(keterangan_pola()), ket_st)],
+               Paragraph('KETERANGAN :', ket_st), ket_tabel],
               onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()
 

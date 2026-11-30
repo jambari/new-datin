@@ -464,9 +464,15 @@ class PolaMalamM1M2Test(TestCase):
         self.assertContains(page, "selectPola('M1')")
         self.assertContains(page, "selectPola('M2')")
         self.assertNotContains(page, "selectPola('M')")
-        for teks in ('M1=Malam 1 16.00-23.30 (7.5 jam)', 'M2=Malam 2 00.30-07.30 (7.5 jam)',
-                     'L=Libur', 'ST/MT=Surat Tugas'):
+        for teks in ('<b>M1</b> = <span>Malam 1 16.00-23.30 (7.5 jam)</span>',
+                     '<b>M2</b> = <span>Malam 2 00.30-07.30 (7.5 jam)</span>',
+                     '<b>L</b> = <span>Libur</span>', '<b>ST/MT</b> = <span>Surat Tugas'):
             self.assertContains(page, teks)
+        self.assertNotContains(page, 'CETAK JADWAL')
+        from jadwal.views import keterangan_kolom
+        kolom = keterangan_kolom()
+        self.assertEqual(len(kolom), 3)
+        self.assertEqual(sum(len(k) for k in kolom), PolaDinas.objects.count())
 
     def test_m1_saved_with_white_text_and_shift_limit(self):
         staf = [make_pegawai(make_user(f'm{i}'), nama=f'Malam {i}', nip=f'500{i}') for i in range(4)]
