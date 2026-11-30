@@ -22,7 +22,32 @@ MAX_JAM_KERJA = 185.0     # jam kerja maksimal per pegawai per bulan
 PERINGATAN_SISA_JAM = 12.5   # peringatan bila sisa jam < satu shift PS/MT
 MAX_PER_SHIFT = 3         # pegawai maksimal per pola shift per hari (Reguler tidak dibatasi)
 # Pola shift dan kelompok hitungnya. ST/MT ikut MT karena orangnya dinas malam.
-SHIFT_GROUP = {'PSM': 'PSM', 'PS': 'PS', 'MT': 'MT', 'ST/MT': 'MT', 'P': 'P', 'S': 'S', 'M': 'M'}
+SHIFT_GROUP = {'PSM': 'PSM', 'PS': 'PS', 'MT': 'MT', 'ST/MT': 'MT', 'P': 'P', 'S': 'S', 'M': 'M',
+               'M1': 'M1', 'M2': 'M2'}
+
+
+def warna_teks(warna):
+    """Warna huruf yang terbaca di atas latar `warna` (#rgb/#rrggbb): putih untuk latar gelap."""
+    h = (warna or '').lstrip('#')
+    if len(h) == 3:
+        h = ''.join(c * 2 for c in h)
+    try:
+        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    except ValueError:
+        return '#000'
+    return '#fff' if (0.299 * r + 0.587 * g + 0.114 * b) < 140 else '#000'
+
+
+def keterangan_pola():
+    """Baris KETERANGAN di bawah tabel, dari semua PolaDinas di admin."""
+    bagian = []
+    for p in PolaDinas.objects.order_by('id'):
+        if p.is_libur or not p.durasi:
+            bagian.append(f"{p.kode}={p.nama}")
+        else:
+            jam = f"{p.jam_mulai:%H.%M}-{p.jam_selesai:%H.%M}"
+            bagian.append(f"{p.kode}={p.nama} {jam} ({p.durasi:g} jam)")
+    return ' | '.join(bagian)
 
 
 def jam_kerja_bulan(pegawai, year, month, kecuali_tanggal=None):
@@ -137,6 +162,7 @@ def tabel_jadwal(request):
                 elif data_sel.pola:
                     cell_data['kode'] = data_sel.pola.kode
                     cell_data['warna'] = data_sel.pola.warna
+                    cell_data['teks'] = warna_teks(data_sel.pola.warna)
                     row['total_jam'] += data_sel.pola.durasi
             
             else:
@@ -175,6 +201,7 @@ def tabel_jadwal(request):
         'prev_year': selected_year if selected_month > 1 else selected_year - 1,
         'history_list': history_list,
         'max_jam_kerja': MAX_JAM_KERJA,
+        'keterangan_pola': keterangan_pola(),
     }
 
     return render(request, 'jadwal/tabel_dinas.html', context)
@@ -455,6 +482,7 @@ def update_jadwal_api(request):
                 'status': status_res,
                 'pola': kode_res,
                 'warna': warna_res,
+                'warna_teks': warna_teks(warna_res) if kode_res else '#000',
                 'is_approved': status_approval,
                 'new_total_jam': int(total_jam_baru),
                 'new_uang_makan': uang_makan_baru

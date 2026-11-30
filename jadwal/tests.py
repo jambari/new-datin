@@ -446,3 +446,37 @@ class BatasJadwalTest(TestCase):
             per_hari = (JadwalHarian.objects.exclude(pola__kode='R')
                         .values('tanggal', 'pola__kode').annotate(n=Count('id')))
             self.assertTrue(all(r['n'] <= 3 for r in per_hari), list(per_hari))
+
+
+class PolaMalamM1M2Test(TestCase):
+    """Tombol M1/M2 dan baris keterangan yang mengikuti isi admin Pola Dinas."""
+
+    def setUp(self):
+        self.client.force_login(make_user('koor'))
+        self.m1 = make_pola(kode='M1', nama='Malam 1', jam_mulai=datetime.time(16, 0),
+                            jam_selesai=datetime.time(23, 30), durasi=7.5, warna='#2b4162')
+        make_pola(kode='M2', nama='Malam 2', jam_mulai=datetime.time(0, 30),
+                  jam_selesai=datetime.time(7, 30), durasi=7.5, warna='#385f71')
+        make_pola(kode='L', nama='Libur', durasi=0, is_libur=True)
+
+    def test_buttons_and_keterangan(self):
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertContains(page, "selectPola('M1')")
+        self.assertContains(page, "selectPola('M2')")
+        self.assertNotContains(page, "selectPola('M')")
+        for teks in ('M1=Malam 1 16.00-23.30 (7.5 jam)', 'M2=Malam 2 00.30-07.30 (7.5 jam)',
+                     'L=Libur', 'ST/MT=Surat Tugas'):
+            self.assertContains(page, teks)
+
+    def test_m1_saved_with_white_text_and_shift_limit(self):
+        staf = [make_pegawai(make_user(f'm{i}'), nama=f'Malam {i}', nip=f'500{i}') for i in range(4)]
+        for i, p in enumerate(staf):
+            resp = self.client.post(reverse('api_update_jadwal'), content_type='application/json',
+                                    data=json.dumps({'pegawai_id': p.id, 'tanggal': '2026-11-10',
+                                                     'kode_pola': 'M1'})).json()
+            if i < 3:
+                self.assertEqual((resp['status'], resp['warna_teks']), ('saved', '#fff'))
+            else:
+                self.assertEqual(resp['status'], 'error')
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 11, 'year': 2026})
+        self.assertContains(page, 'color: #fff;')

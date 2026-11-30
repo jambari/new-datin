@@ -152,7 +152,7 @@
                     {% for d in days_range %}
                         {% with cell=item.hari|get_item:d %}
                         <td class="cell-dinas" 
-                            style="background-color: {{ cell.warna }}; 
+                            style="background-color: {{ cell.warna }}; color: {{ cell.teks|default:'#000' }}; 
                                 {% if not cell.is_approved and cell.kode %} border: 1.5px dashed #ff4d4d; opacity: 0.8; {% endif %}" 
                             data-pegawai-id="{{ item.pegawai.id }}" 
                             data-date="{{ year }}-{{ month|stringformat:'02d' }}-{{ d|stringformat:'02d' }}"
@@ -172,7 +172,7 @@
         </table>
 
         <div class="footer-ket">
-            KETERANGAN : PS=07.30-20.00 | MT=19.30-08.00 | PSM=24 Jam | R=Reguler | ST/MT=Surat Tugas siang + MT malam
+            KETERANGAN : {{ keterangan_pola }}
         </div>
 
         <div id="polaModal">
@@ -183,7 +183,8 @@
                 <button onclick="selectPola('MT')" style="background: #B3CED6;">MT</button>
                 <button onclick="selectPola('P')" style="background: #90AB8B; color: white;">Pagi</button>
                 <button onclick="selectPola('S')" style="background: #927B67; color: white;">Siang</button>
-                <button onclick="selectPola('M')" style="background: #ddd;">Malam</button>
+                <button onclick="selectPola('M1')" style="background: #2b4162; color: white;" title="Malam 1 (16.00-23.30)">M1</button>
+                <button onclick="selectPola('M2')" style="background: #385f71; color: white;" title="Malam 2, dini hari (00.30-07.30)">M2</button>
             </div>
             <div class="modal-section-title">Status Lain</div>
             <div class="btn-grid">
@@ -271,6 +272,7 @@
             if (data.status === 'saved' || data.status === 'deleted') {
                 currentCell.innerText = data.pola;
                 currentCell.style.backgroundColor = data.warna;
+                currentCell.style.color = data.warna_teks || '#000';
                 
                 if (data.is_approved) {
                     currentCell.style.border = "1px solid #000"; 
