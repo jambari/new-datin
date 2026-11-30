@@ -3,7 +3,6 @@ import calendar
 from datetime import date, datetime, timedelta
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from .models import Pegawai, JadwalHarian, PolaDinas, RiwayatJadwal, Lapbul
@@ -15,6 +14,7 @@ from django.views.decorators.http import require_POST
 from django.db import transaction
 import json
 from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
 
 
 # ---- Batas jadwal ----------------------------------------------------------
@@ -57,6 +57,16 @@ def keterangan_kolom(n_kolom=KETERANGAN_KOLOM):
     items = keterangan_pola()
     per_kolom = -(-len(items) // n_kolom) if items else 0
     return [items[i * per_kolom:(i + 1) * per_kolom] for i in range(n_kolom)]
+
+
+def is_pengelola_jadwal(user):
+    """Pengelola (settings.JADWAL_PENGELOLA) boleh mengubah jadwal siapa pun."""
+    return user.is_authenticated and user.username.lower() in settings.JADWAL_PENGELOLA
+
+
+def boleh_edit_jadwal(user, pegawai):
+    """Pengelola boleh semua baris; pegawai lain hanya barisnya sendiri."""
+    return is_pengelola_jadwal(user) or (user.is_authenticated and pegawai.user_id == user.id)
 
 
 def jam_kerja_bulan(pegawai, year, month, kecuali_tanggal=None):
@@ -223,13 +233,20 @@ def tabel_jadwal(request):
         'redo_last': redo_last,
         'max_jam_kerja': MAX_JAM_KERJA,
         'keterangan_kolom': keterangan_kolom(),
+        'is_pengelola': is_pengelola_jadwal(request.user),
+        'pegawai_saya_id': Pegawai.objects.filter(user=request.user).values_list('id', flat=True).first(),
+        'max_per_shift': MAX_PER_SHIFT,
+        'shift_group_json': json.dumps(SHIFT_GROUP),
     }
 
     return render(request, 'jadwal/tabel_dinas.html', context)
 
 @require_POST
-@staff_member_required
+@login_required
 def generate_auto_schedule(request):
+    if not _boleh_kelola(request.user):
+        return JsonResponse({'status': 'error', 'message': 'Hanya pengelola jadwal yang bisa generate.'},
+                            status=403)
     try:
         month = int(request.POST.get('month'))
         year = int(request.POST.get('year'))
@@ -434,6 +451,10 @@ def update_jadwal_api(request):
 
             pegawai = Pegawai.objects.get(id=pegawai_id)
             tgl = datetime.strptime(tanggal_str, "%Y-%m-%d").date()
+
+            if not boleh_edit_jadwal(request.user, pegawai):
+                return JsonResponse({'status': 'error',
+                                     'message': 'Anda hanya bisa mengubah jadwal Anda sendiri.'}, status=403)
 
             if kode_pola:
                 pola_cek = PolaDinas.objects.filter(kode=kode_pola).first()
@@ -690,9 +711,8 @@ def jadwal_pdf(request):
 
 
 def _boleh_kelola(user):
-    """Koordinator (atau staff/superuser) boleh generate & restore, sama dengan kotak di halaman."""
-    return user.is_authenticated and (
-        user.is_staff or user.is_superuser or user.groups.filter(name='koordinator').exists())
+    """Generate, Undo, Redo, Restore mengubah jadwal semua orang: hanya pengelola jadwal."""
+    return is_pengelola_jadwal(user)
 
 
 def create_backup(month, year, user, note="Backup Otomatis", is_redo=False, clear_redo=True):
@@ -762,7 +782,7 @@ def _apply_snapshot(backup):
 def restore_jadwal(request, backup_id):
     """Kembalikan jadwal satu bulan ke isi riwayat. Keadaan sekarang disimpan dulu, jadi restore bisa di-undo."""
     if not _boleh_kelola(request.user):
-        return HttpResponseForbidden("Hanya koordinator yang bisa restore jadwal.")
+        return HttpResponseForbidden("Hanya pengelola jadwal yang bisa restore jadwal.")
     backup = get_object_or_404(RiwayatJadwal, id=backup_id, is_redo=False)
     with transaction.atomic():
         create_backup(backup.bulan, backup.tahun, request.user,
@@ -779,7 +799,7 @@ def undo_jadwal(request):
     Riwayat terbaru dipakai lalu dihapus, jadi klik berikutnya mundur satu langkah lagi.
     """
     if not _boleh_kelola(request.user):
-        return HttpResponseForbidden("Hanya koordinator yang bisa undo jadwal.")
+        return HttpResponseForbidden("Hanya pengelola jadwal yang bisa undo jadwal.")
     try:
         month, year = int(request.POST.get('month')), int(request.POST.get('year'))
         date(year, month, 1)
@@ -810,7 +830,7 @@ def redo_jadwal(request):
     Hanya tersedia setelah Undo; perubahan baru apa pun mengosongkan tumpukan Redo.
     """
     if not _boleh_kelola(request.user):
-        return HttpResponseForbidden("Hanya koordinator yang bisa redo jadwal.")
+        return HttpResponseForbidden("Hanya pengelola jadwal yang bisa redo jadwal.")
     try:
         month, year = _bulan_dari_post(request)
     except (TypeError, ValueError):

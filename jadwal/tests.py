@@ -1,9 +1,13 @@
 import datetime
 import json
-from django.test import TestCase, Client
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.contrib.auth.models import User
 from .models import Pegawai, PolaDinas, JadwalHarian, RiwayatJadwal, JadwalHVSampler
+
+
+# Akun tes yang boleh mengubah jadwal semua pegawai (di produksi: rivaldo, jambari).
+PENGELOLA_TES = ['rivaldo', 'jambari', 'koor', 'admin']
 
 
 def make_user(username='testuser', password='pass123'):
@@ -142,7 +146,7 @@ class JadwalViewsTest(TestCase):
             data=json.dumps({'month': 3, 'year': 2024}),
             content_type='application/json',
         )
-        self.assertIn(resp.status_code, [200, 302, 400])
+        self.assertIn(resp.status_code, [200, 302, 400, 403])
 
     def test_update_jadwal_api_post(self):
         pegawai = make_pegawai(make_user('officer'))
@@ -157,7 +161,7 @@ class JadwalViewsTest(TestCase):
             data=json.dumps(payload),
             content_type='application/json',
         )
-        self.assertIn(resp.status_code, [200, 400])
+        self.assertIn(resp.status_code, [200, 400, 403])   # 403: bukan jadwal sendiri
 
     def test_approve_all_jadwal_get(self):
         resp = self.client.get(reverse('approve_all_jadwal'), {'month': 3, 'year': 2024})
@@ -169,6 +173,7 @@ class JadwalViewsTest(TestCase):
         self.assertIn(resp.status_code, [200, 302, 403])
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class JadwalUndoTest(TestCase):
     """Kotak Riwayat / Undo: tiap ubah sel tersimpan, restore mengembalikan dan bisa di-undo."""
 
@@ -266,6 +271,7 @@ class JadwalUndoTest(TestCase):
         self.assertEqual(self.client.get(reverse('undo_jadwal')).status_code, 405)
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class PolaStMtTest(TestCase):
     """Tombol ST/MT: Surat Tugas siang hari + tetap dinas MT malam."""
 
@@ -315,6 +321,7 @@ class PolaStMtTest(TestCase):
                                                      tanggal=datetime.date(2026, 11, 11)).exists())
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class JadwalTelegramTest(TestCase):
     """Ubah pola lewat tombol pola dinas mengabarkan grup Telegram (hanya bila benar-benar berubah)."""
 
@@ -352,6 +359,7 @@ class JadwalTelegramTest(TestCase):
                          'jambari menghapus pola dinas Anas tanggal 28 November (sebelumnya MT)')
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class BatasJadwalTest(TestCase):
     """Maks 185 jam kerja per bulan per orang, maks 3 orang per shift per hari (Reguler bebas)."""
 
@@ -448,6 +456,7 @@ class BatasJadwalTest(TestCase):
             self.assertTrue(all(r['n'] <= 3 for r in per_hari), list(per_hari))
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class PolaMalamM1M2Test(TestCase):
     """Tombol M1/M2 dan baris keterangan yang mengikuti isi admin Pola Dinas."""
 
@@ -488,6 +497,7 @@ class PolaMalamM1M2Test(TestCase):
         self.assertContains(page, 'color: #fff;')
 
 
+@override_settings(JADWAL_PENGELOLA=PENGELOLA_TES)
 class JadwalRedoPdfTest(TestCase):
     """Tombol REDO (ulangi yang di-undo) dan EXPORT PDF."""
 
@@ -572,3 +582,61 @@ class JadwalRedoPdfTest(TestCase):
         self.assertTrue(resp.content.startswith(b'%PDF'))
         self.client.logout()
         self.assertEqual(self.client.get(reverse('jadwal_pdf')).status_code, 302)
+
+
+@override_settings(JADWAL_PENGELOLA=['rivaldo', 'jambari'])
+class IzinEditJadwalTest(TestCase):
+    """Hanya Rivaldo & Jambari yang boleh mengubah jadwal orang lain; selain itu hanya jadwal sendiri."""
+
+    def setUp(self):
+        from django.contrib.auth.models import Group
+        self.pagi = make_pola(kode='P')
+        self.anas = make_pegawai(make_user('anas'), nama='Anas', nip='1')
+        # Superuser + koordinator tetap hanya boleh jadwal sendiri.
+        alif_user = User.objects.create_user('alif', is_staff=True, is_superuser=True)
+        alif_user.groups.add(Group.objects.create(name='koordinator'))
+        self.alif = make_pegawai(alif_user, nama='Alif', nip='2')
+        self.rivaldo = make_pegawai(make_user('rivaldo'), nama='Rivaldo', nip='3')
+
+    def _ubah(self, username, pegawai, kode='P'):
+        self.client.force_login(User.objects.get(username=username))
+        return self.client.post(reverse('api_update_jadwal'), content_type='application/json',
+                                data=json.dumps({'pegawai_id': pegawai.id, 'tanggal': '2026-12-03',
+                                                 'kode_pola': kode}))
+
+    def test_pegawai_only_own_row(self):
+        self.assertEqual(self._ubah('anas', self.anas).json()['status'], 'saved')
+        resp = self._ubah('anas', self.alif)
+        self.assertEqual((resp.status_code, resp.json()['status']), (403, 'error'))
+        self.assertEqual(self._ubah('alif', self.alif).json()['status'], 'saved')
+        self.assertEqual(self._ubah('alif', self.anas, '').status_code, 403)
+        self.assertTrue(JadwalHarian.objects.filter(pegawai=self.anas).exists())   # tidak terhapus
+
+    def test_pengelola_edit_everyone(self):
+        self.assertEqual(self._ubah('rivaldo', self.anas).json()['status'], 'saved')
+        self.assertEqual(self._ubah('rivaldo', self.alif).json()['status'], 'saved')
+        make_user('jambari')
+        self.assertEqual(self._ubah('jambari', self.rivaldo).json()['status'], 'saved')
+
+    def test_undo_generate_only_pengelola(self):
+        self._ubah('anas', self.anas)
+        self.client.force_login(User.objects.get(username='alif'))
+        self.assertEqual(self.client.post(reverse('undo_jadwal'), {'month': 12, 'year': 2026}).status_code, 403)
+        self.assertEqual(self.client.post(reverse('api_generate_jadwal'), {
+            'month': 12, 'year': 2026, 'pola_type': 'PSM', 'start_day': 1,
+            'exceptions_data': '[]'}).status_code, 403)
+        self.client.force_login(User.objects.get(username='rivaldo'))
+        self.client.post(reverse('undo_jadwal'), {'month': 12, 'year': 2026})
+        self.assertFalse(JadwalHarian.objects.filter(pegawai=self.anas).exists())
+
+    def test_page_marks_editable_cells_and_shift_highlight(self):
+        self.client.force_login(User.objects.get(username='anas'))
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 12, 'year': 2026}).content.decode()
+        self.assertEqual(page.count('cell-dinas cell-boleh'), 31)          # baris Anas saja
+        self.assertNotIn('↶ UNDO', page)
+        self.assertIn('Saya dinas sendiri', page)
+        self.assertIn('"PS": "PS"', page)
+        self.client.force_login(User.objects.get(username='rivaldo'))
+        page = self.client.get(reverse('jadwal_dinas'), {'month': 12, 'year': 2026}).content.decode()
+        self.assertEqual(page.count('cell-dinas cell-boleh'), 31 * 3)
+        self.assertIn('↶ UNDO', page)

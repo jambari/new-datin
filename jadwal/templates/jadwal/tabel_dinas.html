@@ -36,7 +36,29 @@
         .td-nama { text-align: left; font-weight: bold; font-size: 10.5px; padding: 0 10px; line-height: 1.2; }
         .td-nip { font-size: 9px; color: #555; display: block; font-weight: normal; margin-top: 2px; }
         .th-weekend { background-color: #ffcccc !important; color: red !important; }
-        .cell-dinas { font-weight: bold; font-size: 9.5px; cursor: pointer; transition: background 0.2s; }
+        .cell-dinas { font-weight: bold; font-size: 9.5px; cursor: default; transition: background 0.2s; }
+        .cell-dinas.cell-boleh { cursor: pointer; }
+
+        /* Isi shift per hari: 1 orang hijau, 2 kuning, 3 (penuh) merah -- bantu cari slot kosong */
+        .shift-1, .shift-2, .shift-3 { animation: neon-kedip 1.2s ease-in-out infinite; position: relative; }
+        .shift-1 { --neon: #39ff14; }
+        .shift-2 { --neon: #ffe600; }
+        .shift-3 { --neon: #ff1744; }
+        @keyframes neon-kedip {
+            0%, 100% { box-shadow: inset 0 0 0 2px var(--neon), 0 0 8px 1px var(--neon); }
+            50%      { box-shadow: inset 0 0 0 2px transparent, 0 0 0 0 transparent; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .shift-1, .shift-2, .shift-3 { animation: none; box-shadow: inset 0 0 0 2px var(--neon), 0 0 6px var(--neon); }
+        }
+        #shiftTip { position: fixed; z-index: 1500; pointer-events: none; display: none;
+                    background: #1e272e; color: #fff; font-size: 11px; font-weight: bold;
+                    padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+                    box-shadow: 0 3px 10px rgba(0,0,0,.3); border-left: 4px solid var(--neon, #fff); }
+        @media print {
+            .shift-1, .shift-2, .shift-3 { animation: none !important; box-shadow: none !important; }
+            #shiftTip { display: none !important; }
+        }
         .cell-spacer { height: 10px; background-color: #f9f9f9 !important; }
 
         /* Keterangan Tepat di Bawah Matriks */
@@ -107,7 +129,7 @@
             </div>
             
             <div style="display: flex; gap: 10px;">
-                {% if request.user|has_group:"koordinator" %}
+                {% if is_pengelola %}
                 {% with last=history_list.0 %}
                 <form method="post" action="{% url 'undo_jadwal' %}" style="margin:0;"
                       onsubmit="return confirm('Batalkan perubahan terakhir?\n\n{{ last.keterangan|escapejs }}');">
@@ -132,6 +154,8 @@
                         ↷ REDO
                     </button>
                 </form>
+                {% endif %}
+                {% if request.user|has_group:"koordinator" %}
                 <a href="{% url 'approve_all_jadwal' %}?month={{ month }}&year={{ year }}" 
                    onclick="return confirm('Setujui semua jadwal pending?')"
                    style="padding: 8px 18px; text-decoration:none; font-weight:bold; background:#27ae60; color:white; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
@@ -165,7 +189,7 @@
                     </td>
                     {% for d in days_range %}
                         {% with cell=item.hari|get_item:d %}
-                        <td class="cell-dinas" 
+                        <td class="cell-dinas{% if is_pengelola or item.pegawai.id == pegawai_saya_id %} cell-boleh{% endif %}" 
                             style="background-color: {{ cell.warna }}; color: {{ cell.teks|default:'#000' }}; 
                                 {% if not cell.is_approved and cell.kode %} border: 1.5px dashed #ff4d4d; opacity: 0.8; {% endif %}" 
                             data-pegawai-id="{{ item.pegawai.id }}" 
@@ -223,6 +247,8 @@
             </div>
         </div>
         
+        <div id="shiftTip"></div>
+
         <div id="notifOverlay" onclick="if (event.target === this) closeNotif()">
             <div id="notifBox">
                 <div class="notif-head" id="notifTitle"></div>
@@ -231,7 +257,7 @@
             </div>
         </div>
 
-        {% if request.user|has_group:"koordinator" %}
+        {% if is_pengelola %}
         <div class="generator-section no-print" style="margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 20px;">
             {% include "jadwal/partial_generator.html" %} 
         </div>
@@ -250,10 +276,57 @@
         if (dateObj.getDay() === 0 || dateObj.getDay() === 6) th.classList.add('th-weekend');
     });
 
-    // Event Klik Sel
+    // Sorotan neon: banyak orang pada kelompok shift yang sama di tanggal itu
+    const SHIFT_GROUP = {{ shift_group_json|safe }};
+    const MAX_PER_SHIFT = {{ max_per_shift }};
+    const TEKS_SHIFT = {1: 'Saya dinas sendiri', 2: 'Kami dinas berdua', 3: 'Shift penuh (3 orang)'};
+
+    function tandaiShift() {
+        const hitung = {};
+        const sel = document.querySelectorAll('.cell-dinas');
+        sel.forEach(c => {
+            const g = SHIFT_GROUP[c.innerText.trim()];
+            if (g) { const k = c.dataset.date + '|' + g; hitung[k] = (hitung[k] || 0) + 1; }
+        });
+        sel.forEach(c => {
+            c.classList.remove('shift-1', 'shift-2', 'shift-3');
+            delete c.dataset.shiftTip;
+            const g = SHIFT_GROUP[c.innerText.trim()];
+            if (!g) return;
+            const n = Math.min(hitung[c.dataset.date + '|' + g], MAX_PER_SHIFT);
+            c.classList.add('shift-' + n);
+            c.dataset.shiftTip = TEKS_SHIFT[n] + ' · ' + g;
+        });
+    }
+    tandaiShift();
+
+    const tip = document.getElementById('shiftTip');
+    const tabel = document.getElementById('table-jadwal');
+    tabel.addEventListener('mouseover', e => {
+        const c = e.target.closest('.cell-dinas');
+        if (!c || !c.dataset.shiftTip) { tip.style.display = 'none'; return; }
+        tip.innerText = c.dataset.shiftTip;
+        tip.style.setProperty('--neon', getComputedStyle(c).getPropertyValue('--neon'));
+        tip.style.display = 'block';
+        const r = c.getBoundingClientRect();
+        let x = r.left + r.width / 2 - tip.offsetWidth / 2;
+        x = Math.max(4, Math.min(x, window.innerWidth - tip.offsetWidth - 4));
+        let y = r.top - tip.offsetHeight - 6;
+        if (y < 4) y = r.bottom + 6;
+        tip.style.left = x + 'px';
+        tip.style.top = y + 'px';
+    });
+    tabel.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    window.addEventListener('scroll', () => { tip.style.display = 'none'; }, true);
+
+    // Event Klik Sel: pengelola semua baris, pegawai lain hanya barisnya sendiri
     document.querySelectorAll('.cell-dinas').forEach(cell => {
         cell.onclick = function(e) {
-            {% if request.user|has_group:"koordinator" or request.user|has_group:"operasional" %}
+            if (!this.classList.contains('cell-boleh')) {
+                showNotif('error', '⛔ Tidak bisa diubah', 'Anda hanya bisa mengubah jadwal Anda sendiri.');
+                return;
+            }
+            {
                 currentCell = this;
                 currentPegawaiId = this.getAttribute('data-pegawai-id');
                 currentDate = this.getAttribute('data-date');
@@ -264,7 +337,7 @@
                 if (leftPos + 330 > window.innerWidth) leftPos = window.innerWidth - 340;
                 modal.style.left = leftPos + 'px';
                 modal.style.top = e.pageY + 'px';
-            {% endif %}
+            }
         };
     });
 
@@ -307,6 +380,7 @@
                 totalEl.innerText = data.new_total_jam;
                 totalEl.style.color = data.new_total_jam > {{ max_jam_kerja|floatformat:0 }} ? '#d00' : '';
                 document.getElementById(`uang-makan-${currentPegawaiId}`).innerText = data.new_uang_makan;
+                tandaiShift();
                 closeModal();
                 if (data.peringatan) showNotif('warn', '⚠ Mendekati batas jam kerja', data.peringatan);
             } else if (data.status === 'error') {
