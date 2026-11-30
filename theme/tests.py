@@ -268,3 +268,29 @@ class GempaPublicRangeAlertTest(TestCase):
         self.assertFalse(page.context['melebihi_batas'])
         page = self.client.get(reverse('gempa_public'), {'start': '2026-10-19', 'end': '2026-11-19'})
         self.assertTrue(page.context['melebihi_batas'])
+
+
+class LandingNewsIslandTest(TestCase):
+    """Berita Terbaru tampil sebagai 'dynamic island' di atas tengah, dengan thumbnail sampul."""
+
+    def test_island_with_thumbnail_and_fallback(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+        import tempfile
+        from berita.models import Berita
+        with tempfile.TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            gif = (b'GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04'
+                   b'\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;')
+            Berita.objects.create(title='Tanpa sampul', content='x', status='published',
+                                  published_at=timezone.now() - datetime.timedelta(days=1))
+            b = Berita.objects.create(title='Dengan sampul', content='x', status='published',
+                                      cover=SimpleUploadedFile('c.gif', gif, content_type='image/gif'))
+            page = self.client.get(reverse('landing'))
+        self.assertContains(page, 'id="news-island"')
+        self.assertNotContains(page, 'id="berita-panel"')
+        self.assertContains(page, f'data-cover="{b.cover.url}"')
+        self.assertContains(page, '<span class="ni-title" id="ni-title" style="display:block;">Dengan sampul</span>')
+        self.assertContains(page, 'data-title="Tanpa sampul" data-cover=""')
+
+    def test_no_island_without_news(self):
+        self.assertNotContains(self.client.get(reverse('landing')), 'id="news-island"')

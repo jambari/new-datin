@@ -107,8 +107,7 @@
 
   /* Shared card style for left panels */
   #info-panel,
-  #shakemap-panel,
-  #berita-panel {
+  #shakemap-panel {
     background: rgba(10, 20, 40, 0.88);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255,255,255,0.1);
@@ -121,8 +120,7 @@
     width: 210px;
   }
   #info-panel h4,
-  #shakemap-panel h4,
-  #berita-panel h4 {
+  #shakemap-panel h4 {
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -130,31 +128,62 @@
     color: #fbbf24;
     margin-bottom: 0.5rem;
   }
-  /* Berita panel */
-  #berita-panel .bp-item {
-    display: block;
-    padding: 0.35rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    text-decoration: none;
+
+  /* ── Berita "dynamic island" (atas tengah) ───────────────── */
+  #news-island {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    z-index: 950; width: min(380px, calc(100vw - 24px));
+    background: #000; color: #f1f5f9; border-radius: 22px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+    overflow: hidden;
+    transition: width 0.45s cubic-bezier(.2,.9,.25,1.15), border-radius 0.45s ease, box-shadow 0.3s;
   }
-  #berita-panel .bp-item:last-of-type { border-bottom: none; }
-  #berita-panel .bp-title {
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: #f1f5f9;
-    line-height: 1.3;
+  #news-island.open { width: min(480px, calc(100vw - 24px)); border-radius: 28px;
+                      box-shadow: 0 14px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .ni-pill {
+    display: flex; align-items: center; gap: 10px; width: 100%; height: 44px;
+    padding: 0 8px 0 6px; background: none; border: 0; color: inherit; cursor: pointer;
+    font: inherit; text-align: left;
   }
-  #berita-panel .bp-meta { font-size: 0.55rem; color: #64748b; margin-top: 1px; }
-  #berita-panel .bp-item:hover .bp-title { color: #fbbf24; }
-  #berita-panel .bp-all {
-    display: block;
-    margin-top: 0.45rem;
-    font-size: 0.6rem;
-    font-weight: 700;
-    color: #60a5fa;
-    text-decoration: none;
+  .ni-thumb {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+    background: #1e293b; display: grid; place-items: center; font-size: 15px;
   }
-  #berita-panel .bp-all:hover { text-decoration: underline; }
+  .ni-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ni-text { flex: 1; min-width: 0; line-height: 1.15; }
+  .ni-label { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fbbf24; }
+  .ni-title { font-size: 0.72rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+              transition: opacity 0.35s ease, transform 0.35s ease; }
+  .ni-title.swap { opacity: 0; transform: translateY(6px); }
+  .ni-dots { display: flex; gap: 4px; flex: 0 0 auto; padding-right: 6px; }
+  .ni-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
+  .ni-dots i.on { background: #fbbf24; transform: scale(1.25); }
+  #news-island.open .ni-dots, #news-island.open .ni-pill .ni-thumb,
+  #news-island.open .ni-title { display: none !important; }
+  #news-island.open .ni-pill { height: 34px; padding-left: 16px; }
+  .ni-body { max-height: 0; opacity: 0; transition: max-height 0.45s ease, opacity 0.3s ease; }
+  #news-island.open .ni-body { max-height: 360px; opacity: 1; }
+  .ni-list { padding: 0 10px 4px; }
+  .ni-item { display: flex; gap: 10px; align-items: center; padding: 8px 4px; text-decoration: none; color: inherit;
+             border-top: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
+  .ni-item:hover { background: rgba(255,255,255,0.06); }
+  .ni-item .ni-thumb { width: 54px; height: 54px; border-radius: 12px; font-size: 22px; }
+  .ni-item-title { font-size: 0.72rem; font-weight: 600; line-height: 1.3; color: #f1f5f9;
+                   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ni-item:hover .ni-item-title { color: #fbbf24; }
+  .ni-item-meta { font-size: 0.58rem; color: #94a3b8; margin-top: 2px; }
+  .ni-all { display: block; text-align: center; padding: 8px 0 12px; font-size: 0.62rem; font-weight: 700;
+            color: #60a5fa; text-decoration: none; letter-spacing: 0.04em; }
+  .ni-all:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    #news-island, .ni-title, .ni-body { transition: none; }
+  }
+  @media print { #news-island { display: none; } }
+  @media (max-width: 768px) {
+    /* Layar sempit: island di atas, panel kiri turun di bawahnya. */
+    #left-panels { top: 122px; max-height: calc(100vh - 168px); }
+  }
+
   .stat-row {
     display: flex;
     justify-content: space-between;
@@ -445,22 +474,42 @@
 <!-- ── Earthquake Map ──────────────────────────────────────────────────── -->
 <div id="map"></div>
 
+<!-- ── Berita Terbaru: "dynamic island" di atas tengah peta ─────────────── -->
+{% if latest_berita %}
+<div id="news-island" aria-label="Berita terbaru">
+  <button type="button" class="ni-pill" aria-expanded="false" aria-controls="ni-body">
+    <span class="ni-thumb" id="ni-thumb">
+      {% with b=latest_berita.0 %}{% if b.cover %}<img src="{{ b.cover.url }}" alt="">{% else %}📰{% endif %}{% endwith %}
+    </span>
+    <span class="ni-text">
+      <span class="ni-label">Berita Terbaru</span>
+      <span class="ni-title" id="ni-title" style="display:block;">{{ latest_berita.0.title }}</span>
+    </span>
+    {% if latest_berita|length > 1 %}
+    <span class="ni-dots" aria-hidden="true">{% for b in latest_berita %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</span>
+    {% endif %}
+  </button>
+  <div class="ni-body" id="ni-body">
+    <div class="ni-list">
+      {% for b in latest_berita %}
+      <a class="ni-item" href="{{ b.get_absolute_url }}"
+         data-title="{{ b.title }}" data-cover="{% if b.cover %}{{ b.cover.url }}{% endif %}">
+        <span class="ni-thumb">{% if b.cover %}<img src="{{ b.cover.url }}" alt="" loading="lazy">{% else %}📰{% endif %}</span>
+        <span style="min-width:0;">
+          <span class="ni-item-title">{{ b.title }}</span>
+          <span class="ni-item-meta" style="display:block;">{{ b.published_at|date:"d M Y" }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    <a class="ni-all" href="{% url 'berita:list' %}">Semua berita &rarr;</a>
+  </div>
+</div>
+{% endif %}
+
 <!-- ── Left panels stack ────────────────────────────────────────────────── -->
 <div id="left-panels">
 
-  {% if latest_berita %}
-  <!-- Berita Panel -->
-  <div id="berita-panel">
-    <h4>Berita Terbaru</h4>
-    {% for b in latest_berita %}
-      <a class="bp-item" href="{{ b.get_absolute_url }}">
-        <div class="bp-title">{{ b.title }}</div>
-        <div class="bp-meta">{{ b.published_at|date:"d M Y" }}</div>
-      </a>
-    {% endfor %}
-    <a class="bp-all" href="{% url 'berita:list' %}">Semua berita &rarr;</a>
-  </div>
-  {% endif %}
 
   <!-- Shakemap Panel -->
   {% if latest_shakemap and latest_shakemap.shakemap_image %}
@@ -976,6 +1025,60 @@
 
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+/* Berita "dynamic island": judul bergantian tiap 6 detik; hover/klik membuka daftar. */
+(function () {
+  var island = document.getElementById('news-island');
+  if (!island) return;
+  var pill = island.querySelector('.ni-pill');
+  var titleEl = document.getElementById('ni-title');
+  var thumbEl = document.getElementById('ni-thumb');
+  var dots = island.querySelectorAll('.ni-dots i');
+  var items = Array.prototype.map.call(island.querySelectorAll('.ni-item'), function (a) {
+    return { title: a.dataset.title, cover: a.dataset.cover };
+  });
+  var hoverable = window.matchMedia('(hover: hover)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idx = 0, timer = null;
+
+  function setOpen(open) {
+    island.classList.toggle('open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function show(i) {
+    idx = i;
+    var it = items[i];
+    titleEl.classList.add('swap');
+    setTimeout(function () {
+      titleEl.textContent = it.title;
+      thumbEl.innerHTML = '';
+      if (it.cover) { var img = new Image(); img.src = it.cover; img.alt = ''; thumbEl.appendChild(img); }
+      else { thumbEl.textContent = '📰'; }
+      titleEl.classList.remove('swap');
+    }, reduce ? 0 : 350);
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+  }
+  function start() { if (items.length > 1 && !reduce && !timer) timer = setInterval(function () { show((idx + 1) % items.length); }, 6000); }
+  function stop() { clearInterval(timer); timer = null; }
+
+  if (hoverable) {
+    island.addEventListener('mouseenter', function () { stop(); setOpen(true); });
+    island.addEventListener('mouseleave', function () { setOpen(false); start(); });
+  }
+  pill.addEventListener('click', function () {
+    var open = !island.classList.contains('open');
+    setOpen(open); open ? stop() : start();
+  });
+  document.addEventListener('click', function (ev) {
+    if (!island.contains(ev.target) && island.classList.contains('open')) { setOpen(false); start(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && island.classList.contains('open')) { setOpen(false); start(); pill.focus(); }
+  });
+  start();
 })();
 </script>
 {% endblock %}
