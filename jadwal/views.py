@@ -18,7 +18,7 @@ from django.views.decorators.csrf import csrf_exempt
 
 
 # ---- Batas jadwal ----------------------------------------------------------
-MAX_JAM_KERJA = 180.0     # jam kerja maksimal per pegawai per bulan
+MAX_JAM_KERJA = 185.0     # jam kerja maksimal per pegawai per bulan
 PERINGATAN_SISA_JAM = 12.5   # peringatan bila sisa jam < satu shift PS/MT
 MAX_PER_SHIFT = 3         # pegawai maksimal per pola shift per hari (Reguler tidak dibatasi)
 # Pola shift dan kelompok hitungnya. ST/MT ikut MT karena orangnya dinas malam.

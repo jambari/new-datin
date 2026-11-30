@@ -353,7 +353,7 @@ class JadwalTelegramTest(TestCase):
 
 
 class BatasJadwalTest(TestCase):
-    """Maks 180 jam kerja per bulan per orang, maks 3 orang per shift per hari (Reguler bebas)."""
+    """Maks 185 jam kerja per bulan per orang, maks 3 orang per shift per hari (Reguler bebas)."""
 
     def setUp(self):
         self.client.force_login(make_user('koor'))
@@ -368,16 +368,17 @@ class BatasJadwalTest(TestCase):
                                 data=json.dumps({'pegawai_id': pegawai.id, 'tanggal': tgl,
                                                  'kode_pola': kode})).json()
 
-    def test_jam_kerja_over_180_rejected(self):
+    def test_jam_kerja_over_185_rejected(self):
         a = self.staf[0]
         for d in range(1, 7):                                  # 6 x 24,5 = 147 jam
             JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, d), pola=self.psm)
         self.assertEqual(self._ubah(a, '2026-11-19', 'PS')['status'], 'saved')     # 159,5
         self.assertEqual(self._ubah(a, '2026-11-20', 'PS')['status'], 'saved')     # 172
-        resp = self._ubah(a, '2026-11-21', 'PS')                                   # 184,5
+        self.assertEqual(self._ubah(a, '2026-11-21', 'PS')['status'], 'saved')     # 184,5
+        resp = self._ubah(a, '2026-11-22', 'PS')                                   # 197
         self.assertEqual(resp['status'], 'error')
-        self.assertIn('180', resp['message'])
-        self.assertFalse(JadwalHarian.objects.filter(pegawai=a, tanggal=datetime.date(2026, 11, 21)).exists())
+        self.assertIn('185', resp['message'])
+        self.assertFalse(JadwalHarian.objects.filter(pegawai=a, tanggal=datetime.date(2026, 11, 22)).exists())
         # Mengganti pola di tanggal yang sudah terisi tidak menghitung pola lamanya dua kali.
         self.assertEqual(self._ubah(a, '2026-11-20', 'MT')['status'], 'saved')
 
@@ -387,11 +388,11 @@ class BatasJadwalTest(TestCase):
             JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, d), pola=self.psm)
         resp = self._ubah(a, '2026-11-19', 'PS')               # 159,5: sisa 20,5, belum diperingatkan
         self.assertEqual((resp['status'], resp['peringatan']), ('saved', ''))
-        resp = self._ubah(a, '2026-11-20', 'PS')               # 172: sisa 8
+        resp = self._ubah(a, '2026-11-20', 'PS')               # 172: sisa 13, belum diperingatkan
+        self.assertEqual((resp['status'], resp['peringatan']), ('saved', ''))
+        resp = self._ubah(a, '2026-11-21', 'R')                # 179,5: sisa 5,5
         self.assertEqual(resp['status'], 'saved')
-        self.assertIn('tinggal 8 jam', resp['peringatan'])
-        resp = self._ubah(a, '2026-11-21', 'R')                # 179,5
-        self.assertIn('tinggal 0.5 jam', resp['peringatan'])
+        self.assertIn('tinggal 5.5 jam', resp['peringatan'])
         JadwalHarian.objects.filter(pegawai=a, tanggal=datetime.date(2026, 11, 21)).delete()
         JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, 7), pola=self.r)  # 179,5
         self._ubah(a, '2026-11-21', '')                        # hapus: tidak ada peringatan
@@ -404,9 +405,9 @@ class BatasJadwalTest(TestCase):
             JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, d), pola=self.psm)
         for d in (10, 12, 14, 16):                             # + 50 = 172,5
             JadwalHarian.objects.create(pegawai=a, tanggal=datetime.date(2026, 11, d), pola=self.ps)
-        resp = self._ubah(a, '2026-11-20', 'R')                # 180 tepat
+        resp = self._ubah(a, '2026-11-20', 'PS')               # 185 tepat
         self.assertEqual(resp['status'], 'saved')
-        self.assertIn('sudah mencapai batas 180', resp['peringatan'])
+        self.assertIn('sudah mencapai batas 185', resp['peringatan'])
 
     def test_max_three_per_shift(self):
         for p in self.staf[:3]:
@@ -441,7 +442,7 @@ class BatasJadwalTest(TestCase):
             self.assertEqual(resp['status'], 'success', resp)
             for p in self.staf:
                 jam = sum(j.pola.durasi for j in JadwalHarian.objects.filter(pegawai=p).select_related('pola'))
-                self.assertLessEqual(jam, 180)
+                self.assertLessEqual(jam, 185)
             per_hari = (JadwalHarian.objects.exclude(pola__kode='R')
                         .values('tanggal', 'pola__kode').annotate(n=Count('id')))
             self.assertTrue(all(r['n'] <= 3 for r in per_hari), list(per_hari))
