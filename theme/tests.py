@@ -200,3 +200,48 @@ class SeoTest(TestCase):
         for path in ('/peta-isoseismal/', '/peta-isoseismal-skenario/', '/berita/', f'/shakemap/{fe.pk}/'):
             self.assertIn(path + '</loc>', body)
         self.assertEqual(self.client.get(f'/shakemap/{fe.pk}/').status_code, 200)
+
+
+class GempaPublicCsvTest(TestCase):
+    """Tombol Export CSV di /gempa/ mengunduh gempa pada rentang tanggal yang sama dengan tabel."""
+
+    def setUp(self):
+        import datetime as dt
+        from qc_review.models import Event
+        utc = dt.timezone.utc
+        self.today = timezone.now().date()
+        hari = lambda n: dt.datetime.combine(self.today - dt.timedelta(days=n), dt.time(15, 30), tzinfo=utc)
+        Event.objects.create(public_id='bmg_baru', origin_time=hari(1), latitude=-2.5, longitude=140.7,
+                             depth_km=10, magnitude=4.23, magnitude_type='M', region='Jayapura, "Papua"')
+        Event.objects.create(public_id='bmg_lama', origin_time=hari(10), latitude=-3.1, longitude=139.0,
+                             depth_km=35.0, magnitude=None, region=None)
+
+    def _csv(self, **params):
+        import csv, io
+        resp = self.client.get(reverse('gempa_public_csv'), params)
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp['Content-Type'].startswith('text/csv'))
+        teks = resp.content.decode('utf-8-sig')
+        return resp, list(csv.reader(io.StringIO(teks)))
+
+    def test_default_range_all_events(self):
+        resp, rows = self._csv()
+        self.assertEqual(rows[0][:3], ['event_id', 'waktu_utc', 'waktu_wit'])
+        self.assertEqual([r[0] for r in rows[1:]], ['bmg_baru', 'bmg_lama'])
+        baru = rows[1]
+        self.assertTrue(baru[1].endswith('15:30:00'))
+        self.assertTrue(baru[2].endswith('00:30:00'))          # UTC+9
+        self.assertEqual((baru[6], baru[8]), ('4.2', 'Jayapura, "Papua"'))
+        self.assertEqual(rows[2][6], '')                         # magnitudo kosong
+
+    def test_follows_query_dates(self):
+        import datetime as dt
+        d = (self.today - dt.timedelta(days=2)).isoformat()
+        resp, rows = self._csv(start=d, end=self.today.isoformat())
+        self.assertEqual([r[0] for r in rows[1:]], ['bmg_baru'])
+        self.assertIn(f'gempa-{d.replace("-", "")}-', resp['Content-Disposition'])
+
+    def test_button_on_page_keeps_dates(self):
+        page = self.client.get(reverse('gempa_public'), {'start': '2026-11-01', 'end': '2026-11-20'})
+        self.assertContains(page, reverse('gempa_public_csv') + '?start=2026-11-01&amp;end=2026-11-20')
+        self.assertContains(page, 'Export CSV')

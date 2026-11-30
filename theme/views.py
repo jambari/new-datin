@@ -542,13 +542,8 @@ def public_skala_mmi(request):
     return render(request, 'public_skala_mmi.html', {})
 
 
-def gempa_public(request):
-    import json
-    from gempa.faults import sumber_terdekat_baris
-    from qc_review.models import Event as QCEvent
-    from repository.models import FeltEarthquake
-    from django.core.paginator import Paginator
-
+def _gempa_public_range(request):
+    """Rentang tanggal ?start=&end= halaman daftar gempa: paling lama 30 hari, tidak melewati hari ini."""
     today = timezone.now().date()
     end_str   = request.GET.get('end')
     start_str = request.GET.get('start')
@@ -565,11 +560,54 @@ def gempa_public(request):
         start_date = end_date - datetime.timedelta(days=30)
     if start_date > end_date:
         start_date = end_date - datetime.timedelta(days=30)
+    return start_date, end_date
 
-    qs = QCEvent.objects.filter(
+
+def _gempa_public_qs(start_date, end_date):
+    from qc_review.models import Event as QCEvent
+    return QCEvent.objects.filter(
         origin_time__date__gte=start_date,
         origin_time__date__lte=end_date,
     ).order_by('-origin_time')
+
+
+def gempa_public_csv(request):
+    """Tombol "Export CSV" di /gempa/: semua gempa pada rentang tanggal yang sedang ditampilkan."""
+    import csv
+    from django.http import HttpResponse
+
+    start_date, end_date = _gempa_public_range(request)
+    wit = zoneinfo.ZoneInfo('Asia/Jayapura')
+    resp = HttpResponse(content_type='text/csv; charset=utf-8')
+    resp['Content-Disposition'] = (f'attachment; filename="gempa-{start_date:%Y%m%d}-{end_date:%Y%m%d}.csv"')
+    resp.write('\ufeff')                                  # BOM: Excel membaca UTF-8 dengan benar
+    w = csv.writer(resp)
+    w.writerow(['event_id', 'waktu_utc', 'waktu_wit', 'lintang', 'bujur', 'kedalaman_km',
+                'magnitudo', 'tipe_magnitudo', 'lokasi'])
+    for e in _gempa_public_qs(start_date, end_date).only(
+            'public_id', 'origin_time', 'latitude', 'longitude', 'depth_km',
+            'magnitude', 'magnitude_type', 'region').iterator():
+        w.writerow([
+            e.public_id,
+            e.origin_time.astimezone(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S'),
+            e.origin_time.astimezone(wit).strftime('%Y-%m-%d %H:%M:%S'),
+            f'{e.latitude:.4f}', f'{e.longitude:.4f}',
+            f'{e.depth_km:.1f}' if e.depth_km is not None else '',
+            f'{e.magnitude:.1f}' if e.magnitude is not None else '',
+            e.magnitude_type or '',
+            e.region or '',
+        ])
+    return resp
+
+
+def gempa_public(request):
+    import json
+    from gempa.faults import sumber_terdekat_baris
+    from repository.models import FeltEarthquake
+    from django.core.paginator import Paginator
+
+    start_date, end_date = _gempa_public_range(request)
+    qs = _gempa_public_qs(start_date, end_date)
     paginator = Paginator(qs, 20)
     page_obj = paginator.get_page(request.GET.get('page', 1))
 

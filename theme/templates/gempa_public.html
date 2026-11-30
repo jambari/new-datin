@@ -104,6 +104,8 @@
   .filter-bar input[type="date"]:focus { outline: none; border-color: var(--blue); background: #fff; }
   .btn-filter { padding: 0.4rem 1rem; background: var(--blue); color: #fff; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
   .btn-filter:hover { background: #1e40af; }
+  .btn-csv { background: #15803d; text-decoration: none; display: inline-block; }
+  .btn-csv:hover { background: #166534; }
   .filter-note { font-size: 0.68rem; color: var(--muted); align-self: flex-end; }
 
   /* ── Footer ── */
@@ -138,6 +140,8 @@
         <input type="date" id="inp-end" name="end" value="{{ end_date|date:'Y-m-d' }}" max="{% now 'Y-m-d' %}">
       </div>
       <button type="submit" class="btn-filter">Tampilkan</button>
+      <a class="btn-filter btn-csv" href="{% url 'gempa_public_csv' %}?start={{ start_date|date:'Y-m-d' }}&amp;end={{ end_date|date:'Y-m-d' }}"
+         title="Unduh semua gempa {{ start_date|date:'d M Y' }} — {{ end_date|date:'d M Y' }} ({{ page_obj.paginator.count }} event)">⬇ Export CSV</a>
       <span class="filter-note">Maksimal 31 hari</span>
     </div>
   </form>

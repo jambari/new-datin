@@ -8,6 +8,7 @@ urlpatterns = [
     path('accounts/otp-verify/', views.otp_verify, name='otp_verify'),
     path('', views.landing, name='landing'),
     path('gempa/', views.gempa_public, name='gempa_public'),
+    path('gempa/export.csv', views.gempa_public_csv, name='gempa_public_csv'),   # sebelum gempa/<public_id>/
     path('gempa/<str:public_id>/', views.public_gempa_detail, name='public_gempa_detail'),
     path('gempa-publik/<str:public_id>/', views.public_gempa_peta, name='public_gempa_peta'),
     path('gempa-merusak/', views.public_gempa_merusak, name='public_gempa_merusak'),
