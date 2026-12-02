@@ -160,8 +160,8 @@ class LightningGridKotaJayapuraTest(TestCase):
         self.assertEqual(kj['total'], {'cells': 2, 'cg_plus': 4, 'cg_minus': 5, 'total': 9})
         self.assertEqual(kj['rows'][0], {'name': 'Jayapura Utara', 'cells': 1, 'cg_plus': 3, 'cg_minus': 4, 'total': 7})
         self.assertEqual(len(kj['rows']), 5)
-        self.assertContains(r, 'Potong ke batas Kota Jayapura')
-        self.assertContains(r, 'kota_jayapura.geojson')
+        self.assertContains(r, 'Sambaran petir di Kota Jayapura per kecamatan')   # kini di tab layout
+        self.assertContains(r, 'Jayapura Utara')
 
     def test_layout_png(self):
         from unittest import mock
@@ -180,5 +180,8 @@ class LightningGridKotaJayapuraTest(TestCase):
         self.assertEqual(self.client.get('/lightning/grid/layout/').status_code, 400)
         page = self.client.get('/lightning/grid/', {'year': 2026, 'month': 6})
         self.assertContains(page, 'Layout Peta Kota Jayapura')
+        self.assertContains(page, 'Matriks Total Kerapatan')
+        self.assertNotContains(page, "switchTab('map-tab')")          # tab peta Leaflet dihapus
+        self.assertNotContains(page, 'leaflet.js')
         self.assertContains(page, 'data-src="/lightning/grid/layout/?year=2026&month=6"')
         self.assertContains(page, '/lightning/grid/layout/?year=2026&month=6&download=1')

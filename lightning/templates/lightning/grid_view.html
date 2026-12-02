@@ -79,15 +79,6 @@ body { margin:0; font-family:system-ui,sans-serif; }
 }
 .grid-table td:hover .tip { visibility:visible; }
 
-/* ── Map ── */
-#heatMap { width:100%; max-width:820px; aspect-ratio:1 / 1; height:auto; margin:0 auto; border-radius:6px; }
-.legend {
-  background:#fff; padding:10px 14px; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,.2);
-  font-size:12px; line-height:1.8;
-}
-.legend i { display:inline-block; width:16px; height:16px; border-radius:2px; margin-right:6px; vertical-align:middle; }
-.legend-title { font-weight:600; margin-bottom:4px; font-size:13px; }
-
 /* ── Sidebar Toggle ── */
 #sidebar { transition:margin-left .3s ease-in-out; }
 #sidebar.collapsed { margin-left:-256px; }
@@ -128,7 +119,6 @@ body { margin:0; font-family:system-ui,sans-serif; }
         <div class="card">
           <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('matrix')">📊 Matriks Total Kerapatan</button>
-            <button class="tab-btn" onclick="switchTab('map-tab')">🗺️ Peta Kerapatan Sambaran Petir {{ selected_month_name }} {{ selected_year }}</button>
             <button class="tab-btn" onclick="switchTab('layout')">🖼️ Layout Peta Kota Jayapura</button>
           </div>
 
@@ -174,26 +164,20 @@ body { margin:0; font-family:system-ui,sans-serif; }
             </div>
           </div>
 
-          {# ── TAB 2: MAP ── #}
-          <div id="tab-map-tab" class="tab-content">
+          {# ── TAB 2: LAYOUT PETA ── #}
+          <div id="tab-layout" class="tab-content">
             <div class="card-header">
-              <span class="font-bold text-gray-700">🗺️ Peta Kerapatan Sambaran Petir {{ selected_month_name }} {{ selected_year }}</span>
-              <div class="toolbar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-                <span class="text-gray-400 text-sm">{{ cells|length }} sel</span>
-                <label style="font-size:12px;color:#4b5563;display:flex;align-items:center;gap:6px;cursor:pointer">
-                  <input type="checkbox" id="clipToggle" checked onchange="renderOverlay()">
-                  <span>Potong ke batas Kota Jayapura</span>
-                </label>
-                <label style="font-size:12px;color:#4b5563;display:flex;align-items:center;gap:6px">
-                  <span>Opacity:</span>
-                  <input type="range" id="opacitySlider" min="10" max="100" value="80" style="width:80px;cursor:pointer" oninput="setOpacity(this.value/100)">
-                  <span id="opacityLabel" style="font-weight:600;min-width:28px">80%</span>
-                </label>
+              <span class="font-bold text-gray-700">🖼️ Layout Peta Kerapatan Sambaran Petir Kota Jayapura — {{ selected_month_name }} {{ selected_year }}</span>
+              <div class="toolbar">
+                <a href="{% url 'lightning:lightning-grid-layout' %}?year={{ selected_year }}&month={{ selected_month }}&download=1" class="btn btn-gray btn-sm">⬇ Unduh PNG</a>
               </div>
             </div>
             <div class="card-body">
               {% if cells %}
-              <div id="heatMap"></div>
+              <div id="layoutLoading" class="p-8 text-center text-gray-400">Membuat layout peta…</div>
+              <img id="layoutImg" alt="Layout peta kerapatan sambaran petir Kota Jayapura {{ selected_month_name }} {{ selected_year }}"
+                   data-src="{% url 'lightning:lightning-grid-layout' %}?year={{ selected_year }}&month={{ selected_month }}"
+                   style="display:none;width:100%;max-width:1300px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:6px">
               {% if kota_jayapura %}
               <div style="margin-top:16px">
                 <div class="font-bold text-gray-700" style="font-size:14px;margin-bottom:6px">Sambaran petir di Kota Jayapura per kecamatan — {{ selected_month_name }} {{ selected_year }}</div>
@@ -212,26 +196,6 @@ body { margin:0; font-family:system-ui,sans-serif; }
               {% endif %}
             </div>
           </div>
-
-          {# ── TAB 3: LAYOUT PETA ── #}
-          <div id="tab-layout" class="tab-content">
-            <div class="card-header">
-              <span class="font-bold text-gray-700">🖼️ Layout Peta Kerapatan Sambaran Petir Kota Jayapura — {{ selected_month_name }} {{ selected_year }}</span>
-              <div class="toolbar">
-                <a href="{% url 'lightning:lightning-grid-layout' %}?year={{ selected_year }}&month={{ selected_month }}&download=1" class="btn btn-gray btn-sm">⬇ Unduh PNG</a>
-              </div>
-            </div>
-            <div class="card-body">
-              {% if cells %}
-              <div id="layoutLoading" class="p-8 text-center text-gray-400">Membuat layout peta…</div>
-              <img id="layoutImg" alt="Layout peta kerapatan sambaran petir Kota Jayapura {{ selected_month_name }} {{ selected_year }}"
-                   data-src="{% url 'lightning:lightning-grid-layout' %}?year={{ selected_year }}&month={{ selected_month }}"
-                   style="display:none;width:100%;max-width:1300px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:6px">
-              {% else %}
-              <div class="p-8 text-center text-gray-400">Belum ada data.</div>
-              {% endif %}
-            </div>
-          </div>
         </div>
 
         {% if api_data_url %}
@@ -244,9 +208,6 @@ body { margin:0; font-family:system-ui,sans-serif; }
   </div>
 </div>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
 // ── Tab switching ──
 function switchTab(name) {
@@ -254,7 +215,6 @@ function switchTab(name) {
   document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
   event.target.classList.add('active');
   document.getElementById('tab-' + name).classList.add('active');
-  if (name === 'map-tab') setTimeout(initMap, 100);
   if (name === 'layout') loadLayout();
 }
 
@@ -278,12 +238,6 @@ function loadLayout() {
   }
 })();
 
-// ── Opacity slider ──
-function setOpacity(val){
-  document.getElementById('opacityLabel').textContent = Math.round(val*100)+'%';
-  if (overlay) overlay.setOpacity(val);
-}
-
 // ── Form submit ──
 document.getElementById('gridForm').addEventListener('submit', function(e) {
   e.preventDefault();
@@ -306,134 +260,5 @@ function downloadCSV() {
   a.click();
 }
 
-// ── Map ──
-var map = null, overlay = null, boundary = null, boundaryData = null, baseCanvas = null;
-var GRID = 0.01, lat0 = -3.01, lon0 = 140.21, ROWS = 100, COLS = 100;
-var BOUNDS = [[-3.015, 140.205], [-2.015, 141.205]];   // [selatan-barat], [utara-timur]
-var BOUNDARY_URL = "{% static 'lightning/kota_jayapura.geojson' %}?v=1";
-
-// Color function: green -> yellow -> red gradient
-function getColor(ratio){
-  var r,g,b,t;
-  if (ratio < 0.33) {
-    t = ratio/0.33;
-    r=Math.round(34+(234-34)*t); g=Math.round(197+(158-197)*t); b=Math.round(94+(11-94)*t);
-  } else if (ratio < 0.66) {
-    t = (ratio-0.33)/0.33;
-    r=Math.round(234+(239-234)*t); g=Math.round(158+(68-158)*t); b=11;
-  } else {
-    t = (ratio-0.66)/0.34;
-    r=239; g=Math.round(68+(34-68)*t); b=11;
-  }
-  return [r,g,b];
-}
-
-// Kanvas IDW 800x800 (satu sel 0,01° = 8 px). Baris kanvas 0 = utara.
-function buildBaseCanvas(data) {
-  var maxVal = 0;
-  data.forEach(function(c){ if(c.idw_smooth > maxVal) maxVal = c.idw_smooth; });
-  if (maxVal === 0) maxVal = 1;
-  var vg = {};
-  data.forEach(function(c){
-    var ri = Math.round((c.lat - lat0) / GRID);
-    var ci = Math.round((c.lon - lon0) / GRID);
-    if (ri >= 0 && ri < ROWS && ci >= 0 && ci < COLS) vg[ri+','+ci] = c.idw_smooth || 0;
-  });
-  var cv = document.createElement('canvas');
-  cv.width = COLS; cv.height = ROWS;
-  var ctx = cv.getContext('2d');
-  var img = ctx.createImageData(COLS, ROWS);
-  var px = img.data;
-  for (var r = 0; r < ROWS; r++) {
-    for (var c = 0; c < COLS; c++) {
-      var key = r+','+c;
-      var v = vg.hasOwnProperty(key) ? vg[key] / maxVal : 0;
-      var rgb = getColor(v);
-      var i = ((ROWS - 1 - r)*COLS + c)*4;           // r=0 adalah lintang paling selatan → baris bawah
-      px[i]=rgb[0]; px[i+1]=rgb[1]; px[i+2]=rgb[2];
-      px[i+3] = v > 0 ? 255 : 0;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  var s = 8;
-  var big = document.createElement('canvas');
-  big.width = COLS*s; big.height = ROWS*s;
-  var bctx = big.getContext('2d');
-  bctx.imageSmoothingEnabled = true;
-  bctx.imageSmoothingQuality = 'high';
-  bctx.drawImage(cv, 0, 0, big.width, big.height);
-  return big;
-}
-
-// Salin kanvas dasar dan, bila diminta, sisakan hanya bagian di dalam batas Kota Jayapura.
-function renderOverlay() {
-  if (!map || !baseCanvas) return;
-  var clip = document.getElementById('clipToggle').checked && boundaryData;
-  var out = document.createElement('canvas');
-  out.width = baseCanvas.width; out.height = baseCanvas.height;
-  var ctx = out.getContext('2d');
-  ctx.drawImage(baseCanvas, 0, 0);
-  if (clip) {
-    var W = out.width, H = out.height;
-    var x0 = BOUNDS[0][1], y0 = BOUNDS[1][0];
-    var sx = W / (BOUNDS[1][1] - BOUNDS[0][1]), sy = H / (BOUNDS[1][0] - BOUNDS[0][0]);
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.beginPath();
-    boundaryData.features.forEach(function(f){
-      var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-      polys.forEach(function(rings){
-        rings.forEach(function(ring){
-          ring.forEach(function(p, i){
-            var x = (p[0] - x0) * sx, y = (y0 - p[1]) * sy;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          });
-          ctx.closePath();
-        });
-      });
-    });
-    ctx.fill('evenodd');
-  }
-  var opacity = overlay ? overlay.options.opacity : 0.8;
-  if (overlay) map.removeLayer(overlay);
-  overlay = L.imageOverlay(out.toDataURL(), BOUNDS, {opacity: opacity}).addTo(map);
-  if (boundary) boundary.bringToFront();
-  map.fitBounds(clip ? boundary.getBounds() : BOUNDS, {padding:[20,20]});
-}
-
-function initMap() {
-  if (map) { map.invalidateSize(); return; }
-  var data = {{ grid_json|safe }};
-  if (!data.length) return;
-
-  map = L.map('heatMap', {zoomControl:true});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18,attribution:'&copy; OpenStreetMap', referrerPolicy: 'strict-origin-when-cross-origin'}).addTo(map);
-  map.fitBounds(BOUNDS, {padding:[20,20]});
-  baseCanvas = buildBaseCanvas(data);
-
-  fetch(BOUNDARY_URL).then(function(r){ return r.json(); }).then(function(gj){
-    boundaryData = gj;
-    boundary = L.geoJSON(gj, {
-      style: {color:'#1e3a8a', weight:1.5, fill:true, fillOpacity:0, dashArray:'4 3'},
-      onEachFeature: function(f, layer){ layer.bindTooltip('Kec. ' + f.properties.KECAMATAN, {sticky:true}); }
-    }).addTo(map);
-    renderOverlay();
-  }).catch(function(){
-    document.getElementById('clipToggle').disabled = true;
-    renderOverlay();
-  });
-
-  // Legend
-  var leg = L.control({position:'bottomright'});
-  leg.onAdd = function(){
-    var d = L.DomUtil.create('div', 'legend');
-    d.innerHTML = '<div class="legend-title">Kerapatan Sambaran</div>' +
-      '<i style="background:#22c55e"></i> Rendah<br>' +
-      '<i style="background:#f59e0b"></i> Sedang<br>' +
-      '<i style="background:#ef4444"></i> Tinggi<br>' +
-      '<i style="background:none;border:1.5px dashed #1e3a8a"></i> Batas kecamatan';
-    return d;
-  };
-  leg.addTo(map);
-}
 </script>
 {% endblock %}
