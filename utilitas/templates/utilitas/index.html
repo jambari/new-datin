@@ -1,29 +1,36 @@
 {% extends 'base.html' %}
-{% block seo_title %}Utilitas PDF · Stasiun Geofisika Jayapura{% endblock %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}Utilitas PDF Gratis – Compress, Combine, Split, Word ↔ PDF · BMKG Jayapura{% endblock %}
+{% block meta_description %}Alat PDF gratis tanpa daftar dan tanpa watermark: kompres PDF, gabung PDF, pisah PDF, Word ke PDF, PDF ke Word, dan JPG/PNG ke PDF. Diproses aman di server Stasiun Geofisika Jayapura BMKG.{% endblock %}
+{% block meta_keywords %}pdf gratis, compress pdf, kompres pdf, gabung pdf, combine pdf, split pdf, pisah pdf, word to pdf, pdf to word, jpg to pdf, alat pdf online gratis, BMKG Jayapura{% endblock %}
+{% block og_title %}Utilitas PDF Gratis · Stasiun Geofisika Jayapura BMKG{% endblock %}
+{% block og_description %}Kompres, gabung, pisah, dan konversi PDF secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
+{% block twitter_title %}Utilitas PDF Gratis · BMKG Jayapura{% endblock %}
+{% block twitter_description %}Kompres, gabung, pisah, dan konversi PDF secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
+{% block extra_head %}{% include 'utilitas/_gaya.html' %}{{ jsonld }}{% endblock %}
 {% block content %}
-<div class="flex h-screen bg-gray-100">
-  {% include 'partials/_sidebar.html' %}
-  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
-    {% include 'partials/_topbar.html' %}
-    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
-      {% include 'utilitas/_gaya.html' %}
-      <div class="mx-auto max-w-5xl">
-        <h1 class="text-3xl font-bold text-gray-800">Utilitas PDF</h1>
-        <p class="mt-1 mb-6 text-sm text-gray-500">Kompres, gabung, pisah, dan konversi dokumen langsung di server Stasiun Geofisika Jayapura. Berkas tidak dikirim ke layanan luar dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah.</p>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {% for a in alat %}
-          <a href="{% url 'utilitas:alat' a.slug %}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
-            {% include 'utilitas/_ikon.html' %}
-            <span>
-              <span class="block text-base font-semibold text-gray-800">{{ a.judul }}</span>
-              <span class="mt-1 block text-sm text-gray-500">{{ a.desc }}</span>
-              {% if not a.tersedia %}<span class="mt-1 block text-xs font-semibold text-amber-700">Belum tersedia di server</span>{% endif %}
-            </span>
-          </a>
-          {% endfor %}
-        </div>
-      </div>
-    </main>
+<div class="ut">
+  <section class="ut-hero">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › Utilitas PDF</nav>
+      <h1>Utilitas PDF <span class="ut-gratis">Gratis</span></h1>
+      <p>Kompres, gabung, pisah, dan konversi dokumen secara gratis, tanpa daftar dan tanpa watermark. Berkas diproses di server Stasiun Geofisika Kelas I Jayapura BMKG dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah.</p>
+    </div>
+  </section>
+  <div class="ut-wrap">
+    <div class="ut-grid">
+      {% for a in alat %}
+      <a href="{% url 'utilitas:alat' a.slug %}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
+        {% include 'utilitas/_ikon.html' %}
+        <span>
+          <h2>{{ a.judul }}</h2>
+          <p>{{ a.desc }}</p>
+          {% if not a.tersedia %}<p style="color:#b45309;font-weight:600;">Segera tersedia</p>{% endif %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    {% include 'utilitas/_faq.html' %}
   </div>
 </div>
 {% endblock %}

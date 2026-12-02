@@ -1,0 +1,4 @@
+<section class="ut-panel ut-faq">
+  <h2>Pertanyaan umum</h2>
+  {% for q, a in faq %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+</section>

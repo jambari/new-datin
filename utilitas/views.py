@@ -3,11 +3,15 @@
 Perlindungan karena publik: batas ukuran/jumlah berkas, batas pekerjaan per IP per jam, batas antrean global,
 pemeriksaan tanda tangan berkas, dan hasil hanya bisa diambil oleh sesi pengunggah.
 """
+import json
+
+from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 
 from logbook.access import client_ip
@@ -30,9 +34,63 @@ def _alat(slug):
     return t
 
 
+PENYEDIA = {"@type": "GovernmentOrganization", "name": "Stasiun Geofisika Kelas I Jayapura BMKG"}
+
+
+def faq(t=None):
+    """Tanya jawab yang tampil di halaman dan dipakai untuk data terstruktur FAQPage."""
+    nama = t["judul"] if t else "Utilitas PDF"
+    return [
+        (f"Apakah {nama} ini gratis?",
+         "Ya, sepenuhnya gratis. Tidak perlu mendaftar atau masuk, tidak ada batas langganan, dan hasilnya tanpa "
+         "watermark."),
+        ("Apakah berkas saya aman?",
+         f"Berkas diproses di server Stasiun Geofisika Kelas I Jayapura BMKG, tidak dikirim ke layanan pihak ketiga, "
+         f"hanya bisa diunduh dari peramban yang mengunggahnya, dan dihapus otomatis {jobs.SIMPAN_MENIT} menit "
+         "setelah diunggah. Anda juga bisa menghapusnya segera setelah mengunduh."),
+        ("Berapa ukuran berkas maksimal?",
+         f"Hingga {jobs.MAX_BERKAS_MB} MB per berkas dan {jobs.MAX_TOTAL_MB} MB per sekali proses."),
+    ]
+
+
+def _ld(*objs):
+    """<script type=application/ld+json> yang aman disisipkan ke HTML."""
+    data = json.dumps(list(objs) if len(objs) > 1 else objs[0], ensure_ascii=False)
+    data = data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return mark_safe(f'<script type="application/ld+json">{data}</script>')
+
+
+def _abs(request, path):
+    return (getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/")[:-1]) + path
+
+
+def _jsonld(request, t=None):
+    index_url = _abs(request, reverse("utilitas:index"))
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": _abs(request, "/")},
+              {"@type": "ListItem", "position": 2, "name": "Utilitas PDF", "item": index_url}]
+    tanya = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq(t)]}
+    if t is None:
+        app = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Utilitas PDF Gratis",
+               "url": index_url, "isAccessibleForFree": True, "publisher": PENYEDIA,
+               "hasPart": [{"@type": "WebApplication", "name": a["judul"],
+                            "url": _abs(request, reverse("utilitas:alat", args=[s]))} for s, a in jobs.TOOLS.items()]}
+    else:
+        url = _abs(request, reverse("utilitas:alat", args=[t["slug"]]))
+        crumbs.append({"@type": "ListItem", "position": 3, "name": t["judul"], "item": url})
+        app = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["judul"], "url": url,
+               "description": t["seo_desc"], "applicationCategory": "UtilitiesApplication",
+               "operatingSystem": "Semua (berbasis peramban)", "browserRequirements": "Requires JavaScript",
+               "isAccessibleForFree": True, "inLanguage": "id", "provider": PENYEDIA,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}}
+    return _ld(app, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs},
+               {"@context": "https://schema.org", **tanya})
+
+
 def index(request):
     return render(request, "utilitas/index.html", {
         "alat": [_alat(s) for s in jobs.TOOLS], "simpan_menit": jobs.SIMPAN_MENIT,
+        "faq": faq(), "jsonld": _jsonld(request), "max_mb": jobs.MAX_BERKAS_MB,
     })
 
 
@@ -42,6 +100,7 @@ def alat(request, slug):
         return render(request, "utilitas/alat.html", {
             "t": t, "alat": [_alat(s) for s in jobs.TOOLS], "max_mb": jobs.MAX_BERKAS_MB,
             "total_mb": jobs.MAX_TOTAL_MB, "simpan_menit": jobs.SIMPAN_MENIT,
+            "faq": faq(t), "jsonld": _jsonld(request, t),
         })
     return _kirim(request, t)
 

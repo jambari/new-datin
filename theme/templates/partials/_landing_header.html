@@ -73,6 +73,25 @@
       <a class="pn-link" href="{% url 'public_bulletin_list' %}">Buletin</a>
       <div class="pn-drop">
         <button type="button" class="pn-drop-trigger" aria-expanded="false">
+          Utilitas
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pn-drop-menu pn-drop-menu--fly">
+          <div class="pn-fly">
+            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> PDF</a>
+            <div class="pn-fly-menu">
+              <a href="{% url 'utilitas:alat' 'kompres-pdf' %}">Compress PDF</a>
+              <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}">Word to PDF</a>
+              <a href="{% url 'utilitas:alat' 'gabung-pdf' %}">Combine PDF</a>
+              <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}">JPG/PNG to PDF</a>
+              <a href="{% url 'utilitas:alat' 'pisah-pdf' %}">Split PDF</a>
+              <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pn-drop">
+        <button type="button" class="pn-drop-trigger" aria-expanded="false">
           Lainnya
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -200,6 +219,20 @@
     letter-spacing: 0.06em; text-transform: uppercase; color: var(--pn-sub);
   }
   .pn-drop-menu a.pn-drop-sub { padding-left: 1.6rem; }
+  /* Sub-menu bertingkat (Utilitas › PDF › alat) */
+  .pn-drop-menu--fly { overflow: visible; padding: 6px 0; left: auto; right: 0; }
+  .pn-fly { position: relative; }
+  .pn-drop-menu a.pn-fly-trigger { display: flex; align-items: center; gap: 0.6rem; min-width: 130px; }
+  .pn-fly-caret { font-size: 0.7rem; opacity: 0.7; }
+  .pn-fly-menu {
+    display: none; position: absolute; top: -6px; right: 100%; z-index: 2001;
+    min-width: 170px; padding: 6px 0;
+    background: var(--pn-drop-bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--pn-border); border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .pn-fly:hover .pn-fly-menu, .pn-fly:focus-within .pn-fly-menu { display: block; }
+  .pn-fly:hover > .pn-fly-trigger { background: var(--pn-hover-bg); color: var(--pn-hover-fg); }
 
   .pn-toggle {
     display: none; flex-shrink: 0; margin: 0; padding: 4px; border: none;
@@ -213,8 +246,10 @@
   }
   @media (max-width: 1439px) {
     .pn-sub { display: none; }
+    .pn-inner { gap: 0.6rem; }
+    .pn-title { font-size: 0.7rem; letter-spacing: 0.02em; }
     .pn-nav { gap: 0; }
-    .pn-link, .pn-drop-trigger { padding: 0.35rem 0.38rem; letter-spacing: 0.01em; }
+    .pn-link, .pn-drop-trigger { padding: 0.35rem 0.34rem; letter-spacing: 0; font-size: 0.7rem; }
     .pn-login, .pn-login:hover { margin-left: 0.3rem; }
   }
 
@@ -238,6 +273,11 @@
       position: static; min-width: 0; padding: 0 0 0 0.75rem;
       background: none; border: none; box-shadow: none; backdrop-filter: none;
     }
+    .pn-fly-menu {
+      display: block; position: static; min-width: 0; padding: 0 0 0 0.75rem;
+      background: none; border: none; box-shadow: none; backdrop-filter: none;
+    }
+    .pn-fly-caret { display: none; }
   }
   @media print { #site-header.pn, .pn-spacer { display: none !important; } }
 </style>

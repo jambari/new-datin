@@ -180,3 +180,32 @@ class ViewTest(TempRootMixin, TestCase):
         r = self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))])
         self.assertEqual(r.status_code, 200)
         self.assertEqual(jobs.bersihkan(umur_menit=-1), 1)
+
+
+class SeoTest(TempRootMixin, TestCase):
+    def test_jsonld_dan_meta(self):
+        import json
+        import re
+        for url in [reverse("utilitas:index")] + [reverse("utilitas:alat", args=[s]) for s in jobs.TOOLS]:
+            html = self.client.get(url).content.decode()
+            self.assertIn("Gratis", re.search(r"<title>(.*?)</title>", html, re.S).group(1))
+            self.assertIn('content="index, follow"', html)
+            data = []
+            for blok in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                d = json.loads(blok)
+                data += d if isinstance(d, list) else [d]
+            tipe = {d["@type"] for d in data}
+            self.assertIn("FAQPage", tipe)
+            self.assertIn("BreadcrumbList", tipe)
+            if url != reverse("utilitas:index"):
+                app = next(d for d in data if d["@type"] == "WebApplication")
+                self.assertTrue(app["isAccessibleForFree"])
+                self.assertEqual(app["offers"]["price"], "0")
+
+    def test_sitemap_dan_navbar(self):
+        xml = self.client.get("/sitemap.xml").content.decode()
+        self.assertIn("/utilitas/pdf-ke-word/", xml)
+        self.assertIn("/utilitas/</loc>", xml)
+        html = self.client.get("/").content.decode()
+        self.assertIn('id="pdf-panel"', html)
+        self.assertIn("pn-fly-menu", html)

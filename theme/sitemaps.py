@@ -32,6 +32,7 @@ class StaticViewSitemap(_Base):
         ('public_about', 0.7),
         ('public_glosarium', 0.5),
         ('our_work', 0.5),
+        ('utilitas:index', 0.6),
     ]
 
     def items(self):
@@ -124,3 +125,15 @@ class BulletinSitemap(_Base):
 
     def lastmod(self, obj):
         return obj.updated_at
+
+
+class UtilitasSitemap(_Base):
+    changefreq = 'monthly'
+    priority = 0.6
+
+    def items(self):
+        from utilitas.jobs import TOOLS
+        return list(TOOLS)
+
+    def location(self, item):
+        return reverse('utilitas:alat', args=[item])
