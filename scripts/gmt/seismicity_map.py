@@ -9,6 +9,7 @@ input.json:
   felt     [{lon, lat, mag}] gempabumi dirasakan (bintang)
   faults, subduction         path berkas .js/.geojson (opsional)
   source_label               teks sumber data gempabumi
+  felt_only                  true: peta gempabumi dirasakan saja (Lapbul Datin), bintang diberi label
 
 Relief: GMT Earth Relief (SRTM15+, Tozer dkk. 2019) dengan iluminasi; laut diberi warna datar.
 """
@@ -95,9 +96,23 @@ def main(inp, out):
                 fig.plot(x=[ev["lon"] for ev in sel], y=[ev["lat"] for ev in sel],
                          size=[mag_size(ev["mag"]) for ev in sel], style="c", fill=color, pen="0.3p,black",
                          transparency=10)
+    felt_only = bool(cfg.get("felt_only"))
     if felt:
         fig.plot(x=[f["lon"] for f in felt], y=[f["lat"] for f in felt], style="a0.55c", fill="red",
                  pen="0.8p,black")
+        if felt_only:                             # nomor sesuai urutan tabel; bintang berdekatan: satu label "5,6,8"
+            groups = []
+            for i, f in enumerate(felt):
+                no = str(f.get("no", i + 1))
+                g = next((g for g in groups if abs(g["lon"] - f["lon"]) < 0.25 and abs(g["lat"] - f["lat"]) < 0.25),
+                         None)
+                if g:
+                    g["nos"].append(no)
+                else:
+                    groups.append({"lon": f["lon"], "lat": f["lat"], "nos": [no]})
+            fig.text(x=[g["lon"] for g in groups], y=[g["lat"] for g in groups],
+                     text=[",".join(g["nos"]) for g in groups], font="7p,Helvetica-Bold,black", justify="LB",
+                     offset="0.25c/0.2c", fill="white@20", clearance="1p/1p")
 
     from pygmt.params import Box, Position
     fig.directional_rose(position=Position("TL", cstype="inside", offset=(0.4, 0.4)), width="1.5c", fancy=2,
@@ -107,7 +122,9 @@ def main(inp, out):
 
     # Ringkasan (kanan atas)
     mags = [ev["mag"] for ev in events]
-    lines = [cfg.get("subtitle", ""), f"Jumlah gempabumi: {len(events)}"]
+    lines = [cfg.get("subtitle", "")] + ([] if felt_only else [f"Jumlah gempabumi: {len(events)}"])
+    if felt_only and felt:
+        lines.append(f"Magnitudo terbesar: {max(f['mag'] for f in felt):.1f}")
     if mags:
         lines += [f"Magnitudo terbesar: {max(mags):.1f}", f"Magnitudo terkecil: {min(mags):.1f}",
                   f"M >= 5,0: {sum(m >= 5 for m in mags)}"]
@@ -120,12 +137,13 @@ def main(inp, out):
     # Legenda
     leg = tmp / "legend.txt"
     rows = ["H 10p,Helvetica-Bold Legenda", "D 0p 0.4p", "N 1"]
-    for label, _lo, _hi, color in DEPTH_CLASSES:
-        rows.append(f"S 0.3c c 0.28c {color} 0.3p,black 0.7c {label}")
-    rows += ["G 0.1c", "N 4"]
-    for m in (3, 4, 5, 6):
-        rows.append(f"S 0.3c c {mag_size(m)}c white 0.3p,black 0.7c M{m}")
-    rows += ["G 0.15c", "N 1"]
+    if not felt_only:
+        for label, _lo, _hi, color in DEPTH_CLASSES:
+            rows.append(f"S 0.3c c 0.28c {color} 0.3p,black 0.7c {label}")
+        rows += ["G 0.1c", "N 4"]
+        for m in (3, 4, 5, 6):
+            rows.append(f"S 0.3c c {mag_size(m)}c white 0.3p,black 0.7c M{m}")
+        rows += ["G 0.15c", "N 1"]
     rows.append("S 0.3c a 0.42c red 0.8p,black 0.7c Gempabumi dirasakan")
     if "faults" in files:
         rows.append("S 0.3c - 0.5c - 0.45p,black 0.7c Sesar")

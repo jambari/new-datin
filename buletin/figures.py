@@ -220,3 +220,40 @@ def copy_image(src, path):
         im.thumbnail((1800, 1800))
         im.save(path, "JPEG", quality=85, optimize=True)
     return path.name
+
+
+def hist_pie(path, items, colors, navy="#1F2937", title="", w=165, h=62):
+    """Histogram + diagram lingkaran (donat) berdampingan, seperti Gambar 2–3 Lapbul Datin."""
+    labels = [i[0] for i in items]
+    vals = [i[1] for i in items]
+    total = sum(vals) or 1
+    _setup_fonts()
+    fig, ax = _fig(w, h)
+    fig.clf()
+    a1 = fig.add_axes([0.06, 0.16, 0.5, 0.7])
+    a2 = fig.add_axes([0.62, 0.08, 0.36, 0.84])
+    a1.bar(range(len(vals)), vals, color=colors, width=0.6)
+    for i, v in enumerate(vals):
+        a1.text(i, v + max(vals + [1]) * 0.02, fmt(v, 0), ha="center", va="bottom", fontsize=6.5, color=navy,
+                fontweight="bold")
+    a1.set_xticks(range(len(vals)))
+    a1.set_xticklabels(labels, fontsize=6.2)
+    a1.set_ylim(0, max(vals + [1]) * 1.18)
+    a1.grid(axis="x", visible=False)
+    a1.tick_params(axis="y", labelsize=6)
+    a1.set_ylabel("Jumlah kejadian", fontsize=6.4)
+    if title:
+        a1.set_title(title, fontsize=7.5, fontweight="bold", color=navy, loc="left")
+    shown = [(v, c, lab) for v, c, lab in zip(vals, colors, labels) if v]
+    if shown:
+        wedges, _ = a2.pie([s[0] for s in shown], colors=[s[1] for s in shown], startangle=90, counterclock=False,
+                           wedgeprops=dict(width=0.42, edgecolor="white", linewidth=1))
+        for wdg, (v, _c, _l) in zip(wedges, shown):
+            import math
+            ang = math.radians((wdg.theta1 + wdg.theta2) / 2)
+            if v / total >= 0.04:
+                a2.text(0.79 * math.cos(ang), 0.79 * math.sin(ang), f"{fmt(100 * v / total)}%", ha="center",
+                        va="center", fontsize=6.2, color="white", fontweight="bold")
+    a2.set_aspect("equal")
+    a2.axis("off")
+    return _save(fig, path)

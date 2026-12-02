@@ -254,7 +254,7 @@ class BuildAndViewsTest(TestCase):
         self.assertEqual(self.client.get(url).status_code, 302)                  # wajib login
         self.client.force_login(self.user)
         page = self.client.get(url)
-        self.assertContains(page, "Siapkan buletin")
+        self.assertContains(page, "Siapkan Buletin")
         self.assertContains(page, PALETTES[1][0])
         with mock.patch("buletin.tasks.build_buletin.delay") as delay:
             r = self.client.post(reverse("buletin:siapkan"), {"year": 2026, "month": 10})
@@ -270,7 +270,7 @@ class BuildAndViewsTest(TestCase):
         self._build()
         pv = self.client.get(reverse("buletin:pratinjau", args=[2026, 10]))
         self.assertContains(pv, "Unduh Word")
-        self.assertContains(pv, "Perlu dicek sebelum terbit")
+        self.assertContains(pv, "Perlu dicek")
         self.assertContains(pv, "/lapbul/buletin/2026/10/img/")
         self.assertContains(pv, "--navy:" + PALETTES[10][1])
         img = json.loads((builder.edisi_dir(2026, 10) / "data.json").read_text())["_figs"]["gempa_mag"]
@@ -356,3 +356,171 @@ class DaftarIsiDinamisTest(TestCase):
         self.assertEqual(hasil[(15, 5)][1] - hasil[(0, 0)][1], 6)
         # Kegiatan: 0 berita tetap 1 halaman keterangan; 5 berita = 5 halaman.
         self.assertEqual((hasil[(15, 5)][2] - hasil[(15, 5)][1]) - (hasil[(0, 0)][2] - hasil[(0, 0)][1]), 4)
+
+
+class LapbulDatinTest(TestCase):
+    """Lapbul Datin: bab VI–VIII dari data situs + Lampiran 1–3 dari template, Word + pratinjau pandoc."""
+
+    def setUp(self):
+        from repository.models import FeltEarthquake
+        from lightning.models import DailyStrikeSummary
+        from magnet.models import KIndexDaily
+        self.tmp = tempfile.mkdtemp(prefix="lapbul-test-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        ctx = override_settings(PRIVATE_MEDIA_ROOT=self.tmp)
+        ctx.enable()
+        self.addCleanup(ctx.disable)
+        self.user = User.objects.create_user("lidya")
+        FeltEarthquake.objects.create(event_datetime=datetime.datetime(2026, 10, 7, 5, 44, 23, tzinfo=UTC),
+                                      latitude=-0.88, longitude=134.16, magnitude=4.0, depth_km=16,
+                                      wilayah="Pusat gempa berada di laut 13 km Timur Manokwari",
+                                      dirasakan="III Manokwari")
+        KIndexDaily.objects.create(tanggal=datetime.date(2026, 10, 10), k_values=[3, 3, 3, 3, 5, 7, 7, 6])
+        DailyStrikeSummary.objects.create(summary_date=datetime.date(2026, 10, 31), cg_plus_count=4968,
+                                          cg_minus_count=6917, total_count=11885)
+
+    def _events(self):
+        ev = _events()
+        for i, e in enumerate(ev):
+            e["time"] = f"2026-10-{(i % 3) + 1:02d} 01:00:00 UTC"
+        return ev
+
+    STASIUN = [{"net": "IA", "sta": "WAMI", "location": "Wamena", "provin": "Papua", "merkdgtz": "Meisei-G1019-2018",
+                "merkbb": "Nanometrics-Trillium120QA-2018", "merkac": "xxx", "lat": -4.0886, "lon": 138.9462}]
+
+    def _build(self, pandoc_ok=True, sismon_ok=True):
+        from buletin import lapbul
+        felt_png = Path(self.tmp) / "felt.png"
+        felt_png.write_bytes(_png())
+
+        def pandoc(cmd, **kw):
+            if not pandoc_ok:
+                raise FileNotFoundError("pandoc")
+            Path(cmd[cmd.index("-o") + 1]).write_text('<html><head></head><body><header id="title-block-header">'
+                                                      '<h1>x</h1></header><p>VI. PRODUK GEOFISIKA</p></body></html>')
+            return mock.Mock(returncode=0, stderr="")
+        with mock.patch("repository.views._qc_map_entries_by_date", return_value=self._events()), \
+                mock.patch("repository.views.gmt_seismicity_png", return_value=felt_png) as gmt, \
+                mock.patch("buletin.lapbul.subprocess.run", side_effect=pandoc), \
+                mock.patch("buletin.stasiun.ambil", return_value=self.STASIUN,
+                           side_effect=None if sismon_ok else OSError("timeout")), \
+                mock.patch("buletin.stasiun._provinsi", side_effect=lambda rows: [r.update(provinsi="Papua Pegunungan")
+                                                                                   for r in rows]):
+            ok = lapbul.build(2026, 10)
+        return ok, gmt
+
+    def test_docx_content(self):
+        ok, gmt = self._build()
+        self.assertTrue(ok)
+        self.assertTrue(gmt.call_args.kwargs["felt_only"])                   # Gambar 1: peta gempa dirasakan
+        st = builder.status(2026, 10, "lapbul_datin")
+        self.assertEqual(st["state"], "ready", st)
+        from docx import Document
+        doc = Document(str(builder.edisi_dir(2026, 10, "lapbul_datin") / "lapbul-datin.docx"))
+        text = "\n".join(p.text for p in doc.paragraphs)
+        for t in ("VI. PRODUK GEOFISIKA", "A. Data dan Informasi Gempabumi",
+                  "B. Rekapitulasi Gempabumi Berdasarkan Magnitudo dan Kedalaman",
+                  "C. Data dan Informasi Seismologi Teknik", "D. Data dan Informasi Magnet Bumi",
+                  "E. Data dan Informasi Petir", "VII. PELAYANAN INFORMASI GEOFISIKA",
+                  "VIII. TUGAS DAN KEGIATAN TAMBAHAN", "Tabel 30. Daftar Kegiatan Tambahan Stasiun",
+                  "Lampiran 1. Daftar Stasiun Seismik", "Lampiran 3. Skala Intensitas Gempabumi (SIG) BMKG",
+                  "Gambar 1. Peta Gempabumi Dirasakan Bulan Oktober 2026"):
+            self.assertIn(t, text)
+        self.assertNotIn(" SR", text)                                          # koreksi: magnitudo "M"
+        self.assertNotIn("Tsunami", text)                                      # koreksi judul bagian B
+        self.assertIn("rata-rata 8 nilai amplitudo", text)                     # koreksi definisi A-indeks
+        self.assertNotIn("nilai maksimum", text)
+        self.assertIn("terdapat 3 kejadian gempabumi dangkal", text)
+        self.assertIn("1 hari, yaitu 10 Oktober (badai menengah).", text)       # tanpa "0 hari lainnya"
+        self.assertNotIn("Badai lemah", text)
+        self.assertIn("sambaran petir CG+ sebanyak 4.968 kali", text)
+        tables = doc.tables
+        felt = tables[0]
+        self.assertEqual(felt.rows[1].cells[1].text, "2026-10-07 05:44:23")
+        self.assertEqual(felt.rows[1].cells[6].text, "13 km Timur Manokwari (laut)")
+        rekap = tables[1]
+        self.assertEqual(rekap.rows[-1].cells[1].text, "Total")
+        self.assertEqual(rekap.rows[-1].cells[2].text, "4")
+        petir = next(t for t in tables if t.rows[0].cells[0].text == "NO" and len(t.columns) == 5
+                     and t.rows[0].cells[2].text == "CG+")
+        self.assertEqual(petir.rows[-2].cells[4].text, "11.885")
+        self.assertTrue(any("WAMI" in t._tbl.xml for t in tables))             # Lampiran 1 dari template
+
+    def test_views_and_separate_status(self):
+        self.client.force_login(self.user)
+        page = self.client.get(reverse("buletin:datin_index"))
+        self.assertContains(page, "Lapbul Datin")
+        self.assertNotContains(page, "Skema warna bulan ini")
+        with mock.patch("buletin.tasks.build_lapbul_datin.delay") as delay:
+            r = self.client.post(reverse("buletin:datin_siapkan"), {"year": 2026, "month": 10})
+        delay.assert_called_once_with(2026, 10)
+        self.assertRedirects(r, reverse("buletin:datin_pratinjau", args=[2026, 10]), fetch_redirect_response=False)
+        self.assertEqual(builder.status(2026, 10)["state"], "none")           # buletin tidak tersentuh
+        self.assertContains(self.client.get(reverse("buletin:datin_pratinjau", args=[2026, 10])), "Sedang disiapkan")
+        self._build()
+        pv = self.client.get(reverse("buletin:datin_pratinjau", args=[2026, 10]))
+        self.assertContains(pv, "Pratinjau Lapbul Datin Oktober 2026")
+        self.assertContains(pv, "VI. PRODUK GEOFISIKA")
+        self.assertNotContains(pv, "title-block-header")
+        self.assertNotContains(pv, "Unduh PDF")
+        r = self.client.get(reverse("buletin:datin_unduh", args=[2026, 10, "docx"]))
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("Bahan Datin Lapbul - Oktober 2026.docx", r["Content-Disposition"])
+        self.assertEqual(self.client.get(reverse("buletin:datin_unduh", args=[2026, 10, "pdf"])).status_code, 404)
+        idx = self.client.get(reverse("buletin:datin_index"))
+        self.assertContains(idx, 'href="/lapbul/datin/2026/10/" target="_blank"')
+        self.assertContains(idx, "Generate ulang")
+
+    def test_pandoc_missing(self):
+        ok, _ = self._build(pandoc_ok=False)
+        self.assertTrue(ok)
+        st = builder.status(2026, 10, "lapbul_datin")
+        self.assertTrue(any("Pratinjau tidak bisa dibuat" in w for w in st["warnings"]))
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse("buletin:datin_pratinjau", args=[2026, 10])),
+                            "Pratinjau tidak tersedia")
+
+    def test_lampiran_metadata_stasiun(self):
+        self._build()
+        from docx import Document
+        doc = Document(str(builder.edisi_dir(2026, 10, "lapbul_datin") / "lapbul-datin.docx"))
+        paras = [p.text for p in doc.paragraphs]
+        i_lamp = next(i for i, t in enumerate(paras) if t.startswith("Lampiran 1."))
+        i_tab = next(i for i, t in enumerate(paras) if t.startswith("Tabel L1. Metadata 1 stasiun seismik"))
+        i_jay = next(i for i, t in enumerate(paras) if t.strip().startswith("JAY"))
+        self.assertLess(i_lamp, i_tab)
+        self.assertLess(i_tab, i_jay)                                         # sebelum rincian JAY/GENI/...
+        tab = next(t for t in doc.tables if t.rows[0].cells[1].text == "Kode")
+        row = [c.text for c in tab.rows[1].cells]
+        self.assertEqual(row[1:4], ["IA.WAMI", "Wamena", "Papua Pegunungan"])
+        self.assertEqual(row[6:], ["Meisei G1019 2018", "Nanometrics Trillium120QA 2018", "–"])
+        self.assertIn("Sumber: SISMON WRS BMKG", "\n".join(paras))
+        alamat = "\n".join(t._tbl.xml for t in doc.tables)
+        self.assertIn("Propinsi : Papua Selatan", alamat)                     # MMPI (Merauke)
+        self.assertIn("Propinsi : Papua Pegunungan", alamat)                  # WAMI (Wamena)
+
+    def test_sismon_tidak_terjangkau_pakai_salinan(self):
+        self._build(sismon_ok=False)
+        st = builder.status(2026, 10, "lapbul_datin")
+        self.assertTrue(any("salinan tersimpan" in w for w in st["warnings"]))
+        saved = json.loads((builder.edisi_dir(2026, 10, "lapbul_datin") / "data.json").read_text())
+        self.assertEqual(saved["stasiun_sumber"], "salinan")
+        self.assertGreaterEqual(len(saved["stasiun"]), 29)
+
+
+class StasiunParseTest(TestCase):
+    def test_parse_slmon_filters_upt_and_drops_ip(self):
+        from buletin import stasiun
+        feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": ["140.7032", "-2.5142", 1]},
+                  "properties": {"net": "IA", "sta": "JAY", "location": "Jayapura", "provin": "Papua",
+                                 "merkdgtz": "Nanometrics-Centaur", "merkbb": "Trillium", "merkac": "xxx",
+                                 "uptbmkg": "Stageof-Jayapura", "ipaddr": "10.0.0.1", "latency1": "5s"}},
+                 {"type": "Feature", "geometry": {"type": "Point", "coordinates": ["131.0", "-0.9", 1]},
+                  "properties": {"net": "IA", "sta": "SWI", "uptbmkg": "Stageof-Sorong"}}]
+        html = "<script>var datapeta = " + json.dumps({"type": "FeatureCollection", "features": feats}) + ";</script>"
+        rows = stasiun.parse_slmon(html, "Stageof-Jayapura")
+        self.assertEqual([r["sta"] for r in rows], ["JAY"])
+        self.assertNotIn("ipaddr", rows[0])
+        self.assertEqual((rows[0]["lat"], rows[0]["lon"]), (-2.5142, 140.7032))
+        self.assertEqual(stasiun._spasi("BonggoTimur,Sarmi"), "Bonggo Timur, Sarmi")
+        self.assertEqual(stasiun._alat("xxx"), "–")

@@ -640,7 +640,7 @@ SEJARAH = [
     ("2012", "<em>Accelerograph</em> Titan_0077 untuk pengukuran PGA. 18 Juli: instalasi MAGDAS (kerja sama BMKG–LAPAN). Pengamatan tanda waktu dimulai 1 Syawal 1433 H."),
     ("2013", "<em>Theodolite Fluxgate Magnetometer</em> dan DIM (<em>Declination Inclination Magnetometer</em>) untuk pengamatan absolut."),
     ("2014", "PPM (<em>Proton Precession Magnetometer</em>) portabel; Agustus: pengamatan absolut magnet bumi dimulai. PCI Storm Tracker untuk listrik udara."),
-    ("Kini", "Stasiun Geofisika Kelas I Jayapura bertanggung jawab atas <b>25 sensor seismik</b> di Papua dan <b>32 <em>accelerograph</em></b>."),
+    ("Kini", "Stasiun Geofisika Kelas I Jayapura bertanggung jawab atas <b>29 sensor seismik</b> di Papua dan <b>32 <em>accelerograph</em></b>."),
 ]
 PERALATAN = {
     "magnet": "Sejak 2010 mengoperasikan peralatan observasi variasi magnetik harian berupa <em>Fluxgate Magnetometer</em> LEMI-018 dan POS-1 <em>Proton Overhauser</em>, diolah dengan perangkat lunak IAGA V.20 dan Anal Magnet. MAGDAS (BMKG–LAPAN) dipasang 18 Juli 2012. Dengan tambahan <em>Theodolite Fluxgate Magnetometer</em> dan DIM (2013) serta PPM portabel (2014), sejak Agustus 2014 stasiun melakukan pengamatan absolut magnet bumi.",

@@ -393,6 +393,9 @@ PRIVATE_MEDIA_ROOT = Path(config('PRIVATE_MEDIA_ROOT', default=str(BASE_DIR / 'p
 PYGMT_PYTHON = config('PYGMT_PYTHON', default='/home/sysop/venvs/pygmt/bin/python')
 # Chrome headless untuk mencetak PDF buletin (Lapbul dan Infografis › Buletin).
 BULETIN_CHROME = config('BULETIN_CHROME', default='google-chrome')
+# Daftar stasiun seismik tanggung jawab UPT (Lampiran 1 Lapbul Datin), dari SISMON WRS.
+SISMON_SLMON_URL = config('SISMON_SLMON_URL', default='http://202.90.198.40/sismon-wrs/web/slmon')
+SISMON_UPT = config('SISMON_UPT', default='Stageof-Jayapura')
 
 # Absolute path to the directory where NexStorm .db3 files are placed.
 # Override in .env / .env.production so it stays correct regardless of BASE_DIR.

@@ -6,3 +6,10 @@ def build_buletin(year, month):
     """Siapkan buletin satu edisi (data, grafik, peta, PDF, Word). Lihat buletin/builder.py."""
     from .builder import build
     return build(year, month)
+
+
+@shared_task
+def build_lapbul_datin(year, month):
+    """Siapkan bahan Lapbul Datin (Word) satu bulan. Lihat buletin/lapbul.py."""
+    from .lapbul import build
+    return build(year, month)

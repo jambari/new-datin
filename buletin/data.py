@@ -94,8 +94,22 @@ def _gempa(year, month):
             "is_shakemap": bool(s and s.shakemap_image),
         })
     mmi = max((f["mmi"] for f in felt), default=0)
+    # Rekap harian (tanggal UTC): [total, M<3, 3≤M<5, M≥5, dangkal, menengah, dalam]
+    daily = {day: [0] * 7 for day in range(1, end.day + 1)}
+    for e in events:
+        try:
+            day = int(e["time"][8:10])
+        except (TypeError, ValueError):
+            continue
+        row = daily.get(day)
+        if row is None:
+            continue
+        row[0] += 1
+        row[1 + next(i for i, (_l, lo, hi) in enumerate(MAG_CLASSES) if in_class(e["magnitude"], lo, hi))] += 1
+        row[4 + next(i for i, (_l, lo, hi) in enumerate(DEPTH_CLASSES) if in_class(e["depth"], lo, hi))] += 1
     return {
         "n": n,
+        "daily": [[day] + daily[day] for day in sorted(daily)],
         "mag_min": round(min(mags), 1) if mags else None,
         "mag_max": round(max(mags), 1) if mags else None,
         "biggest": {"mag": round(biggest["magnitude"], 1), "depth": round(biggest["depth"]),

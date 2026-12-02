@@ -1504,17 +1504,19 @@ def _event_browser_filters(request):
     return start, end, pegawai
 
 
-def gmt_seismicity_png(start, end, pegawai=None, timeout=25):
+def gmt_seismicity_png(start, end, pegawai=None, timeout=25, felt_only=False):
     """Buat (atau ambil dari cache) PNG peta seismisitas PyGMT untuk periode [start, end] (tanggal UTC).
 
-    Dipakai Event Browser dan Buletin. Mengembalikan Path; RuntimeError bila gagal.
+    Dipakai Event Browser dan Buletin. felt_only=True: peta gempabumi dirasakan saja (Lapbul Datin),
+    bintang bernomor sesuai urutan waktu. Mengembalikan Path; RuntimeError bila gagal.
     """
     import hashlib
     import os
     import subprocess
     import tempfile
-    events = _qc_map_entries_by_date(start, end, pegawai=pegawai)
-    felt = FeltEarthquake.objects.filter(event_datetime__date__gte=start, event_datetime__date__lte=end)
+    events = [] if felt_only else _qc_map_entries_by_date(start, end, pegawai=pegawai)
+    felt = FeltEarthquake.objects.filter(event_datetime__date__gte=start, event_datetime__date__lte=end) \
+        .order_by('event_datetime')
     w, e, s, n = GMT_REGION
     lons = [ev['longitude'] for ev in events]
     lats = [ev['latitude'] for ev in events]
@@ -1526,17 +1528,23 @@ def gmt_seismicity_png(start, end, pegawai=None, timeout=25):
     period = (tgl(start) if start == end else f"{tgl(start)} - {tgl(end)}").upper()
     js = Path(settings.BASE_DIR) / 'repository' / 'static' / 'repository' / 'js'
     cfg = {
-        'title': 'PETA SEISMISITAS PAPUA DAN SEKITARNYA',
+        'title': 'PETA GEMPABUMI DIRASAKAN DI PAPUA DAN SEKITARNYA' if felt_only
+        else 'PETA SEISMISITAS PAPUA DAN SEKITARNYA',
         'subtitle': f'PERIODE {period}' + (f' ({pegawai.nama.split(",")[0]})' if pegawai else ''),
         'region': [w, e, s, n],
         'events': [{'lon': ev['longitude'], 'lat': ev['latitude'], 'depth': ev['depth'], 'mag': ev['magnitude']}
                    for ev in events],
-        'felt': [{'lon': float(f.longitude), 'lat': float(f.latitude), 'mag': float(f.magnitude)} for f in felt],
+        'felt': [{'lon': float(f.longitude), 'lat': float(f.latitude), 'mag': float(f.magnitude), 'no': i}
+                 for i, f in enumerate(felt, 1)],
         'faults': str(js / 'indofaults.js'),
         'subduction': str(js / 'subduksi.js'),
         'source_label': 'Data gempabumi: Repositori Angkasa (hasil analisis SeisComP), '
                         'Stasiun Geofisika Kelas I Jayapura',
     }
+    if felt_only:
+        cfg['felt_only'] = True
+        cfg['source_label'] = 'Data gempabumi dirasakan: BMKG, Stasiun Geofisika Kelas I Jayapura'
+
     payload = json.dumps(cfg, sort_keys=True)
     key = hashlib.sha1((payload + GMT_SCRIPT.read_text()).encode()).hexdigest()[:20]
     cache_dir = Path(settings.MEDIA_ROOT) / 'gmt_cache'

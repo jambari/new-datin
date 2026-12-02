@@ -46,8 +46,9 @@ def _geom(g):
     return GEOSGeometry(json.dumps(g)).simplify(0.003, preserve_topology=True).buffer(0)
 
 
+@functools.lru_cache(maxsize=1)
 def provinces():
-    """{nama: GEOS (Multi)Polygon} untuk keenam provinsi."""
+    """{nama: GEOS (Multi)Polygon} untuk keenam provinsi (cache per proses; berkas batas jarang berubah)."""
     out = {f["properties"]["WADMPR"]: _geom(f["geometry"])
            for fc in _load("batas_provinsi_papua.js") for f in fc["features"]}
     kab = [_geom(f["geometry"]) for fc in _load("batas_kabupaten_indo.geojson") for f in fc["features"]

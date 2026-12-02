@@ -41,8 +41,13 @@ def edisi_key(year, month):
     return f"{year:04d}-{month:02d}"
 
 
-def edisi_dir(year, month):
-    return Path(settings.PRIVATE_MEDIA_ROOT) / "buletin" / edisi_key(year, month)
+# Jenis produk: folder di PRIVATE_MEDIA_ROOT. Lapbul Datin (buletin/lapbul.py) memakai penyimpanan yang sama.
+KINDS = ("buletin", "lapbul_datin")
+
+
+def edisi_dir(year, month, kind="buletin"):
+    assert kind in KINDS
+    return Path(settings.PRIVATE_MEDIA_ROOT) / kind / edisi_key(year, month)
 
 
 def read_json(path, default=None):
@@ -59,13 +64,13 @@ def write_json(path, obj):
     os.replace(tmp, path)
 
 
-def status(year, month):
-    st = read_json(edisi_dir(year, month) / "status.json")
+def status(year, month, kind="buletin"):
+    st = read_json(edisi_dir(year, month, kind) / "status.json")
     return st or {"state": "none"}
 
 
-def set_status(year, month, **fields):
-    d = edisi_dir(year, month)
+def set_status(year, month, kind="buletin", **fields):
+    d = edisi_dir(year, month, kind)
     d.mkdir(parents=True, exist_ok=True)
     st = read_json(d / "status.json", {}) or {}
     st.update(fields)
@@ -73,15 +78,15 @@ def set_status(year, month, **fields):
     return st
 
 
-def list_editions():
-    root = Path(settings.PRIVATE_MEDIA_ROOT) / "buletin"
+def list_editions(kind="buletin"):
+    root = Path(settings.PRIVATE_MEDIA_ROOT) / kind
     out = []
     if root.is_dir():
         for p in sorted(root.iterdir(), reverse=True):
             m = EDISI_RE.match(p.name)
             if m and p.is_dir():
                 y, mo = int(m.group(1)), int(m.group(2))
-                out.append({"year": y, "month": mo, "label": f"{data_mod.BULAN[mo]} {y}", **status(y, mo)})
+                out.append({"year": y, "month": mo, "label": f"{data_mod.BULAN[mo]} {y}", **status(y, mo, kind)})
     return out
 
 

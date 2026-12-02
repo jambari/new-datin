@@ -9,20 +9,16 @@
 
     <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
       <div class="mx-auto max-w-5xl">
-        <h1 class="text-3xl font-bold text-gray-800">Buletin</h1>
-        <p class="mt-1 mb-6 text-sm text-gray-500">
-          Halaman isi Buletin Stasiun Geofisika Kelas I Jayapura (mulai hal. 2) disusun otomatis dari data di server:
-          gempabumi, gempabumi dirasakan &amp; shakemap, curah hujan, magnet bumi, petir, kegiatan (menu Berita), dan
-          lampiran terbit/terbenam. Sampul tetap dibuat di Canva. Setiap bulan memakai skema warna yang berbeda.
-        </p>
+        <h1 class="text-3xl font-bold text-gray-800">{{ prod.title }}</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-500">{{ prod.desc }}</p>
 
         {% for message in messages %}
           <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
         {% endfor %}
 
-        <form method="post" action="{% url 'buletin:siapkan' %}" target="_blank" class="mb-6 rounded-xl bg-white p-6 shadow">
+        <form method="post" action="{{ prod.siapkan_url }}" target="_blank" class="mb-6 rounded-xl bg-white p-6 shadow">
           {% csrf_token %}
-          <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan buletin</h2>
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan {{ prod.title }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
             <div>
               <span class="mb-1 block text-sm font-medium text-gray-700">Bulan</span>
@@ -35,7 +31,7 @@
                 </select>
               </div>
             </div>
-            <div>
+            {% if palettes %}<div>
               <span class="mb-1 block text-sm font-medium text-gray-700">Skema warna bulan ini</span>
               {% for i, nama, judul, pal in palettes %}
               <div class="bl-pal" data-month="{{ i }}" style="display:{% if i == default_month %}flex{% else %}none{% endif %};align-items:center;gap:6px;padding:6px 0;">
@@ -44,10 +40,10 @@
                 <span class="text-sm text-gray-700" style="margin-left:6px;">{{ judul }}</span>
               </div>
               {% endfor %}
-            </div>
+            </div>{% endif %}
           </div>
-          <p class="mt-4 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 1–3 menit: peta GMT, peta petir, PDF, Word). Menyiapkan ulang bulan yang sama akan menimpa hasil sebelumnya. Progres dan pratinjau terbuka di tab baru.</p>
-          <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan buletin</button>
+          <p class="mt-4 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 1–3 menit: {{ prod.proses }}). Menyiapkan ulang bulan yang sama akan menimpa hasil sebelumnya. Progres dan pratinjau terbuka di tab baru.</p>
+          <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan {{ prod.title }}</button>
         </form>
 
         <div class="rounded-xl bg-white p-6 shadow">
@@ -59,7 +55,7 @@
             {% for e in editions %}
               <tr class="border-b">
                 <td class="py-2">
-                  <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{{ e.palette.base }};margin-right:6px;"></span>{{ e.label }}
+                  {% if e.palette %}<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{{ e.palette.base }};margin-right:6px;"></span>{% endif %}{{ e.label }}
                 </td>
                 <td>
                   {% if e.state == 'ready' %}<span class="text-green-700">Siap</span>{% if e.warnings %} <span class="text-yellow-700">· {{ e.warnings|length }} catatan</span>{% endif %}
@@ -69,13 +65,12 @@
                 </td>
                 <td class="text-gray-500">{{ e.finished|slice:":16"|cut:"T"|default:"–" }}{% if e.by %} · {{ e.by }}{% endif %}</td>
                 <td class="text-right" style="white-space:nowrap">
-                  <a class="text-blue-700 hover:underline" href="{% url 'buletin:pratinjau' e.year e.month %}" target="_blank" rel="noopener">Pratinjau ↗</a>
-                  {% if e.state == 'ready' %}
-                  · <a class="text-red-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'pdf' %}">PDF</a>
-                  · <a class="text-blue-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'docx' %}">Word</a>
-                  {% endif %}
-                  <form method="post" action="{% url 'buletin:siapkan' %}" target="_blank" style="display:inline;margin-left:8px;"
-                        onsubmit="return confirm('Generate ulang buletin {{ e.label }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">
+                  <a class="text-blue-700 hover:underline" href="{{ e.pratinjau_url }}" target="_blank" rel="noopener">Pratinjau ↗</a>
+                  {% if e.state == 'ready' %}{% for fmt in e.unduh %}
+                  · <a class="{% if fmt.kode == 'pdf' %}text-red-700{% else %}text-blue-700{% endif %} hover:underline" href="{{ fmt.url }}">{{ fmt.label }}</a>
+                  {% endfor %}{% endif %}
+                  <form method="post" action="{{ prod.siapkan_url }}" target="_blank" style="display:inline;margin-left:8px;"
+                        onsubmit="return confirm('Generate ulang {{ prod.title }} {{ e.label }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">
                     {% csrf_token %}
                     <input type="hidden" name="year" value="{{ e.year }}"><input type="hidden" name="month" value="{{ e.month }}">
                     <button type="submit" {% if e.state == 'building' %}disabled title="Sedang disiapkan"{% endif %}
@@ -87,7 +82,7 @@
             </tbody>
           </table>
           {% else %}
-          <p class="text-sm text-gray-500">Belum ada edisi. Pilih bulan di atas lalu tekan <b>Siapkan buletin</b>.</p>
+          <p class="text-sm text-gray-500">Belum ada edisi. Pilih bulan di atas lalu tekan <b>Siapkan {{ prod.title }}</b>.</p>
           {% endif %}
         </div>
       </div>
