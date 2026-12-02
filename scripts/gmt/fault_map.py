@@ -19,7 +19,7 @@ SEA = "#a9d3ea"
 STYLE = {  # tipe: (warna, tebal, label legenda)
     "naik": ("#d7191c", "1.3p", "Sesar naik"),
     "turun": ("#1f5fbf", "1.3p", "Sesar turun"),
-    "geser": ("#1a7f37", "1.3p", "Sesar geser"),
+    "geser": ("#ff7f00", "1.5p", "Sesar geser"),
     "konteks": ("gray45", "0.5p", "Sesar di luar wilayah Papua"),
 }
 SUB = "purple"
