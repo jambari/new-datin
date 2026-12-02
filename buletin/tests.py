@@ -18,6 +18,14 @@ WIT = ZoneInfo("Asia/Jayapura")
 UTC = datetime.timezone.utc
 
 
+def _png():
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(buf, "PNG")
+    return buf.getvalue()
+
+
 def _events(n_small=3, big=6.4):
     ev = [{"latitude": -2.5, "longitude": 140.7, "magnitude": 2.0 + i * 0.1, "depth": 10.0, "time": "x",
            "location": "Dekat Jayapura-Papua"} for i in range(n_small)]
@@ -134,13 +142,89 @@ class BuildAndViewsTest(TestCase):
         Path(out).write_bytes(b"%PDF-1.4 palsu")
         return mock.Mock(returncode=0, stderr="")
 
-    def _build(self):
-        def fake_map(path, y, m):
-            raise RuntimeError("pygmt tidak ada")
+    SESAR_ROWS = [[1, "Sorong Fault", "Sorong Fault Waigeo", "Sesar geser", 7.7, 12.0, 120.0],
+                  [2, "Yapen Fault", "Yapen <Barat>", "Sesar geser", 7.6, 20.0, 90.0]]
+
+    def _build(self, gmt_ok=False, fallback_ok=False, sesar_ok=True):
+        def gmt(path, y, m):
+            if not gmt_ok:
+                raise RuntimeError("pygmt tidak ada")
+            Path(path).write_bytes(_png())
+            return path.name
+
+        def fallback(path, y, m):
+            if not fallback_ok:
+                raise RuntimeError("tile OSM tidak terjangkau")
+            Path(path).write_bytes(_png())
+            return path.name
+        sesar_png = Path(self.tmp) / "sesar-src.png"
+        sesar_png.write_bytes(_png())
+
+        def sesar(*a, **kw):
+            if not sesar_ok:
+                raise RuntimeError("pygmt tidak ada")
+            return sesar_png, self.SESAR_ROWS
         with mock.patch("repository.views._qc_map_entries_by_date", return_value=_events()), \
-                mock.patch("buletin.figures.seismicity_map", side_effect=fake_map), \
+                mock.patch("buletin.sesar.render_png", side_effect=sesar), \
+                mock.patch("buletin.figures.seismicity_map", side_effect=gmt), \
+                mock.patch("buletin.figures.seismicity_map_fallback", side_effect=fallback), \
                 mock.patch("buletin.builder.subprocess.run", side_effect=self._fake_chrome):
             return builder.build(2026, 10)
+
+    def _saved(self):
+        return json.loads((builder.edisi_dir(2026, 10) / "data.json").read_text())
+
+    def test_peta_gmt_utama(self):
+        self._build(gmt_ok=True)
+        figs = self._saved()["_figs"]
+        self.assertEqual(figs["peta_seismisitas"], "peta-seismisitas.png")
+        self.assertNotIn("peta_seismisitas_cadangan", figs)
+        self.assertFalse(any("peta" in w.lower() and "seismisitas" in w.lower()
+                             for w in builder.status(2026, 10)["warnings"]))
+
+    def test_peta_cadangan_bila_gmt_gagal(self):
+        self._build(fallback_ok=True)
+        figs = self._saved()["_figs"]
+        self.assertTrue(figs["peta_seismisitas_cadangan"])
+        self.assertTrue(any("peta cadangan OpenStreetMap" in w for w in builder.status(2026, 10)["warnings"]))
+        html = (builder.edisi_dir(2026, 10) / "buletin.html").read_text()
+        self.assertIn("(peta dasar OpenStreetMap)", html)
+        self.assertNotIn("Bintang merah", html)
+
+    def test_lampiran_peta_sesar(self):
+        self._build(gmt_ok=True)
+        saved = self._saved()
+        self.assertEqual(saved["_figs"]["peta_sesar"], "peta-sesar-papua.png")
+        self.assertEqual(saved["sesar"][1][2], "Yapen <Barat>")
+        html = (builder.edisi_dir(2026, 10) / "buletin.html").read_text()
+        self.assertIn("Peta Sesar Aktif Wilayah Papua", html)
+        self.assertIn("Segmen sesar aktif wilayah Papua", html)
+        self.assertIn("Yapen &lt;Barat&gt;", html)
+        self.assertIn("Peta sesar aktif wilayah Papua · Terbit-terbenam", html)     # daftar isi
+        self.assertIn("Tabel 1. K-indeks", html)                 # tanpa gempabumi dirasakan: nomor tidak loncat
+        self.assertIn("Tabel 2. Segmen sesar", html)
+        from docx import Document
+        doc = Document(str(builder.edisi_dir(2026, 10) / "buletin.docx"))
+        self.assertIn("Peta Sesar Aktif Wilayah Papua", [p.text for p in doc.paragraphs])
+
+    def test_peta_sesar_gagal(self):
+        self._build(gmt_ok=True, sesar_ok=False)
+        self.assertEqual(builder.status(2026, 10)["state"], "ready")
+        self.assertTrue(any("Peta sesar aktif Papua" in w for w in builder.status(2026, 10)["warnings"]))
+        html = (builder.edisi_dir(2026, 10) / "buletin.html").read_text()
+        self.assertNotIn("Peta Sesar Aktif Wilayah Papua", html)
+        self.assertIn("Glosarium · Terbit-terbenam", html)
+
+    def test_gmt_dicoba_ulang(self):
+        from buletin import figures
+        out = Path(self.tmp) / "src.png"
+        out.write_bytes(b"png")
+        with mock.patch("repository.views.gmt_seismicity_png", side_effect=[RuntimeError("sesaat"), out]) as gmt:
+            self.assertEqual(figures.seismicity_map(Path(self.tmp) / "peta.png", 2026, 10), "peta.png")
+        self.assertEqual(gmt.call_count, 2)
+        with mock.patch("repository.views.gmt_seismicity_png", side_effect=RuntimeError("rusak")):
+            with self.assertRaises(RuntimeError):
+                figures.seismicity_map(Path(self.tmp) / "peta.png", 2026, 10)
 
     def test_build_writes_pdf_docx_and_status(self):
         self.assertTrue(self._build())
@@ -148,7 +232,7 @@ class BuildAndViewsTest(TestCase):
         st = builder.status(2026, 10)
         self.assertEqual(st["state"], "ready", st)
         self.assertEqual(st["palette"], PALETTES[10][0])
-        self.assertTrue(any("Peta seismisitas" in w for w in st["warnings"]))
+        self.assertTrue(any("Peta seismisitas (GMT maupun cadangan OSM)" in w for w in st["warnings"]))
         self.assertTrue((d / "buletin.pdf").read_bytes().startswith(b"%PDF"))
         from docx import Document
         doc = Document(str(d / "buletin.docx"))
@@ -196,7 +280,13 @@ class BuildAndViewsTest(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn("Oktober 2026.docx", r["Content-Disposition"])
         self.assertEqual(self.client.get(reverse("buletin:unduh", args=[2026, 10, "exe"])).status_code, 404)
-        self.assertContains(self.client.get(url), "Siap")
+        idx = self.client.get(url)
+        self.assertContains(idx, "Siap")
+        self.assertContains(idx, "Generate ulang")
+        self.assertContains(idx, 'href="/lapbul/buletin/2026/10/" target="_blank"')
+        with mock.patch("buletin.tasks.build_buletin.delay") as delay:              # tombol Generate ulang
+            self.client.post(reverse("buletin:siapkan"), {"year": 2026, "month": 10})
+        delay.assert_called_once_with(2026, 10)
 
     def test_future_or_invalid_month_rejected(self):
         self.client.force_login(self.user)

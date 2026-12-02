@@ -103,8 +103,16 @@ def make_figures(d, outdir, pal, warn):
             warn.append(f"{label} tidak bisa dibuat: {str(exc)[:200]}")
 
     g, h, m, p = d["gempa"], d["hujan"], d["magnet"], d["petir"]
-    run("peta_seismisitas", "Peta seismisitas (GMT)", figures.seismicity_map, img / "peta-seismisitas.png",
-        d["year"], d["month"])
+    try:
+        figs["peta_seismisitas"] = figures.seismicity_map(img / "peta-seismisitas.png", d["year"], d["month"])
+    except Exception as exc:                      # noqa: BLE001 — PyGMT gagal: pakai peta cadangan
+        logger.warning("Buletin %s: peta GMT gagal: %s", lab, exc)
+        run("peta_seismisitas", "Peta seismisitas (GMT maupun cadangan OSM)", figures.seismicity_map_fallback,
+            img / "peta-seismisitas.png", d["year"], d["month"])
+        if figs.get("peta_seismisitas"):
+            figs["peta_seismisitas_cadangan"] = True
+            warn.append(f"Peta GMT gagal dibuat ({str(exc)[:150]}); dipakai peta cadangan OpenStreetMap. "
+                        "Siapkan ulang bila ingin peta GMT.")
     if g["n"]:
         run("gempa_mag", "Grafik magnitudo", figures.hbars, img / "gempa-magnitudo.png", g["mag_dist"], s["s2"], navy)
         run("gempa_depth", "Grafik kedalaman", figures.hbars, img / "gempa-kedalaman.png", g["depth_dist"], s["s2"],
@@ -140,6 +148,15 @@ def make_figures(d, outdir, pal, warn):
             d["month"])
     else:
         warn.append("Grid bulanan petir belum tersedia, peta kerapatan tidak dimuat.")
+    try:
+        from . import sesar
+        png, d["sesar"] = sesar.render_png()
+        shutil.copyfile(png, img / "peta-sesar-papua.png")
+        figs["peta_sesar"] = "peta-sesar-papua.png"
+    except Exception as exc:                      # noqa: BLE001 — lampiran tanpa peta sesar
+        logger.warning("Buletin %s: peta sesar gagal: %s", lab, exc)
+        warn.append(f"Peta sesar aktif Papua tidak bisa dibuat: {str(exc)[:200]}")
+        d.setdefault("sesar", [])
     for i, k in enumerate(d["kegiatan"]):
         for j, (path, _cap) in enumerate(k["images"]):
             run(f"berita_{i}_{j}", f"Foto kegiatan {k['tanggal']}", figures.copy_image, path,

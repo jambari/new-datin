@@ -163,13 +163,44 @@ def petir_bars(path, days, c_neg, c_pos, navy, label):
 
 
 # --------------------------------------------------------------------- peta & gambar luar
-def seismicity_map(path, year, month):
+def _month_range(year, month):
     import calendar
     import datetime
+    return datetime.date(year, month, 1), datetime.date(year, month, calendar.monthrange(year, month)[1])
+
+
+GMT_TRIES = 2       # PyGMT kadang gagal sesaat (mis. unduhan relief pertama kali): coba sekali lagi
+
+
+def seismicity_map(path, year, month):
+    """Peta seismisitas PyGMT, sama dengan tab Peta Seismisitas (GMT) di Lapbul › Gempa."""
     from repository.views import gmt_seismicity_png
-    start = datetime.date(year, month, 1)
-    end = datetime.date(year, month, calendar.monthrange(year, month)[1])
-    shutil.copyfile(gmt_seismicity_png(start, end, timeout=180), path)
+    start, end = _month_range(year, month)
+    for attempt in range(1, GMT_TRIES + 1):
+        try:
+            shutil.copyfile(gmt_seismicity_png(start, end, timeout=180), path)
+            return path.name
+        except RuntimeError:
+            if attempt == GMT_TRIES:
+                raise
+            logger.warning("Peta GMT %s-%s gagal (percobaan %s), dicoba lagi", year, month, attempt)
+
+
+def seismicity_map_fallback(path, year, month):
+    """Cadangan bila PyGMT gagal: peta episenter matplotlib + OpenStreetMap seperti laporan Bukti SKP Gempabumi."""
+    import base64
+    from reporting.builders.gempabumi import _depth_class, _map
+    from repository.views import _qc_map_entries_by_date
+    start, end = _month_range(year, month)
+    events = []
+    for e in _qc_map_entries_by_date(start, end):
+        dclass, dcolor = _depth_class(e["depth"])
+        events.append({"lat": e["latitude"], "lon": e["longitude"], "mag": e["magnitude"], "depth": e["depth"],
+                       "depth_class": dclass, "depth_color": dcolor})
+    if not events:
+        raise RuntimeError("tidak ada gempabumi untuk dipetakan")
+    uri = _map(events)
+    Path(path).write_bytes(base64.b64decode(uri.split(",", 1)[1]))
     return path.name
 
 

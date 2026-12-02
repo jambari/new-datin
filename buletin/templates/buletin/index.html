@@ -20,7 +20,7 @@
           <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
         {% endfor %}
 
-        <form method="post" action="{% url 'buletin:siapkan' %}" class="mb-6 rounded-xl bg-white p-6 shadow">
+        <form method="post" action="{% url 'buletin:siapkan' %}" target="_blank" class="mb-6 rounded-xl bg-white p-6 shadow">
           {% csrf_token %}
           <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan buletin</h2>
           <div class="grid gap-4 md:grid-cols-2">
@@ -46,7 +46,7 @@
               {% endfor %}
             </div>
           </div>
-          <p class="mt-4 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 1–3 menit: peta GMT, peta petir, PDF, Word). Menyiapkan ulang bulan yang sama akan menimpa hasil sebelumnya.</p>
+          <p class="mt-4 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 1–3 menit: peta GMT, peta petir, PDF, Word). Menyiapkan ulang bulan yang sama akan menimpa hasil sebelumnya. Progres dan pratinjau terbuka di tab baru.</p>
           <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan buletin</button>
         </form>
 
@@ -69,11 +69,18 @@
                 </td>
                 <td class="text-gray-500">{{ e.finished|slice:":16"|cut:"T"|default:"–" }}{% if e.by %} · {{ e.by }}{% endif %}</td>
                 <td class="text-right" style="white-space:nowrap">
-                  <a class="text-blue-700 hover:underline" href="{% url 'buletin:pratinjau' e.year e.month %}">Pratinjau</a>
+                  <a class="text-blue-700 hover:underline" href="{% url 'buletin:pratinjau' e.year e.month %}" target="_blank" rel="noopener">Pratinjau ↗</a>
                   {% if e.state == 'ready' %}
                   · <a class="text-red-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'pdf' %}">PDF</a>
                   · <a class="text-blue-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'docx' %}">Word</a>
                   {% endif %}
+                  <form method="post" action="{% url 'buletin:siapkan' %}" target="_blank" style="display:inline;margin-left:8px;"
+                        onsubmit="return confirm('Generate ulang buletin {{ e.label }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">
+                    {% csrf_token %}
+                    <input type="hidden" name="year" value="{{ e.year }}"><input type="hidden" name="month" value="{{ e.month }}">
+                    <button type="submit" {% if e.state == 'building' %}disabled title="Sedang disiapkan"{% endif %}
+                            style="padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;border:none;background:{% if e.state == 'building' %}#9ca3af;cursor:not-allowed{% else %}#374151;cursor:pointer{% endif %};">↻ Generate ulang</button>
+                  </form>
                 </td>
               </tr>
             {% endfor %}

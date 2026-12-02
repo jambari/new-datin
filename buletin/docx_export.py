@@ -159,7 +159,11 @@ class Doc:
         if not name:
             self.note(f"[Gambar tidak tersedia: {caption}]")
             return
-        self.doc.add_picture(str(self.imgdir / name), width=Mm(width_mm))
+        try:
+            self.doc.add_picture(str(self.imgdir / name), width=Mm(width_mm))
+        except Exception:                         # noqa: BLE001 — gambar rusak tidak menggagalkan dokumen
+            self.note(f"[Gambar tidak bisa dimuat: {caption}]")
+            return
         self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
         self.figno += 1
         self.caption(f"Gambar {self.figno}", caption)
@@ -318,8 +322,9 @@ class Doc:
         self.lead(f"Data dan informasi gempabumi diperoleh dari hasil analisis SeisComP di Stasiun Geofisika Kelas I "
                   f"Jayapura (Repositori Angkasa). Selama {lab} tercatat **{n0(g['n'])} gempabumi** di Papua dan "
                   f"sekitarnya" + (f"; **{len(felt)} di antaranya dirasakan** oleh masyarakat." if felt else "."))
-        self.figure("peta_seismisitas", f"Peta seismisitas Papua dan sekitarnya, {lab}. Bintang merah: gempabumi "
-                                        f"dirasakan.")
+        self.figure("peta_seismisitas", f"Peta sebaran episenter gempabumi Papua dan sekitarnya, {lab} (peta dasar "
+                                        f"OpenStreetMap)." if self.figs.get("peta_seismisitas_cadangan") else
+                    f"Peta seismisitas Papua dan sekitarnya, {lab}. Bintang merah: gempabumi dirasakan.")
         md, dd = g["mag_dist"], g["depth_dist"]
         big = g["biggest"]
         self.heading("Sebaran magnitudo dan kedalaman", 2, "s2")
@@ -449,6 +454,26 @@ class Doc:
                 self.para(f"**{t}.** {dd}", size=9)
         self.page_break()
 
+    def sesar(self):
+        if not self.figs.get("peta_sesar"):
+            return
+        self.kicker("Lampiran · Sesar Aktif", "s7")
+        self.heading("Peta Sesar Aktif Wilayah Papua")
+        self.para("Sesar aktif di Papua, Papua Pegunungan, Papua Selatan, Papua Tengah, Papua Barat, dan Papua Barat "
+                  "Daya. Nomor pada peta merujuk ke tabel segmen di bawah. Garis abu-abu adalah sesar di luar wilayah "
+                  "Papua.", size=9)
+        self.figure("peta_sesar", "Peta sesar aktif wilayah Papua. Data sesar: PuSGeN 2024, Peta Sumber dan Bahaya "
+                                  "Gempa Indonesia Tahun 2024; digambar ulang oleh Stasiun Geofisika Kelas I Jayapura.")
+        rows = self.d.get("sesar") or []
+        if rows:
+            self.tabno += 1
+            self.caption(f"Tabel {self.tabno}", "Segmen sesar aktif wilayah Papua (PuSGeN 2024)")
+            self.table(["No", "Sesar", "Segmen", "Tipe", "Mmax", "Slip rate (mm/th)", "Panjang (km)"],
+                       [[r[0], r[1], r[2], r[3], d1(r[4]) if r[4] is not None else "–",
+                         d1(r[5]) if r[5] is not None else "–", d1(r[6], 0) if r[6] is not None else "–"] for r in rows],
+                       widths=[9, 36, 48, 22, 13, 20, 20], size=7.5)
+        self.page_break()
+
     def lampiran(self):
         lp = self.d["lampiran"]
         self.kicker(f"Lampiran · Prakiraan {lp['label']}", "s7")
@@ -471,6 +496,7 @@ class Doc:
         self.petir()
         self.kegiatan()
         self.istilah()
+        self.sesar()
         self.lampiran()
         part = path.with_suffix(".part.docx")
         self.doc.save(part)

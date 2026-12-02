@@ -218,5 +218,8 @@ td.r, th.r { text-align: right; } td.c, th.c { text-align: center; }
 .ttm table { font-size: 6.6pt; }
 .ttm th { padding: 1.2mm 1mm; font-size: 5.6pt; letter-spacing: .03em; }
 .ttm td { padding: .85mm 1mm; }
+.sesar { font-size: 6.4pt; }
+.sesar th { padding: 1.2mm 1mm; font-size: 5.6pt; letter-spacing: .03em; }
+.sesar td { padding: .75mm 1mm; line-height: 1.25; }
 /* Pratinjau di layar: halaman bertumpuk di tengah */
 @media screen { body { padding: 1px 0; } }

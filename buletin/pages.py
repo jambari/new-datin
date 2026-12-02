@@ -61,7 +61,7 @@ def daftar(items):
 class Book:
     def __init__(self, data, figs, pal, asset):
         self.d, self.figs, self.pal, self.asset = data, figs, pal, asset
-        self.pages, self.first_page, self.figno = [], {}, 0
+        self.pages, self.first_page, self.figno, self.tabno = [], {}, 0, 0
         self.edisi = f"Edisi {data['label']}"
 
     # ---------------------------------------------------------------- komponen
@@ -161,8 +161,9 @@ class Book:
                                     + (" dan peta kerapatan" if self.figs.get("peta_petir") else "")),
             ("s6", "Kegiatan", " · ".join(e(k["title"]) for k in keg[:2]) + (" · …" if len(keg) > 2 else "")
              if keg else "Tidak ada kegiatan yang dipublikasikan bulan ini"),
-            ("s7", "Daftar Istilah & Lampiran", f"Glosarium · Terbit-terbenam Matahari dan Bulan, "
-                                                f"{d['lampiran']['label']}"),
+            ("s7", "Daftar Istilah & Lampiran", "Glosarium · "
+             + ("Peta sesar aktif wilayah Papua · " if self.figs.get("peta_sesar") else "")
+             + f"Terbit-terbenam Matahari dan Bulan, {d['lampiran']['label']}"),
         ]
         rows = "".join(
             f'<a style="--c:{self.color(s)}"><span class="n">{SECTIONS[s][0] if SECTIONS[s][0] != "—" else "L"}'
@@ -306,7 +307,7 @@ class Book:
 <div class="body">
   <div class="stats" style="margin-bottom:5mm">{self.stat(n0(g["n"]), "gempabumi tercatat", hl=True)}{self.stat(f"{d1(g['mag_min'])}–{d1(g['mag_max'])}" if g["n"] else "–", "rentang magnitudo", "M")}{self.stat(str(len(felt)), "gempabumi dirasakan")}{self.stat(g["felt_mmi_max_romawi"] or "–", "intensitas maksimum", "MMI")}</div>
   <p class="lead">Data dan informasi gempabumi diperoleh dari hasil analisis SeisComP di Stasiun Geofisika Kelas I Jayapura (Repositori Angkasa). Selama {lab} tercatat <b>{n0(g["n"])} gempabumi</b> di Papua dan sekitarnya{f"; <b>{len(felt)} di antaranya dirasakan</b> oleh masyarakat" if felt else ""}.</p>
-  {self.figimg("peta_seismisitas", f"Peta seismisitas Papua dan sekitarnya, {lab}. Bintang merah: gempabumi dirasakan.", "height:118mm;width:auto;max-width:100%;margin:0 auto", "frame")}
+  {self.figimg("peta_seismisitas", self.peta_caption(), "height:118mm;width:auto;max-width:100%;margin:0 auto", "frame")}
 </div>''', opener=True)
         md, dd = g["mag_dist"], g["depth_dist"]
         big_txt = (f" Gempabumi terbesar bermagnitudo <b>M {d1(big['mag'])}</b> di {e(big['location'])} pada kedalaman "
@@ -333,8 +334,9 @@ class Book:
   <div class="kicker">Gempabumi Dirasakan</div>
   <h2 style="margin-top:1.5mm">{f"{TERBILANG.get(len(felt), str(len(felt))).capitalize()} gempabumi dirasakan masyarakat" if felt else "Tidak ada gempabumi dirasakan"}</h2>
   {felt_txt or f'<p>Selama {lab} tidak ada laporan gempabumi yang dirasakan masyarakat di wilayah Papua.</p>'}
-  {'<p class="note">Rincian setiap kejadian disajikan pada Tabel 1, dan peta guncangan (<em>shakemap</em>) pada halaman berikutnya.</p>' if felt else ""}
+  {f'<p class="note">Rincian setiap kejadian disajikan pada Tabel {self.tabno + 1}, dan peta guncangan (<em>shakemap</em>) pada halaman berikutnya.</p>' if felt else ""}
 </div>''')
+        tno = self.next_table() if felt else None
         for i in range(0, len(felt), FELT_PER_PAGE):
             chunk = felt[i:i + FELT_PER_PAGE]
             rows = "".join(
@@ -350,7 +352,7 @@ class Book:
       <p class="note">Sumber: SeisComP dan BMKG ShakeMap, Stasiun Geofisika Kelas I Jayapura.</p></div></div>''' if last else ""
             self.page("s2", f'''<div class="body">
   <div class="kicker">Gempabumi Dirasakan</div>
-  <h2 style="margin-top:1.5mm">Tabel 1. Gempabumi dirasakan, {lab}{" (lanjutan)" if i else ""}</h2>
+  <h2 style="margin-top:1.5mm">Tabel {tno}. Gempabumi dirasakan, {lab}{" (lanjutan)" if i else ""}</h2>
   <table>
     <tr><th class="c">No</th><th>Waktu (WIT)</th><th class="r">Lintang</th><th class="r">Bujur</th><th class="c">Mag</th><th class="r">Kedl. (km)</th><th>Lokasi episenter</th><th>Dirasakan (MMI)</th></tr>
     {rows}
@@ -364,6 +366,12 @@ class Book:
             self.page("s2", f'''<div class="body">
   <div class="kicker">Gempabumi Dirasakan · Peta Guncangan {part[0][0] + 1}–{part[-1][0] + 1}</div><div class="sp2"></div>
   <div class="sm-grid">{cards}</div></div>''')
+
+    def peta_caption(self):
+        lab = self.d["label"]
+        if self.figs.get("peta_seismisitas_cadangan"):
+            return f"Peta sebaran episenter gempabumi Papua dan sekitarnya, {lab} (peta dasar OpenStreetMap)."
+        return f"Peta seismisitas Papua dan sekitarnya, {lab}. Bintang merah: gempabumi dirasakan."
 
     def shakemap_card(self, i, f):
         self.figno += 1
@@ -433,7 +441,7 @@ class Book:
         self.page("s4", f'''<div class="body"><div class="row">
   <div style="flex:1.45">
     <div class="kicker">Magnet Bumi · Data</div>
-    <h2 style="margin-top:1.5mm;font-size:12pt">Tabel 2. K-indeks per 3 jam dan A-indeks harian</h2><div class="note" style="margin:-1.5mm 0 2mm">Kolom 00–21 = jam awal setiap periode 3 jam (UTC).</div>
+    <h2 style="margin-top:1.5mm;font-size:12pt">Tabel {self.next_table()}. K-indeks per 3 jam dan A-indeks harian</h2><div class="note" style="margin:-1.5mm 0 2mm">Kolom 00–21 = jam awal setiap periode 3 jam (UTC).</div>
     <table style="font-size:6.9pt">
       <tr><th class="c">Tgl</th>{"".join(f'<th class="c" style="padding:1.4mm 0;font-size:5.8pt;letter-spacing:0">{hh}</th>' for hh in ["00", "03", "06", "09", "12", "15", "18", "21"])}<th class="r">A</th><th>Kriteria</th></tr>
       {"".join(krow(x) for x in m["days"])}
@@ -531,6 +539,39 @@ class Book:
   <div class="c2 gl">{gl}</div>
 </div>''')
 
+    def sesar(self):
+        """Lampiran: peta sesar aktif wilayah Papua (digambar ulang dari data PuSGeN 2024) + tabel segmen."""
+        if not self.figs.get("peta_sesar"):
+            return
+        rows = self.d.get("sesar") or []
+        self.page("s7", f'''<div class="body">
+  <div class="kicker">Lampiran · Sesar Aktif</div>
+  <h2 style="margin-top:1.5mm">Peta Sesar Aktif Wilayah Papua</h2>
+  <p class="small" style="max-width:165mm">Sesar aktif di Papua, Papua Pegunungan, Papua Selatan, Papua Tengah, Papua Barat, dan Papua Barat Daya. Nomor pada peta merujuk ke tabel segmen di halaman berikutnya. Garis abu-abu adalah sesar di luar wilayah Papua.</p>
+  {self.figimg("peta_sesar", "Peta sesar aktif wilayah Papua. Data sesar: PuSGeN 2024, Peta Sumber dan Bahaya Gempa Indonesia Tahun 2024; digambar ulang oleh Stasiun Geofisika Kelas I Jayapura.", "width:100%;height:auto", "frame")}
+</div>''')
+        if not rows:
+            return
+        half = (len(rows) + 1) // 2
+
+        def tabel(part):
+            body = "".join(
+                f'<tr><td class="c"><b>{r[0]}</b></td><td><b>{e(r[1])}</b><br><span class="muted">{e(r[2])}</span></td>'
+                f'<td>{e(r[3]).replace("Sesar ", "")}</td><td class="r">{d1(r[4]) if r[4] is not None else "–"}</td>'
+                f'<td class="r">{d1(r[5]) if r[5] is not None else "–"}</td></tr>' for r in part)
+            return ('<table class="sesar"><tr><th class="c">No</th><th>Sesar · segmen</th><th>Tipe</th>'
+                    '<th class="r">Mmax</th><th class="r">Slip<br>mm/th</th></tr>' + body + "</table>")
+        self.page("s7", f'''<div class="body">
+  <div class="kicker">Lampiran · Sesar Aktif</div>
+  <h2 style="margin-top:1.5mm">Tabel {self.next_table()}. Segmen sesar aktif wilayah Papua</h2>
+  <div class="ttm-grid">{tabel(rows[:half])}{tabel(rows[half:])}</div>
+  <p class="note" style="margin-top:2mm">Mmax: magnitudo maksimum yang mungkin dihasilkan segmen; slip rate: laju pergeseran (mm/tahun). Sumber: PuSGeN 2024.</p>
+</div>''')
+
+    def next_table(self):
+        self.tabno += 1
+        return self.tabno
+
     def lampiran(self):
         d, lp = self.d, self.d["lampiran"]
         cities = lp["cities"]
@@ -567,6 +608,7 @@ class Book:
         self.petir()
         self.kegiatan()
         self.istilah()
+        self.sesar()
         self.lampiran()
         return self.pages
 
