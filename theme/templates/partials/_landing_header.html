@@ -82,11 +82,19 @@
             <div class="pn-fly-menu">
               <a href="{% url 'utilitas:alat' 'kompres-pdf' %}">Compress PDF</a>
               <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}">Word to PDF</a>
+              <a href="{% url 'utilitas:alat' 'excel-ke-pdf' %}">Excel to PDF</a>
+              <a href="{% url 'utilitas:alat' 'ppt-ke-pdf' %}">PowerPoint to PDF</a>
               <a href="{% url 'utilitas:alat' 'gabung-pdf' %}">Combine PDF</a>
               <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}">JPG/PNG to PDF</a>
               <a href="{% url 'utilitas:alat' 'pisah-pdf' %}">Split PDF</a>
               <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
               <a href="{% url 'utilitas:alat' 'pdf-ke-jpg' %}">PDF to JPG</a>
+            </div>
+          </div>
+          <div class="pn-fly">
+            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> Gambar</a>
+            <div class="pn-fly-menu">
+              <a href="{% url 'utilitas:alat' 'kompres-foto' %}">Kompres Foto</a>
             </div>
           </div>
         </div>

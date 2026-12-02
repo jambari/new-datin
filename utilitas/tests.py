@@ -105,6 +105,42 @@ class ToolsTest(TempRootMixin, TestCase):
         self.assertEqual(out.name, "lap.jpg")
         self.assertEqual(Image.open(out).width, 1240)
 
+    def test_kompres_foto_ke_target(self):
+        import random
+        rnd = random.Random(1)
+        im = Image.new("RGB", (1600, 1200))
+        im.putdata([(rnd.randrange(256), rnd.randrange(256), rnd.randrange(256)) for _ in range(1600 * 1200)])
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=95)
+        a = self.tulis("foto.jpg", buf.getvalue())
+        self.assertGreater(a.stat().st_size, 500 * 1024)
+        out, info = tools.kompres_foto([a], {"target": "100"}, self.outdir())
+        self.assertLessEqual(out.stat().st_size, 100 * 1024)
+        self.assertEqual(out.name, "foto-100kb.jpg")
+        # PNG transparan + target isian bebas + batas sisi, banyak berkas → ZIP
+        b = self.tulis("logo.png", img_bytes("PNG", size=(900, 300), mode="RGBA"))
+        out, _ = tools.kompres_foto([a, b], {"target": "lain", "target_lain": "60", "sisi": "800"}, self.outdir())
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(sorted(z.namelist()), ["foto-60kb.jpg", "logo-60kb.jpg"])
+            for n in z.namelist():
+                self.assertLessEqual(len(z.read(n)), 60 * 1024)
+                self.assertLessEqual(max(Image.open(io.BytesIO(z.read(n))).size), 800)
+        with self.assertRaisesRegex(tools.GagalKonversi, "antara 10"):
+            tools.kompres_foto([a], {"target": "lain", "target_lain": "3"}, self.outdir())
+
+    @skipUnless(tools.soffice_bin(), "LibreOffice tidak ada")
+    def test_excel_ke_pdf(self):
+        from openpyxl import Workbook
+        wb = Workbook()
+        wb.active.append(["Stasiun", "Magnitudo"])
+        wb.active.append(["JAY", 5.1])
+        p = Path(self.tmp) / "data.xlsx"
+        wb.save(p)
+        for opsi in ({"satu_halaman": "0"}, {"satu_halaman": "1"}):
+            out, _ = tools.excel_ke_pdf([p], opsi, self.outdir())
+            with fitz.open(out) as d:
+                self.assertIn("Magnitudo", d[0].get_text())
+
     def test_pdf_terkunci_ditolak(self):
         doc = fitz.open()
         doc.new_page()

@@ -1,35 +1,38 @@
 {% extends 'base.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
-{% block seo_title %}Utilitas PDF Gratis – Compress, Combine, Split, Word ↔ PDF · BMKG Jayapura{% endblock %}
-{% block meta_description %}Alat PDF gratis tanpa daftar dan tanpa watermark: kompres PDF, gabung PDF, pisah PDF, Word ke PDF, PDF ke Word, JPG/PNG ke PDF, dan PDF ke JPG. Diproses aman di server Stasiun Geofisika Jayapura BMKG.{% endblock %}
-{% block meta_keywords %}pdf gratis, compress pdf, kompres pdf, gabung pdf, combine pdf, split pdf, pisah pdf, word to pdf, pdf to word, jpg to pdf, pdf to jpg, alat pdf online gratis, BMKG Jayapura{% endblock %}
-{% block og_title %}Utilitas PDF Gratis · Stasiun Geofisika Jayapura BMKG{% endblock %}
-{% block og_description %}Kompres, gabung, pisah, dan konversi PDF secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
-{% block twitter_title %}Utilitas PDF Gratis · BMKG Jayapura{% endblock %}
-{% block twitter_description %}Kompres, gabung, pisah, dan konversi PDF secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
+{% block seo_title %}Utilitas Gratis – PDF, Word, Excel, PowerPoint & Kompres Foto · BMKG Jayapura{% endblock %}
+{% block meta_description %}Alat gratis tanpa daftar dan tanpa watermark: kompres PDF, gabung dan pisah PDF, Word/Excel/PowerPoint ke PDF, PDF ke Word, PDF ke JPG, JPG ke PDF, dan kompres foto ke 100–200 KB. Diproses aman di server Stasiun Geofisika Jayapura BMKG.{% endblock %}
+{% block meta_keywords %}pdf gratis, compress pdf, kompres pdf, gabung pdf, combine pdf, split pdf, pisah pdf, word to pdf, pdf to word, jpg to pdf, pdf to jpg, excel to pdf, ppt to pdf, kompres foto, kompres foto 200kb, alat pdf online gratis, BMKG Jayapura{% endblock %}
+{% block og_title %}Utilitas Gratis: PDF & Foto · Stasiun Geofisika Jayapura BMKG{% endblock %}
+{% block og_description %}Kompres, gabung, pisah, dan konversi PDF serta kompres foto secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
+{% block twitter_title %}Utilitas Gratis: PDF & Foto · BMKG Jayapura{% endblock %}
+{% block twitter_description %}Kompres, gabung, pisah, dan konversi PDF serta kompres foto secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
 {% block extra_head %}{% include 'utilitas/_gaya.html' %}{{ jsonld }}{% endblock %}
 {% block content %}
 <div class="ut">
   <section class="ut-hero">
     <div class="w">
-      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › Utilitas PDF</nav>
-      <h1>Utilitas PDF <span class="ut-gratis">Gratis</span></h1>
-      <p>Kompres, gabung, pisah, dan konversi dokumen secara gratis, tanpa daftar dan tanpa watermark. Berkas diproses di server Stasiun Geofisika Kelas I Jayapura BMKG dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah.</p>
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › Utilitas</nav>
+      <h1>Utilitas <span class="ut-gratis">Gratis</span></h1>
+      <p>Kompres, gabung, pisah, dan konversi dokumen, serta perkecil ukuran foto secara gratis, tanpa daftar dan tanpa watermark. Berkas diproses di server Stasiun Geofisika Kelas I Jayapura BMKG dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah.</p>
     </div>
   </section>
   <div class="ut-wrap">
+    {% for nama, daftar in grup %}
+    <h2 style="margin:{% if forloop.first %}0{% else %}28px{% endif %} 0 12px;font-size:1.1rem;font-weight:800;">{{ nama }}</h2>
     <div class="ut-grid">
-      {% for a in alat %}
+      {% for a in daftar %}
       <a href="{% url 'utilitas:alat' a.slug %}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
         {% include 'utilitas/_ikon.html' %}
         <span>
-          <h2>{{ a.judul }}</h2>
+          <h3 style="margin:0;font-size:1.02rem;font-weight:700;">{{ a.judul }}</h3>
           <p>{{ a.desc }}</p>
           {% if not a.tersedia %}<p style="color:#b45309;font-weight:600;">Segera tersedia</p>{% endif %}
         </span>
       </a>
       {% endfor %}
     </div>
+    {% endfor %}
     {% include 'utilitas/_faq.html' %}
   </div>
 </div>

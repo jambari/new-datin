@@ -39,7 +39,7 @@ PENYEDIA = {"@type": "GovernmentOrganization", "name": "Stasiun Geofisika Kelas 
 
 def faq(t=None):
     """Tanya jawab yang tampil di halaman dan dipakai untuk data terstruktur FAQPage."""
-    nama = t["judul"] if t else "Utilitas PDF"
+    nama = t["judul"] if t else "Utilitas"
     return [
         (f"Apakah {nama} ini gratis?",
          "Ya, sepenuhnya gratis. Tidak perlu mendaftar atau masuk, tidak ada batas langganan, dan hasilnya tanpa "
@@ -67,11 +67,11 @@ def _abs(request, path):
 def _jsonld(request, t=None):
     index_url = _abs(request, reverse("utilitas:index"))
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": _abs(request, "/")},
-              {"@type": "ListItem", "position": 2, "name": "Utilitas PDF", "item": index_url}]
+              {"@type": "ListItem", "position": 2, "name": "Utilitas", "item": index_url}]
     tanya = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq(t)]}
     if t is None:
-        app = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Utilitas PDF Gratis",
+        app = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Utilitas Gratis: PDF dan Foto",
                "url": index_url, "isAccessibleForFree": True, "publisher": PENYEDIA,
                "hasPart": [{"@type": "WebApplication", "name": a["judul"],
                             "url": _abs(request, reverse("utilitas:alat", args=[s]))} for s, a in jobs.TOOLS.items()]}
@@ -88,8 +88,10 @@ def _jsonld(request, t=None):
 
 
 def index(request):
+    alat = [_alat(s) for s in jobs.TOOLS]
     return render(request, "utilitas/index.html", {
-        "alat": [_alat(s) for s in jobs.TOOLS], "simpan_menit": jobs.SIMPAN_MENIT,
+        "alat": alat, "simpan_menit": jobs.SIMPAN_MENIT,
+        "grup": [(nama, [a for a in alat if a["grup"] == kode]) for kode, nama in jobs.GRUP.items()],
         "faq": faq(), "jsonld": _jsonld(request), "max_mb": jobs.MAX_BERKAS_MB,
     })
 
@@ -130,7 +132,7 @@ def _kirim(request, t):
     if jobs.antrean_penuh():
         return _gagal(request, t, "Server sedang sibuk memproses berkas lain. Coba lagi beberapa menit lagi.", 503)
     try:
-        job_id = jobs.buat(t["slug"], uploads, {k: request.POST.get(k, "") for k in (*jobs.OPSI, "rentang")})
+        job_id = jobs.buat(t["slug"], uploads, {k: request.POST.get(k, "") for k in (*jobs.OPSI, *jobs.TEKS_BEBAS)})
     except ValueError as exc:
         return _gagal(request, t, str(exc))
     daftar = [j for j in request.session.get(SESI, []) if jobs.status(j)][-19:] + [job_id]

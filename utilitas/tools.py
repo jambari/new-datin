@@ -86,23 +86,47 @@ def kompres(files, opts, outdir):
 
 # --- Word → PDF ----------------------------------------------------------------------------------------
 
-def word_ke_pdf(files, opts, outdir):
+def office_ke_pdf(files, opts, outdir, jenis="Word"):
+    """Word/Excel/PowerPoint → PDF lewat LibreOffice headless.
+
+    Excel: opsi satu_halaman=1 mencetak tiap sheet utuh pada satu halaman (filter SinglePageSheets),
+    sehingga tabel lebar tidak terpotong ke banyak halaman.
+    """
     soffice = soffice_bin()
     if not soffice:
-        raise GagalKonversi("LibreOffice belum terpasang di server; Word → PDF belum bisa dipakai.")
+        raise GagalKonversi(f"LibreOffice belum terpasang di server; {jenis} → PDF belum bisa dipakai.")
     src = files[0]
     profil = outdir.parent / "lo-profil"
     work = outdir.parent / "lo-out"
     work.mkdir(exist_ok=True)
+    target = "pdf"
+    if jenis == "Excel" and opts.get("satu_halaman") == "1":
+        target = 'pdf:calc_pdf_Export:{"SinglePageSheets":{"type":"boolean","value":"true"}}'
     _run([soffice, f"-env:UserInstallation={profil.as_uri()}", "--headless", "--norestore", "--nologo",
-          "--convert-to", "pdf", "--outdir", str(work), str(src)], 300, "Konversi Word gagal")
+          "--convert-to", target, "--outdir", str(work), str(src)], 300, f"Konversi {jenis} gagal")
     hasil = work / f"{src.stem}.pdf"
     if not hasil.is_file():
-        raise GagalKonversi("Konversi Word gagal: LibreOffice tidak menghasilkan PDF.")
+        raise GagalKonversi(f"Konversi {jenis} gagal: LibreOffice tidak menghasilkan PDF. "
+                            "Pastikan berkas tidak dikunci kata sandi.")
     out = outdir / hasil.name
     shutil.move(hasil, out)
     shutil.rmtree(profil, ignore_errors=True)
-    return out, f"{src.name} → PDF {ukuran(out.stat().st_size)}."
+    import fitz
+    with fitz.open(out) as d:
+        n = d.page_count
+    return out, f"{src.name} → PDF {n} halaman ({ukuran(out.stat().st_size)})."
+
+
+def word_ke_pdf(files, opts, outdir):
+    return office_ke_pdf(files, opts, outdir, "Word")
+
+
+def excel_ke_pdf(files, opts, outdir):
+    return office_ke_pdf(files, opts, outdir, "Excel")
+
+
+def ppt_ke_pdf(files, opts, outdir):
+    return office_ke_pdf(files, opts, outdir, "PowerPoint")
 
 
 # --- Gabung PDF ----------------------------------------------------------------------------------------
@@ -239,6 +263,100 @@ def gambar_ke_pdf(files, opts, outdir):
     doc.save(out, garbage=3, deflate=True)
     doc.close()
     return out, f"{len(files)} gambar → PDF {len(files)} halaman ({ukuran(out.stat().st_size)})."
+
+
+# --- Kompres foto --------------------------------------------------------------------------------------
+
+TARGET_KB = ("50", "100", "200", "300", "500", "1000")
+SISI_MAKS = {"asli": None, "2048": 2048, "1600": 1600, "1280": 1280, "1024": 1024, "800": 800}
+SISI_MIN = 160
+
+
+def _buka_foto(path):
+    """Foto RGB setelah rotasi EXIF; transparansi diganti latar putih (hasilnya JPG)."""
+    from PIL import Image, ImageOps
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Image.DecompressionBombWarning)
+        try:
+            im = Image.open(path)
+            im.load()
+        except Exception as exc:                            # noqa: BLE001
+            raise GagalKonversi(f"{path.name}: gambar rusak, terlalu besar, atau format tidak didukung.") from exc
+    im = ImageOps.exif_transpose(im)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, "white")
+        bg.paste(im, mask=im.split()[-1])
+        return bg
+    return im.convert("RGB") if im.mode != "RGB" else im
+
+
+def _jpeg(im, q):
+    import io
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=q, optimize=True, progressive=True)
+    return buf.getvalue()
+
+
+def kompres_foto_satu(im, target_bytes):
+    """JPEG terbaik (kualitas tertinggi) yang ≤ target_bytes; kecilkan dimensi bila kualitas 35 belum cukup.
+
+    Mengembalikan (bytes, kualitas, (lebar, tinggi)). Melempar GagalKonversi bila tetap tidak muat."""
+    from PIL import Image
+    while True:
+        lo, hi, best = 35, 92, None
+        while lo <= hi:                         # cari biner kualitas tertinggi yang muat
+            q = (lo + hi) // 2
+            data = _jpeg(im, q)
+            if len(data) <= target_bytes:
+                best, lo = (data, q), q + 1
+            else:
+                hi = q - 1
+        if best:
+            return best[0], best[1], im.size
+        if min(im.size) * 0.85 < SISI_MIN:
+            raise GagalKonversi("Target ukuran terlalu kecil untuk foto ini. Pilih target yang lebih besar.")
+        im = im.resize((max(1, int(im.width * 0.85)), max(1, int(im.height * 0.85))), Image.LANCZOS)
+
+
+def kompres_foto(files, opts, outdir):
+    from PIL import Image
+    if opts.get("target") == "lain":
+        try:
+            kb = int(opts.get("target_lain") or 0)
+        except ValueError:
+            kb = 0
+        if not 10 <= kb <= 20000:
+            raise GagalKonversi("Isi target ukuran antara 10 dan 20000 KB.")
+    else:
+        kb = int(opts.get("target") if opts.get("target") in TARGET_KB else 200)
+    sisi = SISI_MAKS.get(opts.get("sisi"), None)
+    hasil, ringkas, total_a, total_b = [], [], 0, 0
+    pakai = set()
+    for f in files:
+        im = _buka_foto(f)
+        if sisi and max(im.size) > sisi:
+            im.thumbnail((sisi, sisi), Image.LANCZOS)
+        data, q, (w, h) = kompres_foto_satu(im, kb * 1024)
+        nama = f"{f.stem}-{kb}kb.jpg"
+        while nama in pakai:
+            nama = f"{f.stem}-{len(pakai)}-{kb}kb.jpg"
+        pakai.add(nama)
+        p = outdir / nama
+        p.write_bytes(data)
+        hasil.append(p)
+        total_a += f.stat().st_size
+        total_b += len(data)
+        ringkas.append(f"{w}×{h} px, kualitas {q}")
+    if len(hasil) == 1:
+        return hasil[0], (f"{ukuran(total_a)} → {ukuran(total_b)} (target ≤ {kb} KB; {ringkas[0]}).")
+    out = outdir / f"foto-{kb}kb.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
+        for p in hasil:
+            z.write(p, p.name)
+            p.unlink()
+    return out, (f"{len(hasil)} foto: {ukuran(total_a)} → {ukuran(total_b)}, masing-masing ≤ {kb} KB "
+                 "(dalam ZIP).")
 
 
 # --- PDF → JPG ----------------------------------------------------------------------------------------

@@ -21,6 +21,8 @@ MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
 BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 
 PDF = {"ext": (".pdf",), "label": "PDF"}
+GRUP = {"pdf": "PDF", "gambar": "Gambar"}
+TEKS_BEBAS = {"rentang": 200, "target_lain": 6}     # opsi isian bebas (dipotong panjangnya)
 TOOLS = {
     "kompres-pdf": {
         "seo_judul": "Compress PDF Gratis – Kompres & Perkecil Ukuran PDF Online",
@@ -28,7 +30,7 @@ TOOLS = {
         "seo_kata": "compress pdf, kompres pdf, perkecil ukuran pdf, kecilkan pdf, compress pdf gratis, kompres pdf online",
         "judul": "Compress PDF", "ikon": "kompres", "warna": "#dc2626", "fungsi": tools.kompres,
         "desc": "Perkecil ukuran berkas PDF dengan tetap menjaga keterbacaan.",
-        "terima": PDF, "multi": False,
+        "terima": PDF, "multi": False, "grup": "pdf",
     },
     "word-ke-pdf": {
         "seo_judul": "Word to PDF Gratis – Ubah DOCX ke PDF Online",
@@ -37,7 +39,25 @@ TOOLS = {
         "judul": "Word to PDF", "ikon": "word", "warna": "#1d4ed8", "fungsi": tools.word_ke_pdf,
         "desc": "Ubah dokumen Word (.docx, .doc), .odt, atau .rtf menjadi PDF.",
         "terima": {"ext": (".docx", ".doc", ".odt", ".rtf"), "label": "DOCX, DOC, ODT, RTF"}, "multi": False,
-        "butuh": "soffice",
+        "butuh": "soffice", "grup": "pdf",
+    },
+    "excel-ke-pdf": {
+        "seo_judul": "Excel to PDF Gratis – Ubah XLSX ke PDF Online",
+        "seo_desc": "Ubah lembar kerja Excel (XLSX, XLS) atau ODS menjadi PDF secara gratis, tanpa daftar dan tanpa watermark. Bisa satu halaman per sheet agar tabel lebar tidak terpotong.",
+        "seo_kata": "excel to pdf, xlsx ke pdf, ubah excel ke pdf, convert excel to pdf gratis, xls to pdf",
+        "judul": "Excel to PDF", "ikon": "excel", "warna": "#15803d", "fungsi": tools.excel_ke_pdf,
+        "desc": "Ubah lembar kerja Excel (.xlsx, .xls) atau .ods menjadi PDF.",
+        "terima": {"ext": (".xlsx", ".xls", ".ods"), "label": "XLSX, XLS, ODS"}, "multi": False,
+        "butuh": "soffice", "grup": "pdf",
+    },
+    "ppt-ke-pdf": {
+        "seo_judul": "PowerPoint to PDF Gratis – Ubah PPTX ke PDF Online",
+        "seo_desc": "Ubah presentasi PowerPoint (PPTX, PPT) atau ODP menjadi PDF secara gratis, tanpa daftar dan tanpa watermark. Satu slide menjadi satu halaman.",
+        "seo_kata": "ppt to pdf, pptx ke pdf, powerpoint to pdf, ubah ppt ke pdf gratis, convert pptx to pdf",
+        "judul": "PowerPoint to PDF", "ikon": "ppt", "warna": "#c2410c", "fungsi": tools.ppt_ke_pdf,
+        "desc": "Ubah presentasi PowerPoint (.pptx, .ppt) atau .odp menjadi PDF, satu slide per halaman.",
+        "terima": {"ext": (".pptx", ".ppt", ".odp"), "label": "PPTX, PPT, ODP"}, "multi": False,
+        "butuh": "soffice", "grup": "pdf",
     },
     "gabung-pdf": {
         "seo_judul": "Combine PDF Gratis – Gabungkan Beberapa PDF Jadi Satu",
@@ -45,7 +65,7 @@ TOOLS = {
         "seo_kata": "combine pdf, gabung pdf, merge pdf, menggabungkan pdf, satukan pdf gratis",
         "judul": "Combine PDF", "ikon": "gabung", "warna": "#7c3aed", "fungsi": tools.gabung,
         "desc": "Gabungkan beberapa PDF menjadi satu berkas dengan urutan yang Anda tentukan.",
-        "terima": PDF, "multi": True, "min": 2, "max": 30,
+        "terima": PDF, "multi": True, "min": 2, "max": 30, "grup": "pdf",
     },
     "gambar-ke-pdf": {
         "seo_judul": "JPG/PNG to PDF Gratis – Ubah Foto & Gambar ke PDF",
@@ -53,7 +73,7 @@ TOOLS = {
         "seo_kata": "jpg to pdf, png to pdf, foto ke pdf, gambar ke pdf, ubah jpg ke pdf gratis",
         "judul": "JPG/PNG to PDF", "ikon": "gambar", "warna": "#d97706", "fungsi": tools.gambar_ke_pdf,
         "desc": "Ubah foto atau hasil pindaian JPG/PNG menjadi satu PDF, satu gambar per halaman.",
-        "terima": {"ext": (".jpg", ".jpeg", ".png"), "label": "JPG, PNG"}, "multi": True, "min": 1, "max": 60,
+        "terima": {"ext": (".jpg", ".jpeg", ".png"), "label": "JPG, PNG"}, "multi": True, "min": 1, "max": 60, "grup": "pdf",
     },
     "pisah-pdf": {
         "seo_judul": "Split PDF Gratis – Pisahkan Halaman PDF Online",
@@ -61,7 +81,7 @@ TOOLS = {
         "seo_kata": "split pdf, pisah pdf, memisahkan halaman pdf, ambil halaman pdf, potong pdf gratis",
         "judul": "Split PDF", "ikon": "pisah", "warna": "#059669", "fungsi": tools.pisah,
         "desc": "Pisahkan setiap halaman, atau ambil rentang halaman tertentu dari PDF.",
-        "terima": PDF, "multi": False,
+        "terima": PDF, "multi": False, "grup": "pdf",
     },
     "pdf-ke-jpg": {
         "seo_judul": "PDF to JPG Gratis – Ubah Halaman PDF Menjadi Gambar JPG",
@@ -69,7 +89,7 @@ TOOLS = {
         "seo_kata": "pdf to jpg, pdf ke jpg, ubah pdf ke gambar, convert pdf to jpg gratis, pdf ke foto",
         "judul": "PDF to JPG", "ikon": "pdfjpg", "warna": "#0891b2", "fungsi": tools.pdf_ke_jpg,
         "desc": "Ubah halaman PDF menjadi gambar JPG untuk dibagikan atau disisipkan ke dokumen lain.",
-        "terima": PDF, "multi": False,
+        "terima": PDF, "multi": False, "grup": "pdf",
     },
     "pdf-ke-word": {
         "seo_judul": "PDF to Word Gratis – Ubah PDF ke DOCX yang Bisa Diedit",
@@ -77,7 +97,16 @@ TOOLS = {
         "seo_kata": "pdf to word, pdf ke word, convert pdf to docx, ubah pdf ke word gratis, pdf ke docx",
         "judul": "PDF to Word", "ikon": "pdfword", "warna": "#2563eb", "fungsi": tools.pdf_ke_word,
         "desc": "Ubah PDF menjadi dokumen Word (.docx) yang bisa diedit.",
-        "terima": PDF, "multi": False,
+        "terima": PDF, "multi": False, "grup": "pdf",
+    },
+    "kompres-foto": {
+        "seo_judul": "Kompres Foto Gratis – Perkecil JPG/PNG ke 100 KB, 200 KB, 500 KB",
+        "seo_desc": "Kompres foto JPG, PNG, atau WebP ke ukuran target (misalnya maks 100 KB atau 200 KB) untuk syarat unggah CPNS, SIASN, beasiswa, atau pendaftaran sekolah. Gratis, tanpa daftar, tanpa watermark.",
+        "seo_kata": "kompres foto, kompres foto 100kb, kompres foto 200kb, perkecil ukuran foto, compress jpg, kompres gambar online, kecilkan foto cpns",
+        "judul": "Kompres Foto", "ikon": "foto", "warna": "#db2777", "fungsi": tools.kompres_foto,
+        "desc": "Perkecil foto JPG/PNG ke ukuran target, misalnya maks 100 KB atau 200 KB untuk syarat unggah.",
+        "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}, "multi": True,
+        "min": 1, "max": 30, "grup": "gambar",
     },
 }
 
@@ -85,6 +114,9 @@ TOOLS = {
 OPSI = {
     "tingkat": ("rendah", "sedang", "tinggi"),
     "kualitas": ("rendah", "sedang", "tinggi"),
+    "satu_halaman": ("0", "1"),
+    "target": tools.TARGET_KB + ("lain",),
+    "sisi": tuple(tools.SISI_MAKS),
     "mode": ("halaman", "rentang"),
     "satu": ("0", "1"),
     "ukuran": ("a4", "asli"),
@@ -162,9 +194,9 @@ def _cek_isi(path, ext):
         head = f.read(1024)
     if ext == ".pdf":
         return b"%PDF-" in head
-    if ext in (".docx", ".odt"):
+    if ext in (".docx", ".odt", ".xlsx", ".ods", ".pptx", ".odp"):
         return head.startswith(b"PK\x03\x04")
-    if ext == ".doc":
+    if ext in (".doc", ".xls", ".ppt"):
         return head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
     if ext == ".rtf":
         return head.lstrip().startswith(b"{\\rtf")
@@ -172,6 +204,8 @@ def _cek_isi(path, ext):
         return head.startswith(b"\xff\xd8\xff")
     if ext == ".png":
         return head.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext == ".webp":
+        return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
     return False
 
 
@@ -217,9 +251,8 @@ def buat(tool, uploads, opts):
             shutil.rmtree(d, ignore_errors=True)
             raise ValueError(f"{up.name}: isi berkas tidak sesuai dengan formatnya ({ext}).")
         nama.append(p.name)
-    opts = {k: v for k, v in opts.items() if (k in OPSI and v in OPSI[k]) or k == "rentang"}
-    if "rentang" in opts:
-        opts["rentang"] = str(opts["rentang"])[:200]
+    opts = {k: (str(v)[:TEKS_BEBAS[k]] if k in TEKS_BEBAS else v) for k, v in opts.items()
+            if (k in OPSI and v in OPSI[k]) or k in TEKS_BEBAS}
     (d / "status.json").write_text(json.dumps({
         "tool": tool, "state": "antre", "opts": opts, "masuk": nama, "dibuat": time.time(),
     }, ensure_ascii=False))

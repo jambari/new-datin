@@ -12,7 +12,7 @@
 <div class="ut">
   <section class="ut-hero" style="background:linear-gradient(135deg,#1e293b,{{ t.warna }});">
     <div class="w">
-      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas PDF</a> › {{ t.judul }}</nav>
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › {{ t.judul }}</nav>
       <h1>{% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %} {{ t.judul }} <span class="ut-gratis">Gratis</span></h1>
       <p>{{ t.desc }} Gratis, tanpa daftar, tanpa watermark.</p>
     </div>
@@ -80,6 +80,39 @@
           <input type="text" name="rentang" placeholder="contoh: 1, 3-5" class="ut-in">
         </div>
       </fieldset>
+      {% elif t.slug == 'excel-ke-pdf' %}
+      <fieldset class="ut-opsi">
+        <legend>Tata letak</legend>
+        <label class="ut-radio"><input type="radio" name="satu_halaman" value="0" checked> Ikuti pengaturan cetak di Excel (area cetak, ukuran kertas)</label>
+        <label class="ut-radio"><input type="radio" name="satu_halaman" value="1"> Satu halaman per sheet (tabel lebar tidak terpotong)</label>
+      </fieldset>
+      {% elif t.slug == 'kompres-foto' %}
+      <fieldset class="ut-opsi">
+        <legend>Ukuran maksimal per foto</legend>
+        <div class="ut-chips" id="ut-target">
+                    <label><input type="radio" name="target" value="50"> 50 KB</label>
+          <label><input type="radio" name="target" value="100"> 100 KB</label>
+          <label><input type="radio" name="target" value="200" checked> 200 KB</label>
+          <label><input type="radio" name="target" value="300"> 300 KB</label>
+          <label><input type="radio" name="target" value="500"> 500 KB</label>
+          <label><input type="radio" name="target" value="1000"> 1 MB</label>
+          <label><input type="radio" name="target" value="lain"> Lainnya</label>
+        </div>
+        <div id="ut-target-lain" style="display:none;margin-top:8px;">
+          <input type="number" name="target_lain" min="10" max="20000" placeholder="misalnya 150" class="ut-in" style="max-width:180px;"> KB
+        </div>
+      </fieldset>
+      <label class="ut-opsi" style="display:block;"><span class="ut-lbl">Ukuran gambar (sisi terpanjang)</span>
+        <select name="sisi" class="ut-in" style="max-width:320px;">
+          <option value="asli">Tetap (dikecilkan hanya bila perlu)</option>
+          <option value="2048">Maks 2048 px</option>
+          <option value="1600">Maks 1600 px</option>
+          <option value="1280">Maks 1280 px</option>
+          <option value="1024">Maks 1024 px</option>
+          <option value="800">Maks 800 px</option>
+        </select>
+      </label>
+      <p class="ut-note">Hasil berupa JPG dengan kualitas setinggi mungkin yang masih di bawah target. Banyak foto sekaligus diunduh sebagai ZIP.</p>
       {% elif t.slug == 'pdf-ke-word' %}
       <p class="ut-note">Paling baik untuk PDF yang dibuat dari dokumen (bukan hasil pindaian). Maksimal 150 halaman; proses bisa 1–3 menit.</p>
       {% endif %}
@@ -97,7 +130,7 @@
       <h2>Cara menggunakan {{ t.judul }}</h2>
       <ol class="ut-langkah">
         <li>Pilih atau seret {% if t.multi %}berkas{% else %}berkas{% endif %} {{ t.terima.label }} ke kotak unggah.</li>
-        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
+        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' or t.slug == 'excel-ke-pdf' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
         <li>Tunggu sebentar, lalu unduh hasilnya. Gratis, tanpa watermark.</li>
       </ol>
     </section>
@@ -105,7 +138,7 @@
     {% include 'utilitas/_faq.html' %}
 
     <section class="ut-panel">
-      <h2>Utilitas PDF gratis lainnya</h2>
+      <h2>Utilitas gratis lainnya</h2>
       <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{% url 'utilitas:alat' a.slug %}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>
     </section>
   </div>
@@ -168,6 +201,11 @@
   const rentang = document.getElementById('ut-rentang');
   if (rentang) form.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
     rentang.style.display = form.querySelector('input[name=mode]:checked').value === 'rentang' ? '' : 'none';
+  }));
+
+  const tLain = document.getElementById('ut-target-lain');
+  if (tLain) form.querySelectorAll('input[name=target]').forEach(r => r.addEventListener('change', () => {
+    tLain.style.display = form.querySelector('input[name=target]:checked').value === 'lain' ? '' : 'none';
   }));
 
   form.addEventListener('submit', ev => {

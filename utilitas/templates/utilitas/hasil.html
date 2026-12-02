@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
-{% block seo_title %}{{ t.judul }} · Utilitas PDF Gratis{% endblock %}
+{% block seo_title %}{{ t.judul }} · Utilitas Gratis{% endblock %}
 {% block meta_robots %}noindex, nofollow{% endblock %}
 {% block extra_head %}{% include 'utilitas/_gaya.html' %}{% endblock %}
 {% block content %}
 <div class="ut">
   <section class="ut-hero">
     <div class="w">
-      <nav class="ut-crumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas PDF</a> › <a href="{% url 'utilitas:alat' t.slug %}">{{ t.judul }}</a></nav>
+      <nav class="ut-crumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › <a href="{% url 'utilitas:alat' t.slug %}">{{ t.judul }}</a></nav>
       <h1>{% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %} {{ t.judul }}</h1>
     </div>
   </section>
@@ -34,7 +34,7 @@
       </form>
       {% endif %}
     </div>
-    <p style="margin-top:16px;"><a class="ut-a" href="{% url 'utilitas:index' %}">← Utilitas PDF lainnya</a></p>
+    <p style="margin-top:16px;"><a class="ut-a" href="{% url 'utilitas:index' %}">← Utilitas lainnya</a></p>
   </div>
 </div>
 {% if st.state == 'antre' or st.state == 'proses' %}
