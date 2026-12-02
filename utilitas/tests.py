@@ -266,3 +266,51 @@ class SeoTest(TempRootMixin, TestCase):
         html = self.client.get("/").content.decode()
         self.assertIn('id="pdf-panel"', html)
         self.assertIn("pn-fly-menu", html)
+
+
+class CekGempaTest(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_ipe_aww14(self):
+        from .gempa_lokasi import mmi_aww14
+        self.assertAlmostEqual(mmi_aww14(6.5, 10), 7.25, delta=0.05)
+        self.assertAlmostEqual(mmi_aww14(6.5, 100), 4.40, delta=0.05)
+        self.assertGreater(mmi_aww14(7.5, 5), mmi_aww14(7.5, 50))
+
+    def test_api_jayapura(self):
+        import datetime
+        from gempa.models import Gempa
+        from repository.models import GempaMemusak
+        GempaMemusak.objects.create(no=1, tanggal_text="2 Januari 2023", tanggal=None, wilayah="Jayapura",
+                                    latitude=-2.53, longitude=140.74, magnitude=4.9, korban_kerusakan="Plafon runtuh")
+        Gempa.objects.create(tanggal=datetime.date(2023, 1, 1), origin="10:00:00", lintang="2.48° LS", bujur=140.73,
+                             magnitudo=5.8, depth=10)
+        Gempa.objects.create(tanggal=datetime.date(2020, 5, 1), origin="10:00:00", lintang="-2.60", bujur=140.80,
+                             magnitudo=3.1, depth=20)
+        r = self.client.post(reverse("utilitas:cek_gempa_api"), data='{"lat": -2.5333, "lon": 140.7167}',
+                             content_type="application/json")
+        self.assertEqual(r.status_code, 200, r.content)
+        d = r.json()
+        self.assertEqual(d["tingkat"]["kode"], "tinggi")
+        self.assertEqual(d["puncak"]["nama"], "Sesar Mamberamo")
+        self.assertEqual(d["megathrust"], "Megathrust Papua")
+        self.assertEqual(d["statistik"]["jumlah"], 2)
+        self.assertEqual(d["statistik"]["terbesar"]["m"], 5.8)
+        self.assertEqual(d["merusak"][0]["tahun"], 2023)
+        self.assertEqual(r["Cache-Control"], "no-store")
+
+    def test_api_validasi(self):
+        url = reverse("utilitas:cek_gempa_api")
+        self.assertEqual(self.client.post(url, data='{"lat": "x"}', content_type="application/json").status_code, 400)
+        self.assertEqual(self.client.post(url, data='{"lat": 51.5, "lon": -0.1}', content_type="application/json").status_code, 400)
+        self.assertEqual(self.client.get(url).status_code, 405)
+
+    def test_halaman_dan_menu(self):
+        r = self.client.get(reverse("utilitas:cek_gempa"))
+        self.assertContains(r, "Cek Risiko Gempa di Lokasi Saya")
+        self.assertContains(r, 'id="cg-tempat-data"')
+        self.assertContains(r, "FAQPage")
+        self.assertContains(self.client.get(reverse("utilitas:index")), reverse("utilitas:cek_gempa"))
+        self.assertIn("/utilitas/cek-risiko-gempa/", self.client.get("/sitemap.xml").content.decode())
+        self.assertContains(self.client.get("/"), reverse("utilitas:cek_gempa"))

@@ -21,7 +21,21 @@ MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
 BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 
 PDF = {"ext": (".pdf",), "label": "PDF"}
-GRUP = {"pdf": "PDF", "gambar": "Gambar"}
+GRUP = {"pdf": "PDF", "gambar": "Gambar", "kebumian": "Kebumian"}
+
+# Utilitas interaktif (bukan unggah berkas): punya view sendiri, tampil di indeks/menu/sitemap bersama TOOLS.
+INTERAKTIF = {
+    "cek-risiko-gempa": {
+        "judul": "Cek Risiko Gempa", "ikon": "gempa", "warna": "#b91c1c", "grup": "kebumian",
+        "url_name": "utilitas:cek_gempa",
+        "desc": "Lihat sesar aktif terdekat, perkiraan guncangan, dan riwayat gempa di sekitar lokasi Anda.",
+        "seo_judul": "Cek Risiko Gempa di Lokasi Saya – Sesar Aktif Terdekat & Riwayat Gempa",
+        "seo_desc": "Cek gratis sesar aktif terdekat, perkiraan guncangan (skala MMI), zona megathrust, dan riwayat gempa "
+                    "merusak di sekitar lokasi Anda. Data PuSGeN 2024 dan katalog Stasiun Geofisika Jayapura BMKG.",
+        "seo_kata": "cek risiko gempa, sesar aktif terdekat, rawan gempa, peta sesar papua, gempa jayapura, "
+                    "potensi gempa di lokasi saya, zona megathrust",
+    },
+}
 TEKS_BEBAS = {"rentang": 200, "target_lain": 6}     # opsi isian bebas (dipotong panjangnya)
 TOOLS = {
     "kompres-pdf": {

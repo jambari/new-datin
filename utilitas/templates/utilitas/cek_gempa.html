@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+{% load static static_v %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ t.seo_desc }}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}, BMKG Jayapura{% endblock %}
+{% block og_title %}{{ t.seo_judul }}{% endblock %}
+{% block og_description %}{{ t.seo_desc }}{% endblock %}
+{% block twitter_title %}{{ t.seo_judul }}{% endblock %}
+{% block twitter_description %}{{ t.seo_desc }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% include 'utilitas/_gaya.html' %}{{ jsonld }}
+<style>
+  .cg-grid { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .cg-peta { position:sticky; top:72px; }
+  @media (max-width:900px) { .cg-peta { position:static; } }
+  @media (max-width:900px) { .cg-grid { grid-template-columns:1fr; } }
+  #cg-map { height:520px; border-radius:14px; border:1px solid var(--ut-border); z-index:1; }
+  @media (max-width:900px) { #cg-map { height:380px; } }
+  .cg-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .cg-bar .ut-in { flex:1; min-width:200px; }
+  .cg-btn { border:0; border-radius:10px; padding:9px 14px; font-weight:700; font-size:.86rem; cursor:pointer; color:#fff; background:#b91c1c; }
+  .cg-btn.alt { background:#334155; }
+  .cg-hint { font-size:.8rem; color:var(--ut-muted); margin:6px 0 0; }
+  .cg-level { display:flex; gap:14px; align-items:center; border-radius:14px; padding:16px 18px; color:#fff; }
+  .cg-level.tinggi { background:linear-gradient(135deg,#7f1d1d,#dc2626); }
+  .cg-level.sedang { background:linear-gradient(135deg,#78350f,#d97706); }
+  .cg-level.rendah { background:linear-gradient(135deg,#14532d,#16a34a); }
+  .cg-level .big { font-size:2.2rem; font-weight:900; line-height:1; min-width:64px; text-align:center;
+                   background:rgba(255,255,255,.16); border-radius:12px; padding:8px 6px; }
+  .cg-level small { display:block; opacity:.85; font-size:.78rem; }
+  .cg-level b { font-size:1.15rem; }
+  .cg-sec { margin-top:14px; }
+  .cg-sec h3 { margin:0 0 8px; font-size:.95rem; font-weight:800; }
+  .cg-list { list-style:none; margin:0; padding:0; }
+  .cg-list li { border-top:1px solid var(--ut-border); padding:8px 0; font-size:.86rem; }
+  .cg-list li:first-child { border-top:0; }
+  .cg-list .m { color:var(--ut-muted); font-size:.78rem; }
+  .cg-mmi { display:inline-block; min-width:38px; text-align:center; font-weight:800; font-size:.78rem; border-radius:6px; padding:1px 6px; color:#111; }
+  .cg-stat { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .cg-stat div { background:var(--ut-soft); border:1px solid var(--ut-border); border-radius:10px; padding:8px; text-align:center; }
+  .cg-stat b { display:block; font-size:1.2rem; }
+  .cg-stat span { font-size:.72rem; color:var(--ut-muted); }
+  .cg-warn { background:var(--ut-warn-bg); color:var(--ut-warn); border-radius:10px; padding:10px 12px; font-size:.84rem; margin-top:12px; }
+  .cg-tips li { margin:4px 0; font-size:.88rem; }
+  .cg-empty { color:var(--ut-muted); font-size:.86rem; }
+  .cg-legend { background:rgba(255,255,255,.92); padding:6px 9px; border-radius:8px; font:12px/1.5 system-ui,sans-serif; color:#111; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+  .cg-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut">
+  <section class="ut-hero" style="background:linear-gradient(135deg,#1e293b,#b91c1c);">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › {{ t.judul }}</nav>
+      <h1>{% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %} Cek Risiko Gempa di Lokasi Saya <span class="ut-gratis">Gratis</span></h1>
+      <p>Pilih lokasi untuk melihat sesar aktif terdekat, perkiraan guncangan, zona megathrust, dan riwayat gempa di sekitarnya. Data sesar PuSGeN 2024 dan katalog Stasiun Geofisika Kelas I Jayapura BMKG.</p>
+    </div>
+  </section>
+
+  <div class="ut-wrap">
+    <div class="cg-grid">
+      <div class="cg-peta">
+        <div class="cg-bar">
+          <button type="button" class="cg-btn" id="cg-gps">📍 Gunakan lokasi saya</button>
+          <input list="cg-tempat" id="cg-cari" class="ut-in" placeholder="Cari distrik / kabupaten di Papua, mis. Sentani">
+          <datalist id="cg-tempat"></datalist>
+        </div>
+        <div id="cg-map" role="application" aria-label="Peta pemilihan lokasi"></div>
+        <p class="cg-hint">Atau klik titik mana pun di peta (wilayah Indonesia). Lokasi Anda hanya dipakai untuk menghitung hasil dan tidak disimpan.</p>
+      </div>
+
+      <div class="ut-panel" style="margin-top:0;" id="cg-hasil" aria-live="polite">
+        <h2>Hasil</h2>
+        <p class="cg-empty" id="cg-kosong">Belum ada lokasi dipilih. Tekan <b>Gunakan lokasi saya</b>, cari nama tempat, atau klik peta.</p>
+      </div>
+    </div>
+
+    <section class="ut-panel">
+      <h2>Bagaimana hasil ini dihitung?</h2>
+      <ol class="ut-langkah">
+        <li>Sesar aktif dalam radius {{ radius.sesar }} km diambil dari model sumber gempa PuSGeN 2024, lengkap dengan magnitudo maksimumnya (Mmax).</li>
+        <li>Untuk tiap sesar diperkirakan guncangan di lokasi Anda bila terjadi gempa sebesar Mmax (persamaan intensitas Atkinson, Worden &amp; Wald 2014). Guncangan terkuat menentukan tingkat Tinggi/Sedang/Rendah.</li>
+        <li>Riwayat diambil dari katalog gempa merusak sejak 1821 (radius {{ radius.sejarah }} km) dan katalog stasiun sejak 2011 (radius {{ radius.katalog }} km).</li>
+      </ol>
+      <p class="ut-note">Ini perkiraan kasar untuk edukasi dan kesiapsiagaan, bukan peta bahaya resmi, bukan ramalan, dan tidak untuk desain bangunan. Untuk perencanaan bangunan gunakan SNI 1726:2019 dan Peta Sumber dan Bahaya Gempa Indonesia melalui tenaga ahli. Keadaan tanah setempat (tanah lunak, timbunan) bisa membuat guncangan lebih kuat dari perkiraan.</p>
+    </section>
+
+    <section class="ut-panel">
+      <h2>Siaga gempa: yang bisa dilakukan sekarang</h2>
+      <ul class="cg-tips">
+        <li>Kenali jalur keluar rumah dan titik kumpul terbuka; untuk daerah pantai, kenali jalur evakuasi ke tempat tinggi.</li>
+        <li>Ikat lemari, rak, dan pemanas air ke dinding; letakkan barang berat di bagian bawah.</li>
+        <li>Siapkan tas siaga: air minum, makanan, senter, obat-obatan, salinan dokumen penting, dan pengisi daya.</li>
+        <li>Saat gempa: <b>merunduk, berlindung, berpegangan</b> di bawah meja yang kokoh, jauhi kaca. Setelah guncangan berhenti, keluar dengan tenang.</li>
+        <li>Di pantai: bila guncangan kuat atau lama, atau air laut surut tiba-tiba, segera menjauh dari pantai tanpa menunggu peringatan.</li>
+        <li>Pantau informasi resmi BMKG; jangan sebarkan kabar yang belum jelas sumbernya.</li>
+      </ul>
+      <p class="ut-note">Baca juga: <a class="ut-a" href="{% url 'public_skala_mmi' %}">Skala intensitas MMI</a> · <a class="ut-a" href="{% url 'public_gempa_merusak' %}">Katalog gempa merusak</a> · <a class="ut-a" href="{% url 'gempa_public' %}">Gempa terkini</a></p>
+    </section>
+
+    {% include 'utilitas/_faq.html' %}
+
+    <section class="ut-panel">
+      <h2>Utilitas gratis lainnya</h2>
+      <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{{ a.url }}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>
+    </section>
+  </div>
+</div>
+{{ tempat|json_script:"cg-tempat-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static_v 'js/pusgen_public.js' %}"></script>
+<script>
+(function () {
+  'use strict';
+  const API = "{% url 'utilitas:cek_gempa_api' %}";
+  const CSRF = "{{ csrf_token }}";
+  const R = {{ radius.sesar }} * 1000, RK = {{ radius.katalog }} * 1000;
+  const TEMPAT = JSON.parse(document.getElementById('cg-tempat-data').textContent);
+  const hasil = document.getElementById('cg-hasil');
+
+  // ── Peta ───────────────────────────────────────────────
+  const map = L.map('cg-map', { minZoom: 4 }).setView([-3.6, 137.5], 6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 15, attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  addPusgenLayers(map, {
+    faults: "{% static_v 'gjson/indofaults.js' %}", trench: "{% static_v 'gjson/subduksi.js' %}",
+    layer: "{% static_v 'js/pusgen_layer.js' %}", dark: false, position: 'topright',
+  });
+  const lapisan = L.layerGroup().addTo(map);
+  const legenda = L.control({ position: 'bottomleft' });
+  legenda.onAdd = function () {
+    const d = L.DomUtil.create('div', 'cg-legend');
+    d.innerHTML = '<div><i style="background:#2563eb"></i>Lokasi dipilih</div>' +
+      '<div><i style="background:#dc2626"></i>Gempa merusak (sejak 1821)</div>' +
+      '<div><i style="background:#f59e0b"></i>Gempa katalog stasiun (sejak 2011)</div>';
+    return d;
+  };
+  legenda.addTo(map);
+
+  // ── Pencarian tempat (data lokal, tanpa layanan luar) ───
+  const dl = document.getElementById('cg-tempat');
+  TEMPAT.forEach(t => { const o = document.createElement('option'); o.value = t[0]; dl.appendChild(o); });
+  const cari = document.getElementById('cg-cari');
+  cari.addEventListener('change', () => {
+    const t = TEMPAT.find(x => x[0].toLowerCase() === cari.value.trim().toLowerCase());
+    if (t) pilih(t[1], t[2], t[0]);
+  });
+
+  document.getElementById('cg-gps').addEventListener('click', () => {
+    if (!navigator.geolocation) { pesan('Peramban Anda tidak mendukung lokasi otomatis. Klik peta atau cari nama tempat.'); return; }
+    pesan('Meminta izin lokasi…');
+    navigator.geolocation.getCurrentPosition(
+      p => pilih(p.coords.latitude, p.coords.longitude, 'Lokasi saya'),
+      () => pesan('Lokasi tidak bisa diambil (izin ditolak atau sinyal lemah). Klik peta atau cari nama tempat.'),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+  });
+  map.on('click', e => pilih(e.latlng.lat, e.latlng.lng, null));
+
+  // ── Utilitas tampilan ──────────────────────────────────
+  function el(tag, attrs, ...anak) {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v; else n.setAttribute(k, v); });
+    anak.flat().forEach(a => n.append(a instanceof Node ? a : document.createTextNode(a == null ? '' : String(a))));
+    return n;
+  }
+  function pesan(teks) { hasil.replaceChildren(el('h2', {}, 'Hasil'), el('p', { class: 'cg-empty' }, teks)); }
+  const MMI_WARNA = ['#fff', '#fff', '#bfccff', '#a0e6ff', '#80ffff', '#7aff93', '#ffff00', '#ffc800', '#ff9100', '#ff0000', '#c80000'];
+  function badgeMmi(romawi, mmi) { return el('span', { class: 'cg-mmi', style: 'background:' + MMI_WARNA[Math.round(mmi)] }, romawi); }
+  function fmtTgl(iso) { try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } }
+
+  // ── Ambil hasil ────────────────────────────────────────
+  let permintaan = 0;
+  function pilih(lat, lon, label) {
+    const id = ++permintaan;
+    lapisan.clearLayers();
+    L.circle([lat, lon], { radius: R, color: '#2563eb', weight: 1, fill: false, dashArray: '4 6' }).addTo(lapisan);
+    L.circle([lat, lon], { radius: RK, color: '#2563eb', weight: 1, fillOpacity: 0.04 }).addTo(lapisan);
+    L.circleMarker([lat, lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(lapisan);
+    map.setView([lat, lon], Math.max(map.getZoom(), 7));
+    pesan('Menghitung…');
+    fetch(API, { method: 'POST', credentials: 'same-origin',
+                 headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+                 body: JSON.stringify({ lat: lat, lon: lon }) })
+      .then(r => r.json().then(d => ({ ok: r.ok, d: d })))
+      .then(({ ok, d }) => { if (id !== permintaan) return; if (!ok) { pesan(d.error || 'Gagal menghitung.'); return; } tampil(d, label); })
+      .catch(() => { if (id === permintaan) pesan('Koneksi terputus. Coba lagi.'); });
+  }
+
+  function tampil(d, label) {
+    const st = d.statistik || {};
+    (st.titik || []).forEach(([la, lo, m]) => L.circleMarker([la, lo], {
+      radius: Math.max(2, m * 1.3), color: '#b45309', weight: 0.5, fillColor: '#f59e0b', fillOpacity: 0.55
+    }).bindTooltip('M' + m).addTo(lapisan));
+    (d.merusak || []).forEach(g => L.circleMarker([g.lat, g.lon], {
+      radius: 6 + Math.max(0, (g.m || 5) - 5) * 2, color: '#7f1d1d', weight: 1.5, fillColor: '#dc2626', fillOpacity: 0.8
+    }).bindPopup('<b>' + escapeHtml(g.tanggal) + '</b><br>M' + (g.m ?? '–') + ' · ' + escapeHtml(g.wilayah || '')).addTo(lapisan));
+
+    const lv = d.tingkat;
+    const p = d.puncak;
+    const kepala = el('div', { class: 'cg-level ' + lv.kode },
+      el('div', { class: 'big' }, p ? p.mmi_romawi : '–'),
+      el('div', {}, el('small', {}, 'Potensi guncangan'), el('b', {}, lv.label),
+        el('small', {}, p ? ('Skala MMI ' + p.mmi_romawi + ' bila ' + p.nama + ' bergerak dengan M' + p.mmax + ' (±' + Math.round(p.jarak_km) + ' km)')
+                          : 'Tidak ada sesar aktif PuSGeN dalam radius ' + d.radius.sesar + ' km.')));
+    const isi = [el('h2', {}, 'Hasil'),
+      el('p', { class: 'm', style: 'margin:-4px 0 10px;font-size:.82rem;color:var(--ut-muted)' },
+        (label && !(d.wilayah || '').startsWith(label) ? label + ' · ' : '') + (d.wilayah ? d.wilayah + ' · ' : '') +
+        d.lat.toFixed(4) + ', ' + d.lon.toFixed(4)),
+      kepala];
+    if (p) isi.push(el('p', { style: 'font-size:.86rem;margin:10px 0 0' }, 'Dampak pada skala ' + p.mmi_romawi + ': ' + p.dampak));
+    if (d.megathrust) isi.push(el('div', { class: 'cg-warn' }, '⚠ Lokasi berada di atas zona ' + d.megathrust +
+      '. Gempa besar di zona ini bisa mengguncang wilayah luas dan, untuk daerah pantai, berpotensi tsunami.'));
+
+    // Sesar
+    const ls = el('ul', { class: 'cg-list' });
+    (d.sesar || []).forEach(f => ls.append(el('li', {},
+      el('div', {}, el('b', {}, f.nama), f.segmen ? ' · segmen ' + f.segmen : '', ' ', f.mmi ? badgeMmi(f.mmi_romawi, f.mmi) : ''),
+      el('div', { class: 'm' }, f.tipe + ' · ±' + Math.round(f.jarak_km) + ' km · Mmax ' + (f.mmax ?? '–') +
+        (f.sliprate ? ' · laju geser ' + f.sliprate + ' mm/th' : '')))));
+    isi.push(el('div', { class: 'cg-sec' }, el('h3', {}, 'Sesar aktif terdekat (' + d.jumlah_sesar + ' dalam ' + d.radius.sesar + ' km)'),
+      (d.sesar || []).length ? ls : el('p', { class: 'cg-empty' }, 'Tidak ada.')));
+
+    // Statistik katalog
+    if (d.papua) {
+      const sec = el('div', { class: 'cg-sec' }, el('h3', {}, 'Kegempaan dalam ' + d.radius.katalog + ' km (katalog stasiun sejak ' + (st.tahun_katalog || 2011) + ')'));
+      if (st.jumlah) {
+        sec.append(el('div', { class: 'cg-stat' },
+          el('div', {}, el('b', {}, st.jumlah.toLocaleString('id-ID')), el('span', {}, 'gempa tercatat (±' + Math.round(st.per_tahun).toLocaleString('id-ID') + '/tahun)')),
+          el('div', {}, el('b', {}, st.m4), el('span', {}, 'gempa M4,0–4,9')),
+          el('div', {}, el('b', {}, st.m5), el('span', {}, 'gempa M5 ke atas'))));
+        const tb = st.terbesar;
+        sec.append(el('p', { style: 'font-size:.84rem;margin:8px 0 0' }, 'Terbesar: M' + tb.m + ' pada ' + fmtTgl(tb.tanggal) +
+          ', ±' + tb.jarak_km + ' km arah ' + tb.arah + ', kedalaman ' + tb.kedalaman + ' km.'));
+      } else {
+        sec.append(el('p', { class: 'cg-empty' }, 'Tidak ada gempa tercatat dalam radius ini.'));
+      }
+      isi.push(sec);
+    }
+
+    // Gempa merusak
+    const lm = el('ul', { class: 'cg-list' });
+    (d.merusak || []).slice(0, 8).forEach(g => lm.append(el('li', {},
+      el('div', {}, el('b', {}, g.tanggal), ' · M' + (g.m ?? '–') + (g.tsunami ? ' · 🌊 tsunami' : '')),
+      el('div', { class: 'm' }, (g.wilayah || '') + ' · ±' + g.jarak_km + ' km arah ' + g.arah),
+      g.korban ? el('div', { class: 'm' }, g.korban) : '')));
+    isi.push(el('div', { class: 'cg-sec' }, el('h3', {}, 'Gempa merusak dalam ' + d.radius.sejarah + ' km (' + (d.merusak || []).length + ' kejadian)'),
+      (d.merusak || []).length ? lm : el('p', { class: 'cg-empty' }, 'Belum ada catatan gempa merusak dalam radius ini. Ini tidak berarti wilayah ini aman dari gempa.')));
+
+    if (d.dirasakan && d.dirasakan.jumlah) {
+      const lf = el('ul', { class: 'cg-list' });
+      d.dirasakan.terbaru.forEach(f => lf.append(el('li', {}, el('b', {}, fmtTgl(f.waktu) + ' · M' + f.m), el('div', { class: 'm' }, f.dirasakan || f.wilayah))));
+      isi.push(el('div', { class: 'cg-sec' }, el('h3', {}, 'Gempa dirasakan dalam ' + d.radius.katalog + ' km sejak ' + d.dirasakan.sejak + ' (' + d.dirasakan.jumlah + ')'), lf));
+    }
+    if (!d.papua) isi.push(el('p', { class: 'ut-note' }, 'Statistik katalog stasiun hanya mencakup Tanah Papua dan sekitarnya.'));
+    hasil.replaceChildren(...isi);
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+})();
+</script>
+{% endblock %}

@@ -139,7 +139,7 @@
 
     <section class="ut-panel">
       <h2>Utilitas gratis lainnya</h2>
-      <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{% url 'utilitas:alat' a.slug %}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>
+      <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{{ a.url }}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>
     </section>
   </div>
 </div>

@@ -132,8 +132,11 @@ class UtilitasSitemap(_Base):
     priority = 0.6
 
     def items(self):
-        from utilitas.jobs import TOOLS
-        return list(TOOLS)
+        from utilitas.jobs import INTERAKTIF, TOOLS
+        return list(TOOLS) + list(INTERAKTIF)
 
     def location(self, item):
+        from utilitas.jobs import INTERAKTIF
+        if item in INTERAKTIF:
+            return reverse(INTERAKTIF[item]['url_name'])
         return reverse('utilitas:alat', args=[item])

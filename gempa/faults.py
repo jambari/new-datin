@@ -118,9 +118,9 @@ def _grid():
     return grid
 
 
-def _candidates(lat, lon, k):
-    """Ruas yang mungkin berjarak ≤ MAX_KM, urut seperti di berkas (hasil seri tetap sama)."""
-    dlat = MAX_KM / 111.2
+def _candidates(lat, lon, k, radius_km=MAX_KM):
+    """Ruas yang mungkin berjarak ≤ radius_km, urut seperti di berkas (hasil seri tetap sama)."""
+    dlat = radius_km / 111.2
     dlon = dlat / max(k, 0.01)
     grid, found = _grid(), set()
     for gx in range(math.floor((lon - dlon) / GRID_DEG), math.floor((lon + dlon) / GRID_DEG) + 1):
@@ -191,6 +191,35 @@ def sumber_terdekat(lat, lon, depth=None):
             jarak_teks="di jalur sesar" if km <= ON_FAULT_KM else f"±{max(1, round(km))} km",
         )
     return result
+
+
+def sesar_sekitar(lat, lon, radius_km=150):
+    """Semua sesar PuSGeN (per segmen) yang berjarak ≤ radius_km dari titik, urut dari yang terdekat:
+    [{nama, segmen, tipe, mmax, sliprate, panjang_km, jarak_km}]."""
+    lat, lon = float(lat), float(lon)
+    props = _lines()[0]
+    k = math.cos(math.radians(lat))
+    best = {}
+    for x1, y1, x2, y2, i in _candidates(lat, lon, k, radius_km):
+        ax, ay, dx, dy = (x1 - lon) * k, y1 - lat, (x2 - x1) * k, y2 - y1
+        seg2 = dx * dx + dy * dy
+        t = 0.0 if seg2 == 0 else min(1.0, max(0.0, -(ax * dx + ay * dy) / seg2))
+        d2 = (ax + t * dx) ** 2 + (ay + t * dy) ** 2
+        if d2 < best.get(i, float("inf")):
+            best[i] = d2
+    out = []
+    for i, d2 in best.items():
+        km = math.sqrt(d2) * 111.2
+        if km > radius_km:
+            continue
+        p = props[i]
+        out.append({
+            "nama": nama_struktur(p["nama"]) if p["nama"] else TIPE[p["tipe"]].capitalize(),
+            "segmen": p["segmen"] if p.get("segmen") and p["segmen"] != p["nama"] else "",
+            "tipe": tipe_sesar(p), "mmax": p.get("mmax"), "sliprate": p.get("sliprate"),
+            "panjang_km": p.get("panjang_km"), "jarak_km": round(km, 1),
+        })
+    return sorted(out, key=lambda f: f["jarak_km"])
 
 
 def sumber_terdekat_baris(lat, lon, depth=None):

@@ -22,7 +22,7 @@
     <h2 style="margin:{% if forloop.first %}0{% else %}28px{% endif %} 0 12px;font-size:1.1rem;font-weight:800;">{{ nama }}</h2>
     <div class="ut-grid">
       {% for a in daftar %}
-      <a href="{% url 'utilitas:alat' a.slug %}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
+      <a href="{{ a.url }}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
         {% include 'utilitas/_ikon.html' %}
         <span>
           <h3 style="margin:0;font-size:1.02rem;font-weight:700;">{{ a.judul }}</h3>

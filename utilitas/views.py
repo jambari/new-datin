@@ -4,6 +4,7 @@ Perlindungan karena publik: batas ukuran/jumlah berkas, batas pekerjaan per IP p
 pemeriksaan tanda tangan berkas, dan hasil hanya bisa diambil oleh sesi pengunggah.
 """
 import json
+import math
 
 from django.conf import settings
 from django.contrib import messages
@@ -31,7 +32,17 @@ def _alat(slug):
         raise Http404
     t = dict(jobs.TOOLS[slug], slug=slug, tersedia=jobs.tersedia(slug))
     t["accept"] = ",".join(t["terima"]["ext"])
+    t["url"] = reverse("utilitas:alat", args=[slug])
     return t
+
+
+def _interaktif(slug):
+    return dict(jobs.INTERAKTIF[slug], slug=slug, tersedia=True, url=reverse(jobs.INTERAKTIF[slug]["url_name"]))
+
+
+def semua_alat():
+    """Semua utilitas (unggah berkas + interaktif) untuk indeks, urut per grup."""
+    return [_alat(s) for s in jobs.TOOLS] + [_interaktif(s) for s in jobs.INTERAKTIF]
 
 
 PENYEDIA = {"@type": "GovernmentOrganization", "name": "Stasiun Geofisika Kelas I Jayapura BMKG"}
@@ -64,19 +75,20 @@ def _abs(request, path):
     return (getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/")[:-1]) + path
 
 
-def _jsonld(request, t=None):
+def _jsonld(request, t=None, tanya_jawab=None):
     index_url = _abs(request, reverse("utilitas:index"))
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": _abs(request, "/")},
               {"@type": "ListItem", "position": 2, "name": "Utilitas", "item": index_url}]
     tanya = {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq(t)]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in (tanya_jawab or faq(t))]}
     if t is None:
         app = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Utilitas Gratis: PDF dan Foto",
                "url": index_url, "isAccessibleForFree": True, "publisher": PENYEDIA,
-               "hasPart": [{"@type": "WebApplication", "name": a["judul"],
-                            "url": _abs(request, reverse("utilitas:alat", args=[s]))} for s, a in jobs.TOOLS.items()]}
+               "hasPart": [{"@type": "WebApplication", "name": a["judul"], "url": _abs(request, a["url"])}
+                           for a in semua_alat()]}
     else:
-        url = _abs(request, reverse("utilitas:alat", args=[t["slug"]]))
+        url = _abs(request, t["url"])
         crumbs.append({"@type": "ListItem", "position": 3, "name": t["judul"], "item": url})
         app = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["judul"], "url": url,
                "description": t["seo_desc"], "applicationCategory": "UtilitiesApplication",
@@ -88,7 +100,7 @@ def _jsonld(request, t=None):
 
 
 def index(request):
-    alat = [_alat(s) for s in jobs.TOOLS]
+    alat = semua_alat()
     return render(request, "utilitas/index.html", {
         "alat": alat, "simpan_menit": jobs.SIMPAN_MENIT,
         "grup": [(nama, [a for a in alat if a["grup"] == kode]) for kode, nama in jobs.GRUP.items()],
@@ -100,7 +112,7 @@ def alat(request, slug):
     t = _alat(slug)
     if request.method != "POST":
         return render(request, "utilitas/alat.html", {
-            "t": t, "alat": [_alat(s) for s in jobs.TOOLS], "max_mb": jobs.MAX_BERKAS_MB,
+            "t": t, "alat": semua_alat(), "max_mb": jobs.MAX_BERKAS_MB,
             "total_mb": jobs.MAX_TOTAL_MB, "simpan_menit": jobs.SIMPAN_MENIT,
             "faq": faq(t), "jsonld": _jsonld(request, t),
         })
@@ -183,3 +195,78 @@ def hapus(request, job_id):
     request.session[SESI] = [j for j in request.session.get(SESI, []) if j != job_id]
     messages.success(request, "Berkas Anda sudah dihapus dari server.")
     return redirect("utilitas:alat", slug=tool) if tool in jobs.TOOLS else redirect("utilitas:index")
+
+
+# --- Cek Risiko Gempa (interaktif) ---------------------------------------------------------------------
+
+BATAS_CEK_PER_JAM = 120
+
+
+def faq_gempa():
+    return [
+        ("Apakah Cek Risiko Gempa ini gratis?", "Ya, gratis dan tanpa daftar. Lokasi Anda hanya dipakai untuk "
+         "menghitung hasil dan tidak disimpan."),
+        ("Apa arti tingkat Tinggi, Sedang, dan Rendah?",
+         "Tingkat menggambarkan perkiraan guncangan terkuat di lokasi Anda bila sesar aktif terdekat menghasilkan "
+         "gempa sebesar magnitudo maksimumnya (Mmax): Tinggi untuk skala MMI VIII ke atas (bangunan tidak tahan "
+         "gempa bisa rusak berat), Sedang untuk MMI VI–VII, Rendah untuk MMI V ke bawah. Ini bukan peluang atau "
+         "ramalan kapan gempa terjadi."),
+        ("Apakah gempa bisa diprediksi?", "Belum. Tidak ada lembaga di dunia yang bisa memprediksi waktu, tempat, "
+         "dan kekuatan gempa secara tepat. Yang bisa dilakukan adalah mengenali sumber gempa di sekitar kita dan "
+         "bersiap."),
+        ("Apakah hasil ini bisa dipakai untuk desain bangunan?", "Tidak. Untuk perencanaan bangunan gunakan SNI "
+         "1726:2019 dan Peta Sumber dan Bahaya Gempa Indonesia (PuSGeN) melalui tenaga ahli struktur."),
+    ]
+
+
+def cek_gempa(request):
+    t = _interaktif("cek-risiko-gempa")
+    from . import gempa_lokasi as gl
+    return render(request, "utilitas/cek_gempa.html", {
+        "t": t, "alat": semua_alat(), "faq": faq_gempa(), "jsonld": _jsonld(request, t, faq_gempa()),
+        "radius": {"sesar": gl.RADIUS_SESAR, "sejarah": gl.RADIUS_SEJARAH, "katalog": gl.RADIUS_KATALOG},
+        "tempat": _tempat_papua(),
+    })
+
+
+def _tempat_papua():
+    """[[label, lat, lon], ...] kabupaten/kota dan distrik di Tanah Papua untuk pencarian di peramban."""
+    hasil = cache.get("utilitas:tempat_papua")
+    if hasil is None:
+        try:
+            from isoseismal.felt import ALIASES, gazetteer
+            seen, hasil = set(), []
+            for key, (label, level, lon, lat) in sorted(gazetteer().items()):
+                # nama kota/kampung dari ALIASES (Sentani, Waena, Timika) ditulis apa adanya
+                teks = label if level == "kabupaten" or key in ALIASES else f"Distrik {label}"
+                if teks not in seen:
+                    seen.add(teks)
+                    hasil.append([teks, lat, lon])
+            hasil.sort(key=lambda x: x[0])
+        except Exception:                                 # noqa: BLE001 — pencarian hanya pelengkap
+            hasil = []
+        cache.set("utilitas:tempat_papua", hasil, 24 * 3600)
+    return hasil
+
+
+@require_POST
+def cek_gempa_api(request):
+    from . import gempa_lokasi as gl
+    try:
+        data = json.loads(request.body or b"{}")
+        lat, lon = float(data.get("lat")), float(data.get("lon"))
+    except (TypeError, ValueError):
+        return JsonResponse({"error": "Koordinat tidak valid."}, status=400)
+    if not (math.isfinite(lat) and math.isfinite(lon)) or not gl.di_indonesia(lat, lon):
+        return JsonResponse({"error": "Lokasi di luar wilayah Indonesia. Pilih titik di peta Indonesia."}, status=400)
+    kunci = f"utilitas:cekgempa:{client_ip(request)}"
+    cache.add(kunci, 0, 3600)
+    try:
+        jumlah = cache.incr(kunci)
+    except ValueError:
+        jumlah = 1
+    if jumlah > BATAS_CEK_PER_JAM:
+        return JsonResponse({"error": "Terlalu banyak permintaan. Coba lagi dalam satu jam."}, status=429)
+    resp = JsonResponse(gl.cek(lat, lon), json_dumps_params={"ensure_ascii": False})
+    resp["Cache-Control"] = "no-store"
+    return resp
