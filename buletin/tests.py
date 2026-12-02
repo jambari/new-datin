@@ -498,6 +498,7 @@ class LapbulDatinTest(TestCase):
         alamat = "\n".join(t._tbl.xml for t in doc.tables)
         self.assertIn("Propinsi : Papua Selatan", alamat)                     # MMPI (Merauke)
         self.assertIn("Propinsi : Papua Pegunungan", alamat)                  # WAMI (Wamena)
+        self.assertIn("Kota/Kabupaten : Jayawijaya", alamat)                  # WAMI: Wamena ibu kota Jayawijaya
 
     def test_sismon_tidak_terjangkau_pakai_salinan(self):
         self._build(sismon_ok=False)
