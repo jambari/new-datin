@@ -93,6 +93,18 @@ class ToolsTest(TempRootMixin, TestCase):
         with fitz.open(out) as d:
             self.assertAlmostEqual(d[0].rect.width, 80 * 72 / 96, delta=1)
 
+    def test_pdf_ke_jpg(self):
+        src = self.tulis("lap.pdf", pdf_bytes(3))
+        out, _ = tools.pdf_ke_jpg([src], {"kualitas": "rendah"}, self.outdir())
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(sorted(z.namelist()), ["lap-hal1.jpg", "lap-hal2.jpg", "lap-hal3.jpg"])
+            im = Image.open(io.BytesIO(z.read("lap-hal1.jpg")))
+            self.assertEqual(im.format, "JPEG")
+            self.assertEqual(im.width, 595)                           # A4 lebar 595 pt pada 72 dpi
+        out, _ = tools.pdf_ke_jpg([src], {"kualitas": "sedang", "mode": "rentang", "rentang": "2"}, self.outdir())
+        self.assertEqual(out.name, "lap.jpg")
+        self.assertEqual(Image.open(out).width, 1240)
+
     def test_pdf_terkunci_ditolak(self):
         doc = fitz.open()
         doc.new_page()

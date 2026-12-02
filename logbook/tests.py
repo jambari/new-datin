@@ -108,29 +108,27 @@ class LogbookViewsTest(TestCase):
         self.assertEqual(resp.status_code, 404)
 
 
-class LogbookShakemapReminderTest(TestCase):
-    """Modal pengingat shakemap di halaman logbook."""
+class LogbookFiturReminderTest(TestCase):
+    """Modal info fitur baru (Utilitas PDF) di halaman logbook."""
 
     URL = '/logbook/'
 
     def test_modal_markup_present_for_allowed_ip(self):
         resp = self.client.get(self.URL, REMOTE_ADDR='127.0.0.1')
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, 'id="shakemap-reminder"')
-        self.assertContains(resp, 'id="shakemap-reminder-close"')
-        self.assertContains(resp, 'Ops sayang, tolong generate tiap gempa')
+        self.assertContains(resp, 'id="fitur-reminder"')
+        self.assertContains(resp, 'id="fitur-reminder-close"')
+        self.assertContains(resp, 'Fitur Baru: Utilitas PDF')
 
-    def test_modal_message_mentions_threshold(self):
+    def test_modal_links_to_utilitas(self):
         resp = self.client.get(self.URL, REMOTE_ADDR='127.0.0.1')
-        # Pesan harus menyebut ambang magnitudo 3.6 dengan '>' ter-escape.
-        self.assertContains(resp, 'M&gt;=3.6')
+        self.assertContains(resp, 'href="/utilitas/"')
 
     def test_modal_absent_for_unauthorized_ip(self):
         resp = self.client.get(self.URL, REMOTE_ADDR='1.2.3.4')
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'Akses Ditolak')
-        self.assertNotContains(resp, 'id="shakemap-reminder"')
-        self.assertNotContains(resp, 'Ops sayang')
+        self.assertNotContains(resp, 'id="fitur-reminder"')
 
     def test_modal_triggers_on_window_load(self):
         """Popup dipicu oleh window 'load' (halaman 100% termuat), bukan DOMContentLoaded."""
@@ -145,7 +143,7 @@ class LogbookShakemapReminderTest(TestCase):
             REMOTE_ADDR='127.0.0.1',
         )
         self.assertEqual(resp.status_code, 200)
-        self.assertNotContains(resp, 'shakemap-reminder')
+        self.assertNotContains(resp, 'fitur-reminder')
 
 
 class LogbookSirineGateTest(TestCase):

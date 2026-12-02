@@ -63,6 +63,23 @@
         <label style="border:0;padding:0;"><span class="ut-lbl">Margin</span>
           <select name="margin" class="ut-in"><option value="kecil">Kecil</option><option value="tanpa">Tanpa</option><option value="besar">Besar</option></select></label>
       </div>
+      {% elif t.slug == 'pdf-ke-jpg' %}
+      <fieldset class="ut-opsi">
+        <legend>Kualitas gambar</legend>
+        <div class="ut-pilih">
+          <label><input type="radio" name="kualitas" value="rendah"> <b>Rendah</b><small>72 dpi, untuk layar & chat</small></label>
+          <label><input type="radio" name="kualitas" value="sedang" checked> <b>Sedang</b><small>150 dpi, dianjurkan</small></label>
+          <label><input type="radio" name="kualitas" value="tinggi"> <b>Tinggi</b><small>300 dpi, untuk cetak</small></label>
+        </div>
+      </fieldset>
+      <fieldset class="ut-opsi">
+        <legend>Halaman</legend>
+        <label class="ut-radio"><input type="radio" name="mode" value="halaman" checked> Semua halaman (lebih dari satu halaman diunduh sebagai ZIP)</label>
+        <label class="ut-radio"><input type="radio" name="mode" value="rentang"> Halaman tertentu</label>
+        <div id="ut-rentang" style="display:none;margin:6px 0 0 24px;">
+          <input type="text" name="rentang" placeholder="contoh: 1, 3-5" class="ut-in">
+        </div>
+      </fieldset>
       {% elif t.slug == 'pdf-ke-word' %}
       <p class="ut-note">Paling baik untuk PDF yang dibuat dari dokumen (bukan hasil pindaian). Maksimal 150 halaman; proses bisa 1–3 menit.</p>
       {% endif %}
@@ -80,7 +97,7 @@
       <h2>Cara menggunakan {{ t.judul }}</h2>
       <ol class="ut-langkah">
         <li>Pilih atau seret {% if t.multi %}berkas{% else %}berkas{% endif %} {{ t.terima.label }} ke kotak unggah.</li>
-        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
+        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
         <li>Tunggu sebentar, lalu unduh hasilnya. Gratis, tanpa watermark.</li>
       </ol>
     </section>

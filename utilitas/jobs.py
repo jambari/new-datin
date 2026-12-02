@@ -63,6 +63,14 @@ TOOLS = {
         "desc": "Pisahkan setiap halaman, atau ambil rentang halaman tertentu dari PDF.",
         "terima": PDF, "multi": False,
     },
+    "pdf-ke-jpg": {
+        "seo_judul": "PDF to JPG Gratis – Ubah Halaman PDF Menjadi Gambar JPG",
+        "seo_desc": "Ubah setiap halaman PDF menjadi gambar JPG berkualitas tinggi secara gratis, tanpa daftar dan tanpa watermark. Pilih resolusi 72, 150, atau 300 dpi dan rentang halaman.",
+        "seo_kata": "pdf to jpg, pdf ke jpg, ubah pdf ke gambar, convert pdf to jpg gratis, pdf ke foto",
+        "judul": "PDF to JPG", "ikon": "pdfjpg", "warna": "#0891b2", "fungsi": tools.pdf_ke_jpg,
+        "desc": "Ubah halaman PDF menjadi gambar JPG untuk dibagikan atau disisipkan ke dokumen lain.",
+        "terima": PDF, "multi": False,
+    },
     "pdf-ke-word": {
         "seo_judul": "PDF to Word Gratis – Ubah PDF ke DOCX yang Bisa Diedit",
         "seo_desc": "Ubah PDF menjadi dokumen Word (DOCX) yang bisa diedit secara gratis. Teks, tabel, dan gambar dipertahankan, tanpa daftar dan tanpa watermark.",
@@ -76,6 +84,7 @@ TOOLS = {
 # Opsi formulir yang boleh diteruskan ke mesin konversi (nilai lain diabaikan).
 OPSI = {
     "tingkat": ("rendah", "sedang", "tinggi"),
+    "kualitas": ("rendah", "sedang", "tinggi"),
     "mode": ("halaman", "rentang"),
     "satu": ("0", "1"),
     "ukuran": ("a4", "asli"),

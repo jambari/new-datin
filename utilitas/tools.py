@@ -21,6 +21,9 @@ A4 = (595.0, 842.0)
 MARGIN = {"tanpa": 0, "kecil": 20, "besar": 40}
 MAX_HALAMAN_WORD = 150           # PDF → Word
 MAX_BAGIAN = 500                 # Pisah PDF: jumlah berkas hasil
+JPG_DPI = {"rendah": 72, "sedang": 150, "tinggi": 300}
+MAX_HALAMAN_JPG = 200
+MAX_PIKSEL_JPG = 40_000_000      # per halaman (mis. A0 pada 300 dpi ditolak)
 
 
 class GagalKonversi(Exception):
@@ -236,6 +239,41 @@ def gambar_ke_pdf(files, opts, outdir):
     doc.save(out, garbage=3, deflate=True)
     doc.close()
     return out, f"{len(files)} gambar → PDF {len(files)} halaman ({ukuran(out.stat().st_size)})."
+
+
+# --- PDF → JPG ----------------------------------------------------------------------------------------
+
+def pdf_ke_jpg(files, opts, outdir):
+    src = files[0]
+    dpi = JPG_DPI.get(opts.get("kualitas"), 150)
+    with _buka_pdf(src) as doc:
+        total = doc.page_count
+        if opts.get("mode") == "rentang":
+            halaman = [i for a, b in parse_rentang(opts.get("rentang"), total) for i in range(a, b + 1)]
+            halaman = list(dict.fromkeys(halaman))
+        else:
+            halaman = list(range(1, total + 1))
+        if len(halaman) > MAX_HALAMAN_JPG:
+            raise GagalKonversi(f"{len(halaman)} halaman; maksimal {MAX_HALAMAN_JPG} halaman sekali proses. "
+                                "Pilih rentang halaman.")
+        nama = []
+        for i in halaman:
+            page = doc[i - 1]
+            w, h = page.rect.width * dpi / 72, page.rect.height * dpi / 72
+            if w * h > MAX_PIKSEL_JPG:
+                raise GagalKonversi(f"Halaman {i} terlalu besar untuk {dpi} dpi. Pilih kualitas yang lebih rendah.")
+            pix = page.get_pixmap(dpi=dpi, alpha=False)
+            p = outdir / (f"{src.stem}.jpg" if len(halaman) == 1 else f"{src.stem}-hal{i:0{len(str(total))}d}.jpg")
+            pix.save(p, jpg_quality=88)
+            nama.append(p)
+    if len(nama) == 1:
+        return nama[0], f"Halaman {halaman[0]} → JPG {dpi} dpi ({ukuran(nama[0].stat().st_size)})."
+    out = outdir / f"{src.stem}-jpg.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
+        for p in nama:
+            z.write(p, p.name)
+            p.unlink()
+    return out, f"{len(nama)} halaman → JPG {dpi} dpi (dalam ZIP, {ukuran(out.stat().st_size)})."
 
 
 # --- PDF → Word ----------------------------------------------------------------------------------------
