@@ -23,6 +23,7 @@ from django.contrib.gis.geos import GEOSGeometry, LineString
 JS = Path(settings.BASE_DIR) / "repository" / "static" / "repository" / "js"
 SCRIPT = Path(settings.BASE_DIR) / "scripts" / "gmt" / "fault_map.py"
 REGION = [129.2, 141.4, -9.4, 1.1]            # W, E, S, N
+GIGI_SIMPLIFY = 0.015                        # derajat; sama dengan GMT_SIMPLIFY di scripts/geodata/pusgen_faults_js.py
 BUFFER_DEG = 0.25                            # ± 28 km dari garis pantai/batas provinsi
 PBD_KAB = {"KOTA SORONG", "SORONG", "SORONG SELATAN", "RAJA AMPAT", "TAMBRAUW", "MAYBRAT"}
 PROVINSI = ["Papua", "Papua Pegunungan", "Papua Selatan", "Papua Tengah", "Papua Barat", "Papua Barat Daya"]
@@ -100,12 +101,17 @@ def _build_data(_mtimes):
     faults, rows = [], []
     for i, (ls, p) in enumerate(picked, 1):
         mid = ls.interpolate_normalized(0.5)
-        faults.append({"coords": [list(c) for c in ls.coords], "tipe": p.get("tipe"), "no": i,
+        # "gigi": sisi hanging wall sudah di KIRI arah garis (pusgen_faults_js.py); sesar yang berimpit
+        # palung ("palung") tidak diberi gigi agar tidak dobel dengan gigi palung.
+        gigi = bool(p.get("gigi")) and not p.get("palung") and p.get("tipe") in ("naik", "turun")
+        line = ls.simplify(GIGI_SIMPLIFY, preserve_topology=False) if gigi else ls
+        faults.append({"coords": [list(c) for c in line.coords], "tipe": p.get("tipe"), "gigi": gigi, "no": i,
                        "label": [round(mid.x, 4), round(mid.y, 4)]})
         rows.append([i, _nama(p.get("nama")), _nama(p.get("segmen")), TIPE.get(p.get("tipe"), p.get("tipe") or "–"),
                      p.get("mmax"), p.get("sliprate"), p.get("panjang_km")])
     for ls, p in context:
-        faults.append({"coords": [list(c) for c in ls.coords], "tipe": "konteks", "no": None, "label": None})
+        faults.append({"coords": [list(c) for c in ls.coords], "tipe": "konteks", "gigi": False, "no": None,
+                       "label": None})
     prov_cfg = []
     for nama in PROVINSI:
         g = prov.get(nama)

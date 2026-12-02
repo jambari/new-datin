@@ -16,12 +16,21 @@ from pathlib import Path
 import pygmt
 
 SEA = "#a9d3ea"
-STYLE = {  # tipe: (pena, label legenda)
-    "naik": ("1.3p,#d7191c", "Sesar naik"),
-    "turun": ("1.3p,#1f5fbf", "Sesar turun"),
-    "geser": ("1.3p,#1a7f37", "Sesar geser"),
-    "konteks": ("0.5p,gray45", "Sesar di luar wilayah Papua"),
+STYLE = {  # tipe: (warna, tebal, label legenda)
+    "naik": ("#d7191c", "1.3p", "Sesar naik"),
+    "turun": ("#1f5fbf", "1.3p", "Sesar turun"),
+    "geser": ("#1a7f37", "1.3p", "Sesar geser"),
+    "konteks": ("gray45", "0.5p", "Sesar di luar wilayah Papua"),
 }
+SUB = "purple"
+# Simbol gigi (front GMT) di sisi KIRI arah garis, seperti peta laporan bulanan (gempa/static/js/pusgen_layer.js):
+# sesar naik & palung = segitiga, sesar turun = tick. Data sudah diarahkan oleh scripts/geodata/pusgen_faults_js.py.
+FRONT = {"naik": "f0.42c/0.10c+l+t", "turun": "f0.30c/0.13c+l+f", "subduksi": "f0.62c/0.16c+l+t"}
+
+
+def pen(tipe):
+    color, width, _ = STYLE[tipe]
+    return f"{width},{color}"
 
 
 def load_geojson(path):
@@ -72,15 +81,25 @@ def main(inp, out):
         for feat in fc.get("features", []):
             g = feat.get("geometry") or {}
             parts = [g["coordinates"]] if g.get("type") == "LineString" else g.get("coordinates", [])
-            sub += [line for line in parts if any(w - 1 <= x <= e + 1 and s - 1 <= y <= n + 1 for x, y in line)]
-    if sub:
-        fig.plot(data=str(write_segments(sub, tmp / "sub.gmt")), pen="2p,purple")
+            sub += [(line, (feat.get("properties") or {}).get("gigi")) for line in parts
+                    if any(w - 1 <= x <= e + 1 and s - 1 <= y <= n + 1 for x, y in line)]
+    plain = [line for line, gigi in sub if not gigi]
+    teeth = [line for line, gigi in sub if gigi]
+    if plain:
+        fig.plot(data=str(write_segments(plain, tmp / "sub.gmt")), pen=f"2p,{SUB}")
+    if teeth:
+        fig.plot(data=str(write_segments(teeth, tmp / "sub_gigi.gmt")), pen=f"2p,{SUB}", style=FRONT["subduksi"],
+                 fill=SUB)
 
-    # Sesar: konteks dulu, lalu sesar Papua per tipe
+    # Sesar: konteks dulu, lalu sesar Papua per tipe; naik/turun bergigi digambar dengan simbol front
     for tipe in ("konteks", "geser", "turun", "naik"):
-        lines = [f["coords"] for f in cfg["faults"] if f["tipe"] == tipe]
+        lines = [f["coords"] for f in cfg["faults"] if f["tipe"] == tipe and not f.get("gigi")]
         if lines:
-            fig.plot(data=str(write_segments(lines, tmp / f"{tipe}.gmt")), pen=STYLE[tipe][0])
+            fig.plot(data=str(write_segments(lines, tmp / f"{tipe}.gmt")), pen=pen(tipe))
+        gigi = [f["coords"] for f in cfg["faults"] if f["tipe"] == tipe and f.get("gigi")]
+        if gigi:
+            fig.plot(data=str(write_segments(gigi, tmp / f"{tipe}_gigi.gmt")), pen=pen(tipe), style=FRONT[tipe],
+                     fill=STYLE[tipe][0])
 
     # Nomor segmen (lingkaran putih)
     num = [f for f in cfg["faults"] if f.get("no")]
@@ -98,14 +117,15 @@ def main(inp, out):
 
     leg = tmp / "legend.txt"
     rows = ["H 9.5p,Helvetica-Bold Legenda", "D 0p 0.4p", "N 1"]
-    for tipe in ("naik", "turun", "geser"):
-        rows.append(f"S 0.3c - 0.55c - {STYLE[tipe][0]} 0.75c {STYLE[tipe][1]}")
-    rows.append("S 0.3c - 0.55c - 2p,purple 0.75c Zona subduksi (palung)")
-    rows.append(f"S 0.3c - 0.55c - {STYLE['konteks'][0]} 0.75c {STYLE['konteks'][1]}")
-    rows.append("S 0.3c - 0.55c - 0.9p,gray15,- 0.75c Batas provinsi")
-    rows.append("S 0.3c c 0.3c white 0.5p,black 0.75c Nomor segmen (lihat tabel)")
+    rows.append(f"S 0.35c f+l+t 0.6c {STYLE['naik'][0]} {pen('naik')} 0.85c Sesar naik (gigi: sisi blok atas)")
+    rows.append(f"S 0.35c f+l+f 0.6c {STYLE['turun'][0]} {pen('turun')} 0.85c Sesar turun (tick: sisi blok turun)")
+    rows.append(f"S 0.35c - 0.6c - {pen('geser')} 0.85c Sesar geser")
+    rows.append(f"S 0.35c f+l+t 0.6c {SUB} 2p,{SUB} 0.85c Zona subduksi (palung)")
+    rows.append(f"S 0.35c - 0.6c - {pen('konteks')} 0.85c {STYLE['konteks'][2]}")
+    rows.append("S 0.35c - 0.6c - 0.9p,gray15,- 0.85c Batas provinsi")
+    rows.append("S 0.35c c 0.3c white 0.5p,black 0.85c Nomor segmen (lihat tabel)")
     leg.write_text("\n".join(rows) + "\n")
-    fig.legend(spec=str(leg), position="jBL+o0.3c/0.3c+w5.6c", box="+gwhite@10+p0.4p,gray40+r")
+    fig.legend(spec=str(leg), position="jBL+o0.3c/0.3c+w6.4c", box="+gwhite@10+p0.4p,gray40+r")
 
     with fig.inset(position="jBR+o0.3c/0.3c+w4.4c/1.75c", box="+gwhite+p0.6p,black"):
         fig.coast(region=[94, 146, -11.5, 7], projection="M4.4c", land="gray75", water="white",
