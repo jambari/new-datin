@@ -109,8 +109,8 @@
         {% endif %}
       </div>
 
-      <!-- ── Row 2: Instrument Monitor + Logbook ──────────────────────── -->
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px;">
+      <!-- ── Row 2: Lapbul dan Infografis (selebar halaman), lalu Jadwal Shift + Logbook ── -->
+      <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px;">
 
         <!-- Left column: Instrument Monitor + Lapbul dan Infografis stacked -->
         <div style="display:flex;flex-direction:column;gap:16px;">
@@ -161,7 +161,8 @@
 
         <!-- Lapbul dan Infografis (sama dengan submenu di sidebar) -->
         <style>
-          .lc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+          .lc-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+          @media (max-width:1400px) { .lc-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
           @media (max-width:1100px) { .lc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
           @media (max-width:560px) { .lc-grid { grid-template-columns:1fr; } }
           .lc-card { box-sizing:border-box; position:relative; display:flex; align-items:center; gap:14px; min-height:88px; padding:18px 16px; border:1px solid #e5e7eb; border-radius:10px; color:#111827; text-decoration:none; background:#fff; cursor:pointer; transition:border-color .15s, box-shadow .15s; outline:none; }
@@ -194,6 +195,7 @@
                 <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
                 <a href="{% url 'utilitas:alat' 'pdf-ke-jpg' %}">PDF to JPG</a>
               </div>
+            </div>
             <a href="{% url 'event_browser' %}" class="lc-card">
               <span class="lc-icon" style="background:#dc26261a;color:#dc2626;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
               <span class="lc-text"><span class="lc-title">Gempabumi</span><span class="lc-desc">Event browser &amp; laporan gempa</span></span>
@@ -252,15 +254,19 @@
               <span class="lc-icon" style="background:#0f766e1a;color:#0f766e;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg></span>
               <span class="lc-text"><span class="lc-title">Repository</span><span class="lc-desc">QC event gempa terkini</span></span>
             </a>
-            </div>
           </div>
         </div>
 
         </div>{# /left column #}
 
-        <!-- Logbook + Next Shift -->
-        <div style="background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:20px;">
+        <!-- Next Shift + Logbook (berdampingan; bertumpuk di layar sempit) -->
+        <style>
+          .ns-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+          @media (max-width:900px) { .ns-grid { grid-template-columns:1fr; } }
+        </style>
+        <div class="ns-grid" style="background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:20px;">
 
+          <div>
           <!-- Next Shift -->
           <h2 style="font-size:14px;font-weight:700;color:#374151;margin-bottom:10px;">Jadwal Shift Berikutnya</h2>
           {% if next_shift_by_pola %}
@@ -283,9 +289,9 @@
           <p style="font-size:13px;color:#9ca3af;font-style:italic;margin-bottom:16px;">Belum ada jadwal shift yang tersedia.</p>
           {% endif %}
 
-          <!-- Divider -->
-          <hr style="border:none;border-top:1px solid #f3f4f6;margin-bottom:14px;">
+          </div>
 
+          <div>
           <!-- Recent Logbook -->
           <h2 style="font-size:14px;font-weight:700;color:#374151;margin-bottom:10px;">Logbook Terkini</h2>
           {% if recent_logbook %}
@@ -306,6 +312,7 @@
           {% else %}
           <p style="font-size:13px;color:#9ca3af;font-style:italic;">Belum ada logbook.</p>
           {% endif %}
+          </div>
         </div>
       </div>
 
