@@ -1,8 +1,8 @@
 """Lapbul Datin: bahan Data & Informasi untuk Laporan Bulanan (bab VI–VIII dan Lampiran 1–3), format Word.
 
 Susunan dan gaya mengikuti "Bahan Datin_Lapbul Oktober 2026 fix.docx". Template
-buletin/docx_templates/lapbul_datin.docx berisi gaya dokumen itu dan Lampiran 1–3 (isi tetap:
-daftar stasiun seismik, skala MMI, skala SIG BMKG); bab VI–VIII disusun dari data situs.
+buletin/docx_templates/lapbul_datin.docx berisi gaya dokumen itu dan Lampiran 1–3 (judul Lampiran 1,
+skala MMI, skala SIG BMKG); tabel stasiun Lampiran 1 (SISMON) dan bab VI–VIII disusun dari data situs.
 
 Data sama dengan buletin (buletin/data.py); gambar memakai pembuat yang sama dengan menu Lapbul:
 peta gempabumi dirasakan (PyGMT, Lapbul › Gempa), shakemap, grafik K/A-indeks, layout kerapatan
@@ -440,7 +440,6 @@ class LapbulDoc:
                   else "salinan data SISMON WRS BMKG (UPT Stageof-Jayapura)")
         self.para(f"Sumber: {sumber}; provinsi ditentukan dari koordinat stasiun.", size=9, indent=False,
                   spacing=1.0, after=6)
-        self.para("Rincian stasiun yang digunakan untuk analisis:", indent=False, spacing=1.15, after=4)
         kids = [el for el in body.iterchildren() if el.tag != qn("w:sectPr")]
         new = kids[before - 1:] if body[-1].tag == qn("w:sectPr") else kids[before:]
         for el in new:

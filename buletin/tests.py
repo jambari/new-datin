@@ -444,7 +444,8 @@ class LapbulDatinTest(TestCase):
         petir = next(t for t in tables if t.rows[0].cells[0].text == "NO" and len(t.columns) == 5
                      and t.rows[0].cells[2].text == "CG+")
         self.assertEqual(petir.rows[-2].cells[4].text, "11.885")
-        self.assertTrue(any("WAMI" in t._tbl.xml for t in tables))             # Lampiran 1 dari template
+        self.assertTrue(any("WAMI" in t._tbl.xml for t in tables))             # Tabel L1 (SISMON)
+        self.assertIn("Lampiran 2. Skala Modified Mercalli Intensity", text)
 
     def test_views_and_separate_status(self):
         self.client.force_login(self.user)
@@ -487,18 +488,17 @@ class LapbulDatinTest(TestCase):
         paras = [p.text for p in doc.paragraphs]
         i_lamp = next(i for i, t in enumerate(paras) if t.startswith("Lampiran 1."))
         i_tab = next(i for i, t in enumerate(paras) if t.startswith("Tabel L1. Metadata 1 stasiun seismik"))
-        i_jay = next(i for i, t in enumerate(paras) if t.strip().startswith("JAY"))
+        i_lamp2 = next(i for i, t in enumerate(paras) if t.startswith("Lampiran 2."))
         self.assertLess(i_lamp, i_tab)
-        self.assertLess(i_tab, i_jay)                                         # sebelum rincian JAY/GENI/...
+        self.assertLess(i_tab, i_lamp2)
+        self.assertFalse(any(t.strip().startswith(("JAY (CTBTO)", "WAMI (JISNET", "Rincian stasiun")) for t in paras))
         tab = next(t for t in doc.tables if t.rows[0].cells[1].text == "Kode")
         row = [c.text for c in tab.rows[1].cells]
         self.assertEqual(row[1:4], ["IA.WAMI", "Wamena", "Papua Pegunungan"])
         self.assertEqual(row[6:], ["Meisei G1019 2018", "Nanometrics Trillium120QA 2018", "–"])
         self.assertIn("Sumber: SISMON WRS BMKG", "\n".join(paras))
         alamat = "\n".join(t._tbl.xml for t in doc.tables)
-        self.assertIn("Propinsi : Papua Selatan", alamat)                     # MMPI (Merauke)
-        self.assertIn("Propinsi : Papua Pegunungan", alamat)                  # WAMI (Wamena)
-        self.assertIn("Kota/Kabupaten : Jayawijaya", alamat)                  # WAMI: Wamena ibu kota Jayawijaya
+        self.assertNotIn("Nama UPT Penanggung Jawab", alamat)                 # tabel rincian per stasiun dihapus
 
     def test_sismon_tidak_terjangkau_pakai_salinan(self):
         self._build(sismon_ok=False)
