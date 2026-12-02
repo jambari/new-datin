@@ -36,7 +36,7 @@ INTERAKTIF = {
                     "potensi gempa di lokasi saya, zona megathrust",
     },
 }
-TEKS_BEBAS = {"rentang": 200, "target_lain": 6}     # opsi isian bebas (dipotong panjangnya)
+TEKS_BEBAS = {"rentang": 200, "target_lain": 6, "warna": 7}     # opsi isian bebas (dipotong panjangnya)
 TOOLS = {
     "kompres-pdf": {
         "seo_judul": "Compress PDF Gratis – Kompres & Perkecil Ukuran PDF Online",
@@ -122,6 +122,16 @@ TOOLS = {
         "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}, "multi": True,
         "min": 1, "max": 30, "grup": "gambar",
     },
+    "hapus-latar": {
+        "seo_judul": "Hapus & Ganti Latar Foto Gratis – Background Merah, Biru, Transparan",
+        "seo_desc": "Hapus latar belakang foto otomatis dengan AI, gratis tanpa daftar dan tanpa watermark. Ganti dengan warna pas foto merah, biru, putih, gambar sendiri, latar buram, atau PNG transparan.",
+        "seo_kata": "hapus background foto, remove background, ganti background foto merah, background biru pas foto, foto transparan, hapus latar foto gratis",
+        "judul": "Hapus & Ganti Latar", "ikon": "latar", "warna": "#7c3aed", "fungsi": tools.hapus_latar,
+        "desc": "Hapus latar foto otomatis, lalu ganti dengan warna pas foto, gambar lain, latar buram, atau transparan.",
+        "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}, "multi": False,
+        "ekstra": {"latar": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}},
+        "butuh": "model_latar", "grup": "gambar",
+    },
 }
 
 # Opsi formulir yang boleh diteruskan ke mesin konversi (nilai lain diabaikan).
@@ -131,6 +141,8 @@ OPSI = {
     "satu_halaman": ("0", "1"),
     "target": tools.TARGET_KB + ("lain",),
     "sisi": tuple(tools.SISI_MAKS),
+    "mode_latar": ("transparan", "warna", "gambar", "blur"),
+    "blur": ("ringan", "sedang", "kuat"),
     "mode": ("halaman", "rentang"),
     "satu": ("0", "1"),
     "ukuran": ("a4", "asli"),
@@ -141,6 +153,9 @@ OPSI = {
 
 def tersedia(tool):
     butuh = TOOLS[tool].get("butuh")
+    if butuh == "model_latar":
+        from . import latar
+        return latar.tersedia()
     return not butuh or tools.lo_tersedia(butuh)
 
 
@@ -224,6 +239,20 @@ def _cek_isi(path, ext):
     return False
 
 
+def validasi_ekstra(tool, ekstra):
+    """Berkas tambahan opsional (mis. gambar latar baru): pesan kesalahan atau None."""
+    for nama, up in (ekstra or {}).items():
+        aturan = TOOLS[tool].get("ekstra", {}).get(nama)
+        if up is None or aturan is None:
+            continue
+        ext = Path(up.name).suffix.lower()
+        if ext not in aturan["ext"]:
+            return f"{up.name}: format tidak didukung (hanya {aturan['label']})."
+        if up.size > MAX_BERKAS_MB * 1048576:
+            return f"{up.name}: lebih dari {MAX_BERKAS_MB} MB."
+    return None
+
+
 def validasi(tool, uploads):
     """Kembalikan pesan kesalahan (str) atau None."""
     spec = TOOLS[tool]
@@ -247,8 +276,9 @@ def validasi(tool, uploads):
     return None
 
 
-def buat(tool, uploads, opts):
-    """Simpan unggahan ke direktori pekerjaan baru; kembalikan job_id (atau melempar ValueError)."""
+def buat(tool, uploads, opts, ekstra=None):
+    """Simpan unggahan ke direktori pekerjaan baru; kembalikan job_id (atau melempar ValueError).
+    ekstra: {nama: berkas} tambahan yang perannya berbeda (mis. 'latar' untuk Hapus Latar)."""
     bersihkan()
     job_id = secrets.token_hex(16)
     d = root() / job_id
@@ -266,10 +296,25 @@ def buat(tool, uploads, opts):
             shutil.rmtree(d, ignore_errors=True)
             raise ValueError(f"{up.name}: isi berkas tidak sesuai dengan formatnya ({ext}).")
         nama.append(p.name)
+    simpan_ekstra = {}
+    for kunci, up in (ekstra or {}).items():
+        if up is None or kunci not in TOOLS[tool].get("ekstra", {}):
+            continue
+        ext = Path(up.name).suffix.lower()
+        (d / "ekstra").mkdir(exist_ok=True)
+        p = d / "ekstra" / f"{kunci}{ext}"
+        with open(p, "wb") as f:
+            for chunk in up.chunks():
+                f.write(chunk)
+        if not _cek_isi(p, ext):
+            shutil.rmtree(d, ignore_errors=True)
+            raise ValueError(f"{up.name}: isi berkas tidak sesuai dengan formatnya ({ext}).")
+        simpan_ekstra[kunci] = p.name
     opts = {k: (str(v)[:TEKS_BEBAS[k]] if k in TEKS_BEBAS else v) for k, v in opts.items()
             if (k in OPSI and v in OPSI[k]) or k in TEKS_BEBAS}
     (d / "status.json").write_text(json.dumps({
-        "tool": tool, "state": "antre", "opts": opts, "masuk": nama, "dibuat": time.time(),
+        "tool": tool, "state": "antre", "opts": opts, "masuk": nama, "ekstra": simpan_ekstra,
+        "dibuat": time.time(),
     }, ensure_ascii=False))
     return job_id
 
@@ -296,7 +341,9 @@ def run(job_id):
             dst = sub / _nama_asli(src)
             src.replace(dst)
             masuk.append(dst)
-        out, info = TOOLS[st["tool"]]["fungsi"](masuk, st.get("opts", {}), d / "keluar")
+        opts = dict(st.get("opts", {}))
+        opts["_ekstra"] = {k: d / "ekstra" / v for k, v in (st.get("ekstra") or {}).items()}
+        out, info = TOOLS[st["tool"]]["fungsi"](masuk, opts, d / "keluar")
         set_status(job_id, state="siap", hasil=out.name, ukuran=out.stat().st_size, info=info, selesai=time.time())
     except tools.GagalKonversi as exc:
         set_status(job_id, state="gagal", error=str(exc), selesai=time.time())
@@ -307,6 +354,7 @@ def run(job_id):
     finally:
         shutil.rmtree(d / "rapi", ignore_errors=True)
         shutil.rmtree(d / "masuk", ignore_errors=True)
+        shutil.rmtree(d / "ekstra", ignore_errors=True)
         shutil.rmtree(d / "lo-out", ignore_errors=True)
         shutil.rmtree(d / "lo-profil", ignore_errors=True)
     return job_id

@@ -96,6 +96,8 @@ def wilayah(lat, lon):
 
 
 def tingkat(mmi):
+    """Tingkat dari MMI yang ditampilkan (dibulatkan), supaya 'VIII' selalu 'Tinggi'."""
+    mmi = int(round(mmi))
     if mmi >= 8:
         return {"kode": "tinggi", "label": "Tinggi"}
     if mmi >= 6:

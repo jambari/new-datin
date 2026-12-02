@@ -5,6 +5,7 @@ pemeriksaan tanda tangan berkas, dan hasil hanya bisa diambil oleh sesi pengungg
 """
 import json
 import math
+import re
 
 from django.conf import settings
 from django.contrib import messages
@@ -130,7 +131,14 @@ def _kirim(request, t):
     if not t["tersedia"]:
         return _gagal(request, t, f"{t['judul']} belum tersedia di server.", 503)
     uploads = request.FILES.getlist("berkas")
-    pesan = jobs.validasi(t["slug"], uploads)
+    ekstra = {k: request.FILES.get(k) for k in t.get("ekstra", {})}
+    pesan = jobs.validasi(t["slug"], uploads) or jobs.validasi_ekstra(t["slug"], ekstra)
+    if not pesan and t["slug"] == "hapus-latar":
+        mode = request.POST.get("mode_latar")
+        if mode == "gambar" and not ekstra.get("latar"):
+            pesan = "Pilih gambar latar baru, atau pilih jenis latar lain."
+        elif mode == "warna" and not re.fullmatch(r"#[0-9a-fA-F]{6}", request.POST.get("warna", "")):
+            pesan = "Pilih warna latar."
     if pesan:
         return _gagal(request, t, pesan)
     kunci = f"utilitas:ip:{client_ip(request)}"
@@ -144,7 +152,8 @@ def _kirim(request, t):
     if jobs.antrean_penuh():
         return _gagal(request, t, "Server sedang sibuk memproses berkas lain. Coba lagi beberapa menit lagi.", 503)
     try:
-        job_id = jobs.buat(t["slug"], uploads, {k: request.POST.get(k, "") for k in (*jobs.OPSI, *jobs.TEKS_BEBAS)})
+        job_id = jobs.buat(t["slug"], uploads, {k: request.POST.get(k, "") for k in (*jobs.OPSI, *jobs.TEKS_BEBAS)},
+                           ekstra)
     except ValueError as exc:
         return _gagal(request, t, str(exc))
     daftar = [j for j in request.session.get(SESI, []) if jobs.status(j)][-19:] + [job_id]

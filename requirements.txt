@@ -32,6 +32,7 @@ click-plugins==1.1.1.2
 click-repl==0.3.0
 click==8.1.6
 colorama==0.4.6
+coloredlogs==15.0.1
 configobj==5.0.8
 contourpy==1.3.3
 cookiecutter==2.6.0
@@ -49,6 +50,7 @@ django-tailwind==4.2.0
 djangorestframework==3.16.1
 et_xmlfile==2.0.0
 fire==0.7.1
+flatbuffers==25.12.19
 fonttools==4.62.1
 gevent==25.5.1
 google-api-core==2.30.2
@@ -68,6 +70,7 @@ grpcio==1.80.0
 gunicorn==23.0.0
 h11==0.16.0
 httplib2==0.20.4
+humanfriendly==10.0
 idna==3.6
 invoke==3.0.3
 jsonpatch==1.32
@@ -80,11 +83,13 @@ lxml==6.1.0
 markdown-it-py==3.0.0
 matplotlib==3.10.8
 mdurl==0.1.2
+mpmath==1.3.0
 netaddr==0.8.0
 numpy==1.26.4
 oauthlib==3.2.2
 obspy==1.5.0
 olefile==0.46
+onnxruntime==1.20.1
 opencv-python-headless==4.10.0.84
 openpyxl==3.1.5
 outcome==1.3.0.post0
@@ -128,6 +133,7 @@ skyfield==1.55
 sniffio==1.3.1
 sortedcontainers==2.4.0
 sqlparse==0.5.3
+sympy==1.14.0
 tablib==3.10.0
 text-unidecode==1.3
 trio-websocket==0.12.2

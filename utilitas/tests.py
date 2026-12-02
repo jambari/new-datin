@@ -141,6 +141,26 @@ class ToolsTest(TempRootMixin, TestCase):
             with fitz.open(out) as d:
                 self.assertIn("Magnitudo", d[0].get_text())
 
+    @skipUnless(__import__("utilitas.latar", fromlist=["x"]).tersedia(), "model latar tidak ada")
+    def test_hapus_latar_semua_mode(self):
+        im = Image.new("RGB", (400, 300), (40, 160, 60))
+        from PIL import ImageDraw
+        ImageDraw.Draw(im).ellipse((140, 60, 260, 240), fill=(220, 180, 150))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG")
+        src = self.tulis("orang.jpg", buf.getvalue())
+        bg = self.tulis("pantai.jpg", img_bytes("JPEG", size=(800, 600)))
+        out, _ = tools.hapus_latar([src], {"mode_latar": "transparan"}, self.outdir())
+        self.assertEqual(Image.open(out).mode, "RGBA")
+        out, _ = tools.hapus_latar([src], {"mode_latar": "warna", "warna": "#1565c0"}, self.outdir())
+        self.assertEqual(Image.open(out).size, (400, 300))
+        out, _ = tools.hapus_latar([src], {"mode_latar": "gambar", "_ekstra": {"latar": bg}}, self.outdir())
+        self.assertEqual(out.suffix, ".jpg")
+        out, _ = tools.hapus_latar([src], {"mode_latar": "blur", "blur": "kuat"}, self.outdir())
+        self.assertTrue(out.name.endswith("-blur.jpg"))
+        with self.assertRaisesRegex(tools.GagalKonversi, "Warna"):
+            tools.hapus_latar([src], {"mode_latar": "warna", "warna": "oranye"}, self.outdir())
+
     def test_pdf_terkunci_ditolak(self):
         doc = fitz.open()
         doc.new_page()
@@ -233,6 +253,18 @@ class ViewTest(TempRootMixin, TestCase):
             self.assertEqual(self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))]).status_code, 200)
             self.assertEqual(self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))]).status_code, 429)
 
+    def test_hapus_latar_validasi_form(self):
+        with mock.patch("utilitas.latar.tersedia", return_value=True):
+            r = self.kirim("hapus-latar", [SimpleUploadedFile("a.png", img_bytes())], mode_latar="gambar")
+            self.assertIn("gambar latar", r.json()["error"])
+            r = self.kirim("hapus-latar", [SimpleUploadedFile("a.png", img_bytes())], mode_latar="warna", warna="merah")
+            self.assertIn("warna", r.json()["error"])
+            r = self.kirim("hapus-latar", [SimpleUploadedFile("a.png", img_bytes())], mode_latar="gambar",
+                           latar=SimpleUploadedFile("bg.exe", b"MZ"))
+            self.assertIn("format tidak didukung", r.json()["error"])
+        with mock.patch("utilitas.latar.tersedia", return_value=False):
+            self.assertContains(self.client.get(reverse("utilitas:alat", args=["hapus-latar"])), "segera tersedia")
+
     def test_bersihkan(self):
         r = self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))])
         self.assertEqual(r.status_code, 200)
@@ -299,6 +331,13 @@ class CekGempaTest(TestCase):
         self.assertEqual(d["statistik"]["terbesar"]["m"], 5.8)
         self.assertEqual(d["merusak"][0]["tahun"], 2023)
         self.assertEqual(r["Cache-Control"], "no-store")
+
+    def test_tingkat_sesuai_romawi(self):
+        from .gempa_lokasi import tingkat
+        self.assertEqual(tingkat(7.6)["kode"], "tinggi")      # tampil VIII
+        self.assertEqual(tingkat(7.4)["kode"], "sedang")      # tampil VII
+        self.assertEqual(tingkat(5.6)["kode"], "sedang")      # tampil VI
+        self.assertEqual(tingkat(5.4)["kode"], "rendah")      # tampil V
 
     def test_api_validasi(self):
         url = reverse("utilitas:cek_gempa_api")

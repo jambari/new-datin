@@ -113,6 +113,36 @@
         </select>
       </label>
       <p class="ut-note">Hasil berupa JPG dengan kualitas setinggi mungkin yang masih di bawah target. Banyak foto sekaligus diunduh sebagai ZIP.</p>
+      {% elif t.slug == 'hapus-latar' %}
+      <fieldset class="ut-opsi">
+        <legend>Latar baru</legend>
+        <div class="ut-chips" id="ut-mode-latar">
+          <label><input type="radio" name="mode_latar" value="warna" checked> Warna (pas foto)</label>
+          <label><input type="radio" name="mode_latar" value="transparan"> Transparan (PNG)</label>
+          <label><input type="radio" name="mode_latar" value="gambar"> Gambar sendiri</label>
+          <label><input type="radio" name="mode_latar" value="blur"> Buram</label>
+        </div>
+      </fieldset>
+      <div id="ut-latar-warna" class="ut-opsi">
+        <span class="ut-lbl">Warna</span>
+        <div class="ut-chips">
+          <label><input type="radio" name="warna_pilih" value="#d00000" checked> <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#d00000;vertical-align:-2px"></span> Merah</label>
+          <label><input type="radio" name="warna_pilih" value="#1565c0"> <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#1565c0;vertical-align:-2px"></span> Biru</label>
+          <label><input type="radio" name="warna_pilih" value="#ffffff"> <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fff;border:1px solid #cbd5e1;vertical-align:-2px"></span> Putih</label>
+          <label><input type="radio" name="warna_pilih" value="lain"> Lainnya <input type="color" id="ut-warna-lain" value="#2e7d32" style="width:34px;height:22px;border:0;padding:0;vertical-align:middle;background:none"></label>
+        </div>
+        <input type="hidden" name="warna" id="ut-warna" value="#d00000">
+      </div>
+      <div id="ut-latar-gambar" class="ut-opsi" style="display:none;">
+        <span class="ut-lbl">Gambar latar baru</span>
+        <input type="file" name="latar" accept=".jpg,.jpeg,.png,.webp" class="ut-in">
+        <p class="ut-note" style="margin-top:4px;">Gambar akan dipotong menyesuaikan ukuran foto.</p>
+      </div>
+      <div id="ut-latar-blur" class="ut-opsi" style="display:none;">
+        <span class="ut-lbl">Tingkat buram</span>
+        <select name="blur" class="ut-in" style="max-width:220px;"><option value="ringan">Ringan</option><option value="sedang" selected>Sedang</option><option value="kuat">Kuat</option></select>
+      </div>
+      <p class="ut-note">Latar dikenali otomatis oleh model AI di server stasiun (±5–15 detik). Hasil terbaik untuk foto orang atau benda dengan batas yang jelas.</p>
       {% elif t.slug == 'pdf-ke-word' %}
       <p class="ut-note">Paling baik untuk PDF yang dibuat dari dokumen (bukan hasil pindaian). Maksimal 150 halaman; proses bisa 1–3 menit.</p>
       {% endif %}
@@ -130,7 +160,7 @@
       <h2>Cara menggunakan {{ t.judul }}</h2>
       <ol class="ut-langkah">
         <li>Pilih atau seret {% if t.multi %}berkas{% else %}berkas{% endif %} {{ t.terima.label }} ke kotak unggah.</li>
-        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' or t.slug == 'excel-ke-pdf' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
+        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' or t.slug == 'excel-ke-pdf' or t.slug == 'hapus-latar' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
         <li>Tunggu sebentar, lalu unduh hasilnya. Gratis, tanpa watermark.</li>
       </ol>
     </section>
@@ -207,6 +237,25 @@
   if (tLain) form.querySelectorAll('input[name=target]').forEach(r => r.addEventListener('change', () => {
     tLain.style.display = form.querySelector('input[name=target]:checked').value === 'lain' ? '' : 'none';
   }));
+
+  const modeLatar = form.querySelectorAll('input[name=mode_latar]');
+  if (modeLatar.length) {
+    const tampilLatar = () => {
+      const m = form.querySelector('input[name=mode_latar]:checked').value;
+      document.getElementById('ut-latar-warna').style.display = m === 'warna' ? '' : 'none';
+      document.getElementById('ut-latar-gambar').style.display = m === 'gambar' ? '' : 'none';
+      document.getElementById('ut-latar-blur').style.display = m === 'blur' ? '' : 'none';
+    };
+    const warna = document.getElementById('ut-warna'), lain = document.getElementById('ut-warna-lain');
+    const aturWarna = () => {
+      const v = form.querySelector('input[name=warna_pilih]:checked').value;
+      warna.value = v === 'lain' ? lain.value : v;
+    };
+    modeLatar.forEach(r => r.addEventListener('change', tampilLatar));
+    form.querySelectorAll('input[name=warna_pilih]').forEach(r => r.addEventListener('change', aturWarna));
+    lain.addEventListener('input', () => { form.querySelector('input[name=warna_pilih][value=lain]').checked = true; aturWarna(); });
+    tampilLatar();
+  }
 
   form.addEventListener('submit', ev => {
     ev.preventDefault();

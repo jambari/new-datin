@@ -55,3 +55,6 @@ db.sqlite3
 staticfiles/
 .venv
 private_media/
+
+# Model ML besar (unduh dengan manage.py utilitas_unduh_model)
+ml_models/

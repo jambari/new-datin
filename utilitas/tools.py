@@ -375,6 +375,33 @@ def kompres_foto(files, opts, outdir):
                  "(dalam ZIP).")
 
 
+# --- Hapus / ganti latar foto ---------------------------------------------------------------------------
+
+def hapus_latar(files, opts, outdir):
+    from . import latar
+    if not latar.tersedia():
+        raise GagalKonversi("Model penghapus latar belum terpasang di server.")
+    src = files[0]
+    im = _buka_foto(src)
+    mode = opts.get("mode_latar") or "transparan"
+    bg = None
+    if mode == "gambar":
+        p = (opts.get("_ekstra") or {}).get("latar")
+        if not p:
+            raise GagalKonversi("Unggah gambar latar baru terlebih dahulu.")
+        bg = _buka_foto(Path(p))
+    try:
+        data, ext = latar.proses(im, mode, warna=opts.get("warna"), latar=bg, blur=opts.get("blur") or "sedang")
+    except ValueError as exc:
+        raise GagalKonversi(str(exc)) from exc
+    akhiran = {"transparan": "transparan", "warna": "latar", "gambar": "latar", "blur": "blur"}[mode]
+    out = outdir / f"{src.stem}-{akhiran}{ext}"
+    out.write_bytes(data)
+    ket = {"transparan": "latar dihapus (PNG transparan)", "warna": f"latar diganti warna {opts.get('warna')}",
+           "gambar": "latar diganti gambar Anda", "blur": "latar dibuat buram"}[mode]
+    return out, f"{src.name}: {ket}, {ukuran(len(data))}."
+
+
 # --- PDF → JPG ----------------------------------------------------------------------------------------
 
 def pdf_ke_jpg(files, opts, outdir):
