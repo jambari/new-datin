@@ -353,3 +353,43 @@ class CekGempaTest(TestCase):
         self.assertContains(self.client.get(reverse("utilitas:index")), reverse("utilitas:cek_gempa"))
         self.assertIn("/utilitas/cek-risiko-gempa/", self.client.get("/sitemap.xml").content.decode())
         self.assertContains(self.client.get("/"), reverse("utilitas:cek_gempa"))
+
+
+class KalenderBulanTest(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_gerhana_matahari_global_dan_lokal(self):
+        from . import langit
+        g = [x for x in langit.gerhana(2023, "Biak") if x["jenis"] == "matahari"]
+        self.assertEqual([x["kode"] for x in g], ["total", "cincin"])        # 20 Apr (hibrida) & 14 Okt 2023
+        self.assertEqual(g[0]["puncak"][:10], "2023-04-20")
+        self.assertEqual(g[0]["lokal"]["jenis"], "total")                     # jalur totalitas melewati Biak
+        self.assertEqual(g[1]["lokal"]["status"][:5], "tidak")
+        kode = {x["puncak"][:10]: x["kode"] for x in langit.gerhana(2026, "Jayapura")}
+        self.assertEqual(kode["2026-02-17"], "cincin")
+        self.assertEqual(kode["2026-03-03"], "total")                          # gerhana Bulan total
+        self.assertEqual(kode["2026-08-13"], "total")                          # 12 Agt UTC = 13 Agt WIT
+
+    def test_hilal_ramadan_1447(self):
+        from . import langit
+        h = langit.hilal(2026, 2, "Jayapura")[0]
+        self.assertEqual(h["ijtimak"][:10], "2026-02-17")
+        self.assertFalse(h["ijtimak_sebelum_maghrib"])
+        self.assertFalse(h["mabims"])
+        self.assertEqual(h["bulan_hijriah"], "Ramadan 1447 H")
+
+    def test_ikon_fase(self):
+        from .langit import ikon_path
+        self.assertEqual(ikon_path(0), "")
+        self.assertIn(" 0 1 1 ", ikon_path(180))
+
+    def test_halaman(self):
+        r = self.client.get(reverse("utilitas:kalender_bulan"), {"tahun": 2026, "bulan": 3, "kota": "Jayapura"})
+        self.assertContains(r, "Maret 2026")
+        self.assertContains(r, "Gerhana Bulan Total")
+        self.assertContains(r, "Kuartal Pertama")
+        self.assertContains(r, "Syawal 1447 H")
+        r = self.client.get(reverse("utilitas:kalender_bulan"), {"tahun": "abc", "kota": "<script>"})
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("/utilitas/kalender-bulan/", self.client.get("/sitemap.xml").content.decode())

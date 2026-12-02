@@ -21,10 +21,20 @@ MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
 BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 
 PDF = {"ext": (".pdf",), "label": "PDF"}
-GRUP = {"pdf": "PDF", "gambar": "Gambar", "kebumian": "Kebumian"}
+GRUP = {"pdf": "PDF", "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi"}
 
 # Utilitas interaktif (bukan unggah berkas): punya view sendiri, tampil di indeks/menu/sitemap bersama TOOLS.
 INTERAKTIF = {
+    "kalender-bulan": {
+        "judul": "Kalender Bulan & Gerhana", "ikon": "bulan", "warna": "#4338ca", "grup": "astronomi",
+        "url_name": "utilitas:kalender_bulan",
+        "desc": "Fase Bulan harian, jadwal purnama dan bulan baru, gerhana, serta data hisab hilal untuk kota di Papua.",
+        "seo_judul": "Kalender Fase Bulan, Purnama & Gerhana 2026 – Jayapura dan Kota di Papua",
+        "seo_desc": "Kalender fase Bulan harian, jadwal purnama dan bulan baru (WIT), gerhana Bulan dan Matahari beserta "
+                    "keterlihatannya di Jayapura dan kota lain di Papua, serta data hisab hilal awal bulan Hijriah. Gratis.",
+        "seo_kata": "kalender fase bulan, jadwal purnama 2026, bulan purnama hari ini, gerhana bulan 2026, gerhana "
+                    "matahari 2026, hisab hilal, ijtimak, fase bulan jayapura",
+    },
     "cek-risiko-gempa": {
         "judul": "Cek Risiko Gempa", "ikon": "gempa", "warna": "#b91c1c", "grup": "kebumian",
         "url_name": "utilitas:cek_gempa",

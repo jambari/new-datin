@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ t.seo_desc }}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}, BMKG Jayapura{% endblock %}
+{% block og_title %}{{ t.seo_judul }}{% endblock %}
+{% block og_description %}{{ t.seo_desc }}{% endblock %}
+{% block twitter_title %}{{ t.seo_judul }}{% endblock %}
+{% block twitter_description %}{{ t.seo_desc }}{% endblock %}
+{% block extra_head %}
+{% include 'utilitas/_gaya.html' %}{{ jsonld }}
+<style>
+  .kb-ctrl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .kb-ctrl select { width:auto; }
+  .kb-nav { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px;
+            border:1px solid var(--ut-border); background:var(--ut-card); color:inherit; text-decoration:none; font-weight:800; }
+  .kb-kini { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  .kb-kini h2 { margin:0; }
+  .kb-cal { width:100%; border-collapse:separate; border-spacing:6px; table-layout:fixed; }
+  .kb-cal th { font-size:.75rem; color:var(--ut-muted); font-weight:700; padding:2px; }
+  .kb-cal td { background:var(--ut-soft); border:1px solid var(--ut-border); border-radius:10px; padding:6px 4px; text-align:center;
+               vertical-align:top; height:92px; }
+  .kb-cal td.kosong { background:none; border:0; }
+  .kb-cal td.kini { border:2px solid #4338ca; }
+  .kb-cal td.utama { background:rgba(67,56,202,.08); }
+  .kb-cal .tg { font-weight:800; font-size:.85rem; text-align:left; }
+  .kb-cal .pc { font-size:.68rem; color:var(--ut-muted); }
+  .kb-cal .fu { font-size:.62rem; font-weight:700; color:#4338ca; line-height:1.2; }
+  .kb-cal .tb { font-size:.6rem; color:var(--ut-muted); line-height:1.25; }
+  @media (max-width:640px) { .kb-cal { border-spacing:2px; } .kb-cal td { height:64px; padding:3px 1px; } .kb-cal .tb, .kb-cal .pc { display:none; }
+                             .kb-cal svg { width:22px; height:22px; } }
+  .kb-g { border-top:1px solid var(--ut-border); padding:12px 0; display:flex; gap:12px; align-items:flex-start; }
+  .kb-g:first-of-type { border-top:0; }
+  .kb-g .ic { font-size:1.6rem; line-height:1; }
+  .kb-tag { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .kb-tag.ya { background:var(--ut-ok-bg); color:var(--ut-ok); }
+  .kb-tag.tidak { background:var(--ut-soft); color:var(--ut-muted); border:1px solid var(--ut-border); }
+  .kb-tab { width:100%; border-collapse:collapse; font-size:.86rem; }
+  .kb-tab th, .kb-tab td { border-bottom:1px solid var(--ut-border); padding:7px 6px; text-align:left; }
+  .kb-tab th { font-size:.75rem; color:var(--ut-muted); }
+  .moon-dark { fill:#1e293b; } .moon-lit { fill:#fde68a; }
+  [data-theme="dark"] .moon-dark { fill:#0b1220; stroke:#334155; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut">
+  <section class="ut-hero" style="background:linear-gradient(135deg,#0f172a,#4338ca);">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › {{ t.judul }}</nav>
+      <h1>🌙 Kalender Fase Bulan &amp; Gerhana <span class="ut-gratis">Gratis</span></h1>
+      <p>Fase Bulan harian, jadwal purnama dan bulan baru, gerhana Bulan dan Matahari beserta keterlihatannya, dan data hisab hilal untuk {{ kota }}. Semua waktu dalam WIT.</p>
+    </div>
+  </section>
+
+  <div class="ut-wrap">
+    <form method="get" class="ut-panel kb-ctrl" style="margin-top:0;">
+      <a class="kb-nav" href="?kota={{ kota|urlencode }}&tahun={{ sebelum.0 }}&bulan={{ sebelum.1 }}" aria-label="Bulan sebelumnya">‹</a>
+      <select name="bulan" class="ut-in" onchange="this.form.submit()">{% for i, n in bulan_list %}<option value="{{ i }}"{% if i == bulan %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+      <select name="tahun" class="ut-in" onchange="this.form.submit()">{% for y in tahun_list %}<option value="{{ y }}"{% if y == tahun %} selected{% endif %}>{{ y }}</option>{% endfor %}</select>
+      <a class="kb-nav" href="?kota={{ kota|urlencode }}&tahun={{ sesudah.0 }}&bulan={{ sesudah.1 }}" aria-label="Bulan berikutnya">›</a>
+      <span style="flex:1"></span>
+      <label style="font-size:.85rem;font-weight:600;">Kota
+        <select name="kota" class="ut-in" onchange="this.form.submit()">{% for k in kota_list %}<option{% if k == kota %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+      <noscript><button class="ut-btn gelap" style="margin:0">Tampilkan</button></noscript>
+    </form>
+
+    {% if kini %}
+    <section class="ut-panel kb-kini">
+      <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Fase Bulan hari ini">
+        <circle cx="50" cy="50" r="46" class="moon-dark"/>{% if kini.path %}<path d="{{ kini.path }}" class="moon-lit"/>{% endif %}
+      </svg>
+      <div>
+        <p class="ut-note" style="margin:0;">Bulan hari ini</p>
+        <h2>{{ kini.fase }}</h2>
+        <p style="margin:4px 0 0;font-size:.9rem;">{{ kini.terang }}% permukaan terang{% if kini.umur is not None %} · umur {{ kini.umur }} hari sejak bulan baru{% endif %}</p>
+        <p class="ut-note" style="margin-top:4px;">{% for b in kini.berikut %}{{ b.nama }}: {{ b.teks }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="ut-panel">
+      <h2>{{ nama_bulan }} {{ tahun }} · {{ kota }}</h2>
+      <table class="kb-cal">
+        <thead><tr><th>Sen</th><th>Sel</th><th>Rab</th><th>Kam</th><th>Jum</th><th>Sab</th><th>Min</th></tr></thead>
+        <tbody>
+        {% for baris in minggu %}<tr>
+          {% for h in baris %}{% if h %}
+          <td class="{% if h.hari_ini %}kini {% endif %}{% if h.utama %}utama{% endif %}" title="{{ h.terang }}% terang">
+            <div class="tg">{{ h.hari }}</div>
+            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" class="moon-dark"/>{% if h.path %}<path d="{{ h.path }}" class="moon-lit"/>{% endif %}</svg>
+            <div class="pc">{{ h.terang }}%</div>
+            {% if h.utama %}<div class="fu">{{ h.utama.nama }}<br>{{ h.utama.jam }}</div>{% endif %}
+            {% if h.terbit or h.terbenam %}<div class="tb">{% if h.terbit %}↑{{ h.terbit }}{% endif %} {% if h.terbenam %}↓{{ h.terbenam }}{% endif %}</div>{% endif %}
+          </td>{% else %}<td class="kosong"></td>{% endif %}{% endfor %}
+        </tr>{% endfor %}
+        </tbody>
+      </table>
+      <p class="ut-note">Ikon fase pukul 12:00 WIT, seperti terlihat dari belahan Bumi utara (di Papua yang dekat khatulistiwa, sabit tampak lebih "berbaring"). ↑ terbit, ↓ terbenam Bulan di {{ kota }}.</p>
+      {% if utama %}
+      <h3 style="margin:14px 0 6px;font-size:.95rem;">Fase utama {{ nama_bulan }} {{ tahun }}</h3>
+      <ul class="cg-list" style="list-style:none;padding:0;margin:0;">{% for u in utama %}<li style="padding:4px 0;font-size:.9rem;"><b>{{ u.nama }}</b> — {{ u.teks }}</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+
+    <section class="ut-panel">
+      <h2>Gerhana tahun {{ tahun }}</h2>
+      {% for g in gerhana %}
+      <div class="kb-g">
+        <div class="ic">{% if g.jenis == 'bulan' %}🌕{% else %}☀️{% endif %}</div>
+        <div style="flex:1;min-width:0;">
+          <b>{{ g.nama }}</b> <span class="kb-tag {% if g.lokal.terlihat %}ya{% else %}tidak{% endif %}">{{ kota }}: {{ g.lokal.status }}</span>
+          <div class="ut-note" style="margin-top:2px;">Puncak {{ g.puncak_teks }}{% if g.jenis == 'bulan' and g.magnitudo_umbra > 0 %} · magnitudo umbra {{ g.magnitudo_umbra }}{% endif %}</div>
+          {% if g.jenis == 'matahari' and g.lokal.terlihat %}
+          <div style="font-size:.86rem;margin-top:4px;">Di {{ kota }}: gerhana {{ g.lokal.jenis }}, mulai {{ g.lokal.mulai_jam }}, puncak {{ g.lokal.puncak_jam }}, selesai {{ g.lokal.selesai_jam }} WIT · {{ g.lokal.ketertutupan }}% piringan Matahari tertutup · tinggi Matahari {{ g.lokal.tinggi_matahari }}°</div>
+          {% elif g.jenis == 'bulan' and g.lokal.terlihat %}
+          <div style="font-size:.86rem;margin-top:4px;">Tinggi Bulan saat puncak di {{ kota }}: {{ g.lokal.tinggi_bulan }}°</div>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="cg-empty">Tidak ada gerhana pada tahun {{ tahun }}.</p>
+      {% endfor %}
+      <p class="ut-note">⚠ Jangan melihat Matahari langsung saat gerhana Matahari tanpa kacamata gerhana bersertifikat (ISO 12312-2) atau filter Matahari. Gerhana Bulan aman dilihat langsung.</p>
+    </section>
+
+    <section class="ut-panel">
+      <h2>Data hisab hilal {{ nama_bulan }} {{ tahun }} · {{ kota }}</h2>
+      {% if hilal %}
+      <div style="overflow-x:auto;">
+      <table class="kb-tab">
+        <thead><tr><th>Menjelang</th><th>Ijtimak (konjungsi)</th><th>Matahari terbenam</th><th>Tinggi Bulan</th><th>Elongasi</th><th>Umur Bulan</th><th>Kriteria MABIMS</th></tr></thead>
+        <tbody>{% for h in hilal %}<tr>
+          <td><b>{{ h.bulan_hijriah }}</b></td><td>{{ h.ijtimak_teks }}</td><td>{{ h.maghrib_teks }}</td>
+          <td>{{ h.tinggi }}°</td><td>{{ h.elongasi }}°</td>
+          <td>{% if h.ijtimak_sebelum_maghrib %}{{ h.umur_jam }} jam{% else %}ijtimak setelah terbenam{% endif %}</td>
+          <td><span class="kb-tag {% if h.mabims %}ya{% else %}tidak{% endif %}">{% if h.mabims %}terpenuhi di {{ kota }}{% else %}belum terpenuhi di {{ kota }}{% endif %}</span></td>
+        </tr>{% endfor %}</tbody>
+      </table>
+      </div>
+      {% else %}
+      <p class="cg-empty">Tidak ada ijtimak pada {{ nama_bulan }} {{ tahun }}; lihat bulan sebelum atau sesudahnya.</p>
+      {% endif %}
+      <p class="ut-note">Dihitung saat Matahari terbenam di {{ kota }} pada hari ijtimak: tinggi pusat Bulan (dengan refraksi) dan elongasi geosentrik, dibandingkan dengan kriteria MABIMS (tinggi ≥ 3°, elongasi ≥ 6,4°). Hilal biasanya lebih tinggi di Indonesia bagian barat. Nama bulan Hijriah perkiraan. <b>Awal bulan Hijriah ditetapkan oleh Kementerian Agama melalui sidang isbat.</b></p>
+    </section>
+
+    {% include 'utilitas/_faq.html' %}
+
+    <section class="ut-panel">
+      <h2>Utilitas gratis lainnya</h2>
+      <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{{ a.url }}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>
+      <p class="ut-note">Jadwal terbit dan terbenam Matahari per kota: <a class="ut-a" href="{% url 'public_ttm' %}">Terbit Terbenam</a>.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

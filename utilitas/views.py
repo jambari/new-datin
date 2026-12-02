@@ -279,3 +279,85 @@ def cek_gempa_api(request):
     resp = JsonResponse(gl.cek(lat, lon), json_dumps_params={"ensure_ascii": False})
     resp["Cache-Control"] = "no-store"
     return resp
+
+
+# --- Kalender Bulan & Gerhana (interaktif) --------------------------------------------------------------
+
+def faq_bulan():
+    return [
+        ("Kapan bulan purnama berikutnya?", "Lihat daftar fase utama di halaman ini; waktunya dalam WIT dan dihitung "
+         "dengan efemeris JPL DE421 yang juga dipakai untuk data terbit-terbenam Stasiun Geofisika Jayapura."),
+        ("Apakah gerhana terlihat dari Jayapura?", "Setiap gerhana dicantumkan beserta keterlihatannya di kota yang "
+         "dipilih: terlihat, terlihat sebagian, atau tidak terlihat, lengkap dengan jam mulai, puncak, dan selesai."),
+        ("Apakah data hilal ini menentukan awal Ramadan atau Lebaran?", "Tidak. Data hisab di sini hanya untuk "
+         "edukasi. Awal bulan Hijriah di Indonesia ditetapkan oleh Kementerian Agama melalui sidang isbat dengan "
+         "mempertimbangkan hasil hisab dan rukyat di seluruh Indonesia."),
+        ("Bolehkah melihat gerhana Matahari langsung?", "Jangan. Melihat Matahari tanpa pelindung khusus (kacamata "
+         "gerhana bersertifikat ISO 12312-2 atau filter Matahari) bisa merusak mata secara permanen, termasuk saat "
+         "gerhana sebagian maupun cincin. Gerhana Bulan aman dilihat langsung."),
+    ]
+
+
+def kalender_bulan(request):
+    import datetime as _dt
+    from . import langit
+    t = _interaktif("kalender-bulan")
+    sekarang = _dt.datetime.now(langit.WIT).date()
+    nama_kota = request.GET.get("kota") or "Jayapura"
+    if nama_kota not in [c["name"] for c in langit.kota_list()]:
+        nama_kota = "Jayapura"
+    try:
+        tahun = int(request.GET.get("tahun") or sekarang.year)
+        bulan = int(request.GET.get("bulan") or sekarang.month)
+    except ValueError:
+        tahun, bulan = sekarang.year, sekarang.month
+    if not (langit.TAHUN_MIN <= tahun <= langit.TAHUN_MAKS and 1 <= bulan <= 12):
+        tahun, bulan = sekarang.year, sekarang.month
+    sebelum = (tahun, bulan - 1) if bulan > 1 else (tahun - 1, 12)
+    sesudah = (tahun, bulan + 1) if bulan < 12 else (tahun + 1, 1)
+    kal = langit.kalender(tahun, bulan, nama_kota)
+    minggu, baris = [], [None] * kal["kosong_awal"]
+    for h in kal["hari"]:
+        h = dict(h, hari_ini=(h["tanggal"] == sekarang.isoformat()))
+        baris.append(h)
+        if len(baris) == 7:
+            minggu.append(baris)
+            baris = []
+    if baris:
+        minggu.append(baris + [None] * (7 - len(baris)))
+    faq_ = faq_bulan()
+    return render(request, "utilitas/kalender_bulan.html", {
+        "t": t, "alat": semua_alat(), "faq": faq_, "jsonld": _jsonld(request, t, faq_),
+        "kota_list": [c["name"] for c in langit.kota_list()], "kota": nama_kota,
+        "tahun": tahun, "bulan": bulan, "nama_bulan": langit.BULAN[bulan], "bulan_list": list(enumerate(langit.BULAN))[1:],
+        "tahun_list": range(min(sekarang.year - 5, tahun), max(sekarang.year + 10, tahun) + 1),
+        "sebelum": sebelum, "sesudah": sesudah, "minggu": minggu,
+        "utama": [dict(u, teks=langit.teks_waktu(f"{u['tanggal']}T{u['jam']}:00+09:00")) for u in kal["utama"]],
+        "kini": _tampil_kini(langit.hari_ini(nama_kota)) if (tahun, bulan) == (sekarang.year, sekarang.month) else None,
+        "gerhana": _tampil_gerhana(langit.gerhana(tahun, nama_kota)), "hilal": _tampil_hilal(langit.hilal(tahun, bulan, nama_kota)),
+        "batas": (langit.TAHUN_MIN, langit.TAHUN_MAKS),
+    })
+
+
+def _tampil_gerhana(daftar):
+    from . import langit
+    out = []
+    for g in daftar:
+        lok = dict(g["lokal"])
+        for k in ("mulai", "puncak", "selesai"):
+            if lok.get(k):
+                lok[k + "_jam"] = langit.jam(lok[k])
+        lok["terlihat"] = not lok["status"].startswith("tidak")
+        out.append(dict(g, puncak_teks=langit.teks_waktu(g["puncak"]), lokal=lok))
+    return out
+
+
+def _tampil_hilal(daftar):
+    from . import langit
+    return [dict(h, ijtimak_teks=langit.teks_waktu(h["ijtimak"]), maghrib_teks=langit.teks_waktu(h["maghrib"]))
+            for h in daftar]
+
+
+def _tampil_kini(k):
+    from . import langit
+    return dict(k, berikut=[dict(b, teks=langit.teks_waktu(b["waktu"])) for b in k["berikut"]])
