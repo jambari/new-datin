@@ -1,0 +1,251 @@
+"""Pekerjaan utilitas PDF: daftar alat, validasi unggahan, penyimpanan sementara, dan eksekusi.
+
+Berkas pengguna disimpan di PRIVATE_MEDIA_ROOT/utilitas/<id>/ (tidak dilayani nginx), hanya bisa diunduh oleh
+sesi yang mengunggahnya, dan dihapus otomatis setelah SIMPAN_MENIT (atau saat pengguna menekan Hapus).
+"""
+import json
+import secrets
+import shutil
+import time
+from pathlib import Path
+
+from django.conf import settings
+from django.utils.text import get_valid_filename
+
+from . import tools
+
+SIMPAN_MENIT = 60
+MAX_BERKAS_MB = 50
+MAX_TOTAL_MB = 90
+MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
+BATAS_PER_JAM = 40               # pekerjaan per IP per jam
+
+PDF = {"ext": (".pdf",), "label": "PDF"}
+TOOLS = {
+    "kompres-pdf": {
+        "judul": "Compress PDF", "ikon": "kompres", "warna": "#dc2626", "fungsi": tools.kompres,
+        "desc": "Perkecil ukuran berkas PDF dengan tetap menjaga keterbacaan.",
+        "terima": PDF, "multi": False,
+    },
+    "word-ke-pdf": {
+        "judul": "Word to PDF", "ikon": "word", "warna": "#1d4ed8", "fungsi": tools.word_ke_pdf,
+        "desc": "Ubah dokumen Word (.docx, .doc), .odt, atau .rtf menjadi PDF.",
+        "terima": {"ext": (".docx", ".doc", ".odt", ".rtf"), "label": "DOCX, DOC, ODT, RTF"}, "multi": False,
+        "butuh": "soffice",
+    },
+    "gabung-pdf": {
+        "judul": "Combine PDF", "ikon": "gabung", "warna": "#7c3aed", "fungsi": tools.gabung,
+        "desc": "Gabungkan beberapa PDF menjadi satu berkas dengan urutan yang Anda tentukan.",
+        "terima": PDF, "multi": True, "min": 2, "max": 30,
+    },
+    "gambar-ke-pdf": {
+        "judul": "JPG/PNG to PDF", "ikon": "gambar", "warna": "#d97706", "fungsi": tools.gambar_ke_pdf,
+        "desc": "Ubah foto atau hasil pindaian JPG/PNG menjadi satu PDF, satu gambar per halaman.",
+        "terima": {"ext": (".jpg", ".jpeg", ".png"), "label": "JPG, PNG"}, "multi": True, "min": 1, "max": 60,
+    },
+    "pisah-pdf": {
+        "judul": "Split PDF", "ikon": "pisah", "warna": "#059669", "fungsi": tools.pisah,
+        "desc": "Pisahkan setiap halaman, atau ambil rentang halaman tertentu dari PDF.",
+        "terima": PDF, "multi": False,
+    },
+    "pdf-ke-word": {
+        "judul": "PDF to Word", "ikon": "pdfword", "warna": "#2563eb", "fungsi": tools.pdf_ke_word,
+        "desc": "Ubah PDF menjadi dokumen Word (.docx) yang bisa diedit.",
+        "terima": PDF, "multi": False,
+    },
+}
+
+# Opsi formulir yang boleh diteruskan ke mesin konversi (nilai lain diabaikan).
+OPSI = {
+    "tingkat": ("rendah", "sedang", "tinggi"),
+    "mode": ("halaman", "rentang"),
+    "satu": ("0", "1"),
+    "ukuran": ("a4", "asli"),
+    "orientasi": ("auto", "potret", "lanskap"),
+    "margin": ("tanpa", "kecil", "besar"),
+}
+
+
+def tersedia(tool):
+    return TOOLS[tool].get("butuh") != "soffice" or bool(tools.soffice_bin())
+
+
+def root():
+    return Path(settings.PRIVATE_MEDIA_ROOT) / "utilitas"
+
+
+def job_dir(job_id):
+    if not (len(job_id) == 32 and all(c in "0123456789abcdef" for c in job_id)):
+        return None
+    return root() / job_id
+
+
+def status(job_id):
+    d = job_dir(job_id)
+    try:
+        return json.loads((d / "status.json").read_text()) if d else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def set_status(job_id, **fields):
+    d = job_dir(job_id)
+    st = status(job_id)
+    st.update(fields)
+    tmp = d / "status.json.tmp"
+    tmp.write_text(json.dumps(st, ensure_ascii=False))
+    tmp.replace(d / "status.json")
+    return st
+
+
+def bersihkan(umur_menit=SIMPAN_MENIT):
+    """Hapus pekerjaan yang lebih tua dari umur_menit. Dipanggil tiap ada unggahan baru dan setelah proses."""
+    r = root()
+    if not r.is_dir():
+        return 0
+    batas = time.time() - umur_menit * 60
+    n = 0
+    for d in r.iterdir():
+        try:
+            if d.is_dir() and d.stat().st_mtime < batas:
+                shutil.rmtree(d, ignore_errors=True)
+                n += 1
+        except OSError:
+            pass
+    return n
+
+
+def antrean_penuh():
+    r = root()
+    if not r.is_dir():
+        return False
+    aktif = 0
+    for d in r.iterdir():
+        try:
+            st = json.loads((d / "status.json").read_text())
+        except (OSError, ValueError):
+            continue
+        aktif += st.get("state") in ("antre", "proses")
+    return aktif >= MAX_ANTREAN
+
+
+def _cek_isi(path, ext):
+    """Periksa tanda tangan berkas agar ekstensi palsu ditolak lebih awal."""
+    with open(path, "rb") as f:
+        head = f.read(1024)
+    if ext == ".pdf":
+        return b"%PDF-" in head
+    if ext in (".docx", ".odt"):
+        return head.startswith(b"PK\x03\x04")
+    if ext == ".doc":
+        return head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
+    if ext == ".rtf":
+        return head.lstrip().startswith(b"{\\rtf")
+    if ext in (".jpg", ".jpeg"):
+        return head.startswith(b"\xff\xd8\xff")
+    if ext == ".png":
+        return head.startswith(b"\x89PNG\r\n\x1a\n")
+    return False
+
+
+def validasi(tool, uploads):
+    """Kembalikan pesan kesalahan (str) atau None."""
+    spec = TOOLS[tool]
+    if not uploads:
+        return "Pilih berkas terlebih dahulu."
+    lo, hi = (spec.get("min", 1), spec.get("max", 1)) if spec["multi"] else (1, 1)
+    if len(uploads) < lo:
+        return f"Pilih minimal {lo} berkas."
+    if len(uploads) > hi:
+        return f"Maksimal {hi} berkas." if hi > 1 else "Pilih satu berkas saja."
+    total = 0
+    for up in uploads:
+        ext = Path(up.name).suffix.lower()
+        if ext not in spec["terima"]["ext"]:
+            return f"{up.name}: format tidak didukung (hanya {spec['terima']['label']})."
+        if up.size > MAX_BERKAS_MB * 1048576:
+            return f"{up.name}: lebih dari {MAX_BERKAS_MB} MB."
+        total += up.size
+    if total > MAX_TOTAL_MB * 1048576:
+        return f"Total ukuran berkas lebih dari {MAX_TOTAL_MB} MB."
+    return None
+
+
+def buat(tool, uploads, opts):
+    """Simpan unggahan ke direktori pekerjaan baru; kembalikan job_id (atau melempar ValueError)."""
+    bersihkan()
+    job_id = secrets.token_hex(16)
+    d = root() / job_id
+    (d / "masuk").mkdir(parents=True)
+    (d / "keluar").mkdir()
+    nama = []
+    for i, up in enumerate(uploads, 1):
+        ext = Path(up.name).suffix.lower()
+        stem = get_valid_filename(Path(up.name).stem)[:80] or "berkas"
+        p = d / "masuk" / f"{i:03d}_{stem}{ext}"
+        with open(p, "wb") as f:
+            for chunk in up.chunks():
+                f.write(chunk)
+        if not _cek_isi(p, ext):
+            shutil.rmtree(d, ignore_errors=True)
+            raise ValueError(f"{up.name}: isi berkas tidak sesuai dengan formatnya ({ext}).")
+        nama.append(p.name)
+    opts = {k: v for k, v in opts.items() if (k in OPSI and v in OPSI[k]) or k == "rentang"}
+    if "rentang" in opts:
+        opts["rentang"] = str(opts["rentang"])[:200]
+    (d / "status.json").write_text(json.dumps({
+        "tool": tool, "state": "antre", "opts": opts, "masuk": nama, "dibuat": time.time(),
+    }, ensure_ascii=False))
+    return job_id
+
+
+def _nama_asli(p):
+    """'001_laporan.pdf' → Path dengan nama 'laporan.pdf' (salin ke sub-direktori agar nama hasil rapi)."""
+    return p.name.split("_", 1)[1] if "_" in p.name else p.name
+
+
+def run(job_id):
+    d = job_dir(job_id)
+    st = status(job_id)
+    if not d or not st or st.get("state") != "antre":
+        return None
+    set_status(job_id, state="proses", mulai=time.time())
+    try:
+        masuk = []
+        rapi = d / "rapi"
+        rapi.mkdir(exist_ok=True)
+        for i, n in enumerate(st["masuk"]):
+            src = d / "masuk" / n
+            sub = rapi / f"{i:03d}"
+            sub.mkdir(exist_ok=True)
+            dst = sub / _nama_asli(src)
+            src.replace(dst)
+            masuk.append(dst)
+        out, info = TOOLS[st["tool"]]["fungsi"](masuk, st.get("opts", {}), d / "keluar")
+        set_status(job_id, state="siap", hasil=out.name, ukuran=out.stat().st_size, info=info, selesai=time.time())
+    except tools.GagalKonversi as exc:
+        set_status(job_id, state="gagal", error=str(exc), selesai=time.time())
+    except Exception as exc:                                # noqa: BLE001
+        set_status(job_id, state="gagal", error=f"Terjadi kesalahan saat memproses ({type(exc).__name__}).",
+                   selesai=time.time())
+        raise
+    finally:
+        shutil.rmtree(d / "rapi", ignore_errors=True)
+        shutil.rmtree(d / "masuk", ignore_errors=True)
+        shutil.rmtree(d / "lo-out", ignore_errors=True)
+        shutil.rmtree(d / "lo-profil", ignore_errors=True)
+    return job_id
+
+
+def hasil_path(job_id):
+    st = status(job_id)
+    if st.get("state") != "siap" or not st.get("hasil"):
+        return None
+    p = job_dir(job_id) / "keluar" / st["hasil"]
+    return p if p.is_file() else None
+
+
+def hapus(job_id):
+    d = job_dir(job_id)
+    if d and d.is_dir():
+        shutil.rmtree(d, ignore_errors=True)

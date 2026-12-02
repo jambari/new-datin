@@ -88,6 +88,7 @@ urlpatterns = [
     path('', include('kualitas_udara.urls')),
     path('', include('reporting.urls')),
     path('', include('buletin.urls')),
+    path('', include('utilitas.urls')),
 ]
 
 # This tells Django to serve media files during development

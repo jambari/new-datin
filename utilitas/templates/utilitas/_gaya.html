@@ -1,0 +1,24 @@
+<style>
+  .ut-ikon { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:12px; flex:none; }
+  .ut-kartu { display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:14px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08);
+              border:1px solid #e5e7eb; transition:transform .12s, box-shadow .12s, border-color .12s; text-decoration:none; color:inherit; }
+  .ut-kartu:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.10); border-color:#c7d2fe; }
+  .ut-kartu.off { opacity:.55; }
+  .ut-drop { border:2px dashed #cbd5e1; border-radius:14px; background:#f8fafc; padding:34px 18px; text-align:center; cursor:pointer; transition:background .12s, border-color .12s; }
+  .ut-drop.over { background:#eef2ff; border-color:#6366f1; }
+  .ut-file { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid #e5e7eb; border-radius:10px; background:#fff; font-size:13px; }
+  .ut-file .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ut-file button { border:1px solid #d1d5db; border-radius:6px; padding:2px 8px; font-size:12px; background:#fff; }
+  .ut-file button:hover { background:#f3f4f6; }
+  .ut-file button:disabled { opacity:.35; }
+  .ut-bar { height:8px; background:#e5e7eb; border-radius:6px; overflow:hidden; }
+  .ut-bar > div { height:100%; width:0; border-radius:6px; transition:width .2s; }
+  /* Kelas Tailwind yang belum ada di styles.css hasil kompilasi */
+  .max-w-3xl { max-width:48rem; } .max-w-5xl { max-width:64rem; } .min-w-0 { min-width:0; } .mt-5 { margin-top:1.25rem; }
+  .py-2\.5 { padding-top:.625rem; padding-bottom:.625rem; } .space-y-2 > * + * { margin-top:.5rem; }
+  .bg-amber-50 { background:#fffbeb; } .text-amber-700 { color:#b45309; } .text-amber-800 { color:#92400e; }
+  .disabled\:opacity-40:disabled { opacity:.4; cursor:not-allowed; } .hover\:border-gray-500:hover { border-color:#64748b; }
+  @media (min-width:640px) { .sm\:grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (min-width:768px) { .md\:p-8 { padding:2rem; } }
+  @keyframes utmove { from { margin-left:0 } to { margin-left:70% } }
+</style>

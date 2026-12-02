@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block seo_title %}{{ t.judul }} · Utilitas PDF{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      {% include 'utilitas/_gaya.html' %}
+      <div class="mx-auto max-w-3xl">
+        <a href="{% url 'utilitas:alat' t.slug %}" class="text-sm text-blue-700 hover:underline">← {{ t.judul }}</a>
+        <div class="mt-2 flex items-center gap-3">
+          {% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %}
+          <h1 class="text-2xl font-bold text-gray-800">{{ t.judul }}</h1>
+        </div>
+
+        <div class="mt-6 rounded-xl bg-white p-6 shadow">
+          {% if st.state == 'siap' %}
+            <p class="text-lg font-semibold text-gray-800">Selesai ✓</p>
+            <p class="mt-1 text-sm text-gray-600">{{ st.info }}</p>
+            <a href="{% url 'utilitas:unduh' job_id %}" class="mt-5 inline-block rounded-lg px-6 py-2.5 text-sm font-semibold text-white" style="background:{{ t.warna }}">Unduh {{ st.hasil }}{% if ukuran %} ({{ ukuran }}){% endif %}</a>
+          {% elif st.state == 'gagal' %}
+            <p class="text-lg font-semibold text-red-700">Gagal diproses</p>
+            <p class="mt-1 text-sm text-gray-700">{{ st.error }}</p>
+            <a href="{% url 'utilitas:alat' t.slug %}" class="mt-5 inline-block rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white">Coba lagi</a>
+          {% else %}
+            <p class="text-lg font-semibold text-gray-800" id="ut-st">{% if st.state == 'proses' %}Sedang diproses…{% else %}Menunggu antrean…{% endif %}</p>
+            <div class="mt-3" style="height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:30%;background:{{ t.warna }};border-radius:4px;animation:utmove 1.4s ease-in-out infinite alternate;"></div>
+            </div>
+            <p class="mt-3 text-xs text-gray-500">Halaman ini akan diperbarui otomatis. Jangan tutup tab ini.</p>
+          {% endif %}
+
+          {% if st.state == 'siap' or st.state == 'gagal' %}
+          <form method="post" action="{% url 'utilitas:hapus' job_id %}" class="mt-6 border-t pt-4 text-xs text-gray-500">
+            {% csrf_token %}
+            Berkas dihapus otomatis {{ simpan_menit }} menit setelah diunggah.
+            <button type="submit" class="ml-1 font-semibold text-red-700 hover:underline">Hapus sekarang</button>
+          </form>
+          {% endif %}
+        </div>
+        <p class="mt-4 text-sm"><a href="{% url 'utilitas:index' %}" class="text-blue-700 hover:underline">Utilitas PDF lainnya</a></p>
+      </div>
+    </main>
+  </div>
+</div>
+{% if st.state == 'antre' or st.state == 'proses' %}
+<script>
+  (function poll() {
+    fetch("{% url 'utilitas:status' job_id %}", {credentials: 'same-origin'}).then(r => r.json()).then(s => {
+      if (s.state === 'siap' || s.state === 'gagal') { location.reload(); return; }
+      if (s.state === 'proses') document.getElementById('ut-st').textContent = 'Sedang diproses…';
+      setTimeout(poll, 2000);
+    }).catch(() => setTimeout(poll, 5000));
+  })();
+</script>
+{% endif %}
+{% endblock %}

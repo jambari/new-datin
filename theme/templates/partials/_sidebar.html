@@ -78,6 +78,45 @@
             </a>
           </li>
           <li>
+            <button type="button" onclick="document.getElementById('dropdown-utilitas-pdf').classList.toggle('hidden')"
+              class="flex items-center justify-between w-full px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+              Utilitas PDF
+              <span class="text-gray-400 text-xs">&#9660;</span>
+            </button>
+            <ul id="dropdown-utilitas-pdf" class="hidden border-l border-gray-600 ml-4 pl-2 mt-1 mb-1">
+              <li>
+                <a href="{% url 'utilitas:alat' 'kompres-pdf' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  Compress PDF
+                </a>
+              </li>
+              <li>
+                <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  Word to PDF
+                </a>
+              </li>
+              <li>
+                <a href="{% url 'utilitas:alat' 'gabung-pdf' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  Combine PDF
+                </a>
+              </li>
+              <li>
+                <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  JPG/PNG to PDF
+                </a>
+              </li>
+              <li>
+                <a href="{% url 'utilitas:alat' 'pisah-pdf' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  Split PDF
+                </a>
+              </li>
+              <li>
+                <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}" class="block px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
+                  PDF to Word
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
             <button type="button" onclick="document.getElementById('dropdown-monitoring-inventaris').classList.toggle('hidden')"
               class="flex items-center justify-between w-full px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded">
               Monitoring Inventaris

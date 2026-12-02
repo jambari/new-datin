@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block seo_title %}Utilitas PDF · Stasiun Geofisika Jayapura{% endblock %}
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      {% include 'utilitas/_gaya.html' %}
+      <div class="mx-auto max-w-5xl">
+        <h1 class="text-3xl font-bold text-gray-800">Utilitas PDF</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-500">Kompres, gabung, pisah, dan konversi dokumen langsung di server Stasiun Geofisika Jayapura. Berkas tidak dikirim ke layanan luar dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah.</p>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {% for a in alat %}
+          <a href="{% url 'utilitas:alat' a.slug %}" class="ut-kartu{% if not a.tersedia %} off{% endif %}">
+            {% include 'utilitas/_ikon.html' %}
+            <span>
+              <span class="block text-base font-semibold text-gray-800">{{ a.judul }}</span>
+              <span class="mt-1 block text-sm text-gray-500">{{ a.desc }}</span>
+              {% if not a.tersedia %}<span class="mt-1 block text-xs font-semibold text-amber-700">Belum tersedia di server</span>{% endif %}
+            </span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

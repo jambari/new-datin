@@ -1,0 +1,182 @@
+import io
+import shutil
+import tempfile
+import zipfile
+from pathlib import Path
+from unittest import mock, skipUnless
+
+import fitz
+from django.core.cache import cache
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from PIL import Image
+
+from . import jobs, tools
+
+
+def pdf_bytes(pages=3, teks="Halaman"):
+    doc = fitz.open()
+    for i in range(pages):
+        doc.new_page().insert_text((72, 72), f"{teks} {i + 1}")
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def img_bytes(fmt="PNG", size=(120, 80), mode="RGB"):
+    buf = io.BytesIO()
+    Image.new(mode, size, (200, 30, 30) if mode == "RGB" else (200, 30, 30, 128)).save(buf, fmt)
+    return buf.getvalue()
+
+
+class TempRootMixin:
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        ov = override_settings(PRIVATE_MEDIA_ROOT=self.tmp)
+        ov.enable()
+        self.addCleanup(ov.disable)
+        cache.clear()
+
+    def tulis(self, name, data):
+        p = Path(self.tmp) / name
+        p.write_bytes(data)
+        return p
+
+    def outdir(self):
+        d = Path(tempfile.mkdtemp(dir=self.tmp))
+        return d
+
+
+class RentangTest(TestCase):
+    def test_parse(self):
+        self.assertEqual(tools.parse_rentang("1-3, 5 ,8-", 10), [(1, 3), (5, 5), (8, 10)])
+        self.assertEqual(tools.parse_rentang("-2", 10), [(1, 2)])
+        for salah in ("", "0-2", "3-1", "11", "a-b", "-"):
+            with self.assertRaises(tools.GagalKonversi):
+                tools.parse_rentang(salah, 10)
+
+
+class ToolsTest(TempRootMixin, TestCase):
+    def test_gabung_urutan(self):
+        a = self.tulis("a.pdf", pdf_bytes(2, "A"))
+        b = self.tulis("b.pdf", pdf_bytes(1, "B"))
+        out, info = tools.gabung([b, a], {}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertEqual(d.page_count, 3)
+            self.assertIn("B 1", d[0].get_text())
+            self.assertIn("A 2", d[2].get_text())
+
+    def test_pisah_per_halaman_zip(self):
+        src = self.tulis("lap.pdf", pdf_bytes(3))
+        out, _ = tools.pisah([src], {"mode": "halaman"}, self.outdir())
+        self.assertEqual(out.suffix, ".zip")
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(sorted(z.namelist()), ["lap-hal1.pdf", "lap-hal2.pdf", "lap-hal3.pdf"])
+
+    def test_pisah_rentang_satu_pdf(self):
+        src = self.tulis("lap.pdf", pdf_bytes(5))
+        out, _ = tools.pisah([src], {"mode": "rentang", "rentang": "2-3,5", "satu": "1"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertEqual([p.get_text().strip() for p in d], ["Halaman 2", "Halaman 3", "Halaman 5"])
+
+    def test_gambar_a4_dan_asli(self):
+        a = self.tulis("a.png", img_bytes("PNG", mode="RGBA"))
+        b = self.tulis("b.jpg", img_bytes("JPEG", size=(80, 120)))
+        out, _ = tools.gambar_ke_pdf([a, b], {"ukuran": "a4", "orientasi": "auto", "margin": "kecil"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertEqual(d.page_count, 2)
+            self.assertGreater(d[0].rect.width, d[0].rect.height)     # gambar lebar → lanskap
+            self.assertLess(d[1].rect.width, d[1].rect.height)
+        out, _ = tools.gambar_ke_pdf([b], {"ukuran": "asli"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertAlmostEqual(d[0].rect.width, 80 * 72 / 96, delta=1)
+
+    def test_pdf_terkunci_ditolak(self):
+        doc = fitz.open()
+        doc.new_page()
+        data = doc.tobytes(encryption=fitz.PDF_ENCRYPT_AES_256, user_pw="x", owner_pw="y")
+        src = self.tulis("kunci.pdf", data)
+        with self.assertRaisesRegex(tools.GagalKonversi, "kata sandi"):
+            tools.gabung([src, src], {}, self.outdir())
+
+    @skipUnless(shutil.which("gs"), "Ghostscript tidak ada")
+    def test_kompres(self):
+        src = self.tulis("a.pdf", pdf_bytes(2))
+        out, info = tools.kompres([src], {"tingkat": "sedang"}, self.outdir())
+        self.assertTrue(out.read_bytes().startswith(b"%PDF"))
+        self.assertTrue(info)
+
+    def test_pdf_ke_word(self):
+        src = self.tulis("surat.pdf", pdf_bytes(1, "Halo"))
+        out, _ = tools.pdf_ke_word([src], {}, self.outdir())
+        from docx import Document
+        self.assertIn("Halo 1", "\n".join(p.text for p in Document(out).paragraphs))
+
+    @skipUnless(tools.soffice_bin(), "LibreOffice tidak ada")
+    def test_word_ke_pdf(self):
+        from docx import Document
+        doc = Document()
+        doc.add_paragraph("Uji Word")
+        p = Path(self.tmp) / "uji.docx"
+        doc.save(p)
+        out, _ = tools.word_ke_pdf([p], {}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertIn("Uji Word", d[0].get_text())
+
+
+@override_settings(CELERY_TASK_ALWAYS_EAGER=True)
+class ViewTest(TempRootMixin, TestCase):
+    def kirim(self, slug, files, **data):
+        with mock.patch("utilitas.tasks.proses.delay", side_effect=lambda job_id: jobs.run(job_id)):
+            return self.client.post(reverse("utilitas:alat", args=[slug]), {"berkas": files, **data},
+                                    HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+
+    def test_halaman_terbuka_untuk_publik(self):
+        self.assertEqual(self.client.get(reverse("utilitas:index")).status_code, 200)
+        for slug in jobs.TOOLS:
+            self.assertEqual(self.client.get(reverse("utilitas:alat", args=[slug])).status_code, 200)
+        self.assertEqual(self.client.get("/utilitas/tidak-ada/").status_code, 404)
+
+    def test_alur_gabung_unduh_hapus(self):
+        r = self.kirim("gabung-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1)), SimpleUploadedFile("b.pdf", pdf_bytes(2))])
+        self.assertEqual(r.status_code, 200, r.content)
+        url = r.json()["url"]
+        job_id = url.rstrip("/").split("/")[-1]
+        self.assertContains(self.client.get(url), "Selesai")
+        r = self.client.get(reverse("utilitas:unduh", args=[job_id]))
+        self.assertEqual(r["Content-Disposition"], 'attachment; filename="gabungan.pdf"')
+        with fitz.open(stream=b"".join(r.streaming_content), filetype="pdf") as d:
+            self.assertEqual(d.page_count, 3)
+        # sesi lain tidak bisa mengambil
+        from django.test import Client
+        self.assertEqual(Client().get(reverse("utilitas:unduh", args=[job_id])).status_code, 404)
+        self.client.post(reverse("utilitas:hapus", args=[job_id]))
+        self.assertFalse((Path(self.tmp) / "utilitas" / job_id).exists())
+
+    def test_validasi(self):
+        r = self.kirim("gabung-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))])
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("minimal 2", r.json()["error"])
+        r = self.kirim("kompres-pdf", [SimpleUploadedFile("a.exe", b"MZ")])
+        self.assertIn("format tidak didukung", r.json()["error"])
+        r = self.kirim("kompres-pdf", [SimpleUploadedFile("palsu.pdf", b"bukan pdf")])
+        self.assertIn("tidak sesuai", r.json()["error"])
+        self.assertFalse(any((Path(self.tmp) / "utilitas").iterdir()))
+
+    def test_gagal_konversi_tampil(self):
+        r = self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(2))], mode="rentang", rentang="5-9")
+        st = jobs.status(r.json()["url"].rstrip("/").split("/")[-1])
+        self.assertEqual(st["state"], "gagal")
+        self.assertIn("di luar halaman", st["error"])
+
+    def test_batas_per_ip(self):
+        with mock.patch.object(jobs, "BATAS_PER_JAM", 1):
+            self.assertEqual(self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))]).status_code, 200)
+            self.assertEqual(self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))]).status_code, 429)
+
+    def test_bersihkan(self):
+        r = self.kirim("pisah-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))])
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(jobs.bersihkan(umur_menit=-1), 1)

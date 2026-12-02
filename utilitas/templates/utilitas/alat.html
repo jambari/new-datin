@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% block seo_title %}{{ t.judul }} · Utilitas PDF · Stasiun Geofisika Jayapura{% endblock %}
+{% block meta_description %}{{ t.desc }} Gratis, diproses di server Stasiun Geofisika Kelas I Jayapura BMKG.{% endblock %}
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      {% include 'utilitas/_gaya.html' %}
+      <div class="mx-auto max-w-3xl">
+        <a href="{% url 'utilitas:index' %}" class="text-sm text-blue-700 hover:underline">← Utilitas PDF</a>
+        <div class="mt-2 flex items-center gap-3">
+          {% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %}
+          <div>
+            <h1 class="text-2xl font-bold text-gray-800">{{ t.judul }}</h1>
+            <p class="text-sm text-gray-500">{{ t.desc }}</p>
+          </div>
+        </div>
+
+        {% for message in messages %}
+          <div class="mt-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
+        {% endfor %}
+        <div id="ut-err" class="mt-4 hidden rounded-lg bg-red-100 px-4 py-3 text-sm text-red-800"></div>
+
+        {% if not t.tersedia %}
+        <div class="mt-6 rounded-xl bg-amber-50 p-6 text-sm text-amber-800 shadow">{{ t.judul }} belum tersedia: mesin konversinya belum terpasang di server.</div>
+        {% else %}
+        <form id="ut-form" method="post" enctype="multipart/form-data" action="{% url 'utilitas:alat' t.slug %}" class="mt-6 rounded-xl bg-white p-6 shadow">
+          {% csrf_token %}
+          <label id="ut-drop" class="ut-drop block">
+            <input id="ut-input" type="file" name="berkas" accept="{{ t.accept }}" {% if t.multi %}multiple{% endif %} class="sr-only">
+            <span class="block text-base font-semibold text-gray-700">Klik untuk memilih{% if t.multi %} berkas{% else %} satu berkas{% endif %}, atau seret ke sini</span>
+            <span class="mt-1 block text-xs text-gray-500">{{ t.terima.label }} · maks {{ max_mb }} MB per berkas{% if t.multi %}, {{ t.min }}–{{ t.max }} berkas, total {{ total_mb }} MB{% endif %}</span>
+          </label>
+          <div id="ut-list" class="mt-3 space-y-2"></div>
+          {% if t.multi %}<p id="ut-urut" class="mt-2 hidden text-xs text-gray-500">Atur urutan dengan tombol ▲ ▼; hasil mengikuti urutan daftar ini.</p>{% endif %}
+
+          {% if t.slug == 'kompres-pdf' %}
+          <fieldset class="mt-5">
+            <legend class="mb-2 text-sm font-medium text-gray-700">Tingkat kompresi</legend>
+            <div class="grid gap-2 sm:grid-cols-3 text-sm">
+              <label class="rounded-lg border p-3"><input type="radio" name="tingkat" value="rendah"> <b>Rendah</b><span class="block text-xs text-gray-500">Kualitas cetak (300 dpi)</span></label>
+              <label class="rounded-lg border p-3"><input type="radio" name="tingkat" value="sedang" checked> <b>Sedang</b><span class="block text-xs text-gray-500">Dianjurkan (150 dpi)</span></label>
+              <label class="rounded-lg border p-3"><input type="radio" name="tingkat" value="tinggi"> <b>Tinggi</b><span class="block text-xs text-gray-500">Paling kecil (72 dpi)</span></label>
+            </div>
+          </fieldset>
+          {% elif t.slug == 'pisah-pdf' %}
+          <fieldset class="mt-5 space-y-2 text-sm">
+            <legend class="mb-2 font-medium text-gray-700">Cara memisah</legend>
+            <label class="block"><input type="radio" name="mode" value="halaman" checked> Setiap halaman menjadi satu PDF (diunduh sebagai ZIP)</label>
+            <label class="block"><input type="radio" name="mode" value="rentang"> Rentang halaman tertentu</label>
+            <div id="ut-rentang" class="ml-6 hidden space-y-2">
+              <input type="text" name="rentang" placeholder="contoh: 1-3, 5, 8-12" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+              <label class="block"><input type="radio" name="satu" value="0" checked> Tiap rentang menjadi PDF terpisah</label>
+              <label class="block"><input type="radio" name="satu" value="1"> Gabungkan semua rentang menjadi satu PDF</label>
+            </div>
+          </fieldset>
+          {% elif t.slug == 'gambar-ke-pdf' %}
+          <div class="mt-5 grid gap-4 sm:grid-cols-3 text-sm">
+            <label><span class="mb-1 block font-medium text-gray-700">Ukuran halaman</span>
+              <select name="ukuran" class="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="a4">A4</option><option value="asli">Sesuai gambar</option></select></label>
+            <label><span class="mb-1 block font-medium text-gray-700">Orientasi</span>
+              <select name="orientasi" class="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="auto">Otomatis</option><option value="potret">Potret</option><option value="lanskap">Lanskap</option></select></label>
+            <label><span class="mb-1 block font-medium text-gray-700">Margin</span>
+              <select name="margin" class="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="kecil">Kecil</option><option value="tanpa">Tanpa</option><option value="besar">Besar</option></select></label>
+          </div>
+          {% elif t.slug == 'pdf-ke-word' %}
+          <p class="mt-4 text-xs text-gray-500">Paling baik untuk PDF yang dibuat dari dokumen (bukan hasil pindaian). Maksimal 150 halaman; proses bisa 1–3 menit.</p>
+          {% endif %}
+
+          <div id="ut-prog" class="mt-5 hidden">
+            <div class="ut-bar"><div id="ut-prog-bar" style="background:{{ t.warna }}"></div></div>
+            <p id="ut-prog-txt" class="mt-1 text-xs text-gray-500">Mengunggah…</p>
+          </div>
+          <button id="ut-submit" type="submit" disabled class="mt-5 rounded-lg px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-40" style="background:{{ t.warna }}">{{ t.judul }}</button>
+          <p class="mt-3 text-xs text-gray-500">Berkas diproses di server stasiun dan dihapus otomatis {{ simpan_menit }} menit setelah diunggah. Hanya Anda (sesi peramban ini) yang dapat mengunduh hasilnya.</p>
+        </form>
+        {% endif %}
+
+        <div class="mt-8">
+          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">Utilitas lain</h2>
+          <div class="flex flex-wrap gap-2">
+            {% for a in alat %}{% if a.slug != t.slug %}<a href="{% url 'utilitas:alat' a.slug %}" class="rounded-full border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700 hover:border-gray-500">{{ a.judul }}</a>{% endif %}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% if t.tersedia %}
+<script>
+(function () {
+  const MULTI = {{ t.multi|yesno:"true,false" }}, MAX = {{ t.max|default:1 }}, MIN = {{ t.min|default:1 }};
+  const EXT = "{{ t.accept }}".split(","), MAXB = {{ max_mb }} * 1048576, TOTAL = {{ total_mb }} * 1048576;
+  const form = document.getElementById('ut-form'), input = document.getElementById('ut-input');
+  const drop = document.getElementById('ut-drop'), list = document.getElementById('ut-list');
+  const btn = document.getElementById('ut-submit'), err = document.getElementById('ut-err');
+  let files = [];
+
+  function ukuran(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function salah(msg) { err.textContent = msg; err.classList.toggle('hidden', !msg); }
+
+  function tambah(baru) {
+    salah('');
+    for (const f of baru) {
+      const ext = '.' + f.name.split('.').pop().toLowerCase();
+      if (!EXT.includes(ext)) { salah(f.name + ': format tidak didukung.'); continue; }
+      if (f.size > MAXB) { salah(f.name + ': lebih dari {{ max_mb }} MB.'); continue; }
+      if (MULTI) files.push(f); else files = [f];
+    }
+    if (files.length > MAX) { files = files.slice(0, MAX); salah('Maksimal ' + MAX + ' berkas.'); }
+    gambar();
+  }
+
+  function gambar() {
+    list.innerHTML = '';
+    files.forEach((f, i) => {
+      const row = document.createElement('div'); row.className = 'ut-file';
+      const nm = document.createElement('span'); nm.className = 'nm';
+      nm.textContent = (MULTI ? (i + 1) + '. ' : '') + f.name;
+      const sz = document.createElement('span'); sz.className = 'text-xs text-gray-500'; sz.textContent = ukuran(f.size);
+      row.append(nm, sz);
+      const tombol = (label, fn, mati, judul) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.title = judul;
+        b.disabled = mati; b.onclick = fn; row.append(b);
+      };
+      if (MULTI) {
+        tombol('▲', () => { [files[i - 1], files[i]] = [files[i], files[i - 1]]; gambar(); }, i === 0, 'Naikkan');
+        tombol('▼', () => { [files[i + 1], files[i]] = [files[i], files[i + 1]]; gambar(); }, i === files.length - 1, 'Turunkan');
+      }
+      tombol('✕', () => { files.splice(i, 1); gambar(); }, false, 'Hapus dari daftar');
+      list.append(row);
+    });
+    const total = files.reduce((s, f) => s + f.size, 0);
+    if (total > TOTAL) salah('Total ukuran berkas lebih dari {{ total_mb }} MB.');
+    btn.disabled = files.length < MIN || total > TOTAL;
+    const urut = document.getElementById('ut-urut'); if (urut) urut.classList.toggle('hidden', files.length < 2);
+  }
+
+  input.addEventListener('change', () => { tambah(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => tambah(ev.dataTransfer.files));
+
+  const rentang = document.getElementById('ut-rentang');
+  if (rentang) form.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
+    rentang.classList.toggle('hidden', form.querySelector('input[name=mode]:checked').value !== 'rentang');
+  }));
+
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (!files.length) return;
+    const fd = new FormData(form);
+    fd.delete('berkas');
+    files.forEach(f => fd.append('berkas', f, f.name));
+    const xhr = new XMLHttpRequest();
+    const prog = document.getElementById('ut-prog'), bar = document.getElementById('ut-prog-bar'), txt = document.getElementById('ut-prog-txt');
+    prog.classList.remove('hidden'); btn.disabled = true; salah('');
+    xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded * 100 / e.total); bar.style.width = p + '%'; txt.textContent = 'Mengunggah… ' + p + '%'; } };
+    xhr.upload.onload = () => { txt.textContent = 'Unggahan selesai, memasukkan ke antrean…'; };
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch (e) { /* bukan JSON */ }
+      if (xhr.status === 200 && data.url) { location.href = data.url; return; }
+      prog.classList.add('hidden'); btn.disabled = false;
+      salah(data.error || (xhr.status === 413 ? 'Berkas terlalu besar.' : 'Gagal mengunggah (kode ' + xhr.status + ').'));
+    };
+    xhr.onerror = () => { prog.classList.add('hidden'); btn.disabled = false; salah('Koneksi terputus saat mengunggah. Coba lagi.'); };
+    xhr.open('POST', form.action);
+    xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    xhr.send(fd);
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}
