@@ -34,6 +34,21 @@ def soffice_bin():
     return getattr(settings, "UTILITAS_SOFFICE", "") or shutil.which("soffice") or shutil.which("libreoffice")
 
 
+# Pustaka modul LibreOffice per jenis dokumen (paket -writer/-calc/-impress-nogui terpisah di Ubuntu).
+LO_MODUL = {"Word": "libswlo.so", "Excel": "libsclo.so", "PowerPoint": "libsdlo.so"}
+
+
+def lo_tersedia(jenis):
+    """True bila soffice ada dan modul untuk jenis dokumen ini terpasang."""
+    soffice = soffice_bin()
+    if not soffice:
+        return False
+    program = Path(soffice).resolve().parent
+    if not (program / LO_MODUL["Word"]).exists():       # tata letak tak dikenal: jangan menebak
+        return True
+    return (program / LO_MODUL[jenis]).exists()
+
+
 def gs_bin():
     return shutil.which("gs")
 
@@ -93,8 +108,9 @@ def office_ke_pdf(files, opts, outdir, jenis="Word"):
     sehingga tabel lebar tidak terpotong ke banyak halaman.
     """
     soffice = soffice_bin()
-    if not soffice:
-        raise GagalKonversi(f"LibreOffice belum terpasang di server; {jenis} → PDF belum bisa dipakai.")
+    if not soffice or not lo_tersedia(jenis):
+        raise GagalKonversi(f"Komponen LibreOffice untuk {jenis} belum terpasang di server; "
+                            f"{jenis} → PDF belum bisa dipakai.")
     src = files[0]
     profil = outdir.parent / "lo-profil"
     work = outdir.parent / "lo-out"

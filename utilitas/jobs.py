@@ -39,7 +39,7 @@ TOOLS = {
         "judul": "Word to PDF", "ikon": "word", "warna": "#1d4ed8", "fungsi": tools.word_ke_pdf,
         "desc": "Ubah dokumen Word (.docx, .doc), .odt, atau .rtf menjadi PDF.",
         "terima": {"ext": (".docx", ".doc", ".odt", ".rtf"), "label": "DOCX, DOC, ODT, RTF"}, "multi": False,
-        "butuh": "soffice", "grup": "pdf",
+        "butuh": "Word", "grup": "pdf",
     },
     "excel-ke-pdf": {
         "seo_judul": "Excel to PDF Gratis – Ubah XLSX ke PDF Online",
@@ -48,7 +48,7 @@ TOOLS = {
         "judul": "Excel to PDF", "ikon": "excel", "warna": "#15803d", "fungsi": tools.excel_ke_pdf,
         "desc": "Ubah lembar kerja Excel (.xlsx, .xls) atau .ods menjadi PDF.",
         "terima": {"ext": (".xlsx", ".xls", ".ods"), "label": "XLSX, XLS, ODS"}, "multi": False,
-        "butuh": "soffice", "grup": "pdf",
+        "butuh": "Excel", "grup": "pdf",
     },
     "ppt-ke-pdf": {
         "seo_judul": "PowerPoint to PDF Gratis – Ubah PPTX ke PDF Online",
@@ -57,7 +57,7 @@ TOOLS = {
         "judul": "PowerPoint to PDF", "ikon": "ppt", "warna": "#c2410c", "fungsi": tools.ppt_ke_pdf,
         "desc": "Ubah presentasi PowerPoint (.pptx, .ppt) atau .odp menjadi PDF, satu slide per halaman.",
         "terima": {"ext": (".pptx", ".ppt", ".odp"), "label": "PPTX, PPT, ODP"}, "multi": False,
-        "butuh": "soffice", "grup": "pdf",
+        "butuh": "PowerPoint", "grup": "pdf",
     },
     "gabung-pdf": {
         "seo_judul": "Combine PDF Gratis – Gabungkan Beberapa PDF Jadi Satu",
@@ -126,7 +126,8 @@ OPSI = {
 
 
 def tersedia(tool):
-    return TOOLS[tool].get("butuh") != "soffice" or bool(tools.soffice_bin())
+    butuh = TOOLS[tool].get("butuh")
+    return not butuh or tools.lo_tersedia(butuh)
 
 
 def root():

@@ -128,7 +128,7 @@ class ToolsTest(TempRootMixin, TestCase):
         with self.assertRaisesRegex(tools.GagalKonversi, "antara 10"):
             tools.kompres_foto([a], {"target": "lain", "target_lain": "3"}, self.outdir())
 
-    @skipUnless(tools.soffice_bin(), "LibreOffice tidak ada")
+    @skipUnless(tools.lo_tersedia("Excel"), "LibreOffice Calc tidak ada")
     def test_excel_ke_pdf(self):
         from openpyxl import Workbook
         wb = Workbook()
@@ -180,6 +180,15 @@ class ViewTest(TempRootMixin, TestCase):
         with mock.patch("utilitas.tasks.proses.delay", side_effect=lambda job_id: jobs.run(job_id)):
             return self.client.post(reverse("utilitas:alat", args=[slug]), {"berkas": files, **data},
                                     HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+
+    def test_alat_office_tanpa_modul_tampil_segera_tersedia(self):
+        with mock.patch.object(tools, "lo_tersedia", side_effect=lambda jenis: jenis == "Word"):
+            self.assertTrue(jobs.tersedia("word-ke-pdf"))
+            self.assertFalse(jobs.tersedia("excel-ke-pdf"))
+            self.assertFalse(jobs.tersedia("ppt-ke-pdf"))
+            self.assertContains(self.client.get(reverse("utilitas:alat", args=["excel-ke-pdf"])), "segera tersedia")
+            r = self.kirim("ppt-ke-pdf", [SimpleUploadedFile("a.pptx", b"PK\x03\x04xx")])
+            self.assertEqual(r.status_code, 503)
 
     def test_halaman_terbuka_untuk_publik(self):
         self.assertEqual(self.client.get(reverse("utilitas:index")).status_code, 200)
