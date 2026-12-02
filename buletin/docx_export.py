@@ -408,7 +408,7 @@ class Doc:
         self.stats("s5", [(n0(p["total"]), "sambaran petir", ""), (n0(p["pos"]), "sambaran CG+", ""),
                           (n0(p["neg"]), "sambaran CG−", ""), (str(p["active_days"]), "hari dengan sambaran", "")])
         pk = p["peak"]
-        self.para(f"Stasiun Geofisika Jayapura mengamati listrik udara (petir) setiap hari sejak 1992. Selama {lab}, "
+        self.para(f"Stasiun Geofisika Jayapura mengamati listrik udara (petir) setiap hari sejak 2008. Selama {lab}, "
                   f"Lightning Detector mencatat **{n0(p['total'])} sambaran** di wilayah Kota Jayapura dan sekitarnya, "
                   f"terdiri dari {n0(p['pos'])} sambaran CG+ dan {n0(p['neg'])} sambaran CG−."
                   + (f" Sambaran terbanyak terjadi pada {pk['day']} {bln} dengan {n0(pk['pos'])} CG+ dan "

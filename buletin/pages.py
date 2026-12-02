@@ -466,7 +466,7 @@ class Book:
 <div class="body">
   <div class="stats" style="margin-bottom:5mm">{self.stat(n0(p["total"]), "sambaran petir terdeteksi", hl=True)}{self.stat(n0(p["pos"]), "sambaran CG+ (positif)")}{self.stat(n0(p["neg"]), "sambaran CG− (negatif)")}{self.stat(str(p["active_days"]), f"hari dengan sambaran dari {p['ndays']} hari")}</div>
   <div class="row">
-    <div class="col"><p>Stasiun Geofisika Jayapura mengamati listrik udara (petir) setiap hari sejak 1992. Statistik ini dihitung untuk wilayah Kota Jayapura dan sekitarnya, sama dengan peta kerapatan sambaran.</p></div>
+    <div class="col"><p>Stasiun Geofisika Jayapura mengamati listrik udara (petir) setiap hari sejak 2008. Statistik ini dihitung untuk wilayah Kota Jayapura dan sekitarnya, sama dengan peta kerapatan sambaran.</p></div>
     <div class="col"><p>Selama {lab}, <em>Lightning Detector</em> mencatat <b>{n0(p["total"])} sambaran</b>, terdiri dari {n0(p["pos"])} sambaran CG+ dan {n0(p["neg"])} sambaran CG−.{peak_txt}{miss}</p></div>
   </div>
   {self.figimg("petir_harian", f"Jumlah sambaran petir CG− dan CG+ per hari, {lab} (WIT).")}
@@ -590,18 +590,19 @@ SEJARAH = [
     ("1972", "Mulai beroperasi di bawah Lembaga Meteorologi dan Geofisika Jakarta."),
     ("1973", "3 April: seismograf fotografik <em>Sprengnether</em> 3 komponen pertama kali dioperasikan. 9 April: diresmikan oleh Menteri Perhubungan Drs. Frans Seda."),
     ("1977", "Kerja sama Pusat Meteorologi dan Geofisika dengan UNESCO: <em>Visual Seismograph Short Period</em> SPS-1 (Kinemetrics) dan <em>Strong Motion Accelerograph</em> SMA-1 untuk deteksi gempabumi kuat."),
-    ("1992", "Pengamatan listrik udara dengan <em>Lightning Counter</em>; penambahan penakar hujan observasi, penakar hujan otomatis (Hellman), HV Sampler, dan <em>Wet &amp; Dry Automatic Rain Sampler</em>."),
+    ("1992", "Penambahan penakar hujan observasi, penakar hujan otomatis (Hellman), HV Sampler, dan <em>Wet &amp; Dry Automatic Rain Sampler</em>."),
     ("1998", "Instalasi seismometer STS-1 (JAMSTEC)."),
-    ("2008", "<em>Lightning Counter</em> diganti <em>Lightning Detector</em> LD-250."),
+    ("2008", "Pengamatan listrik udara dimulai dengan <em>Lightning Detector</em> LD-250."),
     ("2009", "Instalasi seismometer Trillium (CTBTO)."),
     ("2010", "STS-2 dipindahkan ke Nabire; jaringan Ina-TEWS di Jayapura mengoperasikan peralatan CTBTO. Magnetometer <em>Fluxgate</em> LEMI-018 dan POS-1 <em>Proton Overhauser</em> mulai beroperasi. Tambahan seismograf portabel Taide TDV-23S."),
     ("2012", "<em>Accelerograph</em> Titan_0077 untuk pengukuran PGA. 18 Juli: instalasi MAGDAS (kerja sama BMKG–LAPAN). Pengamatan tanda waktu dimulai 1 Syawal 1433 H."),
     ("2013", "<em>Theodolite Fluxgate Magnetometer</em> dan DIM (<em>Declination Inclination Magnetometer</em>) untuk pengamatan absolut."),
     ("2014", "PPM (<em>Proton Precession Magnetometer</em>) portabel; Agustus: pengamatan absolut magnet bumi dimulai. PCI Storm Tracker untuk listrik udara."),
+    ("Kini", "Stasiun Geofisika Kelas I Jayapura bertanggung jawab atas <b>25 sensor seismik</b> di Papua dan <b>32 <em>accelerograph</em></b>."),
 ]
 PERALATAN = {
     "magnet": "Sejak 2010 mengoperasikan peralatan observasi variasi magnetik harian berupa <em>Fluxgate Magnetometer</em> LEMI-018 dan POS-1 <em>Proton Overhauser</em>, diolah dengan perangkat lunak IAGA V.20 dan Anal Magnet. MAGDAS (BMKG–LAPAN) dipasang 18 Juli 2012. Dengan tambahan <em>Theodolite Fluxgate Magnetometer</em> dan DIM (2013) serta PPM portabel (2014), sejak Agustus 2014 stasiun melakukan pengamatan absolut magnet bumi.",
-    "petir": "Pengamatan dimulai 1992 dengan <em>Lightning Counter</em>, diganti <em>Lightning Detector</em> LD-250 pada 2008. Sejak Agustus 2014 stasiun mengoperasikan PCI Storm Tracker dengan perangkat lunak Lightning 2000 versi 5.4.3 dari Aninoquisi.",
+    "petir": "Pengamatan listrik udara dimulai pada 2008 dengan <em>Lightning Detector</em> LD-250. Sejak Agustus 2014 stasiun mengoperasikan PCI Storm Tracker dengan perangkat lunak Lightning 2000 versi 5.4.3 dari Aninoquisi.",
     "waktu": "Pengamatan tanda waktu dimulai pada 2012, tepatnya sejak 1 Syawal 1433 H, menggunakan teropong Vixen GP.",
     "hujan": "Sejak 1992: penakar hujan observasi, penakar hujan otomatis (Hellman), HV Sampler, dan <em>Wet &amp; Dry Automatic Rain Sampler</em>. Sampel hujan dan debu dikirim ke Laboratorium Kualitas Udara; hasil analisis tersedia di www.bmkg.go.id.",
 }
