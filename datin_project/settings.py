@@ -87,6 +87,7 @@ INSTALLED_APPS = [
     'kualitas_udara.apps.KualitasUdaraConfig',
     'reporting.apps.ReportingConfig',
     'berita.apps.BeritaConfig',
+    'buletin.apps.BuletinConfig',
     'isoseismal.apps.IsoseismalConfig',
 ]
 
@@ -390,6 +391,8 @@ PRIVATE_MEDIA_ROOT = Path(config('PRIVATE_MEDIA_ROOT', default=str(BASE_DIR / 'p
 
 # Interpreter venv PyGMT terpisah (numpy/pandas berbeda dari venv aplikasi) untuk peta GMT.
 PYGMT_PYTHON = config('PYGMT_PYTHON', default='/home/sysop/venvs/pygmt/bin/python')
+# Chrome headless untuk mencetak PDF buletin (Lapbul dan Infografis › Buletin).
+BULETIN_CHROME = config('BULETIN_CHROME', default='google-chrome')
 
 # Absolute path to the directory where NexStorm .db3 files are placed.
 # Override in .env / .env.production so it stays correct regardless of BASE_DIR.

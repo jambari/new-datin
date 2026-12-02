@@ -1504,14 +1504,15 @@ def _event_browser_filters(request):
     return start, end, pegawai
 
 
-@login_required
-def event_browser_gmt_map(request):
-    """Peta seismisitas PyGMT (relief GMT Earth Relief) untuk periode & petugas Event Browser."""
+def gmt_seismicity_png(start, end, pegawai=None, timeout=25):
+    """Buat (atau ambil dari cache) PNG peta seismisitas PyGMT untuk periode [start, end] (tanggal UTC).
+
+    Dipakai Event Browser dan Buletin. Mengembalikan Path; RuntimeError bila gagal.
+    """
     import hashlib
     import os
     import subprocess
     import tempfile
-    start, end, pegawai = _event_browser_filters(request)
     events = _qc_map_entries_by_date(start, end, pegawai=pegawai)
     felt = FeltEarthquake.objects.filter(event_datetime__date__gte=start, event_datetime__date__lte=end)
     w, e, s, n = GMT_REGION
@@ -1541,22 +1542,34 @@ def event_browser_gmt_map(request):
     cache_dir = Path(settings.MEDIA_ROOT) / 'gmt_cache'
     cache_dir.mkdir(parents=True, exist_ok=True)
     out = cache_dir / f'seismisitas_{key}.png'
-    if not out.exists():
-        with tempfile.TemporaryDirectory(prefix='gmt_') as tmp:
-            inp = Path(tmp) / 'input.json'
-            inp.write_text(payload)
-            try:
-                part = cache_dir / f'seismisitas_{key}.{os.getpid()}.part.png'   # disk yang sama → replace atomik
-                proc = subprocess.run([settings.PYGMT_PYTHON, str(GMT_SCRIPT), str(inp), str(part)],
-                                      cwd=tmp, capture_output=True, text=True, timeout=25)
-            except (OSError, subprocess.TimeoutExpired) as exc:
-                logger.exception('Peta GMT gagal: %s', exc)
-                return HttpResponse('Peta GMT gagal dibuat.', status=503, content_type='text/plain')
-            if proc.returncode != 0 or not part.exists():
-                part.unlink(missing_ok=True)
-                logger.error('Peta GMT gagal (kode %s): %s', proc.returncode, proc.stderr[-2000:])
-                return HttpResponse('Peta GMT gagal dibuat.', status=503, content_type='text/plain')
-            part.replace(out)
+    if out.exists():
+        return out
+    with tempfile.TemporaryDirectory(prefix='gmt_') as tmp:
+        inp = Path(tmp) / 'input.json'
+        inp.write_text(payload)
+        part = cache_dir / f'seismisitas_{key}.{os.getpid()}.part.png'   # disk yang sama → replace atomik
+        try:
+            proc = subprocess.run([settings.PYGMT_PYTHON, str(GMT_SCRIPT), str(inp), str(part)],
+                                  cwd=tmp, capture_output=True, text=True, timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            part.unlink(missing_ok=True)
+            raise RuntimeError(f'Peta GMT gagal: {exc}') from exc
+        if proc.returncode != 0 or not part.exists():
+            part.unlink(missing_ok=True)
+            raise RuntimeError(f'Peta GMT gagal (kode {proc.returncode}): {proc.stderr[-2000:]}')
+        part.replace(out)
+    return out
+
+
+@login_required
+def event_browser_gmt_map(request):
+    """Peta seismisitas PyGMT (relief GMT Earth Relief) untuk periode & petugas Event Browser."""
+    start, end, pegawai = _event_browser_filters(request)
+    try:
+        out = gmt_seismicity_png(start, end, pegawai=pegawai)
+    except RuntimeError as exc:
+        logger.error('%s', exc)
+        return HttpResponse('Peta GMT gagal dibuat.', status=503, content_type='text/plain')
     resp = HttpResponse(out.read_bytes(), content_type='image/png')
     disposition = 'attachment' if request.GET.get('download') else 'inline'
     resp['Content-Disposition'] = f'{disposition}; filename="peta_seismisitas_{start:%Y%m%d}_{end:%Y%m%d}.png"'

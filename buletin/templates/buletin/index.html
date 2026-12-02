@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="text-3xl font-bold text-gray-800">Buletin</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-500">
+          Halaman isi Buletin Stasiun Geofisika Kelas I Jayapura (mulai hal. 2) disusun otomatis dari data di server:
+          gempabumi, gempabumi dirasakan &amp; shakemap, curah hujan, magnet bumi, petir, kegiatan (menu Berita), dan
+          lampiran terbit/terbenam. Sampul tetap dibuat di Canva. Setiap bulan memakai skema warna yang berbeda.
+        </p>
+
+        {% for message in messages %}
+          <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post" action="{% url 'buletin:siapkan' %}" class="mb-6 rounded-xl bg-white p-6 shadow">
+          {% csrf_token %}
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan buletin</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div>
+              <span class="mb-1 block text-sm font-medium text-gray-700">Bulan</span>
+              <div class="flex gap-2">
+                <select name="month" id="bl-month" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                  {% for i, nama in months %}<option value="{{ i }}"{% if i == default_month %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+                </select>
+                <select name="year" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                  {% for y in years %}<option value="{{ y }}"{% if y == default_year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <div>
+              <span class="mb-1 block text-sm font-medium text-gray-700">Skema warna bulan ini</span>
+              {% for i, nama, judul, pal in palettes %}
+              <div class="bl-pal" data-month="{{ i }}" style="display:{% if i == default_month %}flex{% else %}none{% endif %};align-items:center;gap:6px;padding:6px 0;">
+                <span style="display:inline-block;width:26px;height:26px;border-radius:6px;background:{{ pal.base }}" title="Dasar"></span>
+                {% for k, c in pal.sections.items %}{% if k != 's0' and k != 's7' %}<span style="display:inline-block;width:18px;height:26px;border-radius:4px;background:{{ c }}"></span>{% endif %}{% endfor %}
+                <span class="text-sm text-gray-700" style="margin-left:6px;">{{ judul }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 1–3 menit: peta GMT, peta petir, PDF, Word). Menyiapkan ulang bulan yang sama akan menimpa hasil sebelumnya.</p>
+          <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan buletin</button>
+        </form>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Edisi yang sudah disiapkan</h2>
+          {% if editions %}
+          <table class="w-full text-sm">
+            <thead><tr class="border-b text-left text-gray-500"><th class="py-2">Edisi</th><th>Status</th><th>Selesai</th><th class="text-right">Aksi</th></tr></thead>
+            <tbody>
+            {% for e in editions %}
+              <tr class="border-b">
+                <td class="py-2">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{{ e.palette.base }};margin-right:6px;"></span>{{ e.label }}
+                </td>
+                <td>
+                  {% if e.state == 'ready' %}<span class="text-green-700">Siap</span>{% if e.warnings %} <span class="text-yellow-700">· {{ e.warnings|length }} catatan</span>{% endif %}
+                  {% elif e.state == 'building' %}<span class="text-blue-700">Sedang disiapkan…</span>
+                  {% elif e.state == 'error' %}<span class="text-red-700" title="{{ e.error }}">Gagal</span>
+                  {% else %}{{ e.state }}{% endif %}
+                </td>
+                <td class="text-gray-500">{{ e.finished|slice:":16"|cut:"T"|default:"–" }}{% if e.by %} · {{ e.by }}{% endif %}</td>
+                <td class="text-right" style="white-space:nowrap">
+                  <a class="text-blue-700 hover:underline" href="{% url 'buletin:pratinjau' e.year e.month %}">Pratinjau</a>
+                  {% if e.state == 'ready' %}
+                  · <a class="text-red-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'pdf' %}">PDF</a>
+                  · <a class="text-blue-700 hover:underline" href="{% url 'buletin:unduh' e.year e.month 'docx' %}">Word</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="text-sm text-gray-500">Belum ada edisi. Pilih bulan di atas lalu tekan <b>Siapkan buletin</b>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+  document.getElementById('bl-month').addEventListener('change', function () {
+    document.querySelectorAll('.bl-pal').forEach(el => {
+      el.style.display = el.dataset.month === this.value ? 'flex' : 'none';
+    });
+  });
+</script>
+{% endblock %}

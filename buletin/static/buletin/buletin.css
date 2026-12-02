@@ -1,0 +1,222 @@
+/* =====================================================================
+   BULETIN STASIUN GEOFISIKA KELAS I JAYAPURA — Template v2 (generator /buletin/)
+   A4 portrait · 2 typefaces · 1 base colour + 1 accent per section
+   Warna di :root di bawah adalah bawaan; tiap edisi menimpanya (buletin/palettes.py).
+   ===================================================================== */
+
+@font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans.ttf) format("truetype"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans-Italic.ttf) format("truetype"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: "SourceSerif"; src: url(fonts/SourceSerif4.ttf) format("truetype"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "SourceSerif"; src: url(fonts/SourceSerif4-Italic.ttf) format("truetype"); font-weight: 200 900; font-style: italic; }
+
+:root {
+  /* Base */
+  --navy: #0F2C4C;
+  --ink: #1B2430;
+  --muted: #5E6B7A;
+  --line: #D9E0E8;
+  --tint: #F2F5F8;
+  --paper: #FFFFFF;
+
+  /* Section accents (sama dengan tab Daftar Isi) */
+  --s1: #2F5D8C;  /* Profil & Sejarah   */
+  --s2: #D2561F;  /* Gempabumi          */
+  --s3: #1C86C2;  /* Curah Hujan        */
+  --s4: #6A4C9C;  /* Magnet Bumi        */
+  --s5: #D99A00;  /* Listrik Udara      */
+  --s6: #2E8B57;  /* Kegiatan           */
+  --s7: #5E6B7A;  /* Lampiran           */
+
+  --acc: var(--navy);
+
+  /* Grid */
+  --m-top: 27mm;
+  --m-bottom: 21mm;
+  --m-outer: 18mm;
+  --m-inner: 20mm;
+  --gutter: 6mm;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #8A949F; font-family: "SourceSerif", Georgia, serif; color: var(--ink); font-size: 9.6pt; line-height: 1.55; font-optical-sizing: auto; }
+
+/* ---------- Page ---------- */
+.page { width: 210mm; height: 297mm; background: var(--paper); position: relative; overflow: hidden; margin: 10mm auto; page-break-after: always; break-after: page; }
+@media print { body { background: none; } .page { margin: 0; } }
+
+.page.sec1 { --acc: var(--s1); } .page.sec2 { --acc: var(--s2); } .page.sec3 { --acc: var(--s3); }
+.page.sec4 { --acc: var(--s4); } .page.sec5 { --acc: var(--s5); } .page.sec6 { --acc: var(--s6); } .page.sec7 { --acc: var(--s7); }
+
+.body { position: absolute; top: var(--m-top); bottom: var(--m-bottom); }
+.even .body { left: var(--m-outer); right: var(--m-inner); }
+.odd  .body { left: var(--m-inner); right: var(--m-outer); }
+
+/* ---------- Running header ---------- */
+.rh { position: absolute; top: 10mm; height: 9mm; display: flex; align-items: center; gap: 3mm;
+      font-family: "Jakarta"; font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      border-bottom: .3mm solid var(--line); }
+.even .rh { left: var(--m-outer); right: var(--m-inner); }
+.odd  .rh { left: var(--m-inner); right: var(--m-outer); }
+.rh img { height: 6.2mm; }
+.rh .pub b { color: var(--navy); font-weight: 700; }
+.rh .sec { margin-left: auto; color: var(--acc); font-weight: 700; display: flex; align-items: center; gap: 2mm; }
+.rh .sec i { font-style: normal; display: inline-block; background: var(--acc); color: #fff; padding: .4mm 1.6mm; border-radius: .8mm; letter-spacing: .04em; }
+.rh::after { content: ""; position: absolute; bottom: -.3mm; height: .6mm; width: 22mm; background: var(--acc); }
+.even .rh::after { right: 0; } .odd .rh::after { right: 0; }
+
+/* ---------- Footer ---------- */
+.rf { position: absolute; bottom: 9mm; height: 7mm; display: flex; align-items: center; gap: 4mm;
+      font-family: "Jakarta"; font-size: 6.6pt; color: var(--muted); letter-spacing: .04em; border-top: .3mm solid var(--line); padding-top: 1.5mm; }
+.even .rf { left: var(--m-outer); right: var(--m-inner); flex-direction: row; }
+.odd  .rf { left: var(--m-inner); right: var(--m-outer); flex-direction: row-reverse; }
+.rf .no { font-size: 10pt; font-weight: 800; color: var(--navy); letter-spacing: 0; min-width: 7mm; }
+.odd .rf .no { text-align: right; }
+.rf .mid { flex: 1; }
+.odd .rf .mid { text-align: right; }
+.rf .url { color: var(--navy); font-weight: 600; }
+
+/* Thumb-index tab on the outer edge (navigation saat buletin dicetak) */
+.tab { position: absolute; z-index: 4; width: 4.5mm; height: 24mm; background: var(--acc); display: flex; align-items: center; justify-content: center;
+       font-family: "Jakarta"; font-weight: 800; font-size: 6.5pt; color: #fff; }
+.even .tab { left: 0; } .odd .tab { right: 0; }
+.tab span { transform: rotate(-90deg); white-space: nowrap; letter-spacing: .1em; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, .sans { font-family: "Jakarta", sans-serif; }
+.kicker { font-family: "Jakarta"; font-size: 7.4pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+h1 { font-size: 30pt; line-height: 1.04; font-weight: 800; letter-spacing: -.025em; color: var(--navy); }
+h2 { font-size: 15pt; line-height: 1.2; font-weight: 750; letter-spacing: -.01em; color: var(--navy); margin-bottom: 3mm; }
+h3 { font-size: 7.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); margin-bottom: 1.6mm; }
+h4 { font-size: 9.4pt; font-weight: 700; color: var(--navy); margin-bottom: 1mm; }
+p { margin-bottom: 2.6mm; hyphens: auto; }
+p.lead { font-size: 11.6pt; line-height: 1.5; color: #2B3747; }
+.small { font-size: 8.4pt; line-height: 1.5; }
+.muted { color: var(--muted); }
+b, strong { font-weight: 650; }
+em { font-style: italic; }
+.num { font-family: "Jakarta"; font-variant-numeric: tabular-nums; }
+
+/* ---------- Grid helpers ---------- */
+.row { display: flex; gap: var(--gutter); }
+.col { flex: 1; min-width: 0; }
+.c2 { column-count: 2; column-gap: var(--gutter); }
+.c2 > * { break-inside: avoid; }
+.sp1 { height: 2mm; } .sp2 { height: 4mm; } .sp3 { height: 6mm; } .sp4 { height: 9mm; }
+.rule { height: .3mm; background: var(--line); margin: 4mm 0; }
+
+/* ---------- Figures ---------- */
+figure { margin: 0; }
+figure img, figure svg { display: block; width: 100%; height: auto; }
+figure img.frame { border: .3mm solid var(--line); }
+figcaption { font-family: "Jakarta"; font-size: 7pt; line-height: 1.45; color: var(--muted); margin-top: 1.8mm; }
+figcaption b { color: var(--acc); font-weight: 700; margin-right: 1mm; }
+.cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Section opener ---------- */
+.opener-band { position: absolute; left: 0; right: 0; top: 0; height: 92mm; background: var(--acc); overflow: hidden; }
+.opener-band img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.opener-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,25,45,.55) 0%, rgba(10,25,45,.05) 32%, rgba(10,25,45,.15) 55%, rgba(10,25,45,.78) 100%); }
+.opener-band.plain { background-image: url("img/hex.svg"); background-size: 26mm auto; }
+.opener-band.plain::after { background: linear-gradient(90deg, var(--acc) 30%, rgba(255,255,255,0) 100%); opacity: .92; }
+.bignum { position: absolute; right: 12mm; bottom: -12mm; z-index: 1; font-family: "Jakarta"; font-weight: 800; font-size: 190pt; line-height: 1; color: rgba(255,255,255,.16); letter-spacing: -.04em; }
+.opener-title { position: absolute; left: var(--m-inner); right: var(--m-outer); top: 0; height: 92mm; z-index: 2; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 9mm; }
+.even .opener-title { left: var(--m-outer); right: var(--m-inner); }
+.opener-title .secno { font-family: "Jakarta"; font-weight: 800; font-size: 9pt; letter-spacing: .2em; opacity: .92; margin-bottom: 2mm; }
+.opener-title .secno span { display: inline-block; border: .35mm solid rgba(255,255,255,.8); padding: .5mm 2mm; margin-right: 2mm; border-radius: .8mm; }
+.opener-title h1 { color: #fff; font-size: 36pt; }
+.opener-title .sub { font-family: "Jakarta"; font-size: 10pt; font-weight: 500; opacity: .9; margin-top: 2mm; }
+.opener .rh { color: rgba(255,255,255,.85); border-bottom-color: rgba(255,255,255,.35); z-index: 3; }
+.opener .rh .pub b { color: #fff; }
+.opener .rh .sec { color: #fff; }
+.opener .rh .sec i { background: rgba(255,255,255,.22); }
+.opener .rh::after { background: #fff; }
+.opener .rh img { display: none; }
+.opener .body { top: 100mm; }
+
+/* ---------- Stat tiles ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.stats.s3 { grid-template-columns: repeat(3, 1fr); }
+.stat { border-top: .8mm solid var(--acc); background: var(--tint); padding: 2.6mm 3mm 3mm; }
+.stat .v { font-family: "Jakarta"; font-weight: 800; font-size: 19pt; line-height: 1.05; color: var(--navy); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat .v small { font-size: 9pt; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: .6mm; }
+.stat .l { font-family: "Jakarta"; font-size: 7pt; line-height: 1.35; color: var(--muted); margin-top: 1.2mm; }
+.stat.hl { background: var(--acc); }
+.stat.hl .v, .stat.hl .v small, .stat.hl .l { color: #fff; }
+
+/* ---------- Callout / boxes ---------- */
+.box { background: var(--tint); padding: 4mm 4.5mm; border-left: .9mm solid var(--acc); }
+.box.navy { background: var(--navy); color: #fff; border-left: none; }
+.box.navy h3 { color: #9CC3EA; }
+.note { font-family: "Jakarta"; font-size: 7.4pt; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; font-family: "Jakarta"; font-size: 7.4pt; line-height: 1.35; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 700; color: #fff; background: var(--navy); padding: 1.8mm 2mm; font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; }
+td { padding: 1.7mm 2mm; border-bottom: .25mm solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #FAFBFC; }
+td.r, th.r { text-align: right; } td.c, th.c { text-align: center; }
+.kv td { padding: 1.4mm 0; background: none !important; }
+.kv td:first-child { color: var(--muted); width: 32%; font-size: 7pt; letter-spacing: .06em; text-transform: uppercase; padding-right: 3mm; }
+.kv td:last-child { font-weight: 600; color: var(--ink); }
+
+.badge { display: inline-block; font-family: "Jakarta"; font-weight: 700; font-size: 6.6pt; padding: .4mm 1.6mm; border-radius: .8mm; background: var(--tint); color: var(--navy); white-space: nowrap; }
+.badge.acc { background: var(--acc); color: #fff; }
+
+/* ---------- TOC ---------- */
+.toc a { display: grid; grid-template-columns: 12mm 1fr 12mm; align-items: center; padding: 4.6mm 0; border-bottom: .3mm solid var(--line); text-decoration: none; color: var(--ink); }
+.toc .n { font-family: "Jakarta"; font-weight: 800; font-size: 10pt; color: #fff; background: var(--c); width: 8.5mm; height: 8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 1mm; }
+.toc .t { font-family: "Jakarta"; font-weight: 700; font-size: 12.5pt; color: var(--navy); letter-spacing: -.01em; }
+.toc .d { font-family: "SourceSerif"; font-size: 8.8pt; color: var(--muted); font-weight: 400; margin-top: .6mm; }
+.toc .p { font-family: "Jakarta"; font-weight: 800; font-size: 11pt; color: var(--c); text-align: right; }
+
+/* ---------- Timeline ---------- */
+.tl { position: relative; padding-left: 21mm; }
+.tl::before { content: ""; position: absolute; left: 15.2mm; top: 1.6mm; bottom: 2mm; width: .4mm; background: var(--line); }
+.tl .it { position: relative; margin-bottom: 3.3mm; font-size: 8.8pt; line-height: 1.45; }
+.tl .y { position: absolute; left: -21mm; width: 13mm; text-align: right; font-family: "Jakarta"; font-weight: 800; font-size: 9pt; color: var(--acc); top: .1mm; }
+.tl .it::before { content: ""; position: absolute; left: -6.85mm; top: 1.4mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #fff; border: .6mm solid var(--acc); }
+
+/* ---------- Glossary ---------- */
+.gl dt { font-family: "Jakarta"; font-weight: 700; font-size: 8.6pt; color: var(--navy); margin-top: 2.4mm; }
+.gl dd { font-size: 8.5pt; line-height: 1.5; color: #2B3747; }
+.gl h3 { margin-top: 4mm; }
+
+/* ---------- Shakemap cards ---------- */
+.sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 6mm; }
+.sm { display: flex; flex-direction: column; }
+.sm .hd { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1.6mm; }
+.sm .hd .i { font-family: "Jakarta"; font-weight: 800; color: var(--acc); font-size: 11pt; }
+.sm .hd .t { font-family: "Jakarta"; font-weight: 700; color: var(--navy); font-size: 9pt; line-height: 1.2; }
+.sm .meta { display: flex; gap: 1.4mm; flex-wrap: wrap; margin-bottom: 2mm; }
+.sm .img { height: 86mm; border: .3mm solid var(--line); background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sm .img img { max-height: 100%; max-width: 100%; }
+
+/* ---------- Photo helpers ---------- */
+.ph { overflow: hidden; background: var(--tint); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Ordered team list ---------- */
+.team { list-style: none; columns: 2; column-gap: 5mm; font-family: "Jakarta"; font-size: 7.8pt; line-height: 1.5; }
+.team li { padding: 1mm 0; border-bottom: .25mm solid var(--line); break-inside: avoid; }
+
+/* ---------- Draft check marker ---------- */
+.cek { background: #FFF1A8; box-shadow: 0 0 0 .6mm #FFF1A8; }
+
+/* ---------- Tambahan generator ---------- */
+.missing { border: .3mm dashed #C0392B; color: #C0392B; font-family: "Jakarta"; font-size: 8pt; padding: 8mm; text-align: center; background: #FFF5F5; }
+.redaksi { flex: 1; background: var(--tint); padding: 6mm 5mm; align-self: stretch; }
+.redaksi .lbl { font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.redaksi .nm { font-size: 8.2pt; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.sumhead { display: flex; align-items: baseline; gap: 2.5mm; margin-bottom: 2.2mm; }
+.crit { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.6mm; font-size: 7.6pt; }
+.crit > span:first-child { width: 4mm; height: 4mm; border-radius: .6mm; }
+.crit b { width: 18mm; }
+.ttm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.ttm h4 { margin-bottom: 2mm; }
+.ttm table { font-size: 6.6pt; }
+.ttm th { padding: 1.2mm 1mm; font-size: 5.6pt; letter-spacing: .03em; }
+.ttm td { padding: .85mm 1mm; }
+/* Pratinjau di layar: halaman bertumpuk di tengah */
+@media screen { body { padding: 1px 0; } }
