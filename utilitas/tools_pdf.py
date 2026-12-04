@@ -290,6 +290,28 @@ def pdf_ke_excel(files, opts, outdir):
 
 # --- PDF → PowerPoint ----------------------------------------------------------------------------------
 
+def _grup_bawaan(cmd):
+    """Jalankan cmd dengan grup utama bawaan pengguna bila proses ini memakai grup lain.
+
+    Worker Celery berjalan dengan Group=www-data (lihat datin-celery.service). Dalam keadaan itu impor PDF
+    LibreOffice 24.2 tidak menjalankan pembantunya (program/xpdfimport) dan berhenti dengan "source file
+    could not be loaded", padahal konversi Word/Excel tetap normal. Dengan grup bawaan pengguna (lewat `sg`)
+    impor berjalan normal. `exec` agar batas waktu _run mengenai LibreOffice sendiri, bukan pembungkusnya.
+    """
+    import grp
+    import os
+    import pwd
+    import shlex
+    try:
+        bawaan = pwd.getpwuid(os.getuid()).pw_gid
+        nama = grp.getgrgid(bawaan).gr_name
+    except KeyError:
+        return cmd
+    if os.getgid() == bawaan or not shutil.which("sg"):
+        return cmd
+    return ["sg", nama, "-c", "exec " + shlex.join(cmd)]
+
+
 def pdf_ke_ppt(files, opts, outdir):
     soffice = soffice_bin()
     if not soffice or not lo_tersedia("PowerPoint"):
@@ -302,8 +324,9 @@ def pdf_ke_ppt(files, opts, outdir):
     profil = outdir.parent / "lo-profil"
     work = outdir.parent / "lo-out"
     work.mkdir(exist_ok=True)
-    res = _run([soffice, f"-env:UserInstallation={profil.as_uri()}", "--headless", "--norestore", "--nologo",
-                "--infilter=impress_pdf_import", "--convert-to", "pptx", "--outdir", str(work), str(src)],
+    res = _run(_grup_bawaan([soffice, f"-env:UserInstallation={profil.as_uri()}", "--headless", "--norestore",
+                             "--nologo", "--infilter=impress_pdf_import", "--convert-to", "pptx",
+                             "--outdir", str(work), str(src)]),
                600, "Konversi PDF → PowerPoint gagal")
     hasil = work / f"{src.stem}.pptx"
     if not hasil.is_file():

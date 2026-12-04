@@ -326,6 +326,16 @@ class ToolsPdfTest(TempRootMixin, TestCase):
             self.assertEqual(d.page_count, 2)
             self.assertIn("pdfaid", d.get_xml_metadata())
 
+    def test_grup_bawaan_hanya_bila_grup_berbeda(self):
+        import os
+        cmd = ["soffice", "--headless", "a b.pdf"]
+        with mock.patch("pwd.getpwuid", return_value=mock.Mock(pw_gid=os.getgid())):
+            self.assertEqual(tools_pdf._grup_bawaan(cmd), cmd)
+        with mock.patch("pwd.getpwuid", return_value=mock.Mock(pw_gid=12345)), \
+                mock.patch("grp.getgrgid", return_value=mock.Mock(gr_name="sysop")), \
+                mock.patch("shutil.which", return_value="/usr/bin/sg"):
+            self.assertEqual(tools_pdf._grup_bawaan(cmd), ["sg", "sysop", "-c", "exec soffice --headless 'a b.pdf'"])
+
     @skipUnless(tools.lo_tersedia("PowerPoint"), "LibreOffice Impress tidak terpasang")
     def test_pdf_ke_ppt(self):
         out, _ = tools_pdf.pdf_ke_ppt([self.tulis("lap.pdf", pdf_bytes(2))], {}, self.outdir())
