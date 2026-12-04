@@ -77,39 +77,15 @@
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="pn-drop-menu pn-drop-menu--fly">
+          {% for nama, daftar in menu_utilitas %}
           <div class="pn-fly">
-            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> PDF</a>
+            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> {{ nama }}</a>
             <div class="pn-fly-menu">
-              <a href="{% url 'utilitas:alat' 'kompres-pdf' %}">Compress PDF</a>
-              <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}">Word to PDF</a>
-              <a href="{% url 'utilitas:alat' 'excel-ke-pdf' %}">Excel to PDF</a>
-              <a href="{% url 'utilitas:alat' 'ppt-ke-pdf' %}">PowerPoint to PDF</a>
-              <a href="{% url 'utilitas:alat' 'gabung-pdf' %}">Combine PDF</a>
-              <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}">JPG/PNG to PDF</a>
-              <a href="{% url 'utilitas:alat' 'pisah-pdf' %}">Split PDF</a>
-              <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
-              <a href="{% url 'utilitas:alat' 'pdf-ke-jpg' %}">PDF to JPG</a>
+              {% for a in daftar %}<a href="{{ a.url }}">{{ a.judul }}</a>
+              {% endfor %}
             </div>
           </div>
-          <div class="pn-fly">
-            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> Gambar</a>
-            <div class="pn-fly-menu">
-              <a href="{% url 'utilitas:alat' 'kompres-foto' %}">Kompres Foto</a>
-              <a href="{% url 'utilitas:alat' 'hapus-latar' %}">Hapus &amp; Ganti Latar</a>
-            </div>
-          </div>
-          <div class="pn-fly">
-            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> Kebumian</a>
-            <div class="pn-fly-menu">
-              <a href="{% url 'utilitas:cek_gempa' %}">Cek Risiko Gempa</a>
-            </div>
-          </div>
-          <div class="pn-fly">
-            <a class="pn-fly-trigger" href="{% url 'utilitas:index' %}"><span class="pn-fly-caret" aria-hidden="true">&#9666;</span> Astronomi</a>
-            <div class="pn-fly-menu">
-              <a href="{% url 'utilitas:kalender_bulan' %}">Kalender Bulan &amp; Gerhana</a>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </div>
       <div class="pn-drop">

@@ -14,7 +14,7 @@
     <div class="w">
       <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › {{ t.judul }}</nav>
       <h1>{% with a=t %}{% include 'utilitas/_ikon.html' %}{% endwith %} {{ t.judul }} <span class="ut-gratis">Gratis</span></h1>
-      <p>{{ t.desc }} Gratis, tanpa daftar, tanpa watermark.</p>
+      <p>{{ t.desc }} Gratis, tanpa daftar{% if t.slug != 'watermark-pdf' %}, tanpa watermark{% endif %}.</p>
     </div>
   </section>
   <div class="ut-wrap ut-narrow">
@@ -143,6 +143,114 @@
         <select name="blur" class="ut-in" style="max-width:220px;"><option value="ringan">Ringan</option><option value="sedang" selected>Sedang</option><option value="kuat">Kuat</option></select>
       </div>
       <p class="ut-note">Latar dikenali otomatis oleh model AI di server stasiun (±5–15 detik). Hasil terbaik untuk foto orang atau benda dengan batas yang jelas.</p>
+      {% elif t.slug == 'atur-pdf' %}
+      <fieldset class="ut-opsi">
+        <legend>Yang ingin dilakukan</legend>
+        <label class="ut-radio"><input type="radio" name="aksi" value="urut" checked> Susun ulang: PDF baru berisi halaman yang ditulis, sesuai urutannya</label>
+        <label class="ut-radio"><input type="radio" name="aksi" value="hapus"> Hapus halaman yang ditulis</label>
+        <input type="text" name="rentang" placeholder="contoh: 3, 1, 2, 5-8" class="ut-in" style="margin-top:6px;" required>
+        <p class="ut-note" style="margin-top:4px;">Untuk menyusun ulang, tulis semua halaman yang ingin disimpan dalam urutan baru; halaman yang tidak ditulis tidak ikut. Halaman boleh ditulis dua kali untuk menggandakannya.</p>
+      </fieldset>
+      {% elif t.slug == 'putar-pdf' %}
+      <fieldset class="ut-opsi">
+        <legend>Arah putaran</legend>
+        <div class="ut-pilih">
+          <label><input type="radio" name="sudut" value="90" checked> <b>↻ 90°</b><small>Searah jarum jam</small></label>
+          <label><input type="radio" name="sudut" value="180"> <b>180°</b><small>Halaman terbalik</small></label>
+          <label><input type="radio" name="sudut" value="270"> <b>↺ 90°</b><small>Berlawanan arah jarum jam</small></label>
+        </div>
+      </fieldset>
+      <fieldset class="ut-opsi">
+        <legend>Halaman</legend>
+        <label class="ut-radio"><input type="radio" name="mode" value="halaman" checked> Semua halaman</label>
+        <label class="ut-radio"><input type="radio" name="mode" value="rentang"> Halaman tertentu</label>
+        <div id="ut-rentang" style="display:none;margin:6px 0 0 24px;">
+          <input type="text" name="rentang" placeholder="contoh: 1, 3-5" class="ut-in">
+        </div>
+      </fieldset>
+      {% elif t.slug == 'potong-pdf' %}
+      <fieldset class="ut-opsi">
+        <legend>Cara memotong</legend>
+        <div class="ut-chips">
+          <label><input type="radio" name="potong" value="otomatis" checked> Otomatis (pangkas tepi kosong)</label>
+          <label><input type="radio" name="potong" value="5"> 5 mm</label>
+          <label><input type="radio" name="potong" value="10"> 10 mm</label>
+          <label><input type="radio" name="potong" value="15"> 15 mm</label>
+          <label><input type="radio" name="potong" value="20"> 20 mm</label>
+          <label><input type="radio" name="potong" value="30"> 30 mm</label>
+        </div>
+        <p class="ut-note" style="margin-top:6px;">Ukuran milimeter dipotong dari keempat sisi setiap halaman.</p>
+      </fieldset>
+      {% elif t.slug == 'ocr-pdf' %}
+      <label class="ut-opsi" style="display:block;"><span class="ut-lbl">Bahasa dokumen</span>
+        <select name="bahasa" class="ut-in" style="max-width:320px;">
+          <option value="ind+eng">Indonesia + Inggris</option>
+          <option value="ind">Indonesia</option>
+          <option value="eng">Inggris</option>
+        </select>
+      </label>
+      <p class="ut-note">Tampilan halaman tidak berubah; teks hasil pengenalan ditambahkan sebagai lapisan tak terlihat sehingga bisa dicari dan disalin. Maksimal 50 halaman; ±5 detik per halaman.</p>
+      {% elif t.slug == 'pdf-ke-excel' %}
+      <p class="ut-note">Paling baik untuk tabel bergaris dari PDF yang dibuat komputer. PDF hasil pindaian perlu diproses <a href="{% url 'utilitas:alat' 'ocr-pdf' %}">OCR PDF</a> dulu.</p>
+      {% elif t.slug == 'pdf-ke-ppt' %}
+      <p class="ut-note">Setiap halaman menjadi satu slide; teks dan gambar dipisahkan agar bisa diedit di PowerPoint. Tata letak rumit mungkin perlu dirapikan.</p>
+      {% elif t.slug == 'pdf-ke-pdfa' %}
+      <p class="ut-note">Huruf ditanam dan warna diubah ke profil sRGB sesuai PDF/A-2b. Untuk syarat unggah yang ketat, periksa hasilnya dengan validator milik instansi tujuan.</p>
+      {% elif t.slug == 'nomor-halaman' %}
+      <div class="ut-opsi ut-pilih" style="border:0;">
+        <label style="border:0;padding:0;"><span class="ut-lbl">Posisi</span>
+          <select name="posisi" class="ut-in">
+            <option value="bawah-tengah">Bawah tengah</option><option value="bawah-kanan">Bawah kanan</option>
+            <option value="bawah-kiri">Bawah kiri</option><option value="atas-tengah">Atas tengah</option>
+            <option value="atas-kanan">Atas kanan</option><option value="atas-kiri">Atas kiri</option>
+          </select></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Format</span>
+          <select name="format" class="ut-in"><option value="n">1</option><option value="n/t">1 / 10</option><option value="hal">Halaman 1 dari 10</option></select></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Mulai dari nomor</span>
+          <input type="number" name="mulai" value="1" min="0" max="99999" class="ut-in"></label>
+      </div>
+      <label class="ut-radio"><input type="checkbox" name="lewati" value="1"> Lewati halaman pertama (sampul tidak diberi nomor)</label>
+      {% elif t.slug == 'watermark-pdf' %}
+      <label class="ut-opsi" style="display:block;"><span class="ut-lbl">Teks watermark</span>
+        <input type="text" name="teks" maxlength="80" placeholder="misalnya RAHASIA, DRAF, SALINAN" class="ut-in" required></label>
+      <div class="ut-opsi ut-pilih" style="border:0;">
+        <label style="border:0;padding:0;"><span class="ut-lbl">Warna</span>
+          <select name="warna_wm" class="ut-in"><option value="abu">Abu-abu</option><option value="merah">Merah</option><option value="biru">Biru</option></select></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Ukuran</span>
+          <select name="ukuran_wm" class="ut-in"><option value="sedang">Sedang</option><option value="kecil">Kecil</option><option value="besar">Besar</option></select></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Transparansi</span>
+          <select name="pekat" class="ut-in"><option value="30">Sedang</option><option value="15">Samar</option><option value="50">Tebal</option></select></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Kemiringan</span>
+          <select name="tata" class="ut-in"><option value="diagonal">Diagonal</option><option value="datar">Mendatar</option></select></label>
+      </div>
+      {% elif t.slug == 'sensor-pdf' %}
+      <label class="ut-opsi" style="display:block;"><span class="ut-lbl">Kata atau frasa yang disensor</span>
+        <textarea name="kata" rows="3" maxlength="2000" class="ut-in" placeholder="satu per baris atau pisahkan dengan koma, misalnya: Budi Santoso, Jl. Mawar No. 5"></textarea></label>
+      <fieldset class="ut-opsi">
+        <legend>Sensor otomatis</legend>
+        <div class="ut-chips">
+          <label><input type="checkbox" name="pola_nik" value="1"> NIK (16 digit)</label>
+          <label><input type="checkbox" name="pola_nip" value="1"> NIP (18 digit)</label>
+          <label><input type="checkbox" name="pola_email" value="1"> Alamat email</label>
+          <label><input type="checkbox" name="pola_hp" value="1"> Nomor HP</label>
+        </div>
+      </fieldset>
+      <p class="ut-note">Bagian yang cocok dihitamkan dan teks di bawahnya dihapus permanen dari berkas (tidak bisa disalin kembali). Pencarian tidak membedakan huruf besar dan kecil. Periksa hasilnya sebelum dibagikan.</p>
+      {% elif t.slug == 'bandingkan-pdf' %}
+      <p class="ut-note">Pilih dua PDF: berkas pertama versi lama, berkas kedua versi baru. Hasilnya PDF berdampingan; kata yang hilang ditandai merah dan kata baru ditandai hijau.</p>
+      {% elif t.slug == 'kunci-pdf' %}
+      <div class="ut-opsi ut-pilih" style="border:0;">
+        <label style="border:0;padding:0;"><span class="ut-lbl">Kata sandi</span>
+          <input type="password" name="sandi" id="ut-sandi" minlength="4" maxlength="128" autocomplete="new-password" class="ut-in" required></label>
+        <label style="border:0;padding:0;"><span class="ut-lbl">Ulangi kata sandi</span>
+          <input type="password" id="ut-sandi2" maxlength="128" autocomplete="new-password" class="ut-in" required></label>
+      </div>
+      <label class="ut-radio"><input type="checkbox" name="batasi" value="1"> Cegah teks disalin dan dokumen diedit (mencetak tetap boleh)</label>
+      <p class="ut-note">Simpan kata sandi Anda baik-baik: tanpa kata sandi, PDF tidak bisa dibuka, termasuk oleh kami. Kata sandi tidak disimpan di server.</p>
+      {% elif t.slug == 'buka-kunci-pdf' %}
+      <label class="ut-opsi" style="display:block;"><span class="ut-lbl">Kata sandi PDF</span>
+        <input type="password" name="sandi" maxlength="128" autocomplete="off" class="ut-in" style="max-width:320px;"></label>
+      <p class="ut-note">Kosongkan bila PDF bisa dibuka tetapi tidak bisa dicetak atau disalin. Kata sandi harus Anda ketahui (tidak dibobol) dan tidak disimpan di server. Gunakan hanya untuk dokumen milik Anda.</p>
       {% elif t.slug == 'pdf-ke-word' %}
       <p class="ut-note">Paling baik untuk PDF yang dibuat dari dokumen (bukan hasil pindaian). Maksimal 150 halaman; proses bisa 1–3 menit.</p>
       {% endif %}
@@ -160,8 +268,8 @@
       <h2>Cara menggunakan {{ t.judul }}</h2>
       <ol class="ut-langkah">
         <li>Pilih atau seret {% if t.multi %}berkas{% else %}berkas{% endif %} {{ t.terima.label }} ke kotak unggah.</li>
-        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.slug == 'kompres-pdf' or t.slug == 'pisah-pdf' or t.slug == 'pdf-ke-jpg' or t.slug == 'excel-ke-pdf' or t.slug == 'hapus-latar' %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
-        <li>Tunggu sebentar, lalu unduh hasilnya. Gratis, tanpa watermark.</li>
+        <li>{% if t.multi %}Atur urutan dan opsi{% elif t.opsi %}Pilih opsi yang diinginkan{% else %}Periksa berkas yang dipilih{% endif %}, lalu klik tombol <b>{{ t.judul }}</b>.</li>
+        <li>Tunggu sebentar, lalu unduh hasilnya. Gratis{% if t.slug != 'watermark-pdf' %}, tanpa watermark{% endif %}.</li>
       </ol>
     </section>
 
@@ -260,6 +368,9 @@
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     if (!files.length) return;
+    const s1 = document.getElementById('ut-sandi'), s2 = document.getElementById('ut-sandi2');
+    if (s1 && s2 && s1.value !== s2.value) { salah('Kedua kata sandi tidak sama.'); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
     const fd = new FormData(form);
     fd.delete('berkas');
     files.forEach(f => fd.append('berkas', f, f.name));

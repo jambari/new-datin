@@ -12,7 +12,7 @@ from pathlib import Path
 from django.conf import settings
 from django.utils.text import get_valid_filename
 
-from . import tools
+from . import tools, tools_pdf
 
 SIMPAN_MENIT = 60
 MAX_BERKAS_MB = 50
@@ -21,7 +21,9 @@ MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
 BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 
 PDF = {"ext": (".pdf",), "label": "PDF"}
-GRUP = {"pdf": "PDF", "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi"}
+GRUP = {"atur": "Atur PDF", "optimalkan": "Optimalkan PDF", "ke_pdf": "Konversi ke PDF",
+        "dari_pdf": "Konversi dari PDF", "edit": "Edit PDF", "keamanan": "Keamanan PDF",
+        "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi"}
 
 # Utilitas interaktif (bukan unggah berkas): punya view sendiri, tampil di indeks/menu/sitemap bersama TOOLS.
 INTERAKTIF = {
@@ -46,7 +48,9 @@ INTERAKTIF = {
                     "potensi gempa di lokasi saya, zona megathrust",
     },
 }
-TEKS_BEBAS = {"rentang": 200, "target_lain": 6, "warna": 7}     # opsi isian bebas (dipotong panjangnya)
+TEKS_BEBAS = {"rentang": 200, "target_lain": 6, "warna": 7,    # opsi isian bebas (dipotong panjangnya)
+              "sandi": 128, "teks": 80, "kata": 2000, "mulai": 6}
+RAHASIA = ("sandi",)            # dihapus dari status.json begitu pekerjaan mulai diproses
 TOOLS = {
     "kompres-pdf": {
         "seo_judul": "Compress PDF Gratis – Kompres & Perkecil Ukuran PDF Online",
@@ -54,7 +58,7 @@ TOOLS = {
         "seo_kata": "compress pdf, kompres pdf, perkecil ukuran pdf, kecilkan pdf, compress pdf gratis, kompres pdf online",
         "judul": "Compress PDF", "ikon": "kompres", "warna": "#dc2626", "fungsi": tools.kompres,
         "desc": "Perkecil ukuran berkas PDF dengan tetap menjaga keterbacaan.",
-        "terima": PDF, "multi": False, "grup": "pdf",
+        "terima": PDF, "multi": False, "grup": "optimalkan", "opsi": True,
     },
     "word-ke-pdf": {
         "seo_judul": "Word to PDF Gratis – Ubah DOCX ke PDF Online",
@@ -63,7 +67,7 @@ TOOLS = {
         "judul": "Word to PDF", "ikon": "word", "warna": "#1d4ed8", "fungsi": tools.word_ke_pdf,
         "desc": "Ubah dokumen Word (.docx, .doc), .odt, atau .rtf menjadi PDF.",
         "terima": {"ext": (".docx", ".doc", ".odt", ".rtf"), "label": "DOCX, DOC, ODT, RTF"}, "multi": False,
-        "butuh": "Word", "grup": "pdf",
+        "butuh": "Word", "grup": "ke_pdf",
     },
     "excel-ke-pdf": {
         "seo_judul": "Excel to PDF Gratis – Ubah XLSX ke PDF Online",
@@ -72,7 +76,7 @@ TOOLS = {
         "judul": "Excel to PDF", "ikon": "excel", "warna": "#15803d", "fungsi": tools.excel_ke_pdf,
         "desc": "Ubah lembar kerja Excel (.xlsx, .xls) atau .ods menjadi PDF.",
         "terima": {"ext": (".xlsx", ".xls", ".ods"), "label": "XLSX, XLS, ODS"}, "multi": False,
-        "butuh": "Excel", "grup": "pdf",
+        "butuh": "Excel", "grup": "ke_pdf", "opsi": True,
     },
     "ppt-ke-pdf": {
         "seo_judul": "PowerPoint to PDF Gratis – Ubah PPTX ke PDF Online",
@@ -81,7 +85,7 @@ TOOLS = {
         "judul": "PowerPoint to PDF", "ikon": "ppt", "warna": "#c2410c", "fungsi": tools.ppt_ke_pdf,
         "desc": "Ubah presentasi PowerPoint (.pptx, .ppt) atau .odp menjadi PDF, satu slide per halaman.",
         "terima": {"ext": (".pptx", ".ppt", ".odp"), "label": "PPTX, PPT, ODP"}, "multi": False,
-        "butuh": "PowerPoint", "grup": "pdf",
+        "butuh": "PowerPoint", "grup": "ke_pdf",
     },
     "gabung-pdf": {
         "seo_judul": "Combine PDF Gratis – Gabungkan Beberapa PDF Jadi Satu",
@@ -89,7 +93,7 @@ TOOLS = {
         "seo_kata": "combine pdf, gabung pdf, merge pdf, menggabungkan pdf, satukan pdf gratis",
         "judul": "Combine PDF", "ikon": "gabung", "warna": "#7c3aed", "fungsi": tools.gabung,
         "desc": "Gabungkan beberapa PDF menjadi satu berkas dengan urutan yang Anda tentukan.",
-        "terima": PDF, "multi": True, "min": 2, "max": 30, "grup": "pdf",
+        "terima": PDF, "multi": True, "min": 2, "max": 30, "grup": "atur",
     },
     "gambar-ke-pdf": {
         "seo_judul": "JPG/PNG to PDF Gratis – Ubah Foto & Gambar ke PDF",
@@ -97,7 +101,7 @@ TOOLS = {
         "seo_kata": "jpg to pdf, png to pdf, foto ke pdf, gambar ke pdf, ubah jpg ke pdf gratis",
         "judul": "JPG/PNG to PDF", "ikon": "gambar", "warna": "#d97706", "fungsi": tools.gambar_ke_pdf,
         "desc": "Ubah foto atau hasil pindaian JPG/PNG menjadi satu PDF, satu gambar per halaman.",
-        "terima": {"ext": (".jpg", ".jpeg", ".png"), "label": "JPG, PNG"}, "multi": True, "min": 1, "max": 60, "grup": "pdf",
+        "terima": {"ext": (".jpg", ".jpeg", ".png"), "label": "JPG, PNG"}, "multi": True, "min": 1, "max": 60, "grup": "ke_pdf", "opsi": True,
     },
     "pisah-pdf": {
         "seo_judul": "Split PDF Gratis – Pisahkan Halaman PDF Online",
@@ -105,7 +109,7 @@ TOOLS = {
         "seo_kata": "split pdf, pisah pdf, memisahkan halaman pdf, ambil halaman pdf, potong pdf gratis",
         "judul": "Split PDF", "ikon": "pisah", "warna": "#059669", "fungsi": tools.pisah,
         "desc": "Pisahkan setiap halaman, atau ambil rentang halaman tertentu dari PDF.",
-        "terima": PDF, "multi": False, "grup": "pdf",
+        "terima": PDF, "multi": False, "grup": "atur", "opsi": True,
     },
     "pdf-ke-jpg": {
         "seo_judul": "PDF to JPG Gratis – Ubah Halaman PDF Menjadi Gambar JPG",
@@ -113,7 +117,7 @@ TOOLS = {
         "seo_kata": "pdf to jpg, pdf ke jpg, ubah pdf ke gambar, convert pdf to jpg gratis, pdf ke foto",
         "judul": "PDF to JPG", "ikon": "pdfjpg", "warna": "#0891b2", "fungsi": tools.pdf_ke_jpg,
         "desc": "Ubah halaman PDF menjadi gambar JPG untuk dibagikan atau disisipkan ke dokumen lain.",
-        "terima": PDF, "multi": False, "grup": "pdf",
+        "terima": PDF, "multi": False, "grup": "dari_pdf", "opsi": True,
     },
     "pdf-ke-word": {
         "seo_judul": "PDF to Word Gratis – Ubah PDF ke DOCX yang Bisa Diedit",
@@ -121,7 +125,7 @@ TOOLS = {
         "seo_kata": "pdf to word, pdf ke word, convert pdf to docx, ubah pdf ke word gratis, pdf ke docx",
         "judul": "PDF to Word", "ikon": "pdfword", "warna": "#2563eb", "fungsi": tools.pdf_ke_word,
         "desc": "Ubah PDF menjadi dokumen Word (.docx) yang bisa diedit.",
-        "terima": PDF, "multi": False, "grup": "pdf",
+        "terima": PDF, "multi": False, "grup": "dari_pdf",
     },
     "kompres-foto": {
         "seo_judul": "Kompres Foto Gratis – Perkecil JPG/PNG ke 100 KB, 200 KB, 500 KB",
@@ -140,7 +144,122 @@ TOOLS = {
         "desc": "Hapus latar foto otomatis, lalu ganti dengan warna pas foto, gambar lain, latar buram, atau transparan.",
         "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}, "multi": False,
         "ekstra": {"latar": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}},
-        "butuh": "model_latar", "grup": "gambar",
+        "butuh": "model_latar", "grup": "gambar", "opsi": True,
+    },
+    # --- Alat PDF tambahan (utilitas/tools_pdf.py) ---------------------------------------------------
+    "atur-pdf": {
+        "seo_judul": "Organize PDF Gratis – Urutkan Ulang & Hapus Halaman PDF Online",
+        "seo_desc": "Susun ulang urutan halaman PDF atau hapus halaman yang tidak diperlukan secara gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "organize pdf, atur halaman pdf, urutkan halaman pdf, hapus halaman pdf, susun ulang pdf",
+        "judul": "Organize PDF", "ikon": "atur", "warna": "#9333ea", "fungsi": tools_pdf.atur,
+        "desc": "Urutkan ulang halaman PDF atau hapus halaman yang tidak diperlukan.",
+        "terima": PDF, "multi": False, "grup": "atur", "opsi": True,
+    },
+    "putar-pdf": {
+        "seo_judul": "Rotate PDF Gratis – Putar Halaman PDF Online",
+        "seo_desc": "Putar semua atau sebagian halaman PDF 90° atau 180° secara gratis, misalnya hasil pindaian yang terbalik. Tanpa daftar dan tanpa watermark.",
+        "seo_kata": "rotate pdf, putar pdf, memutar halaman pdf, pdf terbalik, rotate pdf gratis",
+        "judul": "Rotate PDF", "ikon": "putar", "warna": "#0d9488", "fungsi": tools_pdf.putar,
+        "desc": "Putar semua halaman atau halaman tertentu 90° atau 180°.",
+        "terima": PDF, "multi": False, "grup": "atur", "opsi": True,
+    },
+    "potong-pdf": {
+        "seo_judul": "Crop PDF Gratis – Potong Tepi & Margin PDF Online",
+        "seo_desc": "Potong tepi kosong halaman PDF secara otomatis atau sejumlah milimeter tiap sisi. Gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "crop pdf, potong pdf, potong margin pdf, hapus tepi putih pdf, crop pdf gratis",
+        "judul": "Crop PDF", "ikon": "potong", "warna": "#4f46e5", "fungsi": tools_pdf.potong,
+        "desc": "Pangkas tepi kosong halaman otomatis, atau potong margin sekian milimeter.",
+        "terima": PDF, "multi": False, "grup": "atur", "opsi": True,
+    },
+    "perbaiki-pdf": {
+        "seo_judul": "Repair PDF Gratis – Perbaiki PDF Rusak yang Tidak Bisa Dibuka",
+        "seo_desc": "Perbaiki berkas PDF yang rusak, terpotong saat diunduh, atau gagal dibuka. Struktur PDF dibangun ulang secara gratis tanpa daftar.",
+        "seo_kata": "repair pdf, perbaiki pdf, pdf rusak, pdf tidak bisa dibuka, memperbaiki file pdf",
+        "judul": "Repair PDF", "ikon": "perbaiki", "warna": "#ea580c", "fungsi": tools_pdf.perbaiki,
+        "desc": "Perbaiki PDF rusak atau yang gagal dibuka dengan membangun ulang strukturnya.",
+        "terima": PDF, "multi": False, "grup": "optimalkan",
+    },
+    "ocr-pdf": {
+        "seo_judul": "OCR PDF Gratis – Ubah PDF Hasil Scan Jadi Teks yang Bisa Dicari",
+        "seo_desc": "Kenali teks pada PDF hasil pindaian (scan) dalam bahasa Indonesia dan Inggris, sehingga bisa dicari, dipilih, dan disalin. Gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "ocr pdf, pdf scan ke teks, ocr bahasa indonesia, pdf bisa dicari, searchable pdf gratis",
+        "judul": "OCR PDF", "ikon": "ocr", "warna": "#0f766e", "fungsi": tools_pdf.ocr,
+        "desc": "Kenali teks di PDF hasil pindaian agar bisa dicari, dipilih, dan disalin.",
+        "terima": PDF, "multi": False, "grup": "optimalkan", "opsi": True, "butuh": "ocr",
+    },
+    "pdf-ke-excel": {
+        "seo_judul": "PDF to Excel Gratis – Ubah Tabel PDF ke XLSX Online",
+        "seo_desc": "Ambil tabel dari PDF menjadi lembar kerja Excel (XLSX) yang bisa diolah, satu sheet per tabel. Gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "pdf to excel, pdf ke excel, convert pdf to xlsx, tabel pdf ke excel, ubah pdf ke excel gratis",
+        "judul": "PDF to Excel", "ikon": "pdfexcel", "warna": "#16a34a", "fungsi": tools_pdf.pdf_ke_excel,
+        "desc": "Ambil tabel dari PDF menjadi lembar kerja Excel (.xlsx), satu sheet per tabel.",
+        "terima": PDF, "multi": False, "grup": "dari_pdf",
+    },
+    "pdf-ke-ppt": {
+        "seo_judul": "PDF to PowerPoint Gratis – Ubah PDF ke PPTX Online",
+        "seo_desc": "Ubah PDF menjadi presentasi PowerPoint (PPTX), satu halaman per slide dengan teks yang bisa diedit. Gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "pdf to ppt, pdf ke powerpoint, convert pdf to pptx, ubah pdf ke ppt gratis",
+        "judul": "PDF to PowerPoint", "ikon": "pdfppt", "warna": "#dc4c1e", "fungsi": tools_pdf.pdf_ke_ppt,
+        "desc": "Ubah PDF menjadi presentasi PowerPoint (.pptx), satu halaman per slide.",
+        "terima": PDF, "multi": False, "grup": "dari_pdf", "butuh": "PowerPoint",
+    },
+    "pdf-ke-pdfa": {
+        "seo_judul": "PDF to PDF/A Gratis – Ubah PDF ke Format Arsip PDF/A",
+        "seo_desc": "Ubah PDF menjadi PDF/A-2b, format arsip jangka panjang yang sering disyaratkan untuk unggah dokumen resmi dan e-arsip. Gratis, tanpa daftar.",
+        "seo_kata": "pdf to pdf/a, pdf ke pdfa, convert pdf a, pdf arsip, pdf/a-2b gratis",
+        "judul": "PDF to PDF/A", "ikon": "pdfa", "warna": "#475569", "fungsi": tools_pdf.pdf_ke_pdfa,
+        "desc": "Ubah PDF ke PDF/A-2b, format arsip jangka panjang untuk dokumen resmi.",
+        "terima": PDF, "multi": False, "grup": "dari_pdf", "butuh": "pdfa",
+    },
+    "nomor-halaman": {
+        "seo_judul": "Add Page Numbers Gratis – Tambah Nomor Halaman ke PDF",
+        "seo_desc": "Tambahkan nomor halaman ke PDF secara gratis: pilih posisi, format (1, 1 / 10, Halaman 1 dari 10), nomor awal, dan lewati sampul. Tanpa daftar dan tanpa watermark.",
+        "seo_kata": "page numbers pdf, nomor halaman pdf, tambah nomor halaman pdf, beri nomor pdf gratis",
+        "judul": "Page Numbers", "ikon": "nomor", "warna": "#2563eb", "fungsi": tools_pdf.nomor_halaman,
+        "desc": "Tambahkan nomor halaman: atur posisi, format, nomor awal, dan lewati sampul.",
+        "terima": PDF, "multi": False, "grup": "edit", "opsi": True,
+    },
+    "watermark-pdf": {
+        "seo_judul": "Watermark PDF Gratis – Tambah Tulisan Watermark ke PDF",
+        "seo_desc": "Tambahkan watermark teks seperti RAHASIA, DRAF, atau SALINAN ke setiap halaman PDF. Atur warna, ukuran, transparansi, dan kemiringan. Gratis, tanpa daftar.",
+        "seo_kata": "watermark pdf, tambah watermark pdf, tulisan rahasia pdf, cap draf pdf, watermark pdf gratis",
+        "judul": "Watermark PDF", "ikon": "watermark", "warna": "#be185d", "fungsi": tools_pdf.watermark,
+        "desc": "Tambahkan tulisan watermark seperti RAHASIA, DRAF, atau SALINAN ke setiap halaman.",
+        "terima": PDF, "multi": False, "grup": "edit", "opsi": True,
+        "wajib": {"teks": (1, "Isi teks watermark.")},
+    },
+    "sensor-pdf": {
+        "seo_judul": "Redact PDF Gratis – Sensor & Hitamkan Data Pribadi di PDF",
+        "seo_desc": "Sensor teks rahasia di PDF secara permanen: kata tertentu, NIK, NIP, email, dan nomor HP dihitamkan dan teksnya dihapus dari berkas. Gratis, tanpa daftar.",
+        "seo_kata": "redact pdf, sensor pdf, hitamkan teks pdf, sembunyikan nik di pdf, hapus data pribadi pdf",
+        "judul": "Redact PDF", "ikon": "sensor", "warna": "#9f1239", "fungsi": tools_pdf.sensor,
+        "desc": "Hitamkan kata, NIK, NIP, email, atau nomor HP secara permanen sebelum PDF dibagikan.",
+        "terima": PDF, "multi": False, "grup": "edit", "opsi": True,
+    },
+    "bandingkan-pdf": {
+        "seo_judul": "Compare PDF Gratis – Bandingkan Dua PDF & Temukan Perbedaannya",
+        "seo_desc": "Bandingkan dua versi dokumen PDF berdampingan; kata yang dihapus ditandai merah dan yang ditambahkan ditandai hijau. Gratis, tanpa daftar dan tanpa watermark.",
+        "seo_kata": "compare pdf, bandingkan pdf, perbedaan dua pdf, cek perubahan dokumen pdf, diff pdf gratis",
+        "judul": "Compare PDF", "ikon": "banding", "warna": "#0369a1", "fungsi": tools_pdf.bandingkan,
+        "desc": "Bandingkan dua versi PDF berdampingan dan lihat kata yang berubah.",
+        "terima": PDF, "multi": True, "min": 2, "max": 2, "grup": "edit",
+    },
+    "kunci-pdf": {
+        "seo_judul": "Protect PDF Gratis – Kunci PDF dengan Kata Sandi (AES-256)",
+        "seo_desc": "Kunci PDF dengan kata sandi berenkripsi AES-256, dan bila perlu cegah teksnya disalin atau diedit. Gratis, tanpa daftar; kata sandi tidak disimpan.",
+        "seo_kata": "protect pdf, kunci pdf, password pdf, beri kata sandi pdf, enkripsi pdf gratis",
+        "judul": "Protect PDF", "ikon": "kunci", "warna": "#b45309", "fungsi": tools_pdf.kunci,
+        "desc": "Kunci PDF dengan kata sandi (enkripsi AES-256) agar hanya penerima yang bisa membukanya.",
+        "terima": PDF, "multi": False, "grup": "keamanan", "opsi": True,
+        "wajib": {"sandi": (4, "Kata sandi minimal 4 karakter.")},
+    },
+    "buka-kunci-pdf": {
+        "seo_judul": "Unlock PDF Gratis – Hapus Kata Sandi & Pembatasan PDF",
+        "seo_desc": "Hapus kata sandi dari PDF milik Anda (kata sandinya harus Anda ketahui) atau buka pembatasan cetak dan salin. Gratis, tanpa daftar; kata sandi tidak disimpan.",
+        "seo_kata": "unlock pdf, buka kunci pdf, hapus password pdf, pdf tidak bisa dicetak, hilangkan sandi pdf",
+        "judul": "Unlock PDF", "ikon": "bukakunci", "warna": "#65a30d", "fungsi": tools_pdf.buka_kunci,
+        "desc": "Hapus kata sandi (yang Anda ketahui) dan pembatasan cetak/salin dari PDF.",
+        "terima": PDF, "multi": False, "grup": "keamanan", "opsi": True,
     },
 }
 
@@ -158,6 +277,19 @@ OPSI = {
     "ukuran": ("a4", "asli"),
     "orientasi": ("auto", "potret", "lanskap"),
     "margin": ("tanpa", "kecil", "besar"),
+    "sudut": ("90", "180", "270"),
+    "aksi": ("urut", "hapus"),
+    "potong": ("otomatis", "5", "10", "15", "20", "30"),
+    "bahasa": ("ind+eng", "ind", "eng"),
+    "posisi": ("bawah-tengah", "bawah-kanan", "bawah-kiri", "atas-tengah", "atas-kanan", "atas-kiri"),
+    "format": ("n", "n/t", "hal"),
+    "lewati": ("0", "1"),
+    "ukuran_wm": ("kecil", "sedang", "besar"),
+    "warna_wm": ("abu", "merah", "biru"),
+    "pekat": ("15", "30", "50"),
+    "tata": ("diagonal", "datar"),
+    "pola_nik": ("1",), "pola_nip": ("1",), "pola_email": ("1",), "pola_hp": ("1",),
+    "batasi": ("0", "1"),
 }
 
 
@@ -166,6 +298,10 @@ def tersedia(tool):
     if butuh == "model_latar":
         from . import latar
         return latar.tersedia()
+    if butuh == "ocr":
+        return tools_pdf.ocr_tersedia()
+    if butuh == "pdfa":
+        return tools_pdf.pdfa_tersedia()
     return not butuh or tools.lo_tersedia(butuh)
 
 
@@ -339,7 +475,9 @@ def run(job_id):
     st = status(job_id)
     if not d or not st or st.get("state") != "antre":
         return None
-    set_status(job_id, state="proses", mulai=time.time())
+    # Kata sandi hanya disimpan sampai pekerjaan diambil worker; berkas status tidak lagi memuatnya.
+    set_status(job_id, state="proses", mulai=time.time(),
+               opts={k: v for k, v in st.get("opts", {}).items() if k not in RAHASIA})
     try:
         masuk = []
         rapi = d / "rapi"

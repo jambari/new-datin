@@ -12,7 +12,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
-from . import jobs, tools
+from . import jobs, tools, tools_pdf
 
 
 def pdf_bytes(pages=3, teks="Halaman"):
@@ -194,6 +194,145 @@ class ToolsTest(TempRootMixin, TestCase):
             self.assertIn("Uji Word", d[0].get_text())
 
 
+def pdf_tabel_bytes():
+    doc = fitz.open()
+    page = doc.new_page()
+    for i in range(4):
+        for j in range(3):
+            r = fitz.Rect(72 + j * 100, 100 + i * 20, 172 + j * 100, 120 + i * 20)
+            page.draw_rect(r)
+            page.insert_text((r.x0 + 4, r.y1 - 5), ["Nama", "007", "12.5"][j] if i else f"Kol{j}", fontsize=9)
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+class ToolsPdfTest(TempRootMixin, TestCase):
+    """Alat PDF tambahan (utilitas/tools_pdf.py)."""
+
+    def teks(self, path):
+        with fitz.open(path) as d:
+            return [p.get_text().strip() for p in d]
+
+    def test_atur_urut_dan_hapus(self):
+        src = self.tulis("lap.pdf", pdf_bytes(4))
+        out, _ = tools_pdf.atur([src], {"aksi": "urut", "rentang": "3,1,1"}, self.outdir())
+        self.assertEqual(self.teks(out), ["Halaman 3", "Halaman 1", "Halaman 1"])
+        out, _ = tools_pdf.atur([src], {"aksi": "hapus", "rentang": "2-3"}, self.outdir())
+        self.assertEqual(self.teks(out), ["Halaman 1", "Halaman 4"])
+        with self.assertRaisesRegex(tools.GagalKonversi, "minimal satu"):
+            tools_pdf.atur([src], {"aksi": "hapus", "rentang": "1-4"}, self.outdir())
+
+    def test_putar_halaman_tertentu(self):
+        src = self.tulis("lap.pdf", pdf_bytes(3))
+        out, _ = tools_pdf.putar([src], {"sudut": "90", "mode": "rentang", "rentang": "2"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertEqual([p.rotation for p in d], [0, 90, 0])
+
+    def test_potong_otomatis_dan_mm(self):
+        src = self.tulis("lap.pdf", pdf_bytes(1))
+        out, _ = tools_pdf.potong([src], {"potong": "otomatis"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertLess(d[0].rect.width, 300)
+            self.assertIn("Halaman 1", d[0].get_text())
+        out, _ = tools_pdf.potong([src], {"potong": "10"}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertAlmostEqual(d[0].rect.width, 595 - 2 * 10 * 72 / 25.4, delta=1)
+
+    def test_perbaiki_pdf_terpotong(self):
+        data = pdf_bytes(2)
+        src = self.tulis("rusak.pdf", data[: data.rfind(b"xref")])          # xref & trailer hilang
+        out, info = tools_pdf.perbaiki([src], {}, self.outdir())
+        self.assertIn("dibangun ulang", info)
+        self.assertEqual(self.teks(out), ["Halaman 1", "Halaman 2"])
+
+    @skipUnless(tools_pdf.ocr_tersedia(), "Tesseract tidak terpasang")
+    def test_ocr_pdf_pindaian(self):
+        asli = fitz.open()
+        asli.new_page().insert_text((72, 120), "Stasiun Geofisika Jayapura", fontsize=24)
+        pix = asli[0].get_pixmap(dpi=150)
+        scan = fitz.open()
+        halaman = scan.new_page()
+        halaman.insert_image(halaman.rect, pixmap=pix)
+        src = self.tulis("scan.pdf", scan.tobytes())
+        self.assertEqual(self.teks(src), [""])
+        out, _ = tools_pdf.ocr([src], {"bahasa": "ind+eng"}, self.outdir())
+        self.assertIn("Geofisika", self.teks(out)[0])
+        with self.assertRaisesRegex(tools.GagalKonversi, "sudah berisi teks"):
+            tools_pdf.ocr([out], {}, self.outdir())
+
+    def test_pdf_ke_excel(self):
+        from openpyxl import load_workbook
+        src = self.tulis("tabel.pdf", pdf_tabel_bytes())
+        out, _ = tools_pdf.pdf_ke_excel([src], {}, self.outdir())
+        ws = load_workbook(out).active
+        self.assertEqual([c.value for c in ws[1]], ["Kol0", "Kol1", "Kol2"])
+        self.assertEqual([c.value for c in ws[2]], ["Nama", "007", 12.5])     # 007 tetap teks
+        with self.assertRaisesRegex(tools.GagalKonversi, "Tidak ditemukan tabel"):
+            tools_pdf.pdf_ke_excel([self.tulis("polos.pdf", pdf_bytes(1))], {}, self.outdir())
+
+    def test_nomor_halaman_lewati_sampul(self):
+        src = self.tulis("lap.pdf", pdf_bytes(3))
+        out, _ = tools_pdf.nomor_halaman([src], {"format": "hal", "lewati": "1", "mulai": "1"}, self.outdir())
+        t = self.teks(out)
+        self.assertNotIn("dari", t[0])
+        self.assertIn("Halaman 1 dari 2", t[1])
+        self.assertIn("Halaman 2 dari 2", t[2])
+
+    def test_watermark_semua_halaman(self):
+        src = self.tulis("lap.pdf", pdf_bytes(2))
+        out, _ = tools_pdf.watermark([src], {"teks": "RAHASIA", "warna_wm": "merah"}, self.outdir())
+        self.assertTrue(all("RAHASIA" in t for t in self.teks(out)))
+
+    def test_sensor_menghapus_teks(self):
+        doc = fitz.open()
+        doc.new_page().insert_text((72, 72), "Nama Budi Santoso NIK 9171012345678901 email budi@contoh.id")
+        src = self.tulis("data.pdf", doc.tobytes())
+        out, _ = tools_pdf.sensor([src], {"kata": "budi santoso", "pola_nik": "1", "pola_email": "1"},
+                                  self.outdir())
+        t = self.teks(out)[0]
+        for rahasia in ("Budi", "9171012345678901", "contoh.id"):
+            self.assertNotIn(rahasia, t)
+        self.assertIn("NIK", t)
+        with self.assertRaisesRegex(tools.GagalKonversi, "Tidak ditemukan"):
+            tools_pdf.sensor([src], {"kata": "tidak ada"}, self.outdir())
+
+    def test_bandingkan(self):
+        a = self.tulis("lama.pdf", pdf_bytes(1, "Rapat hari Senin"))
+        b = self.tulis("baru.pdf", pdf_bytes(1, "Rapat hari Selasa"))
+        out, info = tools_pdf.bandingkan([a, b], {}, self.outdir())
+        self.assertIn("1 perbedaan", info)
+        with fitz.open(out) as d:
+            self.assertGreater(d[0].rect.width, 2 * 595)
+            self.assertIn("Selasa", d[0].get_text())
+
+    def test_kunci_dan_buka_kunci(self):
+        src = self.tulis("lap.pdf", pdf_bytes(1))
+        terkunci, _ = tools_pdf.kunci([src], {"sandi": "rahasia1", "batasi": "1"}, self.outdir())
+        with fitz.open(terkunci) as d:
+            self.assertTrue(d.needs_pass)
+            self.assertTrue(d.authenticate("rahasia1"))
+        with self.assertRaisesRegex(tools.GagalKonversi, "salah"):
+            tools_pdf.buka_kunci([terkunci], {"sandi": "keliru"}, self.outdir())
+        terbuka, _ = tools_pdf.buka_kunci([terkunci], {"sandi": "rahasia1"}, self.outdir())
+        with fitz.open(terbuka) as d:
+            self.assertFalse(d.is_encrypted)
+            self.assertIn("Halaman 1", d[0].get_text())
+
+    @skipUnless(tools_pdf.pdfa_tersedia(), "Ghostscript/ICC tidak tersedia")
+    def test_pdfa(self):
+        out, _ = tools_pdf.pdf_ke_pdfa([self.tulis("lap.pdf", pdf_bytes(2))], {}, self.outdir())
+        with fitz.open(out) as d:
+            self.assertEqual(d.page_count, 2)
+            self.assertIn("pdfaid", d.get_xml_metadata())
+
+    @skipUnless(tools.lo_tersedia("PowerPoint"), "LibreOffice Impress tidak terpasang")
+    def test_pdf_ke_ppt(self):
+        out, _ = tools_pdf.pdf_ke_ppt([self.tulis("lap.pdf", pdf_bytes(2))], {}, self.outdir())
+        with zipfile.ZipFile(out) as z:
+            self.assertEqual(len([n for n in z.namelist() if n.startswith("ppt/slides/slide")]), 2)
+
+
 @override_settings(CELERY_TASK_ALWAYS_EAGER=True)
 class ViewTest(TempRootMixin, TestCase):
     def kirim(self, slug, files, **data):
@@ -231,6 +370,23 @@ class ViewTest(TempRootMixin, TestCase):
         self.assertEqual(Client().get(reverse("utilitas:unduh", args=[job_id])).status_code, 404)
         self.client.post(reverse("utilitas:hapus", args=[job_id]))
         self.assertFalse((Path(self.tmp) / "utilitas" / job_id).exists())
+
+    def test_kata_sandi_wajib_dan_tidak_tersimpan(self):
+        r = self.kirim("kunci-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))], sandi="ab")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("minimal 4", r.json()["error"])
+        r = self.kirim("kunci-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))], sandi="rahasia-sekali")
+        self.assertEqual(r.status_code, 200, r.content)
+        job_id = r.json()["url"].rstrip("/").split("/")[-1]
+        st = (Path(self.tmp) / "utilitas" / job_id / "status.json").read_text()
+        self.assertIn('"state": "siap"', st)
+        self.assertNotIn("rahasia-sekali", st)
+
+    def test_menu_dari_daftar_alat(self):
+        html = self.client.get(reverse("utilitas:alat", args=["ocr-pdf"])).content.decode()
+        for slug in ("ocr-pdf", "kunci-pdf", "bandingkan-pdf"):
+            self.assertIn(reverse("utilitas:alat", args=[slug]), html)
+        self.assertIn("Keamanan PDF", html)
 
     def test_validasi(self):
         r = self.kirim("gabung-pdf", [SimpleUploadedFile("a.pdf", pdf_bytes(1))])

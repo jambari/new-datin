@@ -61,14 +61,19 @@ def faq(t=None):
     return [
         (f"Apakah {nama} ini gratis?",
          "Ya, sepenuhnya gratis. Tidak perlu mendaftar atau masuk, tidak ada batas langganan, dan hasilnya tanpa "
-         "watermark."),
+         "watermark dari kami."),
         ("Apakah berkas saya aman?",
          f"Berkas diproses di server Stasiun Geofisika Kelas I Jayapura BMKG, tidak dikirim ke layanan pihak ketiga, "
          f"hanya bisa diunduh dari peramban yang mengunggahnya, dan dihapus otomatis {jobs.SIMPAN_MENIT} menit "
          "setelah diunggah. Anda juga bisa menghapusnya segera setelah mengunduh."),
         ("Berapa ukuran berkas maksimal?",
          f"Hingga {jobs.MAX_BERKAS_MB} MB per berkas dan {jobs.MAX_TOTAL_MB} MB per sekali proses."),
-    ]
+    ] + ([
+        ("Apakah kata sandi saya disimpan?",
+         "Tidak. Kata sandi hanya dipakai sekali saat berkas diproses, lalu dihapus dari server sebelum proses "
+         "selesai, dan tidak pernah dicatat. Unlock PDF tidak membobol kata sandi: Anda harus mengetahuinya, "
+         "dan gunakan hanya untuk dokumen milik Anda sendiri."),
+    ] if t and t.get("slug") in ("kunci-pdf", "buka-kunci-pdf") else [])
 
 
 def _ld(*objs):
@@ -145,6 +150,11 @@ def _kirim(request, t):
             pesan = "Pilih gambar latar baru, atau pilih jenis latar lain."
         elif mode == "warna" and not re.fullmatch(r"#[0-9a-fA-F]{6}", request.POST.get("warna", "")):
             pesan = "Pilih warna latar."
+    if not pesan:
+        for kolom, (minimal, teks) in t.get("wajib", {}).items():
+            if len(request.POST.get(kolom, "").strip()) < minimal:
+                pesan = teks
+                break
     if pesan:
         return _gagal(request, t, pesan)
     kunci = f"utilitas:ip:{client_ip(request)}"

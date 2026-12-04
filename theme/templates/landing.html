@@ -503,12 +503,13 @@
   }
   /* ── Dock Utilitas (gaya Dock macOS), melayang di atas footer ─────────── */
   #ut-dock {
+    --b: 44px;                                   /* ukuran dasar ikon; dikecilkan JS agar semua muat */
     position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%);
     z-index: 950; max-width: calc(100vw - 20px);
   }
   #ut-dock .dock-bar {
-    display: flex; align-items: flex-end; gap: 6px;
-    height: 58px; padding: 0 9px 7px; box-sizing: border-box;
+    display: flex; align-items: flex-end; gap: calc(var(--b) * 0.14);
+    height: calc(var(--b) + 14px); padding: 0 9px 7px; box-sizing: border-box;
     background: rgba(15, 23, 42, 0.55);
     backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
@@ -517,7 +518,7 @@
   #ut-dock .dock-item {
     --s: 1;
     position: relative; flex: none; display: block;
-    width: calc(44px * var(--s)); height: calc(44px * var(--s));
+    width: calc(var(--b) * var(--s)); height: calc(var(--b) * var(--s));
     transition: width .14s ease-out, height .14s ease-out;
     text-decoration: none; outline: none;
   }
@@ -537,7 +538,7 @@
   }
   #ut-dock .dock-item:hover .dock-tip, #ut-dock .dock-item:focus-visible .dock-tip { opacity: 1; }
   #ut-dock .dock-item:focus-visible .ut-ikon { outline: 2px solid #fbbf24; outline-offset: 2px; }
-  #ut-dock .dock-sep { flex: none; width: 1px; height: 38px; margin: 0 3px 3px; background: rgba(255,255,255,0.22); }
+  #ut-dock .dock-sep { flex: none; width: 1px; height: calc(var(--b) * 0.86); margin: 0 3px 3px; background: rgba(255,255,255,0.22); }
   @media (max-width: 1100px) {
     #legend { bottom: 112px; }
     #map .leaflet-bottom { bottom: 66px; }       /* kontrol lapisan & atribusi di atas dock */
@@ -691,23 +692,10 @@
       <span class="pdf-caret">&#9662;</span>
     </a>
     <div class="pdf-menu" role="menu">
-      <span class="pdf-grp">PDF</span>
-      <a href="{% url 'utilitas:alat' 'kompres-pdf' %}">Compress PDF</a>
-      <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}">Word to PDF</a>
-      <a href="{% url 'utilitas:alat' 'excel-ke-pdf' %}">Excel to PDF</a>
-      <a href="{% url 'utilitas:alat' 'ppt-ke-pdf' %}">PowerPoint to PDF</a>
-      <a href="{% url 'utilitas:alat' 'gabung-pdf' %}">Combine PDF</a>
-      <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}">JPG/PNG to PDF</a>
-      <a href="{% url 'utilitas:alat' 'pisah-pdf' %}">Split PDF</a>
-      <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
-      <a href="{% url 'utilitas:alat' 'pdf-ke-jpg' %}">PDF to JPG</a>
-      <span class="pdf-grp">Gambar</span>
-      <a href="{% url 'utilitas:alat' 'kompres-foto' %}">Kompres Foto</a>
-      <a href="{% url 'utilitas:alat' 'hapus-latar' %}">Hapus &amp; Ganti Latar</a>
-      <span class="pdf-grp">Kebumian</span>
-      <a href="{% url 'utilitas:cek_gempa' %}">Cek Risiko Gempa</a>
-      <span class="pdf-grp">Astronomi</span>
-      <a href="{% url 'utilitas:kalender_bulan' %}">Kalender Bulan &amp; Gerhana</a>
+      {% for nama, daftar in menu_utilitas %}
+      <span class="pdf-grp">{{ nama }}</span>
+      {% for a in daftar %}<a href="{{ a.url }}">{{ a.judul }}</a>
+      {% endfor %}{% endfor %}
     </div>
   </div>
 
@@ -764,8 +752,20 @@
   const bar = document.querySelector('#ut-dock .dock-bar');
   if (!bar || !matchMedia('(hover: hover) and (pointer: fine) and (min-width: 769px)').matches
       || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dock = document.getElementById('ut-dock');
   const items = Array.from(bar.querySelectorAll('.dock-item'));
-  const MAKS = 0.7, JANGKAU = 130;               // +70% di bawah kursor, pengaruh hingga 130 px
+  const seps = bar.querySelectorAll('.dock-sep').length;
+  let MAKS = 0.7, JANGKAU = 130;                 // pembesaran di bawah kursor dan jangkauan pengaruhnya
+  // Seperti Dock macOS: makin banyak ikon, makin kecil ukuran dasarnya; pembesaran menuju ±72 px.
+  function ukurDasar() {
+    const ruang = (innerWidth > 1100 ? innerWidth - 260 : innerWidth - 30) - 18 - seps * 7;
+    const b = Math.max(26, Math.min(44, Math.floor(ruang / (items.length * 1.14))));
+    dock.style.setProperty('--b', b + 'px');
+    MAKS = Math.min(1.4, Math.max(0.6, 72 / b - 1));
+    JANGKAU = b * 3;
+  }
+  ukurDasar();
+  addEventListener('resize', ukurDasar);
   let x = null, antre = false;
   function gambar() {
     antre = false;
