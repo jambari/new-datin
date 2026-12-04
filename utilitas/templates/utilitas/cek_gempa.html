@@ -37,6 +37,7 @@
   .cg-list li { border-top:1px solid var(--ut-border); padding:8px 0; font-size:.86rem; }
   .cg-list li:first-child { border-top:0; }
   .cg-list .m { color:var(--ut-muted); font-size:.78rem; }
+  .cg-sec details summary { cursor:pointer; font-size:.82rem; color:var(--ut-muted); padding:6px 0; }
   .cg-mmi { display:inline-block; min-width:38px; text-align:center; font-weight:800; font-size:.78rem; border-radius:6px; padding:1px 6px; color:#111; }
   .cg-stat { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .cg-stat div { background:var(--ut-soft); border:1px solid var(--ut-border); border-radius:10px; padding:8px; text-align:center; }
@@ -82,7 +83,7 @@
       <ol class="ut-langkah">
         <li>Sesar aktif dalam radius {{ radius.sesar }} km diambil dari model sumber gempa PuSGeN 2024, lengkap dengan magnitudo maksimumnya (Mmax).</li>
         <li>Untuk tiap sesar diperkirakan guncangan di lokasi Anda bila terjadi gempa sebesar Mmax (persamaan intensitas Atkinson, Worden &amp; Wald 2014). Guncangan terkuat menentukan tingkat Tinggi/Sedang/Rendah.</li>
-        <li>Riwayat diambil dari katalog gempa merusak sejak 1821 (radius {{ radius.sejarah }} km) dan katalog stasiun sejak 2011 (radius {{ radius.katalog }} km).</li>
+        <li>Riwayat diambil dari katalog gempa merusak sejak 1821 (radius {{ radius.sejarah }} km, diperluas untuk gempa besar sebesar separuh panjang bidang patahannya menurut Wells &amp; Coppersmith 1994, misalnya ±640 km untuk M9,0) dan katalog stasiun sejak 2011 (radius {{ radius.katalog }} km).</li>
       </ol>
       <p class="ut-note">Ini perkiraan kasar untuk edukasi dan kesiapsiagaan, bukan peta bahaya resmi, bukan ramalan, dan tidak untuk desain bangunan. Untuk perencanaan bangunan gunakan SNI 1726:2019 dan Peta Sumber dan Bahaya Gempa Indonesia melalui tenaga ahli. Keadaan tanah setempat (tanah lunak, timbunan) bisa membuat guncangan lebih kuat dari perkiraan.</p>
     </section>
@@ -244,13 +245,20 @@
     }
 
     // Gempa merusak
-    const lm = el('ul', { class: 'cg-list' });
-    (d.merusak || []).slice(0, 8).forEach(g => lm.append(el('li', {},
+    const merusak = d.merusak || [];
+    const itemMerusak = g => el('li', {},
       el('div', {}, el('b', {}, g.tanggal), ' · M' + (g.m ?? '–') + (g.tsunami ? ' · 🌊 tsunami' : '')),
-      el('div', { class: 'm' }, (g.wilayah || '') + ' · ±' + g.jarak_km + ' km arah ' + g.arah),
-      g.korban ? el('div', { class: 'm' }, g.korban) : '')));
-    isi.push(el('div', { class: 'cg-sec' }, el('h3', {}, 'Gempa merusak dalam ' + d.radius.sejarah + ' km (' + (d.merusak || []).length + ' kejadian)'),
-      (d.merusak || []).length ? lm : el('p', { class: 'cg-empty' }, 'Belum ada catatan gempa merusak dalam radius ini. Ini tidak berarti wilayah ini aman dari gempa.')));
+      el('div', { class: 'm' }, (g.wilayah || '') + ' · ±' + g.jarak_km + ' km arah ' + g.arah
+        + (g.jauh ? ' · gempa besar, dampaknya menjangkau jauh dari pusatnya' : '')),
+      g.korban ? el('div', { class: 'm' }, g.korban) : '');
+    const lm = el('ul', { class: 'cg-list' }, merusak.slice(0, 8).map(itemMerusak));
+    const sisa = merusak.slice(8);
+    isi.push(el('div', { class: 'cg-sec' },
+      el('h3', {}, 'Gempa merusak di sekitar lokasi (' + merusak.length + ' kejadian)'),
+      el('p', { class: 'm cg-empty' }, 'Radius ' + d.radius.sejarah + ' km, diperluas untuk gempa besar.'),
+      merusak.length ? lm : el('p', { class: 'cg-empty' }, 'Belum ada catatan gempa merusak dalam radius ini. Ini tidak berarti wilayah ini aman dari gempa.'),
+      sisa.length ? el('details', {}, el('summary', {}, 'Tampilkan ' + sisa.length + ' lainnya'),
+        el('ul', { class: 'cg-list' }, sisa.map(itemMerusak))) : ''));
 
     if (d.dirasakan && d.dirasakan.jumlah) {
       const lf = el('ul', { class: 'cg-list' });

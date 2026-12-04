@@ -5,7 +5,8 @@ Yang dihitung (semuanya dari data yang sudah ada di server, tanpa layanan luar):
     bila sesar tersebut menghasilkan gempa sebesar Mmax-nya, memakai persamaan prediksi intensitas
     Atkinson, Worden & Wald (2014) — perkiraan kasar, bukan analisis bahaya seismik probabilistik;
   * zona megathrust PuSGeN bila titik berada di atasnya;
-  * gempa merusak sejak 1821 (repository.GempaMemusak) dalam RADIUS_SEJARAH km;
+  * gempa merusak sejak 1821 (repository.GempaMemusak) dalam RADIUS_SEJARAH km, diperluas untuk gempa besar
+    sebesar separuh panjang rupture-nya (radius_sejarah());
   * statistik katalog Stasiun Geofisika Jayapura sejak 2011 (gempa.Gempa) dan gempa dirasakan
     (repository.FeltEarthquake) dalam RADIUS_KATALOG km.
 Lokasi pengguna tidak disimpan.
@@ -175,14 +176,28 @@ def _tahun(g):
     return int(m.group(1)) if m else None
 
 
+def radius_sejarah(m):
+    """Radius pencarian gempa merusak untuk magnitudo m: RADIUS_SEJARAH + separuh panjang rupture.
+
+    Gempa besar (megathrust) merusak jauh dari episenternya: rupture Aceh 2004 (M9.0) membentang
+    ±1.300 km dan tsunaminya melanda Banda Aceh, 260 km dari episenter. Panjang rupture permukaan
+    dari Wells & Coppersmith (1994), semua jenis sesar: log10(SRL) = −3,22 + 0,69 M. Hasilnya
+    ±154 km untuk M6, 250 km untuk M8, 639 km untuk M9 (regresi ini cenderung di bawah kenyataan
+    untuk M ≥ 8,5, jadi tetap konservatif).
+    """
+    if m is None:
+        return float(RADIUS_SEJARAH)
+    return RADIUS_SEJARAH + 0.5 * 10 ** (-3.22 + 0.69 * min(float(m), 9.5))
+
+
 def _merusak(lat, lon):
     from repository.models import GempaMemusak
     out = []
-    qs = GempaMemusak.objects.filter(latitude__isnull=False, longitude__isnull=False,
-                                     latitude__range=(lat - 1.5, lat + 1.5), longitude__range=(lon - 1.5, lon + 1.5))
+    # Tanpa saring kotak koordinat: radius gempa besar bisa >1.000 km dan katalognya hanya ±600 baris.
+    qs = GempaMemusak.objects.filter(latitude__isnull=False, longitude__isnull=False)
     for g in qs:
         d = jarak_km(lat, lon, g.latitude, g.longitude)
-        if d > RADIUS_SEJARAH:
+        if d > radius_sejarah(g.magnitude):
             continue
         korban = re.sub(r"\s+", " ", g.korban_kerusakan or "").strip()
         out.append({
@@ -190,6 +205,7 @@ def _merusak(lat, lon):
             "tahun": _tahun(g),
             "m": g.magnitude, "wilayah": g.wilayah, "jarak_km": round(d), "arah": arah(lat, lon, g.latitude, g.longitude),
             "tsunami": bool(g.tsunami), "korban": korban[:220] + ("…" if len(korban) > 220 else ""),
+            "jauh": d > RADIUS_SEJARAH,           # tercantum karena radius diperluas untuk gempa besar
             "lat": g.latitude, "lon": g.longitude, "no": g.no,
         })
     return sorted(out, key=lambda e: (e["tahun"] or 0), reverse=True)

@@ -332,6 +332,27 @@ class CekGempaTest(TestCase):
         self.assertEqual(d["merusak"][0]["tahun"], 2023)
         self.assertEqual(r["Cache-Control"], "no-store")
 
+    def test_radius_sejarah_membesar_untuk_gempa_besar(self):
+        from .gempa_lokasi import RADIUS_SEJARAH, radius_sejarah
+        self.assertEqual(radius_sejarah(None), RADIUS_SEJARAH)
+        self.assertLess(radius_sejarah(6.0), RADIUS_SEJARAH + 10)
+        self.assertAlmostEqual(radius_sejarah(9.0), 639, delta=5)
+        self.assertEqual(radius_sejarah(9.9), radius_sejarah(9.5))
+
+    def test_aceh_2004_tampil_di_banda_aceh(self):
+        """Episenter M9,0 Aceh 2004 berjarak ±260 km dari Banda Aceh; gempa kecil sejarak itu tidak ikut."""
+        import datetime
+        from repository.models import GempaMemusak
+        from .gempa_lokasi import _merusak
+        GempaMemusak.objects.create(no=67, tanggal_text="26 Des 2004", tanggal=datetime.date(2004, 12, 26),
+                                    wilayah="Nagan Raya", latitude=3.295, longitude=95.982, magnitude=9.0, tsunami=True)
+        GempaMemusak.objects.create(no=68, tanggal_text="26 Februari 2005", tanggal=datetime.date(2005, 2, 26),
+                                    wilayah="Simeulue", latitude=3.295, longitude=95.982, magnitude=6.8)
+        ev = _merusak(5.548, 95.323)
+        self.assertEqual([e["tahun"] for e in ev], [2004])
+        self.assertTrue(ev[0]["jauh"])
+        self.assertTrue(ev[0]["tsunami"])
+
     def test_tingkat_sesuai_romawi(self):
         from .gempa_lokasi import tingkat
         self.assertEqual(tingkat(7.6)["kode"], "tinggi")      # tampil VIII
