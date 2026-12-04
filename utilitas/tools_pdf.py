@@ -6,6 +6,7 @@ PDF → PowerPoint, Ghostscript untuk PDF/A. Semua sudah ada di server; tidak ad
 """
 import difflib
 import glob
+import logging
 import math
 import re
 import secrets
@@ -13,6 +14,8 @@ import shutil
 from pathlib import Path
 
 from .tools import GagalKonversi, _buka_pdf, _run, gs_bin, lo_tersedia, parse_rentang, soffice_bin, ukuran
+
+logger = logging.getLogger(__name__)
 
 MM = 72 / 25.4
 MAX_HALAMAN_ATUR = 2000
@@ -299,11 +302,13 @@ def pdf_ke_ppt(files, opts, outdir):
     profil = outdir.parent / "lo-profil"
     work = outdir.parent / "lo-out"
     work.mkdir(exist_ok=True)
-    _run([soffice, f"-env:UserInstallation={profil.as_uri()}", "--headless", "--norestore", "--nologo",
-          "--infilter=impress_pdf_import", "--convert-to", "pptx", "--outdir", str(work), str(src)],
-         600, "Konversi PDF → PowerPoint gagal")
+    res = _run([soffice, f"-env:UserInstallation={profil.as_uri()}", "--headless", "--norestore", "--nologo",
+                "--infilter=impress_pdf_import", "--convert-to", "pptx", "--outdir", str(work), str(src)],
+               600, "Konversi PDF → PowerPoint gagal")
     hasil = work / f"{src.stem}.pptx"
     if not hasil.is_file():
+        logger.warning("PDF → PowerPoint tanpa hasil: isi=%s out=%r err=%r", sorted(x.name for x in work.iterdir()),
+                       res.stdout.decode("utf-8", "replace")[-400:], res.stderr.decode("utf-8", "replace")[-400:])
         raise GagalKonversi("Konversi PDF → PowerPoint gagal: berkas PowerPoint tidak terbentuk.")
     out = outdir / hasil.name
     shutil.move(hasil, out)
