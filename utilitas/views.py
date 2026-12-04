@@ -46,6 +46,12 @@ def semua_alat():
     return [_alat(s) for s in jobs.TOOLS] + [_interaktif(s) for s in jobs.INTERAKTIF]
 
 
+def grup_alat(alat=None):
+    """[(nama grup, [alat, ...]), ...] dalam urutan jobs.GRUP; dipakai indeks Utilitas dan dock di beranda."""
+    alat = semua_alat() if alat is None else alat
+    return [(nama, [a for a in alat if a["grup"] == kode]) for kode, nama in jobs.GRUP.items()]
+
+
 PENYEDIA = {"@type": "GovernmentOrganization", "name": "Stasiun Geofisika Kelas I Jayapura BMKG"}
 
 
@@ -104,7 +110,7 @@ def index(request):
     alat = semua_alat()
     return render(request, "utilitas/index.html", {
         "alat": alat, "simpan_menit": jobs.SIMPAN_MENIT,
-        "grup": [(nama, [a for a in alat if a["grup"] == kode]) for kode, nama in jobs.GRUP.items()],
+        "grup": grup_alat(alat),
         "faq": faq(), "jsonld": _jsonld(request), "max_mb": jobs.MAX_BERKAS_MB,
     })
 

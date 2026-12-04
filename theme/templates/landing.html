@@ -501,6 +501,54 @@
   @media (max-width: 768px) {
     #info-panel { max-width: calc(100vw - 20px); }
   }
+  /* ── Dock Utilitas (gaya Dock macOS), melayang di atas footer ─────────── */
+  #ut-dock {
+    position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%);
+    z-index: 950; max-width: calc(100vw - 20px);
+  }
+  #ut-dock .dock-bar {
+    display: flex; align-items: flex-end; gap: 6px;
+    height: 58px; padding: 0 9px 7px; box-sizing: border-box;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  #ut-dock .dock-item {
+    --s: 1;
+    position: relative; flex: none; display: block;
+    width: calc(44px * var(--s)); height: calc(44px * var(--s));
+    transition: width .14s ease-out, height .14s ease-out;
+    text-decoration: none; outline: none;
+  }
+  #ut-dock .dock-item .ut-ikon {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%; border-radius: 23%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  #ut-dock .dock-item svg { width: 58%; height: 58%; }
+  #ut-dock .dock-item.off .ut-ikon { filter: grayscale(.6); opacity: .55; }
+  #ut-dock .dock-item.semua .ut-ikon { background: linear-gradient(135deg, #475569, #1e293b); }
+  #ut-dock .dock-tip {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s;
+    background: rgba(15,23,42,0.92); color: #f1f5f9; font-size: 0.68rem; font-weight: 600;
+    padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
+  }
+  #ut-dock .dock-item:hover .dock-tip, #ut-dock .dock-item:focus-visible .dock-tip { opacity: 1; }
+  #ut-dock .dock-item:focus-visible .ut-ikon { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  #ut-dock .dock-sep { flex: none; width: 1px; height: 38px; margin: 0 3px 3px; background: rgba(255,255,255,0.22); }
+  @media (max-width: 1100px) {
+    #legend { bottom: 112px; }
+    #map .leaflet-bottom { bottom: 66px; }       /* kontrol lapisan & atribusi di atas dock */
+  }
+  @media (max-width: 768px), (hover: none) {
+    #ut-dock .dock-bar { overflow-x: auto; scrollbar-width: none; height: 52px; padding-bottom: 6px; align-items: center; padding-top: 6px; }
+    #ut-dock .dock-bar::-webkit-scrollbar { display: none; }
+    #ut-dock .dock-item { width: 38px; height: 38px; }
+    #ut-dock .dock-tip { display: none; }
+  }
+  @media print { #ut-dock { display: none; } }
 </style>
 {% endblock %}
 
@@ -665,6 +713,28 @@
 
 </div>
 
+<!-- ── Dock Utilitas: ikon tiap fitur, melayang tepat di atas footer ───── -->
+{% if dock %}
+<nav id="ut-dock" aria-label="Utilitas gratis">
+  <div class="dock-bar">
+    {% for nama, daftar in dock %}
+    {% if not forloop.first %}<span class="dock-sep" aria-hidden="true"></span>{% endif %}
+    {% for a in daftar %}
+    <a class="dock-item{% if not a.tersedia %} off{% endif %}" href="{{ a.url }}" aria-label="{{ a.judul }}{% if not a.tersedia %} (segera tersedia){% endif %}">
+      {% include 'utilitas/_ikon.html' %}
+      <span class="dock-tip">{{ a.judul }}{% if not a.tersedia %} · segera{% endif %}</span>
+    </a>
+    {% endfor %}
+    {% endfor %}
+    <span class="dock-sep" aria-hidden="true"></span>
+    <a class="dock-item semua" href="{% url 'utilitas:index' %}" aria-label="Semua Utilitas">
+      <span class="ut-ikon"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+      <span class="dock-tip">Semua Utilitas</span>
+    </a>
+  </div>
+</nav>
+{% endif %}
+
 <!-- ── Footer ──────────────────────────────────────────────────────────── -->
 <footer id="site-footer">
   <span>Stasiun Geofisika Kelas I Jayapura &copy; 2026</span>
@@ -688,6 +758,31 @@
 {% endblock %}
 
 {% block extra_scripts %}
+<script>
+// Dock Utilitas: pembesaran ikon mengikuti kursor seperti Dock macOS (hanya mouse, hormati reduced-motion).
+(function () {
+  const bar = document.querySelector('#ut-dock .dock-bar');
+  if (!bar || !matchMedia('(hover: hover) and (pointer: fine) and (min-width: 769px)').matches
+      || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = Array.from(bar.querySelectorAll('.dock-item'));
+  const MAKS = 0.7, JANGKAU = 130;               // +70% di bawah kursor, pengaruh hingga 130 px
+  let x = null, antre = false;
+  function gambar() {
+    antre = false;
+    items.forEach(it => {
+      let s = 1;
+      if (x !== null) {
+        const r = it.getBoundingClientRect();
+        const d = Math.abs(x - (r.left + r.width / 2));
+        if (d < JANGKAU) s = 1 + MAKS * Math.cos((d / JANGKAU) * Math.PI / 2);
+      }
+      it.style.setProperty('--s', s.toFixed(3));
+    });
+  }
+  bar.addEventListener('mousemove', e => { x = e.clientX; if (!antre) { antre = true; requestAnimationFrame(gambar); } });
+  bar.addEventListener('mouseleave', () => { x = null; requestAnimationFrame(gambar); });
+})();
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script src="{% static_v 'js/pusgen_public.js' %}"></script>

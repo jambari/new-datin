@@ -256,7 +256,9 @@ def landing(request):
         Berita.objects.published().select_related('author')[:3]
     )
 
+    from utilitas.views import grup_alat
     return render(request, 'landing.html', {
+        'dock': [(nama, daftar) for nama, daftar in grup_alat() if daftar],
         'albums': albums,
         'events_json': events_json,
         'latest_felt': latest_felt,

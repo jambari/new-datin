@@ -366,6 +366,14 @@ class CekGempaTest(TestCase):
         self.assertEqual(self.client.post(url, data='{"lat": 51.5, "lon": -0.1}', content_type="application/json").status_code, 400)
         self.assertEqual(self.client.get(url).status_code, 405)
 
+    def test_dock_di_beranda(self):
+        from .views import semua_alat
+        r = self.client.get("/")
+        self.assertContains(r, 'id="ut-dock"')
+        for a in semua_alat():
+            self.assertContains(r, f'class="dock-item{" off" if not a["tersedia"] else ""}" href="{a["url"]}"')
+        self.assertContains(r, 'aria-label="Semua Utilitas"')
+
     def test_halaman_dan_menu(self):
         r = self.client.get(reverse("utilitas:cek_gempa"))
         self.assertContains(r, "Cek Risiko Gempa di Lokasi Saya")
