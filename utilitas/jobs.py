@@ -47,6 +47,19 @@ INTERAKTIF = {
         "seo_kata": "ielts practice test, latihan ielts gratis, ielts listening practice, ielts reading practice, "
                     "ielts writing task 1, ielts speaking, simulasi ielts, kunci jawaban ielts",
     },
+    "ukom": {
+        "judul": "Latihan Uji Kompetensi JF MKG", "ikon": "ukom", "warna": "#0f766e", "grup": "belajar",
+        "url_name": "ukom:index",
+        "desc": "Simulasi CAT uji kompetensi kenaikan jenjang JF di bidang MKG: 100 soal teknis, manajerial, dan "
+                "sosial kultural dengan nilai berbobot, kunci, dan pembahasan.",
+        "seo_judul": "Latihan Uji Kompetensi Kenaikan Jenjang JF MKG BMKG – Soal, Kunci & Pembahasan",
+        "seo_desc": "Simulasi gratis uji kompetensi kenaikan jenjang Analis Geofisika, Analis Meteorologi dan "
+                    "Klimatologi, Pengelola Instrumentasi MKG, dan Pranata MKG: 100 soal per paket, 120 menit, "
+                    "nilai berbobot, kunci jawaban, dan pembahasan.",
+        "seo_kata": "uji kompetensi jabatan fungsional, ukom kenaikan jenjang, soal uji kompetensi bmkg, "
+                    "analis geofisika, analis meteorologi dan klimatologi, pengelola instrumentasi mkg, pranata mkg, "
+                    "pengamat meteorologi dan geofisika",
+    },
     "cek-risiko-gempa": {
         "judul": "Cek Risiko Gempa", "ikon": "gempa", "warna": "#b91c1c", "grup": "kebumian",
         "url_name": "utilitas:cek_gempa",

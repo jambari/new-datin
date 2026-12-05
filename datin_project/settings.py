@@ -90,6 +90,7 @@ INSTALLED_APPS = [
     'buletin.apps.BuletinConfig',
     'utilitas.apps.UtilitasConfig',
     'ielts.apps.IeltsConfig',
+    'ukom.apps.UkomConfig',
     'isoseismal.apps.IsoseismalConfig',
 ]
 

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ t.seo_desc }}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}{% endblock %}
+{% block og_title %}{{ t.seo_judul }}{% endblock %}
+{% block og_description %}{{ t.seo_desc }}{% endblock %}
+{% block twitter_title %}{{ t.seo_judul }}{% endblock %}
+{% block twitter_description %}{{ t.seo_desc }}{% endblock %}
+{% block extra_head %}{% include 'ukom/_gaya.html' %}{{ jsonld }}{% endblock %}
+{% block content %}
+<div class="ut uk">
+  <section class="uk-hero">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › Latihan Uji Kompetensi</nav>
+      <h1>Latihan Uji Kompetensi JF MKG <span class="ut-gratis">Gratis</span></h1>
+      <p>Simulasi uji kompetensi kenaikan jenjang Jabatan Fungsional di bidang Meteorologi, Klimatologi, dan Geofisika, berbasis komputer seperti CAT. Satu paket berisi 100 soal dalam 120 menit: kompetensi teknis, manajerial, dan sosial kultural. Setelah selesai, Anda melihat nilai berbobot, kunci, dan pembahasan setiap soal.</p>
+      <div class="uk-stat"><span>{{ paket|length }} paket</span><span>{% widthratio paket|length 1 100 %} soal</span><span>60 teknis · 25 manajerial · 15 sosial kultural</span><span>Kunci + pembahasan</span><span>Tanpa daftar</span></div>
+    </div>
+  </section>
+  <div class="uk-wrap">
+    <div class="uk-panel uk-peringatan">
+      <b>Latihan, bukan soal resmi.</b>
+      <span class="uk-catatan">Pedoman dan bank soal resmi uji kompetensi JF MKG masih disiapkan Pusbin JF MKG (Laporan Kinerja Pusbin JF MKG 2025). Paket ini ditulis berdasarkan tugas jabatan dalam PermenPANRB 23/2023 dan kamus kompetensi PermenPANRB 38/2017; bobot dan batas lulus mengikuti pola SE Kepala BKN 1/2026.</span>
+    </div>
+    <div class="uk-panel" id="uk-rata" style="display:none;margin-top:14px"></div>
+
+    <h2 class="uk-h2">Pilih paket</h2>
+    <div class="uk-filter" role="group" aria-label="Saring jabatan">
+      <button class="uk-chip" type="button" data-j="" aria-pressed="true">Semua</button>
+      {% for k, n, w, jml in jabatan %}<button class="uk-chip" type="button" data-j="{{ k }}" aria-pressed="false" style="--c:{{ w }}">{{ n }} · {{ jml }}</button>{% endfor %}
+    </div>
+    <div class="uk-grid" id="uk-daftar">
+      {% for p in paket %}
+      <article class="uk-card" data-nomor="{{ p.nomor }}" data-j="{{ p.jabatan }}" style="--c:{{ p.warna }}">
+        <div class="uk-no">Paket {{ p.nomor }} · {{ p.get_jabatan_display }}</div>
+        <h3><a href="{{ p.get_absolute_url }}">{{ p.judul }}</a></h3>
+        <p>{{ p.tema }}</p>
+        <div class="kaki"><span>Ke {{ p.get_jenjang_display }} · {{ p.n_soal }} soal · {{ p.durasi }} menit</span><b>–</b></div>
+      </article>
+      {% empty %}
+      <p class="uk-catatan">Bank soal sedang disiapkan.</p>
+      {% endfor %}
+    </div>
+
+    <h2 class="uk-h2">Format dan penilaian</h2>
+    <div class="uk-panel">
+      <p style="margin-top:0">Nilai teknis = persentase jawaban benar. Soal manajerial dan sosial kultural tidak punya satu jawaban benar: setiap pilihan bernilai 1–5 sesuai kesesuaiannya dengan perilaku kompetensi. Nilai akhir menggabungkan keduanya dengan bobot per jenjang:</p>
+      <div style="overflow-x:auto"><table class="uk-tbl">
+        <thead><tr><th>Jenjang yang dituju</th><th>Teknis</th><th>Manajerial + sosial kultural</th><th>Nilai minimal</th></tr></thead>
+        <tbody>{% for j, bt, bm, mn in bobot %}<tr><td>{{ j }}</td><td>{{ bt }}%</td><td>{{ bm }}%</td><td>{{ mn }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+
+    <h2 class="uk-h2">Dasar aturan</h2>
+    <div class="uk-reg">
+      {% for nama, judul, isi, url in regulasi %}<a href="{{ url }}" target="_blank" rel="noopener"><b>{{ nama }} ↗</b><i>{{ judul }}</i><small>{{ isi }}</small></a>{% endfor %}
+    </div>
+
+    {% include 'utilitas/_faq.html' %}
+    <p class="uk-catatan" style="margin-top:18px">Soal disusun oleh Stasiun Geofisika Kelas I Jayapura BMKG untuk latihan mandiri pegawai; bukan soal resmi dan tidak mewakili kisi-kisi Pusbin JF MKG. Masukan dan koreksi soal dapat disampaikan ke admin.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var hasil = {};
+  try { hasil = JSON.parse(localStorage.getItem('ukom:hasil') || '{}'); } catch (e) {}
+  var n = 0, jml = 0, lulus = 0;
+  document.querySelectorAll('#uk-daftar .uk-card').forEach(function (k) {
+    var h = hasil[k.dataset.nomor];
+    if (!h) return;
+    var b = k.querySelector('.kaki b');
+    b.textContent = h.akhir; b.className = h.lulus ? 'lulus' : 'gagal'; b.title = 'Nilai terakhir';
+    n++; jml += h.akhir; lulus += h.lulus ? 1 : 0;
+  });
+  if (n) {
+    var el = document.getElementById('uk-rata');
+    el.style.display = 'block';
+    el.innerHTML = '<b>Progres Anda</b> · ' + n + ' paket selesai, rata-rata nilai <b>' + (jml / n).toFixed(1) + '</b>, ' + lulus +
+      ' memenuhi nilai minimal. <span class="uk-catatan">Tersimpan di peramban ini saja.</span>';
+  }
+  var chips = document.querySelectorAll('.uk-chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      document.querySelectorAll('#uk-daftar .uk-card').forEach(function (k) {
+        k.classList.toggle('sembunyi', !!c.dataset.j && k.dataset.j !== c.dataset.j);
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

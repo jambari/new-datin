@@ -90,6 +90,7 @@ urlpatterns = [
     path('', include('reporting.urls')),
     path('', include('buletin.urls')),
     path('', include('ielts.urls')),       # sebelum utilitas: utilitas/<slug>/ menangkap semua
+    path('', include('ukom.urls')),        # sebelum utilitas, alasan sama
     path('', include('utilitas.urls')),
 ]
 

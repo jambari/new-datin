@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ desc }}{% endblock %}
+{% block og_title %}{{ judul }}{% endblock %}
+{% block og_description %}{{ desc }}{% endblock %}
+{% block twitter_title %}{{ judul }}{% endblock %}
+{% block twitter_description %}{{ desc }}{% endblock %}
+{% block extra_head %}{% include 'ukom/_gaya.html' %}{{ jsonld }}{% endblock %}
+{% block content %}
+<div class="ut uk" id="uk" style="--c:{{ warna }}" data-nomor="{{ p.nomor }}" data-url="{{ url_selesai }}"
+     data-menit="{{ p.durasi }}" data-total="{{ soal|length }}">
+  {% csrf_token %}
+  <div class="uk-bar">
+    <div class="w">
+      <a href="{% url 'ukom:index' %}" class="uk-btn ghost kecil" aria-label="Kembali ke daftar paket">←</a>
+      <div class="nm">Paket {{ p.nomor }} · {{ p.get_jabatan_display }}<small>Uji kompetensi kenaikan jenjang ke {{ p.get_jenjang_display }}</small></div>
+      <span class="sp"></span>
+      <span class="uk-prog" id="uk-prog" hidden></span>
+      <span class="uk-timer" id="uk-timer" hidden>--:--</span>
+      <button class="uk-btn kecil" id="uk-kirim" type="button" hidden>Selesai</button>
+    </div>
+  </div>
+  <div class="uk-main">
+    <div class="uk-intro uk-panel" id="uk-intro">
+      <div class="uk-no">Paket {{ p.nomor }} · {{ p.get_jabatan_display }} → {{ p.get_jenjang_display }}</div>
+      <h1>{{ p.judul }}</h1>
+      <p class="uk-catatan" style="margin:0">{{ p.tema }}</p>
+      <ul>
+        <li><b>{{ soal|length }} soal</b>: {% for n, j in komposisi %}{{ j }} {{ n|lower }}{% if not forloop.last %}, {% endif %}{% endfor %}. Waktu <b>{{ p.durasi }} menit</b>.</li>
+        <li>Satu soal per layar seperti CAT. Pindah soal dengan tombol atau grid nomor; tandai <b>Ragu-ragu</b> untuk ditinjau lagi.</li>
+        <li>Soal teknis punya satu jawaban benar. Soal manajerial dan sosial kultural: pilih tindakan yang paling tepat; setiap pilihan bernilai 1–5.</li>
+        <li>Nilai akhir = {{ bobot }}% teknis + {{ bobot_ms }}% manajerial dan sosial kultural. Nilai minimal <b>{{ minimal }}</b>.</li>
+        <li>Jawaban tersimpan otomatis di peramban, dan dikirim otomatis saat waktu habis. Pintasan: tombol A–E memilih jawaban, ← → pindah soal.</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="uk-btn" id="uk-mulai" type="button">Mulai · {{ p.durasi }}:00</button>
+        {% if sebelum %}<a class="uk-btn ghost kecil" href="{{ sebelum.get_absolute_url }}">← Paket {{ sebelum.nomor }}</a>{% endif %}
+        {% if sesudah %}<a class="uk-btn ghost kecil" href="{{ sesudah.get_absolute_url }}">Paket {{ sesudah.nomor }} →</a>{% endif %}
+      </div>
+      <p class="uk-catatan" style="margin-bottom:0">Latihan tidak resmi. Soal resmi uji kompetensi JF MKG disusun dan diselenggarakan Pusbin JF MKG.</p>
+    </div>
+
+    <div id="uk-ringkasan" hidden></div>
+
+    <div class="uk-cat" id="uk-cat" hidden>
+      <div class="uk-isi" id="uk-isi">
+        {% for s in soal %}
+        <section class="uk-soal uk-sembunyi" id="soal-{{ s.nomor }}" data-n="{{ s.nomor }}" data-k="{{ s.kompetensi }}">
+          <div class="kepala"><span class="no">Soal {{ s.nomor }}</span><span class="uk-komp">{{ s.get_kompetensi_display }}</span></div>
+          <p class="uk-teks">{{ s.teks }}</p>
+          <div class="uk-opsi" role="radiogroup" aria-label="Pilihan soal {{ s.nomor }}">
+            {% for h, t in s.opsi %}<label data-h="{{ h }}"><input type="radio" name="q{{ s.nomor }}" value="{{ h }}"><span class="h">{{ h }}</span><span>{{ t }}</span></label>{% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+        <div class="uk-langkah" id="uk-langkah">
+          <button class="uk-btn ghost" id="uk-prev" type="button">← Sebelumnya</button>
+          <button class="uk-btn ragu" id="uk-ragu" type="button">Ragu-ragu</button>
+          <button class="uk-btn" id="uk-next" type="button">Berikutnya →</button>
+        </div>
+      </div>
+      <aside class="uk-side">
+        <div class="uk-panel">
+          <div class="uk-gridn" id="uk-grid">
+            {% for s in soal %}{% ifchanged s.kompetensi %}<span class="sep">{{ s.get_kompetensi_display }}</span>{% endifchanged %}<button type="button" data-n="{{ s.nomor }}" aria-label="Soal {{ s.nomor }}">{{ s.nomor }}</button>{% endfor %}
+          </div>
+          <div class="uk-legenda" id="uk-legenda"><span><i style="background:var(--c)"></i>Dijawab</span><span><i style="background:var(--uk-ragu)"></i>Ragu-ragu</span><span><i style="border:1px solid var(--ut-border)"></i>Belum</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('uk'), NOMOR = root.dataset.nomor, URL = root.dataset.url;
+  var TOTAL = +root.dataset.total, DETIK = +root.dataset.menit * 60, KDRAF = 'ukom:draf:' + NOMOR;
+  var soal = Array.prototype.slice.call(root.querySelectorAll('.uk-soal'));
+  var grid = document.getElementById('uk-grid'), tombol = {};
+  grid.querySelectorAll('button').forEach(function (b) { tombol[b.dataset.n] = b; });
+  var kini = 0, selesai = false, tId = null;
+
+  function csrf() { var m = document.cookie.match(/csrftoken=([^;]+)/); return m ? m[1] : (document.querySelector('[name=csrfmiddlewaretoken]') || {}).value; }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function draf() { try { return JSON.parse(localStorage.getItem(KDRAF) || '{}'); } catch (e) { return {}; } }
+  function simpan(tambah) {
+    if (selesai) return;
+    var d = draf(); d.jawaban = jawaban(); d.ragu = ragu(); d.kini = kini; Object.assign(d, tambah || {});
+    try { localStorage.setItem(KDRAF, JSON.stringify(d)); } catch (e) {}
+  }
+  function jawaban() {
+    var j = {};
+    root.querySelectorAll('.uk-opsi input:checked').forEach(function (el) { j[el.name.slice(1)] = el.value; });
+    return j;
+  }
+  function ragu() { return Object.keys(tombol).filter(function (n) { return tombol[n].classList.contains('ragu'); }); }
+
+  function segar() {
+    var j = jawaban(), n = 0;
+    Object.keys(tombol).forEach(function (k) {
+      var ada = !!j[k]; n += ada;
+      tombol[k].classList.toggle('isi', ada && !tombol[k].classList.contains('ragu'));
+    });
+    document.getElementById('uk-prog').textContent = n + '/' + TOTAL;
+    return n;
+  }
+  function tampil(i) {
+    if (selesai) return;
+    kini = Math.max(0, Math.min(TOTAL - 1, i));
+    soal.forEach(function (s, k) { s.classList.toggle('uk-sembunyi', k !== kini); });
+    grid.querySelectorAll('button').forEach(function (b) { b.classList.toggle('kini', +b.dataset.n === kini + 1); });
+    document.getElementById('uk-prev').disabled = kini === 0;
+    document.getElementById('uk-next').textContent = kini === TOTAL - 1 ? 'Soal terakhir' : 'Berikutnya →';
+    document.getElementById('uk-next').disabled = kini === TOTAL - 1;
+    var r = tombol[kini + 1].classList.contains('ragu');
+    document.getElementById('uk-ragu').textContent = r ? 'Batal ragu-ragu' : 'Ragu-ragu';
+    simpan();
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (selesai) { var el = document.getElementById('soal-' + b.dataset.n); el && el.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+    tampil(+b.dataset.n - 1); window.scrollTo({top: 0});
+  });
+  document.getElementById('uk-prev').addEventListener('click', function () { tampil(kini - 1); });
+  document.getElementById('uk-next').addEventListener('click', function () { tampil(kini + 1); });
+  document.getElementById('uk-ragu').addEventListener('click', function () {
+    var b = tombol[kini + 1]; b.classList.toggle('ragu'); segar(); tampil(kini);
+  });
+  root.addEventListener('change', function () { segar(); simpan(); });
+  document.addEventListener('keydown', function (e) {
+    if (selesai || document.getElementById('uk-cat').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'radio') return;
+    if (e.key === 'ArrowRight') { tampil(kini + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { tampil(kini - 1); e.preventDefault(); }
+    else if (/^[a-eA-E]$/.test(e.key)) {
+      var r = soal[kini].querySelector('input[value="' + e.key.toUpperCase() + '"]');
+      if (r) { r.checked = true; segar(); simpan(); }
+    }
+  });
+
+  // ---- timer ----
+  var tEl = document.getElementById('uk-timer');
+  function fmt(d) { d = Math.max(0, Math.round(d)); var j = Math.floor(d / 3600), m = Math.floor(d % 3600 / 60), s = d % 60;
+    return (j ? j + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s).slice(-2); }
+  function mulaiTimer(detik) {
+    var akhir = Date.now() + detik * 1000;
+    function tik() {
+      var sisa = (akhir - Date.now()) / 1000;
+      tEl.textContent = fmt(sisa); tEl.hidden = false;
+      tEl.classList.toggle('akhir', sisa <= 300 && sisa > 0);
+      if (sisa <= 0) { clearInterval(tId); kirim(); }
+    }
+    tik(); tId = setInterval(tik, 1000);
+  }
+  function mulai(sisa, ke) {
+    document.getElementById('uk-intro').hidden = true;
+    document.getElementById('uk-cat').hidden = false;
+    document.getElementById('uk-prog').hidden = false;
+    document.getElementById('uk-kirim').hidden = false;
+    segar(); tampil(ke || 0); mulaiTimer(sisa);
+  }
+  document.getElementById('uk-mulai').addEventListener('click', function () { simpan({mulai: Date.now()}); mulai(DETIK, 0); });
+
+  // ---- kirim ----
+  var kirimBtn = document.getElementById('uk-kirim'), yakinT = null;
+  kirimBtn.addEventListener('click', function () {
+    if (selesai) return;
+    var kosong = TOTAL - segar(), r = ragu().length;
+    if ((kosong > 0 || r > 0) && !kirimBtn.dataset.yakin) {
+      kirimBtn.dataset.yakin = 1;
+      kirimBtn.textContent = (kosong ? kosong + ' kosong' : r + ' ragu') + ' · klik lagi';
+      clearTimeout(yakinT);
+      yakinT = setTimeout(function () { delete kirimBtn.dataset.yakin; kirimBtn.textContent = 'Selesai'; }, 4000);
+      return;
+    }
+    kirim();
+  });
+  function kirim() {
+    if (selesai) return;
+    selesai = true; clearInterval(tId); clearTimeout(yakinT);
+    kirimBtn.disabled = true; kirimBtn.textContent = 'Menilai…';
+    fetch(URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()},
+                body: JSON.stringify({jawaban: jawaban()})})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(hasil)
+      .catch(function () { selesai = false; kirimBtn.disabled = false; kirimBtn.textContent = 'Gagal mengirim · coba lagi'; });
+  }
+
+  // ---- hasil ----
+  var NAMA = {teknis: 'Teknis', manajerial: 'Manajerial', sosial_kultural: 'Sosial Kultural'};
+  function batang(label, nilai, ket) {
+    return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.86rem"><span>' + label +
+      '</span><b>' + nilai.toFixed(1) + '</b></div><div class="uk-batang"><i style="width:' + Math.min(100, nilai) + '%"></i></div>' +
+      (ket ? '<div class="uk-catatan" style="font-size:.74rem">' + ket + '</div>' : '') + '</div>';
+  }
+  function hasil(h) {
+    document.getElementById('uk-intro').hidden = true;
+    document.getElementById('uk-cat').hidden = false;
+    document.getElementById('uk-langkah').hidden = true;
+    root.querySelector('.uk-cat').classList.add('uk-selesai');
+    var isi = document.getElementById('uk-isi');
+    isi.classList.add('uk-rev');
+    root.querySelectorAll('.uk-opsi input').forEach(function (el) { el.disabled = true; });
+    var per = {};
+    h.rincian.forEach(function (r) { per[r.n] = r; });
+    soal.forEach(function (s) {
+      s.classList.remove('uk-sembunyi');
+      var r = per[s.dataset.n]; if (!r) return;
+      var penuh = r.poin === r.maks;
+      s.classList.add(penuh ? 'benar' : 'kurang');
+      s.querySelectorAll('.uk-opsi label').forEach(function (l) {
+        var hrf = l.dataset.h;
+        if (hrf === r.kunci) l.classList.add('kunci');
+        else if (hrf === r.pilih) l.classList.add('salah');
+        if (r.kompetensi !== 'teknis') l.insertAdjacentHTML('beforeend', '<span class="poin">' + (r.nilai[hrf] || 0) + ' poin</span>');
+      });
+      var st = r.kompetensi === 'teknis'
+        ? (r.pilih ? (penuh ? '✓ Benar' : '✗ Salah · jawaban Anda ' + esc(r.pilih)) : '✗ Tidak dijawab') + ' · kunci ' + esc(r.kunci)
+        : (r.pilih ? 'Pilihan Anda ' + esc(r.pilih) + ' · ' + r.poin + ' dari 5 poin' : 'Tidak dijawab · 0 poin') + ' · terbaik ' + esc(r.kunci);
+      s.insertAdjacentHTML('beforeend', '<div class="uk-bahas"><b>' + st + '</b>' + esc(r.pembahasan) + '</div>');
+      var t = tombol[s.dataset.n];
+      t.classList.remove('isi', 'ragu', 'kini');
+      t.classList.add(penuh ? 'ok' : (r.poin > 0 ? 'sebagian' : 'no'));
+    });
+    document.getElementById('uk-legenda').innerHTML = '<span><i style="background:var(--uk-ok)"></i>Benar / 5 poin</span>' +
+      '<span><i style="background:var(--uk-ragu)"></i>1–4 poin</span><span><i style="background:var(--uk-no)"></i>Salah / kosong</span>';
+    var topik = h.topik.slice().sort(function (a, b) { return a.benar / a.total - b.benar / b.total; });
+    var ring = document.getElementById('uk-ringkasan');
+    ring.innerHTML = '<div class="uk-panel"><div class="uk-hasil">' +
+      '<div class="uk-cincin" style="--p:' + h.akhir + ';--warna:' + (h.lulus ? 'var(--uk-ok)' : 'var(--uk-no)') + '"><b>' + h.akhir.toFixed(1) + '</b><small>nilai akhir</small></div>' +
+      '<div><span class="uk-status ' + (h.lulus ? 'lulus' : 'gagal') + '">' + (h.lulus ? 'Memenuhi' : 'Belum memenuhi') + ' nilai minimal ' + h.minimal + '</span>' +
+      batang('Teknis (' + h.bobot_teknis + '%)', h.teknis.nilai, h.teknis.benar + ' dari ' + h.teknis.total + ' benar') +
+      batang('Manajerial', h.manajerial.nilai, h.manajerial.poin + ' dari ' + h.manajerial.maks + ' poin') +
+      batang('Sosial kultural', h.sosial_kultural.nilai, h.sosial_kultural.poin + ' dari ' + h.sosial_kultural.maks + ' poin') +
+      '<div class="uk-catatan">Nilai akhir = ' + h.bobot_teknis + '% × teknis + ' + (100 - h.bobot_teknis) + '% × gabungan manajerial dan sosial kultural (' + h.manajerial_sosial.toFixed(1) + ').</div>' +
+      '</div></div>' +
+      '<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">Nilai teknis per topik</summary><table class="uk-tbl" style="margin-top:8px"><thead><tr><th>Topik</th><th>Benar</th></tr></thead><tbody>' +
+      topik.map(function (t) { return '<tr><td>' + esc(t.topik) + '</td><td>' + t.benar + ' / ' + t.total + '</td></tr>'; }).join('') +
+      '</tbody></table></details>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">' +
+      '<label class="uk-catatan"><input type="checkbox" id="uk-salah"> Tampilkan hanya yang belum benar / belum 5 poin</label>' +
+      '<button class="uk-btn ghost kecil" id="uk-ulang" type="button">Ulangi paket ini</button>' +
+      '<a class="uk-btn kecil" href="' + '{% url "ukom:index" %}' + '">Paket lain</a></div></div>';
+    ring.hidden = false;
+    document.getElementById('uk-salah').addEventListener('change', function (e) { root.classList.toggle('hanya-salah', e.target.checked); });
+    document.getElementById('uk-ulang').addEventListener('click', function () { localStorage.removeItem(KDRAF); location.reload(); });
+    kirimBtn.textContent = 'Nilai ' + h.akhir.toFixed(1);
+    tEl.hidden = true;
+    document.getElementById('uk-prog').hidden = true;
+    try {
+      var semua = JSON.parse(localStorage.getItem('ukom:hasil') || '{}');
+      semua[NOMOR] = {akhir: Math.round(h.akhir * 10) / 10, lulus: h.lulus, t: Date.now()};
+      localStorage.setItem('ukom:hasil', JSON.stringify(semua));
+      localStorage.removeItem(KDRAF);
+    } catch (e) {}
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ---- pulihkan draf ----
+  var d = draf();
+  Object.keys(d.jawaban || {}).forEach(function (n) {
+    var r = root.querySelector('input[name="q' + n + '"][value="' + CSS.escape(d.jawaban[n]) + '"]'); if (r) r.checked = true;
+  });
+  (d.ragu || []).forEach(function (n) { tombol[n] && tombol[n].classList.add('ragu'); });
+  if (d.mulai) mulai(Math.max(DETIK - (Date.now() - d.mulai) / 1000, 0), d.kini || 0);
+})();
+</script>
+{% endblock %}
