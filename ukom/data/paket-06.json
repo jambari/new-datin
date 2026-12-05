@@ -1,0 +1,1309 @@
+{
+ "nomor": 6,
+ "judul": "Klimatologi dan Layanan Iklim",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_madya",
+ "tema": "Sistem iklim, ENSO, IOD, monsun dan zona musim, analisis statistik iklim, prakiraan musim, indeks kekeringan, iklim ekstrem, perubahan iklim, dan layanan iklim sektoral",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Sistem iklim",
+   "q": "Komponen sistem iklim yang memiliki kapasitas panas terbesar sehingga berperan sebagai memori iklim jangka panjang adalah …",
+   "o": [
+    "lautan",
+    "atmosfer bagian atas yang tipis dan cepat berubah",
+    "biosfer daratan yang mencakup hutan tropis",
+    "kriosfer di wilayah pegunungan tropis",
+    "litosfer yang menyimpan panas dari inti bumi"
+   ],
+   "p": "Kapasitas panas lautan jauh lebih besar daripada atmosfer, sehingga lautan menyimpan dan melepaskan panas secara perlahan dan menentukan variabilitas iklim antar-musim hingga dekade."
+  },
+  {
+   "k": "T",
+   "t": "Sistem iklim",
+   "q": "Sirkulasi Walker adalah sirkulasi atmosfer …",
+   "o": [
+    "zonal sepanjang ekuator Pasifik dengan udara naik di barat dan turun di timur",
+    "meridional dari ekuator ke lintang 30° di kedua belahan bumi yang membentuk sel Hadley tahunan",
+    "di lintang tinggi yang membawa udara dingin dari kutub",
+    "vertikal di atas gunung yang terjadi setiap hari",
+    "yang hanya terjadi di Samudra Atlantik bagian utara"
+   ],
+   "p": "Pada kondisi normal, udara naik di atas Benua Maritim yang hangat dan turun di Pasifik timur. Sirkulasi ini melemah atau bergeser saat El Niño."
+  },
+  {
+   "k": "T",
+   "t": "Sistem iklim",
+   "q": "Arus Lintas Indonesia (Arlindo) mengalirkan massa air dari …",
+   "o": [
+    "Samudra Pasifik ke Samudra Hindia melalui perairan Indonesia",
+    "Samudra Hindia ke Samudra Pasifik melalui Selat Malaka",
+    "Laut Cina Selatan ke Samudra Arktik",
+    "Samudra Atlantik ke Samudra Pasifik melalui Selat Torres",
+    "Laut Jawa ke Laut Banda hanya saat musim hujan"
+   ],
+   "p": "Arlindo membawa air hangat Pasifik ke Samudra Hindia melalui Selat Makassar, Laut Banda, dan celah Nusa Tenggara, sehingga memengaruhi neraca panas kedua samudra."
+  },
+  {
+   "k": "T",
+   "t": "ENSO",
+   "q": "Indeks yang digunakan untuk memantau ENSO berdasarkan anomali suhu muka laut di Pasifik tengah adalah …",
+   "o": [
+    "Niño 3.4",
+    "Dipole Mode Index",
+    "indeks MJO RMM",
+    "indeks K geomagnet",
+    "indeks Angot"
+   ],
+   "p": "Niño 3.4 (5°LU–5°LS, 170°BB–120°BB) adalah indeks utama ENSO. ONI (Oceanic Niño Index) adalah rata-rata bergerak 3 bulan anomali Niño 3.4."
+  },
+  {
+   "k": "T",
+   "t": "ENSO",
+   "q": "Kondisi La Niña ditetapkan bila anomali indeks Niño 3.4 (ONI) bertahan …",
+   "o": [
+    "≤ −0,5 °C selama beberapa periode berturut-turut",
+    "≥ +0,5 °C selama satu bulan saja tanpa memperhatikan periode berikutnya",
+    "tepat nol selama satu musim",
+    "di antara −0,1 dan +0,1 °C",
+    "≥ +2 °C selama satu minggu"
+   ],
+   "p": "NOAA menetapkan La Niña bila ONI ≤ −0,5 °C selama setidaknya lima periode 3 bulanan yang tumpang tindih. El Niño ≥ +0,5 °C."
+  },
+  {
+   "k": "T",
+   "t": "ENSO",
+   "q": "Southern Oscillation Index (SOI) dihitung dari perbedaan tekanan udara antara …",
+   "o": [
+    "Tahiti dan Darwin",
+    "Jakarta dan Singapura",
+    "Hawaii dan Tokyo",
+    "Lima dan Sydney",
+    "Mumbai dan Perth"
+   ],
+   "p": "SOI memakai selisih anomali tekanan Tahiti dikurangi Darwin. SOI negatif berkepanjangan berkaitan dengan El Niño, positif dengan La Niña."
+  },
+  {
+   "k": "T",
+   "t": "ENSO",
+   "q": "Dampak El Niño terhadap curah hujan di Indonesia paling kuat terasa pada musim …",
+   "o": [
+    "kemarau dan peralihan ke musim hujan (Juli–Oktober)",
+    "puncak musim hujan Desember–Februari di seluruh wilayah",
+    "hanya di wilayah pola ekuatorial",
+    "hanya di wilayah dengan pola hujan lokal",
+    "tidak berpengaruh pada musim apa pun"
+   ],
+   "p": "Pengaruh ENSO pada hujan di Indonesia paling kuat pada JJA–SON. Pada puncak musim hujan, pengaruhnya lebih lemah karena dominasi monsun."
+  },
+  {
+   "k": "T",
+   "t": "ENSO",
+   "q": "Pengaruh ENSO terhadap hujan di wilayah pola lokal seperti sebagian Maluku dan Papua bagian tengah umumnya …",
+   "o": [
+    "lebih lemah atau berbeda dibanding wilayah pola monsunal",
+    "sama persis dengan wilayah Jawa dan Nusa Tenggara yang berpola monsunal kuat",
+    "selalu berlawanan arah dengan wilayah lain",
+    "tidak dapat diteliti karena tidak ada data",
+    "selalu paling kuat di seluruh Indonesia"
+   ],
+   "p": "Wilayah dengan pola hujan lokal dipengaruhi faktor lokal seperti topografi dan angin laut, sehingga respons terhadap ENSO dapat lemah atau berbeda fase."
+  },
+  {
+   "k": "T",
+   "t": "IOD",
+   "q": "Dipole Mode Index (DMI) dihitung dari selisih anomali suhu muka laut antara …",
+   "o": [
+    "Samudra Hindia barat dan Samudra Hindia tenggara (barat Sumatra)",
+    "Laut Jawa dan Laut Banda",
+    "Pasifik tengah dan Pasifik timur",
+    "Laut Arab dan Teluk Benggala",
+    "Samudra Hindia utara dan Samudra Selatan"
+   ],
+   "p": "DMI = anomali SST kotak barat (50°BT–70°BT, 10°LS–10°LU) dikurangi kotak timur (90°BT–110°BT, 10°LS–0°). DMI positif berarti barat lebih hangat dari timur."
+  },
+  {
+   "k": "T",
+   "t": "IOD",
+   "q": "IOD positif yang terjadi bersamaan dengan El Niño umumnya menyebabkan …",
+   "o": [
+    "kekeringan yang lebih parah di sebagian besar Indonesia",
+    "curah hujan di atas normal di Sumatra dan Jawa",
+    "tidak ada perubahan curah hujan",
+    "banjir besar di seluruh Kalimantan",
+    "suhu muka laut di barat Sumatra meningkat tajam sehingga hujan di Sumatra bertambah"
+   ],
+   "p": "Keduanya mengurangi konveksi di Indonesia sehingga dampaknya saling memperkuat, seperti pada 1997 dan 2015 dengan kekeringan dan kebakaran hutan luas."
+  },
+  {
+   "k": "T",
+   "t": "IOD",
+   "q": "Fenomena IOD biasanya berkembang dan mencapai puncaknya pada bulan …",
+   "o": [
+    "September–November",
+    "Desember–Februari",
+    "Maret–Mei",
+    "sepanjang tahun dengan kekuatan sama",
+    "Januari saja"
+   ],
+   "p": "IOD umumnya mulai berkembang sekitar Mei–Juni, memuncak September–November, dan meluruh menjelang Desember ketika monsun barat laut menguat."
+  },
+  {
+   "k": "T",
+   "t": "Monsun dan musim",
+   "q": "Pola curah hujan monsunal di Indonesia dicirikan oleh …",
+   "o": [
+    "satu puncak musim hujan sekitar Desember–Februari",
+    "dua puncak hujan sekitar Maret dan Oktober",
+    "satu puncak hujan sekitar Juni–Juli",
+    "hujan merata sepanjang tahun",
+    "tidak ada perbedaan musim hujan dan kemarau"
+   ],
+   "p": "Pola monsunal (unimodal) memiliki satu puncak pada DJF. Pola ekuatorial memiliki dua puncak (bimodal), sedangkan pola lokal berkebalikan dengan monsunal."
+  },
+  {
+   "k": "T",
+   "t": "Monsun dan musim",
+   "q": "Pola hujan ekuatorial yang memiliki dua puncak hujan berkaitan dengan …",
+   "o": [
+    "dua kali lintasan semu Matahari melewati ekuator",
+    "dua kali pergantian monsun Asia dan Australia di Jawa",
+    "pengaruh La Niña yang terjadi setiap enam bulan",
+    "pasang surut air laut yang berulang dua kali sehari",
+    "dua kali gerhana Matahari setiap tahun"
+   ],
+   "p": "Di dekat ekuator, Matahari melintas di atas kepala sekitar Maret dan September, sehingga konveksi maksimum dua kali dan menghasilkan dua puncak hujan."
+  },
+  {
+   "k": "T",
+   "t": "Monsun dan musim",
+   "q": "Menurut kriteria BMKG, awal musim hujan ditetapkan bila jumlah curah hujan satu dasarian ≥ 50 mm dan …",
+   "o": [
+    "diikuti dua dasarian berikutnya yang juga ≥ 50 mm",
+    "terjadi hujan lebat minimal satu hari dalam dasarian tersebut di sebagian besar pos",
+    "suhu udara turun di bawah 25 °C",
+    "angin berbalik dari timur ke barat",
+    "jumlah hari hujan lebih dari 20 hari"
+   ],
+   "p": "Awal musim hujan: curah hujan dasarian ≥ 50 mm diikuti dua dasarian berikutnya. Awal kemarau: < 50 mm diikuti dua dasarian berikutnya."
+  },
+  {
+   "k": "T",
+   "t": "Monsun dan musim",
+   "q": "Zona Musim (ZOM) adalah …",
+   "o": [
+    "wilayah yang pola hujan rata-ratanya memiliki perbedaan jelas antara musim hujan dan kemarau",
+    "batas wilayah administratif kabupaten untuk prakiraan cuaca",
+    "area cakupan satu radar cuaca",
+    "wilayah yang selalu mengalami kekeringan",
+    "zona yang hanya dipengaruhi monsun Asia"
+   ],
+   "p": "ZOM adalah daerah dengan pola hujan yang membedakan musim hujan dan kemarau secara jelas. Wilayah tanpa perbedaan jelas disebut Non-ZOM. BMKG memperbarui pembagian ZOM berdasarkan normal terbaru."
+  },
+  {
+   "k": "T",
+   "t": "Monsun dan musim",
+   "q": "Prakiraan musim BMKG menyatakan sifat hujan 'di atas normal' bila curah hujan musim diperkirakan …",
+   "o": [
+    "lebih dari 115% dari rata-rata",
+    "kurang dari 85% dari rata-rata",
+    "antara 85% dan 115% dari rata-rata",
+    "lebih dari 200 mm per bulan",
+    "sama dengan curah hujan tahun lalu"
+   ],
+   "p": "Sifat hujan: atas normal > 115%, normal 85–115%, bawah normal < 85% dari rata-rata klimatologis."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Untuk menyatakan tren curah hujan tahunan yang tidak berdistribusi normal, uji statistik nonparametrik yang lazim digunakan adalah …",
+   "o": [
+    "uji Mann-Kendall",
+    "uji-t berpasangan",
+    "analisis varians satu arah",
+    "uji chi-kuadrat goodness of fit",
+    "uji Shapiro-Wilk"
+   ],
+   "p": "Uji Mann-Kendall menguji tren monoton tanpa asumsi distribusi. Besar tren sering diestimasi dengan Sen's slope. Shapiro-Wilk menguji normalitas, bukan tren."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Homogenisasi data iklim dilakukan untuk …",
+   "o": [
+    "menghilangkan lompatan buatan akibat perpindahan stasiun atau penggantian alat",
+    "mengisi seluruh data yang hilang dengan nilai rata-rata stasiun terdekat di sekitarnya",
+    "mengubah data harian menjadi data bulanan",
+    "menyamakan nilai semua stasiun di satu provinsi",
+    "menghapus kejadian iklim ekstrem dari data"
+   ],
+   "p": "Inhomogenitas dari faktor nonklimatis (relokasi, perubahan alat, lingkungan) dapat menimbulkan tren palsu. Metode seperti SNHT atau RHtest mendeteksi dan mengoreksinya."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Distribusi peluang yang lazim digunakan untuk memodelkan curah hujan bulanan atau musiman yang tidak simetris dan bernilai positif adalah distribusi …",
+   "o": [
+    "gamma",
+    "normal standar",
+    "seragam",
+    "binomial",
+    "Poisson"
+   ],
+   "p": "Curah hujan bernilai nol atau positif dan menceng ke kanan. Distribusi gamma sering dipakai, misalnya dalam perhitungan SPI."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Untuk analisis nilai ekstrem curah hujan harian maksimum tahunan, distribusi yang lazim digunakan adalah …",
+   "o": [
+    "Generalized Extreme Value (GEV) atau Gumbel",
+    "distribusi normal standar",
+    "distribusi seragam diskret",
+    "distribusi binomial negatif",
+    "distribusi beta simetris"
+   ],
+   "p": "Teori nilai ekstrem memakai GEV (termasuk Gumbel sebagai kasus khusus) untuk maksimum blok tahunan, sehingga periode ulang dapat dihitung."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Curah hujan dengan periode ulang 50 tahun berarti …",
+   "o": [
+    "peluang terlampaui dalam satu tahun sebesar 2%",
+    "hujan itu pasti terjadi setiap 50 tahun sekali",
+    "hujan itu tidak mungkin terjadi dua kali dalam 50 tahun",
+    "hujan itu terjadi tepat 50 tahun setelah kejadian terakhir",
+    "intensitasnya 50 mm per jam"
+   ],
+   "p": "Periode ulang T berarti peluang tahunan 1/T. Kejadian 50 tahunan dapat terjadi dua kali dalam beberapa tahun berturut-turut."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Koefisien korelasi Pearson antara indeks Niño 3.4 dan curah hujan JJA di suatu stasiun sebesar −0,7 menunjukkan bahwa …",
+   "o": [
+    "saat Niño 3.4 tinggi, hujan JJA cenderung rendah",
+    "saat Niño 3.4 tinggi, hujan JJA pasti tinggi di semua stasiun di wilayah tersebut",
+    "keduanya tidak berhubungan",
+    "El Niño menyebabkan 70% hujan JJA",
+    "hujan JJA memengaruhi suhu Pasifik"
+   ],
+   "p": "Korelasi negatif kuat menandakan hubungan berlawanan arah. Korelasi tidak membuktikan sebab-akibat dan tidak berarti persentase kontribusi."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Analisis EOF (Empirical Orthogonal Function) pada data iklim spasial digunakan untuk …",
+   "o": [
+    "mengekstrak pola utama variabilitas dan deret waktunya",
+    "menghitung curah hujan maksimum harian",
+    "menentukan lokasi stasiun yang hilang",
+    "mengoreksi bias model iklim secara langsung",
+    "menghitung periode ulang banjir"
+   ],
+   "p": "EOF (analisis komponen utama) menguraikan medan spasial menjadi pola ortogonal yang menjelaskan varians terbesar, misalnya pola ENSO pada SST Pasifik."
+  },
+  {
+   "k": "T",
+   "t": "Kekeringan",
+   "q": "Standardized Precipitation Index (SPI) bernilai −2,1 menunjukkan kondisi …",
+   "o": [
+    "amat kering",
+    "normal",
+    "agak basah",
+    "sangat basah",
+    "agak kering ringan"
+   ],
+   "p": "Klasifikasi SPI: ≤ −2,0 amat kering (extremely dry), −1,5 s.d. −1,99 sangat kering, −1,0 s.d. −1,49 kering, −0,99 s.d. 0,99 normal."
+  },
+  {
+   "k": "T",
+   "t": "Kekeringan",
+   "q": "Monitoring hari tanpa hujan (HTH) berturut-turut dipakai BMKG untuk peringatan dini …",
+   "o": [
+    "kekeringan meteorologis",
+    "banjir rob di pesisir akibat kenaikan pasang laut purnama",
+    "gempa bumi tektonik",
+    "badai geomagnet",
+    "gelombang tinggi"
+   ],
+   "p": "Deret hari tanpa hujan yang panjang (misalnya > 30 atau > 60 hari) menjadi dasar peringatan dini kekeringan meteorologis untuk sektor pertanian dan air bersih."
+  },
+  {
+   "k": "T",
+   "t": "Kekeringan",
+   "q": "Kekeringan hidrologis berbeda dengan kekeringan meteorologis karena …",
+   "o": [
+    "berkaitan dengan berkurangnya pasokan air sungai, waduk, dan air tanah",
+    "hanya ditentukan oleh jumlah hari tanpa hujan",
+    "terjadi lebih cepat daripada kekeringan meteorologis dan langsung muncul pada hari tanpa hujan pertama",
+    "tidak pernah terjadi di daerah tropis",
+    "hanya diukur dengan suhu udara maksimum"
+   ],
+   "p": "Kekeringan meteorologis adalah defisit hujan. Kekeringan hidrologis muncul kemudian berupa berkurangnya debit dan cadangan air, sehingga memiliki jeda waktu."
+  },
+  {
+   "k": "T",
+   "t": "Iklim ekstrem",
+   "q": "Indeks ETCCDI 'Rx1day' menyatakan …",
+   "o": [
+    "curah hujan harian maksimum dalam satu periode",
+    "jumlah hari dengan curah hujan ≥ 1 mm",
+    "rata-rata curah hujan harian",
+    "jumlah hari kering berturut-turut terpanjang",
+    "suhu maksimum harian tertinggi"
+   ],
+   "p": "Rx1day adalah hujan satu hari maksimum per bulan atau tahun. CDD adalah hari kering berturut-turut terpanjang, R1mm jumlah hari hujan ≥ 1 mm."
+  },
+  {
+   "k": "T",
+   "t": "Iklim ekstrem",
+   "q": "Indeks 'TX90p' dalam kumpulan ETCCDI mengukur …",
+   "o": [
+    "persentase hari dengan suhu maksimum di atas persentil ke-90",
+    "rata-rata suhu maksimum 90 hari",
+    "jumlah hari dengan suhu di atas 90 °F",
+    "suhu maksimum tertinggi dalam 90 tahun",
+    "hari dengan kelembapan di atas 90%"
+   ],
+   "p": "TX90p mengukur frekuensi hari panas relatif terhadap persentil ke-90 periode acuan, dipakai untuk memantau tren suhu ekstrem."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Menurut laporan IPCC AR6, kenaikan suhu permukaan global periode 2011–2020 dibanding 1850–1900 adalah sekitar …",
+   "o": [
+    "1,1 °C",
+    "0,1 °C",
+    "3,5 °C",
+    "5 °C",
+    "0 °C"
+   ],
+   "p": "IPCC AR6 WG1 menyatakan suhu permukaan global 2011–2020 sekitar 1,09 °C lebih hangat dibanding 1850–1900."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Skenario SSP (Shared Socioeconomic Pathways) dalam proyeksi iklim IPCC AR6 menggambarkan …",
+   "o": [
+    "jalur sosial-ekonomi dan emisi masa depan yang berbeda",
+    "jenis satelit cuaca yang digunakan",
+    "posisi stasiun pengamatan iklim global",
+    "tahapan pengembangan model cuaca",
+    "jalur siklon tropis tahunan"
+   ],
+   "p": "SSP menggabungkan narasi sosial-ekonomi dengan tingkat forcing (misalnya SSP1-2.6, SSP2-4.5, SSP5-8.5) untuk proyeksi iklim."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Downscaling dinamis keluaran model iklim global dilakukan dengan …",
+   "o": [
+    "menjalankan model iklim regional resolusi tinggi dengan syarat batas dari model global",
+    "menghubungkan variabel global dan lokal dengan persamaan regresi empiris tanpa menjalankan model fisis apa pun",
+    "merata-ratakan beberapa stasiun pengamatan",
+    "menghapus bias model dengan menambahkan konstanta",
+    "memperbesar gambar peta model secara visual"
+   ],
+   "p": "Downscaling dinamis memakai model regional (misalnya RegCM, WRF) berbatas model global. Downscaling statistik memakai hubungan empiris antara skala besar dan lokal."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Metode koreksi bias quantile mapping pada keluaran model iklim bekerja dengan …",
+   "o": [
+    "menyesuaikan distribusi model agar cocok dengan distribusi observasi",
+    "menambahkan selisih rata-rata saja ke setiap nilai keluaran model tanpa melihat sebarannya",
+    "menghapus nilai ekstrem dari keluaran model",
+    "mengganti keluaran model dengan data observasi",
+    "mengalikan semua nilai dengan angka acak"
+   ],
+   "p": "Quantile mapping memetakan setiap kuantil model ke kuantil observasi pada periode acuan, sehingga bias rata-rata dan sebaran terkoreksi."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Gas rumah kaca yang memberikan kontribusi forcing radiatif antropogenik terbesar adalah …",
+   "o": [
+    "karbon dioksida (CO₂)",
+    "nitrogen (N₂)",
+    "oksigen (O₂)",
+    "argon (Ar)",
+    "neon (Ne)"
+   ],
+   "p": "CO₂ memberi forcing antropogenik terbesar. Metana dan dinitrogen oksida juga penting. N₂, O₂, dan Ar bukan gas rumah kaca yang signifikan."
+  },
+  {
+   "k": "T",
+   "t": "Perubahan iklim",
+   "q": "Kenaikan muka laut global terutama disebabkan oleh …",
+   "o": [
+    "pemuaian termal air laut dan mencairnya es daratan",
+    "meningkatnya curah hujan di lautan",
+    "pergeseran lempeng tektonik",
+    "penguapan air laut yang berkurang",
+    "aktivitas gunung api bawah laut"
+   ],
+   "p": "Kontributor utama adalah ekspansi termal dan pencairan gletser serta lapisan es Greenland dan Antartika. Penurunan tanah lokal juga memperparah kenaikan relatif di pesisir."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan musim",
+   "q": "Prakiraan musim yang dikeluarkan dalam bentuk peluang tercile (bawah normal, normal, atas normal) lebih tepat dibandingkan prakiraan deterministik karena …",
+   "o": [
+    "mengungkapkan ketidakpastian yang melekat pada prakiraan jangka panjang",
+    "selalu memberi nilai curah hujan yang pasti sehingga pengguna tidak perlu menimbang risiko apa pun",
+    "lebih mudah dihitung tanpa model",
+    "tidak memerlukan data historis",
+    "hanya berlaku untuk wilayah ekuatorial"
+   ],
+   "p": "Prakiraan musim dipengaruhi kekacauan atmosfer, sehingga dinyatakan sebagai peluang. Pengguna dapat menimbang risiko berdasarkan peluang tersebut."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan musim",
+   "q": "Skor verifikasi yang lazim dipakai untuk prakiraan probabilistik kategori seperti prakiraan tercile adalah …",
+   "o": [
+    "Ranked Probability Skill Score (RPSS)",
+    "Root Mean Square Error saja",
+    "koefisien Nash–Sutcliffe",
+    "indeks K geomagnet",
+    "skala Beaufort"
+   ],
+   "p": "RPS/RPSS menilai prakiraan probabilistik multikategori. Brier score dipakai untuk kejadian biner. RMSE untuk prakiraan deterministik kontinu."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan musim",
+   "q": "Diagram reliabilitas (reliability diagram) digunakan untuk menilai …",
+   "o": [
+    "kesesuaian peluang prakiraan dengan frekuensi kejadian yang teramati",
+    "jumlah stasiun yang dipakai dalam prakiraan dibandingkan dengan jumlah stasiun yang tersedia di wilayah",
+    "kecepatan komputasi model",
+    "korelasi spasial antarstasiun",
+    "bias rata-rata suhu"
+   ],
+   "p": "Jika prakiraan 70% terjadi kira-kira 70% dari waktu, prakiraan disebut reliabel. Kurva di bawah diagonal menandakan prakiraan terlalu yakin."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan musim",
+   "q": "Model statistik prakiraan musim berbasis hubungan curah hujan dengan prediktor seperti SST dan indeks iklim, misalnya regresi atau CCA, rentan terhadap …",
+   "o": [
+    "overfitting dan perubahan hubungan dalam iklim yang berubah",
+    "kekurangan daya komputasi superkomputer",
+    "galat pembulatan bilangan biner",
+    "gangguan sinyal satelit",
+    "kerusakan sensor radar"
+   ],
+   "p": "Model statistik dapat terlalu menyesuaikan data latih dan bergantung pada stasioneritas hubungan. Validasi silang dan evaluasi berkala penting."
+  },
+  {
+   "k": "T",
+   "t": "Data iklim",
+   "q": "Data reanalisis seperti ERA5 adalah …",
+   "o": [
+    "hasil asimilasi pengamatan historis dengan model cuaca modern yang konsisten",
+    "data pengamatan mentah dari stasiun tanpa pengolahan yang disusun ulang ke dalam grid beresolusi tinggi",
+    "proyeksi iklim masa depan hingga 2100",
+    "data satelit cuaca yang belum dikalibrasi",
+    "prakiraan musim dari BMKG"
+   ],
+   "p": "Reanalisis memadukan pengamatan dengan satu sistem model dan asimilasi yang tetap sepanjang periode, menghasilkan data grid yang konsisten tetapi tetap berbias di beberapa wilayah."
+  },
+  {
+   "k": "T",
+   "t": "Data iklim",
+   "q": "Produk curah hujan estimasi satelit seperti GSMaP atau IMERG bermanfaat di Papua terutama karena …",
+   "o": [
+    "jaringan stasiun hujan di Papua jarang",
+    "lebih akurat dari penakar hujan di semua kondisi",
+    "tidak memerlukan validasi dengan data lapangan",
+    "resolusi waktunya tahunan",
+    "hanya tersedia untuk wilayah Papua"
+   ],
+   "p": "Di wilayah dengan stasiun jarang, estimasi satelit mengisi kekosongan spasial. Produk ini tetap perlu divalidasi karena bias, terutama di wilayah bergunung."
+  },
+  {
+   "k": "T",
+   "t": "Data iklim",
+   "q": "Format data grid multidimensi yang banyak digunakan untuk data iklim dan keluaran model adalah …",
+   "o": [
+    "NetCDF",
+    "miniSEED",
+    "METAR",
+    "JPEG",
+    "DOCX"
+   ],
+   "p": "NetCDF menyimpan variabel multidimensi (waktu, lintang, bujur, level) dengan metadata. miniSEED untuk data seismik, METAR untuk laporan cuaca bandara."
+  },
+  {
+   "k": "T",
+   "t": "Data iklim",
+   "q": "Perangkat lunak Python yang memudahkan analisis data NetCDF berlabel dimensi seperti waktu dan koordinat adalah …",
+   "o": [
+    "xarray",
+    "Django",
+    "ObsPy",
+    "Flask",
+    "BeautifulSoup"
+   ],
+   "p": "xarray menyediakan struktur DataArray dan Dataset berlabel dimensi serta integrasi dengan NetCDF dan dask untuk data besar."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim sektoral",
+   "q": "Informasi iklim yang paling relevan untuk penentuan awal tanam padi di sawah tadah hujan adalah …",
+   "o": [
+    "prakiraan awal musim hujan dan sifat hujan musim",
+    "data kecepatan angin maksimum harian",
+    "indeks UV harian",
+    "jarak pandang di bandara",
+    "tinggi gelombang laut"
+   ],
+   "p": "Sawah tadah hujan bergantung pada hujan, sehingga waktu awal musim hujan dan sifat hujan musim menentukan jadwal tanam dan pemilihan varietas."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim sektoral",
+   "q": "Sekolah Lapang Iklim (SLI) BMKG bertujuan untuk …",
+   "o": [
+    "meningkatkan pemahaman petani dalam memanfaatkan informasi iklim",
+    "melatih petani menjadi prakirawan cuaca yang dapat menerbitkan prakiraan resmi untuk desanya",
+    "membangun stasiun iklim di setiap desa",
+    "menggantikan penyuluh pertanian",
+    "menjual produk informasi iklim"
+   ],
+   "p": "SLI melatih petani dan penyuluh memahami serta menerapkan informasi iklim dalam keputusan budidaya untuk mengurangi risiko gagal panen."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim sektoral",
+   "q": "Informasi iklim yang dibutuhkan sektor kesehatan untuk peringatan dini demam berdarah adalah antara lain …",
+   "o": [
+    "curah hujan, suhu, dan kelembapan yang memengaruhi populasi nyamuk",
+    "data gempa bumi dan tsunami",
+    "indeks geomagnet harian",
+    "data radiosonde lapisan stratosfer",
+    "tinggi gelombang laut lepas"
+   ],
+   "p": "Hujan menyediakan tempat berkembang biak, sedangkan suhu dan kelembapan memengaruhi siklus hidup nyamuk Aedes dan virus dengue."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim sektoral",
+   "q": "Global Framework for Climate Services (GFCS) yang diprakarsai WMO memiliki sektor prioritas, yaitu …",
+   "o": [
+    "pertanian dan ketahanan pangan, air, kesehatan, pengurangan risiko bencana, dan energi",
+    "pertambangan, perbankan, dan pariwisata saja karena paling besar kontribusinya terhadap ekonomi nasional",
+    "penerbangan dan pelayaran internasional saja",
+    "pendidikan tinggi dan riset dasar saja",
+    "industri manufaktur dan perdagangan"
+   ],
+   "p": "GFCS menetapkan prioritas pertanian dan ketahanan pangan, sumber daya air, kesehatan, pengurangan risiko bencana, kemudian energi."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim sektoral",
+   "q": "Indeks risiko kebakaran hutan dan lahan berbasis cuaca yang dipakai BMKG mengadaptasi sistem …",
+   "o": [
+    "Fire Danger Rating System (FDRS) dengan Fine Fuel Moisture Code",
+    "Skala Intensitas Gempa",
+    "indeks Dst",
+    "indeks NDVI saja",
+    "Southern Oscillation Index"
+   ],
+   "p": "FDRS memakai indeks seperti FFMC dan Drought Code dari data cuaca untuk menilai kemudahan terbakar dan sulitnya pemadaman."
+  },
+  {
+   "k": "T",
+   "t": "Iklim lokal",
+   "q": "Efek pulau panas perkotaan (urban heat island) dapat menyebabkan …",
+   "o": [
+    "suhu kota lebih tinggi dari pinggiran, terutama malam hari",
+    "suhu kota lebih rendah dari pedesaan sepanjang hari karena bayangan gedung-gedung tinggi",
+    "hujan tidak pernah turun di kota",
+    "kelembapan kota selalu lebih tinggi",
+    "angin di kota selalu lebih kencang"
+   ],
+   "p": "Permukaan beton dan aspal menyimpan panas, sedikit vegetasi, dan panas buangan menyebabkan suhu kota lebih tinggi, paling jelas pada malam hari."
+  },
+  {
+   "k": "T",
+   "t": "Iklim lokal",
+   "q": "Klasifikasi iklim Köppen untuk sebagian besar wilayah Indonesia dataran rendah yang selalu basah adalah …",
+   "o": [
+    "Af (hutan hujan tropis)",
+    "BWh (gurun panas)",
+    "Cfb (oseanik sedang)",
+    "Dfc (subarktik)",
+    "ET (tundra)"
+   ],
+   "p": "Af: suhu bulan terdingin ≥ 18 °C dan curah hujan setiap bulan ≥ 60 mm. Wilayah dengan musim kering jelas termasuk Am atau Aw."
+  },
+  {
+   "k": "T",
+   "t": "Iklim lokal",
+   "q": "Klasifikasi iklim Oldeman yang banyak dipakai di Indonesia didasarkan pada …",
+   "o": [
+    "jumlah bulan basah dan bulan kering berturut-turut untuk pertanian",
+    "suhu rata-rata tahunan saja",
+    "ketinggian tempat dari permukaan laut saja",
+    "jenis vegetasi alami",
+    "arah angin dominan"
+   ],
+   "p": "Oldeman memakai bulan basah (> 200 mm) dan bulan kering (< 100 mm) berturut-turut, dirancang untuk kebutuhan tanaman padi dan palawija."
+  },
+  {
+   "k": "T",
+   "t": "Iklim lokal",
+   "q": "Menurut klasifikasi Schmidt-Ferguson, iklim ditentukan dari nilai Q, yaitu …",
+   "o": [
+    "rasio rata-rata bulan kering terhadap rata-rata bulan basah",
+    "jumlah hujan tahunan dibagi 12",
+    "suhu maksimum dikurangi suhu minimum",
+    "jumlah hari hujan per tahun",
+    "rasio hujan siang dan malam"
+   ],
+   "p": "Q = rata-rata jumlah bulan kering (< 60 mm) / rata-rata jumlah bulan basah (> 100 mm) × 100%. Tipe A (sangat basah) hingga H (luar biasa kering)."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Evapotranspirasi potensial referensi (ET0) menurut FAO dihitung dengan metode …",
+   "o": [
+    "Penman-Monteith",
+    "Gutenberg-Richter",
+    "Omori-Utsu",
+    "Mann-Kendall",
+    "Beaufort"
+   ],
+   "p": "FAO-56 Penman-Monteith menghitung ET0 dari radiasi, suhu, kelembapan, dan angin. Nilai ini dikalikan koefisien tanaman (Kc) untuk kebutuhan air tanaman."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Neraca air lahan sederhana menghitung perubahan simpanan air tanah dari …",
+   "o": [
+    "curah hujan dikurangi evapotranspirasi, limpasan, dan perkolasi",
+    "suhu maksimum dikurangi suhu minimum",
+    "kecepatan angin dikali kelembapan",
+    "radiasi Matahari dikurangi albedo saja",
+    "jumlah hari hujan dibagi bulan kering"
+   ],
+   "p": "Neraca air: ΔS = P − ET − RO − perkolasi. Hasilnya menunjukkan periode surplus dan defisit air untuk tanaman."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Parameter yang dipantau BMKG sebagai partikel debu halus berdiameter kurang dari 2,5 mikrometer adalah …",
+   "o": [
+    "PM2.5",
+    "PM10",
+    "SO₂",
+    "O₃ permukaan",
+    "CO₂"
+   ],
+   "p": "PM2.5 adalah partikel halus yang dapat masuk ke saluran napas dalam. PM10 berdiameter < 10 µm. BMKG memantau konsentrasi partikulat di sejumlah kota."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Menurut UU 31/2009, informasi iklim yang wajib disebarluaskan meliputi antara lain …",
+   "o": [
+    "informasi iklim, prakiraan musim, dan peringatan dini iklim ekstrem",
+    "data kepegawaian instansi dan rencana anggaran tahunan yang harus diumumkan kepada publik",
+    "informasi harga komoditas pertanian",
+    "data kependudukan setiap desa",
+    "laporan keuangan daerah"
+   ],
+   "p": "UU 31/2009 mengatur informasi klimatologi publik, termasuk prakiraan iklim dan peringatan dini iklim ekstrem yang wajib disebarluaskan."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Pasal 22 PermenPANRB 23/2023 menetapkan bahwa uji kompetensi JF di bidang MKG diselenggarakan oleh …",
+   "o": [
+    "Instansi Pembina melalui unit pembina JF MKG",
+    "pemerintah daerah tempat pegawai bertugas bersama badan kepegawaian daerah",
+    "perguruan tinggi negeri yang ditunjuk",
+    "kantor regional BKN saja",
+    "atasan langsung pejabat fungsional"
+   ],
+   "p": "Instansi Pembina (BMKG) melalui unit yang membina JF (Pusbin JF MKG) menyelenggarakan uji kompetensi kenaikan jenjang."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Bobot teknis : manajerial-sosial kultural pada pola SE Kepala BKN 1/2026 untuk jenjang Ahli Madya adalah …",
+   "o": [
+    "65 : 35",
+    "70 : 30",
+    "75 : 25",
+    "60 : 40",
+    "80 : 20"
+   ],
+   "p": "Pola SE Kepala BKN 1/2026: Ahli Utama dan Ahli Madya 65:35, Ahli Muda 70:30, Ahli Pertama 75:25."
+  },
+  {
+   "k": "T",
+   "t": "Iklim Papua",
+   "q": "Curah hujan tahunan di sebagian wilayah pegunungan dan lereng selatan Papua dapat sangat tinggi (lebih dari 4000 mm) terutama karena …",
+   "o": [
+    "efek orografis pegunungan tinggi terhadap aliran udara lembap",
+    "pengaruh El Niño yang selalu kuat di Papua",
+    "letak Papua yang jauh dari lautan",
+    "angin monsun yang selalu bertiup dari daratan Australia yang kering",
+    "suhu udara yang sangat rendah sepanjang tahun"
+   ],
+   "p": "Pegunungan Tengah memaksa udara lembap naik sehingga terbentuk awan dan hujan orografis yang sangat tinggi di lereng-lereng tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Sistem iklim",
+   "q": "Umpan balik albedo es merupakan umpan balik positif karena …",
+   "o": [
+    "es yang mencair membuat permukaan lebih gelap sehingga menyerap lebih banyak panas",
+    "es yang mencair meningkatkan tutupan awan rendah di seluruh tropis sehingga radiasi Matahari makin banyak tertahan",
+    "es memantulkan radiasi inframerah dari bumi kembali ke permukaan",
+    "es yang mencair menurunkan kandungan CO₂ di atmosfer secara cepat",
+    "es yang bertambah membuat suhu global meningkat"
+   ],
+   "p": "Pemanasan mencairkan es, permukaan menjadi gelap (albedo turun), lebih banyak radiasi diserap, sehingga pemanasan diperkuat."
+  },
+  {
+   "k": "T",
+   "t": "Statistik iklim",
+   "q": "Anomali curah hujan bulanan didefinisikan sebagai …",
+   "o": [
+    "selisih nilai bulan itu terhadap rata-rata klimatologis bulan yang sama",
+    "nilai curah hujan tertinggi pada bulan tersebut",
+    "jumlah hujan bulan itu dibagi jumlah hari hujan",
+    "rata-rata curah hujan seluruh bulan dalam setahun",
+    "curah hujan bulan itu dikalikan seratus persen"
+   ],
+   "p": "Anomali = nilai − normal bulan yang sama. Sifat hujan BMKG memakai rasio terhadap normal (persen), sedangkan anomali memakai selisih."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Mitra pemerintah daerah meminta laporan kajian iklim menyebutkan bahwa banjir tahun ini murni akibat perubahan iklim agar mendapat dana adaptasi, padahal analisis menunjukkan faktor tata guna lahan juga besar. Anda …",
+   "o": [
+    "Menyajikan hasil analisis apa adanya termasuk peran tata guna lahan",
+    "Menuliskan sesuai permintaan karena dana adaptasi bermanfaat bagi masyarakat",
+    "Menghilangkan bagian tata guna lahan agar laporan lebih ringkas",
+    "Menyerahkan penyusunan kesimpulan kepada pemerintah daerah",
+    "Menunda laporan sampai mitra mengubah permintaannya"
+   ],
+   "p": "Integritas ilmiah menuntut kesimpulan sesuai bukti walaupun ada kepentingan pihak lain."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan pengolahan pada prakiraan musim yang sudah dirilis sehingga sifat hujan di dua ZOM keliru. Anda …",
+   "o": [
+    "Melapor ke pimpinan dan menerbitkan pemutakhiran resmi segera",
+    "Memperbaikinya pada rilis bulan depan tanpa pengumuman agar tidak menimbulkan kebingungan pengguna",
+    "Membiarkan karena hanya dua ZOM",
+    "Menunggu pengguna mengeluh sebelum memperbaiki",
+    "Menghapus diam-diam peta yang keliru dari situs"
+   ],
+   "p": "Integritas layanan publik berarti mengoreksi kesalahan secara terbuka dan segera."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta menjadi pembicara berbayar oleh perusahaan perkebunan tentang kajian iklim yang Anda susun di kantor. Anda …",
+   "o": [
+    "Mengikuti ketentuan izin dan pelaporan honorarium yang berlaku",
+    "Menerima tanpa melapor karena kegiatan dilakukan di luar jam kerja dan memakai cuti tahunan",
+    "Menerima dan memakai data internal yang belum dirilis",
+    "Menolak semua undangan agar aman",
+    "Mewakilkan kepada rekan tanpa izin pimpinan"
+   ],
+   "p": "Kegiatan di luar kedinasan yang berkaitan dengan jabatan harus mengikuti ketentuan izin, benturan kepentingan, dan gratifikasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Penyusunan prakiraan musim melibatkan analis dari beberapa stasiun klimatologi dengan metode berbeda. Sebagai koordinator Anda …",
+   "o": [
+    "Menyepakati metode verifikasi bersama dan memilih pendekatan berbasis kinerja",
+    "Memaksa semua stasiun memakai metode Anda",
+    "Membiarkan setiap stasiun merilis versinya sendiri",
+    "Mengambil rata-rata semua hasil tanpa evaluasi",
+    "Menunda rilis sampai semua stasiun sepakat sendiri"
+   ],
+   "p": "Kerjasama yang produktif membangun kesepakatan berbasis bukti kinerja."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dinas pertanian ingin menggabungkan data hujan BMKG dengan data pos hujan mereka, tetapi kualitas datanya berbeda. Anda …",
+   "o": [
+    "Mengusulkan kendali mutu bersama dan protokol berbagi data",
+    "Menolak karena data dinas tidak sesuai standar WMO dan dapat menurunkan mutu data BMKG",
+    "Menerima semua data tanpa pemeriksaan",
+    "Meminta dinas memakai data BMKG saja",
+    "Menyerahkan pengolahan sepenuhnya kepada dinas"
+   ],
+   "p": "Kolaborasi data yang baik dibangun dengan standar mutu dan protokol yang disepakati."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim Anda dan tim prakiraan cuaca berbeda pendapat tentang pesan peringatan dini kekeringan. Anda …",
+   "o": [
+    "Berdiskusi untuk menyelaraskan pesan sebelum rilis",
+    "Merilis versi tim Anda karena kekeringan adalah bidang iklim",
+    "Meminta tim prakiraan tidak berkomentar",
+    "Merilis kedua pesan berbeda",
+    "Menunda tanpa batas waktu"
+   ],
+   "p": "Pesan publik yang selaras menjaga kredibilitas instansi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Bupati bertanya apakah tahun depan akan terjadi kemarau panjang seperti 2015. Prakiraan menunjukkan peluang El Niño 55%. Anda …",
+   "o": [
+    "Menjelaskan peluang, dampak yang mungkin, dan langkah antisipasi yang bisa disiapkan",
+    "Memastikan kemarau panjang akan terjadi",
+    "Menyatakan tidak akan ada El Niño",
+    "Menolak menjawab karena belum pasti",
+    "Menjawab dengan istilah teknis tanpa penjelasan"
+   ],
+   "p": "Komunikasi risiko iklim yang baik menyampaikan peluang dan menerjemahkannya menjadi tindakan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Sebuah media menulis judul 'BMKG: Indonesia akan dilanda kekeringan ekstrem' yang tidak sesuai rilis. Anda …",
+   "o": [
+    "Menghubungi media untuk klarifikasi dan menyebarkan penjelasan yang benar",
+    "Mengabaikan karena media memang sering melebih-lebihkan dan publik biasanya akan membaca rilis resmi",
+    "Membalas dengan kritik keras di media sosial",
+    "Menuntut media secara hukum",
+    "Menghapus rilis dari situs"
+   ],
+   "p": "Klarifikasi yang cepat dan santun mengurangi salah persepsi publik."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda harus menjelaskan proyeksi iklim 2050 kepada perencana pembangunan daerah. Anda …",
+   "o": [
+    "Menyajikan rentang proyeksi, ketidakpastian, dan implikasinya bagi perencanaan",
+    "Menyajikan satu angka proyeksi saja agar mudah dipahami dan langsung dapat dipakai dalam dokumen perencanaan",
+    "Menyerahkan data model mentah",
+    "Menghindari pembahasan ketidakpastian",
+    "Menyajikan semua skenario tanpa ringkasan"
+   ],
+   "p": "Informasi proyeksi yang berguna menyertakan ketidakpastian dan relevansinya dengan keputusan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Skill prakiraan musim di wilayah Papua rendah dibanding wilayah lain. Anda …",
+   "o": [
+    "Menganalisis sumber galat dan mengembangkan pendekatan yang lebih sesuai wilayah",
+    "Menerima keadaan karena Papua memang sulit diprakirakan dan prakiraan wilayah lain sudah cukup baik",
+    "Menghentikan prakiraan musim di Papua",
+    "Menyalin prakiraan wilayah lain",
+    "Menunggu model global yang lebih baik"
+   ],
+   "p": "Orientasi pada hasil berarti terus meningkatkan mutu layanan walaupun tantangannya besar."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target jumlah petani peserta SLI tahun ini tercapai, tetapi survei menunjukkan sedikit yang menerapkan informasi iklim. Anda …",
+   "o": [
+    "Mengevaluasi materi dan pendampingan agar penerapan meningkat",
+    "Melaporkan target tercapai saja",
+    "Menambah jumlah peserta tahun depan",
+    "Menyalahkan petani yang tidak menerapkan",
+    "Mengganti SLI dengan brosur"
+   ],
+   "p": "Hasil sesungguhnya adalah manfaat bagi pengguna, bukan hanya jumlah keluaran."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Laporan analisis iklim tahunan unit Anda selalu terbit terlambat. Anda …",
+   "o": [
+    "Memetakan tahapan yang menghambat dan menyusun jadwal kerja yang realistis",
+    "Mempersingkat isi laporan secara drastis agar dapat terbit tepat waktu walaupun sebagian analisis hilang",
+    "Menunggu ada teguran",
+    "Menyalahkan keterlambatan data",
+    "Menghapus laporan dari target kinerja"
+   ],
+   "p": "Perbaikan proses kerja yang terencana meningkatkan ketepatan waktu."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Perusahaan konsultan meminta data iklim 30 tahun untuk analisis dampak lingkungan. Anda …",
+   "o": [
+    "Melayani sesuai ketentuan layanan data, termasuk tarif PNBP bila berlaku",
+    "Memberikan gratis tanpa prosedur",
+    "Menolak karena konsultan bersifat komersial",
+    "Memberikan data yang belum dikendalikan mutunya",
+    "Meminta imbalan pribadi"
+   ],
+   "p": "Layanan publik mengikuti ketentuan yang berlaku dan adil bagi semua pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Kelompok tani di daerah terpencil tidak memiliki akses internet untuk melihat informasi iklim. Anda …",
+   "o": [
+    "Mencari kanal alternatif seperti radio lokal atau penyuluh",
+    "Menyarankan mereka mencari sinyal internet di ibu kota kabupaten setiap awal bulan",
+    "Menganggap mereka bukan sasaran layanan",
+    "Mengirim surat setahun sekali",
+    "Menunggu infrastruktur internet tersedia"
+   ],
+   "p": "Pelayanan yang inklusif menyesuaikan kanal dengan kondisi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna mengeluh produk prakiraan musim sulit dipahami. Anda …",
+   "o": [
+    "Mengumpulkan masukan pengguna dan menyederhanakan tampilan produk",
+    "Menjelaskan kepada pengguna bahwa produk sudah sesuai standar dan perlu dipelajari dengan lebih teliti",
+    "Mengabaikan keluhan",
+    "Membuat produk baru tanpa konsultasi",
+    "Meminta pengguna belajar klimatologi"
+   ],
+   "p": "Layanan yang baik terus diperbaiki berdasarkan kebutuhan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Metode prakiraan musim berbasis pembelajaran mesin mulai banyak diteliti. Anda …",
+   "o": [
+    "Mempelajari dan menguji metode tersebut terhadap metode operasional",
+    "Menolak karena metode statistik sudah cukup dan pembelajaran mesin sulit dijelaskan kepada pengguna",
+    "Langsung menggantinya di operasional",
+    "Menunggu pusat menerapkannya",
+    "Meminta analis lain mempelajarinya"
+   ],
+   "p": "Ahli madya diharapkan mengikuti perkembangan ilmu dan mengujinya secara kritis."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis muda di unit Anda ingin menulis artikel ilmiah pertama tentang tren hujan ekstrem. Anda …",
+   "o": [
+    "Membimbing penyusunan metode dan memberi umpan balik naskah",
+    "Menyarankan menunggu sampai lebih berpengalaman karena artikel pertama biasanya ditolak oleh jurnal",
+    "Mengambil alih penulisan",
+    "Membiarkan tanpa bimbingan",
+    "Memintanya fokus pada tugas rutin saja"
+   ],
+   "p": "Membimbing rekan dalam karya ilmiah mengembangkan kapasitas organisasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum mahir pemrograman untuk mengolah data NetCDF berukuran besar. Anda …",
+   "o": [
+    "Menyusun target belajar dan berlatih dengan data kerja nyata",
+    "Tetap memakai lembar kerja manual",
+    "Meminta rekan mengolahkan selamanya",
+    "Menunggu pelatihan resmi",
+    "Menghindari tugas yang memerlukan data besar"
+   ],
+   "p": "Pengembangan diri yang terarah menutup kesenjangan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "BMKG memperbarui normal iklim dari 1981–2010 ke 1991–2020, sehingga banyak ambang sifat hujan berubah. Anda …",
+   "o": [
+    "Menjelaskan perubahan kepada pengguna dan menyesuaikan produk secara konsisten",
+    "Tetap memakai normal lama agar pengguna tidak bingung dan produk tahun ini dapat dibandingkan dengan tahun lalu",
+    "Memakai normal baru tanpa penjelasan",
+    "Menunggu pusat menjelaskan kepada pengguna",
+    "Memakai normal lama dan baru bergantian"
+   ],
+   "p": "Perubahan acuan perlu dikelola dengan komunikasi dan konsistensi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit Anda beralih dari analisis berbasis lembar kerja ke sistem basis data terpusat. Beberapa rekan khawatir. Anda …",
+   "o": [
+    "Membantu pelatihan dan menunjukkan manfaat sistem baru",
+    "Membiarkan rekan memakai cara lama sampai mereka sendiri merasa siap beralih ke sistem baru",
+    "Melaporkan rekan yang khawatir",
+    "Mengerjakan semua sendiri",
+    "Menolak sistem baru"
+   ],
+   "p": "Mengelola perubahan mencakup membantu orang lain beradaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Organisasi menugaskan Anda memimpin layanan iklim untuk sektor baru (energi). Anda …",
+   "o": [
+    "Mempelajari kebutuhan sektor energi dan membangun jejaring dengan pengguna",
+    "Menolak karena tidak berpengalaman",
+    "Menggunakan produk sektor pertanian apa adanya",
+    "Menunggu pengguna datang",
+    "Menyerahkan kepada pusat"
+   ],
+   "p": "Adaptasi terhadap peran baru dilakukan dengan belajar dan membangun hubungan dengan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Model dinamis memprakirakan hujan di atas normal, sedangkan model statistik memprakirakan normal untuk ZOM yang sama. Anda …",
+   "o": [
+    "Menimbang skill historis tiap model di wilayah itu lalu memutuskan secara terdokumentasi",
+    "Memilih model dinamis karena lebih canggih",
+    "Memilih model statistik karena lebih sederhana",
+    "Merilis keduanya",
+    "Menunda rilis"
+   ],
+   "p": "Keputusan berbasis kinerja historis dan terdokumentasi lebih dapat dipertanggungjawabkan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Indikator kekeringan menunjukkan HTH 45 hari di beberapa kabupaten dan prakiraan hujan masih rendah. Anda …",
+   "o": [
+    "Menerbitkan peringatan dini kekeringan sesuai kriteria dan menginformasikan pemda",
+    "Menunggu HTH mencapai 60 hari",
+    "Menunggu konfirmasi dinas pertanian tentang kondisi tanaman sebelum menerbitkan peringatan apa pun",
+    "Menginformasikan secara lisan saja",
+    "Menunggu media memberitakan"
+   ],
+   "p": "Keputusan peringatan dini mengikuti kriteria dan disampaikan tepat waktu."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran hanya cukup untuk satu dari dua kegiatan: pemasangan penakar hujan baru di Papua atau pelatihan SLI di Jawa. Anda …",
+   "o": [
+    "Merekomendasikan berdasarkan dampak terbesar terhadap layanan dan kesenjangan data",
+    "Memilih yang paling mudah dilaksanakan",
+    "Membagi anggaran sehingga keduanya tidak tuntas",
+    "Memilih yang diusulkan lebih dahulu",
+    "Menunda keduanya"
+   ],
+   "p": "Prioritas didasarkan pada dampak dan kebutuhan yang jelas."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Peneliti BRIN mengajak tim Anda menulis kajian bersama tentang tren hujan ekstrem di Papua, tetapi pembagian kontribusi belum jelas. Anda …",
+   "o": [
+    "Menyepakati pembagian peran, data, dan kepengarangan sejak awal secara tertulis",
+    "Menolak karena kajian internal BMKG sudah mencukupi kebutuhan",
+    "Menyetujui dan mengerjakan seluruh analisis agar kajian cepat selesai",
+    "Menyerahkan semua data kepada peneliti tanpa kesepakatan karena hasilnya tetap akan menyebut BMKG sebagai sumber",
+    "Menunda sampai ada perintah resmi dari pusat"
+   ],
+   "p": "Kerja sama yang sehat dimulai dari kesepakatan peran, tata kelola data, dan kepengarangan yang jelas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat di Papua memiliki kalender musim tradisional untuk berkebun. Anda menyusun informasi iklim untuk mereka. Anda …",
+   "o": [
+    "Mempelajari kalender tradisional dan mengaitkannya dengan informasi iklim",
+    "Mengganti kalender tradisional dengan informasi BMKG karena lebih akurat dan berbasis data pengamatan",
+    "Mengabaikan kalender tradisional",
+    "Menganggap kalender tradisional tidak ilmiah",
+    "Meminta masyarakat mengikuti kalender tanam nasional"
+   ],
+   "p": "Memadukan pengetahuan lokal dan ilmiah menghormati budaya dan meningkatkan pemanfaatan informasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat SLI, peserta dari dua suku berbeda enggan duduk dalam kelompok yang sama. Anda …",
+   "o": [
+    "Merancang kegiatan kelompok campuran yang mendorong kerja sama",
+    "Memisahkan kelompok berdasarkan suku agar diskusi berjalan lancar tanpa ketegangan",
+    "Membiarkan mereka memilih sendiri",
+    "Membatalkan kegiatan kelompok",
+    "Menegur peserta di depan umum"
+   ],
+   "p": "Kegiatan bersama dengan tujuan yang sama membangun saling percaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan Anda dari daerah lain dianggap 'orang luar' oleh petani mitra. Anda …",
+   "o": [
+    "Memperkenalkannya dengan baik dan melibatkannya dalam kegiatan bersama",
+    "Menggantinya dengan pegawai lokal agar petani mitra lebih mudah menerima kegiatan SLI",
+    "Membiarkan petani menilai sendiri",
+    "Memintanya bekerja di kantor saja",
+    "Mengabaikan"
+   ],
+   "p": "Menjembatani hubungan membantu rekan diterima dan memperkuat tim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penyuluh pertanian dari agama berbeda meminta jadwal SLI tidak bertepatan dengan ibadah mingguan. Anda …",
+   "o": [
+    "Menyesuaikan jadwal agar semua dapat hadir",
+    "Tetap pada jadwal karena sudah ditetapkan dan diumumkan kepada seluruh peserta sejak awal",
+    "Memintanya tidak ikut",
+    "Membagi jadwal per agama",
+    "Menyerahkan kepada kepala desa"
+   ],
+   "p": "Penyesuaian jadwal menunjukkan penghormatan terhadap kebebasan beribadah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Di media sosial, beredar anggapan bahwa kekeringan disebabkan oleh kelompok pendatang yang membuka lahan. Anda …",
+   "o": [
+    "Menyampaikan informasi iklim yang objektif tanpa menyudutkan kelompok mana pun",
+    "Ikut membenarkan anggapan tersebut",
+    "Membalas dengan menyalahkan masyarakat lokal",
+    "Mengabaikan sepenuhnya",
+    "Menyebarkan identitas penyebar"
+   ],
+   "p": "Informasi objektif yang netral mencegah konflik berbasis identitas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda diminta memilih lokasi pilot layanan iklim. Salah satu kabupaten tertinggal sulit dijangkau. Anda …",
+   "o": [
+    "Mempertimbangkannya secara adil karena kebutuhannya besar",
+    "Mengabaikan karena sulit dijangkau",
+    "Memilih kabupaten maju saja",
+    "Memilih kabupaten asal Anda",
+    "Menyerahkan pilihan kepada pimpinan tanpa kajian"
+   ],
+   "p": "Keadilan layanan memastikan kelompok tertinggal tidak terabaikan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam forum nasional, peserta mengolok-olok aksen pemateri dari Indonesia timur. Sebagai moderator Anda …",
+   "o": [
+    "Menghentikan olok-olok dan mengajak fokus pada substansi",
+    "Ikut tertawa",
+    "Membiarkan",
+    "Meminta pemateri berbicara dengan bahasa yang lebih baku agar tidak lagi ditertawakan peserta",
+    "Mengakhiri sesi"
+   ],
+   "p": "Moderator menjaga suasana saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim Anda menyusun buku saku iklim untuk masyarakat. Anda mengusulkan …",
+   "o": [
+    "Contoh, gambar, dan bahasa yang mewakili keragaman daerah",
+    "Contoh dari Jawa saja karena paling banyak penduduk dan paling banyak pengguna informasi iklim",
+    "Bahasa teknis agar seragam",
+    "Gambar dari luar negeri agar menarik",
+    "Hanya angka dan grafik"
+   ],
+   "p": "Materi yang mewakili keragaman membuat semua kelompok merasa dilibatkan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang petani lanjut usia tidak dapat membaca dan malu bertanya saat SLI. Anda …",
+   "o": [
+    "Menjelaskan secara lisan dan visual tanpa membuatnya malu",
+    "Memintanya membawa anggota keluarga yang bisa membaca pada pertemuan berikutnya",
+    "Melewatkannya",
+    "Memberi tugas tertulis seperti peserta lain",
+    "Menyarankannya tidak ikut sesi tertulis dan cukup mendengarkan rangkuman dari ketua kelompok tani"
+   ],
+   "p": "Menjaga martabat dan memastikan semua peserta memahami adalah wujud inklusivitas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan senior menolak bekerja sama dengan analis muda dari daerah lain karena perbedaan kebiasaan. Anda …",
+   "o": [
+    "Memfasilitasi dialog dan pembagian peran yang jelas",
+    "Memisahkan keduanya secara permanen ke tim berbeda agar tidak terjadi gesekan",
+    "Mendukung rekan senior",
+    "Membiarkan",
+    "Melaporkan tanpa dialog"
+   ],
+   "p": "Dialog dan kejelasan peran membantu mengatasi perbedaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat pesisir meminta informasi iklim tentang pola angin untuk melaut dalam bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh lokal untuk menerjemahkan informasi penting",
+    "Menolak karena bahasa resmi adalah bahasa Indonesia",
+    "Memintanya belajar bahasa Indonesia",
+    "Memberikan informasi tanpa penyesuaian",
+    "Menyerahkan kepada dinas perikanan"
+   ],
+   "p": "Penyesuaian bahasa memperluas jangkauan layanan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pada acara penutupan SLI, panitia hanya mengundang tokoh dari satu agama untuk berdoa. Anda …",
+   "o": [
+    "Mengusulkan doa bersama menurut keyakinan masing-masing",
+    "Membiarkan",
+    "Membatalkan doa",
+    "Tidak hadir",
+    "Memprotes di depan peserta"
+   ],
+   "p": "Doa yang inklusif menghormati semua peserta."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kelompok perempuan tani jarang dilibatkan dalam SLI. Anda …",
+   "o": [
+    "Mengupayakan keterlibatan mereka dengan jadwal dan format yang sesuai",
+    "Membiarkan karena tradisi setempat",
+    "Mengundang mereka hanya sebagai pendengar",
+    "Membuat SLI khusus pria",
+    "Menyerahkan kepada penyuluh"
+   ],
+   "p": "Inklusi kelompok yang kurang terwakili meningkatkan manfaat layanan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dua desa bertetangga bersengketa soal air irigasi saat kemarau. Mereka meminta data hujan sebagai bukti. Anda …",
+   "o": [
+    "Memberikan data yang sama secara transparan kepada kedua pihak",
+    "Memberikan data hanya kepada desa yang meminta lebih dahulu sesuai urutan permohonan",
+    "Memihak desa yang lebih besar",
+    "Menolak memberikan data",
+    "Menafsirkan data untuk memenangkan salah satu pihak"
+   ],
+   "p": "Netralitas dan transparansi menjaga kepercayaan kedua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari luar Papua bertanya tentang tata krama bertamu di kampung. Anda …",
+   "o": [
+    "Menjelaskan tata krama setempat dan mendampinginya saat kunjungan pertama",
+    "Menyuruhnya mencari tahu sendiri",
+    "Menertawakan pertanyaannya",
+    "Melarangnya ikut kunjungan",
+    "Menjawab bahwa tidak ada aturan khusus"
+   ],
+   "p": "Membantu rekan memahami budaya setempat memperkuat hubungan dengan masyarakat."
+  }
+ ]
+}
