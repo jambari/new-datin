@@ -1,0 +1,10 @@
+<div class="ie-bar">
+  <div class="w">
+    <a href="{{ u.get_absolute_url }}" class="ie-btn ghost kecil" aria-label="Kembali ke Practice Test {{ u.nomor }}">←</a>
+    <div class="nm">{{ m.get_jenis_display }}<small>IELTS Academic · Practice Test {{ u.nomor }}</small></div>
+    <span class="sp"></span>
+    {% if jumlah_soal %}<span class="ie-prog" id="ie-prog"></span>{% endif %}
+    <span class="ie-timer" id="ie-timer" hidden>--:--</span>
+    <button class="ie-btn kecil" id="ie-kirim" type="button" style="--c:{{ warna }}">Selesai &amp; lihat hasil</button>
+  </div>
+</div>

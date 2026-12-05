@@ -1,0 +1,201 @@
+{# Mesin ujian Listening/Reading: simpan draf, navigasi nomor, timer, kirim, dan tampilkan pembahasan. #}
+<script>
+window.IELTS = (function () {
+  var root = document.querySelector('.ie[data-jenis]');
+  var NOMOR = root.dataset.nomor, JENIS = root.dataset.jenis, URL = root.dataset.url, TOTAL = +root.dataset.total;
+  var KDRAF = 'ielts:draf:' + NOMOR + ':' + JENIS;
+  var selesai = false, hook = {};
+
+  function csrf() { var m = document.cookie.match(/csrftoken=([^;]+)/); return m ? m[1] : (document.querySelector('[name=csrfmiddlewaretoken]') || {}).value; }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  // ---- jawaban ----
+  function kumpul() {
+    var j = {};
+    root.querySelectorAll('input.q-in, select.q-in').forEach(function (el) { if (el.value.trim()) j[el.name.slice(1)] = el.value.trim(); });
+    root.querySelectorAll('.q-opsi input[type=radio]:checked').forEach(function (el) { j[el.name.slice(1)] = el.value; });
+    root.querySelectorAll('[data-multi]').forEach(function (g) {
+      var no = g.dataset.multi.split(','), pil = [];
+      g.querySelectorAll('input:checked').forEach(function (c) { pil.push(c.value); });
+      pil.sort().forEach(function (v, i) { if (i < no.length) j[no[i]] = v; });
+    });
+    return j;
+  }
+  function pulihkan(j) {
+    Object.keys(j || {}).forEach(function (n) {
+      var el = root.querySelector('.q-in[name="q' + n + '"]');
+      if (el) { el.value = j[n]; return; }
+      var r = root.querySelector('input[type=radio][name="q' + n + '"][value="' + CSS.escape(j[n]) + '"]');
+      if (r) { r.checked = true; return; }
+      root.querySelectorAll('[data-multi]').forEach(function (g) {
+        if (g.dataset.multi.split(',').indexOf(n) >= 0) {
+          var c = g.querySelector('input[value="' + CSS.escape(j[n]) + '"]'); if (c) c.checked = true;
+        }
+      });
+    });
+  }
+  function draf() { try { return JSON.parse(localStorage.getItem(KDRAF) || '{}'); } catch (e) { return {}; } }
+  function simpanDraf(tambah) {
+    if (selesai) return;
+    var d = draf(); d.jawaban = kumpul(); Object.assign(d, tambah || {});
+    try { localStorage.setItem(KDRAF, JSON.stringify(d)); } catch (e) {}
+  }
+
+  // ---- navigasi nomor ----
+  var nav = document.getElementById('ie-nav-n');
+  function segar() {
+    var j = kumpul(), n = 0;
+    nav.querySelectorAll('button.n').forEach(function (b) { var ada = !!j[b.dataset.n]; b.classList.toggle('isi', ada); n += ada; });
+    document.getElementById('ie-prog').textContent = n + ' / ' + TOTAL + ' dijawab';
+    return n;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button.n'); if (!b) return;
+    var el = document.getElementById('q-' + b.dataset.n) || root.querySelector('.q-gap[data-n="' + b.dataset.n + '"]');
+    if (!el) return;
+    var p = el.closest('[data-part]'); if (p && hook.tampil) hook.tampil(+p.dataset.part);
+    el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    var f = el.querySelector('input, select'); if (f && !selesai) setTimeout(function () { f.focus({preventScroll: true}); }, 350);
+  });
+  root.addEventListener('input', function () { segar(); simpanDraf(); });
+  root.addEventListener('change', function (e) {
+    var g = e.target.closest('[data-multi]');
+    if (g) {  // batasi jumlah pilihan sesuai jumlah soal ("Choose TWO")
+      var dicentang = g.querySelectorAll('input:checked');
+      if (dicentang.length > +g.dataset.maks) e.target.checked = false;
+    }
+    segar(); simpanDraf();
+  });
+
+  // ---- timer ----
+  var tEl = document.getElementById('ie-timer'), tId = null;
+  function fmt(d) { d = Math.max(0, Math.round(d)); return Math.floor(d / 60) + ':' + ('0' + d % 60).slice(-2); }
+  function mulaiTimer(detik, habis) {
+    clearInterval(tId);
+    var akhir = Date.now() + detik * 1000;
+    function tik() {
+      var sisa = (akhir - Date.now()) / 1000;
+      tEl.textContent = fmt(sisa); tEl.hidden = false;
+      tEl.classList.toggle('akhir', sisa <= 300 && sisa > 0);
+      if (sisa <= 0) { clearInterval(tId); habis && habis(); }
+    }
+    tik(); tId = setInterval(tik, 1000);
+  }
+
+  // ---- kirim ----
+  var kirimBtn = document.getElementById('ie-kirim'), yakinT = null;
+  kirimBtn.addEventListener('click', function () {
+    if (selesai) return;
+    var kosong = TOTAL - segar();
+    if (kosong > 0 && !kirimBtn.dataset.yakin) {
+      kirimBtn.dataset.yakin = 1; kirimBtn.textContent = kosong + ' belum dijawab · klik lagi untuk kirim';
+      clearTimeout(yakinT);
+      yakinT = setTimeout(function () { delete kirimBtn.dataset.yakin; kirimBtn.textContent = 'Selesai & lihat hasil'; }, 4000);
+      return;
+    }
+    kirim();
+  });
+  function kirim() {
+    if (selesai) return;
+    selesai = true; clearInterval(tId); clearTimeout(yakinT);
+    kirimBtn.disabled = true; kirimBtn.textContent = 'Menilai…';
+    hook.sebelumKirim && hook.sebelumKirim();
+    fetch(URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()},
+                body: JSON.stringify({jawaban: kumpul()})})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(tampilHasil)
+      .catch(function () { selesai = false; kirimBtn.disabled = false; kirimBtn.textContent = 'Gagal mengirim · coba lagi'; });
+  }
+
+  // ---- hasil ----
+  function sorot(wadah, teks, n) {
+    if (!teks || !wadah) return null;
+    var cari = teks.replace(/\s+/g, ' ').trim(), it = document.createTreeWalker(wadah, NodeFilter.SHOW_TEXT), node;
+    while ((node = it.nextNode())) {
+      var i = node.nodeValue.indexOf(cari);
+      if (i < 0) continue;
+      var r = document.createRange(); r.setStart(node, i); r.setEnd(node, i + cari.length);
+      var m = document.createElement('mark'); m.className = 'ie-bukti'; m.dataset.n = n;
+      r.surroundContents(m);
+      var s = document.createElement('sup'); s.textContent = n; m.appendChild(s);
+      return m;
+    }
+    return null;
+  }
+  function kotak(r) {
+    var d = document.createElement('div');
+    d.className = 'q-hasil ' + (r.benar ? 'ok' : 'no');
+    d.innerHTML = '<div><span class="st">' + (r.benar ? '✓ Benar' : '✗ ' + (r.isian ? 'Salah' : 'Tidak dijawab')) + '</span>' +
+      (r.isian && !r.benar ? ' · jawaban Anda: <s>' + esc(r.isian) + '</s>' : '') +
+      ' · kunci: <b>' + esc(r.kunci) + '</b></div><div class="al">' + esc(r.alasan) + '</div>' +
+      (r.bukti ? '<div class="bk">“' + esc(r.bukti) + '”</div>' : '');
+    return d;
+  }
+  function tampilHasil(h) {
+    root.classList.add('ie-done');
+    root.querySelectorAll('.q-in, .q-opsi input').forEach(function (el) { el.disabled = true; });
+    var per = {};
+    h.rincian.forEach(function (r) { per[r.n] = r; });
+    // kotak pembahasan per soal
+    root.querySelectorAll('.q-item[data-n]').forEach(function (q) {
+      var r = per[q.dataset.n]; if (!r) return;
+      q.classList.add(r.benar ? 'ok' : 'no'); q.appendChild(kotak(r));
+    });
+    root.querySelectorAll('.q-hasil-list').forEach(function (l) {
+      var no = (l.dataset.nomor || l.closest('.q-item').dataset.nomor).split(',');
+      no.forEach(function (n) {
+        var r = per[n]; if (!r) return;
+        var k = kotak(r); k.style.marginLeft = 0;
+        k.firstChild.insertAdjacentHTML('afterbegin', '<b>Q' + n + '</b> · ');
+        l.appendChild(k);
+      });
+    });
+    root.querySelectorAll('.q-gap').forEach(function (g) {
+      var r = per[g.dataset.n]; if (!r) return;
+      g.classList.add(r.benar ? 'ok' : 'no'); g.title = 'Kunci: ' + r.kunci;
+    });
+    nav.querySelectorAll('button.n').forEach(function (b) {
+      var r = per[b.dataset.n]; b.classList.remove('isi'); if (r) b.classList.add(r.benar ? 'ok' : 'no');
+    });
+    hook.setelahHasil && hook.setelahHasil(h, per, sorot);
+    // ringkasan
+    var bagian = [];
+    root.querySelectorAll('[data-part]').forEach(function (p) {
+      var no = (p.dataset.soal || '').split(',').filter(Boolean), b = 0;
+      no.forEach(function (n) { b += per[n] && per[n].benar ? 1 : 0; });
+      bagian.push('<span>' + esc(p.dataset.nama) + ': <b>' + b + '/' + no.length + '</b></span>');
+    });
+    var ring = document.getElementById('ie-ringkasan');
+    ring.innerHTML = '<div class="ie-band" style="--p:' + (h.band / 9 * 100) + '"><b>' + h.band + '</b><small>Band</small></div>' +
+      '<div><h2>' + h.skor + ' dari ' + h.total + ' benar</h2><div class="ie-catatan">Perkiraan band ' + h.band +
+      ' dari tabel konversi skor IELTS Academic. Pembahasan tampil di bawah setiap soal' +
+      (JENIS === 'listening' ? ', dan transkrip audio ada di setiap part.' : ', dan bukti jawabannya ditandai kuning di bacaan.') + '</div>' +
+      '<div class="rinci">' + bagian.join('') + '</div><div class="aksi">' +
+      '<label class="ie-toggle"><input type="checkbox" id="ie-salah"> Tampilkan hanya yang salah</label>' +
+      '<button class="ie-btn ghost kecil" id="ie-ulang" type="button">Ulangi dari awal</button>' +
+      '<a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div></div>';
+    ring.hidden = false;
+    document.getElementById('ie-salah').addEventListener('change', function (e) { root.classList.toggle('hanya-salah', e.target.checked); });
+    document.getElementById('ie-ulang').addEventListener('click', function () { localStorage.removeItem(KDRAF); location.reload(); });
+    kirimBtn.textContent = h.skor + '/' + h.total + ' · Band ' + h.band;
+    tEl.hidden = true;
+    document.getElementById('ie-prog').hidden = true;
+    try {
+      var semua = JSON.parse(localStorage.getItem('ielts:hasil') || '{}');
+      semua[NOMOR] = semua[NOMOR] || {};
+      semua[NOMOR][JENIS] = {band: h.band, skor: h.skor, total: h.total, t: Date.now()};
+      localStorage.setItem('ielts:hasil', JSON.stringify(semua));
+      localStorage.removeItem(KDRAF);
+    } catch (e) {}
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ---- awal ----
+  var d = draf();
+  pulihkan(d.jawaban); segar();
+  return {
+    root: root, draf: draf, simpanDraf: simpanDraf, mulaiTimer: mulaiTimer, kirim: kirim, hook: hook, esc: esc,
+    sudahSelesai: function () { return selesai; }
+  };
+})();
+</script>

@@ -1,0 +1,198 @@
+{% extends 'ielts/_dasar_ujian.html' %}
+{% block gaya %}
+  .sp-panggung { max-width:820px; margin:10px auto 0; background:var(--ut-card); border:1px solid var(--ut-border); border-radius:22px;
+                 padding:28px 30px; box-shadow:0 18px 40px rgba(15,23,42,.08); text-align:center; }
+  .sp-part { font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c); }
+  .sp-q { font-size:1.35rem; font-weight:700; line-height:1.45; margin:14px 0 6px; min-height:2.9em; }
+  .sp-q.samar { filter:blur(7px); user-select:none; }
+  .sp-ket { color:var(--ut-muted); font-size:.86rem; min-height:1.3em; }
+  .sp-rec { display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:.9rem; color:#dc2626; margin-top:12px; }
+  .sp-rec i { width:10px; height:10px; border-radius:50%; background:#dc2626; animation:iekedip 1s steps(2) infinite; }
+  .sp-rec[hidden] { display:none; }
+  .sp-jam { font-size:2.4rem; font-weight:800; font-variant-numeric:tabular-nums; margin:6px 0; }
+  .sp-aksi { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+  .sp-kartu { text-align:left; border:2px dashed color-mix(in srgb,var(--c) 45%,var(--ut-border)); border-radius:14px; padding:16px 20px; margin:14px 0 6px; }
+  .sp-kartu b { font-size:1.08rem; } .sp-kartu ul { margin:8px 0; padding-left:20px; line-height:1.7; } .sp-kartu p { margin:6px 0 0; }
+  .sp-catat { width:100%; min-height:110px; margin-top:10px; border:1px solid var(--ut-border); border-radius:12px; padding:10px 12px;
+              font:inherit; font-size:.9rem; background:var(--ut-soft); color:inherit; resize:vertical; }
+  .sp-langkah { display:flex; gap:6px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .sp-langkah i { width:9px; height:9px; border-radius:50%; background:var(--ut-border); }
+  .sp-langkah i.ok { background:var(--c); } .sp-langkah i.kini { outline:2px solid var(--c); outline-offset:2px; }
+  .sp-rev { max-width:900px; margin:0 auto; display:grid; gap:14px; }
+  .sp-rev .ie-panel h3 { margin:0 0 10px; font-size:1.05rem; }
+  .sp-item { border-top:1px dashed var(--ut-border); padding:12px 0; }
+  .sp-item:first-of-type { border-top:0; padding-top:0; }
+  .sp-item .q { font-weight:700; } .sp-item audio { width:100%; max-width:420px; height:36px; margin:6px 0; }
+  .sp-model { background:color-mix(in srgb,var(--c) 7%,var(--ut-card)); border:1px solid color-mix(in srgb,var(--c) 25%,transparent);
+              border-radius:12px; padding:10px 14px; font-size:.92rem; line-height:1.65; white-space:pre-line; margin-top:6px; }
+  .sp-model::before { content:'Jawaban model'; display:block; font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--c); margin-bottom:2px; }
+  .wr-nilai { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  @media (max-width:700px) { .wr-nilai { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .wr-nilai label { font-size:.8rem; font-weight:700; } .wr-nilai small { display:block; font-weight:400; color:var(--ut-muted); min-height:3.2em; }
+  .wr-kk { display:flex; flex-wrap:wrap; gap:6px; } .wr-kk span { background:var(--ut-soft); border:1px solid var(--ut-border); border-radius:999px; padding:3px 10px; font-size:.82rem; }
+{% endblock %}
+{% block isi %}
+<div id="ie-intro" class="ie-intro">
+  <div class="lbl">Speaking · Practice Test {{ u.nomor }}</div>
+  <h1>Wawancara 11–14 menit</h1>
+  <ul>
+    <li><b>Part 1</b> (4–5 menit): pertanyaan tentang diri Anda dan topik sehari-hari.</li>
+    <li><b>Part 2</b> (3–4 menit): 1 menit menyiapkan catatan, lalu bicara hingga 2 menit tentang topik di kartu.</li>
+    <li><b>Part 3</b> (4–5 menit): diskusi lebih abstrak yang berkaitan dengan topik Part 2.</li>
+    <li>Penguji membacakan setiap pertanyaan. Jawab dengan suara keras; jawaban Anda direkam <b>hanya di perangkat ini</b> agar bisa didengar ulang dan dibandingkan dengan jawaban model.</li>
+  </ul>
+  <label class="ie-toggle" style="margin-bottom:14px"><input type="checkbox" id="sp-samar"> Sembunyikan teks pertanyaan (lebih mirip ujian asli: hanya mendengar)</label>
+  <div class="baris"><button class="ie-btn" id="ie-mulai" type="button">🎙 Mulai Speaking</button>
+  <span class="ie-catatan" id="sp-mic"></span></div>
+</div>
+<div id="ie-ujian" hidden>
+  <div class="sp-panggung" id="sp-panggung">
+    <div class="sp-part" id="sp-part">Part 1</div>
+    <div class="sp-q" id="sp-q"></div>
+    <div id="sp-kartu"></div>
+    <div class="sp-jam" id="sp-jam" hidden></div>
+    <div class="sp-ket" id="sp-ket"></div>
+    <div class="sp-rec" id="sp-rec" hidden><i></i> Merekam</div>
+    <div class="sp-aksi"><button class="ie-btn ghost" id="sp-ulang" type="button">↺ Dengar lagi</button><button class="ie-btn" id="sp-lanjut" type="button">Pertanyaan berikutnya →</button></div>
+    <div class="sp-langkah" id="sp-langkah"></div>
+  </div>
+  <div class="sp-rev" id="sp-rev" hidden></div>
+</div>
+<script type="application/json" id="sp-data">[{% for b in bagian %}{"nomor": {{ b.nomor }}, "judul": "{{ b.judul|escapejs }}", "konteks": "{{ b.konteks|escapejs }}", "pertanyaan": [{% for q in b.pertanyaan %}{"q": "{{ q.q|escapejs }}", "audio": "{{ q.audio|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}], "kartu": {% if b.kartu %}{"topik": "{{ b.kartu.topik|escapejs }}", "poin": [{% for p in b.kartu.poin %}"{{ p|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}], "penutup": "{{ b.kartu.penutup|escapejs }}"}{% else %}null{% endif %}, "audio_kartu": "{{ b.audio_kartu|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+{% endblock %}
+{% block skrip %}
+<script>
+(function () {
+  var root = document.querySelector('.ie[data-jenis]'), NOMOR = root.dataset.nomor;
+  var DATA = JSON.parse(document.getElementById('sp-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  var langkah = [];
+  DATA.forEach(function (p) {
+    if (p.nomor === 2) langkah.push({part: 2, jenis: 'kartu', kartu: p.kartu, audio: p.audio_kartu, judul: p.judul});
+    else p.pertanyaan.forEach(function (q, i) { langkah.push({part: p.nomor, jenis: 'tanya', q: q.q, audio: q.audio, ke: i, judul: p.judul}); });
+  });
+  var ke = -1, suara = new Audio(), rekam = {}, stream = null, rec = null, potong = [], tId = null, selesai = false;
+  var kirimBtn = $('ie-kirim'); kirimBtn.textContent = 'Akhiri & lihat jawaban model';
+
+  function bersihTimer() { clearInterval(tId); $('sp-jam').hidden = true; }
+  function hitungMundur(detik, tiap, habis) {
+    bersihTimer(); var akhir = Date.now() + detik * 1000; $('sp-jam').hidden = false;
+    function t() { var s = Math.max(0, Math.round((akhir - Date.now()) / 1000)); $('sp-jam').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); tiap && tiap(s); if (s <= 0) { bersihTimer(); habis && habis(); } }
+    t(); tId = setInterval(t, 250);
+  }
+  function mulaiRekam(kunci) {
+    berhentiRekam();
+    if (!stream || !window.MediaRecorder) return;
+    potong = []; rec = new MediaRecorder(stream);
+    rec.ondataavailable = function (e) { if (e.data.size) potong.push(e.data); };
+    rec.onstop = function () { if (potong.length) rekam[kunci] = URL.createObjectURL(new Blob(potong, {type: rec.mimeType || 'audio/webm'})); };
+    rec.start(); $('sp-rec').hidden = false;
+  }
+  function berhentiRekam() { if (rec && rec.state !== 'inactive') rec.stop(); rec = null; $('sp-rec').hidden = true; }
+  function putar(src, lalu) {
+    suara.pause();
+    if (!src) { lalu && lalu(); return; }
+    suara.src = src; suara.onended = function () { lalu && lalu(); };
+    $('sp-ket').textContent = 'Penguji sedang bertanya…';
+    suara.play().catch(function () { lalu && lalu(); });
+  }
+  function titik() {
+    $('sp-langkah').innerHTML = langkah.map(function (l, i) { return '<i class="' + (i < ke ? 'ok' : i === ke ? 'kini' : '') + '"></i>'; }).join('');
+  }
+  function kunciDari(l) { return l.part + '-' + (l.jenis === 'kartu' ? 0 : l.ke); }
+  function tampil(i) {
+    berhentiRekam(); bersihTimer(); suara.pause();
+    ke = i; titik();
+    if (i >= langkah.length) { akhiri(); return; }
+    var l = langkah[i], samar = $('sp-samar').checked;
+    $('sp-part').textContent = 'Part ' + l.part + (l.judul ? ' · ' + l.judul : '');
+    $('sp-kartu').innerHTML = ''; $('sp-q').textContent = ''; $('sp-q').classList.toggle('samar', samar);
+    $('sp-lanjut').textContent = i === langkah.length - 1 ? 'Selesai →' : 'Pertanyaan berikutnya →';
+    if (l.jenis === 'tanya') {
+      $('sp-q').style.display = ''; $('sp-q').textContent = l.q;
+      putar(l.audio, function () { $('sp-ket').textContent = 'Jawab sekarang. Klik "berikutnya" bila sudah selesai (Part 1: 20–30 detik, Part 3: 40–60 detik).'; mulaiRekam(kunciDari(l)); });
+      $('sp-ulang').hidden = !l.audio;
+    } else {
+      $('sp-q').style.display = 'none'; $('sp-ulang').hidden = !l.audio;
+      $('sp-kartu').innerHTML = '<div class="sp-kartu"><b>' + esc(l.kartu.topik) + '</b><p>You should say:</p><ul>' +
+        l.kartu.poin.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul><p>' + esc(l.kartu.penutup) + '</p></div>' +
+        '<textarea class="sp-catat" placeholder="Catatan singkat (1 menit persiapan)…"></textarea>';
+      putar(l.audio, function () {
+        $('sp-ket').textContent = 'Waktu persiapan: buat catatan singkat.';
+        hitungMundur(60, null, function () {
+          $('sp-ket').textContent = 'Bicaralah sekarang, hingga 2 menit. Penguji akan menghentikan Anda.';
+          mulaiRekam(kunciDari(l));
+          hitungMundur(120, null, function () { berhentiRekam(); $('sp-ket').textContent = 'Waktu habis. Lanjutkan ke Part 3.'; });
+        });
+      });
+    }
+  }
+  $('sp-ulang').addEventListener('click', function () { var l = langkah[ke]; if (l && l.audio) { berhentiRekam(); putar(l.audio, function () { $('sp-ket').textContent = 'Jawab sekarang.'; mulaiRekam(kunciDari(l)); }); } });
+  $('sp-lanjut').addEventListener('click', function () { tampil(ke + 1); });
+  $('ie-mulai').addEventListener('click', function () {
+    var lanjut = function () { $('ie-intro').hidden = true; $('ie-ujian').hidden = false; tampil(0); };
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+      navigator.mediaDevices.getUserMedia({audio: true}).then(function (s) { stream = s; lanjut(); })
+        .catch(function () { $('sp-mic').textContent = 'Mikrofon tidak diizinkan: latihan tetap bisa, tanpa rekaman.'; setTimeout(lanjut, 1200); });
+    } else lanjut();
+  });
+  kirimBtn.addEventListener('click', function () { if (!selesai) akhiri(); });
+
+  var KRITERIA = [['fc', 'Fluency & Coherence', 'Bicara lancar tanpa banyak jeda, gagasan tersambung jelas.'],
+                  ['lr', 'Lexical Resource', 'Kosakata luas dan tepat, mampu memparafrasekan.'],
+                  ['gra', 'Grammatical Range & Accuracy', 'Variasi struktur kalimat dengan sedikit kesalahan.'],
+                  ['p', 'Pronunciation', 'Mudah dipahami, tekanan kata dan intonasi alami.']];
+  function akhiri() {
+    if (selesai) return;
+    selesai = true; berhentiRekam(); bersihTimer(); suara.pause();
+    if (stream) setTimeout(function () { stream.getTracks().forEach(function (t) { t.stop(); }); }, 400);
+    kirimBtn.disabled = true; kirimBtn.textContent = 'Memuat…';
+    fetch(root.dataset.url, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': root.querySelector('[name=csrfmiddlewaretoken]').value}, body: '{}'})
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (h) { setTimeout(function () { tinjau(h); }, 450); })
+      .catch(function () { selesai = false; kirimBtn.disabled = false; kirimBtn.textContent = 'Gagal · coba lagi'; });
+  }
+  function tinjau(h) {
+    root.classList.add('ie-done');
+    $('ie-intro').hidden = true; $('ie-ujian').hidden = false; $('sp-panggung').hidden = true;
+    var html = '';
+    h.bagian.forEach(function (b) {
+      var d = DATA.filter(function (x) { return x.nomor === b.nomor; })[0];
+      html += '<div class="ie-panel"><h3>Part ' + b.nomor + (d.judul ? ' · ' + esc(d.judul) : '') + '</h3>';
+      if (b.nomor === 2) {
+        html += '<div class="sp-kartu" style="margin-top:0"><b>' + esc(d.kartu.topik) + '</b><ul>' + d.kartu.poin.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul><p>' + esc(d.kartu.penutup) + '</p></div>' +
+          (rekam['2-0'] ? '<audio controls src="' + rekam['2-0'] + '"></audio>' : '') + '<div class="sp-model">' + esc(b.model) + '</div>';
+      } else {
+        b.pertanyaan.forEach(function (q, i) {
+          var r = rekam[b.nomor + '-' + i];
+          html += '<div class="sp-item"><div class="q">' + esc(q.q) + '</div>' + (r ? '<audio controls src="' + r + '"></audio>' : '') +
+            '<div class="sp-model">' + esc(q.model) + '</div></div>';
+        });
+      }
+      if (b.kosakata && b.kosakata.length) html += '<h3 style="margin-top:12px;font-size:.92rem">Kosakata berguna</h3><div class="wr-kk">' + b.kosakata.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>';
+      if (b.tips && b.tips.length) html += '<ul class="ie-catatan" style="margin:10px 0 0;padding-left:18px">' + b.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      html += '</div>';
+    });
+    html += '<div class="ie-panel"><h3>Nilai diri</h3><p class="ie-catatan" style="margin-top:-4px">Dengarkan rekaman Anda, bandingkan dengan jawaban model, lalu pilih band setiap kriteria. Band Speaking = rata-rata keempatnya.</p><div class="wr-nilai">' +
+      KRITERIA.map(function (k) { return '<label>' + k[1] + '<small>' + k[2] + '</small><select class="ut-in" data-k="' + k[0] + '"><option value="">–</option>' + [9, 8, 7, 6, 5, 4].map(function (b) { return '<option>' + b + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div></div>';
+    $('sp-rev').innerHTML = html; $('sp-rev').hidden = false;
+    var ring = $('ie-ringkasan');
+    ring.innerHTML = '<div class="ie-band" style="--p:0"><b>–</b><small>Band</small></div><div><h2>Tinjau jawaban Anda</h2><div class="ie-catatan">Rekaman hanya ada di halaman ini dan hilang saat halaman ditutup.</div>' +
+      '<div class="aksi" style="margin-top:10px"><button class="ie-btn ghost kecil" type="button" id="sp-ulangi">Ulangi Speaking</button><a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div></div>';
+    ring.hidden = false;
+    $('sp-ulangi').addEventListener('click', function () { location.reload(); });
+    $('sp-rev').addEventListener('change', function () {
+      var v = Array.prototype.map.call($('sp-rev').querySelectorAll('select[data-k]'), function (s) { return +s.value; }).filter(Boolean);
+      if (v.length < 4) return;
+      var band = Math.round(v.reduce(function (a, b) { return a + b; }) / 4 * 2) / 2, el = ring.querySelector('.ie-band');
+      el.style.setProperty('--p', band / 9 * 100); el.querySelector('b').textContent = band;
+      kirimBtn.textContent = 'Band (nilai diri) ' + band;
+      try { var s = JSON.parse(localStorage.getItem('ielts:hasil') || '{}'); s[NOMOR] = s[NOMOR] || {}; s[NOMOR].speaking = {band: band, nilai_sendiri: true, t: Date.now()}; localStorage.setItem('ielts:hasil', JSON.stringify(s)); } catch (x) {}
+    });
+    kirimBtn.textContent = 'Selesai';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+})();
+</script>
+{% endblock %}

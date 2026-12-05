@@ -1,0 +1,478 @@
+{
+ "nomor": 1,
+ "judul": "Harbours, Gardens and Early Warnings",
+ "tema": "Booking a kayak tour · a community garden · student library research · earthquake early warning · the thermometer · urban heat islands · boredom",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Kayak tour booking",
+   "konteks": "A woman is phoning a tour company to book a kayak tour.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Daniel (tour company)", "suara": "vctk:p243"},
+    "C": {"nama": "Rachel", "suara": "vctk:p233"}
+   },
+   "naskah": [
+    ["N", "Practice Test 1. Listening. Part 1. You will hear a woman phoning a tour company to book a kayak tour. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Harbour Kayak Tours, this is Daniel speaking. How can I help you?"],
+    ["C", "Oh, hello. I'd like to book one of your tours, please. I saw your advertisement for the sunset paddle."],
+    ["A", "Of course. The sunset paddle is our most popular tour at the moment. Can I start by taking your name?"],
+    ["C", "Yes, it's Rachel Davenport."],
+    ["A", "Could you spell your surname for me?"],
+    ["C", "Sure. It's D. A. V. E. N. P. O. R. T."],
+    ["A", "Thank you. And what's the best number to contact you on?"],
+    ["C", "My mobile is probably best. It's zero four one two, five five eight, nine three one."],
+    ["A", "Zero four one two, five five eight, nine three one. Lovely. Now, which date were you thinking of?"],
+    ["C", "We were hoping for Saturday the seventh of March, but I suppose that might be busy."],
+    ["A", "Let me check. Yes, I'm afraid the seventh is fully booked. The following Saturday, the fourteenth, still has places, though."],
+    ["C", "The fourteenth is fine. We're flexible."],
+    ["A", "Great. And how many people will there be?"],
+    ["C", "Two adults, that's my husband and me, and the children. We were going to bring four, because my nephew is staying with us, but he'll have gone home by then, so it's just our three."],
+    ["A", "So two adults and three children. How old are the children? The minimum age is eight."],
+    ["C", "They're nine, eleven and thirteen, so that's fine."],
+    ["A", "Perfect. Now, the tour starts from our meeting point down at the harbour. Do you know the ferry terminal?"],
+    ["C", "Yes, I know where that is. Do we meet inside the terminal?"],
+    ["A", "No, it's right next door. There's an old boathouse painted blue, just beside the terminal. That's where we keep all the kayaks, so we meet there."],
+    ["C", "The boathouse. Got it. And how much will it cost?"],
+    ["A", "It's sixty dollars per adult and forty dollars per child, so that would normally be two hundred and forty dollars."],
+    ["C", "Is there any discount for families? I'm sure I saw something on your website."],
+    ["A", "Yes, there is. If you book three or more children, we take twenty dollars off the total, so you'd pay two hundred and twenty dollars altogether."],
+    ["C", "That's great, thank you."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "Is there anything we need to bring with us?"],
+    ["A", "Well, we provide the kayaks, the paddles and the life jackets, of course. What I always tell people is to wear shoes that can get wet. Sandals with straps are ideal, but old trainers are fine too. Please don't wear flip-flops, because they come off in the water."],
+    ["C", "OK. What about clothes? Should we bring waterproof jackets?"],
+    ["A", "There's no need. We have spray jackets at the boathouse that you can borrow. But I'd definitely recommend bringing a towel, because most people get a bit wet getting in and out of the kayak, and it's nice to dry off afterwards."],
+    ["C", "Good idea. And what happens if the weather is bad?"],
+    ["A", "Rain doesn't usually stop us, actually. It's the wind we watch. If the wind is stronger than twenty-five kilometres an hour, we cancel the tour for safety reasons and offer you another date or a full refund."],
+    ["C", "Twenty-five. That seems sensible. How will we know if it's cancelled?"],
+    ["A", "We check the forecast on the morning of the tour. We used to phone everyone, but now we send a text message by ten a.m. at the latest. So keep an eye on your mobile."],
+    ["C", "Great. I think that's everything."],
+    ["A", "Wonderful. I'll send you a confirmation email this afternoon with a map. Enjoy your tour, Rachel."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Harbour Kayak Tours – Booking Form",
+     "konten": "Tour: Sunset paddle (example)\nCustomer name: Rachel {1}\nContact number: {2}\nDate: Saturday {3}\nGroup: 2 adults and {4} children\nMeeting point: the old {5} next to the ferry terminal\nTotal cost: ${6}",
+     "soal": [
+      {"n": 1, "jawab": ["Davenport"], "alasan": "Nama belakang dieja huruf demi huruf: D-A-V-E-N-P-O-R-T. Pada soal ejaan, satu huruf salah membuat jawaban salah.", "bukti": "Sure. It's D. A. V. E. N. P. O. R. T."},
+      {"n": 2, "jawab": ["0412 558 931", "0412558931"], "alasan": "Nomor ponsel disebut dua kali (oleh Rachel lalu diulang Daniel). 'Zero' ditulis 0; spasi tidak memengaruhi nilai.", "bukti": "My mobile is probably best. It's zero four one two, five five eight, nine three one."},
+      {"n": 3, "jawab": ["14 March", "14th March", "March 14", "March 14th", "14/3"], "alasan": "Pengecoh: Rachel ingin tanggal 7 Maret, tetapi sudah penuh. Yang disepakati adalah Sabtu berikutnya, tanggal 14 ('The fourteenth is fine').", "bukti": "The following Saturday, the fourteenth, still has places, though."},
+      {"n": 4, "jawab": ["3", "three"], "alasan": "Pengecoh: awalnya mereka akan membawa empat anak, tetapi keponakannya sudah pulang, jadi hanya tiga anak.", "bukti": "so it's just our three."},
+      {"n": 5, "jawab": ["boathouse", "boat house"], "alasan": "Titik kumpul bukan di dalam terminal feri, melainkan di boathouse tua bercat biru di sebelahnya.", "bukti": "There's an old boathouse painted blue, just beside the terminal."},
+      {"n": 6, "jawab": ["220"], "alasan": "Harga normal $240 adalah pengecoh. Karena memesan tiga anak atau lebih, ada potongan $20, sehingga totalnya $220.", "bukti": "so you'd pay two hundred and twenty dollars altogether."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Information for customers",
+     "konten": "- Wear shoes that can get {7}\n- Bring a {8} to use after the tour\n- The tour is cancelled if the wind is over {9} km/h\n- Customers are told about a cancellation by {10} (before 10 a.m.)",
+     "soal": [
+      {"n": 7, "jawab": ["wet"], "alasan": "Daniel menyarankan sepatu yang boleh basah (sandal bertali atau sepatu lama).", "bukti": "What I always tell people is to wear shoes that can get wet."},
+      {"n": 8, "jawab": ["towel"], "alasan": "Jaket tidak perlu dibawa karena dipinjamkan (pengecoh). Yang disarankan dibawa adalah handuk untuk mengeringkan badan setelah tur.", "bukti": "But I'd definitely recommend bringing a towel"},
+      {"n": 9, "jawab": ["25", "twenty-five"], "alasan": "Hujan tidak membatalkan tur; yang menentukan adalah angin di atas 25 km/jam.", "bukti": "If the wind is stronger than twenty-five kilometres an hour, we cancel the tour"},
+      {"n": 10, "jawab": ["text", "SMS", "text message"], "alasan": "Dulu mereka menelepon (pengecoh), sekarang mengirim pesan teks. Email hanya untuk konfirmasi pemesanan, bukan pembatalan.", "bukti": "We used to phone everyone, but now we send a text message by ten a.m. at the latest."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Riverside Community Garden",
+   "konteks": "A coordinator is talking to new volunteers at a community garden.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "F": {"nama": "Fiona (coordinator)", "suara": "alba"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a coordinator talking to new volunteers at a community garden. First, you have some time to look at questions 11 to 14."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 11 to 14."],
+    ["F", "Good morning, everyone, and welcome to Riverside Community Garden. My name's Fiona and I coordinate the volunteer programme here. Before we walk round, I'd like to tell you a little about the garden and how things work."],
+    ["F", "A lot of people assume this land was always green, or that it used to be part of the school next door. In fact, for nearly a century this was a railway yard, where goods trains were loaded and repaired. When the line closed in the nineteen-nineties, the site was left empty, and it was only fifteen years ago that local residents started clearing it. Some of you may have parked in the car park on the corner, which was built at the same time as the garden."],
+    ["F", "In those early days, the city council paid for the fencing and the water supply, and we're very grateful for that. These days, though, the council's contribution is quite small. Membership fees help a little, but they're kept low deliberately so that anyone can join. The bulk of our income now comes from selling what we grow, mostly at the farmers' market on the first Sunday of each month, and to two local restaurants."],
+    ["F", "So, what happens next for you? I know some of you are keen to get your hands dirty straight away, and others have asked about having your own plot. Plots are allocated later, after you've been volunteering for a few months. Before you do anything else, though, everyone has to attend a short safety talk. It covers using tools, lifting, and what to do if someone's stung by a bee. There's one this afternoon at two."],
+    ["F", "And a question I'm always asked: can you take food home? The answer is yes, but there's a system. We harvest on Thursday evenings, the market gets first choice, and whatever's left is shared out among volunteers on Friday mornings. So please don't help yourself on other days, even if the tomatoes look tempting!"],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 15 to 20."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 15 to 20."],
+    ["F", "Let me now tell you about the different areas you'll see on our walk. We'll start with the orchard, which is the oldest part of the garden. The apple and pear trees were among the first things we planted, and it's still the area that produces more food than any other, by weight at least. In autumn we can hardly keep up with the harvest."],
+    ["F", "Next to it is the herb spiral, which is the round, raised bed you can see from the gate. People often think a garden designer was involved, but actually it was a project by a student from the local college, who designed it for her final assessment. It works brilliantly, because the plants that need dry conditions grow at the top and those that like moisture grow at the bottom."],
+    ["F", "You'll notice that the pond is fenced off at the moment. We're removing a weed that had spread across the surface, so you can't go near it for the next few weeks. That's a shame, because it's a wonderful place for spotting frogs."],
+    ["F", "The greenhouse is heated in winter by a rather complicated system that runs on wood pellets. For that reason, only staff who have been trained to use the boiler are allowed in there. If you need something from inside, just ask one of us. Many people think the greenhouse supplies our cooking classes, but those actually use vegetables from the main beds."],
+    ["F", "Behind the greenhouse is the compost area. Compost is the heart of an organic garden, but turning the heaps is hard work and, to be honest, it's the job nobody volunteers for. We really need more people there, so if you're feeling strong, please put your name down."],
+    ["F", "And finally, the children's corner. It was only a small sandpit when I first started here, but last spring we doubled its size and added a little stage for storytelling. It isn't the busiest part of the garden, but the families who use it absolutely love it."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Before it became a garden, the land was", "opsi": [["A", "a car park."], ["B", "a railway yard."], ["C", "part of a school."]], "jawab": ["B"], "alasan": "Fiona menyebut orang sering mengira lahan itu bagian dari sekolah (pengecoh C), tetapi sebenarnya bekas rel/railway yard. Tempat parkir dibangun bersamaan dengan kebun (pengecoh A).", "bukti": "In fact, for nearly a century this was a railway yard"},
+      {"n": 12, "teks": "Most of the garden's income now comes from", "opsi": [["A", "the city council."], ["B", "membership fees."], ["C", "selling produce."]], "jawab": ["C"], "alasan": "Dana dewan kota kini kecil dan iuran anggota hanya 'help a little'. Sebagian besar ('the bulk') pemasukan berasal dari menjual hasil kebun.", "bukti": "The bulk of our income now comes from selling what we grow"},
+      {"n": 13, "teks": "What must new volunteers do first?", "opsi": [["A", "attend a safety talk"], ["B", "choose a plot"], ["C", "buy their own tools"]], "jawab": ["A"], "alasan": "Petak kebun baru diberikan beberapa bulan kemudian; sebelum melakukan apa pun, semua wajib ikut penjelasan keselamatan.", "bukti": "Before you do anything else, though, everyone has to attend a short safety talk."},
+      {"n": 14, "teks": "Volunteers can take vegetables home", "opsi": [["A", "whenever they work in the garden."], ["B", "on Friday mornings."], ["C", "after the monthly market."]], "jawab": ["B"], "alasan": "Panen hari Kamis, pasar mendapat pilihan pertama, dan sisanya dibagikan kepada relawan pada Jumat pagi. Mereka dilarang mengambil di hari lain.", "bukti": "whatever's left is shared out among volunteers on Friday mornings."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the speaker say about each of the following areas of the garden?\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.",
+     "judul": "Comments",
+     "opsi": [["A", "needs more volunteers urgently"], ["B", "is closed at the moment"], ["C", "was designed by a local student"], ["D", "attracts the most visitors"], ["E", "supplies the garden's cooking classes"], ["F", "may only be used by trained staff"], ["G", "produces the most food"], ["H", "has recently been made larger"]],
+     "soal": [
+      {"n": 15, "teks": "the orchard", "jawab": ["G"], "alasan": "Kebun buah adalah area tertua dan masih menghasilkan makanan terbanyak (menurut berat).", "bukti": "it's still the area that produces more food than any other, by weight at least."},
+      {"n": 16, "teks": "the herb spiral", "jawab": ["C"], "alasan": "Bukan desainer taman, melainkan mahasiswi dari college setempat yang merancangnya untuk tugas akhir.", "bukti": "actually it was a project by a student from the local college"},
+      {"n": 17, "teks": "the pond", "jawab": ["B"], "alasan": "Kolam dipagari dan tidak boleh didekati beberapa minggu karena gulma sedang dibersihkan.", "bukti": "You'll notice that the pond is fenced off at the moment."},
+      {"n": 18, "teks": "the greenhouse", "jawab": ["F"], "alasan": "Hanya staf terlatih mengoperasikan boiler yang boleh masuk. Rumah kaca TIDAK memasok kelas memasak (pengecoh E).", "bukti": "only staff who have been trained to use the boiler are allowed in there."},
+      {"n": 19, "teks": "the compost area", "jawab": ["A"], "alasan": "Membalik tumpukan kompos adalah pekerjaan yang tidak diminati, sehingga mereka sangat butuh relawan tambahan.", "bukti": "We really need more people there"},
+      {"n": 20, "teks": "the children's corner", "jawab": ["H"], "alasan": "Musim semi lalu ukurannya digandakan dan ditambah panggung. Bukan area tersibuk (pengecoh D).", "bukti": "last spring we doubled its size and added a little stage for storytelling."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A study of library use",
+   "konteks": "Two students, Leila and Sam, are talking to their tutor about a research project on how students use the university library.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "T": {"nama": "Tutor", "suara": "norman"},
+    "L": {"nama": "Leila", "suara": "vctk:p228"},
+    "S": {"nama": "Sam", "suara": "vctk:p374"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two students, Leila and Sam, talking to their tutor about a research project on how students use the university library. First, you have some time to look at questions 21 to 26."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 21 to 26."],
+    ["T", "Come in, Leila, Sam. So, you wanted to talk about your project on library use. How's it going?"],
+    ["L", "Pretty well, I think. We've finished the first stage."],
+    ["T", "Remind me why you chose this topic. I know I gave the class a list of suggestions, but this wasn't on it."],
+    ["S", "No, it wasn't. And the library didn't ask us either, although they've been very helpful since. It was really that we'd both noticed how hard it was to find somewhere to work in the afternoons, even though the building's huge. We wanted to find out why."],
+    ["T", "That's a good starting point. And what did your initial survey show?"],
+    ["L", "Well, we expected to find that the group study areas were overcrowded, and they were, but that wasn't really news. What we didn't expect was that the silent floor on level four was almost empty most of the day. Only about one student in ten said they ever used it."],
+    ["S", "Which is strange, because it's the nicest floor in the building."],
+    ["T", "Interesting. Now, I had a look at your questionnaire. The length was fine, and you got a good number of responses, nearly three hundred, didn't you?"],
+    ["L", "Two hundred and eighty."],
+    ["T", "That's plenty. My only concern is that a few of the questions could be read in two ways. For example, how often do you use the library? Does that mean the building or the online services?"],
+    ["S", "Ah, yes. We hadn't thought of that."],
+    ["T", "So for the next stage you're doing observation?"],
+    ["L", "Yes. We'd thought about only observing during the exam period, because that's when it's busiest, but we decided that wouldn't give a fair picture. So we're going to count people on each floor at different times of the day: early morning, lunchtime, afternoon and evening, over two weeks."],
+    ["T", "Will the library staff help with the counting?"],
+    ["S", "They offered, but they're too busy, so it'll be just the two of us."],
+    ["T", "And have you got any recommendations in mind yet?"],
+    ["L", "A few. The most obvious one is power sockets. Nearly everyone has a laptop now, and there are hardly any sockets on the silent floor. We think that's one reason people avoid it."],
+    ["S", "We also want to suggest that the group rooms can be booked online. At the moment it's first come, first served, so people sit in them all day even when they're working alone."],
+    ["T", "What about opening hours? Students always ask for longer hours."],
+    ["L", "They do, but the library already opens until midnight, and our data shows it's nearly empty after ten. So we don't think that's needed."],
+    ["S", "Some people mentioned the lighting too, but it was only a handful, so we've left it out. And a cafe is never going to happen with all those books!"],
+    ["N", "Before you hear the rest of the discussion, you have some time to look at questions 27 to 30."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 27 to 30."],
+    ["T", "Let's talk about your reading. What did you make of the library's annual report?"],
+    ["S", "It was really helpful, actually. It had figures for how many people enter the building every day, broken down by month, so we can compare those with our own counts."],
+    ["T", "Good. And the article I recommended, on campus design?"],
+    ["L", "That was the one that made us think of doing observation in the first place. The author had mapped where people sat in a cafe over a week, and we thought we could do something similar on each floor."],
+    ["T", "What about that student blog you mentioned?"],
+    ["S", "We were excited about it at first because it was all about libraries, but it turned out to be about public libraries for children, so it didn't really relate to our project."],
+    ["T", "And the government report on university buildings?"],
+    ["L", "It was quite easy to read, surprisingly. The problem is it was published in two thousand and five, before everyone had laptops and phones, so a lot of it doesn't apply any more."],
+    ["T", "Right. Well, you're clearly on track. Send me your observation plan by Friday and we'll meet again after the first week."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Why did the students choose their topic?", "opsi": [["A", "Their tutor suggested it."], ["B", "The library asked for help."], ["C", "They had noticed a problem themselves."]], "jawab": ["C"], "alasan": "Topik ini tidak ada di daftar tutor (A) dan perpustakaan tidak memintanya (B). Mereka sendiri memperhatikan sulitnya mencari tempat belajar di sore hari.", "bukti": "It was really that we'd both noticed how hard it was to find somewhere to work in the afternoons"},
+      {"n": 22, "teks": "What surprised the students in their initial survey?", "opsi": [["A", "how few students used the silent floor"], ["B", "how many students studied in groups"], ["C", "how long students stayed in the library"]], "jawab": ["A"], "alasan": "Area kelompok yang penuh 'wasn't really news' (sudah diduga). Yang tidak terduga ('didn't expect') adalah lantai tenang hampir kosong.", "bukti": "What we didn't expect was that the silent floor on level four was almost empty most of the day."},
+      {"n": 23, "teks": "What is the tutor's opinion of the questionnaire?", "opsi": [["A", "It was too long."], ["B", "Some questions were unclear."], ["C", "It did not reach enough students."]], "jawab": ["B"], "alasan": "Tutor bilang panjangnya pas dan respondennya cukup (A dan C salah). Kekhawatirannya: beberapa pertanyaan bisa dimaknai dua cara.", "bukti": "My only concern is that a few of the questions could be read in two ways."},
+      {"n": 24, "teks": "The students will collect observation data", "opsi": [["A", "at different times of day."], ["B", "only during the exam period."], ["C", "with help from library staff."]], "jawab": ["A"], "alasan": "Ide hanya mengamati saat ujian ditolak, dan staf perpustakaan terlalu sibuk. Mereka akan menghitung pada berbagai waktu dalam sehari.", "bukti": "So we're going to count people on each floor at different times of the day"}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO changes will the students recommend?",
+     "opsi": [["A", "more power sockets"], ["B", "longer opening hours"], ["C", "a booking system for group rooms"], ["D", "a cafe"], ["E", "better lighting"]],
+     "soal": [
+      {"n": 25, "jawab": ["A"], "alasan": "A benar: stopkontak adalah rekomendasi 'the most obvious one'. Jam buka (B) tidak perlu karena sepi setelah pukul 22.00; pencahayaan (E) hanya disebut sedikit orang; kafe (D) mustahil.", "bukti": "The most obvious one is power sockets."},
+      {"n": 26, "jawab": ["C"], "alasan": "C benar: mereka ingin ruang kelompok bisa dipesan daring karena sekarang siapa cepat dia dapat.", "bukti": "We also want to suggest that the group rooms can be booked online."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What do the students say about each source?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.",
+     "judul": "Comments",
+     "opsi": [["A", "provided useful statistics"], ["B", "was out of date"], ["C", "was difficult to understand"], ["D", "suggested a research method to them"], ["E", "was not relevant to their topic"], ["F", "contradicted their findings"]],
+     "soal": [
+      {"n": 27, "teks": "the library's annual report", "jawab": ["A"], "alasan": "Laporan tahunan memuat angka jumlah pengunjung per hari per bulan yang bisa dibandingkan dengan hitungan mereka.", "bukti": "It had figures for how many people enter the building every day, broken down by month"},
+      {"n": 28, "teks": "the article on campus design", "jawab": ["D"], "alasan": "Artikel itulah yang membuat mereka terpikir melakukan observasi (metode penelitian).", "bukti": "That was the one that made us think of doing observation in the first place."},
+      {"n": 29, "teks": "the student blog", "jawab": ["E"], "alasan": "Blog itu ternyata tentang perpustakaan umum untuk anak-anak, jadi tidak berkaitan dengan proyek mereka.", "bukti": "so it didn't really relate to our project."},
+      {"n": 30, "teks": "the government report", "jawab": ["B"], "alasan": "Laporan itu mudah dibaca (pengecoh C), tetapi terbit tahun 2005 sehingga banyak isinya sudah tidak berlaku.", "bukti": "so a lot of it doesn't apply any more."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Earthquake early warning",
+   "konteks": "A lecture about earthquake early warning systems.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p245"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about earthquake early warning systems. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good afternoon. Today I want to look at a technology that has developed rapidly over the last thirty years: earthquake early warning. I should say at the outset that this is not earthquake prediction. Nobody can yet predict when an earthquake will happen. What these systems do is detect an earthquake that has already started and warn people before the strongest shaking reaches them."],
+    ["P", "How is that possible? The answer lies in the different types of seismic waves. When a fault ruptures, it sends out several kinds of waves at once. The fastest are the primary waves, often called P waves. They travel through rock at around six kilometres per second, but they usually cause relatively little damage. They're followed by the slower secondary waves, or S waves, and then by surface waves, which travel along the ground. It's these slower waves, the S waves and the surface waves, that do most of the damage to buildings."],
+    ["P", "So if a network of sensors near the source picks up the primary waves, computers can estimate the location and size of the earthquake within a few seconds and send out an alert. Because electronic signals travel far faster than seismic waves, the alert can arrive before the damaging shaking. The amount of warning depends on distance. People quite close to the source might get two or three seconds; those further away might get as much as a minute."],
+    ["P", "There is, unfortunately, an area around the epicentre where the shaking arrives before any warning can be issued. Seismologists call this the blind zone, and its size depends on how dense the sensor network is."],
+    ["P", "Now, what can actually be done with a few seconds? Rather a lot, it turns out, especially if the response is automatic. Japan was the first country to introduce a nationwide public system, in two thousand and seven, and there the best-known application is on the railways. High-speed trains are slowed down automatically as soon as an alert is received, which greatly reduces the risk of derailment."],
+    ["P", "In hospitals, an alert gives surgeons the chance to pause delicate operations and move instruments away from the patient. In many modern buildings, lifts are programmed to stop at the nearest floor and open their doors, so that nobody is trapped. Even at home, a few seconds is enough to move away from windows and take cover under a sturdy table."],
+    ["P", "However, these systems face some real challenges. The first is false alarms. If people receive alerts for earthquakes that they never feel, they soon start to ignore them, and the public's trust in the system declines. Engineers therefore have to balance speed against accuracy."],
+    ["P", "A second problem concerns very large earthquakes. Big ruptures can continue for a minute or more, so the first few seconds of data don't reveal how large the event will eventually become. As a result, the initial estimate of magnitude can be far too low, and areas that need a warning may not receive one."],
+    ["P", "Finally, and perhaps most importantly, technology alone is not enough. An alert is useless if people don't know what to do when they receive it. That's why researchers stress that regular public drills, in schools and workplaces, are just as essential as the sensors themselves. Next week we'll look at how tsunami warnings build on the same ideas."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers. That is the end of the listening test."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Earthquake Early Warning (EEW)",
+     "konten": "Not prediction: it detects an earthquake that has already begun\n# How it works\n- Sensors detect the fast {31} waves, which cause little damage\n- Most damage is caused by S waves and {32} waves\n- Warning time ranges from a few seconds to about a {33}\n- No warning is possible in the 'blind {34}' near the epicentre\n# Uses\n- Japan: high-speed {35} slow down automatically\n- Hospitals: surgeons can {36} delicate operations\n- Buildings: lifts stop at the nearest {37}\n# Challenges\n- False alarms reduce public {38}\n- Very large earthquakes: the first {39} of magnitude may be too low\n- Regular public {40} are as important as the technology",
+     "soal": [
+      {"n": 31, "jawab": ["primary", "P"], "alasan": "Gelombang tercepat adalah gelombang primer (P), yang biasanya tidak banyak merusak.", "bukti": "The fastest are the primary waves, often called P waves."},
+      {"n": 32, "jawab": ["surface"], "alasan": "Kerusakan terbesar disebabkan gelombang yang lebih lambat: gelombang S dan gelombang permukaan (surface waves).", "bukti": "It's these slower waves, the S waves and the surface waves, that do most of the damage to buildings."},
+      {"n": 33, "jawab": ["minute"], "alasan": "Yang dekat sumber mendapat 2–3 detik, yang jauh bisa mendapat hingga satu menit.", "bukti": "those further away might get as much as a minute."},
+      {"n": 34, "jawab": ["zone"], "alasan": "Wilayah dekat episentrum yang tidak sempat menerima peringatan disebut 'blind zone'.", "bukti": "Seismologists call this the blind zone"},
+      {"n": 35, "jawab": ["trains"], "alasan": "Di Jepang, kereta cepat otomatis diperlambat saat peringatan diterima. Perhatikan bentuk jamak: 'trains'.", "bukti": "High-speed trains are slowed down automatically as soon as an alert is received"},
+      {"n": 36, "jawab": ["pause"], "alasan": "Dokter bedah dapat menjeda (pause) operasi yang rumit.", "bukti": "an alert gives surgeons the chance to pause delicate operations"},
+      {"n": 37, "jawab": ["floor"], "alasan": "Lift diprogram berhenti di lantai terdekat dan membuka pintu.", "bukti": "lifts are programmed to stop at the nearest floor and open their doors"},
+      {"n": 38, "jawab": ["trust"], "alasan": "Alarm palsu membuat orang mengabaikan peringatan sehingga kepercayaan publik menurun.", "bukti": "the public's trust in the system declines."},
+      {"n": 39, "jawab": ["estimate"], "alasan": "Pada gempa sangat besar, perkiraan awal magnitudo bisa terlalu rendah.", "bukti": "the initial estimate of magnitude can be far too low"},
+      {"n": 40, "jawab": ["drills"], "alasan": "Latihan (drill) publik rutin di sekolah dan tempat kerja sama pentingnya dengan sensor.", "bukti": "regular public drills, in schools and workplaces, are just as essential as the sensors themselves."}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "Taking the temperature: a short history of the thermometer",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Few instruments are as familiar as the thermometer. It hangs on walls, sits in medicine cabinets and is built into ovens, cars and phones. Yet for most of human history, heat and cold could only be described, never measured. People spoke of a 'hot' fever or a 'bitter' winter, but there was no way of saying exactly how hot or how bitter, or of comparing one day with another.</p><p>The first step towards measurement came at the end of the sixteenth century. Around 1593, the Italian scientist Galileo Galilei is said to have built a device known as a thermoscope. It consisted of a glass bulb with a long, thin tube attached, the open end of which was placed in a container of water. As the air in the bulb warmed, it expanded and pushed the water down the tube; as it cooled, the water rose again. The thermoscope showed that temperature was changing, but it had no scale, so readings could not be recorded or compared. It was also affected by air pressure, which meant that it responded to the weather as well as to heat.</p><p>Over the following decades, several scientists added numbered scales to such instruments. The Venetian physician Santorio Santorio, a friend of Galileo, applied a scale to a thermoscope so that he could measure the temperature of his patients, making him one of the first to use the instrument in medicine. A more important improvement came in the 1650s in Florence, where craftsmen working for Grand Duke Ferdinando II de' Medici produced thermometers in which liquid was sealed inside the glass. Because the tube was closed, the readings were no longer influenced by air pressure.</p><p>Even so, a fundamental problem remained. Every instrument maker used his own scale, often based on reference points such as the coldest day of a particular winter or the temperature of a cellar. A reading from one thermometer meant nothing to someone using another. What was needed was a scale based on fixed points that anyone, anywhere, could reproduce.</p><p>The man who did most to solve this problem was Daniel Gabriel Fahrenheit, a German-born instrument maker who worked in the Dutch Republic. Fahrenheit was famous for the quality of his instruments, and in 1714 he produced the first reliable thermometer to use mercury instead of alcohol. Mercury expands at a more regular rate than alcohol and remains liquid over a much wider range of temperatures, so his thermometers were both more accurate and more versatile. In 1724 he described the scale that still bears his name. He set zero at the temperature of a mixture of ice, water and a salt, and used the temperature of the human body as another reference point. On his scale, water froze at 32 degrees and boiled at 212.</p><p>A simpler alternative appeared in 1742, when the Swedish astronomer Anders Celsius proposed a scale with 100 degrees between the freezing and boiling points of water. Curiously, Celsius's original scale ran the opposite way to the one used today: he gave the boiling point a value of 0 and the freezing point 100. The scale was reversed shortly after his death in 1744, and for two centuries it was generally known as the 'centigrade' scale. Its decimal structure made it attractive to scientists, and it was eventually adopted by almost every country in the world. The name 'Celsius' was officially adopted in 1948.</p><p>The nineteenth century brought a different kind of question. If cooling a substance makes its particles move more slowly, is there a temperature at which they would stop altogether? In 1848, the British physicist William Thomson, later Lord Kelvin, proposed an 'absolute' scale that begins at this theoretical lowest temperature, now known as absolute zero, equal to about minus 273 degrees Celsius. The kelvin is now the official unit of temperature in the International System of Units, and it is the scale scientists use when they study extremely cold or extremely hot matter.</p><p>Today, many thermometers contain no liquid at all. Digital instruments measure changes in electrical resistance, and infrared thermometers detect the heat radiation given off by an object without touching it. Mercury thermometers, meanwhile, are disappearing: because mercury is toxic, the 2013 Minamata Convention, an international agreement, set out to phase out mercury in many products, including thermometers. Nevertheless, the basic idea behind them, that a substance changes in a measurable way as it warms, remains exactly what Galileo observed more than four hundred years ago.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Before the invention of the thermoscope, people had no way of measuring temperature precisely.", "jawab": ["TRUE"], "alasan": "Paragraf 1: panas dan dingin hanya bisa dideskripsikan, tidak pernah diukur, dan tidak ada cara menyatakan seberapa panas secara tepat.", "bukti": "heat and cold could only be described, never measured."},
+      {"n": 2, "teks": "Galileo's thermoscope allowed temperatures to be recorded over a period of time.", "jawab": ["FALSE"], "alasan": "Termoskop tidak memiliki skala, sehingga bacaannya tidak dapat dicatat atau dibandingkan. Ini bertentangan dengan pernyataan.", "bukti": "it had no scale, so readings could not be recorded or compared."},
+      {"n": 3, "teks": "Santorio used his instrument to check the temperature of sick people.", "jawab": ["TRUE"], "alasan": "Santorio menambahkan skala agar dapat mengukur suhu pasiennya ('his patients' = sick people).", "bukti": "so that he could measure the temperature of his patients"},
+      {"n": 4, "teks": "The sealed thermometers made in Florence were more expensive than earlier instruments.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut cairan disegel sehingga tidak terpengaruh tekanan udara. Tidak ada informasi tentang harga.", "bukti": "produced thermometers in which liquid was sealed inside the glass."},
+      {"n": 5, "teks": "Fahrenheit had trained as a doctor before he began making instruments.", "jawab": ["NOT GIVEN"], "alasan": "Fahrenheit hanya disebut sebagai pembuat instrumen kelahiran Jerman yang bekerja di Republik Belanda; latar pendidikannya tidak disebut. (Yang dokter adalah Santorio.)", "bukti": "a German-born instrument maker who worked in the Dutch Republic."},
+      {"n": 6, "teks": "On Celsius's original scale, water boiled at 0 degrees.", "jawab": ["TRUE"], "alasan": "Skala asli Celsius terbalik: titik didih diberi nilai 0 dan titik beku 100.", "bukti": "he gave the boiling point a value of 0 and the freezing point 100."},
+      {"n": 7, "teks": "Celsius himself decided to reverse the direction of his scale.", "jawab": ["FALSE"], "alasan": "Skala dibalik setelah Celsius wafat (1744), jadi bukan keputusan Celsius sendiri.", "bukti": "The scale was reversed shortly after his death in 1744"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Developments in thermometers",
+     "konten": "- 1650s, Florence: liquid sealed in glass, so readings no longer affected by air {8}\n- Early scales used reference points such as the temperature of a {9}\n- 1714: Fahrenheit's thermometer used {10} instead of alcohol\n- Fahrenheit's zero: a mixture of ice, water and a {11}\n- The 'centigrade' scale was officially given the name Celsius in {12}\n- Infrared thermometers detect heat {13} without touching an object",
+     "soal": [
+      {"n": 8, "jawab": ["pressure"], "alasan": "Karena tabung tertutup, bacaan tidak lagi dipengaruhi tekanan udara (air pressure).", "bukti": "Because the tube was closed, the readings were no longer influenced by air pressure."},
+      {"n": 9, "jawab": ["cellar"], "alasan": "Titik acuan awal antara lain hari terdingin suatu musim dingin atau suhu ruang bawah tanah (cellar).", "bukti": "the coldest day of a particular winter or the temperature of a cellar."},
+      {"n": 10, "jawab": ["mercury"], "alasan": "Tahun 1714 Fahrenheit membuat termometer andal pertama yang memakai raksa (mercury) alih-alih alkohol.", "bukti": "in 1714 he produced the first reliable thermometer to use mercury instead of alcohol."},
+      {"n": 11, "jawab": ["salt"], "alasan": "Titik nol Fahrenheit adalah suhu campuran es, air, dan garam.", "bukti": "He set zero at the temperature of a mixture of ice, water and a salt"},
+      {"n": 12, "jawab": ["1948"], "alasan": "Nama 'Celsius' resmi dipakai tahun 1948. Pengecoh: 1742 (diusulkan) dan 1744 (dibalik).", "bukti": "The name 'Celsius' was officially adopted in 1948."},
+      {"n": 13, "jawab": ["radiation"], "alasan": "Termometer inframerah mendeteksi radiasi panas yang dipancarkan benda tanpa menyentuhnya.", "bukti": "infrared thermometers detect the heat radiation given off by an object without touching it."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Cooling the city",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> On a hot summer evening, a walk from the centre of a large city into the surrounding countryside can feel like a journey into a different climate. The air becomes noticeably fresher as buildings give way to fields and woodland. This contrast is known as the urban heat island effect, and it is one of the best-documented ways in which people have altered local climates. Interestingly, the difference is often modest at midday. It is at night that it becomes most pronounced, when city centres may remain several degrees warmer than nearby rural areas, long after the countryside has cooled down.</p><p><b>B</b> The main cause lies in the materials from which cities are built. Asphalt roads, concrete pavements and dark roofs absorb a large proportion of the sunlight that falls on them, rather than reflecting it back into the sky. These dense materials also store heat very effectively. During the day they warm up steadily, and after sunset they release that stored energy slowly into the surrounding air, which is why city streets can still feel warm at midnight.</p><p><b>C</b> Several other factors add to the effect. In the countryside, plants release water vapour through their leaves, and this process uses energy that would otherwise warm the air. Cities, with far less vegetation, lose much of this natural cooling. Tall buildings lining narrow streets form what are sometimes called urban canyons, which trap heat and block the breezes that might otherwise carry it away. On top of this, cities generate heat of their own, from vehicle engines, factories and the machinery that keeps buildings running.</p><p><b>D</b> Unfortunately, the problem has a tendency to reinforce itself. As temperatures rise, people switch on air conditioners, which work by moving heat from inside a building to the outside. The units themselves also consume electricity, much of which is still generated by burning fossil fuels. The result is a warmer street outside, greater demand for cooling inside and further strain on power networks, which in turn encourages yet more air conditioning. During heatwaves, this cycle can push electricity systems to their limits at exactly the moment when they are most needed.</p><p><b>E</b> One of the simplest responses is to change the colour of urban surfaces. Light-coloured or specially coated roofs, known as cool roofs, reflect much more sunlight than conventional dark ones, and they can lower the temperature inside a top-floor flat considerably. In New York, for example, volunteers have painted large areas of rooftop with a white reflective coating. Some cities are experimenting with lighter paving materials as well, although these can produce glare and may become dirty quickly, reducing their effectiveness.</p><p><b>F</b> A second approach relies on nature. Trees cool streets in two ways: they provide shade, and they release water vapour through their leaves. Parks can be noticeably cooler than the streets around them, and the effect may extend some distance beyond their boundaries. Green roofs, covered in soil and low-growing plants, also help to cool buildings and absorb heavy rainfall. However, green solutions have their limitations. Trees need space, water and many years to reach full size, and green roofs are heavier and more costly to install than reflective coatings, so not every building can support one.</p><p><b>G</b> Increasingly, researchers are asking not only how hot cities are but who suffers most. Studies in a number of cities have found that low-income neighbourhoods tend to have far less tree cover than wealthier districts, and so they are often hotter during heatwaves. To understand these differences in detail, some cities have recruited residents to carry or install small temperature sensors, producing data on which streets are hottest and at what times. What emerges from this work is that no single measure is sufficient. Experts agree that the answer lies in a mixture of approaches, carefully targeted at the places and people most at risk.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has seven paragraphs, A–G.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "A problem that makes itself worse"], ["ii", "A difference that is greatest after dark"], ["iii", "A natural solution with some drawbacks"], ["iv", "The history of air conditioning"], ["v", "How building materials trap the sun's energy"], ["vi", "Changing the colour of the city"], ["vii", "Why rural areas are also becoming hotter"], ["viii", "Other ways in which cities create warmth"], ["ix", "Targeting help where it is needed most"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["ii"], "alasan": "Gagasan utama A: perbedaan suhu kota–desa kecil di siang hari dan paling besar pada malam hari.", "bukti": "It is at night that it becomes most pronounced"},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["v"], "alasan": "B menjelaskan aspal, beton, dan atap gelap menyerap dan menyimpan panas matahari lalu melepaskannya malam hari.", "bukti": "The main cause lies in the materials from which cities are built."},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["viii"], "alasan": "C membahas faktor tambahan: kurangnya tumbuhan, urban canyon, dan panas dari kendaraan/mesin. Frasa kunci 'Several other factors'.", "bukti": "Several other factors add to the effect."},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["i"], "alasan": "D menggambarkan lingkaran setan: panas → AC → jalan makin panas → makin banyak AC. 'Reinforce itself' = makes itself worse. Heading iv (sejarah AC) adalah pengecoh karena D tidak membahas sejarah.", "bukti": "Unfortunately, the problem has a tendency to reinforce itself."},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["vi"], "alasan": "E membahas atap dan paving berwarna terang (cool roofs) yang memantulkan sinar matahari.", "bukti": "One of the simplest responses is to change the colour of urban surfaces."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["iii"], "alasan": "F membahas pohon, taman, dan atap hijau (solusi alami), lalu keterbatasannya ('limitations' = drawbacks).", "bukti": "However, green solutions have their limitations."},
+      {"n": 20, "teks": "Paragraph G", "jawab": ["ix"], "alasan": "G membahas siapa yang paling menderita (lingkungan berpendapatan rendah) dan perlunya langkah yang ditargetkan pada tempat dan orang paling berisiko.", "bukti": "carefully targeted at the places and people most at risk."}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 21, "teks": "According to paragraph A, the urban heat island effect is usually strongest", "opsi": [["A", "in the middle of the day."], ["B", "during the night."], ["C", "in the winter months."], ["D", "in cities near the coast."]], "jawab": ["B"], "alasan": "Perbedaannya sering kecil di siang hari dan paling menonjol pada malam hari.", "bukti": "It is at night that it becomes most pronounced"},
+      {"n": 22, "teks": "The writer refers to 'urban canyons' to explain how", "opsi": [["A", "dark roofs absorb sunlight."], ["B", "tall buildings reduce the movement of air."], ["C", "vehicles produce additional heat."], ["D", "trees are unable to grow in cities."]], "jawab": ["B"], "alasan": "Urban canyon menjebak panas dan menghalangi angin yang bisa membawa panas pergi.", "bukti": "which trap heat and block the breezes that might otherwise carry it away."},
+      {"n": 23, "teks": "What does the writer say about green roofs?", "opsi": [["A", "They cost more to install than reflective coatings."], ["B", "They cool streets more effectively than trees."], ["C", "They are suitable for every type of building."], ["D", "They require very little water."]], "jawab": ["A"], "alasan": "Atap hijau lebih berat dan lebih mahal dipasang daripada lapisan reflektif, jadi tidak semua bangunan sanggup (C salah).", "bukti": "green roofs are heavier and more costly to install than reflective coatings"}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "Who is most at risk?",
+     "konten": "Research shows that poorer neighbourhoods often have the least {24} cover, so residents there may suffer most during heatwaves. In some cities, residents help to collect {25} by carrying or installing small sensors. Experts believe that a {26} of strategies, rather than one solution, is required.",
+     "opsi": [["A", "tree"], ["B", "data"], ["C", "money"], ["D", "mixture"], ["E", "roof"], ["F", "shade"], ["G", "traffic"], ["H", "choice"]],
+     "soal": [
+      {"n": 24, "jawab": ["A"], "alasan": "Lingkungan berpendapatan rendah memiliki tutupan pohon (tree cover) jauh lebih sedikit.", "bukti": "low-income neighbourhoods tend to have far less tree cover than wealthier districts"},
+      {"n": 25, "jawab": ["B"], "alasan": "Warga membawa/memasang sensor suhu kecil yang menghasilkan data jalan mana yang paling panas.", "bukti": "producing data on which streets are hottest and at what times."},
+      {"n": 26, "jawab": ["D"], "alasan": "Para ahli sepakat jawabannya adalah campuran (mixture) berbagai pendekatan, bukan satu langkah saja.", "bukti": "Experts agree that the answer lies in a mixture of approaches"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The surprising value of boredom",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Boredom has a poor reputation. We associate it with wasted time, restless children and long afternoons in waiting rooms, and most of us go to considerable lengths to avoid it. Today, avoiding it has never been easier. A smartphone ensures that there is almost never a moment in which we have nothing to do: a queue, a bus journey or a pause in conversation can instantly be filled with messages, news or games. Yet a growing number of psychologists and philosophers argue that, in our eagerness to escape boredom, we may be losing something of value.</p><p>Just how much people dislike having nothing to do was demonstrated in a striking series of experiments published in 2014 by researchers at the University of Virginia. Participants were asked to sit alone in a plain room for between six and fifteen minutes with no phone, no book and nothing to write with, and simply to entertain themselves with their thoughts. Most reported that they found the experience unpleasant and hard to concentrate on. In one version of the study, participants were given the option of pressing a button to give themselves a mild electric shock, one they had previously said they would pay money to avoid. Remarkably, around two thirds of the men and a quarter of the women chose to shock themselves at least once rather than sit quietly.</p><p>Why should an absence of stimulation be so uncomfortable? One answer is that boredom is not simply a lack of feeling but a signal, much like pain or hunger. Hunger tells us that our body needs food; boredom, on this view, tells us that what we are currently doing is not meeting our needs, whether for challenge, meaning or interest. Its unpleasantness is precisely what makes it useful, because it pushes us to change our situation and to look for new goals. Seen in this way, boredom is less an enemy than an alarm, and an alarm that has served human beings well.</p><p>There is also evidence that boredom can encourage creative thinking. In a study at the University of Central Lancashire in the UK, one group of volunteers spent fifteen minutes copying telephone numbers from a directory, a deliberately dull task. They were then asked to think of as many uses as possible for a pair of plastic cups. Compared with a group that had not done the boring task, they came up with more ideas. The researchers suggested that when the mind is under-stimulated, it begins to wander, and a wandering mind may make connections it would not make when it is fully occupied. Daydreaming, in other words, may allow the mind to link ideas in unexpected ways.</p><p>None of this means that all boredom is good for us. It is important to distinguish between the passing boredom of a slow afternoon and chronic boredom, a persistent sense that life is dull and empty. People who feel bored most of the time have been found to be at greater risk of depression and anxiety, and are more likely to overeat or take dangerous risks in search of excitement. For them, boredom is not a helpful signal but a burden, and it may require real support. What matters, then, is not whether we feel bored but how we respond when we do.</p><p>And this is where modern habits become a problem. If the purpose of boredom is to prompt reflection or a change of direction, then reaching for a phone the instant we feel it prevents boredom from having any benefit at all. The alarm is switched off before we have had a chance to hear it. The same applies in education and family life. Some schools fill every minute of the day with structured activity, and many parents feel guilty if their children are ever left with nothing to do. I would argue that both are mistaken. Children who are occasionally left to their own devices often invent games, start projects and discover interests that no adult could have planned for them.</p><p>Boredom, then, deserves a more balanced reputation. It is uncomfortable, and in its chronic form it can be harmful. But in small doses it is worth tolerating, because it is often the first step towards something better. The next time you find yourself with nothing to do, it may be worth resisting the urge to fill the gap, at least for a few minutes, and seeing where your mind decides to go.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "In the first paragraph, the writer suggests that smartphones", "opsi": [["A", "are the main cause of boredom."], ["B", "mean that people rarely need to experience boredom."], ["C", "are mostly used by people who are bored."], ["D", "have made people more patient."]], "jawab": ["B"], "alasan": "Ponsel membuat hampir tidak ada momen tanpa kegiatan, jadi orang jarang harus merasa bosan.", "bukti": "A smartphone ensures that there is almost never a moment in which we have nothing to do"},
+      {"n": 28, "teks": "In the University of Virginia study, many participants", "opsi": [["A", "said that they enjoyed being alone with their thoughts."], ["B", "chose an unpleasant experience rather than doing nothing."], ["C", "refused to complete the experiment."], ["D", "were allowed to use their phones."]], "jawab": ["B"], "alasan": "Sekitar 2/3 pria dan 1/4 wanita memilih menyetrum diri sendiri daripada duduk diam. Kebanyakan justru tidak menikmatinya (A salah).", "bukti": "chose to shock themselves at least once rather than sit quietly."},
+      {"n": 29, "teks": "The writer compares boredom to hunger in order to show that both", "opsi": [["A", "are physical sensations."], ["B", "can safely be ignored."], ["C", "tell us that something needs to change."], ["D", "become stronger as we get older."]], "jawab": ["C"], "alasan": "Lapar memberi tahu tubuh butuh makan; bosan memberi tahu bahwa aktivitas kita tidak memenuhi kebutuhan, sehingga mendorong perubahan.", "bukti": "boredom, on this view, tells us that what we are currently doing is not meeting our needs"},
+      {"n": 30, "teks": "In the University of Central Lancashire study, people who had done the boring task", "opsi": [["A", "found the second task more difficult."], ["B", "suggested more uses for an everyday object."], ["C", "copied the telephone numbers more quickly."], ["D", "preferred to work in groups."]], "jawab": ["B"], "alasan": "Kelompok yang menyalin nomor telepon menghasilkan lebih banyak ide kegunaan sepasang gelas plastik (benda sehari-hari).", "bukti": "Compared with a group that had not done the boring task, they came up with more ideas."},
+      {"n": 31, "teks": "What is the main point of the fifth paragraph?", "opsi": [["A", "Boredom should always be encouraged."], ["B", "Chronic boredom is rare."], ["C", "Some forms of boredom are linked to serious problems."], ["D", "Boredom has no effect on physical health."]], "jawab": ["C"], "alasan": "Paragraf 5 membedakan bosan sesaat dengan bosan kronis yang berkaitan dengan depresi, kecemasan, makan berlebihan, dan perilaku berisiko.", "bukti": "None of this means that all boredom is good for us."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 32, "teks": "Most people find it easy to spend time alone with their thoughts.", "jawab": ["NO"], "alasan": "Kebanyakan peserta justru merasa pengalaman itu tidak menyenangkan dan sulit berkonsentrasi.", "bukti": "Most reported that they found the experience unpleasant and hard to concentrate on."},
+      {"n": 33, "teks": "People are more often bored today than they were a century ago.", "jawab": ["NOT GIVEN"], "alasan": "Penulis bilang menghindari kebosanan kini lebih mudah, tetapi tidak membandingkan seberapa sering orang bosan dulu dan sekarang.", "bukti": "Today, avoiding it has never been easier."},
+      {"n": 34, "teks": "Boredom can be useful because it encourages us to look for new goals.", "jawab": ["YES"], "alasan": "Rasa tidak enak dari kebosanan justru berguna karena mendorong kita mengubah keadaan dan mencari tujuan baru.", "bukti": "because it pushes us to change our situation and to look for new goals."},
+      {"n": 35, "teks": "Parents do not need to keep their children occupied all the time.", "jawab": ["YES"], "alasan": "Penulis menganggap orang tua yang merasa bersalah bila anak tidak ada kegiatan itu keliru; anak yang kadang dibiarkan sendiri justru menemukan permainan dan minat.", "bukti": "Children who are occasionally left to their own devices often invent games"},
+      {"n": 36, "teks": "Schools should try to fill every part of the day with organised activities.", "jawab": ["NO"], "alasan": "Penulis menyebut sekolah yang mengisi setiap menit dengan kegiatan terstruktur sebagai keliru ('I would argue that both are mistaken').", "bukti": "I would argue that both are mistaken."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–F, below.",
+     "opsi": [["A", "may allow the mind to link ideas in unexpected ways."], ["B", "is mainly experienced by young people."], ["C", "prevents boredom from having any benefit."], ["D", "should always be treated by a doctor."], ["E", "have been found to be at greater risk of depression."], ["F", "is worth tolerating in small doses."]],
+     "soal": [
+      {"n": 37, "teks": "Reaching for a phone as soon as we feel bored", "jawab": ["C"], "alasan": "Penulis menyatakan meraih ponsel saat itu juga membuat kebosanan tidak memberi manfaat apa pun.", "bukti": "reaching for a phone the instant we feel it prevents boredom from having any benefit at all."},
+      {"n": 38, "teks": "Daydreaming", "jawab": ["A"], "alasan": "Melamun memungkinkan pikiran menghubungkan gagasan dengan cara tak terduga.", "bukti": "Daydreaming, in other words, may allow the mind to link ideas in unexpected ways."},
+      {"n": 39, "teks": "People who feel bored most of the time", "jawab": ["E"], "alasan": "Orang yang hampir selalu bosan berisiko lebih tinggi mengalami depresi dan kecemasan. Bentuk jamak 'have' cocok dengan 'People'. D salah: teks hanya bilang 'may require real support'.", "bukti": "People who feel bored most of the time have been found to be at greater risk of depression and anxiety"},
+      {"n": 40, "teks": "The writer's overall view is that boredom", "jawab": ["F"], "alasan": "Kesimpulan penulis: kebosanan dalam dosis kecil layak ditoleransi karena sering menjadi langkah awal menuju hal yang lebih baik.", "bukti": "But in small doses it is worth tolerating"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The graph below shows the average daily water consumption per person in three towns between 1990 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph compares how much water, on average, each resident of Northport, Eastvale and Southbay used per day over a thirty-year period from 1990 to 2020.\n\nOverall, the three towns followed very different paths. Consumption in Eastvale rose steadily throughout the period, whereas Southbay saw a consistent decline. Northport's figure rose and then fell, finishing exactly where it had started. As a result, Eastvale, which had the lowest consumption in 1990, had the highest by 2020.\n\nIn 1990, Southbay residents used the most water, at around 210 litres per person per day, compared with 180 litres in Northport and just 120 litres in Eastvale. Over the next three decades, Southbay's consumption fell almost continuously, dropping to 150 litres in 2010 and to 135 litres by 2020, the lowest figure of the three towns at the end of the period.\n\nNorthport followed a different pattern. Its consumption climbed gradually to a peak of 215 litres in 2005, overtaking Southbay at the end of the 1990s, before falling back to 180 litres in 2020. Eastvale, by contrast, recorded uninterrupted growth, from 120 litres in 1990 to 165 litres in 2010 and 190 litres in 2020, overtaking Southbay around 2007 and Northport towards the end of the period.",
+   "data": {
+    "grafik": {"jenis": "garis", "judul": "Average daily water consumption per person (litres)", "x": ["1990", "1995", "2000", "2005", "2010", "2015", "2020"], "satuan": "litres per person per day", "seri": [{"nama": "Northport", "y": [180, 190, 205, 215, 210, 195, 180]}, {"nama": "Eastvale", "y": [120, 125, 135, 150, 165, 180, 190]}, {"nama": "Southbay", "y": [210, 200, 185, 170, 150, 140, 135]}]},
+    "poin": [
+     "Paragraf pembuka memparafrasekan soal (tidak menyalin kalimat soal).",
+     "Overview yang jelas: Eastvale naik terus, Southbay turun terus, Northport naik lalu turun; Eastvale dari terendah menjadi tertinggi.",
+     "Angka awal 1990 dibandingkan (Southbay 210, Northport 180, Eastvale 120).",
+     "Puncak Northport 215 liter pada 2005 disebutkan.",
+     "Titik persilangan garis disebutkan (mis. Eastvale melampaui Southbay sekitar 2005–2010).",
+     "Angka akhir 2020 dan satuannya (liter per orang per hari) tepat.",
+     "Tidak ada opini atau penjelasan sebab yang tidak ada di grafik.",
+     "Minimal 150 kata, dalam 3–4 paragraf."
+    ],
+    "kosakata": ["rose steadily", "a consistent decline", "peaked at", "fell back to", "overtook", "by contrast", "uninterrupted growth", "finishing exactly where it had started", "over a thirty-year period"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that governments should spend money on improving public transport rather than building new roads.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "As cities grow and traffic worsens, governments face a difficult choice about where to invest limited transport budgets. While new roads are sometimes necessary, I strongly agree that, in most cases, improving public transport is the wiser use of public money.\n\nThe first reason is that building more roads rarely solves congestion for long. When a new road is opened, journeys become quicker for a while, which encourages more people to drive. Within a few years, the new road is often as crowded as the old ones. Public transport, by contrast, can move far more people using the same amount of space. A single train or bus lane can carry thousands of passengers an hour, far more than a lane of private cars, so investment in buses and railways tackles the root of the problem rather than its symptoms.\n\nSecondly, public transport brings wider social and environmental benefits. Not everyone can afford a car, and young people, the elderly and people on low incomes depend on buses and trains to reach work, schools and hospitals. Reliable public transport therefore makes a city fairer. It also reduces air pollution and carbon emissions, which matters greatly as countries try to meet climate targets. In my own country, cities that have invested in bus rapid transit systems have seen traffic on major routes fall noticeably.\n\nThat said, roads cannot be ignored completely. In rural areas, where populations are small and widely spread, a frequent bus service may be impractical, and a good road may be the only realistic link to the nearest town. Roads are also essential for emergency vehicles and for the delivery of goods.\n\nIn conclusion, although some road building will always be needed, particularly outside cities, I believe governments should prioritise public transport, because it offers a more lasting solution to congestion and benefits society as a whole.",
+   "data": {
+    "poin": [
+     "Posisi jelas sejak pendahuluan dan konsisten sampai kesimpulan (agree/disagree).",
+     "Setiap paragraf isi punya satu gagasan utama dengan penjelasan dan contoh.",
+     "Argumen spesifik, mis. jalan baru memicu lebih banyak mobil (induced demand); kapasitas angkutan umum jauh lebih besar.",
+     "Manfaat sosial/lingkungan dibahas (pemerataan akses, polusi, emisi).",
+     "Ada pengakuan terhadap pandangan lain (jalan tetap perlu di pedesaan/untuk logistik) lalu ditanggapi.",
+     "Kesimpulan merangkum posisi tanpa ide baru.",
+     "Minimal 250 kata; kata penghubung bervariasi dan tidak berlebihan."
+    ],
+    "kosakata": ["limited transport budgets", "tackle the root of the problem", "congestion", "carbon emissions", "bus rapid transit", "widely spread populations", "prioritise", "a more lasting solution", "That said,"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Home town and weather",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about your home town. Where is your home town?", "model": "I'm from Jayapura, which is the capital of Papua province, in the far east of Indonesia. It's a coastal city built around a bay, so a lot of the neighbourhoods are on hills overlooking the sea."},
+     {"q": "What do you like most about living there?", "model": "Honestly, it's the combination of the sea and the mountains. Within half an hour you can be on a quiet beach or up in the hills, and the views are spectacular. People are also very friendly, so it feels like a big village rather than a city."},
+     {"q": "Has your home town changed much since you were a child?", "model": "Yes, quite a lot. When I was little there were only a couple of shopping centres, but now there are malls, cafés and a much busier waterfront. The traffic has got worse as well, which is the downside of all that development."},
+     {"q": "Now let's talk about the weather. What kind of weather do you enjoy most?", "model": "I like the mornings just after it has rained. The air is cooler and fresher, everything looks green, and it's the perfect time to go for a walk before the heat builds up."},
+     {"q": "Does the weather ever affect your plans?", "model": "It does, especially during the rainy season. Sometimes there are sudden downpours in the afternoon, so I try to finish anything outdoors in the morning, and I always keep an umbrella in my bag."},
+     {"q": "Would you prefer to live somewhere hotter or cooler than your home town?", "model": "Definitely somewhere a bit cooler. I'm used to the heat, but I think I'd be more productive in a mild climate, and I'd love to experience proper seasons, like autumn, which we don't really have."}
+    ],
+    "kosakata": ["coastal city", "overlooking the sea", "spectacular", "the downside of", "sudden downpours", "a mild climate", "proper seasons"],
+    "tips": ["Part 1: jawab 2–3 kalimat; beri alasan atau contoh singkat, jangan hanya 'yes/no'.", "Gunakan variasi tenses: present (sekarang), past (dulu), present perfect (perubahan)."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A place with beautiful scenery",
+   "teks": "I'd like to talk about Lake Sentani, which is about forty minutes' drive from the centre of Jayapura, near the airport. I went there last year with a group of friends during the school holidays, mainly because one of them had family living in a village on the lake.\n\nWe set off early in the morning and hired a small wooden boat to take us across the water. The first thing that struck me was the size of the lake. It's enormous, and it's surrounded by green, rolling hills, with the Cyclops Mountains rising steeply behind them. There are lots of small islands scattered across the water, and some of the villages are built on stilts, so the houses seem to float on the surface. In the early morning, there was a thin layer of mist over the lake, which made the whole scene look almost unreal.\n\nWe stopped at one of the villages, where we saw people painting traditional designs on bark, and then we climbed a hill to watch the sunset. That was the highlight for me. As the sun went down, the lake turned gold and then pink, and the hills became dark silhouettes.\n\nI think it was so beautiful because of the variety. In one view you had water, mountains, islands and traditional villages, all in harmony with each other. It was also incredibly peaceful; apart from the sound of the boat engine, it was completely quiet. It reminded me how lucky I am to live so close to such a stunning place, and I've been back twice since then.",
+   "data": {
+    "kartu": {"topik": "Describe a place you visited that had beautiful scenery.", "poin": ["where it was", "when you went there", "what you saw there"], "penutup": "and explain why you thought it was so beautiful."},
+    "kosakata": ["The first thing that struck me was", "rolling hills", "rising steeply", "scattered across", "built on stilts", "a thin layer of mist", "the highlight for me", "dark silhouettes", "in harmony with"],
+    "tips": ["Pakai satu menit persiapan untuk menulis kata kunci per poin kartu, bukan kalimat lengkap.", "Bicara sampai penguji menghentikan Anda; poin 'explain why' biasanya paling panjang.", "Gunakan detail indra (apa yang dilihat, didengar, dirasakan) agar cerita hidup."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Tourism and the natural environment",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do you think people like to visit places with natural beauty?", "model": "I think it's largely a reaction to modern life. Most people spend their days in offices or in front of screens, so being somewhere wild and open gives them a sense of freedom and calm. There's also research suggesting that time in nature reduces stress, so people may be looking for that, even if they don't realise it."},
+     {"q": "What problems can tourism cause in natural areas?", "model": "The most obvious one is damage from sheer numbers of visitors: footpaths get eroded, litter is left behind and wildlife is disturbed. There's also the pressure to build hotels, roads and car parks, which can spoil the very landscape that attracted people in the first place. And in small communities, tourism can push up prices so that local people can no longer afford to live there."},
+     {"q": "Should governments limit the number of visitors to popular natural sites?", "model": "In some cases, yes. If a site is fragile, such as a coral reef or a small island, a daily limit or a booking system can protect it while still allowing people to enjoy it. However, I think limits should be combined with education, because visitors who understand why a place is special tend to behave more responsibly."},
+     {"q": "How do you think tourism might change in the future?", "model": "I suspect it will become more local. With concerns about the cost and the environmental impact of flying, more people may explore places within their own country. Technology might also play a role; virtual tours could let people experience remote places without actually going there, although I doubt they'll ever replace the real thing."}
+    ],
+    "kosakata": ["a reaction to modern life", "a sense of freedom", "sheer numbers of", "eroded", "spoil the very landscape", "push up prices", "fragile", "behave more responsibly", "replace the real thing"],
+    "tips": ["Part 3: kembangkan jawaban 4–5 kalimat: pendapat → alasan → contoh → (opsional) sisi lain.", "Ungkapan hedging seperti 'I suspect', 'In some cases', 'I doubt' terdengar alami dan menunjukkan rentang bahasa."]
+   }
+  }
+ ]
+}

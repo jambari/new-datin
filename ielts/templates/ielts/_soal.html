@@ -1,0 +1,40 @@
+{% for k in b.kelompok %}
+<section class="ie-kel" data-tipe="{{ k.tipe }}" data-kel="{{ k.id }}">
+  <h3>Questions {{ k.rentang }}</h3>
+  <div class="ie-ins">{{ k.instruksi|linebreaksbr }}</div>
+  {% if k.tipe == 'pg_multi' %}
+    {% if k.judul %}<p style="font-weight:600;margin:0 0 6px">{{ k.judul }}</p>{% endif %}
+    <div class="q-item" id="q-{{ k.soal.0.n }}" data-nomor="{{ k.nomor_csv }}">
+      {% for s in k.soal %}{% if not forloop.first %}<span id="q-{{ s.n }}"></span>{% endif %}{% endfor %}
+      <div class="q-opsi" style="margin-left:0" data-multi="{{ k.nomor_csv }}" data-maks="{{ k.jumlah }}">
+        {% for h, teks in k.opsi %}<label><input type="checkbox" value="{{ h }}" name="k{{ k.id }}"><span class="h">{{ h }}</span><span>{{ teks }}</span></label>{% endfor %}
+      </div>
+      <div class="q-hasil-list"></div>
+    </div>
+  {% else %}
+    {% if k.tipe == 'cocok' or k.tipe == 'pilih_kata' %}
+      {% if k.judul and k.tipe == 'cocok' %}<p style="font-weight:700;margin:0 0 6px">{{ k.judul }}</p>{% endif %}
+      <div class="q-bank">{% for h, teks in k.opsi %}<div><b>{{ h }}</b><span>{{ teks }}</span></div>{% endfor %}</div>
+    {% endif %}
+    {% if k.konten %}
+      {% if k.judul and k.tipe != 'cocok' %}<h4>{{ k.judul }}</h4>{% endif %}
+      <div class="q-konten">{{ k.konten }}</div>
+      <div class="q-hasil-list" data-nomor="{{ k.nomor_csv }}"></div>
+    {% else %}
+      {% if k.judul and k.tipe != 'cocok' %}<h4 style="text-align:left">{{ k.judul }}</h4>{% endif %}
+      {% for s in k.soal %}
+      <div class="q-item" id="q-{{ s.n }}" data-n="{{ s.n }}">
+        <div class="q-head"><span class="q-num">{{ s.n }}</span><div class="q-teks">{% if k.tipe == 'isian' %}{{ s.html }}{% else %}{{ s.html }}{% endif %}</div></div>
+        {% if k.tipe == 'pg' %}
+          <div class="q-opsi">{% for h, teks in s.opsi %}<label><input type="radio" name="q{{ s.n }}" value="{{ h }}"><span class="h">{{ h }}</span><span>{{ teks }}</span></label>{% endfor %}</div>
+        {% elif k.tipe == 'tfng' or k.tipe == 'ynng' %}
+          <div class="q-opsi q-pil">{% for v, l in k.pilihan %}<label><input type="radio" name="q{{ s.n }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div>
+        {% elif k.tipe == 'cocok' %}
+          <div class="q-sel"><select class="q-in" name="q{{ s.n }}" aria-label="Question {{ s.n }}"><option value=""></option>{% for v, l in k.pilihan %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+</section>
+{% endfor %}

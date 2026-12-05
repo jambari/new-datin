@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ t.seo_desc }}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}{% endblock %}
+{% block og_title %}{{ t.seo_judul }}{% endblock %}
+{% block og_description %}{{ t.seo_desc }}{% endblock %}
+{% block twitter_title %}{{ t.seo_judul }}{% endblock %}
+{% block twitter_description %}{{ t.seo_desc }}{% endblock %}
+{% block extra_head %}{% include 'ielts/_gaya.html' %}{{ jsonld }}
+<style>
+  .ie-modinfo { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  @media (max-width:900px) { .ie-modinfo { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:520px) { .ie-modinfo { grid-template-columns:1fr; } }
+  .ie-modinfo div { border-radius:14px; padding:14px 16px; background:var(--ut-card); border:1px solid var(--ut-border);
+                    border-top:4px solid var(--c); }
+  .ie-modinfo b { display:block; font-size:.98rem; } .ie-modinfo small { color:var(--ut-muted); font-size:.8rem; }
+  .ie-sumber { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .ie-sumber a { display:block; text-decoration:none; color:inherit; background:var(--ut-card); border:1px solid var(--ut-border);
+                 border-radius:14px; padding:14px 16px; }
+  .ie-sumber a:hover { border-color:var(--ut-hover); }
+  .ie-sumber b { display:block; font-size:.92rem; } .ie-sumber small { color:var(--ut-muted); font-size:.8rem; }
+  .ie-rata { display:none; margin-top:18px; }
+  .ie-cari { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between; margin:30px 0 12px; }
+  .ie-cari .ie-h2 { margin:0; }
+  .ie-cari .ut-in { width:240px; }
+  .ie-card.kosong { display:none; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut ie">
+  <section class="ie-hero">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › IELTS Practice</nav>
+      <h1>IELTS Practice <span class="ut-gratis">Gratis</span></h1>
+      <p>Simulasi IELTS Academic lengkap seperti ujian berbasis komputer: Listening dengan audio, Reading, Writing, dan Speaking. Setelah selesai, setiap soal menampilkan jawaban benar beserta alasannya, sehingga Anda tahu persis di mana harus memperbaiki diri.</p>
+      <div class="ie-stat"><span>{{ ujian|length }} ujian lengkap</span><span>{% widthratio ujian|length 1 80 %} soal berkunci</span><span>Audio 4 logat</span><span>Kunci + pembahasan</span><span>Tanpa daftar</span></div>
+    </div>
+  </section>
+  <div class="ie-wrap">
+    <div class="ie-modinfo">
+      {% for j, n, d, w in modul %}<div style="--c:{{ w }}"><b>{{ n }}</b><small>{{ d }}</small></div>{% endfor %}
+    </div>
+    <div class="ie-panel ie-rata" id="ie-rata"></div>
+
+    <div class="ie-cari">
+      <h2 class="ie-h2">Pilih ujian</h2>
+      <input class="ut-in" id="ie-cari" type="search" placeholder="Cari topik, mis. energy, museum…" aria-label="Cari ujian">
+    </div>
+    <div class="ie-grid" id="ie-daftar">
+      {% for u in ujian %}
+      <article class="ie-card" data-nomor="{{ u.nomor }}" data-cari="{{ u.judul|lower }} {{ u.tema|lower }}">
+        <div class="ie-no">Practice Test {{ u.nomor }}</div>
+        <h3><a href="{{ u.get_absolute_url }}">{{ u.judul }}</a></h3>
+        <p>{{ u.tema }}</p>
+        <div class="ie-mods">
+          {% for j, n, d, w in modul %}<a class="ie-mod" style="--c:{{ w }}" href="{% url 'ielts:modul' u.nomor j %}" data-j="{{ j }}"><span>{{ n }}</span><b>–</b></a>{% endfor %}
+        </div>
+      </article>
+      {% empty %}
+      <p class="ie-catatan">Bank soal sedang disiapkan.</p>
+      {% endfor %}
+    </div>
+
+    <h2 class="ie-h2">Sumber latihan resmi gratis</h2>
+    <p class="ie-catatan" style="margin:-4px 0 12px">Lengkapi latihan di sini dengan contoh soal resmi dari pemilik IELTS.</p>
+    <div class="ie-sumber">
+      {% for nama, url, ket in sumber %}<a href="{{ url }}" target="_blank" rel="noopener"><b>{{ nama }} ↗</b><small>{{ ket }}</small></a>{% endfor %}
+    </div>
+
+    {% include 'utilitas/_faq.html' %}
+    <p class="ie-catatan" style="margin-top:18px">Soal disusun oleh Stasiun Geofisika Kelas I Jayapura BMKG mengikuti format IELTS Academic; bukan soal resmi dan tidak berafiliasi dengan British Council, IDP, atau Cambridge. IELTS adalah merek dagang pemiliknya. Audio: Piper TTS dengan model suara VCTK (CSTR, University of Edinburgh, CC BY 4.0), Alba (CC BY 4.0), serta model domain publik.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var simpan = {};
+  try { simpan = JSON.parse(localStorage.getItem('ielts:hasil') || '{}'); } catch (e) {}
+  var semua = [];
+  document.querySelectorAll('#ie-daftar .ie-card').forEach(function (k) {
+    var h = simpan[k.dataset.nomor] || {};
+    k.querySelectorAll('.ie-mod').forEach(function (a) {
+      var r = h[a.dataset.j];
+      if (r && r.band != null) { a.querySelector('b').textContent = r.band; semua.push(r.band); a.title = 'Band terakhir'; }
+    });
+  });
+  if (semua.length) {
+    var rata = semua.reduce(function (a, b) { return a + b; }, 0) / semua.length;
+    var el = document.getElementById('ie-rata');
+    el.style.display = 'block';
+    el.innerHTML = '<b>Progres Anda</b> · ' + semua.length + ' modul selesai, rata-rata band <b>' + (Math.round(rata * 2) / 2) +
+      '</b>. <span class="ie-catatan">Tersimpan di peramban ini saja.</span>';
+  }
+  var cari = document.getElementById('ie-cari');
+  cari.addEventListener('input', function () {
+    var q = cari.value.trim().toLowerCase();
+    document.querySelectorAll('#ie-daftar .ie-card').forEach(function (k) {
+      k.classList.toggle('kosong', q && k.dataset.cari.indexOf(q) < 0 && k.dataset.nomor !== q);
+    });
+  });
+})();
+</script>
+{% endblock %}

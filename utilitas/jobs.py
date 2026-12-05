@@ -23,7 +23,7 @@ BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 PDF = {"ext": (".pdf",), "label": "PDF"}
 GRUP = {"atur": "Atur PDF", "optimalkan": "Optimalkan PDF", "ke_pdf": "Konversi ke PDF",
         "dari_pdf": "Konversi dari PDF", "edit": "Edit PDF", "keamanan": "Keamanan PDF",
-        "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi"}
+        "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi", "belajar": "Belajar"}
 
 # Utilitas interaktif (bukan unggah berkas): punya view sendiri, tampil di indeks/menu/sitemap bersama TOOLS.
 INTERAKTIF = {
@@ -36,6 +36,16 @@ INTERAKTIF = {
                     "keterlihatannya di Jayapura dan kota lain di Papua, serta data hisab hilal awal bulan Hijriah. Gratis.",
         "seo_kata": "kalender fase bulan, jadwal purnama 2026, bulan purnama hari ini, gerhana bulan 2026, gerhana "
                     "matahari 2026, hisab hilal, ijtimak, fase bulan jayapura",
+    },
+    "ielts": {
+        "judul": "IELTS Practice", "ikon": "ielts", "warna": "#be123c", "grup": "belajar",
+        "url_name": "ielts:index",
+        "desc": "Simulasi IELTS Academic lengkap: Listening dengan audio, Reading, Writing, Speaking, kunci dan pembahasan.",
+        "seo_judul": "IELTS Practice Test Gratis – Listening, Reading, Writing, Speaking + Kunci Jawaban",
+        "seo_desc": "Latihan IELTS Academic gratis tanpa daftar: simulasi lengkap Listening dengan audio, Reading, Writing, "
+                    "dan Speaking, timer seperti ujian asli, perkiraan band, kunci jawaban, dan pembahasan setiap soal.",
+        "seo_kata": "ielts practice test, latihan ielts gratis, ielts listening practice, ielts reading practice, "
+                    "ielts writing task 1, ielts speaking, simulasi ielts, kunci jawaban ielts",
     },
     "cek-risiko-gempa": {
         "judul": "Cek Risiko Gempa", "ikon": "gempa", "warna": "#b91c1c", "grup": "kebumian",

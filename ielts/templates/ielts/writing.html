@@ -1,0 +1,165 @@
+{% extends 'ielts/_dasar_ujian.html' %}
+{% block gaya %}
+  .wr-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start; }
+  @media (max-width:980px) { .wr-split { grid-template-columns:1fr; } }
+  .wr-tugas { background:var(--ut-card); border:1px solid var(--ut-border); border-radius:14px; padding:20px 22px; }
+  .wr-tugas .lbl { font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c); }
+  .wr-tugas .perintah { white-space:pre-line; font-size:.97rem; line-height:1.65; margin:8px 0 12px; }
+  .wr-tugas img { width:100%; height:auto; border-radius:10px; border:1px solid var(--ut-border); background:#fff; }
+  .wr-tbl { overflow-x:auto; } .wr-tbl table { border-collapse:collapse; width:100%; font-size:.88rem; }
+  .wr-tbl caption { font-weight:700; margin-bottom:6px; text-align:left; }
+  .wr-tbl th, .wr-tbl td { border:1px solid var(--ut-border); padding:7px 10px; text-align:right; }
+  .wr-tbl th:first-child, .wr-tbl td:first-child { text-align:left; }
+  .wr-tbl th { background:var(--ut-soft); }
+  .wr-tulis { display:flex; flex-direction:column; gap:8px; position:sticky; top:70px; }
+  .wr-tulis textarea { width:100%; min-height:calc(100vh - 260px); resize:vertical; border:1px solid var(--ut-border); border-radius:14px;
+                       padding:16px 18px; font:1rem/1.7 Georgia,'Times New Roman',serif; background:var(--ut-card); color:inherit; }
+  .wr-tulis textarea:focus { outline:none; border-color:var(--c); box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent); }
+  .wr-hit { display:flex; justify-content:space-between; font-size:.82rem; color:var(--ut-muted); }
+  .wr-hit b.kurang { color:#dc2626; } .wr-hit b.cukup { color:#16a34a; }
+  @media (max-width:980px) { .wr-tulis { position:static; } .wr-tulis textarea { min-height:360px; } }
+  .wr-hasil { margin-top:18px; display:grid; gap:14px; }
+  .wr-model { font:1rem/1.75 Georgia,'Times New Roman',serif; white-space:pre-line; }
+  .wr-cek label { display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-size:.9rem; cursor:pointer; }
+  .wr-cek input { margin-top:4px; accent-color:var(--c); }
+  .wr-kk { display:flex; flex-wrap:wrap; gap:6px; } .wr-kk span { background:var(--ut-soft); border:1px solid var(--ut-border); border-radius:999px; padding:3px 10px; font-size:.82rem; }
+  .wr-nilai { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  @media (max-width:700px) { .wr-nilai { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .wr-nilai label { font-size:.8rem; font-weight:700; } .wr-nilai small { display:block; font-weight:400; color:var(--ut-muted); min-height:3.2em; }
+  .wr-nilai select { margin-top:4px; }
+  .wr-anda { white-space:pre-line; font:.95rem/1.7 Georgia,serif; max-height:340px; overflow:auto; background:var(--ut-soft);
+             border:1px solid var(--ut-border); border-radius:10px; padding:12px 14px; }
+  .wr-hasil h3 { margin:0 0 8px; font-size:1rem; }
+{% endblock %}
+{% block isi %}
+<div id="ie-intro" class="ie-intro">
+  <div class="lbl">Academic Writing · Practice Test {{ u.nomor }}</div>
+  <h1>Task 1 dan Task 2 · 60 menit</h1>
+  <ul>
+    <li><b>Task 1</b> (±20 menit, minimal 150 kata): jelaskan informasi pada grafik/tabel secara objektif.</li>
+    <li><b>Task 2</b> (±40 menit, minimal 250 kata): tulis esai argumentatif. Bobotnya dua kali Task 1.</li>
+    <li>Tulisan tersimpan otomatis di peramban. Setelah selesai, Anda mendapat jawaban model band 9, daftar periksa isi, dan panduan menilai diri sendiri.</li>
+  </ul>
+  <div class="baris"><button class="ie-btn" id="ie-mulai" type="button">Mulai · 60:00</button></div>
+</div>
+<div id="ie-ujian" hidden>
+  <div class="ie-tabs" role="tablist">{% for b in bagian %}<button class="ie-tab" type="button" role="tab" data-ke="{{ b.nomor }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">Task {{ b.nomor }}<small id="wr-n{{ b.nomor }}">0 kata</small></button>{% endfor %}</div>
+  {% for b in bagian %}
+  <section class="ie-part{% if not forloop.first %} ie-tutup{% endif %}" data-part="{{ b.nomor }}" data-minimal="{{ b.minimal }}">
+    <div class="wr-split">
+      <div class="wr-tugas">
+        <div class="lbl">Writing Task {{ b.nomor }} · ±{{ b.menit }} menit</div>
+        <div class="perintah">{{ b.konteks }}</div>
+        {% if b.gambar %}<img src="{{ b.gambar }}" alt="Grafik Writing Task {{ b.nomor }}" loading="lazy">{% endif %}
+        {% if b.tabel %}<div class="wr-tbl"><table>{% if b.tabel.judul %}<caption>{{ b.tabel.judul }}</caption>{% endif %}<thead><tr>{% for c in b.tabel.kolom %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for r in b.tabel.baris %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
+        <p class="ie-catatan" style="margin-top:10px">Write at least {{ b.minimal }} words.</p>
+      </div>
+      <div class="wr-tulis">
+        <textarea data-task="{{ b.nomor }}" spellcheck="false" placeholder="Tulis jawaban Task {{ b.nomor }} di sini…" aria-label="Jawaban Writing Task {{ b.nomor }}"></textarea>
+        <div class="wr-hit"><span>Minimal {{ b.minimal }} kata</span><span><b id="wr-k{{ b.nomor }}">0</b> kata</span></div>
+      </div>
+    </div>
+    <div class="wr-hasil" id="wr-hasil{{ b.nomor }}" hidden></div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block skrip %}
+<script>
+(function () {
+  var root = document.querySelector('.ie[data-jenis]'), NOMOR = root.dataset.nomor, KDRAF = 'ielts:draf:' + NOMOR + ':writing';
+  var tabs = root.querySelectorAll('.ie-tab'), parts = root.querySelectorAll('.ie-part'), selesai = false, tId;
+  var kirimBtn = document.getElementById('ie-kirim'), tEl = document.getElementById('ie-timer');
+  var KRITERIA = [
+    ['ta', 'Task Achievement / Response', 'Menjawab semua bagian perintah, ide utama jelas dan didukung.'],
+    ['cc', 'Coherence & Cohesion', 'Paragraf runtut, satu gagasan per paragraf, kata penghubung tepat dan tidak berlebihan.'],
+    ['lr', 'Lexical Resource', 'Kosakata bervariasi dan tepat, kolokasi alami, ejaan benar.'],
+    ['gra', 'Grammatical Range & Accuracy', 'Campuran kalimat sederhana dan kompleks, sebagian besar kalimat bebas kesalahan.']
+  ];
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function csrf() { return root.querySelector('[name=csrfmiddlewaretoken]').value; }
+  function draf() { try { return JSON.parse(localStorage.getItem(KDRAF) || '{}'); } catch (e) { return {}; } }
+  function simpan(x) { if (selesai) return; var d = draf(); d.teks = {}; root.querySelectorAll('textarea').forEach(function (t) { d.teks[t.dataset.task] = t.value; }); Object.assign(d, x || {}); try { localStorage.setItem(KDRAF, JSON.stringify(d)); } catch (e) {} }
+  function kata(s) { return (s.trim().match(/[A-Za-z0-9][A-Za-z0-9'’\-]*/g) || []).length; }
+  function hitung(t) {
+    var n = kata(t.value), min = +t.closest('.ie-part').dataset.minimal, b = document.getElementById('wr-k' + t.dataset.task);
+    b.textContent = n; b.className = n >= min ? 'cukup' : (n ? 'kurang' : '');
+    document.getElementById('wr-n' + t.dataset.task).textContent = n + ' kata';
+  }
+  function tampil(ke) { tabs.forEach(function (t) { t.setAttribute('aria-selected', +t.dataset.ke === ke ? 'true' : 'false'); }); parts.forEach(function (p) { p.classList.toggle('ie-tutup', +p.dataset.part !== ke); }); }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { tampil(+t.dataset.ke); }); });
+  root.querySelectorAll('textarea').forEach(function (t) { t.addEventListener('input', function () { hitung(t); simpan(); }); });
+  var d = draf();
+  root.querySelectorAll('textarea').forEach(function (t) { t.value = (d.teks || {})[t.dataset.task] || ''; hitung(t); });
+
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function mulai(sisa) {
+    document.getElementById('ie-intro').hidden = true; document.getElementById('ie-ujian').hidden = false;
+    var akhir = Date.now() + sisa * 1000; tEl.hidden = false;
+    clearInterval(tId);
+    tId = setInterval(function () { var s = (akhir - Date.now()) / 1000; tEl.textContent = fmt(s); tEl.classList.toggle('akhir', s <= 300); if (s <= 0) { clearInterval(tId); kirim(); } }, 1000);
+    tEl.textContent = fmt(sisa);
+  }
+  document.getElementById('ie-mulai').addEventListener('click', function () { simpan({mulai: Date.now()}); mulai(3600); });
+  if (d.mulai) mulai(Math.max(0, 3600 - (Date.now() - d.mulai) / 1000));
+
+  kirimBtn.addEventListener('click', function () {
+    if (selesai) return;
+    var kurang = Array.prototype.filter.call(root.querySelectorAll('textarea'), function (t) { return kata(t.value) < +t.closest('.ie-part').dataset.minimal; });
+    if (kurang.length && !kirimBtn.dataset.yakin) {
+      kirimBtn.dataset.yakin = 1; kirimBtn.textContent = 'Ada task di bawah batas kata · klik lagi';
+      setTimeout(function () { delete kirimBtn.dataset.yakin; kirimBtn.textContent = 'Selesai & lihat hasil'; }, 4000);
+      return;
+    }
+    kirim();
+  });
+  function kirim() {
+    if (selesai) return;
+    simpan(); selesai = true; clearInterval(tId); kirimBtn.disabled = true; kirimBtn.textContent = 'Memuat jawaban model…';
+    fetch(root.dataset.url, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()}, body: '{}'})
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(hasil)
+      .catch(function () { selesai = false; kirimBtn.disabled = false; kirimBtn.textContent = 'Gagal · coba lagi'; });
+  }
+  function hasil(h) {
+    root.classList.add('ie-done'); tEl.hidden = true;
+    document.getElementById('ie-intro').hidden = true; document.getElementById('ie-ujian').hidden = false;
+    root.querySelector('.ie-tabs').style.display = 'none';
+    h.tugas.forEach(function (t) {
+      var p = root.querySelector('.ie-part[data-part="' + t.nomor + '"]'), ta = p.querySelector('textarea'), n = kata(ta.value);
+      p.querySelector('.wr-tulis').innerHTML = '<div class="ie-panel"><h3 style="margin:0 0 8px;font-size:1rem">Jawaban Anda · ' + n + ' kata</h3><div class="wr-anda">' + (esc(ta.value) || '<i>(kosong)</i>') + '</div></div>';
+      var box = document.getElementById('wr-hasil' + t.nomor);
+      box.innerHTML =
+        '<div class="ie-panel"><h3>Daftar periksa: apakah tulisan Anda memuat ini?</h3><div class="wr-cek">' +
+          t.poin.map(function (x) { return '<label><input type="checkbox"><span>' + esc(x) + '</span></label>'; }).join('') + '</div></div>' +
+        '<div class="ie-panel"><h3>Jawaban model (perkiraan band 9)</h3><div class="wr-model">' + esc(t.model) + '</div>' +
+          (t.kosakata.length ? '<h3 style="margin-top:14px">Kosakata dan frasa berguna</h3><div class="wr-kk">' + t.kosakata.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+        '<div class="ie-panel"><h3>Nilai diri Task ' + t.nomor + '</h3><div class="wr-nilai">' +
+          KRITERIA.map(function (k) { return '<label>' + k[1] + '<small>' + k[2] + '</small><select class="ut-in" data-task="' + t.nomor + '" data-k="' + k[0] + '"><option value="">–</option>' +
+            [9, 8, 7, 6, 5, 4].map(function (b) { return '<option>' + b + '</option>'; }).join('') + '</select></label>'; }).join('') +
+        '</div></div>';
+      box.hidden = false;
+    });
+    var ring = document.getElementById('ie-ringkasan');
+    ring.innerHTML = '<div class="ie-band" style="--p:0"><b>–</b><small>Band</small></div><div><h2>Bandingkan dengan jawaban model</h2>' +
+      '<div class="ie-catatan">Writing dinilai penguji dengan empat kriteria. Bandingkan tulisan Anda dengan jawaban model dan daftar periksa, lalu beri nilai diri di setiap task. Band Writing = (Task 1 + 2 × Task 2) ÷ 3.</div>' +
+      '<div class="aksi" style="margin-top:10px"><button class="ie-btn ghost kecil" id="ie-ulang" type="button">Tulis ulang dari awal</button><a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div></div>';
+    ring.hidden = false;
+    document.getElementById('ie-ulang').addEventListener('click', function () { localStorage.removeItem(KDRAF); location.reload(); });
+    root.addEventListener('change', function (e) {
+      if (!e.target.dataset.k) return;
+      var task = {};
+      root.querySelectorAll('select[data-k]').forEach(function (s) { if (s.value) (task[s.dataset.task] = task[s.dataset.task] || []).push(+s.value); });
+      function rata(a) { return a && a.length === 4 ? a.reduce(function (x, y) { return x + y; }) / 4 : null; }
+      var t1 = rata(task[1]), t2 = rata(task[2]);
+      if (t1 == null || t2 == null) return;
+      var band = Math.round((t1 + 2 * t2) / 3 * 2) / 2, b = ring.querySelector('.ie-band');
+      b.style.setProperty('--p', band / 9 * 100); b.querySelector('b').textContent = band;
+      kirimBtn.textContent = 'Band (nilai diri) ' + band;
+      try { var s = JSON.parse(localStorage.getItem('ielts:hasil') || '{}'); s[NOMOR] = s[NOMOR] || {}; s[NOMOR].writing = {band: band, nilai_sendiri: true, t: Date.now()}; localStorage.setItem('ielts:hasil', JSON.stringify(s)); } catch (x) {}
+    });
+    kirimBtn.textContent = 'Selesai';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+})();
+</script>
+{% endblock %}

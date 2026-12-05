@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}IELTS Practice Test {{ u.nomor }}: {{ u.judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ desc }}{% endblock %}
+{% block og_title %}IELTS Practice Test {{ u.nomor }}: {{ u.judul }}{% endblock %}
+{% block og_description %}{{ desc }}{% endblock %}
+{% block twitter_title %}IELTS Practice Test {{ u.nomor }}{% endblock %}
+{% block twitter_description %}{{ desc }}{% endblock %}
+{% block extra_head %}{% include 'ielts/_gaya.html' %}{{ jsonld }}
+<style>
+  .ie-modkart { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:720px) { .ie-modkart { grid-template-columns:1fr; } }
+  .ie-mk { position:relative; overflow:hidden; background:var(--ut-card); border:1px solid var(--ut-border); border-radius:18px;
+           padding:22px; display:flex; flex-direction:column; gap:6px; }
+  .ie-mk::before { content:""; position:absolute; inset:0 auto 0 0; width:5px; background:var(--c); }
+  .ie-mk h2 { margin:0; font-size:1.25rem; font-weight:800; }
+  .ie-mk .d { color:var(--ut-muted); font-size:.88rem; }
+  .ie-mk .hs { font-size:.86rem; min-height:1.3em; }
+  .ie-mk .hs b { color:var(--c); }
+  .ie-mk .ie-btn { align-self:flex-start; margin-top:8px; }
+  .ie-total { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  .ie-total .ie-band { width:96px; height:96px; }
+  .ie-total .ie-band b { font-size:1.7rem; }
+  .ie-pn { display:flex; justify-content:space-between; margin-top:22px; gap:10px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut ie">
+  <section class="ie-hero">
+    <div class="w">
+      <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › <a href="{% url 'ielts:index' %}">IELTS Practice</a> › Test {{ u.nomor }}</nav>
+      <h1>Practice Test {{ u.nomor }} · {{ u.judul }}</h1>
+      <p>{{ u.tema }}</p>
+      <div class="ie-stat"><span>Academic</span><span>±2 jam 45 menit</span><span>Kerjakan berurutan atau per modul</span></div>
+    </div>
+  </section>
+  <div class="ie-wrap">
+    <div class="ie-panel ie-total" id="ie-total" style="--c:#be123c;margin-bottom:18px">
+      <div class="ie-band" style="--p:0"><b>–</b><small>Overall</small></div>
+      <div><b>Perkiraan band keseluruhan</b><div class="ie-catatan" id="ie-total-ket">Selesaikan keempat modul untuk melihat perkiraan band keseluruhan (rata-rata empat modul, dibulatkan ke 0,5 terdekat seperti aturan IELTS).</div></div>
+    </div>
+    <div class="ie-modkart">
+      {% for m, d, w in modul %}
+      <article class="ie-mk" style="--c:{{ w }}" data-j="{{ m.jenis }}">
+        <h2>{{ m.get_jenis_display }}</h2>
+        <div class="d">{{ d }}</div>
+        <div class="hs"></div>
+        <a class="ie-btn" style="--c:{{ w }}" href="{{ m.get_absolute_url }}">Mulai {{ m.get_jenis_display }} →</a>
+      </article>
+      {% endfor %}
+    </div>
+    <nav class="ie-pn">
+      {% if sebelum %}<a class="ie-btn ghost" href="{{ sebelum.get_absolute_url }}">← Test {{ sebelum.nomor }}</a>{% else %}<span></span>{% endif %}
+      <a class="ie-btn ghost" href="{% url 'ielts:index' %}">Semua ujian</a>
+      {% if sesudah %}<a class="ie-btn ghost" href="{{ sesudah.get_absolute_url }}">Test {{ sesudah.nomor }} →</a>{% else %}<span></span>{% endif %}
+    </nav>
+  </div>
+</div>
+<script>
+(function () {
+  var h = {};
+  try { h = (JSON.parse(localStorage.getItem('ielts:hasil') || '{}'))['{{ u.nomor }}'] || {}; } catch (e) {}
+  var band = [];
+  document.querySelectorAll('.ie-mk').forEach(function (k) {
+    var r = h[k.dataset.j];
+    if (!r) return;
+    var t = 'Terakhir: band <b>' + r.band + '</b>';
+    if (r.skor != null) t += ' · ' + r.skor + '/' + r.total + ' benar';
+    if (r.nilai_sendiri) t += ' · dinilai sendiri';
+    k.querySelector('.hs').innerHTML = t;
+    k.querySelector('.ie-btn').firstChild.textContent = 'Kerjakan lagi →';
+    band.push(r.band);
+  });
+  if (band.length === 4) {
+    var o = Math.round(band.reduce(function (a, b) { return a + b; }) / 4 * 2) / 2;
+    var b = document.querySelector('#ie-total .ie-band');
+    b.style.setProperty('--p', o / 9 * 100);
+    b.querySelector('b').textContent = o;
+    document.getElementById('ie-total-ket').textContent = 'Rata-rata Listening, Reading, Writing, dan Speaking, dibulatkan ke 0,5 terdekat.';
+  } else if (band.length) {
+    document.getElementById('ie-total-ket').textContent = band.length + ' dari 4 modul selesai.';
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'ielts/_dasar_ujian.html' %}
+{% block gaya %}
+  .rd-split { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .rd-split > div { max-height:calc(100vh - 170px); overflow:auto; position:sticky; top:70px; padding-right:6px; }
+  @media (max-width:980px) { .rd-split { grid-template-columns:1fr; } .rd-split > div { max-height:none; position:static; overflow:visible; } }
+  .ie-done .rd-split > div { max-height:none; position:static; overflow:visible; }
+  .rd-teks { background:var(--ut-card); border:1px solid var(--ut-border); border-radius:14px; padding:22px 26px; }
+  .rd-teks h2 { margin:0 0 4px; font-size:1.3rem; font-weight:800; font-family:Georgia,'Times New Roman',serif; }
+  .rd-teks .sub { color:var(--ut-muted); font-style:italic; margin:0 0 14px; font-size:.92rem; }
+  .rd-teks p { font-family:Georgia,'Times New Roman',serif; font-size:1.02rem; line-height:1.75; margin:0 0 12px; }
+  .rd-teks p > b:first-child { display:inline-block; min-width:22px; font-family:system-ui,sans-serif; color:var(--c); }
+{% endblock %}
+{% block isi %}
+<div id="ie-intro" class="ie-intro">
+  <div class="lbl">Academic Reading · Practice Test {{ u.nomor }}</div>
+  <h1>{{ bagian.0.judul|default:"Reading" }} dan 2 bacaan lainnya</h1>
+  <ul>
+    <li>3 bacaan, 40 soal, waktu <b>60 menit</b>. Tidak ada waktu tambahan untuk memindahkan jawaban.</li>
+    <li>Bacaan di kiri, soal di kanan. Pindah bacaan lewat tab, atau klik nomor soal di bawah layar.</li>
+    <li>Jawaban tersimpan otomatis di peramban; aman bila halaman tertutup.</li>
+    <li>Untuk soal isian, perhatikan batas kata (mis. <i>NO MORE THAN TWO WORDS</i>). Ejaan harus tepat.</li>
+  </ul>
+  <div class="baris"><button class="ie-btn" id="ie-mulai" type="button">Mulai · 60:00</button>
+  <span class="ie-catatan">Waktu berjalan begitu Anda mulai, dan jawaban dikirim otomatis saat waktu habis.</span></div>
+</div>
+<div id="ie-ujian" hidden>
+  <div class="ie-tabs" role="tablist">{% for b in bagian %}<button class="ie-tab" type="button" role="tab" data-ke="{{ b.nomor }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">Passage {{ b.nomor }}<small>Q{{ b.rentang }}</small></button>{% endfor %}</div>
+  {% for b in bagian %}
+  <section class="ie-part{% if not forloop.first %} ie-tutup{% endif %}" data-part="{{ b.nomor }}" data-nama="Passage {{ b.nomor }}" data-soal="{{ b.soal_n|join:',' }}">
+    <div class="rd-split">
+      <div><article class="rd-teks"><div class="ie-no" style="margin-bottom:6px">Reading Passage {{ b.nomor }} · Questions {{ b.rentang }}</div><h2>{{ b.judul }}</h2>{% if b.konteks %}<p class="sub">{{ b.konteks }}</p>{% endif %}{{ b.teks }}</article></div>
+      <div>{% include 'ielts/_soal.html' %}</div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block navigasi %}{% include 'ielts/_navigasi.html' %}{% endblock %}
+{% block skrip %}
+{% include 'ielts/_mesin.html' %}
+<script>
+(function () {
+  var I = window.IELTS, root = I.root, DETIK = +root.dataset.menit * 60;
+  var tabs = root.querySelectorAll('.ie-tab'), parts = root.querySelectorAll('.ie-part');
+  function tampil(ke) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', +t.dataset.ke === ke ? 'true' : 'false'); });
+    parts.forEach(function (p) { p.classList.toggle('ie-tutup', +p.dataset.part !== ke); });
+  }
+  I.hook.tampil = tampil;
+  tabs.forEach(function (t) { t.addEventListener('click', function () { tampil(+t.dataset.ke); window.scrollTo({top: 0}); }); });
+  function mulai(sisa) {
+    document.getElementById('ie-intro').hidden = true;
+    document.getElementById('ie-ujian').hidden = false;
+    I.mulaiTimer(sisa, I.kirim);
+  }
+  document.getElementById('ie-mulai').addEventListener('click', function () {
+    I.simpanDraf({mulai: Date.now()}); mulai(DETIK);
+  });
+  var d = I.draf();
+  if (d.mulai) {
+    var sisa = DETIK - (Date.now() - d.mulai) / 1000;
+    mulai(Math.max(sisa, 0));
+  }
+  I.hook.setelahHasil = function (h, per, sorot) {
+    document.getElementById('ie-intro').hidden = true;
+    document.getElementById('ie-ujian').hidden = false;
+    parts.forEach(function (p) {
+      var teks = p.querySelector('.rd-teks');
+      p.dataset.soal.split(',').forEach(function (n) { if (per[n]) sorot(teks, per[n].bukti, n); });
+    });
+  };
+})();
+</script>
+{% endblock %}

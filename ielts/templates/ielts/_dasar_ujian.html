@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{{ judul }} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{{ desc }}{% endblock %}
+{% block og_title %}{{ judul }}{% endblock %}
+{% block og_description %}{{ desc }}{% endblock %}
+{% block twitter_title %}{{ judul }}{% endblock %}
+{% block twitter_description %}{{ desc }}{% endblock %}
+{% block extra_head %}{% include 'ielts/_gaya.html' %}{{ jsonld }}
+<style>
+  .ie-intro { max-width:760px; margin:28px auto; background:var(--ut-card); border:1px solid var(--ut-border); border-radius:20px;
+              padding:28px 30px; box-shadow:0 18px 40px rgba(15,23,42,.08); }
+  .ie-intro .lbl { font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c); }
+  .ie-intro h1 { margin:4px 0 10px; font-size:1.6rem; font-weight:800; letter-spacing:-.02em; }
+  .ie-intro ul { padding-left:20px; margin:10px 0 18px; font-size:.92rem; line-height:1.7; }
+  .ie-intro .baris { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .q-pil { grid-template-columns:repeat(3,max-content); }
+  @media (max-width:520px) { .q-pil { grid-template-columns:1fr; } }
+  .ie-tutup { display:none; }                  /* bukan [hidden]: Tailwind memaksanya display:none !important */
+  .ie-done .ie-tutup { display:block; }
+  .ie-done .ie-tabs { display:none; }
+  .ie-done .ie-part + .ie-part { margin-top:34px; padding-top:20px; border-top:2px solid var(--ut-border); }
+  .ie-parthead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 6px; }
+  .ie-parthead h2 { margin:0; font-size:1.15rem; font-weight:800; }
+  .ie-parthead span { color:var(--ut-muted); font-size:.85rem; }
+  #ie-ringkasan[hidden] { display:none; }
+  {% block gaya %}{% endblock %}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut ie" style="--c:{{ warna }}" data-nomor="{{ u.nomor }}" data-jenis="{{ m.jenis }}" data-url="{{ url_selesai }}"
+     data-total="{{ jumlah_soal }}" data-menit="{{ m.durasi }}" data-ujian="{{ u.get_absolute_url }}">
+  {% csrf_token %}
+  {% include 'ielts/_kepala.html' %}
+  <div class="ie-main">
+    <div class="ie-skor" id="ie-ringkasan" hidden></div>
+    {% block isi %}{% endblock %}
+  </div>
+  {% block navigasi %}{% endblock %}
+</div>
+{% block skrip %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,5 @@
+<nav class="ie-nav" aria-label="Nomor soal">
+  <div class="w">
+    <div class="bt" id="ie-nav-n">{% for b in bagian %}{% if not forloop.first %}<span class="sep"></span>{% endif %}{% for n in b.soal_n %}<button type="button" class="n" data-n="{{ n }}" aria-label="Question {{ n }}">{{ n }}</button>{% endfor %}{% endfor %}</div>
+  </div>
+</nav>

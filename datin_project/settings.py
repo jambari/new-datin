@@ -89,6 +89,7 @@ INSTALLED_APPS = [
     'berita.apps.BeritaConfig',
     'buletin.apps.BuletinConfig',
     'utilitas.apps.UtilitasConfig',
+    'ielts.apps.IeltsConfig',
     'isoseismal.apps.IsoseismalConfig',
 ]
 
