@@ -297,3 +297,19 @@ class PesertaTest(TestCase):
         self.post('ukom:verifikasi', {'kode': self.masuk()})
         self.client.post(reverse('ukom:keluar'))
         self.assertIsNone(self.selesai(BENAR)['peserta'])
+
+
+@override_settings(SECURE_SSL_REDIRECT=False,
+                   CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'ukom-uji2'}})
+class KirimGagalTest(TestCase):
+    def test_smtp_gagal_503_dan_boleh_ulang(self):
+        from unittest import mock
+        from .models import Peserta
+        data = json.dumps({'nama': 'Ani W', 'email': 'ani@example.com', 'setuju': True})
+        with mock.patch('ukom.peserta.send_mail', side_effect=OSError('smtp')):
+            r = self.client.post(reverse('ukom:masuk'), data, content_type='application/json')
+        self.assertEqual(r.status_code, 503)
+        self.assertIn('gagal dikirim', r.json()['error'])
+        p = Peserta.objects.get()
+        self.assertIsNone(p.kode_dikirim)
+        self.assertEqual(p.kode_hash, '')

@@ -16,7 +16,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
-from django.core.mail import send_mail
+from django.core.mail import get_connection, send_mail
 from django.core.validators import validate_email
 from django.db import transaction
 from django.dispatch import Signal
@@ -85,6 +85,17 @@ def kirim_kode(request, nama, email, ip=None, layanan='ukom'):
     p.save(update_fields=['kode_hash', 'kode_berlaku', 'kode_dikirim', 'kode_salah'])
     judul, jalur = LAYANAN.get(layanan, LAYANAN['ukom'])
     dari = getattr(settings, 'UKOM_EMAIL_DARI', '') or settings.EMAIL_HOST_USER or None
+    try:
+        _kirim_email(judul, jalur, nama, kode, dari, email)
+    except Exception:
+        p.kode_hash, p.kode_berlaku, p.kode_dikirim = '', None, None     # gagal kirim: boleh langsung coba lagi
+        p.save(update_fields=['kode_hash', 'kode_berlaku', 'kode_dikirim'])
+        raise
+    request.session[SESI_CALON] = {'id': p.pk, 'nama': nama}
+    return p
+
+
+def _kirim_email(judul, jalur, nama, kode, dari, email):
     send_mail(
         f'Kode verifikasi {judul}: {kode}',
         f'Halo {nama},\n\n'
@@ -93,9 +104,7 @@ def kirim_kode(request, nama, email, ip=None, layanan='ukom'):
         f'Kode ini dipakai untuk menyimpan riwayat nilai dan sertifikat {judul} di {settings.SITE_URL}{jalur}\n'
         'Abaikan email ini bila Anda tidak memintanya.\n\n'
         'Stasiun Geofisika Kelas I Jayapura',
-        dari, [email])
-    request.session[SESI_CALON] = {'id': p.pk, 'nama': nama}
-    return p
+        dari, [email], connection=get_connection(timeout=15))
 
 
 def cek_kode(request, kode):

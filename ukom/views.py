@@ -187,7 +187,8 @@ def masuk(request):
     except Exception:  # SMTP gagal
         import logging
         logging.getLogger(__name__).exception('ukom: gagal mengirim kode verifikasi')
-        return JsonResponse({'error': 'Email kode verifikasi gagal dikirim. Coba lagi beberapa saat.'}, status=502)
+        # 503, bukan 502: Cloudflare mengganti isi respons 502 dengan halamannya sendiri
+        return JsonResponse({'error': 'Email kode verifikasi gagal dikirim. Coba lagi beberapa saat.'}, status=503)
     return JsonResponse({'ok': True, 'email': org.email})
 
 
