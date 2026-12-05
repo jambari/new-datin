@@ -1,0 +1,1309 @@
+{
+ "nomor": 13,
+ "judul": "Penginderaan Jauh: Satelit Cuaca dan Radar",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_madya",
+ "tema": "Satelit geostasioner Himawari dan kanal AHI, citra RGB, produk turunan, estimasi hujan satelit, prinsip radar cuaca, Doppler dan polarimetri, galat radar, QPE, nowcasting, verifikasi, serta pengelolaan jaringan radar",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Satelit geostasioner",
+   "q": "Satelit Himawari-9 yang dipakai BMKG berada pada orbit geostasioner di atas bujur sekitar …",
+   "o": [
+    "140,7°BT",
+    "105°BT di atas Sumatra bagian selatan",
+    "0° (Greenwich)",
+    "75°BB di atas Amerika Selatan",
+    "180° garis tanggal internasional"
+   ],
+   "p": "Himawari-8/9 milik JMA ditempatkan di 140,7°BT. Ketinggian orbit geostasioner sekitar 35.786 km di atas ekuator."
+  },
+  {
+   "k": "T",
+   "t": "Satelit geostasioner",
+   "q": "Karena posisi sub-satelit Himawari berada dekat bujur Papua, citra di wilayah Papua memiliki …",
+   "o": [
+    "resolusi efektif terbaik dan paralaks kecil",
+    "resolusi paling buruk di seluruh Indonesia karena sudut pandang miring",
+    "tidak tercakup sama sekali",
+    "pembaruan hanya sekali sehari",
+    "warna yang terbalik"
+   ],
+   "p": "Dekat titik nadir, piksel paling kecil dan pergeseran posisi awan tinggi akibat paralaks minimal. Semakin jauh dari nadir, resolusi menurun dan paralaks meningkat."
+  },
+  {
+   "k": "T",
+   "t": "Satelit geostasioner",
+   "q": "Pencitraan full disk Himawari AHI dilakukan setiap …",
+   "o": [
+    "10 menit",
+    "1 jam",
+    "6 jam seperti pengamatan sinoptik",
+    "1 hari",
+    "30 detik untuk seluruh bumi"
+   ],
+   "p": "AHI memindai full disk setiap 10 menit, dengan area target dan landmark lebih cepat (2,5 menit)."
+  },
+  {
+   "k": "T",
+   "t": "Kanal AHI",
+   "q": "Kanal Himawari yang peka terhadap uap air di troposfer atas adalah kanal sekitar …",
+   "o": [
+    "6,2 µm",
+    "0,64 µm",
+    "10,4 µm yang merupakan kanal jendela atmosfer",
+    "3,9 µm",
+    "1,6 µm"
+   ],
+   "p": "Kanal 6,2 µm (B08) peka terhadap uap air lapisan atas. Daerah gelap menandakan udara kering di troposfer atas."
+  },
+  {
+   "k": "T",
+   "t": "Kanal AHI",
+   "q": "Kanal 3,9 µm berguna pada malam hari untuk mendeteksi kabut dan awan rendah bila dikombinasikan dengan kanal …",
+   "o": [
+    "10,4 µm",
+    "0,64 µm yang hanya tersedia siang",
+    "6,9 µm",
+    "1,6 µm",
+    "0,47 µm"
+   ],
+   "p": "Selisih suhu kecerahan 10,4 − 3,9 µm positif pada malam hari untuk awan air rendah, karena emisivitas tetes air lebih kecil pada 3,9 µm."
+  },
+  {
+   "k": "T",
+   "t": "Kanal AHI",
+   "q": "Selisih suhu kecerahan 10,4 µm − 12,4 µm (split window) bernilai negatif sering dipakai untuk mendeteksi …",
+   "o": [
+    "abu vulkanik",
+    "awan Cb tebal",
+    "langit cerah di atas laut",
+    "kabut di lembah",
+    "salju"
+   ],
+   "p": "Abu silikat menyerap lebih kuat pada 10–11 µm dibanding 12 µm sehingga BTD negatif, berlawanan dengan awan es dan air."
+  },
+  {
+   "k": "T",
+   "t": "Kanal AHI",
+   "q": "Resolusi spasial terbaik kanal visible 0,64 µm AHI di titik nadir adalah …",
+   "o": [
+    "0,5 km",
+    "2 km sama seperti kanal inframerah",
+    "4 km",
+    "10 km",
+    "50 m"
+   ],
+   "p": "B03 (0,64 µm) beresolusi 0,5 km, kanal visible lain 1 km, dan kanal inframerah 2 km di nadir."
+  },
+  {
+   "k": "T",
+   "t": "Kanal AHI",
+   "q": "Suhu kecerahan puncak awan sekitar −85 °C pada kanal 10,4 µm di Papua menandakan …",
+   "o": [
+    "puncak awan konvektif sangat tinggi mendekati tropopause",
+    "awan stratus rendah",
+    "kabut",
+    "permukaan laut yang sangat dingin akibat upwelling di utara Papua",
+    "sensor rusak"
+   ],
+   "p": "Tropopause tropis sekitar 16–17 km dengan suhu sekitar −80 °C. Puncak lebih dingin dapat menandakan overshooting top."
+  },
+  {
+   "k": "T",
+   "t": "Citra RGB",
+   "q": "RGB Night Microphysics dipakai prakirawan terutama untuk …",
+   "o": [
+    "membedakan kabut atau awan rendah pada malam hari",
+    "mengukur curah hujan harian secara kuantitatif di setiap kabupaten",
+    "menghitung suhu muka laut",
+    "memantau aerosol siang hari",
+    "mendeteksi petir"
+   ],
+   "p": "Kombinasi BTD 12,4−10,4, BTD 10,4−3,9, dan 10,4 µm menonjolkan awan rendah dan kabut yang sulit dilihat pada kanal IR tunggal."
+  },
+  {
+   "k": "T",
+   "t": "Citra RGB",
+   "q": "Pada RGB Day Convective Storm, awan konvektif kuat dengan partikel es kecil di puncak tampak berwarna …",
+   "o": [
+    "kuning terang",
+    "biru tua",
+    "hijau gelap",
+    "hitam",
+    "merah tua"
+   ],
+   "p": "Partikel es kecil di puncak awan dengan updraft kuat meningkatkan pantulan 3,9 µm sehingga komponen hijau dan merah tinggi, tampak kuning."
+  },
+  {
+   "k": "T",
+   "t": "Citra RGB",
+   "q": "RGB Airmass bermanfaat untuk …",
+   "o": [
+    "melihat massa udara, aliran jet, dan intrusi stratosfer",
+    "mengukur kelembapan tanah",
+    "menghitung tinggi gelombang laut dari kekasaran permukaan yang terlihat pada citra",
+    "mendeteksi titik panas",
+    "mengukur PM2.5"
+   ],
+   "p": "RGB Airmass memakai kanal uap air dan ozon untuk membedakan massa udara tropis, kering, dan stratosfer."
+  },
+  {
+   "k": "T",
+   "t": "Produk satelit",
+   "q": "Atmospheric Motion Vector (AMV) dari satelit diperoleh dengan …",
+   "o": [
+    "melacak pergerakan awan atau pola uap air pada citra berurutan",
+    "mengukur angin langsung dengan sensor Doppler yang dipasang di satelit geostasioner",
+    "menghitung gradien tekanan",
+    "menggunakan radiosonde",
+    "membaca radar Doppler"
+   ],
+   "p": "AMV menurunkan angin dari perpindahan fitur antarcitra, lalu ketinggiannya ditetapkan dari suhu puncak. Data ini diasimilasi ke NWP."
+  },
+  {
+   "k": "T",
+   "t": "Produk satelit",
+   "q": "Deteksi titik panas (hotspot) kebakaran lahan dari satelit memanfaatkan kanal sekitar …",
+   "o": [
+    "3,9 µm",
+    "6,2 µm",
+    "0,47 µm",
+    "13,3 µm",
+    "9,6 µm"
+   ],
+   "p": "Radiasi dari api memuncak pada inframerah gelombang pendek sehingga piksel api menonjol pada 3,9 µm dibanding 10,4 µm."
+  },
+  {
+   "k": "T",
+   "t": "Produk satelit",
+   "q": "Satelit orbit polar yang sinkron Matahari berbeda dari geostasioner karena …",
+   "o": [
+    "melintas di atas lokasi yang sama sekitar dua kali sehari dengan resolusi lebih tinggi",
+    "selalu diam di atas satu titik di ekuator",
+    "hanya mengamati wilayah kutub",
+    "tidak memiliki kanal inframerah",
+    "orbitnya lebih tinggi dari 35.000 km"
+   ],
+   "p": "Satelit polar (misalnya NOAA-20 VIIRS, MetOp) berorbit sekitar 800 km dan melintas pada waktu lokal yang sama setiap hari."
+  },
+  {
+   "k": "T",
+   "t": "Estimasi hujan satelit",
+   "q": "Produk estimasi hujan GSMaP dikembangkan oleh …",
+   "o": [
+    "JAXA",
+    "NOAA",
+    "BMKG sendiri",
+    "EUMETSAT",
+    "ECMWF"
+   ],
+   "p": "GSMaP (Global Satellite Mapping of Precipitation) oleh JAXA. IMERG oleh NASA. Keduanya memadukan gelombang mikro dan inframerah."
+  },
+  {
+   "k": "T",
+   "t": "Estimasi hujan satelit",
+   "q": "Estimasi hujan dari kanal inframerah saja cenderung kurang akurat karena …",
+   "o": [
+    "suhu puncak awan tidak berhubungan langsung dengan hujan di permukaan",
+    "inframerah tidak dapat melihat awan pada malam hari sehingga data hanya tersedia siang",
+    "resolusi waktunya terlalu rendah",
+    "tidak tersedia pada malam hari",
+    "hanya mengukur angin"
+   ],
+   "p": "Awan sirus tebal dingin dapat tidak menghujankan, sedangkan awan hangat dapat menghasilkan hujan lebat. Gelombang mikro lebih langsung berhubungan dengan hidrometeor."
+  },
+  {
+   "k": "T",
+   "t": "Estimasi hujan satelit",
+   "q": "Satelit inti GPM membawa radar presipitasi dua frekuensi (DPR) pada pita …",
+   "o": [
+    "Ku dan Ka",
+    "S dan C",
+    "L dan P",
+    "X dan VHF",
+    "inframerah dan visible"
+   ],
+   "p": "DPR (Ku 13,6 GHz dan Ka 35,5 GHz) mengukur struktur vertikal presipitasi dan menjadi acuan kalibrasi konstelasi gelombang mikro."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Faktor reflektivitas radar Z sebanding dengan …",
+   "o": [
+    "jumlah pangkat enam diameter butir per volume",
+    "jumlah butir hujan saja tanpa memperhatikan ukuran butir di dalam volume sampel",
+    "kecepatan angin",
+    "suhu udara",
+    "jarak dari radar"
+   ],
+   "p": "Z = Σ D⁶ per satuan volume (hamburan Rayleigh). Butir besar sangat dominan dalam reflektivitas."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Dengan relasi Marshall–Palmer Z = 200 R^1,6, reflektivitas 40 dBZ setara dengan intensitas hujan sekitar …",
+   "o": [
+    "11–12 mm/jam",
+    "1 mm/jam",
+    "40 mm/jam",
+    "100 mm/jam",
+    "0,1 mm/jam"
+   ],
+   "p": "40 dBZ → Z = 10⁴. R = (10⁴/200)^(1/1,6) = 50^0,625 ≈ 11,5 mm/jam."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Radar cuaca pita C dibanding pita S memiliki …",
+   "o": [
+    "atenuasi oleh hujan lebat yang lebih besar",
+    "panjang gelombang yang lebih panjang",
+    "antena yang harus jauh lebih besar untuk lebar berkas sama",
+    "tidak dapat mengukur Doppler",
+    "tidak terpengaruh hujan"
+   ],
+   "p": "Pita C (sekitar 5 cm) lebih murah dan antena lebih kecil, tetapi mengalami atenuasi lebih besar daripada pita S (sekitar 10 cm)."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Radar dengan PRF 1.000 Hz memiliki jangkauan maksimum tanpa ambiguitas sekitar …",
+   "o": [
+    "150 km",
+    "300 km",
+    "1.000 km",
+    "15 km",
+    "1.500 km"
+   ],
+   "p": "R_max = c / (2 · PRF) = 3×10⁸ / 2000 = 150 km."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Kecepatan Nyquist radar pita C (λ = 5,3 cm) dengan PRF 1.000 Hz adalah sekitar …",
+   "o": [
+    "13 m/s",
+    "53 m/s",
+    "1,3 m/s",
+    "130 m/s",
+    "5 m/s"
+   ],
+   "p": "V_N = PRF · λ / 4 = 1000 × 0,053 / 4 ≈ 13,3 m/s. Kecepatan di atasnya akan terlipat (folding)."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Dilema Doppler pada radar cuaca adalah …",
+   "o": [
+    "PRF tinggi memperbesar kecepatan Nyquist tetapi memperpendek jangkauan",
+    "PRF tinggi memperbesar keduanya",
+    "PRF tidak berpengaruh",
+    "PRF rendah memperbesar kecepatan Nyquist",
+    "jangkauan dan kecepatan tidak saling terkait"
+   ],
+   "p": "R_max · V_N = c λ / 8 tetap. Teknik dual-PRF atau staggered PRT dipakai untuk mengatasinya."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Ketinggian pusat berkas radar elevasi 0,5° pada jarak 100 km (model bumi 4/3) sekitar …",
+   "o": [
+    "1,5 km",
+    "0,1 km",
+    "5 km",
+    "10 km",
+    "0,5 km"
+   ],
+   "p": "h ≈ r sin θ + r²/(2 · 4/3 R) ≈ 0,87 + 0,59 ≈ 1,5 km. Pada jarak jauh berkas berada di atas hujan dangkal."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Radar dengan lebar berkas 1° memiliki diameter berkas sekitar … pada jarak 100 km",
+   "o": [
+    "1,7 km",
+    "100 m",
+    "10 km",
+    "17 km",
+    "1 m"
+   ],
+   "p": "Diameter ≈ r × θ (radian) = 100 km × 0,0175 ≈ 1,75 km. Resolusi menurun dengan jarak."
+  },
+  {
+   "k": "T",
+   "t": "Doppler",
+   "q": "Pasangan kecepatan radial menjauh dan mendekat yang bersebelahan dalam arah azimut pada skala beberapa kilometer menandakan …",
+   "o": [
+    "rotasi (mesosiklon)",
+    "divergensi di dekat permukaan",
+    "konvergensi",
+    "angin seragam",
+    "derau"
+   ],
+   "p": "Velocity couplet tegak lurus terhadap berkas menunjukkan rotasi. Divergensi tampak sebagai pasangan searah berkas."
+  },
+  {
+   "k": "T",
+   "t": "Doppler",
+   "q": "Kecepatan radial menjauh yang kuat di sisi jauh dan mendekat di sisi dekat radar sepanjang berkas pada elevasi rendah menunjukkan …",
+   "o": [
+    "divergensi seperti microburst",
+    "rotasi siklonik",
+    "konvergensi",
+    "angin tenang",
+    "velocity folding"
+   ],
+   "p": "Aliran keluar dari pusat downburst menghasilkan kecepatan menjauh di sisi jauh dan mendekat di sisi dekat sepanjang radial."
+  },
+  {
+   "k": "T",
+   "t": "Doppler",
+   "q": "Velocity folding (aliasing) terlihat sebagai …",
+   "o": [
+    "perubahan tiba-tiba dari kecepatan maksimum positif ke negatif",
+    "bintik-bintik acak tanpa pola yang muncul di seluruh jangkauan radar",
+    "garis lurus dari radar",
+    "cincin di sekitar radar",
+    "hilangnya data reflektivitas"
+   ],
+   "p": "Kecepatan yang melebihi V_N tampil terlipat dengan tanda berlawanan. Algoritma dealiasing memulihkan nilai sebenarnya."
+  },
+  {
+   "k": "T",
+   "t": "Polarimetri",
+   "q": "Differential reflectivity (ZDR) positif besar pada hujan menunjukkan …",
+   "o": [
+    "butir hujan besar yang pipih",
+    "hujan es yang berguling",
+    "salju kering",
+    "serangga",
+    "derau"
+   ],
+   "p": "Butir besar pipih memantulkan lebih kuat di polarisasi horizontal. Hujan es berguling memiliki ZDR mendekati nol."
+  },
+  {
+   "k": "T",
+   "t": "Polarimetri",
+   "q": "Koefisien korelasi (ρhv) rendah, misalnya di bawah 0,8, umumnya menandakan …",
+   "o": [
+    "gema nonmeteorologis atau campuran jenis partikel",
+    "hujan seragam",
+    "salju murni",
+    "awan tanpa hujan",
+    "radar terkalibrasi baik"
+   ],
+   "p": "Hujan murni memiliki ρhv > 0,97. Nilai rendah muncul pada burung, serangga, puing, clutter, atau zona campuran seperti bright band."
+  },
+  {
+   "k": "T",
+   "t": "Polarimetri",
+   "q": "Keunggulan KDP untuk estimasi hujan lebat adalah …",
+   "o": [
+    "kebal terhadap atenuasi dan kalibrasi",
+    "selalu lebih besar dari Z",
+    "dapat dipakai tanpa hujan",
+    "mengukur angin",
+    "tidak dipengaruhi jenis partikel"
+   ],
+   "p": "KDP berasal dari beda fase sehingga tidak terpengaruh atenuasi, blokade parsial, atau galat kalibrasi absolut."
+  },
+  {
+   "k": "T",
+   "t": "Polarimetri",
+   "q": "Klasifikasi hidrometeor (HCA) pada radar dual-pol memakai kombinasi …",
+   "o": [
+    "Z, ZDR, ρhv, KDP, dan suhu",
+    "Z saja",
+    "kecepatan radial saja",
+    "data satelit saja",
+    "data permukaan saja"
+   ],
+   "p": "Logika fuzzy menggabungkan variabel polarimetri dan ketinggian isoterm untuk membedakan hujan, es, salju, dan gema nonmeteorologis."
+  },
+  {
+   "k": "T",
+   "t": "Galat radar",
+   "q": "Bright band pada radar menyebabkan …",
+   "o": [
+    "reflektivitas berlebih di lapisan leleh",
+    "reflektivitas hilang di atas awan karena berkas radar keluar dari atmosfer",
+    "kecepatan radial terlipat",
+    "jangkauan bertambah",
+    "atenuasi berkurang"
+   ],
+   "p": "Kepingan salju yang meleleh berlapis air memantulkan kuat sehingga Z meningkat di sekitar isoterm 0 °C dan menyebabkan estimasi hujan berlebih."
+  },
+  {
+   "k": "T",
+   "t": "Galat radar",
+   "q": "Propagasi anomali (super-refraksi) dapat menimbulkan …",
+   "o": [
+    "gema clutter darat atau laut yang luas",
+    "berkas yang membelok ke atas",
+    "data Doppler yang lebih akurat",
+    "penurunan derau",
+    "hilangnya bright band"
+   ],
+   "p": "Inversi suhu dan gradien kelembapan membelokkan berkas ke bawah sehingga mengenai permukaan dan menimbulkan gema palsu."
+  },
+  {
+   "k": "T",
+   "t": "Galat radar",
+   "q": "Blokade berkas oleh pegunungan merupakan tantangan utama radar di Papua karena …",
+   "o": [
+    "topografi tinggi menghalangi elevasi rendah",
+    "Papua tidak memiliki hujan konvektif",
+    "radar tidak dapat dipasang di pantai",
+    "berkas radar lurus tanpa terpengaruh lengkung bumi",
+    "hujan di Papua tidak memantulkan gelombang radar"
+   ],
+   "p": "Pegunungan Tengah menghalangi sektor tertentu sehingga perlu koreksi blokade, elevasi lebih tinggi, atau gabungan dengan radar dan satelit lain."
+  },
+  {
+   "k": "T",
+   "t": "Galat radar",
+   "q": "Garis-garis lurus (spike) radial pada citra radar pita C sering disebabkan oleh …",
+   "o": [
+    "interferensi sinyal perangkat nirkabel 5 GHz",
+    "hujan es di dekat radar yang memantulkan berkas ke seluruh arah",
+    "angin kencang",
+    "bright band",
+    "petir"
+   ],
+   "p": "Perangkat RLAN pada frekuensi pita C dapat mengganggu radar. Koordinasi spektrum dan filter interferensi diperlukan."
+  },
+  {
+   "k": "T",
+   "t": "Produk radar",
+   "q": "Produk CMAX (column maximum) menampilkan …",
+   "o": [
+    "reflektivitas maksimum pada kolom vertikal",
+    "reflektivitas pada satu elevasi terendah yang dipindai radar",
+    "kecepatan radial maksimum",
+    "curah hujan akumulasi",
+    "ketinggian puncak awan"
+   ],
+   "p": "CMAX memperlihatkan inti badai terkuat di setiap kolom, berguna untuk pemantauan cepat."
+  },
+  {
+   "k": "T",
+   "t": "Produk radar",
+   "q": "Produk CAPPI menyajikan reflektivitas pada …",
+   "o": [
+    "ketinggian tetap",
+    "satu sudut elevasi",
+    "satu azimut",
+    "permukaan tanah saja",
+    "puncak awan"
+   ],
+   "p": "Constant Altitude PPI diinterpolasi dari beberapa elevasi sehingga data berada pada ketinggian yang sama di seluruh jangkauan."
+  },
+  {
+   "k": "T",
+   "t": "Produk radar",
+   "q": "Vertically Integrated Liquid (VIL) yang tinggi menandakan …",
+   "o": [
+    "badai dengan kandungan air besar, berpotensi hujan es",
+    "awan tipis",
+    "hujan gerimis",
+    "langit cerah",
+    "kabut"
+   ],
+   "p": "VIL menjumlahkan kandungan air cair dari Z pada kolom vertikal. Nilai tinggi menandakan inti presipitasi kuat."
+  },
+  {
+   "k": "T",
+   "t": "Produk radar",
+   "q": "Echo top adalah …",
+   "o": [
+    "ketinggian tertinggi gema di atas ambang reflektivitas tertentu",
+    "suhu puncak awan dari satelit yang dikonversi menjadi ketinggian",
+    "ketinggian dasar awan",
+    "gema terendah",
+    "jarak terjauh gema"
+   ],
+   "p": "Echo top (misalnya ambang 18 dBZ) menunjukkan ketinggian puncak sel. Pertumbuhan cepat menandakan intensifikasi."
+  },
+  {
+   "k": "T",
+   "t": "QPE",
+   "q": "Koreksi bias rata-rata medan (mean field bias) pada QPE radar dilakukan dengan …",
+   "o": [
+    "membandingkan akumulasi radar dengan penakar hujan",
+    "mengubah PRF",
+    "menambah elevasi",
+    "menghapus bright band",
+    "memakai data satelit saja sebagai acuan karena cakupannya lebih luas"
+   ],
+   "p": "Rasio total penakar dan radar di lokasi penakar dipakai untuk mengalikan seluruh medan QPE. Metode lanjutan menyesuaikan secara spasial."
+  },
+  {
+   "k": "T",
+   "t": "QPE",
+   "q": "Relasi Z–R tunggal sering tidak tepat untuk hujan tropis karena …",
+   "o": [
+    "distribusi ukuran butir berbeda antara hujan konvektif dan stratiform",
+    "Z tidak berhubungan dengan R",
+    "hujan tropis tidak memantulkan radar",
+    "radar tidak dapat mendeteksi hujan tropis",
+    "R selalu nol"
+   ],
+   "p": "Hujan tropis maritim sering didominasi butir kecil yang banyak. Relasi Z–R berbeda untuk konvektif dan stratiform, atau dipakai relasi berbasis KDP."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Metode nowcasting berbasis ekstrapolasi radar seperti optical flow memiliki keterbatasan utama, yaitu …",
+   "o": [
+    "tidak memperhitungkan pertumbuhan dan peluruhan sel",
+    "membutuhkan model NWP global",
+    "tidak dapat dihitung otomatis sehingga harus digambar manual oleh prakirawan",
+    "hanya untuk salju",
+    "hanya berlaku 24 jam ke depan"
+   ],
+   "p": "Ekstrapolasi menganggap pola bergerak tanpa berubah intensitas. Skill turun cepat setelah sekitar 1 jam untuk konveksi tropis."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Pustaka Python terbuka untuk nowcasting probabilistik berbasis radar adalah …",
+   "o": [
+    "pySTEPS",
+    "ObsPy",
+    "Django",
+    "geomagio",
+    "OpenQuake"
+   ],
+   "p": "pySTEPS menyediakan optical flow, ekstrapolasi, dan ensemble nowcasting dengan gangguan stokastik."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Peringatan dini cuaca berbasis kecamatan yang diterbitkan BMKG sangat bergantung pada nowcasting karena …",
+   "o": [
+    "cuaca ekstrem konvektif berkembang dalam hitungan jam",
+    "prakiraan musim lebih akurat untuk kecamatan daripada pemantauan radar dan satelit",
+    "data radar hanya tersedia bulanan",
+    "NWP tidak pernah dipakai",
+    "satelit tidak tersedia siang hari"
+   ],
+   "p": "Hujan lebat dan angin kencang konvektif memerlukan pemantauan radar dan satelit untuk peringatan 0–3 jam."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Tabel kontingensi peringatan hujan lebat: hit 30, miss 10, false alarm 20. Nilai POD adalah …",
+   "o": [
+    "0,75",
+    "0,5",
+    "0,4",
+    "0,6",
+    "0,3"
+   ],
+   "p": "POD = hit / (hit + miss) = 30 / 40 = 0,75."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Dari tabel yang sama (hit 30, miss 10, false alarm 20), nilai CSI adalah …",
+   "o": [
+    "0,5",
+    "0,75",
+    "0,4",
+    "0,6",
+    "0,25"
+   ],
+   "p": "CSI = hit / (hit + miss + false alarm) = 30 / 60 = 0,5. FAR = 20 / 50 = 0,4."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Verifikasi spasial berbasis objek atau lingkungan (misalnya Fractions Skill Score) dipakai karena …",
+   "o": [
+    "skor titik menghukum ganda galat posisi kecil",
+    "skor titik selalu sempurna",
+    "data penakar hujan tidak diperlukan sehingga verifikasi lebih murah",
+    "lebih mudah dihitung manual",
+    "hanya berlaku untuk suhu"
+   ],
+   "p": "Prakiraan dengan pola benar tetapi bergeser sedikit dihukum sebagai miss dan false alarm sekaligus. FSS menilai kesesuaian pada berbagai skala."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi radar",
+   "q": "Pemantauan Matahari (sun monitoring) pada radar cuaca dipakai untuk …",
+   "o": [
+    "memeriksa penunjukan antena dan kalibrasi penerima",
+    "mengukur suhu udara",
+    "menghitung curah hujan",
+    "mengukur kecepatan angin",
+    "mendeteksi abu vulkanik"
+   ],
+   "p": "Matahari adalah sumber gelombang mikro yang posisinya diketahui. Hit Matahari pada data operasional dipakai untuk memeriksa pointing azimut/elevasi dan sensitivitas."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi radar",
+   "q": "Kalibrasi ZDR dapat dilakukan dengan …",
+   "o": [
+    "memindai vertikal saat hujan ringan",
+    "mengukur Z di udara cerah",
+    "mematikan pemancar",
+    "memakai data satelit",
+    "memakai penakar hujan"
+   ],
+   "p": "Saat antena mengarah vertikal, butir hujan tampak bulat sehingga ZDR seharusnya nol. Penyimpangan menjadi koreksi bias ZDR."
+  },
+  {
+   "k": "T",
+   "t": "Data radar",
+   "q": "Format pertukaran data radar volumetrik yang dipakai di banyak negara adalah …",
+   "o": [
+    "ODIM_H5",
+    "miniSEED",
+    "METAR",
+    "IAGA-2002",
+    "GRIB edisi 1 khusus model"
+   ],
+   "p": "OPERA Data Information Model (ODIM) dalam HDF5 dipakai luas. CfRadial berbasis NetCDF juga umum."
+  },
+  {
+   "k": "T",
+   "t": "Data radar",
+   "q": "Pustaka Python yang dikembangkan untuk membaca, memproses, dan menampilkan data radar cuaca adalah …",
+   "o": [
+    "Py-ART dan wradlib",
+    "ObsPy dan SeisComP",
+    "Django dan Flask",
+    "Leaflet dan OpenLayers",
+    "Pandas saja"
+   ],
+   "p": "Py-ART (ARM) dan wradlib menyediakan pembacaan format radar, koreksi atenuasi, dealiasing, dan gridding."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan radar",
+   "q": "Mosaik radar nasional menggabungkan banyak radar dengan memperhatikan …",
+   "o": [
+    "kualitas data dan ketinggian berkas di setiap titik",
+    "hanya radar terdekat ke Jakarta karena radar tersebut paling sering dikalibrasi",
+    "nilai reflektivitas terkecil",
+    "waktu pemasangan radar",
+    "merek radar"
+   ],
+   "p": "Komposit memilih atau membobot data berdasarkan jarak, ketinggian berkas, blokade, dan indeks kualitas."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan radar",
+   "q": "Sinkronisasi waktu pemindaian antarradar penting untuk mosaik karena …",
+   "o": [
+    "sistem konvektif bergerak sehingga data berbeda waktu tidak konsisten",
+    "radar akan rusak bila tidak sinkron dengan radar lain di sekitarnya karena pulsa saling bertabrakan",
+    "satelit memerlukan data sinkron",
+    "tidak ada pengaruhnya",
+    "untuk menghemat listrik"
+   ],
+   "p": "Perbedaan waktu beberapa menit dapat menggeser posisi sel badai sehingga mosaik tampak ganda atau terputus."
+  },
+  {
+   "k": "T",
+   "t": "Fenomena",
+   "q": "Pola gema berbentuk busur (bow echo) pada radar sering berkaitan dengan …",
+   "o": [
+    "angin kencang lurus di permukaan",
+    "kabut tebal",
+    "hujan gerimis",
+    "udara stabil",
+    "salju"
+   ],
+   "p": "Bow echo terbentuk oleh rear inflow jet yang kuat sehingga sering menghasilkan angin kencang merusak di depan busur."
+  },
+  {
+   "k": "T",
+   "t": "Fenomena",
+   "q": "Garis badai (squall line) di wilayah pesisir Indonesia sering dipicu oleh …",
+   "o": [
+    "konvergensi angin laut dan gangguan skala sinoptik",
+    "inversi suhu kuat siang hari",
+    "udara sangat kering di troposfer bawah",
+    "salju di pegunungan",
+    "angin darat pada siang hari"
+   ],
+   "p": "Konvergensi angin laut, angin lembah, dan gelombang ekuator memicu konveksi terorganisasi yang dapat membentuk garis badai."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot teknis untuk uji kompetensi ke Ahli Madya pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "65%",
+    "70%",
+    "75%",
+    "60%",
+    "80%"
+   ],
+   "p": "Ahli Madya 65:35."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Frekuensi radio untuk radar cuaca harus dilindungi dari gangguan. Pengaturan spektrum frekuensi di Indonesia menjadi kewenangan …",
+   "o": [
+    "Kementerian Komunikasi dan Digital",
+    "BMKG",
+    "BNPB",
+    "Kementerian Perhubungan",
+    "BRIN"
+   ],
+   "p": "Alokasi dan penertiban spektrum radio diatur kementerian yang membidangi komunikasi. BMKG berkoordinasi untuk perlindungan frekuensi radar."
+  },
+  {
+   "k": "T",
+   "t": "Satelit dan radar",
+   "q": "Keunggulan radar dibanding satelit geostasioner dalam memantau hujan lebat lokal adalah …",
+   "o": [
+    "resolusi ruang-waktu tinggi dan pengukuran langsung presipitasi",
+    "cakupan global",
+    "tidak terpengaruh topografi",
+    "biaya lebih murah per luas wilayah",
+    "dapat melihat di luar jangkauan 500 km"
+   ],
+   "p": "Radar mengukur hamburan hidrometeor dengan resolusi ratusan meter dan beberapa menit, tetapi cakupannya terbatas dan terpengaruh blokade."
+  },
+  {
+   "k": "T",
+   "t": "Prinsip radar",
+   "q": "Satuan dBZ menyatakan reflektivitas dalam skala …",
+   "o": [
+    "logaritmik, yaitu 10 log₁₀ Z",
+    "linier dalam milimeter per jam",
+    "persen terhadap nilai maksimum radar",
+    "logaritmik natural dari curah hujan",
+    "derajat terhadap utara"
+   ],
+   "p": "dBZ = 10 log₁₀(Z / 1 mm⁶ m⁻³). Kenaikan 10 dBZ berarti Z sepuluh kali lebih besar."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Radar mati saat kejadian hujan ekstrem dan pimpinan meminta laporan tidak menyebut radar mati. Anda …",
+   "o": [
+    "Menyampaikan kondisi radar apa adanya",
+    "Menulis bahwa radar beroperasi normal",
+    "Mengganti data radar dengan data satelit tanpa keterangan",
+    "Tidak menyebut sumber data sama sekali",
+    "Menunda laporan sampai radar kembali beroperasi agar tidak ada pertanyaan dari pengguna"
+   ],
+   "p": "Laporan yang jujur memungkinkan evaluasi dan perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kalibrasi radar yang selama tiga bulan bias 3 dB. Anda …",
+   "o": [
+    "Melaporkan dan mengoreksi produk terdampak",
+    "Diam karena sudah lewat",
+    "Memperbaiki mulai hari ini saja tanpa catatan",
+    "Menyalahkan teknisi",
+    "Menghapus data tiga bulan tersebut dari arsip agar tidak dipakai untuk penelitian"
+   ],
+   "p": "Koreksi terbuka atas bias menjaga mutu data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan menyalin gambar radar dari negara tetangga untuk laporan tanpa izin dan sumber. Anda …",
+   "o": [
+    "Mengingatkan dan mencantumkan sumber yang benar",
+    "Membiarkan",
+    "Ikut menyalin",
+    "Menghapus nama negara pada gambar",
+    "Melaporkan langsung ke pimpinan"
+   ],
+   "p": "Mengakui sumber adalah bagian integritas."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim teknik radar dan tim prakiraan saling menyalahkan atas produk radar yang buruk. Anda …",
+   "o": [
+    "Memfasilitasi forum rutin pemeriksaan mutu bersama",
+    "Membela tim prakiraan",
+    "Membela tim teknik",
+    "Membiarkan",
+    "Meminta pimpinan menunjuk satu tim sebagai penanggung jawab tunggal atas semua masalah radar"
+   ],
+   "p": "Forum bersama memecahkan masalah lintas tim."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BPBD meminta akses langsung ke citra radar untuk pemantauan banjir. Anda …",
+   "o": [
+    "Menyediakan akses produk sesuai ketentuan dan pelatihan singkat",
+    "Menolak",
+    "Memberikan akses penuh ke sistem radar agar BPBD dapat mengatur sendiri produk yang dibutuhkan",
+    "Mengirim citra lewat ponsel pribadi",
+    "Menunda"
+   ],
+   "p": "Kerjasama dengan pengguna dilakukan melalui jalur yang aman dan terarah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Peneliti universitas ingin memakai data radar mentah untuk riset hujan Papua. Anda …",
+   "o": [
+    "Memfasilitasi melalui perjanjian berbagi data",
+    "Menolak karena data internal",
+    "Memberikan tanpa perjanjian",
+    "Meminta imbalan pribadi",
+    "Menyarankan peneliti memakai data satelit saja yang tersedia bebas"
+   ],
+   "p": "Kerjasama riset dengan tata kelola data yang jelas."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga mengira warna merah pada citra radar di aplikasi berarti banjir. Anda …",
+   "o": [
+    "Menambahkan legenda dan penjelasan sederhana",
+    "Membiarkan",
+    "Menghapus warna merah",
+    "Mengganti dengan angka",
+    "Menjelaskan konsep reflektivitas dalam dBZ secara rinci kepada setiap warga yang bertanya"
+   ],
+   "p": "Informasi visual perlu penjelasan yang mudah dipahami."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda memberi penjelasan nowcasting kepada kepala daerah. Anda …",
+   "o": [
+    "Menjelaskan wilayah terdampak, waktu, dan tindakan",
+    "Menunjukkan citra tanpa penjelasan karena kepala daerah dapat melihat sendiri wilayah merah",
+    "Menjelaskan algoritma optical flow",
+    "Memberi data mentah",
+    "Menolak"
+   ],
+   "p": "Komunikasi berorientasi tindakan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media menyebut 'satelit BMKG mendeteksi badai'. Padahal satelit milik Jepang. Anda …",
+   "o": [
+    "Meluruskan dengan menyebut sumber data dengan benar",
+    "Membiarkan karena menguntungkan citra BMKG",
+    "Menegur media dengan keras",
+    "Mengabaikan",
+    "Meminta media menghapus seluruh berita tentang badai tersebut"
+   ],
+   "p": "Kejujuran tentang sumber data menjaga kredibilitas."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Skill nowcasting hujan lebat di wilayah Anda rendah. Anda …",
+   "o": [
+    "Menganalisis kasus gagal dan menguji metode perbaikan",
+    "Menerima apa adanya",
+    "Menyalahkan radar",
+    "Berhenti menerbitkan",
+    "Menyalin peringatan wilayah lain"
+   ],
+   "p": "Perbaikan berbasis analisis meningkatkan hasil."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketersediaan data radar regional hanya 80%. Anda …",
+   "o": [
+    "Mengidentifikasi penyebab utama dan menyusun rencana perbaikan",
+    "Menganggap wajar",
+    "Menunggu radar baru",
+    "Menyalahkan cuaca",
+    "Melaporkan angka 95% karena sebagian waktu henti disebabkan pemeliharaan terjadwal yang tidak perlu dihitung"
+   ],
+   "p": "Orientasi hasil berarti mengatasi penyebab."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda melihat peluang produk gabungan radar–satelit untuk wilayah tanpa radar di Papua. Anda …",
+   "o": [
+    "Menyusun prototipe dan mengusulkannya",
+    "Menunggu radar baru dipasang",
+    "Menyimpan ide",
+    "Membuat untuk kalangan sendiri",
+    "Langsung merilis ke publik tanpa uji"
+   ],
+   "p": "Inisiatif diwujudkan melalui uji coba dan jalur resmi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Maskapai meminta produk radar real-time untuk bandara pegunungan. Anda …",
+   "o": [
+    "Menyediakan sesuai kesepakatan layanan",
+    "Menolak",
+    "Memberikan akses sistem penuh",
+    "Meminta imbalan pribadi",
+    "Menyarankan maskapai memasang radar sendiri di setiap bandara pegunungan"
+   ],
+   "p": "Layanan sesuai kesepakatan dan ketentuan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna mengeluh citra satelit di situs BMKG sering terlambat. Anda …",
+   "o": [
+    "Memeriksa alur pemrosesan dan memberi kabar perbaikan",
+    "Menjelaskan bahwa satelit milik negara lain sehingga keterlambatan di luar kendali BMKG",
+    "Mengabaikan",
+    "Menutup layanan",
+    "Menyarankan pengguna mengakses situs JMA"
+   ],
+   "p": "Layanan responsif menindaklanjuti keluhan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Komunitas nelayan meminta informasi awan badai di laut. Anda …",
+   "o": [
+    "Menyediakan informasi sederhana yang mudah diakses di laut",
+    "Menolak",
+    "Memberikan citra mentah",
+    "Menyarankan membeli radar",
+    "Mengirim laporan teknis bulanan tentang jumlah awan badai di perairan tersebut"
+   ],
+   "p": "Layanan disesuaikan dengan kebutuhan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai interpretasi data polarimetri. Anda …",
+   "o": [
+    "Mempelajari dengan kasus nyata dan diskusi",
+    "Mengabaikan data dual-pol",
+    "Menunggu pelatihan",
+    "Meminta rekan menafsirkan",
+    "Menghindari tugas analisis radar sampai ada pelatihan resmi"
+   ],
+   "p": "Pengembangan diri menutup kesenjangan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Prakirawan muda sering salah membaca velocity folding. Anda …",
+   "o": [
+    "Membimbing dengan contoh kasus",
+    "Menegurnya",
+    "Membiarkan",
+    "Mengerjakan sendiri",
+    "Memindahkannya"
+   ],
+   "p": "Pembimbingan dengan contoh nyata."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti pelatihan satelit WMO VLab. Setelah kembali Anda …",
+   "o": [
+    "Mengadakan berbagi pengetahuan di unit",
+    "Menyimpan materi",
+    "Menunggu ditanya",
+    "Menceritakan perjalanan",
+    "Mengirim materi pelatihan kepada semua pegawai tanpa penjelasan melalui surel kantor"
+   ],
+   "p": "Berbagi meningkatkan kapasitas."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Radar lama diganti radar dual-pol dengan produk baru. Anda …",
+   "o": [
+    "Menyiapkan pelatihan dan panduan produk baru",
+    "Tetap memakai produk lama",
+    "Menunggu",
+    "Menyerahkan kepada vendor",
+    "Menolak"
+   ],
+   "p": "Perubahan teknologi dikelola dengan pelatihan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Data Himawari-8 beralih ke Himawari-9 dan beberapa produk berubah. Anda …",
+   "o": [
+    "Memeriksa konsistensi produk dan menginformasikan pengguna",
+    "Mengabaikan",
+    "Menghentikan produk",
+    "Menunggu keluhan",
+    "Mengganti seluruh produk dengan data satelit polar yang tidak terpengaruh peralihan"
+   ],
+   "p": "Perubahan sumber data dikelola dengan pemeriksaan dan komunikasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Peringatan dini beralih ke berbasis dampak (impact-based). Anda …",
+   "o": [
+    "Mempelajari dan membangun kerja sama dengan pengguna",
+    "Menolak",
+    "Tetap memakai format lama",
+    "Menunggu",
+    "Menyerahkan kepada rekan"
+   ],
+   "p": "Adaptasi dengan melibatkan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Radar menunjukkan sel kuat bergerak ke kota, tetapi model NWP tidak memprakirakan hujan. Anda …",
+   "o": [
+    "Mengutamakan pengamatan dan menerbitkan peringatan dini",
+    "Mengikuti model",
+    "Menunggu konfirmasi penakar",
+    "Menunggu sel tiba",
+    "Menerbitkan peringatan untuk seluruh provinsi"
+   ],
+   "p": "Untuk 0–2 jam, pengamatan lebih andal daripada model."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dana hanya cukup untuk satu: pemeliharaan radar yang ada atau radar baru. Anda …",
+   "o": [
+    "Menimbang dampak terhadap layanan dan risiko kehilangan data",
+    "Memilih radar baru",
+    "Membagi dana",
+    "Menunda keduanya",
+    "Memilih yang paling mudah diadakan melalui pengadaan langsung"
+   ],
+   "p": "Prioritas berbasis dampak."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data radar menunjukkan gema kuat tetapi ρhv sangat rendah dan tidak ada laporan hujan. Anda …",
+   "o": [
+    "Menganggapnya kemungkinan gema nonmeteorologis dan memverifikasi",
+    "Menerbitkan peringatan hujan lebat karena reflektivitas sudah melewati ambang",
+    "Mengabaikan semua data radar",
+    "Mematikan radar",
+    "Menunggu"
+   ],
+   "p": "Keputusan berbasis interpretasi polarimetri dan verifikasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Radar BMKG berdekatan dengan radar milik instansi lain dan terjadi interferensi. Anda …",
+   "o": [
+    "Berkoordinasi teknis untuk mengatur frekuensi dan jadwal",
+    "Menyalahkan instansi lain",
+    "Membiarkan",
+    "Mematikan radar BMKG",
+    "Melaporkan instansi tersebut ke media agar segera menghentikan pengoperasian radarnya"
+   ],
+   "p": "Koordinasi teknis menyelesaikan masalah bersama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Lokasi radar baru di Papua berada di tanah ulayat. Anda …",
+   "o": [
+    "Bermusyawarah dengan masyarakat adat",
+    "Langsung membangun",
+    "Meminta aparat",
+    "Memindahkan lokasi radar tanpa kajian ke tanah pemerintah terdekat",
+    "Membayar satu orang saja"
+   ],
+   "p": "Musyawarah menghormati hak masyarakat adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga takut radar menimbulkan penyakit. Anda …",
+   "o": [
+    "Menjelaskan dengan data dan mengundang tokoh masyarakat",
+    "Mengabaikan",
+    "Menertawakan",
+    "Melaporkan",
+    "Menghentikan pembangunan radar sampai seluruh warga setuju tanpa memberikan penjelasan"
+   ],
+   "p": "Dialog dan keterbukaan meredakan kekhawatiran."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi radar dari Jawa merasa terasing di stasiun Papua. Anda …",
+   "o": [
+    "Mengenalkannya dengan masyarakat dan budaya setempat",
+    "Membiarkan",
+    "Memindahkannya",
+    "Menyarankannya bersabar karena lama-lama akan terbiasa sendiri",
+    "Mengabaikan"
+   ],
+   "p": "Pengenalan budaya membantu adaptasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peringatan dini hanya disebarkan dalam bahasa Indonesia, padahal banyak warga pedalaman memakai bahasa daerah. Anda …",
+   "o": [
+    "Mengusulkan kerja sama dengan radio lokal berbahasa daerah",
+    "Membiarkan",
+    "Menyarankan warga belajar",
+    "Mengabaikan",
+    "Menerjemahkan sendiri seluruh peringatan ke semua bahasa daerah tanpa memeriksa ketepatan terjemahan"
+   ],
+   "p": "Bahasa daerah memperluas jangkauan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan mengejek aksen petugas lokal dalam rapat. Anda …",
+   "o": [
+    "Menegur dan menekankan saling menghormati",
+    "Ikut tertawa",
+    "Diam",
+    "Menyebarkan",
+    "Meninggalkan rapat"
+   ],
+   "p": "Saling menghormati menjaga persatuan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pelatihan interpretasi radar hanya diikuti pegawai dari kota besar. Anda …",
+   "o": [
+    "Mengusulkan pemerataan peserta",
+    "Membiarkan",
+    "Mengutamakan pusat",
+    "Menolak",
+    "Menyarankan peserta dari daerah mengikuti rekaman pelatihan saja agar biaya lebih hemat"
+   ],
+   "p": "Pemerataan kesempatan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kampung sekitar radar meminta dilibatkan dalam pemeliharaan pagar dan kebersihan. Anda …",
+   "o": [
+    "Mempertimbangkan sesuai aturan dan kebutuhan",
+    "Menolak",
+    "Menerima tanpa proses karena warga sudah lama tinggal di sekitar radar",
+    "Meminta imbalan",
+    "Mengabaikan"
+   ],
+   "p": "Pelibatan warga sesuai aturan menumbuhkan rasa memiliki."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan open house radar dijadwalkan bertepatan dengan hari raya keagamaan warga. Anda …",
+   "o": [
+    "Mengusulkan penjadwalan ulang",
+    "Tetap melaksanakan",
+    "Membatalkan selamanya",
+    "Meminta warga hadir",
+    "Melaksanakan sesuai jadwal karena sudah diumumkan dan menyediakan konsumsi khusus bagi warga"
+   ],
+   "p": "Menghormati hari raya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai dari agama minoritas kesulitan mendapat waktu ibadah saat jaga. Anda …",
+   "o": [
+    "Mengatur jadwal agar dapat beribadah",
+    "Membiarkan",
+    "Menyuruh beribadah setelah jaga selesai agar tidak meninggalkan ruang operasional",
+    "Mengabaikan",
+    "Menyarankan pindah"
+   ],
+   "p": "Kebebasan beribadah dihormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat bencana, informasi radar hanya diteruskan kepada kelompok tertentu. Anda …",
+   "o": [
+    "Memastikan informasi tersebar merata kepada semua",
+    "Membiarkan",
+    "Ikut membatasi",
+    "Mengabaikan",
+    "Menyerahkan penyebaran informasi kepada kelompok tersebut karena mereka memiliki jaringan paling luas di kota"
+   ],
+   "p": "Informasi keselamatan untuk semua."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Mahasiswa dari Papua ingin magang di unit radar. Anda …",
+   "o": [
+    "Menerima dan membimbing",
+    "Menolak",
+    "Memberi tugas fotokopi",
+    "Mengabaikan",
+    "Menunda"
+   ],
+   "p": "Membuka kesempatan belajar."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim lintas daerah berselisih tentang pembagian shift malam. Anda …",
+   "o": [
+    "Menyusun jadwal adil dan transparan",
+    "Memihak kelompok mayoritas",
+    "Membiarkan",
+    "Mengundi tanpa diskusi",
+    "Meminta pegawai dari daerah tertentu mengambil semua shift malam karena mereka lebih terbiasa"
+   ],
+   "p": "Keadilan dan transparansi mencegah konflik."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang pegawai penyandang tunarungu ingin ikut briefing cuaca. Anda …",
+   "o": [
+    "Menyediakan materi tertulis atau juru bahasa isyarat",
+    "Membiarkan",
+    "Melarangnya",
+    "Memberi rangkuman lisan",
+    "Mengabaikan"
+   ],
+   "p": "Inklusi bagi penyandang disabilitas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam sosialisasi radar, tokoh adat ingin berbicara lebih dahulu. Anda …",
+   "o": [
+    "Memberi kesempatan sesuai adat",
+    "Menolak",
+    "Memotong",
+    "Mengabaikan",
+    "Meminta tokoh adat berbicara di akhir acara karena susunan acara sudah ditetapkan panitia dari pusat"
+   ],
+   "p": "Menghormati tata adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Laporan kegiatan radar hanya menyebut pejabat dari pusat. Anda …",
+   "o": [
+    "Menambahkan kontribusi tim daerah dan warga",
+    "Membiarkan",
+    "Menghapus semua nama",
+    "Menambah nama sendiri",
+    "Mengeluh"
+   ],
+   "p": "Mengakui kontribusi semua."
+  }
+ ]
+}
