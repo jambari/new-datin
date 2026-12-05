@@ -1,0 +1,470 @@
+{
+ "nomor": 2,
+ "judul": "Wheels, Seeds and Choices",
+ "tema": "Hiring bicycles · a town museum reopens · a student food-waste project · Roman roads · the history of the bicycle · seed banks · choice overload",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Bike hire enquiry",
+   "konteks": "A man is phoning a bike hire shop to arrange to rent some bicycles.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Sophie (bike hire shop)", "suara": "alba"},
+    "C": {"nama": "Thomas", "suara": "vctk:p326"}
+   },
+   "naskah": [
+    ["N", "Practice Test 2. Listening. Part 1. You will hear a man phoning a bike hire shop to arrange to rent some bicycles. First, you have some time to look at questions 1 to 7."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 7."],
+    ["A", "Good afternoon, City Bike Hire. Sophie speaking."],
+    ["C", "Hi there. I'm visiting the city next week with my family, and I'd like to hire some bikes for a few days."],
+    ["A", "Lovely. I'll just take some details. What's your name, please?"],
+    ["C", "Thomas Holloway."],
+    ["A", "Could you spell the surname for me?"],
+    ["C", "Yes, it's H. O. L. L. O. W. A. Y."],
+    ["A", "Thanks. And where will you be staying while you're here? We deliver bikes to most hotels in the centre."],
+    ["C", "We'd booked the Grand Hotel originally, but they had a problem with our reservation, so we've moved to the Kingsley Hotel on Bridge Street."],
+    ["A", "The Kingsley. Yes, I know it well, it's only ten minutes from us. How many bikes will you need?"],
+    ["C", "There are five of us, but my brother-in-law is bringing his own bike on the train, so just four."],
+    ["A", "Four bikes. And what kind were you thinking of? We have road bikes, mountain bikes and hybrid bikes."],
+    ["C", "Road bikes are probably too fast for the kids. What would you suggest for riding around the city and a bit of countryside?"],
+    ["A", "Most families go for hybrid bikes. They're comfortable on roads, and they cope well with gravel paths too. Mountain bikes are much heavier, and you really don't need them around here."],
+    ["C", "Hybrid it is, then."],
+    ["A", "And how long would you like them for?"],
+    ["C", "We arrive on Tuesday evening, so from Wednesday until Friday. Three days."],
+    ["A", "Three days, fine. Will you need any extras? We have baskets, child seats and trailers."],
+    ["C", "Oh yes, our youngest is only three, so we'll need a child seat. The older two can ride by themselves."],
+    ["A", "No problem. So that's four hybrid bikes at twelve pounds per bike per day, for three days, which comes to one hundred and forty-four pounds, plus five pounds for the child seat."],
+    ["C", "So that comes to one hundred and forty nine pounds altogether?"],
+    ["A", "That's right. One four nine. One hundred and forty nine pounds."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 8 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 8 to 10."],
+    ["C", "Is there anything I need to bring when we collect them?"],
+    ["A", "Actually, we'll deliver them to your hotel, so you don't need to come to the shop at all. But the person who signs the hire form will need to show a passport. We used to accept a credit card as identification, but we changed the rules this year."],
+    ["C", "OK, I'll bring my passport down to reception. Can you recommend a good ride for the family?"],
+    ["A", "The best one for children is the path along the canal. It's completely flat and there's no traffic at all. It takes you out to the old mill, where there's a nice café. Some people try the river path instead, but it gets very muddy at this time of year."],
+    ["C", "The canal sounds perfect. And do we need to hire helmets separately?"],
+    ["A", "No, helmets are free. We include one with every bike, and we have children's sizes as well. Just tell the driver what sizes you need when they arrive."],
+    ["C", "Brilliant. Thanks very much for your help."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "City Bike Hire – Customer Details",
+     "konten": "Name: Thomas {1}\nHotel: the {2} Hotel, Bridge Street\nNumber of bikes: {3}\nType of bike: {4}\nHire period: {5} days (Wednesday–Friday)\nExtra item: a child {6}\nTotal cost: £{7}",
+     "soal": [
+      {"n": 1, "jawab": ["Holloway"], "alasan": "Nama belakang dieja H-O-L-L-O-W-A-Y. Perhatikan huruf ganda L; ejaan yang salah satu huruf saja dinilai salah.", "bukti": "Yes, it's H. O. L. L. O. W. A. Y."},
+      {"n": 2, "jawab": ["Kingsley"], "alasan": "Grand Hotel adalah pengecoh: pemesanan di sana bermasalah, sehingga mereka pindah ke Kingsley Hotel di Bridge Street.", "bukti": "so we've moved to the Kingsley Hotel on Bridge Street."},
+      {"n": 3, "jawab": ["4", "four"], "alasan": "Rombongan lima orang, tetapi ipar Thomas membawa sepedanya sendiri, jadi hanya perlu empat sepeda.", "bukti": "There are five of us, but my brother-in-law is bringing his own bike on the train, so just four."},
+      {"n": 4, "jawab": ["hybrid"], "alasan": "Sepeda balap (road bike) dianggap terlalu cepat untuk anak-anak dan mountain bike terlalu berat; mereka memilih hybrid.", "bukti": "Hybrid it is, then."},
+      {"n": 5, "jawab": ["3", "three"], "alasan": "Mereka tiba Selasa malam dan menyewa dari Rabu sampai Jumat, yaitu tiga hari.", "bukti": "We arrive on Tuesday evening, so from Wednesday until Friday. Three days."},
+      {"n": 6, "jawab": ["seat"], "alasan": "Anak bungsu baru berusia tiga tahun, jadi perlu child seat. Keranjang dan trailer hanya disebut sebagai pilihan.", "bukti": "so we'll need a child seat."},
+      {"n": 7, "jawab": ["149", "149.00"], "alasan": "4 sepeda × £12 × 3 hari = £144, ditambah £5 untuk kursi anak = £149. £144 adalah pengecoh karena belum termasuk kursi anak.", "bukti": "So that comes to one hundred and forty nine pounds altogether?"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Other information",
+     "konten": "- The person who signs the form must show a {8}\n- Recommended route for families: the path along the {9}\n- Helmets are {10}",
+     "soal": [
+      {"n": 8, "jawab": ["passport"], "alasan": "Kartu kredit dulu diterima sebagai identitas, tetapi aturannya berubah tahun ini; kini harus menunjukkan paspor.", "bukti": "But the person who signs the hire form will need to show a passport."},
+      {"n": 9, "jawab": ["canal"], "alasan": "Jalur di tepi kanal datar dan bebas kendaraan. Jalur sungai (river path) adalah pengecoh karena sangat berlumpur.", "bukti": "The best one for children is the path along the canal."},
+      {"n": 10, "jawab": ["free"], "alasan": "Helm tidak perlu disewa terpisah; satu helm disertakan gratis untuk setiap sepeda.", "bukti": "No, helmets are free."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Allington Town Museum",
+   "konteks": "The director of a town museum is talking on local radio about the museum's reopening.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "D": {"nama": "Museum director", "suara": "vctk:p251"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear the director of a town museum talking on local radio about the museum's reopening. First, you have some time to look at questions 11 to 14."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 11 to 14."],
+    ["D", "Good morning, and thank you for inviting me. As many of your listeners will know, Allington Town Museum reopens to the public this Saturday. We had hoped the building work would take eighteen months, but problems with the roof meant the museum was actually closed for almost three years. So we're very excited to be welcoming people back."],
+    ["D", "Many people assume that the work was mainly about repairing the damage from the storm a few years ago. We did fix that, of course, but the real purpose of the project was to make the building accessible to everyone. Before, there was no lift at all, so anyone who couldn't manage stairs could only see the ground floor. Now every gallery can be reached by lift. I should say that we haven't actually gained any extra display space. The building is exactly the same size as before."],
+    ["D", "Visitors who knew the old museum will notice a big change as soon as they come in. The shop used to be in the entrance hall, but it has moved upstairs. In its place, there's now a huge model of the town as it looked in 1850, which children in particular love. The café is still in the basement, where it's always been."],
+    ["D", "As for prices, entry remains free for children under sixteen. Adults pay five pounds, except on the first Sunday of every month, when entry is free for everyone."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 15 to 20."],
+    ["jeda", 30],
+    ["N", "Now listen and answer questions 15 to 20."],
+    ["D", "Let me tell you a little about the galleries. We'll start with the River Gallery on the ground floor. Over the years, divers and archaeologists have recovered hundreds of objects from the river, from Roman coins to medieval shoes, and the best of them are now on display there. We'd planned to show a short film about the river as well, but I'm afraid that won't be ready until the summer."],
+    ["D", "Next to it is the Market Room. The town market has been running for seven hundred years, and we spent last year interviewing people who have had stalls there, some of them for over fifty years. Visitors can sit down and listen to recordings of their stories, which are often very funny."],
+    ["D", "Upstairs, we've recreated a Victorian School classroom, with the original wooden desks. Children can try on the kind of clothes that pupils wore in the eighteen nineties, and there are costumes for adults too, if they're brave enough."],
+    ["D", "The War Memorial Room lists the names of local people who served in the two world wars. Many visitors want to find out whether their own relatives were involved, so we've installed computers there that you can use to trace your family history."],
+    ["D", "On the top floor is the Textile Mill gallery. Allington was once famous for its cloth, and in this room you can watch a short film about what working conditions were like in the mills. It's only ten minutes long, but it's very moving."],
+    ["D", "Finally, there's the Discovery Zone, which is designed for families. Everything else in the museum is behind glass, but here visitors can handle real objects, such as old tools and kitchen equipment, and try to work out what they were used for. We'd love to see you there."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "How long was the museum closed?", "opsi": [["A", "eighteen months"], ["B", "two years"], ["C", "almost three years"]], "jawab": ["C"], "alasan": "Delapan belas bulan hanyalah rencana awal; karena masalah atap, museum ternyata tutup hampir tiga tahun.", "bukti": "problems with the roof meant the museum was actually closed for almost three years."},
+      {"n": 12, "teks": "What was the main purpose of the building work?", "opsi": [["A", "to make the building accessible to all visitors"], ["B", "to create more space for displays"], ["C", "to repair damage caused by a storm"]], "jawab": ["A"], "alasan": "Kerusakan badai memang diperbaiki (pengecoh C), tetapi tujuan utamanya agar gedung bisa diakses semua orang. Ruang pamer tidak bertambah (pengecoh B).", "bukti": "the real purpose of the project was to make the building accessible to everyone."},
+      {"n": 13, "teks": "What can visitors now find in the entrance hall?", "opsi": [["A", "a model of the town"], ["B", "the museum shop"], ["C", "a café"]], "jawab": ["A"], "alasan": "Toko pindah ke lantai atas dan tempatnya kini diisi maket kota tahun 1850. Kafe tetap di basement.", "bukti": "In its place, there's now a huge model of the town as it looked in 1850"},
+      {"n": 14, "teks": "What is the normal price of entry for adults?", "opsi": [["A", "free"], ["B", "£5"], ["C", "£3"]], "jawab": ["B"], "alasan": "Dewasa membayar £5. Gratis hanya untuk anak di bawah 16 tahun dan untuk semua orang pada Minggu pertama setiap bulan, jadi bukan harga normal.", "bukti": "Adults pay five pounds, except on the first Sunday of every month, when entry is free for everyone."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What can visitors do in each of the following galleries?\nChoose SIX answers from the box and write the correct letter, A–G, next to Questions 15–20.",
+     "judul": "Activities",
+     "opsi": [["A", "try on historical clothes"], ["B", "listen to people's memories"], ["C", "see objects found under water"], ["D", "watch a short film"], ["E", "touch real objects"], ["F", "research their own family"], ["G", "take part in a drawing activity"]],
+     "soal": [
+      {"n": 15, "teks": "the River Gallery", "jawab": ["C"], "alasan": "Galeri ini memamerkan benda yang diangkat penyelam dari sungai. Film tentang sungai belum siap sampai musim panas, jadi D adalah pengecoh.", "bukti": "Over the years, divers and archaeologists have recovered hundreds of objects from the river"},
+      {"n": 16, "teks": "the Market Room", "jawab": ["B"], "alasan": "Pengunjung bisa mendengarkan rekaman kisah para pedagang pasar.", "bukti": "Visitors can sit down and listen to recordings of their stories, which are often very funny."},
+      {"n": 17, "teks": "the Victorian School", "jawab": ["A"], "alasan": "Anak-anak (dan orang dewasa) bisa mencoba pakaian seperti murid tahun 1890-an.", "bukti": "Children can try on the kind of clothes that pupils wore in the eighteen nineties"},
+      {"n": 18, "teks": "the War Memorial Room", "jawab": ["F"], "alasan": "Disediakan komputer untuk menelusuri sejarah keluarga.", "bukti": "so we've installed computers there that you can use to trace your family history."},
+      {"n": 19, "teks": "the Textile Mill", "jawab": ["D"], "alasan": "Di galeri ini pengunjung menonton film pendek sepuluh menit tentang kondisi kerja di pabrik.", "bukti": "in this room you can watch a short film about what working conditions were like in the mills."},
+      {"n": 20, "teks": "the Discovery Zone", "jawab": ["E"], "alasan": "Berbeda dari galeri lain yang di balik kaca, di sini pengunjung boleh memegang benda asli.", "bukti": "here visitors can handle real objects, such as old tools and kitchen equipment"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A food-waste project",
+   "konteks": "Two students, Ella and Josh, are discussing their research project on food waste in student accommodation.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "E": {"nama": "Ella", "suara": "vctk:p228"},
+    "J": {"nama": "Josh", "suara": "vctk:p374"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two students, Ella and Josh, discussing their research project on food waste in student accommodation. First, you have some time to look at questions 21 to 26."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 26."],
+    ["J", "So, Ella, we need to start planning the presentation. Should we begin by explaining why we chose the topic?"],
+    ["E", "Yes, I think so. I mean, I know Dr Reid suggested we look at waste in general, but focusing on food was my idea. It was seeing how much my flatmates threw away every week that started it. Whole bags of salad, untouched."],
+    ["J", "Right. And there's not much research on students specifically, so that's worth mentioning too."],
+    ["E", "Good point. Then we should talk about the survey. Honestly, I was pleased with the response. We got over two hundred replies, which is more than we expected."],
+    ["J", "The numbers were fine. The problem was the question about quantities. We asked people to estimate how many grams of food they threw away, and nobody had any idea. Some people wrote two grams, others wrote two kilos."],
+    ["E", "Yes, that question was really confusing. We should admit that in the presentation."],
+    ["J", "And what about the results? What surprised you most?"],
+    ["E", "Well, we expected that students who cook regularly would waste less, and they did, so that wasn't a surprise. For me, it was the type of food. I was sure vegetables would top the list, but bread turned out to be the item that's thrown away most often."],
+    ["J", "That surprised me too. Probably because people buy a whole loaf and only eat a few slices."],
+    ["E", "Then there's the photo diary. Twenty students photographed everything they threw away for two weeks."],
+    ["J", "I think that method gave us much more accurate figures than the survey. You can actually see what was wasted."],
+    ["E", "I agree it was more accurate. I wouldn't say it was time-consuming for them, exactly, because taking a photo takes seconds. The trouble was that people kept forgetting."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."],
+    ["jeda", 30],
+    ["N", "Now listen and answer questions 27 to 30."],
+    ["J", "So, what should we recommend to the accommodation office?"],
+    ["E", "I really like the idea of a share shelf in each kitchen, where people can leave food they're not going to use, and anyone can take it."],
+    ["J", "Yes, that one's definitely in. What about cooking classes?"],
+    ["E", "The students' union already runs those, and they're always half empty, so I don't think we can recommend more of them."],
+    ["J", "Fair enough. And labels on the fridge reminding people to check dates?"],
+    ["E", "They tried that in one hall last year and it made no difference at all. But I think the campus shop should sell smaller packs, like half loaves and single portions of vegetables. That would make a real difference."],
+    ["J", "Agreed. And compost bins?"],
+    ["E", "The council already collects food waste from every hall, so there's no need for that."],
+    ["J", "OK. Now let's go through the sections of the presentation. The background research section is far too long at the moment."],
+    ["E", "I know. Let's shorten it to two slides at most, just the key studies."],
+    ["J", "For the survey results, I think people will find it hard to follow lots of numbers."],
+    ["E", "Then let's add a chart. A simple bar chart comparing the different foods would be much clearer."],
+    ["J", "And the photo diary section?"],
+    ["E", "That's the most interesting part, I think. We should show some of the participants' photos. We have permission, so why not?"],
+    ["J", "Great. And the recommendations section. Who's doing that?"],
+    ["E", "You should do it, Josh. You came up with half the ideas, and you're better at answering questions than me."],
+    ["J", "Fine, I'll present that part."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Why did Ella choose food waste as the topic?", "opsi": [["A", "because of something she had seen in her own flat"], ["B", "because their tutor suggested it"], ["C", "because there was a lot of research on students"]], "jawab": ["A"], "alasan": "Dr Reid hanya menyarankan tema sampah secara umum (pengecoh B). Ide sampah makanan muncul dari melihat teman satu flat membuang banyak makanan. Riset tentang mahasiswa justru sedikit (pengecoh C).", "bukti": "It was seeing how much my flatmates threw away every week that started it."},
+      {"n": 22, "teks": "What problem did they have with the survey?", "opsi": [["A", "There were not enough responses."], ["B", "One of the questions was confusing."], ["C", "Some students did not answer honestly."]], "jawab": ["B"], "alasan": "Jumlah responden lebih dari 200, melebihi harapan. Masalahnya pertanyaan tentang berat (gram) membingungkan.", "bukti": "Yes, that question was really confusing."},
+      {"n": 23, "teks": "What did Ella find most surprising about the results?", "opsi": [["A", "Students who cook regularly waste less food."], ["B", "Bread is the food thrown away most often."], ["C", "Vegetables are rarely wasted."]], "jawab": ["B"], "alasan": "Temuan tentang mahasiswa yang rajin memasak sudah diduga (bukan kejutan). Ella mengira sayuran paling banyak dibuang, ternyata roti.", "bukti": "I was sure vegetables would top the list, but bread turned out to be the item that's thrown away most often."},
+      {"n": 24, "teks": "Both students agree that the photo diary method", "opsi": [["A", "was more accurate than the survey."], ["B", "took participants too much time."], ["C", "was popular with participants."]], "jawab": ["A"], "alasan": "Josh menyebut hasilnya lebih akurat dan Ella setuju. Ella justru menolak anggapan bahwa metode ini memakan waktu; masalahnya peserta sering lupa.", "bukti": "I agree it was more accurate."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO recommendations will the students make to the accommodation office?",
+     "opsi": [["A", "a shelf for sharing unwanted food"], ["B", "more cooking classes"], ["C", "labels on fridges about dates"], ["D", "smaller packs in the campus shop"], ["E", "compost bins in every hall"]],
+     "soal": [
+      {"n": 25, "jawab": ["A"], "alasan": "Rak berbagi (share shelf) disetujui keduanya. Kelas memasak sudah ada dan sepi (B); label kulkas pernah dicoba tanpa hasil (C); sampah makanan sudah diangkut dewan kota (E).", "bukti": "Yes, that one's definitely in."},
+      {"n": 26, "jawab": ["D"], "alasan": "Ella mengusulkan toko kampus menjual kemasan lebih kecil dan Josh setuju.", "bukti": "But I think the campus shop should sell smaller packs, like half loaves and single portions of vegetables."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What do the students decide to do with each section of their presentation?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.",
+     "judul": "Decisions",
+     "opsi": [["A", "make it shorter"], ["B", "add a chart"], ["C", "move it to the end"], ["D", "include participants' photos"], ["E", "Josh will present it"], ["F", "remove it"]],
+     "soal": [
+      {"n": 27, "teks": "background research", "jawab": ["A"], "alasan": "Bagian ini terlalu panjang, jadi diringkas menjadi paling banyak dua slide.", "bukti": "Let's shorten it to two slides at most, just the key studies."},
+      {"n": 28, "teks": "survey results", "jawab": ["B"], "alasan": "Agar angka mudah diikuti, mereka menambahkan diagram batang.", "bukti": "Then let's add a chart."},
+      {"n": 29, "teks": "photo diaries", "jawab": ["D"], "alasan": "Mereka sudah punya izin untuk menampilkan foto peserta.", "bukti": "We should show some of the participants' photos."},
+      {"n": 30, "teks": "recommendations", "jawab": ["E"], "alasan": "Ella meminta Josh membawakan bagian rekomendasi, dan Josh setuju.", "bukti": "Fine, I'll present that part."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Roman roads",
+   "konteks": "A lecture about the roads built by the ancient Romans.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about the roads built by the ancient Romans. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good morning. Today I'm going to talk about one of the greatest engineering achievements of the ancient world: the Roman road network. When we think of the Romans, we often think of temples and aqueducts, but in many ways their roads had a far greater impact."],
+    ["P", "Let's begin with why the roads were built. Trade was certainly important, and officials and merchants used the roads constantly. But the main reason was military. Rome controlled a vast territory, and it needed to be able to move the army quickly to wherever there was trouble. A legion marching on a good road could cover around thirty kilometres a day."],
+    ["P", "So how were the roads built? First, engineers surveyed the route using an instrument called a groma, which allowed them to lay out remarkably straight lines. Workers then dug a trench and filled it in layers. Large stones went at the bottom, then smaller stones and gravel, and finally, on the most important roads and in towns, the surface was covered with flat stone slabs, fitted tightly together. Outside towns, the top layer was often just compacted gravel."],
+    ["P", "An important feature was that the surface was curved, slightly higher in the middle than at the edges. This is called a camber, and it meant that water drained away to the sides instead of collecting on the road. Ditches on each side then carried it away."],
+    ["P", "At its peak, the network included around eighty thousand kilometres of main roads. To help travellers, the Romans placed milestones every Roman mile, which was a little less than an English mile. These showed the distance to the nearest town. There were also official rest stations at regular intervals, where government messengers could change horses, so that important news could travel more than a hundred kilometres in a day."],
+    ["P", "What about the legacy of these roads? In Britain, it's striking how many modern roads still follow the same routes that the Romans laid out nearly two thousand years ago. Even our vocabulary shows their influence. The English word street comes from the Latin phrase via strata, which means a paved road."],
+    ["P", "The roads also had effects their builders never intended. They allowed goods and ideas to spread across the empire, but they also helped the spread of disease. Historians believe that epidemics in the second century travelled along exactly the same routes as soldiers and traders."],
+    ["P", "When the Western Empire collapsed, maintenance stopped. Many roads were simply abandoned, and in many places local people took the stones to build churches, and sometimes houses and walls as well."],
+    ["P", "Finally, an exciting development in recent research. Using lidar, which involves scanning the ground with lasers from an aircraft, archaeologists have discovered many Roman roads that were previously unknown. The laser can see through the trees, so it's been especially useful for finding roads hidden under forest. In one region of England alone, lidar has revealed more than eight hundred kilometres of new road."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Roman roads",
+     "konten": "# Purpose\n- Main reason: to allow the {31} to move quickly\n# Construction\n- Route planned using an instrument called a groma\n- Layers: large stones, then gravel; important roads covered with stone {32}\n- A curved surface (camber) allowed {33} to drain away\n# The network\n- About 80,000 km of main roads\n- {34} showed the distance to the nearest town\n- At rest stations, messengers could change {35}\n# Legacy\n- Many modern roads in Britain follow the same {36}\n- The word 'street' comes from Latin for a {37} road\n- Roads also helped the spread of {38}\n- After the empire collapsed, stones were used to build {39}\n- Lidar has found roads hidden under {40}",
+     "soal": [
+      {"n": 31, "jawab": ["army"], "alasan": "Perdagangan penting, tetapi alasan utama pembangunan jalan adalah militer: memindahkan pasukan (army) dengan cepat.", "bukti": "it needed to be able to move the army quickly to wherever there was trouble."},
+      {"n": 32, "jawab": ["slabs"], "alasan": "Jalan penting dan jalan di kota dilapisi lempengan batu datar (flat stone slabs).", "bukti": "the surface was covered with flat stone slabs, fitted tightly together."},
+      {"n": 33, "jawab": ["water"], "alasan": "Permukaan cembung (camber) membuat air mengalir ke tepi, tidak menggenang.", "bukti": "it meant that water drained away to the sides instead of collecting on the road."},
+      {"n": 34, "jawab": ["milestones"], "alasan": "Batu penanda (milestones) dipasang tiap mil Romawi dan menunjukkan jarak ke kota terdekat.", "bukti": "These showed the distance to the nearest town."},
+      {"n": 35, "jawab": ["horses"], "alasan": "Di pos istirahat resmi, kurir pemerintah dapat berganti kuda.", "bukti": "where government messengers could change horses"},
+      {"n": 36, "jawab": ["routes"], "alasan": "Banyak jalan modern di Inggris masih mengikuti rute yang sama dengan jalan Romawi.", "bukti": "how many modern roads still follow the same routes that the Romans laid out nearly two thousand years ago."},
+      {"n": 37, "jawab": ["paved"], "alasan": "Via strata berarti jalan yang diperkeras/berlapis batu (paved road).", "bukti": "which means a paved road."},
+      {"n": 38, "jawab": ["disease", "diseases"], "alasan": "Barang dan gagasan juga menyebar, tetapi soal menanyakan dampak yang tidak diinginkan: penyebaran penyakit.", "bukti": "but they also helped the spread of disease."},
+      {"n": 39, "jawab": ["churches"], "alasan": "Penduduk mengambil batu jalan terutama untuk membangun gereja; rumah dan tembok disebut sebagai tambahan ('sometimes').", "bukti": "in many places local people took the stones to build churches"},
+      {"n": 40, "jawab": ["forest", "forests", "trees"], "alasan": "Laser dapat menembus pepohonan, sehingga lidar sangat berguna menemukan jalan yang tersembunyi di bawah hutan.", "bukti": "it's been especially useful for finding roads hidden under forest."}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The bicycle: two centuries of reinvention",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>In the summer of 1817, a German civil servant named Karl von Drais set off from the city of Mannheim on a strange wooden machine. It had two wheels, one behind the other, a padded seat and a simple steering bar, but no pedals. Riders sat astride it and pushed themselves along the ground with their feet. Drais covered about 14 kilometres in a little over an hour, considerably faster than walking. Some historians have suggested that he was inspired by a shortage of horses following a volcanic eruption in Indonesia, which had caused crop failures across Europe the previous year.</p><p>The running machine, as it was called, enjoyed a brief period of popularity among wealthy young men in Paris and London, where it was nicknamed the 'dandy horse'. However, riders tended to use the smooth pavements rather than the rough, rutted roads, and collisions with pedestrians led several cities to ban the machines. Within a few years the fashion had passed.</p><p>Pedals did not appear until the 1860s, when French makers attached them directly to the front wheel. The resulting 'velocipede' was nicknamed the 'boneshaker', a reference to the iron tyres that transmitted every bump in the road to the rider. Because each turn of the pedals produced just one turn of the wheel, the only way to go faster was to make the front wheel larger. This logic produced the high-wheeler of the 1870s, whose front wheel could be as much as 1.5 metres in diameter. High-wheelers were fast and, on a good road, surprisingly comfortable, but they were also dangerous. The rider sat almost directly above the front wheel, so a stone or a pothole could throw him forwards over the handlebars. Cycling was therefore largely restricted to athletic young men.</p><p>The machine that ended this era appeared in 1885. John Kemp Starley's 'safety bicycle' had two wheels of similar size and a chain that drove the rear wheel. Because the chain allowed one turn of the pedals to turn the wheel more than once, a small wheel could be just as fast as a giant one. Three years later, John Dunlop, a Scottish vet living in Belfast, developed a practical air-filled tyre, reportedly to make his young son's tricycle more comfortable. Together, the chain drive and the pneumatic tyre created a design that remains instantly recognisable today.</p><p>The safety bicycle triggered a boom in the 1890s. Mass production brought prices down, and for the first time large numbers of working people could afford a means of transport that did not need to be fed or stabled. The effect on women was particularly striking. Cycling required practical clothing, and the long, heavy skirts of the period gave way to shorter skirts and loose trousers known as bloomers. The American campaigner Susan B. Anthony remarked in 1896 that the bicycle had done more to emancipate women than anything else in the world. Cycling clubs flourished, and their members were among the first to campaign for better road surfaces – years before the motor car arrived to benefit from them.</p><p>In the twentieth century, the car pushed the bicycle to the margins in most wealthy countries, although in the Netherlands and Denmark cycling remained part of everyday life, partly because of deliberate planning decisions taken in the 1970s. Elsewhere, the bicycle survived mainly as a toy or a piece of sports equipment. Recently, however, it has been reinvented once again. Electric bicycles, which use a battery-powered motor to assist the rider, now outsell conventional bikes in several European countries. Bike-sharing schemes, in which users unlock a bicycle with a smartphone app, operate in hundreds of cities, and engineers are experimenting with frames made from carbon fibre, bamboo and even recycled plastic. More than two hundred years after Drais's first ride, the basic idea of balancing on two wheels shows no sign of going out of date.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Drais's machine allowed him to travel faster than a person on foot.", "jawab": ["TRUE"], "alasan": "Drais menempuh 14 km dalam sedikit lebih dari satu jam, jauh lebih cepat daripada berjalan kaki.", "bukti": "Drais covered about 14 kilometres in a little over an hour, considerably faster than walking."},
+      {"n": 2, "teks": "Some cities banned the running machine because riders hit people who were walking.", "jawab": ["TRUE"], "alasan": "Tabrakan dengan pejalan kaki membuat beberapa kota melarang mesin itu.", "bukti": "collisions with pedestrians led several cities to ban the machines."},
+      {"n": 3, "teks": "The boneshaker got its nickname because of the material its tyres were made of.", "jawab": ["TRUE"], "alasan": "Julukan boneshaker merujuk pada ban besi yang meneruskan setiap guncangan jalan kepada pengendara.", "bukti": "a reference to the iron tyres that transmitted every bump in the road to the rider."},
+      {"n": 4, "teks": "High-wheelers were uncomfortable even on smooth roads.", "jawab": ["FALSE"], "alasan": "Teks menyatakan sebaliknya: di jalan yang baik, high-wheeler ternyata nyaman.", "bukti": "High-wheelers were fast and, on a good road, surprisingly comfortable, but they were also dangerous."},
+      {"n": 5, "teks": "Dunlop was an engineer by profession.", "jawab": ["FALSE"], "alasan": "Dunlop adalah dokter hewan (vet), bukan insinyur. Informasi ini bertentangan dengan pernyataan, jadi FALSE.", "bukti": "John Dunlop, a Scottish vet living in Belfast"},
+      {"n": 6, "teks": "Cycling clubs called for better roads before cars became common.", "jawab": ["TRUE"], "alasan": "Anggota klub sepeda termasuk yang pertama menuntut permukaan jalan lebih baik, bertahun-tahun sebelum mobil hadir.", "bukti": "their members were among the first to campaign for better road surfaces – years before the motor car arrived to benefit from them."},
+      {"n": 7, "teks": "Most women who cycled in the 1890s were members of cycling clubs.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut perubahan pakaian perempuan dan maraknya klub sepeda, tetapi tidak menyebut berapa banyak perempuan yang menjadi anggota klub.", "bukti": "Cycling clubs flourished"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "The development of the bicycle",
+     "konten": "- 1817: Drais's running machine had no {8}\n- It was nicknamed the 'dandy {9}'\n- 1860s: pedals were attached to the front {10}\n- 1885: Starley's safety bicycle used a {11} to drive the rear wheel\n- 1890s: women's skirts became {12}\n- Today: in several European countries, {13} bicycles sell more than conventional ones",
+     "soal": [
+      {"n": 8, "jawab": ["pedals"], "alasan": "Mesin Drais punya dua roda, sadel, dan setang, tetapi tanpa pedal; pengendara mendorong dengan kaki.", "bukti": "a padded seat and a simple steering bar, but no pedals."},
+      {"n": 9, "jawab": ["horse"], "alasan": "Di Paris dan London mesin itu dijuluki 'dandy horse'.", "bukti": "where it was nicknamed the 'dandy horse'."},
+      {"n": 10, "jawab": ["wheel"], "alasan": "Pada 1860-an pembuat Prancis memasang pedal langsung ke roda depan.", "bukti": "when French makers attached them directly to the front wheel."},
+      {"n": 11, "jawab": ["chain"], "alasan": "Sepeda safety Starley memakai rantai yang menggerakkan roda belakang.", "bukti": "a chain that drove the rear wheel."},
+      {"n": 12, "jawab": ["shorter"], "alasan": "Rok panjang dan berat berganti menjadi rok yang lebih pendek dan celana bloomers.", "bukti": "gave way to shorter skirts and loose trousers known as bloomers."},
+      {"n": 13, "jawab": ["electric"], "alasan": "Sepeda listrik kini terjual lebih banyak daripada sepeda biasa di beberapa negara Eropa.", "bukti": "Electric bicycles, which use a battery-powered motor to assist the rider, now outsell conventional bikes in several European countries."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Banking on seeds",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> In a mountainside on the Norwegian island of Spitsbergen, about 1,300 kilometres from the North Pole, a tunnel leads 130 metres into the frozen rock. At its end are three vaults which together can hold 4.5 million samples of seeds. The Svalbard Global Seed Vault, opened in 2008, has often been described in the press as a 'doomsday vault', a backup copy of the world's crops to be used in the event of a global disaster. Its managers dislike the nickname. They point out that the vault is far more likely to be needed after ordinary, local losses than after any worldwide catastrophe.</p><p><b>B</b> Seed banks exist because the diversity of crops is shrinking. For most of agricultural history, farmers saved seed from their own harvests and selected plants suited to local conditions, producing thousands of distinct varieties of each crop. During the twentieth century, farmers increasingly switched to a small number of high-yielding varieties produced by commercial breeders. The UN Food and Agriculture Organization has estimated that around three-quarters of crop diversity was lost between 1900 and 2000. Many traditional varieties now survive only in the fields of small farmers or in collections.</p><p><b>C</b> This loss matters because old varieties may carry genes that breeders will need in the future. A variety of wheat that is no longer grown commercially might, for instance, be resistant to a fungus that has not yet become a problem, or tolerate the high temperatures that are becoming more frequent as the climate warms. In the 1970s, a virus devastated rice crops across Asia, and resistance was eventually found in a single wild rice population from India, which breeders then crossed with cultivated varieties. Without that collected sample, the outcome might have been very different.</p><p><b>D</b> Storing seeds is not as simple as putting them in a freezer. Most seeds must first be dried carefully, because ice crystals would otherwise damage their cells. Once dried, they are sealed in foil packets and kept at around minus 18 degrees Celsius, a temperature at which the seeds of many crops can remain alive for decades or even centuries. Even so, they do not last forever. Seed banks must test samples regularly, and when germination rates fall, the seeds have to be planted, grown and harvested again to produce fresh stock. This process is expensive and requires suitable land and skilled staff.</p><p><b>E</b> Some plants cannot be stored this way at all. So-called recalcitrant seeds, which include those of cocoa, coffee, mango and many tropical trees, die if they are dried. For these species, scientists have developed alternatives, such as keeping living plants in field collections or freezing small pieces of tissue in liquid nitrogen at minus 196 degrees. Both methods are far more costly than conventional seed storage, and as a result such species are poorly represented in collections.</p><p><b>F</b> Svalbard does not itself carry out any of this work. It acts rather like a safety deposit box: national and regional seed banks send duplicates of their collections, which remain their property, and only they may withdraw them. The first withdrawal took place in 2015. The International Center for Agricultural Research in the Dry Areas had kept a major seed bank near Aleppo in Syria, but conflict forced it to move its operations. Using duplicates from Svalbard, researchers in Lebanon and Morocco were able to regrow the collection, and later sent fresh copies back to the vault.</p><p><b>G</b> Critics argue that seed banks, however valuable, are not enough on their own. A seed stored in a vault is, in effect, frozen in time; it does not continue to adapt to changing pests and climates in the way that crops grown in the field do. For this reason, many researchers now emphasise the importance of supporting farmers who still grow traditional varieties. Such 'living' conservation keeps varieties evolving, and it also preserves the knowledge of how to grow and use them – knowledge that no freezer can store.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has seven paragraphs, A–G.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"], ["G", "Paragraph G"]],
+     "soal": [
+      {"n": 14, "teks": "an example of a crop disease that was overcome using a collected sample", "jawab": ["C"], "alasan": "Paragraf C: virus yang merusak padi di Asia diatasi dengan ketahanan dari satu populasi padi liar India.", "bukti": "resistance was eventually found in a single wild rice population from India"},
+      {"n": 15, "teks": "reasons why certain species are not well represented in seed collections", "jawab": ["E"], "alasan": "Paragraf E: benih rekalsitran tidak bisa dikeringkan, metode alternatifnya mahal, sehingga spesies tersebut jarang ada di koleksi.", "bukti": "Both methods are far more costly than conventional seed storage, and as a result such species are poorly represented in collections."},
+      {"n": 16, "teks": "information about who owns the seeds kept at Svalbard", "jawab": ["F"], "alasan": "Paragraf F: duplikat tetap milik bank benih pengirim, dan hanya mereka yang boleh mengambilnya.", "bukti": "which remain their property, and only they may withdraw them."},
+      {"n": 17, "teks": "an explanation of why stored seeds must be grown again from time to time", "jawab": ["D"], "alasan": "Paragraf D: daya kecambah menurun, jadi benih harus ditanam dan dipanen ulang untuk menghasilkan stok baru.", "bukti": "when germination rates fall, the seeds have to be planted, grown and harvested again to produce fresh stock."},
+      {"n": 18, "teks": "an estimate of how much crop diversity disappeared in one century", "jawab": ["B"], "alasan": "Paragraf B: FAO memperkirakan sekitar tiga perempat keragaman tanaman hilang antara 1900 dan 2000.", "bukti": "around three-quarters of crop diversity was lost between 1900 and 2000."},
+      {"n": 19, "teks": "a reference to a name that a facility's managers do not like", "jawab": ["A"], "alasan": "Paragraf A: pengelola tidak menyukai julukan 'doomsday vault'.", "bukti": "Its managers dislike the nickname."}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 20, "teks": "According to the managers of the Svalbard vault, it is most likely to be used", "opsi": [["A", "after a global disaster."], ["B", "after losses in particular places."], ["C", "for research into Arctic plants."], ["D", "by commercial plant breeders."]], "jawab": ["B"], "alasan": "Pengelola menegaskan vault lebih mungkin dipakai setelah kehilangan lokal biasa, bukan bencana global.", "bukti": "the vault is far more likely to be needed after ordinary, local losses than after any worldwide catastrophe."},
+      {"n": 21, "teks": "Why must most seeds be dried before they are frozen?", "opsi": [["A", "to reduce their weight"], ["B", "to prevent damage from ice"], ["C", "to help them germinate faster"], ["D", "so that they fit into foil packets"]], "jawab": ["B"], "alasan": "Tanpa dikeringkan, kristal es akan merusak sel benih.", "bukti": "because ice crystals would otherwise damage their cells."},
+      {"n": 22, "teks": "What happened after the first withdrawal from Svalbard in 2015?", "opsi": [["A", "Seeds were returned to the original bank near Aleppo."], ["B", "A collection was regrown in other countries."], ["C", "A new seed bank was built in Norway."], ["D", "The Svalbard collection was moved to Lebanon."]], "jawab": ["B"], "alasan": "Peneliti di Lebanon dan Maroko menumbuhkan ulang koleksi dari duplikat Svalbard. Tidak disebut benih kembali ke Aleppo (A).", "bukti": "researchers in Lebanon and Morocco were able to regrow the collection"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "judul": "Seeds that are hard to store",
+     "konten": "The seeds of crops such as cocoa and coffee are known as {23} seeds, and they die if they are dried. Instead, these species may be kept as living plants in {24}, or small pieces of tissue may be frozen in {25}. However, critics point out that any seed kept in a vault cannot {26} to new pests and climates.",
+     "soal": [
+      {"n": 23, "jawab": ["recalcitrant"], "alasan": "Benih kakao, kopi, dan mangga disebut benih rekalsitran (recalcitrant).", "bukti": "So-called recalcitrant seeds, which include those of cocoa, coffee, mango and many tropical trees, die if they are dried."},
+      {"n": 24, "jawab": ["field collections"], "alasan": "Alternatif pertama: menyimpan tanaman hidup di koleksi lapangan (field collections).", "bukti": "such as keeping living plants in field collections or freezing small pieces of tissue in liquid nitrogen at minus 196 degrees."},
+      {"n": 25, "jawab": ["liquid nitrogen"], "alasan": "Alternatif kedua: membekukan potongan jaringan dalam nitrogen cair.", "bukti": "such as keeping living plants in field collections or freezing small pieces of tissue in liquid nitrogen at minus 196 degrees."},
+      {"n": 26, "jawab": ["adapt"], "alasan": "Benih di vault 'beku dalam waktu' dan tidak terus beradaptasi dengan hama dan iklim baru.", "bukti": "it does not continue to adapt to changing pests and climates"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Too much choice?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In 2000, two psychologists, Sheena Iyengar and Mark Lepper, published the results of an experiment that has since become one of the most frequently cited studies in consumer research. On two Saturdays, they set up a tasting stand for jam in an upmarket grocery store in California. Sometimes the stand displayed 24 varieties; at other times, only six. The larger display attracted more interest: 60 per cent of passing shoppers stopped, compared with 40 per cent for the smaller one. Yet when it came to buying, the pattern reversed. Around 30 per cent of those who had stopped at the small display went on to buy a jar, but only 3 per cent of those who had seen the large one did so.</p><p>The finding seemed to confirm something many people had long suspected: that more choice is not always better. The psychologist Barry Schwartz popularised the idea in his 2004 book The Paradox of Choice, arguing that an abundance of options can lead to paralysis, as people put off decisions they fear getting wrong, and to dissatisfaction, as they imagine that the alternatives they rejected might have been better. Retailers took note, and some reduced the number of products on their shelves. I think Schwartz was right to draw attention to the hidden costs of choice, but the story that followed is a useful lesson in how science works.</p><p>When other researchers tried to repeat the experiment, the results were inconsistent. Some studies found a choice overload effect; others found none, and a few found the opposite, with larger assortments leading to more purchases. In 2010, Benjamin Scheibehenne and his colleagues combined the data from 50 experiments in a statistical analysis and concluded that the average effect of choice overload was close to zero. It would be easy to conclude from this that the original study was simply wrong. In my view, that would be a mistake.</p><p>A more careful reading suggests that choice overload is real but occurs only under particular conditions. A later review by Alexander Chernev and colleagues identified several. Overload is more likely when people have no clear idea in advance of what they want; when the options are difficult to compare, for example because each has a different combination of features; when the decision feels complicated; and when people are under pressure to make it quickly. By contrast, a shopper who knows exactly what she is looking for may welcome a long list, since it increases the chance that her ideal product will be on it.</p><p>These conditions help to explain why the problem is so familiar in some areas of life. Consider retirement savings. In one study of American workers, every ten additional investment funds offered by an employer's pension scheme was associated with a two-percentage-point fall in the proportion of employees who joined. Choosing a pension is precisely the sort of decision that produces overload: the options are complex, the consequences are distant, and few people feel confident about what they want. Many governments have responded by making enrolment automatic, so that people who do not choose are placed in a sensible default fund.</p><p>Defaults are just one of the tools available to those who design choices. Others include grouping options into a small number of categories, so that people make a series of simpler decisions, and providing recommendations or filters. Online retailers have become skilled at this, which may explain why shoppers who are offered millions of products do not seem to be overwhelmed. The number of options matters less, it seems, than how they are presented.</p><p>Nevertheless, I am not persuaded that the solution is always to let someone else narrow the choice for us. Defaults and recommendations serve the interests of whoever sets them, and those interests are not always the same as ours. A better lesson from twenty years of research may be a personal one: before facing a long menu, decide what matters most to you, and accept that a good choice is usually good enough.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "In the jam experiment, the display of 24 varieties", "opsi": [["A", "led to more jam being sold."], ["B", "made more shoppers stop."], ["C", "was set up on a busier day."], ["D", "offered cheaper products."]], "jawab": ["B"], "alasan": "Pajangan besar menarik 60% pembelanja untuk berhenti (vs 40%), tetapi penjualannya justru jauh lebih rendah (3% vs 30%).", "bukti": "The larger display attracted more interest"},
+      {"n": 28, "teks": "According to Schwartz, having a large number of options can make people", "opsi": [["A", "spend more money."], ["B", "delay making decisions."], ["C", "choose more carefully."], ["D", "trust experts more."]], "jawab": ["B"], "alasan": "Schwartz menyebut kelumpuhan (paralysis): orang menunda keputusan karena takut salah.", "bukti": "as people put off decisions they fear getting wrong"},
+      {"n": 29, "teks": "What did the 2010 analysis by Scheibehenne and his colleagues find?", "opsi": [["A", "Choice overload occurred in most studies."], ["B", "The jam study had been badly designed."], ["C", "On average, the effect was almost non-existent."], ["D", "Larger assortments usually increased sales."]], "jawab": ["C"], "alasan": "Gabungan 50 eksperimen menunjukkan efek rata-rata mendekati nol. Hanya sebagian kecil studi yang menemukan efek sebaliknya (D).", "bukti": "the average effect of choice overload was close to zero."},
+      {"n": 30, "teks": "Which person is LEAST likely to experience choice overload?", "opsi": [["A", "someone who must decide quickly"], ["B", "someone who knows exactly what they want"], ["C", "someone comparing products with different features"], ["D", "someone facing a complicated decision"]], "jawab": ["B"], "alasan": "A, C, dan D adalah kondisi pemicu overload. Pembelanja yang tahu persis keinginannya justru menyambut daftar panjang.", "bukti": "a shopper who knows exactly what she is looking for may welcome a long list"},
+      {"n": 31, "teks": "The writer mentions pension schemes as an example of", "opsi": [["A", "a decision where overload is especially likely."], ["B", "a situation where more choice is helpful."], ["C", "a problem that governments have ignored."], ["D", "an area where little research has been done."]], "jawab": ["A"], "alasan": "Memilih dana pensiun adalah contoh keputusan yang memicu overload: rumit, akibatnya jauh, dan orang tidak yakin. Pemerintah justru menanggapinya (bukan C).", "bukti": "Choosing a pension is precisely the sort of decision that produces overload"}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 32, "teks": "The jam study should be dismissed because later research questioned its results.", "jawab": ["NO"], "alasan": "Penulis menganggap kesimpulan bahwa studi awal 'salah begitu saja' adalah kekeliruan.", "bukti": "It would be easy to conclude from this that the original study was simply wrong. In my view, that would be a mistake."},
+      {"n": 33, "teks": "Schwartz was correct to point out the disadvantages of having many choices.", "jawab": ["YES"], "alasan": "Penulis menyatakan Schwartz benar menyoroti biaya tersembunyi dari banyaknya pilihan.", "bukti": "I think Schwartz was right to draw attention to the hidden costs of choice"},
+      {"n": 34, "teks": "Retailers who reduced their product ranges increased their profits.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut sebagian peritel mengurangi jumlah produk; tidak ada informasi tentang keuntungan mereka.", "bukti": "Retailers took note, and some reduced the number of products on their shelves."},
+      {"n": 35, "teks": "Online retailers have found effective ways of presenting very large numbers of products.", "jawab": ["YES"], "alasan": "Peritel daring disebut sudah mahir mengelompokkan dan memberi rekomendasi/filter, sehingga pembeli tidak kewalahan.", "bukti": "Online retailers have become skilled at this"},
+      {"n": 36, "teks": "People should always rely on default options when making difficult decisions.", "jawab": ["NO"], "alasan": "Penulis tidak yakin solusinya selalu menyerahkan pilihan kepada orang lain, karena default melayani kepentingan pembuatnya.", "bukti": "I am not persuaded that the solution is always to let someone else narrow the choice for us."}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "When does choice overload occur?",
+     "konten": "Research suggests that choice overload depends on the {37} in which a decision is made. It is most likely when people lack clear {38}, when the options are hard to compare, and when they are under time {39}. Those who design choices can reduce the problem by setting sensible defaults or by grouping options into {40}.",
+     "opsi": [["A", "preferences"], ["B", "prices"], ["C", "categories"], ["D", "experts"], ["E", "conditions"], ["F", "pressure"], ["G", "products"], ["H", "limits"]],
+     "soal": [
+      {"n": 37, "jawab": ["E"], "alasan": "Overload nyata tetapi hanya terjadi dalam kondisi tertentu (particular conditions).", "bukti": "choice overload is real but occurs only under particular conditions."},
+      {"n": 38, "jawab": ["A"], "alasan": "Orang yang tidak punya gambaran jelas tentang apa yang diinginkan = tidak punya preferensi jelas.", "bukti": "when people have no clear idea in advance of what they want"},
+      {"n": 39, "jawab": ["F"], "alasan": "Overload lebih mungkin saat orang ditekan untuk memutuskan cepat (under time pressure).", "bukti": "when people are under pressure to make it quickly."},
+      {"n": 40, "jawab": ["C"], "alasan": "Pilihan dikelompokkan ke dalam sedikit kategori agar keputusan menjadi serangkaian langkah sederhana.", "bukti": "grouping options into a small number of categories"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the percentage of adults in one country who did regular exercise, by age group, in 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares the proportion of adults in six age groups who exercised regularly in 2000 and in 2020.\n\nOverall, regular exercise became less common with age in both years. However, the gap between the youngest and oldest groups narrowed considerably over the period, because participation rose among every age group except the youngest.\n\nIn 2000, 58% of people aged 16 to 24 exercised regularly, the highest figure on the chart. The percentage then fell steadily with each older group, to 33% of those aged 45 to 54 and just 17% of people aged 65 and over.\n\nBy 2020, the picture had changed noticeably. The youngest group was the only one to record a decline, slipping slightly to 55%, while the 25 to 34 age group was close behind at 52%. The largest increases were seen among older adults. The figure for people aged 55 to 64 rose from 28% to 41%, and participation among the over-65s more than doubled, from 17% to 35%. As a result, the difference between the most and least active groups fell from 41 percentage points in 2000 to 20 points in 2020.",
+   "data": {
+    "grafik": {"jenis": "batang", "judul": "Adults who exercised regularly, by age group (%)", "x": ["16–24", "25–34", "35–44", "45–54", "55–64", "65+"], "satuan": "% of adults", "sumbu_x": "Age group", "seri": [{"nama": "2000", "y": [58, 47, 39, 33, 28, 17]}, {"nama": "2020", "y": [55, 52, 46, 44, 41, 35]}]},
+    "poin": [
+     "Pendahuluan memparafrasekan soal: enam kelompok usia, dua tahun (2000 dan 2020).",
+     "Overview: partisipasi menurun seiring usia di kedua tahun, dan kesenjangan antar-kelompok menyempit karena hampir semua kelompok naik.",
+     "Menyebut satu-satunya kelompok yang turun (16–24: 58% → 55%).",
+     "Menyoroti kenaikan terbesar pada kelompok tua (65+: 17% → 35%, lebih dari dua kali lipat).",
+     "Data dikelompokkan secara logis (per tahun atau muda vs tua), bukan membaca satu per satu semua batang.",
+     "Satuan persen dan istilah 'percentage points' dipakai dengan benar untuk selisih.",
+     "Tidak menebak penyebab (mis. 'karena orang tua lebih sadar kesehatan').",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["the proportion of", "became less common with age", "the gap narrowed considerably", "the only one to record a decline", "close behind at", "more than doubled", "percentage points", "by contrast", "the picture had changed noticeably"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people think that unpaid community service should be a compulsory part of high school programmes (for example, working for a charity, improving the neighbourhood or teaching sports to younger children).\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "In many countries, secondary schools are under pressure to prepare young people not only for examinations but also for adult life. One proposal is to require every student to complete a period of unpaid community service. I largely agree with this idea, provided that the scheme is organised sensibly and does not take time away from core academic subjects.\n\nThe strongest argument in favour is that community service teaches lessons which are difficult to learn in a classroom. A teenager who spends a few hours each week helping at a food bank or reading with elderly residents in a care home develops responsibility, patience and the ability to communicate with people from very different backgrounds. These are precisely the qualities that employers say many school leavers lack. Moreover, such experiences often change young people's attitudes. Students who have seen poverty or loneliness at first hand are less likely to dismiss these problems as someone else's concern.\n\nA second benefit is to the community itself. Charities and local organisations frequently depend on volunteers, and a steady supply of willing helpers can allow them to extend their services. In my own city, secondary school students run weekend football sessions for primary school children, which would otherwise not exist because of a lack of adult coaches.\n\nCritics argue that compulsory volunteering is a contradiction, and that students who are forced to take part will do the minimum and gain little. There is some truth in this. However, the same objection could be made about many school subjects, and we do not abolish mathematics because some pupils dislike it. The solution is to give students a wide choice of placements, so that each can find an activity that genuinely interests them, and to keep the time commitment modest, perhaps two hours a week for one school year.\n\nIn conclusion, although community service should not be allowed to crowd out academic study, I believe a well-designed compulsory programme would benefit both students and the wider community, and it deserves a place in the high school curriculum.",
+   "data": {
+    "poin": [
+     "Posisi jelas sejak pendahuluan: setuju sebagian besar, dengan syarat (provided that ...).",
+     "Paragraf isi 1: manfaat bagi siswa (tanggung jawab, komunikasi, empati) dengan contoh konkret.",
+     "Paragraf isi 2: manfaat bagi komunitas, ditambah contoh dari pengalaman/negara sendiri.",
+     "Paragraf tandingan: mengakui keberatan ('wajib' bertentangan dengan 'sukarela') lalu membantahnya dengan solusi.",
+     "Kesimpulan menegaskan kembali posisi tanpa gagasan baru.",
+     "Kohesi: Moreover, However, There is some truth in this, The solution is ... — penghubung bervariasi.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["provided that", "at first hand", "precisely the qualities that", "a steady supply of", "would otherwise not exist", "There is some truth in this.", "crowd out", "a well-designed programme", "a contradiction in terms"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Studies and music",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about what you do. Do you work or are you a student?", "model": "I'm a student at the moment. I'm in my third year of a civil engineering degree, so most of my week is spent in lectures or in the lab, testing materials like concrete and steel."},
+     {"q": "Why did you choose that subject?", "model": "Partly because I've always been good at maths and physics, but mainly because I like the idea of building something you can actually see. When I pass a bridge or a road, I find myself wondering how it was designed."},
+     {"q": "What do you find most difficult about your studies?", "model": "Probably the amount of independent work. At school, teachers told us exactly what to do, but at university you have to organise your own time, and it took me a while to get used to that."},
+     {"q": "Now let's talk about music. What kind of music do you like?", "model": "I'm quite open-minded, to be honest. I listen to a lot of pop, but I've recently got into traditional music from different parts of Indonesia, especially songs that use local instruments."},
+     {"q": "Do you ever play a musical instrument?", "model": "I play the guitar a little. I taught myself from online videos when I was about fifteen. I'm not very good, but I enjoy playing with friends when we get together."},
+     {"q": "Has the way you listen to music changed over the years?", "model": "Completely. When I was a child, we listened to the radio or to CDs, but now I stream everything on my phone. It's convenient, although I think I listen to whole albums much less than I used to."}
+    ],
+    "kosakata": ["I'm in my third year of", "I find myself wondering", "it took me a while to get used to", "open-minded", "I've recently got into", "I taught myself", "when we get together", "stream"],
+    "tips": ["Part 1: jawab langsung, lalu tambahkan satu alasan atau contoh singkat.", "Pertanyaan tentang perubahan ('Has ... changed?') bagus untuk menunjukkan variasi tenses: dulu (used to / past simple) vs sekarang (present simple / present perfect)."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A useful skill",
+   "teks": "I'd like to talk about learning to swim, which might sound like a simple skill, but it's probably the most useful thing I've ever learned.\n\nSurprisingly, I didn't learn until I was fourteen. Even though I grew up near the sea, my parents were both nervous around water, so nobody ever taught me. I used to make excuses when my friends went to the beach, and to be honest I felt quite embarrassed about it.\n\nIn the end, my uncle, who used to be a lifeguard, offered to teach me during the school holidays. We went to a public pool early every morning for about a month, before it got crowded. The first week was the hardest, because I was genuinely frightened of putting my face in the water. He was incredibly patient, though. He started by teaching me to float and to breathe properly, and only later moved on to the actual strokes. By the end of the month, I could swim a full length of the pool without stopping, which felt like a huge achievement.\n\nThe reason it's been so useful is that it opened up a whole range of activities that I'd been missing out on, like snorkelling and kayaking. More importantly, it's a safety issue. Where I come from, a lot of people travel by boat, and accidents do happen, so I feel much safer now. It also taught me something about learning in general: that most fears disappear once you break a skill down into small steps.",
+   "data": {
+    "kartu": {"topik": "Describe a useful skill that you learned.", "poin": ["what the skill is", "when and how you learned it", "who helped you to learn it"], "penutup": "and explain why this skill is useful to you."},
+    "kosakata": ["it might sound like a simple skill, but", "I used to make excuses", "In the end,", "genuinely frightened", "incredibly patient", "moved on to", "a huge achievement", "it opened up a whole range of", "missing out on", "break a skill down into small steps"],
+    "tips": ["Susun cerita kronologis: latar belakang → proses belajar → hasil → alasan berguna.", "Poin 'why useful' sebaiknya punya dua alasan (praktis dan pribadi) agar mudah berbicara 2 menit penuh.", "Perasaan saat itu ('embarrassed', 'frightened') membuat jawaban lebih hidup dan menampilkan kosakata emosi."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Learning skills",
+   "data": {
+    "pertanyaan": [
+     {"q": "What practical skills do you think all children should learn at school?", "model": "I'd put managing money near the top of the list. Many young people leave school without understanding how loans or interest work, and that can lead to serious problems later. Basic cooking and first aid would also be valuable, because they're skills everyone needs at some point, regardless of their career."},
+     {"q": "Is it better to learn a skill from a teacher or by yourself, for example using the internet?", "model": "I think it depends on the skill. For something like a software program, online tutorials are often enough, because you can pause and repeat them. But for anything physical or risky, like swimming or driving, a real teacher is essential, because they can spot mistakes you aren't even aware of and correct them before they become habits."},
+     {"q": "Do you think older people find it harder to learn new skills than younger people?", "model": "To some extent, yes. Children seem to pick up languages and physical skills more naturally. But older people often have advantages too, such as more patience and a clearer reason for learning. My grandmother learned to use a smartphone in her seventies because she wanted to video-call her grandchildren, and that motivation made all the difference."},
+     {"q": "Some people say that technology will make many practical skills unnecessary in the future. What do you think?", "model": "I can see why people say that. Satellite navigation, for instance, means fewer people can read a map. However, I suspect we'd be unwise to give these skills up completely, because technology fails, and when it does, people who can still do things themselves are at a real advantage. So I think some skills will become less common, but not entirely unnecessary."}
+    ],
+    "kosakata": ["near the top of the list", "regardless of", "it depends on", "spot mistakes", "before they become habits", "pick up", "made all the difference", "I can see why people say that", "I suspect", "at a real advantage"],
+    "tips": ["Part 3: jawab pertanyaan perbandingan ('better ... or ...') dengan 'It depends on ...' lalu beri dua sisi dengan contoh.", "Contoh dari orang yang Anda kenal (mis. nenek belajar smartphone) membuat argumen abstrak lebih meyakinkan."]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1764 @@
+{
+ "nomor": 24,
+ "judul": "Chocolate, Dunes and Daylight",
+ "tema": "Registering at a medical centre · a charity fun run · choosing a dissertation topic · migrating dunes · the history of chocolate · light pollution · universal basic income",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Registering at a medical centre",
+   "konteks": "A student is registering at a local medical centre.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Receptionist",
+     "suara": "vctk:p231"
+    },
+    "C": {
+     "nama": "Student",
+     "suara": "kristin"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 24. Listening. Part 1. You will hear a student registering at a local medical centre. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good morning, Parkside Medical Centre."
+    ],
+    [
+     "C",
+     "Hello. I've just started at the university, and I'd like to register with a doctor here."
+    ],
+    [
+     "A",
+     "Of course. I can start the form over the phone. What's your full name?"
+    ],
+    [
+     "C",
+     "Sofia Lindqvist. That's L. I. N. D. Q. V. I. S. T."
+    ],
+    [
+     "A",
+     "Thank you. And your date of birth?"
+    ],
+    [
+     "C",
+     "The fourth of October, two thousand and five."
+    ],
+    [
+     "A",
+     "Your address in the city?"
+    ],
+    [
+     "C",
+     "I'm in student accommodation: Flat twelve, Fraser House, Wellington Road."
+    ],
+    [
+     "A",
+     "And a mobile number?"
+    ],
+    [
+     "C",
+     "Oh seven seven one four, six three oh, two nine eight."
+    ],
+    [
+     "A",
+     "Do you have any medical conditions we should know about?"
+    ],
+    [
+     "C",
+     "I have asthma, but it's quite mild. I use an inhaler occasionally."
+    ],
+    [
+     "A",
+     "OK. Are you taking any regular medication apart from that?"
+    ],
+    [
+     "C",
+     "No, nothing."
+    ],
+    [
+     "A",
+     "And any allergies?"
+    ],
+    [
+     "C",
+     "Yes, I'm allergic to penicillin."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "A",
+     "Now, when you register, we ask all new patients to have a short health check with one of our nurses. It takes about twenty minutes."
+    ],
+    [
+     "C",
+     "What does it involve?"
+    ],
+    [
+     "A",
+     "The nurse will check your blood pressure, height and weight, and ask a few questions about your lifestyle."
+    ],
+    [
+     "C",
+     "OK. When could I do that?"
+    ],
+    [
+     "A",
+     "We have a slot next Tuesday at ten fifteen."
+    ],
+    [
+     "C",
+     "I have a lecture then. Is there anything in the afternoon?"
+    ],
+    [
+     "A",
+     "Thursday at two forty?"
+    ],
+    [
+     "C",
+     "That's fine."
+    ],
+    [
+     "A",
+     "Please bring proof of your address, such as a letter from the university. And you can book future appointments using our online system once you're registered."
+    ],
+    [
+     "C",
+     "Great. Is there a doctor available at weekends?"
+    ],
+    [
+     "A",
+     "We're closed at weekends, but there's an urgent care centre at the city hospital, which is open twenty-four hours."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "New patient registration",
+     "konten": "Name: Sofia {1}\nDate of birth: {2} October 2005\nAddress: Flat 12, {3} House, Wellington Road\nMobile: 07714 630 {4}\nMedical condition: mild {5}\nAllergy: {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Lindqvist"
+       ],
+       "alasan": "Nama dieja L-I-N-D-Q-V-I-S-T.",
+       "bukti": "That's L. I. N. D. Q. V. I. S. T."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "4",
+        "4th",
+        "fourth"
+       ],
+       "alasan": "Tanggal 4 Oktober.",
+       "bukti": "The fourth of October"
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "Fraser"
+       ],
+       "alasan": "Fraser House.",
+       "bukti": "Flat twelve, Fraser House, Wellington Road."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "298"
+       ],
+       "alasan": "Nomor 07714 630 298.",
+       "bukti": "Oh seven seven one four, six three oh, two nine eight."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "asthma"
+       ],
+       "alasan": "Asma ringan.",
+       "bukti": "I have asthma, but it's quite mild."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "penicillin"
+       ],
+       "alasan": "Alergi penisilin.",
+       "bukti": "Yes, I'm allergic to penicillin."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Health check",
+     "konten": "- Length: about {7} minutes\n- The nurse checks blood pressure, height and weight, and asks about {8}\n- Appointment: Thursday at {9}\n- Bring proof of {10}",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "20",
+        "twenty"
+       ],
+       "alasan": "Sekitar 20 menit.",
+       "bukti": "It takes about twenty minutes."
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "lifestyle"
+       ],
+       "alasan": "Pertanyaan tentang gaya hidup.",
+       "bukti": "and ask a few questions about your lifestyle."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "2.40",
+        "2:40"
+       ],
+       "alasan": "Selasa ada kuliah; dipindah ke Kamis 14.40.",
+       "bukti": "Thursday at two forty?"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "address"
+       ],
+       "alasan": "Bukti alamat, misalnya surat dari universitas.",
+       "bukti": "Please bring proof of your address"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "A charity fun run",
+   "konteks": "An organiser is talking on local radio about a charity fun run.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Organiser",
+     "suara": "joe"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear an organiser talking on local radio about a charity fun run. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Thanks for having me on the programme. I'm here to talk about the Hilltop Five K, our annual fun run, which takes place on Sunday the twentieth of May."
+    ],
+    [
+     "R",
+     "This is the tenth year of the event. It started with just forty runners, mostly staff from the children's hospital, and last year more than two thousand people took part."
+    ],
+    [
+     "R",
+     "All the money raised goes to the children's hospital. This year, we're raising money for a new garden where young patients and their families can spend time outdoors, away from the wards."
+    ],
+    [
+     "R",
+     "The course is five kilometres, around the lake in Hilltop Park. It's mostly flat, though there's one short hill near the end, which is where the name comes from."
+    ],
+    [
+     "R",
+     "It's not a race, and you don't need to be a runner. Lots of people walk the course, and families with pushchairs are very welcome. Dogs are allowed too, as long as they're kept on a short lead."
+    ],
+    [
+     "R",
+     "Entry costs twelve pounds for adults, and it's free for children under sixteen. Everyone who finishes gets a medal, and the first five hundred people to register also get a free T-shirt."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now, some practical information for the day."
+    ],
+    [
+     "R",
+     "Registration opens at eight thirty, in the large tent by the main gate. Please collect your race number there; you'll need to show the email confirmation on your phone."
+    ],
+    [
+     "R",
+     "The run starts at ten o'clock sharp, from the bandstand."
+    ],
+    [
+     "R",
+     "Parking in the park itself is limited to people with disabilities. Everyone else should use the car park at Western School, which is just a short walk away, or come by bus."
+    ],
+    [
+     "R",
+     "There'll be water stations at the halfway point and at the finish. After the run, there's a family festival, with food stalls, music and face painting, near the boathouse."
+    ],
+    [
+     "R",
+     "And if you'd like to help without running, we need volunteers, especially to hand out medals at the finish. You can sign up on our website."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "Who took part in the first fun run?",
+       "opsi": [
+        [
+         "A",
+         "mainly hospital staff"
+        ],
+        [
+         "B",
+         "mainly patients' families"
+        ],
+        [
+         "C",
+         "mainly professional runners"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Awalnya 40 pelari, kebanyakan staf rumah sakit anak.",
+       "bukti": "mostly staff from the children's hospital"
+      },
+      {
+       "n": 12,
+       "teks": "What will the money be used for this year?",
+       "opsi": [
+        [
+         "A",
+         "medical equipment"
+        ],
+        [
+         "B",
+         "a garden for patients"
+        ],
+        [
+         "C",
+         "a new children's ward"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Taman baru untuk pasien muda dan keluarga.",
+       "bukti": "we're raising money for a new garden"
+      },
+      {
+       "n": 13,
+       "teks": "Where does the name of the run come from?",
+       "opsi": [
+        [
+         "A",
+         "a hill near the end of the course"
+        ],
+        [
+         "B",
+         "the name of the hospital"
+        ],
+        [
+         "C",
+         "the founder's name"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ada bukit pendek dekat akhir, asal nama.",
+       "bukti": "there's one short hill near the end, which is where the name comes from."
+      },
+      {
+       "n": 14,
+       "teks": "What is the rule about dogs?",
+       "opsi": [
+        [
+         "A",
+         "They are not allowed."
+        ],
+        [
+         "B",
+         "They must be on a short lead."
+        ],
+        [
+         "C",
+         "They must be registered."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Anjing boleh asal diikat tali pendek.",
+       "bukti": "as long as they're kept on a short lead."
+      },
+      {
+       "n": 15,
+       "teks": "Who will receive a free T-shirt?",
+       "opsi": [
+        [
+         "A",
+         "everyone who finishes"
+        ],
+        [
+         "B",
+         "the first 500 to register"
+        ],
+        [
+         "C",
+         "children under 16"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Medali untuk semua; kaus untuk 500 pendaftar pertama.",
+       "bukti": "the first five hundred people to register also get a free T-shirt."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "On the day",
+     "konten": "- Registration from 8.30 in the tent by the main {16}\n- Start: 10.00 from the {17}\n- Parking for most people: at Western {18}\n- Festival after the run near the {19}\n- Volunteers especially needed to give out {20}",
+     "soal": [
+      {
+       "n": 16,
+       "jawab": [
+        "gate"
+       ],
+       "alasan": "Tenda besar dekat gerbang utama.",
+       "bukti": "in the large tent by the main gate."
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "bandstand"
+       ],
+       "alasan": "Mulai dari panggung musik (bandstand).",
+       "bukti": "from the bandstand."
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "School"
+       ],
+       "alasan": "Parkir di Western School.",
+       "bukti": "should use the car park at Western School"
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "boathouse"
+       ],
+       "alasan": "Festival dekat boathouse.",
+       "bukti": "near the boathouse."
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "medals"
+       ],
+       "alasan": "Membagikan medali di garis finis.",
+       "bukti": "especially to hand out medals at the finish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Choosing a dissertation topic",
+   "konteks": "A geography student, Leah, is discussing her dissertation topic with her supervisor.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "S": {
+     "nama": "Professor Grant (supervisor)",
+     "suara": "vctk:p260"
+    },
+    "L": {
+     "nama": "Leah",
+     "suara": "vctk:p228"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear a geography student, Leah, discussing her dissertation topic with her supervisor. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "S",
+     "So, Leah, you sent me three possible topics. Which one are you leaning towards?"
+    ],
+    [
+     "L",
+     "I'm most excited about the one on coastal erosion, looking at how a stretch of coastline near my hometown has changed over the last century."
+    ],
+    [
+     "S",
+     "That's a good choice. What data would you use?"
+    ],
+    [
+     "L",
+     "Old maps and aerial photographs, and I'd compare them with recent satellite images. And I'd like to do some fieldwork, measuring the cliffs."
+    ],
+    [
+     "S",
+     "Where would you get the historical photographs?"
+    ],
+    [
+     "L",
+     "The county archive has a collection. I've already emailed them, and they said I can visit."
+    ],
+    [
+     "S",
+     "Excellent. One thing to be careful about is the accuracy of the old maps. They weren't always drawn to the same standard."
+    ],
+    [
+     "L",
+     "I hadn't thought of that. How can I deal with it?"
+    ],
+    [
+     "S",
+     "Use fixed reference points that appear on every map, like churches or road junctions, to check the scale. And mention the uncertainty in your methodology chapter."
+    ],
+    [
+     "L",
+     "OK. What about the fieldwork? Is it safe to work near cliffs?"
+    ],
+    [
+     "S",
+     "Never work alone, and never directly below or at the edge of the cliffs. You'll need to complete a risk assessment before you go."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "S",
+     "Now, have you thought about the human side of the topic?"
+    ],
+    [
+     "L",
+     "Yes. I'd like to interview some residents whose homes are close to the cliff edge, to find out how they feel about the risk."
+    ],
+    [
+     "S",
+     "That would add depth. But be sensitive; some of them may be very anxious, especially if their properties have lost value."
+    ],
+    [
+     "L",
+     "Of course. I also want to look at the council's policy. A few years ago they decided not to build any more sea defences along that stretch."
+    ],
+    [
+     "S",
+     "That's called managed retreat. It's controversial, so present both sides fairly."
+    ],
+    [
+     "L",
+     "When should I aim to finish the data collection?"
+    ],
+    [
+     "S",
+     "By the end of March. That gives you April for analysis, and you should start writing in May at the latest."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What will Leah compare old maps and photographs with?",
+       "opsi": [
+        [
+         "A",
+         "satellite images"
+        ],
+        [
+         "B",
+         "her own drawings"
+        ],
+        [
+         "C",
+         "government reports"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Dibandingkan dengan citra satelit terbaru.",
+       "bukti": "and I'd compare them with recent satellite images."
+      },
+      {
+       "n": 22,
+       "teks": "Where will she find historical photographs?",
+       "opsi": [
+        [
+         "A",
+         "on the internet"
+        ],
+        [
+         "B",
+         "at the county archive"
+        ],
+        [
+         "C",
+         "from local residents"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Arsip county punya koleksi.",
+       "bukti": "The county archive has a collection."
+      },
+      {
+       "n": 23,
+       "teks": "What problem does the supervisor mention about the old maps?",
+       "opsi": [
+        [
+         "A",
+         "They may not be accurate."
+        ],
+        [
+         "B",
+         "They are expensive to copy."
+        ],
+        [
+         "C",
+         "They are difficult to find."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Akurasi peta lama tidak selalu standar.",
+       "bukti": "One thing to be careful about is the accuracy of the old maps."
+      },
+      {
+       "n": 24,
+       "teks": "How can she check the scale of the maps?",
+       "opsi": [
+        [
+         "A",
+         "by using fixed reference points"
+        ],
+        [
+         "B",
+         "by asking an expert"
+        ],
+        [
+         "C",
+         "by measuring the coastline herself"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Titik acuan tetap seperti gereja atau persimpangan.",
+       "bukti": "Use fixed reference points that appear on every map"
+      },
+      {
+       "n": 25,
+       "teks": "What must Leah do before fieldwork?",
+       "opsi": [
+        [
+         "A",
+         "get permission from the council"
+        ],
+        [
+         "B",
+         "complete a risk assessment"
+        ],
+        [
+         "C",
+         "find a partner from another course"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Harus menyelesaikan penilaian risiko.",
+       "bukti": "You'll need to complete a risk assessment before you go."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Further plans",
+     "konten": "- Interview residents near the cliff edge; some may be {26}\n- Council decided not to build more sea {27}\n- This policy is called managed {28}\n- Finish data collection by the end of {29}\n- Start writing in {30} at the latest",
+     "soal": [
+      {
+       "n": 26,
+       "jawab": [
+        "anxious"
+       ],
+       "alasan": "Sebagian warga mungkin sangat cemas.",
+       "bukti": "some of them may be very anxious"
+      },
+      {
+       "n": 27,
+       "jawab": [
+        "defences",
+        "defenses"
+       ],
+       "alasan": "Tidak membangun pertahanan laut lagi.",
+       "bukti": "they decided not to build any more sea defences along that stretch."
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "retreat"
+       ],
+       "alasan": "Disebut managed retreat.",
+       "bukti": "That's called managed retreat."
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "March"
+       ],
+       "alasan": "Akhir Maret.",
+       "bukti": "By the end of March."
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "May"
+       ],
+       "alasan": "Mulai menulis paling lambat Mei.",
+       "bukti": "you should start writing in May at the latest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Migrating sand dunes",
+   "konteks": "A lecture about how sand dunes form and move.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "vctk:p228"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about how sand dunes form and move. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. Today we're looking at sand dunes, which are among the most beautiful and dynamic landforms on Earth. Dunes form wherever there's a supply of loose sand, wind strong enough to move it, and something to slow the wind down, such as a plant or a rock, so that the sand begins to pile up."
+    ],
+    [
+     "P",
+     "Sand moves mainly through a process called saltation."
+    ],
+    [
+     "P",
+     "Grains are lifted by the wind, travel a short distance through the air, and then fall back, knocking other grains into motion as they land. Most grains rarely rise more than about a metre above the ground."
+    ],
+    [
+     "P",
+     "A typical dune has a gentle slope facing the wind, called the windward side, and a much steeper slope on the other side, known as the slip face. Sand is blown up the gentle slope, and when it reaches the top, it falls down the slip face. In this way, the whole dune gradually moves forward, or migrates, in the direction of the wind."
+    ],
+    [
+     "P",
+     "The shape of dunes depends mainly on the amount of sand and how constant the wind direction is. Where there is limited sand and wind from one direction, crescent-shaped dunes, called barchans, form. Their two horns point downwind. Small barchans move faster than large ones; some move more than thirty metres a year. Where the wind blows from several directions, star dunes form, with arms radiating from a central peak. These can be more than three hundred metres high, and they hardly move at all."
+    ],
+    [
+     "P",
+     "Moving dunes can cause serious problems. In some desert regions, they bury roads, railways and even villages. Various methods are used to stop them. One traditional technique, used in North Africa and China, involves placing straw in a grid pattern on the surface of the sand, which slows the wind and allows plants to become established. In China, enormous belts of trees have been planted to halt the advance of deserts, though the success of these projects has been mixed."
+    ],
+    [
+     "P",
+     "Interestingly, some dunes make sounds. Known as singing or booming dunes, they produce a low humming noise, rather like a distant aircraft, when sand avalanches down the slip face. The sound can be heard several kilometres away. Scientists believe it's caused by the synchronised movement of the grains, which must be very dry, round and of similar size."
+    ],
+    [
+     "P",
+     "Finally, dunes aren't unique to Earth. They've been observed on Mars, on Saturn's moon Titan, where they appear to be made of particles of frozen organic material rather than sand, and even on a comet."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Sand dunes",
+     "konten": "# Formation\n- Need loose sand, strong wind and an obstacle such as a plant or a {31}\n- Grains move by {32}, rarely rising above a metre\n- The steep side is called the slip {33}\n# Types\n- Barchans: horns point {34}; small ones can move over {35} m a year\n- Star dunes form when wind comes from several {36}\n# Problems and solutions\n- Dunes can bury roads, railways and {37}\n- Straw placed in a {38} pattern slows the wind\n# Singing dunes\n- Sound is similar to a distant {39}\n# Other worlds\n- On Titan, dunes may be made of frozen {40} material",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "rock"
+       ],
+       "alasan": "Penghambat seperti tanaman atau batu.",
+       "bukti": "such as a plant or a rock"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "saltation"
+       ],
+       "alasan": "Proses saltasi.",
+       "bukti": "Sand moves mainly through a process called saltation."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "face"
+       ],
+       "alasan": "Sisi curam disebut slip face.",
+       "bukti": "known as the slip face."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "downwind"
+       ],
+       "alasan": "Kedua tanduk mengarah searah angin.",
+       "bukti": "Their two horns point downwind."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "30",
+        "thirty"
+       ],
+       "alasan": "Lebih dari 30 meter per tahun.",
+       "bukti": "some move more than thirty metres a year."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "directions"
+       ],
+       "alasan": "Angin dari beberapa arah.",
+       "bukti": "Where the wind blows from several directions, star dunes form"
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "villages"
+       ],
+       "alasan": "Mengubur jalan, rel, dan desa.",
+       "bukti": "they bury roads, railways and even villages."
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "grid"
+       ],
+       "alasan": "Jerami dalam pola kisi.",
+       "bukti": "involves placing straw in a grid pattern"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "aircraft"
+       ],
+       "alasan": "Mirip pesawat di kejauhan.",
+       "bukti": "rather like a distant aircraft"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "organic"
+       ],
+       "alasan": "Partikel material organik beku.",
+       "bukti": "made of particles of frozen organic material"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "From bitter drink to sweet treat",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Chocolate is made from the seeds of the cacao tree, a plant native to the tropical forests of Central and South America. Recent archaeological evidence from Ecuador suggests that cacao was used there more than five thousand years ago, but it was in Mesoamerica, the region that includes modern Mexico and Central America, that it became culturally central. The Olmecs, Maya and later the Aztecs prepared a drink from roasted and ground cacao beans mixed with water, maize and spices such as chilli. It was usually bitter and frothy, very different from the sweet chocolate of today.</p><p>For the Maya and Aztecs, cacao was far more than a drink. It was associated with the gods and used in religious ceremonies, weddings and other important occasions. The beans were so valuable that they were used as money. According to one record from the sixteenth century, a rabbit could be bought for around ten beans. The Aztec ruler Moctezuma was said to drink large quantities from golden cups, and his palace kept huge stores of cacao beans, collected as tribute from conquered regions where the trees could grow, since cacao could not be cultivated in the dry highlands around the Aztec capital.</p><p>The first Europeans to encounter cacao were probably the crew of Christopher Columbus's fourth voyage in 1502, but they showed little interest. It was after the Spanish conquest of Mexico in the 1520s that chocolate reached Spain. There, it was adapted to European tastes by the addition of sugar and spices such as cinnamon and vanilla, and it was served hot. For almost a century, the Spanish kept it largely to themselves, but in the seventeenth century the drink spread to the courts of France and Italy, and then to England, where chocolate houses became fashionable meeting places, similar to the coffee houses of the time.</p><p>Until the nineteenth century, chocolate was almost always consumed as a drink. A series of innovations changed this. In 1828, the Dutch chemist Coenraad van Houten invented a press that removed much of the fat, known as cocoa butter, from the roasted beans, leaving a powder that mixed more easily with water. In 1847, the British company Fry's discovered that by adding cocoa butter back to cocoa powder and sugar, they could make a paste that could be moulded into a solid bar. Then, in Switzerland, Daniel Peter combined chocolate with condensed milk, recently developed by his neighbour Henri Nestlé, to create milk chocolate in 1875. A few years later, Rodolphe Lindt invented conching, a process of mixing chocolate for many hours, which produced the smooth texture that is now expected.</p><p>Chocolate's history also has a darker side. From the beginning of European involvement, cacao plantations relied heavily on forced labour, first of indigenous people and later of enslaved Africans. Today, around two thirds of the world's cacao is grown in West Africa, especially in Côte d'Ivoire and Ghana, mostly by small farmers who receive only a small fraction of the final price of chocolate. Child labour remains a serious problem on many farms, despite repeated promises by the industry to eliminate it.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "The earliest evidence of cacao use comes from Mexico.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Bukti terbaru dari Ekuador.",
+       "bukti": "Recent archaeological evidence from Ecuador suggests that cacao was used there more than five thousand years ago"
+      },
+      {
+       "n": 2,
+       "teks": "The Mesoamerican cacao drink was sweet.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Biasanya pahit dan berbusa.",
+       "bukti": "It was usually bitter and frothy"
+      },
+      {
+       "n": 3,
+       "teks": "Cacao trees grew well around the Aztec capital.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Kakao tidak bisa ditanam di dataran tinggi kering.",
+       "bukti": "since cacao could not be cultivated in the dry highlands around the Aztec capital."
+      },
+      {
+       "n": 4,
+       "teks": "Columbus's crew were enthusiastic about cacao.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Mereka menunjukkan sedikit minat.",
+       "bukti": "but they showed little interest."
+      },
+      {
+       "n": 5,
+       "teks": "Chocolate houses in England were also places to discuss business.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks hanya menyebut tempat pertemuan yang modis."
+      },
+      {
+       "n": 6,
+       "teks": "Henri Nestlé developed condensed milk before milk chocolate was invented.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Peter memakai susu kental yang baru dikembangkan Nestlé.",
+       "bukti": "with condensed milk, recently developed by his neighbour Henri Nestlé"
+      },
+      {
+       "n": 7,
+       "teks": "The chocolate industry has successfully ended child labour.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Pekerja anak masih masalah serius.",
+       "bukti": "Child labour remains a serious problem on many farms"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Chocolate",
+     "konten": "- Cacao beans were used as {8}\n- Moctezuma drank from cups made of {9}\n- The Spanish added sugar, cinnamon and {10}\n- Van Houten's press removed cocoa {11}\n- Lindt's process of long mixing is called {12}\n- About two thirds of cacao is grown in West {13}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "money"
+       ],
+       "alasan": "Biji kakao dipakai sebagai uang.",
+       "bukti": "The beans were so valuable that they were used as money."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "gold"
+       ],
+       "alasan": "Cangkir emas.",
+       "bukti": "from golden cups"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "vanilla"
+       ],
+       "alasan": "Gula, kayu manis, dan vanila.",
+       "bukti": "spices such as cinnamon and vanilla"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "butter"
+       ],
+       "alasan": "Menghilangkan cocoa butter.",
+       "bukti": "known as cocoa butter"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "conching"
+       ],
+       "alasan": "Proses conching.",
+       "bukti": "Rodolphe Lindt invented conching"
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "Africa"
+       ],
+       "alasan": "Afrika Barat.",
+       "bukti": "around two thirds of the world's cacao is grown in West Africa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The disappearing dark",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> For almost all of human history, people looked up on a clear night and saw thousands of stars and the band of the Milky Way stretching across the sky. Today, an estimated eighty per cent of the world's population, and more than ninety-nine per cent of people in Europe and North America, live under skies affected by light pollution, the excessive or misdirected artificial light that brightens the night sky. More than a third of humanity can no longer see the Milky Way at all.</p><p><b>B</b> Light pollution is also increasing rapidly. A study using observations from tens of thousands of volunteers, who compared the stars they could see with charts, found that the brightness of the night sky had increased by around ten per cent a year between 2011 and 2022, far faster than satellite measurements had suggested. One reason for the difference is that satellites are not sensitive to the blue light emitted by modern white LED lamps, which have replaced older orange streetlights in many cities.</p><p><b>C</b> The effects on wildlife can be severe. Many animals rely on natural light cycles to regulate behaviour such as feeding, migration and reproduction. Newly hatched sea turtles find the sea by moving towards the brightest horizon, which on a natural beach is the sky over the water; on lit coastlines, they crawl inland instead and die. Migrating birds are attracted to illuminated buildings, and millions are killed each year in collisions. Artificial light also attracts insects, which may then die of exhaustion or be eaten, and some scientists believe it is one of the factors contributing to the decline of insect populations.</p><p><b>D</b> Humans may be affected too. Light at night suppresses the production of melatonin, a hormone that regulates sleep, and some studies have found associations between night-time light exposure and problems including poor sleep, obesity and certain cancers. However, much of this research shows correlation rather than proving that light is the cause, and indoor light, including from screens, may be more significant than outdoor lighting for most people.</p><p><b>E</b> Unlike many environmental problems, light pollution can be reduced quickly and often cheaply. Lights can be fitted with shields so that they point downwards rather than into the sky. They can be dimmed or switched off when not needed, for example late at night in areas with little activity. And warmer colours of light, with less blue, have less effect on both wildlife and the night sky. Such measures also save energy and money. Some cities that have replaced streetlights with well-designed models have reduced their lighting costs significantly.</p><p><b>F</b> Several places have formally committed to protecting the dark. More than two hundred locations around the world have been certified as dark sky places, including national parks, reserves and entire communities, which agree to control their lighting. Some, such as parts of the Atacama Desert in Chile and the island of Sark in the Channel Islands, attract visitors specifically to see the night sky, a form of tourism that brings economic benefits to remote areas.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [
+      [
+       "i",
+       "Uncertain effects on people"
+      ],
+      [
+       "ii",
+       "A faster increase than expected"
+      ],
+      [
+       "iii",
+       "Simple solutions with extra benefits"
+      ],
+      [
+       "iv",
+       "Stars hidden from most of humanity"
+      ],
+      [
+       "v",
+       "Darkness as an attraction"
+      ],
+      [
+       "vi",
+       "The history of street lighting"
+      ],
+      [
+       "vii",
+       "Disrupted animal behaviour"
+      ],
+      [
+       "viii",
+       "Satellites that cause light pollution"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "Paragraph A",
+       "jawab": [
+        "iv"
+       ],
+       "alasan": "A: sebagian besar orang tak lagi melihat Bima Sakti.",
+       "bukti": "More than a third of humanity can no longer see the Milky Way at all."
+      },
+      {
+       "n": 15,
+       "teks": "Paragraph B",
+       "jawab": [
+        "ii"
+       ],
+       "alasan": "B: naik ~10%/tahun, lebih cepat dari ukuran satelit.",
+       "bukti": "far faster than satellite measurements had suggested."
+      },
+      {
+       "n": 16,
+       "teks": "Paragraph C",
+       "jawab": [
+        "vii"
+       ],
+       "alasan": "C: penyu, burung, serangga.",
+       "bukti": "The effects on wildlife can be severe."
+      },
+      {
+       "n": 17,
+       "teks": "Paragraph D",
+       "jawab": [
+        "i"
+       ],
+       "alasan": "D: korelasi, bukan bukti sebab.",
+       "bukti": "much of this research shows correlation rather than proving that light is the cause"
+      },
+      {
+       "n": 18,
+       "teks": "Paragraph E",
+       "jawab": [
+        "iii"
+       ],
+       "alasan": "E: solusi cepat dan murah, juga hemat energi.",
+       "bukti": "light pollution can be reduced quickly and often cheaply."
+      },
+      {
+       "n": 19,
+       "teks": "Paragraph F",
+       "jawab": [
+        "v"
+       ],
+       "alasan": "F: wisata langit malam.",
+       "bukti": "attract visitors specifically to see the night sky"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "The study compared what volunteers saw with star {20}.",
+       "jawab": [
+        "charts"
+       ],
+       "alasan": "Membandingkan bintang yang terlihat dengan peta.",
+       "bukti": "who compared the stars they could see with charts"
+      },
+      {
+       "n": 21,
+       "teks": "Satellites cannot detect the {21} light from white LEDs.",
+       "jawab": [
+        "blue"
+       ],
+       "alasan": "Satelit tidak peka terhadap cahaya biru.",
+       "bukti": "satellites are not sensitive to the blue light"
+      },
+      {
+       "n": 22,
+       "teks": "Baby turtles move towards the brightest {22}.",
+       "jawab": [
+        "horizon"
+       ],
+       "alasan": "Bergerak ke cakrawala paling terang.",
+       "bukti": "by moving towards the brightest horizon"
+      },
+      {
+       "n": 23,
+       "teks": "Insects attracted to lights may die of {23}.",
+       "jawab": [
+        "exhaustion"
+       ],
+       "alasan": "Mati kelelahan.",
+       "bukti": "which may then die of exhaustion"
+      },
+      {
+       "n": 24,
+       "teks": "Lights can be fitted with {24} so they point downwards.",
+       "jawab": [
+        "shields"
+       ],
+       "alasan": "Pelindung (shields).",
+       "bukti": "Lights can be fitted with shields"
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO health problems have been associated with light at night?",
+     "opsi": [
+      [
+       "A",
+       "poor sleep"
+      ],
+      [
+       "B",
+       "headaches"
+      ],
+      [
+       "C",
+       "obesity"
+      ],
+      [
+       "D",
+       "eye damage"
+      ],
+      [
+       "E",
+       "heart disease"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Tidur buruk.",
+       "bukti": "problems including poor sleep, obesity and certain cancers."
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Obesitas.",
+       "bukti": "problems including poor sleep, obesity and certain cancers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Money for nothing?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>The idea of a universal basic income, a regular payment made by the government to every citizen, regardless of whether they work or how much they earn, has a surprisingly long history. Versions of it were proposed by the English writer Thomas Paine in the eighteenth century and by the American civil rights leader Martin Luther King in the 1960s. In recent years, the idea has attracted renewed interest from across the political spectrum, partly because of fears that automation and artificial intelligence will eliminate large numbers of jobs.</p><p>Supporters argue that a basic income would provide security in an increasingly uncertain economy. Unlike most existing welfare systems, which pay benefits only to people who meet certain conditions, it would not require recipients to prove that they are looking for work or that their income is low. This, they say, would remove the stigma associated with welfare and reduce the costs of administration. It would also avoid a well-known problem of conditional benefits: when people on benefits take a job, they lose part of their payments, which can leave them little better off and discourage them from working.</p><p>Critics raise two main objections. The first is cost. Paying a meaningful amount to every adult would be extremely expensive, requiring either large increases in taxes or cuts to other public services. If the payment is set low enough to be affordable, they argue, it may be too small to replace existing benefits or to provide genuine security. The second objection is that people who receive money without conditions will work less, reducing economic output and placing a heavier burden on those who continue to work.</p><p>Evidence from trials offers some guidance, although none has tested a truly universal, permanent scheme. In Finland, two thousand unemployed people received a monthly payment for two years, between 2017 and 2018, without having to look for work. Employment among the participants increased slightly compared with a control group, while their well-being improved considerably: they reported less stress and greater confidence in the future. In Kenya, a long-term study by a charity has been providing payments to entire villages, and early results suggest that recipients invested in businesses and livestock rather than spending the money on alcohol or tobacco, a common fear of critics. A large study in the United States found that recipients worked slightly fewer hours, but often used the time to search for better jobs or care for family members.</p><p>In my view, these trials should reassure those who fear that a basic income would lead to mass idleness. Most people want to work, not only for money but for purpose and social connection. However, the trials do not answer the question of cost, because small, temporary experiments cannot show how an economy would respond if everyone received payments permanently. Nor can they show how taxes would need to rise.</p><p>A more realistic path, I believe, may be to move gradually in this direction, for example by simplifying existing benefits, removing harsh conditions and ensuring that people are always better off when they take a job. Such reforms could capture many of the advantages of a basic income without the enormous cost of paying everyone, including the wealthy, who do not need it.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "Why has interest in basic income grown recently?",
+       "opsi": [
+        [
+         "A",
+         "rising unemployment among young people"
+        ],
+        [
+         "B",
+         "fears about technology replacing jobs"
+        ],
+        [
+         "C",
+         "the success of trials"
+        ],
+        [
+         "D",
+         "lower taxes"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kekhawatiran otomatisasi dan AI menghapus pekerjaan.",
+       "bukti": "partly because of fears that automation and artificial intelligence will eliminate large numbers of jobs."
+      },
+      {
+       "n": 28,
+       "teks": "What problem with conditional benefits do supporters mention?",
+       "opsi": [
+        [
+         "A",
+         "They are too generous."
+        ],
+        [
+         "B",
+         "Taking a job may leave people little better off."
+        ],
+        [
+         "C",
+         "They are paid too slowly."
+        ],
+        [
+         "D",
+         "They are only for older people."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Saat bekerja, tunjangan berkurang sehingga hampir tak lebih baik.",
+       "bukti": "which can leave them little better off and discourage them from working."
+      },
+      {
+       "n": 29,
+       "teks": "What happened to employment in the Finnish trial?",
+       "opsi": [
+        [
+         "A",
+         "It fell sharply."
+        ],
+        [
+         "B",
+         "It increased slightly."
+        ],
+        [
+         "C",
+         "It did not change."
+        ],
+        [
+         "D",
+         "It was not measured."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Lapangan kerja naik sedikit dibanding kelompok kontrol.",
+       "bukti": "Employment among the participants increased slightly compared with a control group"
+      },
+      {
+       "n": 30,
+       "teks": "What did recipients in Kenya mainly do with the money?",
+       "opsi": [
+        [
+         "A",
+         "spent it on alcohol and tobacco"
+        ],
+        [
+         "B",
+         "invested in businesses and animals"
+        ],
+        [
+         "C",
+         "saved it in banks"
+        ],
+        [
+         "D",
+         "moved to cities"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Berinvestasi dalam usaha dan ternak.",
+       "bukti": "recipients invested in businesses and livestock"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Arguments for basic income",
+     "konten": "Basic income would remove the {31} linked to welfare and reduce administration costs. In Finland, participants reported less {32}. In the US, some recipients used extra time to care for {33} members. The writer suggests gradual reform instead of paying everyone, including the {34}.",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "stigma"
+       ],
+       "alasan": "Menghapus stigma kesejahteraan.",
+       "bukti": "would remove the stigma associated with welfare"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "stress"
+       ],
+       "alasan": "Melaporkan stres lebih rendah.",
+       "bukti": "they reported less stress"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "family"
+       ],
+       "alasan": "Merawat anggota keluarga.",
+       "bukti": "or care for family members."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "wealthy"
+       ],
+       "alasan": "Termasuk orang kaya yang tidak membutuhkan.",
+       "bukti": "including the wealthy, who do not need it."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 35,
+       "teks": "A fully universal and permanent scheme has already been tested.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Belum ada uji skema universal permanen.",
+       "bukti": "although none has tested a truly universal, permanent scheme."
+      },
+      {
+       "n": 36,
+       "teks": "Most people want to work for reasons other than money.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Bekerja juga untuk tujuan dan koneksi sosial.",
+       "bukti": "Most people want to work, not only for money but for purpose and social connection."
+      },
+      {
+       "n": 37,
+       "teks": "The trials show how much taxes would have to rise.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Uji coba tidak dapat menunjukkan kenaikan pajak.",
+       "bukti": "Nor can they show how taxes would need to rise."
+      },
+      {
+       "n": 38,
+       "teks": "Basic income would be more popular with younger voters.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak dibahas."
+      },
+      {
+       "n": 39,
+       "teks": "Fears that basic income would cause widespread laziness are not supported by trials.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Uji coba harus menenangkan yang takut kemalasan massal.",
+       "bukti": "these trials should reassure those who fear that a basic income would lead to mass idleness."
+      },
+      {
+       "n": 40,
+       "teks": "People should always be financially better off when they start a job.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Pastikan orang selalu lebih baik saat bekerja.",
+       "bukti": "and ensuring that people are always better off when they take a job."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the main sources of light pollution complaints received by a city council in 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares the number of complaints about light pollution that a city council received from five sources in 2015 and 2025.\n\nOverall, the total number of complaints rose considerably over the decade. Complaints about security lights on homes and about illuminated advertising increased the most, while those about streetlights, which had been the main source in 2015, actually fell.\n\nIn 2015, streetlights generated the largest number of complaints, at 180, followed by sports grounds at 95. Security lights on homes and shops accounted for 70 and 60 complaints respectively, while illuminated advertising was the smallest source, with just 25.\n\nBy 2025, the picture had changed significantly. Complaints about streetlights had dropped to 110, possibly reflecting the installation of better-designed lamps. In contrast, complaints about home security lights more than tripled to 230, making them the largest category. Illuminated advertising also rose sharply, from 25 to 140, overtaking both sports grounds, which rose slightly to 105, and shops, which reached 85.",
+   "data": {
+    "grafik": {
+     "jenis": "batang_h",
+     "judul": "Light pollution complaints by source",
+     "x": [
+      "Streetlights",
+      "Home security lights",
+      "Sports grounds",
+      "Shops",
+      "Illuminated advertising"
+     ],
+     "satuan": "number of complaints",
+     "seri": [
+      {
+       "nama": "2015",
+       "y": [
+        180,
+        70,
+        95,
+        60,
+        25
+       ]
+      },
+      {
+       "nama": "2025",
+       "y": [
+        110,
+        230,
+        105,
+        85,
+        140
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase (number of complaints, five sources).",
+     "Overview: total naik; lampu keamanan rumah & iklan naik paling banyak; lampu jalan turun.",
+     "Paragraf 2015 dan paragraf 2025 dengan perubahan peringkat.",
+     "Spekulasi ringan boleh ('possibly reflecting'), tetapi singkat.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "rose considerably",
+     "over the decade",
+     "actually fell",
+     "generated the largest number",
+     "accounted for",
+     "the picture had changed significantly",
+     "possibly reflecting",
+     "more than tripled",
+     "rose sharply",
+     "overtaking"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that governments should spend money on protecting the night sky and natural environments, while others think this money should be used for more practical needs such as housing and healthcare.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Governments face constant pressure to decide how limited public money should be spent. While some people argue that protecting natural environments, including dark night skies, deserves public funding, others believe that resources should be concentrated on urgent human needs such as housing and healthcare. In my view, this is a false choice, because protecting the environment often supports human well-being and can be achieved at relatively low cost.\n\nThose who favour prioritising practical needs make a strong moral case. In many countries, people are living in overcrowded or unsafe housing, and hospitals face long waiting lists. When people's basic needs are not met, spending on stargazing parks or wilderness protection can seem like a luxury that only wealthy societies can afford. Politicians, they argue, have a duty to address the most pressing problems first.\n\nHowever, there are good reasons to fund environmental protection as well. Natural environments provide services on which people depend, such as clean water, flood protection and pollination of crops. Destroying them often creates costs later, which governments must pay from the same budgets as housing and healthcare. Moreover, contact with nature has well-documented benefits for physical and mental health, potentially reducing demand on health services. Even the night sky has value: dark sky reserves attract tourists to remote areas, bringing income to communities with few other opportunities.\n\nIn my opinion, the debate is often misleading because many environmental measures cost very little. Reducing light pollution, for instance, mainly requires better-designed lighting, which also saves energy and money. Similarly, protecting forests or wetlands is usually far cheaper than repairing the damage caused by their loss. In my own region, protecting mangrove forests has helped to reduce coastal flooding, protecting homes more cheaply than building sea walls.\n\nIn conclusion, although housing and healthcare are essential priorities, they should not be seen as competing with environmental protection. Many environmental policies are inexpensive and bring practical benefits for people, so governments can and should invest in both.",
+   "data": {
+    "poin": [
+     "Posisi: 'false choice' — dinyatakan sejak pendahuluan.",
+     "Paragraf pandangan kebutuhan praktis dengan argumen moral.",
+     "Paragraf manfaat lingkungan: jasa ekosistem, kesehatan, pariwisata.",
+     "Paragraf opini: banyak langkah lingkungan murah + contoh mangrove lokal.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "limited public money",
+     "deserves public funding",
+     "a false choice",
+     "a strong moral case",
+     "the most pressing problems",
+     "services on which people depend",
+     "well-documented benefits",
+     "reducing demand on",
+     "far cheaper than",
+     "should not be seen as competing with"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Chocolate and the night sky",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about sweet food. Do you like chocolate?",
+      "model": "Yes, but I prefer dark chocolate, because it's less sweet. I usually have a small piece after dinner."
+     },
+     {
+      "q": "Did you eat a lot of sweets as a child?",
+      "model": "Probably too many. There was a small shop near my school that sold cheap sweets, and we'd spend our pocket money there every afternoon."
+     },
+     {
+      "q": "Do you think people eat too much sugar nowadays?",
+      "model": "Definitely. A lot of sugar is hidden in drinks and processed food, so people often don't realise how much they're consuming."
+     },
+     {
+      "q": "Now let's talk about the night sky. Do you often look at the stars?",
+      "model": "Not as often as I'd like. In the city there are too many lights, but when I travel to rural areas, the stars are amazing."
+     },
+     {
+      "q": "Have you ever seen something unusual in the sky?",
+      "model": "Once I saw a very bright meteor that left a long trail across the sky. It only lasted a second or two, but it was spectacular."
+     },
+     {
+      "q": "Would you like to learn more about astronomy?",
+      "model": "Yes, I'd love to. I know a few constellations, but I'd like to be able to recognise more, and maybe look through a proper telescope."
+     }
+    ],
+    "kosakata": [
+     "less sweet",
+     "pocket money",
+     "hidden in",
+     "processed food",
+     "not as often as I'd like",
+     "a long trail",
+     "spectacular",
+     "constellations",
+     "a proper telescope"
+    ],
+    "tips": [
+     "'Probably too many' — jawaban jujur dan santai terdengar alami.",
+     "'Not as often as I'd like' adalah frasa berguna untuk frekuensi."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A place where you go to relax",
+   "teks": "I'd like to describe a small beach about forty minutes' drive from my city, where I often go at weekends to relax.\n\nIt's on a quiet bay, surrounded by hills covered in forest, and there's only a narrow road leading to it, so it's never crowded. There are a few wooden huts where local families sell grilled fish, coconuts and fried bananas, and the water is calm and clear, perfect for swimming.\n\nI usually go on Sunday mornings, sometimes alone and sometimes with friends. I like to swim for a while, then sit in the shade of the trees and read, or just listen to the waves. If I'm with friends, we often eat lunch at one of the huts and chat for hours.\n\nIt's relaxing for several reasons. First, there's no phone signal there, which forces me to disconnect from work messages for a few hours. Second, being near the sea has a calming effect on me; the sound of the waves is very soothing. And third, it's a complete contrast to my working week, which involves a lot of time in front of screens.\n\nI also love it in the evening, when the sun sets over the bay and the sky turns orange and pink. Sometimes I stay until it's dark, and because there are no lights nearby, you can see an incredible number of stars. Whenever I feel stressed, I know that a few hours at that beach will help me feel like myself again.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a place where you go to relax.",
+     "poin": [
+      "where it is",
+      "how often you go there",
+      "what you do there"
+     ],
+     "penutup": "and explain why you find it relaxing."
+    },
+    "kosakata": [
+     "a quiet bay",
+     "never crowded",
+     "in the shade of",
+     "chat for hours",
+     "forces me to disconnect",
+     "a calming effect",
+     "soothing",
+     "a complete contrast",
+     "feel like myself again"
+    ],
+    "tips": [
+     "Gunakan struktur 'First, Second, And third' untuk bagian 'why'.",
+     "Detail indrawi (suara ombak, langit jingga) menaikkan skor kosakata."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Stress and relaxation",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why do people today seem to feel more stressed than in the past?",
+      "model": "One reason is that work never really stops, because people are always reachable by phone and email. There's also more pressure to succeed and to compare ourselves with others, especially on social media. That said, people in the past faced serious hardships too; they may simply have talked about stress less."
+     },
+     {
+      "q": "Should employers be responsible for their employees' mental health?",
+      "model": "Partly, yes. Employers have a big influence through workloads, working hours and the culture they create. They can't solve every problem, but they should avoid causing unnecessary stress and make support available, for example through counselling services."
+     },
+     {
+      "q": "Is it important for cities to have green spaces?",
+      "model": "Very important. Parks give people a place to exercise, meet others and escape from noise and traffic, and research shows that time in green spaces reduces stress. They're especially valuable for people who live in small flats without gardens."
+     },
+     {
+      "q": "Do you think people will have more leisure time in the future?",
+      "model": "Possibly, if technology takes over more routine work and shorter working weeks become common. But in the past, rising productivity didn't always lead to more free time; people often worked just as much and consumed more. So it'll depend on choices made by societies, not just on technology."
+     }
+    ],
+    "kosakata": [
+     "always reachable",
+     "compare ourselves with others",
+     "that said",
+     "faced serious hardships",
+     "workloads",
+     "counselling services",
+     "escape from noise and traffic",
+     "takes over",
+     "rising productivity",
+     "consumed more"
+    ],
+    "tips": [
+     "Gunakan perspektif sejarah untuk menyeimbangkan jawaban.",
+     "'It'll depend on choices..., not just on technology' adalah kesimpulan matang."
+    ]
+   }
+  }
+ ]
+}

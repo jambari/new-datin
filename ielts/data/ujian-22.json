@@ -1,0 +1,442 @@
+{
+ "nomor": 22,
+ "judul": "Rubber, Ravens and Rivers in the Sky",
+ "tema": "Hiring a bicycle · a museum's new gallery · a study of bird intelligence · atmospheric rivers · the story of rubber · how cities grow · should zoos exist?",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Hiring a bicycle",
+   "konteks": "A tourist is asking about hiring bicycles at a cycle hire shop.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Shop assistant", "suara": "vctk:p245"},
+    "C": {"nama": "Customer", "suara": "vctk:p326"}
+   },
+   "naskah": [
+    ["N", "Practice Test 22. Listening. Part 1. You will hear a tourist asking about hiring bicycles at a cycle hire shop. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Hi there. Can I help you?"],
+    ["C", "Yes, please. My wife and I would like to hire bikes for a couple of days to explore the area."],
+    ["A", "Great. Have you got a route in mind?"],
+    ["C", "We were thinking of the lakeside trail. Is that suitable for us? We don't cycle very often."],
+    ["A", "It's perfect. It's mostly flat, and it follows an old railway line, so there are no steep hills. It's about thirty kilometres in total, but you can do part of it."],
+    ["C", "Sounds ideal. What kinds of bikes do you have?"],
+    ["A", "We have standard bikes and electric bikes. The electric ones are popular with people who aren't used to cycling, because they give you extra help."],
+    ["C", "How much are they?"],
+    ["A", "Standard bikes are eighteen pounds a day, and electric bikes are thirty-five. If you hire for two days or more, you get ten per cent off."],
+    ["C", "I think we'll go for standard bikes, since the route is flat."],
+    ["A", "Fine. Helmets are included in the price, and so is a lock. We can also lend you a pump and a repair kit."],
+    ["C", "And do we need to leave a deposit?"],
+    ["A", "Yes, we take a deposit of fifty pounds per bike, which we return when you bring them back undamaged."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "Is there anywhere to stop for lunch along the trail?"],
+    ["A", "Yes, there's a café at the old station, about halfway along. It's famous for its homemade cakes. But it's closed on Mondays, so if you're going then, take a picnic."],
+    ["C", "Good to know. What time do you close?"],
+    ["A", "Six o'clock. If you're late, please phone us, and we'll wait."],
+    ["C", "OK. Should we book?"],
+    ["A", "It's a good idea in summer. Could I take your name?"],
+    ["C", "Yes, it's Bradshaw. B. R. A. D. S. H. A. W."],
+    ["A", "And which hotel are you staying at?"],
+    ["C", "The Lakeview Hotel, on the north shore."],
+    ["A", "Oh, we can deliver the bikes there for a small charge of five pounds, if you like."],
+    ["C", "That would be very helpful, yes please."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Lakeside cycle hire",
+     "konten": "- The lakeside trail follows an old {1} line\n- Total length: {2} km\n- Electric bikes cost £{3} a day\n- Discount for two days or more: {4}%\n- Price includes a helmet and a {5}\n- Deposit: £{6} per bike",
+     "soal": [
+      {"n": 1, "jawab": ["railway"], "alasan": "Jalur mengikuti bekas rel kereta.", "bukti": "it follows an old railway line"},
+      {"n": 2, "jawab": ["30", "thirty"], "alasan": "Sekitar 30 km total.", "bukti": "It's about thirty kilometres in total"},
+      {"n": 3, "jawab": ["35", "thirty-five"], "alasan": "Sepeda listrik £35 per hari.", "bukti": "and electric bikes are thirty-five."},
+      {"n": 4, "jawab": ["10", "ten"], "alasan": "Diskon 10% untuk dua hari atau lebih.", "bukti": "you get ten per cent off."},
+      {"n": 5, "jawab": ["lock"], "alasan": "Helm dan gembok termasuk.", "bukti": "Helmets are included in the price, and so is a lock."},
+      {"n": 6, "jawab": ["50", "fifty"], "alasan": "Deposit £50 per sepeda.", "bukti": "we take a deposit of fifty pounds per bike"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- Café at the old station is famous for its {7}\n- The café is closed on {8}\n- Customer's name: {9}\n- Bikes delivered to the hotel for £{10}",
+     "soal": [
+      {"n": 7, "jawab": ["cakes"], "alasan": "Terkenal dengan kue buatan sendiri.", "bukti": "It's famous for its homemade cakes."},
+      {"n": 8, "jawab": ["Mondays", "Monday"], "alasan": "Tutup hari Senin.", "bukti": "But it's closed on Mondays"},
+      {"n": 9, "jawab": ["Bradshaw"], "alasan": "Nama dieja B-R-A-D-S-H-A-W.", "bukti": "Yes, it's Bradshaw. B. R. A. D. S. H. A. W."},
+      {"n": 10, "jawab": ["5", "five"], "alasan": "Biaya antar £5.", "bukti": "for a small charge of five pounds"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "A museum's new gallery",
+   "konteks": "A museum curator is talking about a new gallery that is about to open.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Curator", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a museum curator talking about a new gallery that is about to open. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["R", "Good morning, and thank you for coming to this preview of our new Earth and Oceans gallery, which opens to the public next Saturday."],
+    ["R", "The gallery has taken four years to create. The idea came from visitor surveys, which showed that people wanted to learn more about how the planet works, and particularly about natural hazards like earthquakes and volcanoes."],
+    ["R", "One of our main aims was to make the gallery accessible to everyone. All the text is available in large print, and there are audio descriptions for visitors with visual impairments. We've also included many objects that visitors can touch, such as real volcanic rocks."],
+    ["R", "The centrepiece of the gallery is a room that simulates an earthquake. Visitors stand on a moving floor that recreates the shaking of a real earthquake. It's quite gentle, but children under five aren't allowed in, for safety reasons."],
+    ["R", "Another highlight is a model of the ocean floor, which shows the deep trenches where tectonic plates meet. It's lit from below, so it looks quite dramatic in the dark."],
+    ["R", "Entry to the gallery is free, like the rest of the museum. However, because we expect it to be very busy, visitors will need to book a time slot online for the first two months."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["R", "Now let me take you through the five zones of the gallery."],
+    ["R", "Zone one is about the structure of the Earth. Here you'll find a huge cut-away globe showing the layers inside the planet."],
+    ["R", "Zone two focuses on volcanoes. The most popular exhibit here is a short film shot by a drone flying over an erupting volcano."],
+    ["R", "Zone three is about earthquakes, and it's where you'll find the earthquake room. There's also a working seismometer, which records any movement in the building, including people jumping."],
+    ["R", "Zone four covers the oceans. As well as the ocean floor model, there's a display about deep-sea creatures, some of which produce their own light."],
+    ["R", "And zone five is about living with hazards. It looks at how people prepare for and respond to disasters, and it includes interviews with survivors from around the world."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Where did the idea for the gallery come from?", "opsi": [["A", "a scientific organisation"], ["B", "visitor surveys"], ["C", "a recent disaster"]], "jawab": ["B"], "alasan": "Ide dari survei pengunjung.", "bukti": "The idea came from visitor surveys"},
+      {"n": 12, "teks": "What is provided for visitors with visual impairments?", "opsi": [["A", "audio descriptions"], ["B", "special guides"], ["C", "Braille labels"]], "jawab": ["A"], "alasan": "Deskripsi audio.", "bukti": "and there are audio descriptions for visitors with visual impairments."},
+      {"n": 13, "teks": "Who cannot enter the earthquake room?", "opsi": [["A", "elderly people"], ["B", "children under five"], ["C", "people with heart problems"]], "jawab": ["B"], "alasan": "Anak di bawah lima tahun tidak boleh masuk.", "bukti": "but children under five aren't allowed in, for safety reasons."},
+      {"n": 14, "teks": "What is special about the ocean floor model?", "opsi": [["A", "It is lit from below."], ["B", "It moves."], ["C", "Visitors can walk on it."]], "jawab": ["A"], "alasan": "Diterangi dari bawah.", "bukti": "It's lit from below"},
+      {"n": 15, "teks": "What must visitors do for the first two months?", "opsi": [["A", "pay an entry fee"], ["B", "book a time online"], ["C", "join a guided tour"]], "jawab": ["B"], "alasan": "Gratis, tetapi perlu memesan slot waktu daring.", "bukti": "visitors will need to book a time slot online for the first two months."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Which exhibit can be found in each zone?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Exhibits",
+     "opsi": [["A", "a film taken from the air"], ["B", "a large model with layers"], ["C", "recorded conversations with survivors"], ["D", "animals that glow"], ["E", "an instrument detecting visitors' movements"], ["F", "a collection of fossils"], ["G", "a map of recent earthquakes"]],
+     "soal": [
+      {"n": 16, "teks": "Zone 1: structure of the Earth", "jawab": ["B"], "alasan": "Bola dunia potong besar yang menunjukkan lapisan.", "bukti": "a huge cut-away globe showing the layers inside the planet."},
+      {"n": 17, "teks": "Zone 2: volcanoes", "jawab": ["A"], "alasan": "Film dari drone di atas gunung meletus.", "bukti": "a short film shot by a drone flying over an erupting volcano."},
+      {"n": 18, "teks": "Zone 3: earthquakes", "jawab": ["E"], "alasan": "Seismometer merekam gerakan, termasuk orang melompat.", "bukti": "There's also a working seismometer, which records any movement in the building, including people jumping."},
+      {"n": 19, "teks": "Zone 4: oceans", "jawab": ["D"], "alasan": "Makhluk laut dalam yang menghasilkan cahaya sendiri.", "bukti": "some of which produce their own light."},
+      {"n": 20, "teks": "Zone 5: living with hazards", "jawab": ["C"], "alasan": "Wawancara dengan para penyintas.", "bukti": "it includes interviews with survivors from around the world."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A study of bird intelligence",
+   "konteks": "Two biology students, Hannah and Ben, are discussing an assignment on bird intelligence.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "H": {"nama": "Hannah", "suara": "alba"},
+    "B": {"nama": "Ben", "suara": "vctk:p232"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two biology students, Hannah and Ben, discussing an assignment on bird intelligence. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["H", "So, Ben, we need to choose a group of birds for our assignment. I'd like to focus on the crow family: crows, ravens, jays and magpies."],
+    ["B", "Good choice. They're probably the most studied birds when it comes to intelligence. What surprised me in the reading was that their brains are tiny compared to ours, but they pack in a huge number of neurons."],
+    ["H", "Yes, because the neurons are very densely arranged. So brain size alone isn't a good measure of intelligence."],
+    ["B", "Let's start with tool use. The New Caledonian crow is the famous example. They make hooks out of twigs to pull insects out of holes."],
+    ["H", "And they don't just use tools by instinct. Different populations make different designs, which suggests they learn from each other, a kind of culture."],
+    ["B", "What about the experiment with the water tube?"],
+    ["H", "Oh yes. Crows were given a tube of water with a treat floating out of reach. They dropped stones into the tube to raise the water level. That's similar to an ancient fable, so researchers named it after that."],
+    ["B", "And they chose heavy stones rather than light objects that would float, which shows some understanding of the physical world."],
+    ["H", "I also found research on memory. Jays hide thousands of seeds in autumn and remember where they are months later."],
+    ["B", "And if another bird is watching while they hide food, they come back later and move it. That suggests they can imagine what another bird might do."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["H", "So how should we structure the assignment?"],
+    ["B", "I think we should organise it by type of ability, rather than by species. So, tool use, problem-solving, memory and social intelligence."],
+    ["H", "Agreed. And for each, we could include a critical section, discussing the limitations of the research."],
+    ["B", "Yes, because many studies use only a small number of birds, often ones raised in captivity. Wild birds might behave differently."],
+    ["H", "And we should be careful about comparing birds with humans. Our tutor said the word 'intelligent' can be misleading."],
+    ["B", "Fair point. Shall we also do a small observation ourselves? There are lots of magpies in the park."],
+    ["H", "That would be fun, but we don't have ethical approval, and we only have two weeks. Let's suggest it as further research instead."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "What surprised Ben about crows' brains?", "opsi": [["A", "They are larger than expected."], ["B", "They contain many neurons despite their small size."], ["C", "They grow throughout the bird's life."]], "jawab": ["B"], "alasan": "Otak kecil, tetapi berisi sangat banyak neuron.", "bukti": "their brains are tiny compared to ours, but they pack in a huge number of neurons."},
+      {"n": 22, "teks": "Why does Hannah believe crows' tool-making is learned?", "opsi": [["A", "Young crows cannot make tools."], ["B", "Different groups make different designs."], ["C", "Crows copy humans."]], "jawab": ["B"], "alasan": "Populasi berbeda membuat desain berbeda, menyiratkan budaya.", "bukti": "Different populations make different designs, which suggests they learn from each other"},
+      {"n": 23, "teks": "In the water tube experiment, the crows", "opsi": [["A", "broke the tube."], ["B", "raised the water level with stones."], ["C", "used a hook."]], "jawab": ["B"], "alasan": "Memasukkan batu untuk menaikkan permukaan air.", "bukti": "They dropped stones into the tube to raise the water level."},
+      {"n": 24, "teks": "What does the choice of heavy stones show?", "opsi": [["A", "some understanding of physics"], ["B", "good eyesight"], ["C", "strength"]], "jawab": ["A"], "alasan": "Menunjukkan pemahaman dunia fisik.", "bukti": "which shows some understanding of the physical world."},
+      {"n": 25, "teks": "Why do jays move hidden food?", "opsi": [["A", "Another bird saw them hide it."], ["B", "The weather changes."], ["C", "They forget where it is."]], "jawab": ["A"], "alasan": "Jika burung lain melihat, mereka kembali dan memindahkannya.", "bukti": "if another bird is watching while they hide food, they come back later and move it."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Assignment plan",
+     "konten": "- Organise by type of {26}, not by species\n- Include a critical section on the {27} of the research\n- Many studies use birds raised in {28}\n- The word 'intelligent' can be {29}\n- Suggest an observation of magpies as further {30}",
+     "soal": [
+      {"n": 26, "jawab": ["ability"], "alasan": "Disusun berdasarkan jenis kemampuan.", "bukti": "I think we should organise it by type of ability, rather than by species."},
+      {"n": 27, "jawab": ["limitations"], "alasan": "Membahas keterbatasan penelitian.", "bukti": "discussing the limitations of the research."},
+      {"n": 28, "jawab": ["captivity"], "alasan": "Sering burung yang dibesarkan di penangkaran.", "bukti": "often ones raised in captivity."},
+      {"n": 29, "jawab": ["misleading"], "alasan": "Kata 'intelligent' bisa menyesatkan.", "bukti": "the word 'intelligent' can be misleading."},
+      {"n": 30, "jawab": ["research"], "alasan": "Diusulkan sebagai penelitian lanjutan.", "bukti": "Let's suggest it as further research instead."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Atmospheric rivers",
+   "konteks": "A lecture about atmospheric rivers and their effects.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p374"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about atmospheric rivers and their effects. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good afternoon. Today we're looking at a weather phenomenon that has received a lot of attention in recent years: atmospheric rivers. These are long, narrow bands of water vapour in the lower atmosphere, which carry enormous amounts of moisture from the tropics towards higher latitudes."],
+    ["P", "To give you an idea of the scale, a typical atmospheric river is around two thousand kilometres long but only a few hundred kilometres wide. A strong one can carry more than twice as much water as the Amazon, the world's largest river, although of course in the form of vapour rather than liquid."],
+    ["P", "The term was introduced only in the nineteen nineties, by researchers studying satellite data. One well-known example is the so-called Pineapple Express, which brings moisture from the area around Hawaii to the west coast of North America."],
+    ["P", "When an atmospheric river reaches land, especially mountains, the air is forced upwards, cools and releases its moisture as rain or snow. This can be extremely beneficial. In California, atmospheric rivers provide up to half of the state's annual rainfall, and the snow they bring to the mountains acts as a natural reservoir, melting slowly in spring and summer."],
+    ["P", "But they can also be destructive. Strong atmospheric rivers, particularly when several arrive in quick succession, can cause severe flooding and landslides. The damage often depends less on the total amount of rain than on how long the river stays over one place. Researchers have therefore developed a scale, from one to five, similar to the scale for hurricanes, which combines the amount of water vapour with the duration."],
+    ["P", "Atmospheric rivers also affect other parts of the world, including western Europe. Some of the most serious floods in Britain in recent decades were linked to them. And even Antarctica is affected: atmospheric rivers can bring warm air and heavy snowfall, but they have also been linked to melting of ice shelves."],
+    ["P", "How will climate change affect them? Because warmer air can hold more water vapour, about seven per cent more for every degree Celsius of warming, scientists expect atmospheric rivers to become wetter and more intense. Improving forecasts is therefore a priority. One approach involves aircraft that fly into atmospheric rivers over the ocean and drop instruments to measure conditions, data that has helped improve forecasts and allowed reservoir managers to release water safely before storms arrive."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Atmospheric rivers",
+     "konten": "# Description\n- Narrow bands of water {31} carrying moisture from the tropics\n- A strong one carries over twice as much water as the {32}\n- The term was first used by researchers studying {33} data\n# Effects\n- When air rises over mountains, moisture falls as rain or snow\n- In California, they provide up to {34} of annual rainfall\n- Mountain snow acts as a natural {35}\n- Damage depends mainly on how long the river {36} over one place\n- A scale from one to five combines water vapour and {37}\n- In Antarctica, linked to melting of ice {38}\n# Future\n- Warmer air holds about {39}% more water vapour per degree\n- Aircraft drop {40} into atmospheric rivers to improve forecasts",
+     "soal": [
+      {"n": 31, "jawab": ["vapour", "vapor"], "alasan": "Pita uap air.", "bukti": "long, narrow bands of water vapour in the lower atmosphere"},
+      {"n": 32, "jawab": ["Amazon"], "alasan": "Lebih dari dua kali air Sungai Amazon.", "bukti": "can carry more than twice as much water as the Amazon"},
+      {"n": 33, "jawab": ["satellite"], "alasan": "Peneliti yang mempelajari data satelit.", "bukti": "by researchers studying satellite data."},
+      {"n": 34, "jawab": ["half"], "alasan": "Hingga separuh curah hujan tahunan.", "bukti": "provide up to half of the state's annual rainfall"},
+      {"n": 35, "jawab": ["reservoir"], "alasan": "Salju sebagai waduk alami.", "bukti": "acts as a natural reservoir"},
+      {"n": 36, "jawab": ["stays"], "alasan": "Kerusakan tergantung berapa lama sungai berada di satu tempat.", "bukti": "than on how long the river stays over one place."},
+      {"n": 37, "jawab": ["duration"], "alasan": "Skala menggabungkan uap air dengan durasi.", "bukti": "which combines the amount of water vapour with the duration."},
+      {"n": 38, "jawab": ["shelves"], "alasan": "Terkait mencairnya lapisan es (ice shelves).", "bukti": "linked to melting of ice shelves."},
+      {"n": 39, "jawab": ["7", "seven"], "alasan": "Sekitar 7% lebih banyak per derajat.", "bukti": "about seven per cent more for every degree Celsius of warming"},
+      {"n": 40, "jawab": ["instruments"], "alasan": "Pesawat menjatuhkan instrumen pengukur.", "bukti": "and drop instruments to measure conditions"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The story of rubber",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Long before Europeans arrived in the Americas, the peoples of Central and South America were using rubber. The Olmecs, whose name means 'rubber people' in the Aztec language, were making rubber balls more than three thousand years ago for a ritual ball game. They obtained the rubber from latex, a milky liquid produced by certain trees, and mixed it with the juice of a vine, which made it stronger and more elastic. Rubber was also used to make waterproof containers and sandals.</p><p>Europeans were fascinated by the material, but for a long time they found little practical use for it. Its English name came from one of its first applications: in 1770, the chemist Joseph Priestley observed that it could rub out pencil marks. In the early nineteenth century, the Scottish chemist Charles Macintosh used rubber to make waterproof cloth, and raincoats are still sometimes called macintoshes. But natural rubber had serious drawbacks. It became sticky and smelly in hot weather, and hard and brittle in cold weather.</p><p>The solution was found by an American inventor, Charles Goodyear, after years of experiments that left him deeply in debt. In 1839, he discovered, reportedly by accident when a mixture of rubber and sulphur touched a hot stove, that heating rubber with sulphur made it stable, strong and elastic across a wide range of temperatures. The process became known as vulcanisation, after Vulcan, the Roman god of fire. Despite the importance of his discovery, Goodyear struggled to protect his patents and died in poverty. The famous tyre company that bears his name was founded decades after his death and had no connection with his family.</p><p>Vulcanised rubber quickly found many uses, but demand truly exploded with the invention of the pneumatic tyre, first for bicycles and then for cars. At the time, almost all rubber came from wild trees in the Amazon, and the trade made some people enormously wealthy; the city of Manaus, deep in the rainforest, built a grand opera house. However, the rubber boom also involved terrible exploitation. In the Amazon and, even more brutally, in the Congo, under the rule of King Leopold II of Belgium, local people were forced to collect rubber, and millions died from violence, hunger and disease.</p><p>The Amazon's dominance did not last. In 1876, an Englishman, Henry Wickham, collected around seventy thousand rubber tree seeds in Brazil and shipped them to London, where they were grown at Kew Gardens. Seedlings were then sent to British colonies in Asia, and plantations were established in Malaya, Ceylon and other regions. Plantation rubber was cheaper and more reliable than wild rubber, and by the 1910s Asia had overtaken South America as the main producer. Southeast Asia, including Indonesia, remains the centre of natural rubber production today.</p><p>During the Second World War, when Japan occupied the main rubber-producing regions, the United States rapidly developed synthetic rubber made from oil. Today, synthetic rubber accounts for more than half of global production, but natural rubber remains essential for many products, including aircraft tyres, because of its superior strength and resistance to heat.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "The Olmecs improved latex by adding another plant substance.", "jawab": ["TRUE"], "alasan": "Dicampur jus tanaman merambat agar lebih kuat.", "bukti": "and mixed it with the juice of a vine, which made it stronger and more elastic."},
+      {"n": 2, "teks": "The English word 'rubber' comes from its use in removing pencil marks.", "jawab": ["TRUE"], "alasan": "Priestley mengamati bisa menghapus tanda pensil.", "bukti": "it could rub out pencil marks."},
+      {"n": 3, "teks": "Natural rubber performed well in all temperatures.", "jawab": ["FALSE"], "alasan": "Lengket saat panas, rapuh saat dingin.", "bukti": "It became sticky and smelly in hot weather, and hard and brittle in cold weather."},
+      {"n": 4, "teks": "Goodyear became wealthy from his discovery.", "jawab": ["FALSE"], "alasan": "Ia meninggal dalam kemiskinan.", "bukti": "and died in poverty."},
+      {"n": 5, "teks": "Goodyear's family founded the tyre company that bears his name.", "jawab": ["FALSE"], "alasan": "Perusahaan tidak punya hubungan dengan keluarganya.", "bukti": "and had no connection with his family."},
+      {"n": 6, "teks": "The Manaus opera house is still used for performances today.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut pembangunannya."},
+      {"n": 7, "teks": "Natural rubber is still preferred for some products.", "jawab": ["TRUE"], "alasan": "Tetap penting untuk ban pesawat.", "bukti": "natural rubber remains essential for many products, including aircraft tyres"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Rubber",
+     "konten": "- Raw material: {8}, a milky liquid from trees\n- Macintosh made waterproof {9}\n- Goodyear heated rubber with {10}\n- Demand grew with the invention of the pneumatic {11}\n- Wickham's seeds were grown at {12} Gardens\n- Synthetic rubber is made from {13}",
+     "soal": [
+      {"n": 8, "jawab": ["latex"], "alasan": "Lateks, cairan seperti susu.", "bukti": "They obtained the rubber from latex, a milky liquid produced by certain trees"},
+      {"n": 9, "jawab": ["cloth"], "alasan": "Kain tahan air.", "bukti": "used rubber to make waterproof cloth"},
+      {"n": 10, "jawab": ["sulphur", "sulfur"], "alasan": "Dipanaskan dengan belerang.", "bukti": "heating rubber with sulphur made it stable"},
+      {"n": 11, "jawab": ["tyre", "tire"], "alasan": "Ban pneumatik.", "bukti": "with the invention of the pneumatic tyre"},
+      {"n": 12, "jawab": ["Kew"], "alasan": "Ditanam di Kew Gardens.", "bukti": "where they were grown at Kew Gardens."},
+      {"n": 13, "jawab": ["oil"], "alasan": "Karet sintetis dari minyak.", "bukti": "synthetic rubber made from oil."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "How cities grow",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> In 1800, only about three per cent of the world's population lived in cities. Today the figure is more than half, and by 2050 it is expected to reach around two thirds. This shift is one of the most significant changes in human history. Yet scientists have only recently begun to study cities in the way they study other complex systems, searching for general laws that describe how they grow and function, regardless of their location or culture.</p><p><b>B</b> One of the most striking findings comes from researchers at the Santa Fe Institute in the United States, led by the physicist Geoffrey West. Analysing data from hundreds of cities, they found that many characteristics of cities change with population size in highly predictable ways. When a city doubles in size, it needs only about 85 per cent more roads, petrol stations and electrical cables, rather than twice as many. In other words, larger cities are more efficient in their use of infrastructure, a pattern known as economies of scale.</p><p><b>C</b> Even more remarkably, social and economic measures increase faster than population. When a city doubles in size, wages, the number of patents and the number of creative jobs increase by about 115 per cent. The researchers attribute this to the greater number of interactions between people in larger cities: more meetings, more exchanges of ideas and more opportunities for collaboration. Unfortunately, the same pattern applies to negative aspects of urban life. Crime and the spread of certain infectious diseases also increase faster than population.</p><p><b>D</b> These patterns help to explain why cities continue to attract people despite their problems. For individuals, moving to a larger city typically offers higher wages and more opportunities, even after accounting for higher living costs. But they also suggest that the pace of life speeds up as cities grow. Studies have even found that people walk faster in larger cities, a small but telling sign of this acceleration.</p><p><b>E</b> Not all researchers accept these findings without reservation. Critics point out that the results depend heavily on how a city is defined. A city's official boundaries may include only its centre, or they may include large surrounding areas, and different definitions can produce different results. Others argue that general laws may hide important differences between cities. A city with good public transport and affordable housing may perform very differently from one of the same size that lacks them. Policy choices, in other words, still matter.</p><p><b>F</b> The fastest urban growth today is in Africa and Asia, where many cities are expanding at extraordinary speed, often through informal settlements built without planning. Lagos, in Nigeria, for example, is thought to have grown from around three hundred thousand people in 1950 to over fifteen million today. Managing this growth so that cities provide the benefits of scale without overwhelming problems of congestion, pollution and inequality is likely to be one of the defining challenges of this century.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "Benefits and drawbacks that grow faster than population"], ["ii", "Questions about definitions and differences"], ["iii", "A new scientific approach to an old trend"], ["iv", "Why people keep moving to cities"], ["v", "Doing more with less as cities expand"], ["vi", "Planning the perfect city"], ["vii", "Rapid growth in the developing world"], ["viii", "The decline of rural life"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["iii"], "alasan": "A: urbanisasi dan ilmuwan baru mulai mempelajari kota sebagai sistem kompleks.", "bukti": "scientists have only recently begun to study cities in the way they study other complex systems"},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["v"], "alasan": "B: kota dua kali lebih besar butuh hanya 85% infrastruktur tambahan.", "bukti": "larger cities are more efficient in their use of infrastructure"},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["i"], "alasan": "C: upah dan paten naik lebih cepat, begitu juga kejahatan dan penyakit.", "bukti": "social and economic measures increase faster than population."},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["iv"], "alasan": "D: mengapa kota terus menarik orang.", "bukti": "These patterns help to explain why cities continue to attract people despite their problems."},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["ii"], "alasan": "E: hasil tergantung definisi kota; kebijakan tetap penting.", "bukti": "the results depend heavily on how a city is defined."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["vii"], "alasan": "F: pertumbuhan tercepat di Afrika dan Asia.", "bukti": "The fastest urban growth today is in Africa and Asia"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 20, "teks": "In 1800, about {20} per cent of people lived in cities.", "jawab": ["3", "three"], "alasan": "Sekitar tiga persen.", "bukti": "only about three per cent of the world's population lived in cities."},
+      {"n": 21, "teks": "When a city doubles, wages and patents rise by about {21} per cent.", "jawab": ["115"], "alasan": "Sekitar 115 persen.", "bukti": "increase by about 115 per cent."},
+      {"n": 22, "teks": "The researchers explain this by the greater number of {22} between people.", "jawab": ["interactions"], "alasan": "Lebih banyak interaksi antarorang.", "bukti": "to the greater number of interactions between people in larger cities"},
+      {"n": 23, "teks": "People in larger cities have been found to {23} faster.", "jawab": ["walk"], "alasan": "Orang berjalan lebih cepat.", "bukti": "people walk faster in larger cities"},
+      {"n": 24, "teks": "Many fast-growing cities expand through informal {24}.", "jawab": ["settlements"], "alasan": "Permukiman informal tanpa perencanaan.", "bukti": "often through informal settlements built without planning."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO negative aspects that increase faster than population are mentioned?",
+     "opsi": [["A", "crime"], ["B", "unemployment"], ["C", "some infectious diseases"], ["D", "noise"], ["E", "homelessness"]],
+     "soal": [
+      {"n": 25, "jawab": ["A"], "alasan": "Kejahatan.", "bukti": "Crime and the spread of certain infectious diseases also increase faster than population."},
+      {"n": 26, "jawab": ["C"], "alasan": "Penyebaran penyakit menular tertentu.", "bukti": "Crime and the spread of certain infectious diseases also increase faster than population."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Do we still need zoos?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Few institutions provoke such divided opinions as zoos. For their supporters, they are centres of conservation, education and research, playing a vital role in protecting species from extinction. For their critics, they are prisons, in which intelligent and sensitive animals are kept in conditions that can never meet their needs, largely for the entertainment of humans. Both views contain some truth, and the debate has forced many zoos to change dramatically over the past few decades.</p><p>Modern zoos bear little resemblance to the menageries of the nineteenth century, in which animals were displayed in small, bare cages. Many now keep animals in large enclosures designed to resemble their natural habitats, and they provide what is known as enrichment, such as puzzles that make animals work for their food, to encourage natural behaviour. Accredited zoos also participate in coordinated breeding programmes, which manage populations of endangered species across many institutions to maintain genetic diversity.</p><p>The strongest argument for zoos is conservation. Several species, including the Arabian oryx, the California condor and Przewalski's horse, would almost certainly be extinct without captive breeding programmes, and have since been reintroduced into the wild. Zoos also fund conservation projects in the wild, and many employ scientists whose research contributes to the protection of species.</p><p>Critics respond that such successes are exceptions. The majority of animals in zoos are not endangered, and only a small proportion of endangered species are part of reintroduction programmes. Many species, they argue, are kept mainly because they attract visitors. Moreover, some animals appear to suffer badly in captivity. Elephants, which in the wild may walk many kilometres a day and live in large family groups, often show signs of stress in zoos, such as repetitive swaying, and studies have found that they tend to have shorter lives in captivity than in protected wild populations. Similar concerns apply to large carnivores, such as polar bears, which have enormous ranges in the wild.</p><p>The educational value of zoos is also disputed. Zoos argue that seeing animals in person inspires people to care about wildlife, particularly children who might otherwise never encounter them. Some studies support this, though others have found that many visitors spend only a short time at each enclosure and leave with little new knowledge. In an age of high-quality wildlife documentaries, critics question whether live animals are necessary for education at all.</p><p>In my view, the question is not whether zoos should exist, but which animals they should keep and why. Zoos should focus their resources on species for which captivity offers genuine conservation benefits and in which animals can live well, and they should gradually stop keeping species, such as elephants and polar bears, whose needs cannot be met. Zoos that are unwilling to make these changes deserve the criticism they receive. But for many species facing extinction, a well-run zoo may be, for now, the safest place on Earth.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "What is enrichment?", "opsi": [["A", "feeding animals more food"], ["B", "activities that encourage natural behaviour"], ["C", "breeding animals in captivity"], ["D", "making enclosures larger"]], "jawab": ["B"], "alasan": "Misalnya teka-teki untuk mendapat makanan, mendorong perilaku alami.", "bukti": "to encourage natural behaviour."},
+      {"n": 28, "teks": "What is the purpose of coordinated breeding programmes?", "opsi": [["A", "to increase visitor numbers"], ["B", "to maintain genetic diversity"], ["C", "to sell animals to other zoos"], ["D", "to study animal behaviour"]], "jawab": ["B"], "alasan": "Menjaga keragaman genetik.", "bukti": "to maintain genetic diversity."},
+      {"n": 29, "teks": "According to critics, why are many species kept in zoos?", "opsi": [["A", "They are endangered."], ["B", "They attract visitors."], ["C", "They are easy to look after."], ["D", "They are needed for research."]], "jawab": ["B"], "alasan": "Banyak spesies dipelihara terutama karena menarik pengunjung.", "bukti": "Many species, they argue, are kept mainly because they attract visitors."},
+      {"n": 30, "teks": "What sign of stress in elephants is mentioned?", "opsi": [["A", "refusing food"], ["B", "repetitive swaying"], ["C", "aggression towards visitors"], ["D", "sleeping too much"]], "jawab": ["B"], "alasan": "Bergoyang berulang-ulang.", "bukti": "such as repetitive swaying"}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Both supporters and critics of zoos make some valid points.", "jawab": ["YES"], "alasan": "Kedua pandangan mengandung kebenaran.", "bukti": "Both views contain some truth"},
+      {"n": 32, "teks": "Modern zoos are very similar to those of the nineteenth century.", "jawab": ["NO"], "alasan": "Kebun binatang modern hampir tidak mirip.", "bukti": "Modern zoos bear little resemblance to the menageries of the nineteenth century"},
+      {"n": 33, "teks": "Some species survive today because of captive breeding.", "jawab": ["YES"], "alasan": "Oryx Arab, condor California, kuda Przewalski.", "bukti": "would almost certainly be extinct without captive breeding programmes"},
+      {"n": 34, "teks": "Visiting a zoo is more educational than watching wildlife documentaries.", "jawab": ["NOT GIVEN"], "alasan": "Penulis hanya melaporkan perdebatan, tanpa menilai sendiri."},
+      {"n": 35, "teks": "Zoos should stop keeping elephants over time.", "jawab": ["YES"], "alasan": "Bertahap berhenti memelihara gajah dan beruang kutub.", "bukti": "and they should gradually stop keeping species, such as elephants and polar bears"},
+      {"n": 36, "teks": "All zoos should be closed.", "jawab": ["NO"], "alasan": "Pertanyaannya bukan apakah kebun binatang harus ada.", "bukti": "the question is not whether zoos should exist, but which animals they should keep and why."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Elephants and education",
+     "konten": "In the wild, elephants live in large family {37}. In captivity they tend to have shorter {38}. Some studies suggest visitors spend only a short time at each {39}. The writer believes a well-run zoo may be the {40} place for many endangered species.",
+     "soal": [
+      {"n": 37, "jawab": ["groups"], "alasan": "Kelompok keluarga besar.", "bukti": "live in large family groups"},
+      {"n": 38, "jawab": ["lives"], "alasan": "Hidup lebih pendek di penangkaran.", "bukti": "they tend to have shorter lives in captivity"},
+      {"n": 39, "jawab": ["enclosure"], "alasan": "Hanya sebentar di setiap kandang.", "bukti": "many visitors spend only a short time at each enclosure"},
+      {"n": 40, "jawab": ["safest"], "alasan": "Tempat paling aman di Bumi.", "bukti": "a well-run zoo may be, for now, the safest place on Earth."}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The bar chart below shows the average amount of time people of different age groups spent on four leisure activities per day in one country in 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart illustrates how many minutes per day people in five age groups spent on four leisure activities in one country in 2024.\n\nOverall, watching television was the most time-consuming activity for older people, while younger people spent the most time on social media. Reading and exercise occupied less time across all age groups, although reading increased steadily with age.\n\nThe youngest group, aged 16 to 24, spent around 150 minutes a day on social media, far more than any other group, and only 60 minutes watching TV. Time spent on social media declined sharply with age, falling to 90 minutes for 25- to 39-year-olds and just 15 minutes for those over 65.\n\nTelevision showed the opposite pattern, rising from 60 minutes among the youngest to 210 minutes among those aged 65 and over, the highest figure in the chart. Reading also increased with age, from 15 minutes to 55 minutes. Exercise remained relatively stable at between 25 and 35 minutes for all groups, peaking among those aged 25 to 39.",
+   "data": {
+    "grafik": {"jenis": "batang", "judul": "Daily time on leisure activities by age group (minutes)", "x": ["16–24", "25–39", "40–54", "55–64", "65+"], "satuan": "minutes per day", "seri": [{"nama": "Social media", "y": [150, 90, 55, 30, 15]}, {"nama": "TV", "y": [60, 95, 130, 170, 210]}, {"nama": "Reading", "y": [15, 20, 30, 40, 55]}, {"nama": "Exercise", "y": [30, 35, 30, 25, 25]}]},
+    "poin": [
+     "Pendahuluan: parafrase (how many minutes per day, five age groups).",
+     "Overview: pola berlawanan media sosial vs TV menurut usia.",
+     "Kelompokkan berdasarkan pola (turun dengan usia vs naik dengan usia), bukan satu per satu.",
+     "Sebut nilai tertinggi (210 menit) dan aktivitas yang stabil.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["the most time-consuming", "occupied less time", "increased steadily with age", "far more than any other group", "declined sharply with age", "showed the opposite pattern", "the highest figure in the chart", "remained relatively stable", "peaking among"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "In some countries, an increasing number of people are choosing to have pets rather than children.\n\nWhy is this happening? Is this a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "In a number of wealthy countries, birth rates have fallen while pet ownership has risen, and some couples now describe their dogs or cats as their children. This essay will discuss the reasons for this trend and argue that, while it reflects understandable choices by individuals, it raises concerns for society as a whole.\n\nThe main reason is the rising cost of raising children. In many cities, housing, childcare and education have become so expensive that young couples feel unable to afford a family, at least until later in life. Pets offer companionship at a fraction of the cost and with far less long-term commitment. A second reason is changing lifestyles. Many young adults prioritise careers, travel and personal freedom, and they marry and settle down later than previous generations. For them, a pet provides emotional connection without requiring major changes to their way of life. Finally, social expectations have shifted, so that choosing not to have children is more widely accepted than in the past.\n\nFor individuals, this trend is not necessarily negative. People have the right to decide whether to have children, and pets clearly bring real benefits, including companionship, reduced loneliness and, for dog owners, more exercise. It is also better for people who are not ready to be parents to wait rather than raise children in difficult circumstances.\n\nAt the level of society, however, the trend is more worrying, particularly when it reflects people who would like children but feel they cannot afford them. Falling birth rates lead to ageing populations, with fewer workers to support growing numbers of retirees and to fund pensions and healthcare. Countries such as Japan and South Korea are already facing serious labour shortages as a result.\n\nIn conclusion, the preference for pets over children is driven mainly by economic pressures and changing lifestyles. While it is a legitimate personal choice, it can be negative for society when it is driven by unaffordability, and governments should therefore make it easier for those who want children to have them, through affordable housing and childcare.",
+   "data": {
+    "poin": [
+      "Esai dua pertanyaan: jawab 'why' dan 'positive/negative' secara terpisah.",
+      "Paragraf sebab: biaya, gaya hidup, perubahan norma sosial.",
+      "Bedakan tingkat individu (tidak negatif) dan masyarakat (mengkhawatirkan).",
+      "Contoh negara nyata (Jepang, Korea Selatan).",
+      "Minimal 250 kata."
+    ],
+    "kosakata": ["birth rates have fallen", "at a fraction of the cost", "long-term commitment", "prioritise careers", "settle down", "more widely accepted", "at the level of society", "ageing populations", "labour shortages", "a legitimate personal choice"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Bicycles and museums",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about bicycles. Did you ride a bicycle when you were a child?", "model": "Yes, all the time. I learned when I was about seven, and I used to ride to school and around the neighbourhood with my friends."},
+     {"q": "Do many people cycle in your city?", "model": "Not many, to be honest. It's quite hilly, very hot and the traffic is heavy, so most people prefer motorbikes. But on Sunday mornings you see some cycling groups."},
+     {"q": "Should governments encourage cycling?", "model": "I think so, because it's healthy and doesn't pollute. But people won't cycle unless it feels safe, so separate cycle lanes would be essential."},
+     {"q": "Now let's talk about museums. Do you like visiting museums?", "model": "I do, especially science and natural history museums. I like exhibits that explain how things work."},
+     {"q": "When did you last visit a museum?", "model": "A few months ago, when I was in Jakarta for work. I visited the national museum and spent a couple of hours looking at the archaeological collection."},
+     {"q": "Do you think museums should be free?", "model": "Ideally, yes, at least for students and children. Free entry means people from all backgrounds can learn about their history and culture."}
+    ],
+    "kosakata": ["all the time", "to be honest", "hilly", "cycling groups", "doesn't pollute", "separate cycle lanes", "exhibits", "a couple of hours", "from all backgrounds"],
+    "tips": ["'Unless' menunjukkan kondisi dengan elegan.", "Gunakan 'Ideally, yes' untuk persetujuan dengan syarat."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "An interesting animal",
+   "teks": "I'd like to talk about the cassowary, a large bird that lives in the rainforests of Papua, where I live, and in northern Australia.\n\nI first saw one in real life when I was a child, at a small wildlife park, but I've also seen one in the wild once, briefly, while on a field trip in the forest. It was standing at the edge of a track and then disappeared into the trees within seconds.\n\nThe cassowary is quite an extraordinary animal. It can't fly, but it's huge, up to about one point eight metres tall, with glossy black feathers, a bright blue neck and a hard crest on its head, a bit like a helmet. It has very powerful legs and can run fast and jump surprisingly high. Each foot has a long, sharp claw, and it's sometimes described as one of the most dangerous birds in the world, although attacks on people are actually rare and usually happen when people feed them.\n\nWhat I find most interesting is its role in the forest. Cassowaries eat fallen fruit and spread the seeds of many plants through their droppings, so they're sometimes called the gardeners of the rainforest. Some seeds even seem to grow better after passing through a cassowary.\n\nIt's also important in Papuan culture; it appears in traditional stories, and its feathers and bones were traditionally used in decorations and tools. Unfortunately, cassowaries are threatened by habitat loss and hunting, so I think it's important that people learn more about them.",
+   "data": {
+    "kartu": {"topik": "Describe an animal that you find interesting.", "poin": ["what the animal is", "where you have seen it", "what it looks like"], "penutup": "and explain why you find it interesting."},
+    "kosakata": ["in real life", "within seconds", "extraordinary", "glossy", "a hard crest", "surprisingly high", "gardeners of the rainforest", "habitat loss"],
+    "tips": ["Hewan lokal yang khas (kasuari) membuat jawaban orisinal.", "Koreksi kesalahpahaman umum (attacks are actually rare) menunjukkan kedalaman.", "Peran ekologis + budaya = alasan yang kaya."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Animals and people",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do people keep pets?", "model": "Mainly for companionship. Pets give unconditional affection, and for people who live alone, they can make a big difference to their mental health. Dogs also encourage their owners to go outside and exercise."},
+     {"q": "Is it right to keep wild animals in zoos?", "model": "It depends on the animal and the zoo. For endangered species that can live well in captivity, a good zoo can protect them and support conservation. But for animals like elephants, which need huge spaces and complex social lives, I think it's very hard to justify."},
+     {"q": "How can people help protect endangered animals?", "model": "Individuals can support conservation organisations, avoid buying products made from wildlife, and choose responsible tourism. But the biggest factor is habitat protection, which requires government action, so voting and public pressure matter too."},
+     {"q": "Will people's relationship with animals change in the future?", "model": "I think it's already changing. People are becoming more concerned about animal welfare, for example in farming, and plant-based diets are growing. At the same time, as cities expand, many people have less contact with wild animals, which might make them care less, unless education fills that gap."}
+    ],
+    "kosakata": ["unconditional affection", "make a big difference", "it depends on", "very hard to justify", "responsible tourism", "habitat protection", "public pressure", "animal welfare", "fills that gap"],
+    "tips": ["'It depends on...' harus segera diikuti contoh untuk kedua sisi.", "Akhiri prediksi dengan syarat (unless...) untuk nuansa."]
+   }
+  }
+ ]
+}

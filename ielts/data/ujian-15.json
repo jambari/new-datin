@@ -1,0 +1,434 @@
+{
+ "nomor": 15,
+ "judul": "Moai, Waves and Concrete",
+ "tema": "Renting a holiday cottage · new library services · an experiment on eyewitness memory · the story of concrete · Rapa Nui · tsunami warning in the Indian Ocean · competitive sport in schools",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Renting a holiday cottage",
+   "konteks": "A woman is phoning a holiday company to ask about renting a cottage.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Holiday company agent", "suara": "vctk:p251"},
+    "C": {"nama": "Mrs Garrow", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Practice Test 15. Listening. Part 1. You will hear a woman phoning a holiday company to ask about renting a cottage. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Coastal Cottages. How can I help?"],
+    ["C", "Hello. I'm interested in one of the cottages on your website, Seagull Cottage, in the village of Porthallow."],
+    ["A", "Ah, yes. That's one of our most popular properties. When were you thinking of going?"],
+    ["C", "The first week of September, from Saturday to Saturday."],
+    ["A", "Let me check. Yes, it's available. Can I tell you a bit about it?"],
+    ["C", "Please."],
+    ["A", "It has three bedrooms, two doubles and a single, so it sleeps five. There's a large kitchen and a sitting room with a wood-burning stove."],
+    ["C", "Is there a garden?"],
+    ["A", "There's a small patio at the back, with a table and chairs, but not a garden as such. The beach is only two hundred metres away, though."],
+    ["C", "That sounds lovely. And what's the price for that week?"],
+    ["A", "In September, it's six hundred and twenty pounds a week. That includes heating, electricity and bed linen. Towels aren't included, so you'd need to bring your own."],
+    ["C", "OK. Can we bring our dog?"],
+    ["A", "Yes, Seagull Cottage accepts one dog. There's an extra charge of twenty-five pounds for the week."],
+    ["C", "That's fine. Is there parking?"],
+    ["A", "There's space for one car outside the cottage. The village streets are very narrow, so a second car would have to go in the public car park at the top of the hill."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["A", "Would you like me to reserve it for you?"],
+    ["C", "Yes, please. My name's Linda Garrow. G. A. R. R. O. W."],
+    ["A", "Thank you. Is there anything you'd like to know about the area?"],
+    ["C", "Is there a shop in the village?"],
+    ["A", "There's a small general store, which also has a post office. For a big supermarket, you'd need to drive to Helston, about twenty minutes away."],
+    ["C", "And are there any good walks?"],
+    ["A", "Excellent ones. The coastal path goes right past the cottage. If you walk west for about an hour, you'll reach a lighthouse, which has a café that's open in September."],
+    ["C", "Lovely. What time can we arrive?"],
+    ["A", "Check-in is from four o'clock, and you need to leave by ten on the last morning. The key will be in a key safe by the front door. We'll send you the code by email a week before you arrive."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Seagull Cottage",
+     "konten": "- Sleeps: {1} people\n- Sitting room has a wood-burning {2}\n- Outside space: a small {3}\n- Price per week: £{4}\n- Not included: {5}\n- Dog: extra £{6}",
+     "soal": [
+      {"n": 1, "jawab": ["5", "five"], "alasan": "Dua kamar ganda dan satu kamar tunggal: lima orang.", "bukti": "so it sleeps five."},
+      {"n": 2, "jawab": ["stove"], "alasan": "Ruang duduk dengan tungku kayu.", "bukti": "a sitting room with a wood-burning stove."},
+      {"n": 3, "jawab": ["patio"], "alasan": "Ada teras kecil di belakang, bukan taman.", "bukti": "There's a small patio at the back"},
+      {"n": 4, "jawab": ["620"], "alasan": "Bulan September £620 per minggu.", "bukti": "it's six hundred and twenty pounds a week."},
+      {"n": 5, "jawab": ["towels"], "alasan": "Handuk tidak termasuk.", "bukti": "Towels aren't included"},
+      {"n": 6, "jawab": ["25", "twenty-five"], "alasan": "Biaya tambahan anjing £25 per minggu.", "bukti": "There's an extra charge of twenty-five pounds for the week."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Booking details",
+     "konten": "Name: Linda {7}\nVillage shop also contains a {8}\nWalk west to a {9} with a café\nCheck-in time: from {10} p.m.",
+     "soal": [
+      {"n": 7, "jawab": ["Garrow"], "alasan": "Nama belakang dieja G-A-R-R-O-W.", "bukti": "My name's Linda Garrow. G. A. R. R. O. W."},
+      {"n": 8, "jawab": ["post office"], "alasan": "Toko kelontong desa juga punya kantor pos.", "bukti": "There's a small general store, which also has a post office."},
+      {"n": 9, "jawab": ["lighthouse"], "alasan": "Jalan ke barat sejam sampai mercusuar yang punya kafe.", "bukti": "you'll reach a lighthouse, which has a café that's open in September."},
+      {"n": 10, "jawab": ["4", "four", "4.00"], "alasan": "Check-in mulai pukul empat; check-out pukul sepuluh (pengecoh).", "bukti": "Check-in is from four o'clock"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "New library services",
+   "konteks": "A librarian is talking on local radio about changes at the town library.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Librarian", "suara": "alba"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a librarian talking on local radio about changes at the town library. First, you have some time to look at questions 11 to 16."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 16."],
+    ["R", "Hello. I'm delighted to be here to talk about the newly refurbished Central Library, which reopens next Monday after six months of building work."],
+    ["R", "The most obvious change is the layout. The children's library used to be in the basement, which was dark and difficult to reach with pushchairs. It's now on the ground floor, next to the entrance, with large windows looking onto the park."],
+    ["R", "We've also extended our opening hours. On weekdays, we'll now be open until eight in the evening, instead of six, which we hope will help people who work. Saturday hours stay the same, but we're opening on Sunday afternoons for the first time."],
+    ["R", "A new feature is the self-service machines. You can borrow and return books yourself, without queuing at the desk. Staff will still be there to help, of course, and they'll have more time for things like helping people with computers."],
+    ["R", "Library membership is still free, but there are some changes to charges. We've abolished fines for returning books late. We found that fines discouraged many people, especially children, from using the library at all. However, if you lose or damage a book, you'll still need to pay for it."],
+    ["R", "And finally, the café. This was the most requested feature in our survey. It'll be run by a local charity that trains young people for jobs in catering."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 17 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 17 to 20."],
+    ["R", "Let me tell you about some of the regular events we'll be running."],
+    ["R", "Rhyme Time, for babies and toddlers, will be every Tuesday morning. It's very popular, so you'll need to book a place, which you can do online."],
+    ["R", "The Reading Group meets on the last Thursday of every month. Members choose the books together, and we provide copies for everyone, so there's no need to buy them."],
+    ["R", "Our Computer Help sessions on Friday mornings are aimed at people who are new to computers. You don't need to bring anything, as we provide laptops."],
+    ["R", "And on Saturday afternoons, there's Code Club, for children aged nine to thirteen. Children learn to write simple computer games. It's run by volunteers from a local technology company, and it's free."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Where is the children's library now?", "opsi": [["A", "in the basement"], ["B", "on the ground floor"], ["C", "on the first floor"]], "jawab": ["B"], "alasan": "Dulu di ruang bawah tanah; kini di lantai dasar dekat pintu masuk.", "bukti": "It's now on the ground floor, next to the entrance"},
+      {"n": 12, "teks": "What change has been made to the opening hours?", "opsi": [["A", "The library will close later on weekdays."], ["B", "It will open earlier on Saturdays."], ["C", "It will be open all day on Sundays."]], "jawab": ["A"], "alasan": "Hari kerja kini buka sampai pukul 20.00; Minggu hanya sore hari.", "bukti": "we'll now be open until eight in the evening, instead of six"},
+      {"n": 13, "teks": "What is the main benefit of the self-service machines?", "opsi": [["A", "There will be fewer staff."], ["B", "Staff can spend more time helping people."], ["C", "Books can be returned at night."]], "jawab": ["B"], "alasan": "Staf punya lebih banyak waktu membantu, misalnya dengan komputer.", "bukti": "they'll have more time for things like helping people with computers."},
+      {"n": 14, "teks": "Why were fines for late books abolished?", "opsi": [["A", "They were too expensive to collect."], ["B", "They stopped some people from using the library."], ["C", "Most people returned books on time."]], "jawab": ["B"], "alasan": "Denda membuat banyak orang, terutama anak-anak, enggan memakai perpustakaan.", "bukti": "We found that fines discouraged many people, especially children, from using the library at all."},
+      {"n": 15, "teks": "What do library users still have to pay for?", "opsi": [["A", "membership"], ["B", "lost or damaged books"], ["C", "using the computers"]], "jawab": ["B"], "alasan": "Buku hilang atau rusak tetap harus dibayar.", "bukti": "if you lose or damage a book, you'll still need to pay for it."},
+      {"n": 16, "teks": "Who will run the café?", "opsi": [["A", "library staff"], ["B", "a charity"], ["C", "a local restaurant"]], "jawab": ["B"], "alasan": "Dikelola badan amal lokal yang melatih anak muda.", "bukti": "It'll be run by a local charity that trains young people for jobs in catering."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the speaker say about each event?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.",
+     "judul": "Information",
+     "opsi": [["A", "Participants do not need to bring equipment."], ["B", "It is run by people from a company."], ["C", "Places must be booked in advance."], ["D", "Books are provided free."], ["E", "It has a small fee."], ["F", "It is only for adults over 60."]],
+     "soal": [
+      {"n": 17, "teks": "Rhyme Time", "jawab": ["C"], "alasan": "Sangat populer, jadi harus pesan tempat secara online.", "bukti": "so you'll need to book a place, which you can do online."},
+      {"n": 18, "teks": "the Reading Group", "jawab": ["D"], "alasan": "Perpustakaan menyediakan salinan buku untuk semua anggota.", "bukti": "we provide copies for everyone, so there's no need to buy them."},
+      {"n": 19, "teks": "Computer Help", "jawab": ["A"], "alasan": "Tidak perlu membawa apa pun, laptop disediakan.", "bukti": "You don't need to bring anything, as we provide laptops."},
+      {"n": 20, "teks": "Code Club", "jawab": ["B"], "alasan": "Dijalankan relawan dari perusahaan teknologi lokal.", "bukti": "It's run by volunteers from a local technology company"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "An experiment on eyewitness memory",
+   "konteks": "Two psychology students, Chloe and Marcus, are discussing an experiment they carried out on eyewitness memory.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "C": {"nama": "Chloe", "suara": "vctk:p231"},
+    "M": {"nama": "Marcus", "suara": "john"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two psychology students, Chloe and Marcus, discussing an experiment they carried out on eyewitness memory. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["C", "So, Marcus, we need to start writing up the eyewitness experiment. Shall we go through what we did?"],
+    ["M", "Sure. We based it on the famous study by Loftus and Palmer from the nineteen seventies, where people watched a film of a car accident and were then asked how fast the cars were going."],
+    ["C", "Right, and the key was the verb in the question. Some people were asked how fast the cars were going when they smashed into each other, and others when they hit each other."],
+    ["M", "And in the original study, people who heard 'smashed' gave higher estimates of speed. They were also more likely to say they'd seen broken glass a week later, even though there wasn't any."],
+    ["C", "Our version used a short video of a bicycle accident instead of a car crash, because we couldn't get permission to use the original film."],
+    ["M", "And we had sixty participants, mostly students from other departments."],
+    ["C", "So, what did we find? The 'smashed' group did give higher speed estimates on average, so we replicated the main finding. But the difference was smaller than in the original."],
+    ["M", "Yes, and the broken glass result didn't replicate at all. Hardly anyone in either group reported seeing glass."],
+    ["C", "Which might be because there's less glass in a bike accident anyway. People wouldn't expect to see it."],
+    ["M", "That's a good point. We should mention that in the discussion."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["C", "Now, what about the limitations? I think the biggest one is that our participants knew they were in an experiment."],
+    ["M", "True. In a real accident, people are surprised and often frightened, which affects memory. Watching a video in a quiet room isn't the same thing at all."],
+    ["C", "And the sample was mostly psychology students' friends, so they weren't very representative."],
+    ["M", "What about the practical implications? This research has had a real effect on how police interview witnesses."],
+    ["C", "Yes. Police in many countries now use what's called the cognitive interview. The officer asks open questions and lets the witness describe events in their own words, rather than asking leading questions."],
+    ["M", "And they're careful not to suggest details. That's the main lesson of Loftus's work: memory can be changed by the way questions are worded."],
+    ["C", "I think we should also mention identity parades. Witnesses are now told that the suspect may not be in the line-up, because otherwise they tend to pick someone anyway."],
+    ["M", "Good. And for future research, I'd like to test whether older people are more affected by leading questions."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "In the original study, what affected people's estimates of speed?", "opsi": [["A", "the length of the film"], ["B", "the verb used in the question"], ["C", "the time between the film and the question"]], "jawab": ["B"], "alasan": "Kuncinya kata kerja dalam pertanyaan (smashed vs hit).", "bukti": "and the key was the verb in the question."},
+      {"n": 22, "teks": "Why did the students use a video of a bicycle accident?", "opsi": [["A", "It was more realistic."], ["B", "They could not use the original film."], ["C", "Their tutor suggested it."]], "jawab": ["B"], "alasan": "Mereka tidak mendapat izin memakai film aslinya.", "bukti": "because we couldn't get permission to use the original film."},
+      {"n": 23, "teks": "What did the students find about speed estimates?", "opsi": [["A", "There was no difference between the groups."], ["B", "The difference was smaller than in the original study."], ["C", "The 'hit' group gave higher estimates."]], "jawab": ["B"], "alasan": "Temuan utama terulang, tetapi perbedaannya lebih kecil.", "bukti": "But the difference was smaller than in the original."},
+      {"n": 24, "teks": "What happened with the question about broken glass?", "opsi": [["A", "Most participants reported seeing glass."], ["B", "Very few participants reported seeing glass."], ["C", "Only the 'smashed' group reported glass."]], "jawab": ["B"], "alasan": "Hampir tidak ada yang melaporkan melihat kaca di kedua kelompok.", "bukti": "Hardly anyone in either group reported seeing glass."},
+      {"n": 25, "teks": "How does Chloe explain the broken glass result?", "opsi": [["A", "The video was too short."], ["B", "People would not expect glass in a bike accident."], ["C", "Participants were not paying attention."]], "jawab": ["B"], "alasan": "Kecelakaan sepeda memang jarang melibatkan kaca.", "bukti": "Which might be because there's less glass in a bike accident anyway."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Limitations and implications",
+     "konten": "# Limitations\n- Participants knew it was an experiment; in real accidents, people are surprised and {26}\n- The sample was not {27}\n# Implications\n- Police use the cognitive interview: open questions, not {28} questions\n- Witnesses in identity parades are told the suspect may not be in the {29}\n# Future research\n- Are {30} people more affected by leading questions?",
+     "soal": [
+      {"n": 26, "jawab": ["frightened"], "alasan": "Dalam kecelakaan nyata orang terkejut dan sering ketakutan.", "bukti": "In a real accident, people are surprised and often frightened"},
+      {"n": 27, "jawab": ["representative"], "alasan": "Sampel kebanyakan teman mahasiswa psikologi, tidak representatif.", "bukti": "so they weren't very representative."},
+      {"n": 28, "jawab": ["leading"], "alasan": "Petugas bertanya terbuka, bukan pertanyaan menggiring.", "bukti": "rather than asking leading questions."},
+      {"n": 29, "jawab": ["line-up", "lineup"], "alasan": "Saksi diberi tahu tersangka mungkin tidak ada dalam barisan.", "bukti": "Witnesses are now told that the suspect may not be in the line-up"},
+      {"n": 30, "jawab": ["older"], "alasan": "Penelitian berikutnya: apakah orang yang lebih tua lebih terpengaruh.", "bukti": "I'd like to test whether older people are more affected by leading questions."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The story of concrete",
+   "konteks": "A lecture about the history and future of concrete.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p345"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about the history and future of concrete. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good morning. Today's topic is concrete, the most widely used building material in the world. After water, it's the most consumed substance on Earth. Let's begin by clarifying what it is. Concrete is a mixture of cement, water and aggregates, which are pieces of sand, gravel or crushed stone. The cement acts as a kind of glue. When it's mixed with water, a chemical reaction takes place, and the mixture hardens, binding the aggregates together."],
+    ["P", "The Romans were the great pioneers of concrete. They mixed lime with a volcanic ash found near the Bay of Naples, which produced a material that could even set underwater. They used it to build harbours, aqueducts and, most famously, the dome of the Pantheon in Rome, which, almost two thousand years later, is still the largest unreinforced concrete dome in the world."],
+    ["P", "Remarkably, some Roman concrete has lasted far better than modern concrete. Researchers have found that Roman sea walls actually grew stronger over time, as seawater reacted with the volcanic ash to form new minerals. More recent studies suggest that small lumps of lime in the mixture allowed cracks to heal themselves when water entered them."],
+    ["P", "After the fall of Rome, the knowledge was largely lost in Europe for many centuries. The modern history of concrete really begins in eighteen twenty-four, when an English builder, Joseph Aspdin, patented a type of cement he called Portland cement, because he thought it looked like the stone from the Isle of Portland. Portland cement, in improved forms, is still the basis of most concrete today."],
+    ["P", "The next great advance was reinforced concrete, in which steel bars are embedded in the concrete. Concrete is very strong when it's squeezed, but weak when it's stretched. Steel is strong in tension, so the combination is ideal. Reinforced concrete made possible the skyscrapers, bridges and dams of the twentieth century."],
+    ["P", "However, concrete has a serious environmental cost. Making cement requires heating limestone to around fourteen hundred degrees Celsius, which uses huge amounts of energy, and the chemical reaction itself releases carbon dioxide. Altogether, cement production is responsible for around eight per cent of global carbon dioxide emissions."],
+    ["P", "Engineers are working on several solutions. One is to replace part of the cement with waste materials, such as ash from power stations or slag from steel production. Another is to capture carbon dioxide and inject it into fresh concrete, where it becomes permanently trapped as a mineral. And some researchers are trying to recreate the self-healing properties of Roman concrete, which could make structures last much longer and reduce the need for repairs."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Concrete",
+     "konten": "# What it is\n- Cement, water and aggregates; cement acts like {31}\n# Roman concrete\n- Made with lime and volcanic {32}\n- Could set even {33}\n- The {34} has the largest unreinforced concrete dome\n- Sea walls became {35} over time\n- Lumps of lime allowed cracks to {36}\n# Modern concrete\n- Portland cement patented in {37}\n- Reinforced concrete: steel is strong in {38}\n# Environmental cost\n- Cement causes about {39}% of global CO₂ emissions\n# Solutions\n- Replace some cement with waste, e.g. {40} from steel production",
+     "soal": [
+      {"n": 31, "jawab": ["glue"], "alasan": "Semen berfungsi seperti lem.", "bukti": "The cement acts as a kind of glue."},
+      {"n": 32, "jawab": ["ash"], "alasan": "Kapur dicampur abu vulkanik.", "bukti": "They mixed lime with a volcanic ash found near the Bay of Naples"},
+      {"n": 33, "jawab": ["underwater"], "alasan": "Bisa mengeras bahkan di bawah air.", "bukti": "which produced a material that could even set underwater."},
+      {"n": 34, "jawab": ["Pantheon"], "alasan": "Kubah Pantheon di Roma.", "bukti": "the dome of the Pantheon in Rome"},
+      {"n": 35, "jawab": ["stronger"], "alasan": "Dinding laut Romawi justru makin kuat.", "bukti": "Roman sea walls actually grew stronger over time"},
+      {"n": 36, "jawab": ["heal"], "alasan": "Gumpalan kapur memungkinkan retakan menyembuhkan diri.", "bukti": "allowed cracks to heal themselves when water entered them."},
+      {"n": 37, "jawab": ["1824"], "alasan": "Joseph Aspdin mematenkan semen Portland tahun 1824.", "bukti": "The modern history of concrete really begins in eighteen twenty-four"},
+      {"n": 38, "jawab": ["tension"], "alasan": "Baja kuat terhadap tarikan (tension).", "bukti": "Steel is strong in tension"},
+      {"n": 39, "jawab": ["8", "eight"], "alasan": "Sekitar 8% emisi CO₂ global.", "bukti": "around eight per cent of global carbon dioxide emissions."},
+      {"n": 40, "jawab": ["slag"], "alasan": "Terak (slag) dari produksi baja; abu dari pembangkit listrik juga disebut.", "bukti": "or slag from steel production."}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The mystery of Rapa Nui",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Rapa Nui, also known as Easter Island, is one of the most remote inhabited places on Earth. The nearest inhabited island, Pitcairn, lies more than two thousand kilometres away, and the coast of Chile is over three and a half thousand kilometres to the east. Yet this small triangle of volcanic rock, covering just 164 square kilometres, is famous throughout the world for the giant stone statues known as moai, nearly a thousand of which were carved by its inhabitants.</p><p>The island was settled by Polynesian voyagers, probably around 1200 CE, although earlier dates have been proposed. Over the following centuries, the islanders carved the moai from volcanic rock at a quarry called Rano Raraku. Most stand between four and six metres tall, but the largest that was ever raised weighs over eighty tonnes, and an unfinished statue still lying in the quarry would have been around twenty-one metres tall. The statues are thought to represent important ancestors, and most were placed on stone platforms near the coast, facing inland towards the communities they protected.</p><p>When the Dutch explorer Jacob Roggeveen arrived on Easter Sunday in 1722, giving the island its European name, he found a population of perhaps a few thousand people and a landscape almost entirely without trees. Scientists studying pollen in lake sediments later confirmed that the island had once been covered by forest, including a giant palm, now extinct. How the forest disappeared, and what this meant for the islanders, has become one of the most debated questions in archaeology.</p><p>For many years, the dominant explanation was one of ecological suicide, popularised by the geographer Jared Diamond in his 2005 book Collapse. According to this view, the islanders cut down the trees to clear land for farming and to obtain logs for moving the statues. As the forest disappeared, soil eroded, harvests fell and the islanders could no longer build canoes for fishing. The result, Diamond argued, was famine, warfare and a dramatic population collapse, all before Europeans arrived. The story became a powerful warning about the dangers of overusing natural resources.</p><p>More recently, however, this account has been strongly challenged. The archaeologists Terry Hunt and Carl Lipo have argued that rats, which arrived with the first Polynesian settlers, played a major role in the destruction of the forest by eating the seeds of the palm trees, preventing them from regrowing. They also point out that there is little archaeological evidence of large-scale warfare, and that the islanders adapted cleverly to their environment, for example by building rock gardens that protected crops from wind and kept the soil moist. A 2020 study of radiocarbon dates suggested that the construction of statue platforms continued after 1722, which is difficult to reconcile with a collapse before European contact.</p><p>On this view, the real catastrophe came later. In the nineteenth century, diseases introduced by Europeans, and raids by slave traders who took about 1,500 islanders to work in Peru in 1862, reduced the population to just over a hundred people by 1877. The debate is not yet settled, but the story of Rapa Nui is now often told less as a warning about ecological self-destruction and more as an example of human resilience in a difficult environment.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Pitcairn is the nearest inhabited island to Rapa Nui.", "jawab": ["TRUE"], "alasan": "Pulau berpenghuni terdekat adalah Pitcairn.", "bukti": "The nearest inhabited island, Pitcairn, lies more than two thousand kilometres away"},
+      {"n": 2, "teks": "The date of the first settlement of the island is certain.", "jawab": ["FALSE"], "alasan": "Kemungkinan sekitar 1200 M, tetapi tanggal lebih awal juga diusulkan.", "bukti": "probably around 1200 CE, although earlier dates have been proposed."},
+      {"n": 3, "teks": "Most moai were placed facing the sea.", "jawab": ["FALSE"], "alasan": "Kebanyakan menghadap ke daratan, ke arah komunitas.", "bukti": "facing inland towards the communities they protected."},
+      {"n": 4, "teks": "Roggeveen stayed on the island for several months.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut kedatangannya pada 1722; lama tinggal tidak disebut."},
+      {"n": 5, "teks": "Evidence from lake sediments shows the island was once forested.", "jawab": ["TRUE"], "alasan": "Studi serbuk sari di sedimen danau memastikan pulau itu dulu berhutan.", "bukti": "Scientists studying pollen in lake sediments later confirmed that the island had once been covered by forest"},
+      {"n": 6, "teks": "Hunt and Lipo found evidence of widespread warfare.", "jawab": ["FALSE"], "alasan": "Mereka menyatakan sedikit bukti perang besar.", "bukti": "there is little archaeological evidence of large-scale warfare"},
+      {"n": 7, "teks": "Platform construction may have continued after Europeans arrived.", "jawab": ["TRUE"], "alasan": "Studi 2020 menunjukkan pembangunan platform berlanjut setelah 1722.", "bukti": "suggested that the construction of statue platforms continued after 1722"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 8, "teks": "The moai were carved at a {8} called Rano Raraku.", "jawab": ["quarry"], "alasan": "Moai dipahat di tambang batu Rano Raraku.", "bukti": "at a quarry called Rano Raraku."},
+      {"n": 9, "teks": "The statues probably represent important {9}.", "jawab": ["ancestors"], "alasan": "Patung diperkirakan mewakili leluhur penting.", "bukti": "The statues are thought to represent important ancestors"},
+      {"n": 10, "teks": "Jared Diamond believed the islanders lost the ability to make {10} for fishing.", "jawab": ["canoes"], "alasan": "Mereka tidak bisa lagi membuat kano untuk menangkap ikan.", "bukti": "the islanders could no longer build canoes for fishing."},
+      {"n": 11, "teks": "According to Hunt and Lipo, {11} ate palm seeds and stopped the forest from regrowing.", "jawab": ["rats"], "alasan": "Tikus memakan biji palem.", "bukti": "that rats, which arrived with the first Polynesian settlers, played a major role"},
+      {"n": 12, "teks": "Islanders built rock {12} to protect crops.", "jawab": ["gardens"], "alasan": "Taman batu melindungi tanaman dari angin dan menjaga kelembapan.", "bukti": "by building rock gardens that protected crops from wind and kept the soil moist."},
+      {"n": 13, "teks": "In 1862, about {13} islanders were taken to Peru.", "jawab": ["1,500", "1500"], "alasan": "Pedagang budak membawa sekitar 1.500 penduduk ke Peru.", "bukti": "raids by slave traders who took about 1,500 islanders to work in Peru in 1862"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Warning the Indian Ocean",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> On 26 December 2004, a magnitude 9.1 earthquake struck off the west coast of northern Sumatra, Indonesia. It was one of the most powerful earthquakes ever recorded, rupturing a section of the boundary between two tectonic plates some 1,300 kilometres long. The sudden movement of the seafloor generated a tsunami that spread across the Indian Ocean, striking the coasts of Indonesia, Thailand, Sri Lanka, India and more than a dozen other countries, as far away as Somalia. Around 230,000 people were killed, making it one of the deadliest natural disasters in modern history.</p><p><b>B</b> At the time, there was no tsunami warning system in the Indian Ocean. A system had existed in the Pacific since 1949, after a tsunami from Alaska killed people in Hawaii, but large tsunamis were thought to be rare in the Indian Ocean, and the countries around it had not invested in one. Scientists at the Pacific warning centre in Hawaii detected the earthquake within minutes, but they had no direct way of communicating with authorities in many of the affected countries, and no sea-level instruments in the Indian Ocean to confirm that a tsunami was travelling. The waves took about two hours to reach Sri Lanka and Thailand, more than enough time for people to move to higher ground if they had been warned.</p><p><b>C</b> In the years that followed, the countries of the region, with support from UNESCO, built the Indian Ocean Tsunami Warning and Mitigation System, which became operational in 2006 and was fully in place by 2011. The system relies on networks of seismometers to detect earthquakes, tide gauges along coastlines, and deep-ocean buoys that measure changes in water pressure on the seafloor as a tsunami passes. Regional centres in Australia, India and Indonesia now analyse the data and issue alerts to national authorities across the region.</p><p><b>D</b> Indonesia, which faces the greatest risk, developed its own national system, known as InaTEWS, launched in 2008 and operated by its meteorological and geophysics agency, BMKG. The aim is to issue a warning within five minutes of a major earthquake. This speed is essential, because along much of Indonesia's coastline, tsunami waves can arrive within twenty or thirty minutes, sometimes even less. Warnings are distributed through text messages, television, radio, sirens and local authorities.</p><p><b>E</b> Technology alone, however, cannot guarantee safety. The last part of the chain, ensuring that warnings reach people and that they know what to do, has often proved the most difficult. Sirens may fail because of lack of maintenance or power cuts, and messages may not reach remote coastal villages. Some tsunamis are also caused not by earthquakes but by landslides or volcanic eruptions, which seismic networks may not detect. In December 2018, a tsunami triggered by the partial collapse of the Anak Krakatau volcano struck the coasts of the Sunda Strait without warning, killing more than four hundred people.</p><p><b>F</b> For this reason, experts stress the importance of education. People living on the coast should understand the natural warning signs: strong or long-lasting ground shaking, a sudden fall in sea level, or a loud roar from the sea. On the Indonesian island of Simeulue, very close to the 2004 epicentre, only a handful of people died, even though the waves arrived within minutes. This has been credited to an oral tradition, passed down since a tsunami in 1907 and known locally as 'smong', which taught people to run to the hills as soon as they felt a strong earthquake.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"]],
+     "soal": [
+      {"n": 14, "teks": "an example of local knowledge saving lives", "jawab": ["F"], "alasan": "F: tradisi lisan 'smong' di Simeulue.", "bukti": "This has been credited to an oral tradition"},
+      {"n": 15, "teks": "a reason why no warning system existed in the Indian Ocean in 2004", "jawab": ["B"], "alasan": "B: tsunami besar dianggap jarang di Samudra Hindia.", "bukti": "but large tsunamis were thought to be rare in the Indian Ocean"},
+      {"n": 16, "teks": "a description of the instruments used to detect tsunamis", "jawab": ["C"], "alasan": "C: seismometer, pengukur pasang surut, dan pelampung laut dalam.", "bukti": "The system relies on networks of seismometers to detect earthquakes"},
+      {"n": 17, "teks": "a tsunami that was not caused by an earthquake", "jawab": ["E"], "alasan": "E: tsunami akibat runtuhnya sebagian Anak Krakatau 2018.", "bukti": "a tsunami triggered by the partial collapse of the Anak Krakatau volcano"},
+      {"n": 18, "teks": "the number of people who died in 2004", "jawab": ["A"], "alasan": "A: sekitar 230.000 orang tewas.", "bukti": "Around 230,000 people were killed"},
+      {"n": 19, "teks": "the target time for issuing a warning", "jawab": ["D"], "alasan": "D: target peringatan dalam lima menit.", "bukti": "The aim is to issue a warning within five minutes of a major earthquake."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Tsunami warning",
+     "konten": "- 2004: plate boundary ruptured for about {20} km\n- Pacific warning system set up in {21}\n- Waves reached Sri Lanka and Thailand after about two {22}\n- Deep-ocean buoys measure changes in water {23}\n- Indonesia's InaTEWS was launched in {24}\n- Natural warning sign: a sudden fall in sea {25}\n- Simeulue's oral tradition dates from a tsunami in {26}",
+     "soal": [
+      {"n": 20, "jawab": ["1,300", "1300"], "alasan": "Retakan batas lempeng sekitar 1.300 km.", "bukti": "some 1,300 kilometres long."},
+      {"n": 21, "jawab": ["1949"], "alasan": "Sistem Pasifik ada sejak 1949.", "bukti": "A system had existed in the Pacific since 1949"},
+      {"n": 22, "jawab": ["hours"], "alasan": "Gelombang butuh sekitar dua jam ke Sri Lanka dan Thailand.", "bukti": "The waves took about two hours to reach Sri Lanka and Thailand"},
+      {"n": 23, "jawab": ["pressure"], "alasan": "Pelampung mengukur perubahan tekanan air di dasar laut.", "bukti": "deep-ocean buoys that measure changes in water pressure on the seafloor"},
+      {"n": 24, "jawab": ["2008"], "alasan": "InaTEWS diluncurkan tahun 2008.", "bukti": "known as InaTEWS, launched in 2008"},
+      {"n": 25, "jawab": ["level"], "alasan": "Penurunan muka laut secara tiba-tiba.", "bukti": "a sudden fall in sea level"},
+      {"n": 26, "jawab": ["1907"], "alasan": "Tradisi 'smong' diwariskan sejak tsunami 1907.", "bukti": "passed down since a tsunami in 1907"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Should school sport be competitive?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Few school memories are as vivid, for better or worse, as those of physical education lessons. For some children, the football pitch or the running track is where they feel most confident; for others, it is a place of embarrassment, where they are picked last for teams and reminded of their lack of ability in front of their classmates. This contrast lies at the heart of a long-running debate about whether school sport should emphasise competition or participation.</p><p>Supporters of competition argue that it reflects the reality of life. Children will face competition throughout their lives, in examinations, in job applications and in the workplace, and sport offers a relatively safe environment in which to learn how to win graciously and lose with dignity. Competition can also motivate children to try harder and to improve, and for talented young athletes it provides the opportunity to discover and develop their abilities. Some critics of participation-focused approaches complain that by giving every child a medal, schools devalue achievement and leave children unprepared for disappointment.</p><p>Those who favour participation make an equally serious argument. Physical activity has clear benefits for children's physical and mental health, and rates of childhood obesity have risen in many countries. The main goal of school sport, they argue, should therefore be to encourage all children to enjoy being active, so that they continue to exercise as adults. Research suggests that the main reason children give up sport in adolescence is that they stop enjoying it, and that children who feel incompetent at sport are especially likely to drop out. An emphasis on winning may benefit the most able children while discouraging the majority, who will never be in the school team.</p><p>In my view, the debate is often presented as a choice between two extremes, when in practice the best approach combines elements of both. Competition is not harmful in itself; what matters is how it is organised. Problems arise when the same few children are always chosen, when teams are picked publicly by captains, or when teachers devote most of their attention to the most talented pupils. They are far less likely to arise when competitions are organised so that children compete against others of similar ability, when teachers rather than pupils select teams, and when progress and effort are recognised as well as victory.</p><p>Variety is also important. Traditional school sport in many countries has focused on a small number of team games, such as football, netball and cricket. Children who dislike these may enjoy dance, climbing, swimming or martial arts, which they might continue into adult life. Some schools have successfully introduced a wider range of activities, allowing older pupils to choose what they do, and have seen higher participation as a result.</p><p>Finally, we should remember that sport is not the only way to be active. Daily activity, such as walking or cycling to school and active play during breaks, contributes more to children's overall fitness than a few hours of physical education a week. Schools that want healthier pupils should look beyond the sports field. The aim, after all, should not be to produce a few champions, but a generation of adults who choose to keep moving.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "In the first paragraph, the writer suggests that physical education lessons", "opsi": [["A", "are enjoyed by most children."], ["B", "can be experienced very differently by different children."], ["C", "should be made compulsory."], ["D", "are less important than academic subjects."]], "jawab": ["B"], "alasan": "Bagi sebagian anak tempat percaya diri, bagi lainnya tempat memalukan.", "bukti": "This contrast lies at the heart of a long-running debate"},
+      {"n": 28, "teks": "According to supporters of competition, sport helps children to", "opsi": [["A", "avoid disappointment."], ["B", "learn how to win and lose well."], ["C", "make friends more easily."], ["D", "do better in examinations."]], "jawab": ["B"], "alasan": "Belajar menang dengan anggun dan kalah dengan bermartabat.", "bukti": "how to win graciously and lose with dignity."},
+      {"n": 29, "teks": "Research suggests that the main reason young people give up sport is that", "opsi": [["A", "they have too much schoolwork."], ["B", "they no longer enjoy it."], ["C", "they prefer other hobbies."], ["D", "sports facilities are poor."]], "jawab": ["B"], "alasan": "Alasan utama berhenti adalah tidak lagi menikmati.", "bukti": "the main reason children give up sport in adolescence is that they stop enjoying it"},
+      {"n": 30, "teks": "What does the writer say about the debate?", "opsi": [["A", "Supporters of competition are right."], ["B", "Supporters of participation are right."], ["C", "It is often presented as a choice between extremes."], ["D", "It is no longer relevant."]], "jawab": ["C"], "alasan": "Perdebatan sering disajikan sebagai pilihan antara dua ekstrem.", "bukti": "the debate is often presented as a choice between two extremes"}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "Organising competition well",
+     "konten": "Competition causes problems when teams are chosen {31} by captains, or when teachers focus on the most {32} pupils. It works better when children compete against others of similar {33}, and when {34} is rewarded as well as winning.",
+     "opsi": [["A", "publicly"], ["B", "talented"], ["C", "ability"], ["D", "effort"], ["E", "secretly"], ["F", "age"], ["G", "popular"], ["H", "speed"]],
+     "soal": [
+      {"n": 31, "jawab": ["A"], "alasan": "Tim dipilih secara terbuka oleh kapten.", "bukti": "when teams are picked publicly by captains"},
+      {"n": 32, "jawab": ["B"], "alasan": "Guru mencurahkan perhatian kepada murid paling berbakat.", "bukti": "when teachers devote most of their attention to the most talented pupils."},
+      {"n": 33, "jawab": ["C"], "alasan": "Bertanding dengan anak berkemampuan serupa.", "bukti": "so that children compete against others of similar ability"},
+      {"n": 34, "jawab": ["D"], "alasan": "Kemajuan dan usaha dihargai selain kemenangan.", "bukti": "when progress and effort are recognised as well as victory."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 35, "teks": "Competition in sport is harmful in itself.", "jawab": ["NO"], "alasan": "Kompetisi tidak berbahaya dengan sendirinya; yang penting cara mengaturnya.", "bukti": "Competition is not harmful in itself"},
+      {"n": 36, "teks": "Teachers should choose teams rather than pupils.", "jawab": ["YES"], "alasan": "Masalah lebih jarang muncul ketika guru yang memilih tim.", "bukti": "when teachers rather than pupils select teams"},
+      {"n": 37, "teks": "Offering a wider range of activities can increase participation.", "jawab": ["YES"], "alasan": "Sekolah yang memperluas pilihan melihat partisipasi lebih tinggi.", "bukti": "and have seen higher participation as a result."},
+      {"n": 38, "teks": "Schools should spend more money on sports equipment.", "jawab": ["NOT GIVEN"], "alasan": "Teks tidak membahas anggaran peralatan olahraga."},
+      {"n": 39, "teks": "Physical education lessons contribute more to fitness than daily activity.", "jawab": ["NO"], "alasan": "Aktivitas harian lebih berkontribusi daripada beberapa jam pelajaran olahraga.", "bukti": "contributes more to children's overall fitness than a few hours of physical education a week."},
+      {"n": 40, "teks": "The main aim of school sport should be to develop champions.", "jawab": ["NO"], "alasan": "Tujuannya bukan mencetak juara, melainkan generasi yang tetap aktif.", "bukti": "The aim, after all, should not be to produce a few champions"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The graph below shows average house prices in three cities between 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph illustrates how average house prices changed in three cities, labelled X, Y and Z, over the twenty years from 2005 to 2025.\n\nOverall, prices rose in all three cities, but at very different rates. City X was consistently the most expensive and saw the largest increase, while City Z remained the cheapest, with prices growing only modestly. City Y was the only one to experience a fall at any point.\n\nIn 2005, the average house in City X cost $250,000, compared with $180,000 in City Y and $120,000 in City Z. Over the next five years, prices in City X continued to climb, to $290,000, whereas those in City Y dropped to $160,000. City Z's prices edged up to $125,000.\n\nFrom 2010 onwards, City X saw particularly rapid growth, with prices more than doubling over the period to reach $560,000 by 2025. City Y recovered strongly after its dip, rising to $310,000. By contrast, City Z grew far more slowly, reaching only $170,000 in 2025, roughly a third of the price in City X.",
+   "data": {
+    "grafik": {"jenis": "garis", "judul": "Average house prices (thousand $)", "x": ["2005", "2010", "2015", "2020", "2025"], "satuan": "thousand $", "seri": [{"nama": "City X", "y": [250, 290, 370, 470, 560]}, {"nama": "City Y", "y": [180, 160, 210, 260, 310]}, {"nama": "City Z", "y": [120, 125, 135, 150, 170]}]},
+    "poin": [
+     "Pendahuluan: parafrase (average house prices, three cities, twenty years).",
+     "Overview: semua naik dengan laju berbeda; X termahal & naik terbesar; Z termurah; Y satu-satunya yang sempat turun.",
+     "Bagi menjadi dua periode (2005–2010, 2010–2025).",
+     "Variasi kata kerja tren: climb, drop, edge up, recover strongly, grow slowly.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["at very different rates", "consistently the most expensive", "grew only modestly", "edged up", "from 2010 onwards", "more than doubling", "recovered strongly after its dip", "by contrast", "roughly a third of"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Many children now spend several hours a day on social media.\n\nWhat problems can this cause? What can be done to reduce these problems?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Social media has become a central part of many children's lives, and it is now common for young people to spend several hours a day on platforms that share videos, images and messages. While social media can help children stay connected with friends, excessive use can cause a range of problems. However, there are practical steps that families, schools and governments can take to reduce them.\n\nThe first problem concerns mental health. Many studies have linked heavy social media use among young people with anxiety, low self-esteem and depression, particularly among teenage girls. Constant exposure to carefully edited images can make children feel that their own lives and appearance are inadequate. Online bullying is another serious issue, since unlike bullying at school, it can continue at any time of day or night.\n\nA second set of problems relates to daily life. Hours spent scrolling often replace sleep, physical activity and homework. Many children take their phones to bed and use them late into the night, which affects their concentration at school the next day. Furthermore, the design of many platforms, which rewards users with notifications and endless feeds, can make it difficult for children to stop.\n\nTo address these problems, parents play the most important role. They can set clear rules, such as keeping phones out of bedrooms at night, and they can set a good example by limiting their own screen time. Schools can teach digital literacy, helping pupils to understand how platforms are designed and how to respond to online bullying. Governments also have a responsibility: they can enforce minimum age limits more effectively and require companies to design platforms that are safer for young users, for instance by limiting notifications at night.\n\nIn conclusion, excessive social media use can harm children's mental health, sleep and education. However, a combination of parental guidance, education and stronger regulation can help children to enjoy the benefits of social media while avoiding its worst effects.",
+   "data": {
+    "poin": [
+      "Tugas 'problems and solutions': dua kelompok masalah (kesehatan mental, kehidupan sehari-hari).",
+      "Solusi dari tiga pihak (orang tua, sekolah, pemerintah) yang menjawab masalah yang disebut.",
+      "Contoh spesifik (ponsel di kamar tidur, notifikasi malam).",
+      "Minimal 250 kata."
+    ],
+    "kosakata": ["a central part of", "excessive use", "low self-esteem", "carefully edited images", "inadequate", "late into the night", "endless feeds", "set a good example", "digital literacy", "enforce minimum age limits"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Libraries and the sea",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about libraries. Do you often go to libraries?", "model": "Not as often as I used to. When I was at university, I practically lived in the library, but now I read mostly on my tablet."},
+     {"q": "What did you use to do in libraries as a child?", "model": "I mainly borrowed comics and adventure stories. Our school library was quite small, but the librarian was very kind and would always recommend something new."},
+     {"q": "Do you think libraries are still important today?", "model": "Yes, especially for people who can't afford books or internet access at home. Libraries also offer quiet places to study, which many students don't have."},
+     {"q": "Now let's talk about the sea. Do you live near the sea?", "model": "Yes, very close. My city is right on the coast, so I can see the sea from many places, and the beach is only a few minutes away."},
+     {"q": "What do you like to do by the sea?", "model": "I love swimming early in the morning, before it gets too hot. And in the evenings I sometimes just sit by the water with friends and watch the sunset."},
+     {"q": "Are there any dangers of living near the sea?", "model": "There are, unfortunately. Our coast is at risk from tsunamis, so people need to know the evacuation routes. Rising sea levels are also a concern for low-lying neighbourhoods."}
+    ],
+    "kosakata": ["practically lived in", "would always recommend", "can't afford", "right on the coast", "before it gets too hot", "watch the sunset", "at risk from", "evacuation routes", "low-lying"],
+    "tips": ["'I practically lived in the library' — hiperbola alami yang menunjukkan kefasihan.", "Gunakan 'would' untuk kebiasaan masa lalu (the librarian would always recommend)."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A building you like",
+   "teks": "I'd like to describe the old Dutch colonial building near the harbour in my city, which is now used as a small museum.\n\nIt was built, I think, in the early twentieth century, as an office for the colonial administration. It's a two-storey white building with a red tiled roof, tall wooden windows and a wide veranda running all the way round the ground floor. Compared with the modern concrete buildings around it, it looks very elegant and quite out of place.\n\nI first went inside on a school trip when I was about ten, but I didn't pay much attention then. I visited again a couple of years ago, when a friend from overseas came to stay, and this time I was really impressed. Inside, the ceilings are very high, and even without air conditioning, the building stays surprisingly cool, because of the thick walls and the way air flows through the windows.\n\nThe museum has exhibitions about the history of the region, including old maps, photographs and traditional objects from different communities. My favourite part, though, is the veranda upstairs, where you can sit and look out over the harbour.\n\nI like it partly because it's beautiful, but mainly because it connects the city to its past. Many old buildings in my city have been demolished, so this one feels precious. It also shows that older buildings were often better adapted to the climate than modern ones, which is something architects today could learn from.",
+   "data": {
+    "kartu": {"topik": "Describe a building that you like.", "poin": ["where it is", "what it looks like", "what it is used for"], "penutup": "and explain why you like this building."},
+    "kosakata": ["two-storey", "a wide veranda", "quite out of place", "I didn't pay much attention", "surprisingly cool", "look out over", "connects the city to its past", "precious", "better adapted to the climate"],
+    "tips": ["Gunakan perbandingan (compared with the modern buildings) untuk deskripsi visual.", "Pengalaman dua kali kunjungan menunjukkan perubahan pandangan.", "Alasan yang lebih dalam ('connects the city to its past') meningkatkan skor ide."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Buildings and cities",
+   "data": {
+    "pertanyaan": [
+     {"q": "Should old buildings be preserved, or replaced with modern ones?", "model": "I think the best examples should definitely be preserved, because they carry history and give a city its character. But not every old building is worth saving. If a building is unsafe or has no particular historical value, it may make sense to replace it, especially where housing is urgently needed."},
+     {"q": "What makes a building attractive, in your opinion?", "model": "For me, it's about proportion and materials, and how well the building fits its surroundings. A building doesn't need to be grand to be attractive; even a simple house can look lovely if it's well designed and uses natural materials like wood or stone."},
+     {"q": "How have buildings in your city changed in recent decades?", "model": "They've become much taller and more uniform. Twenty years ago, most buildings were one or two storeys, often with traditional elements. Now there are many concrete shop-houses and some high-rise hotels, which are practical but often look the same as buildings anywhere else."},
+     {"q": "Do you think buildings in the future will be more environmentally friendly?", "model": "I hope so, and there are signs that it's happening. More buildings now have solar panels, and architects are rediscovering traditional techniques, like natural ventilation and shading, which reduce the need for air conditioning. Building regulations will probably have to become stricter for this to happen on a large scale, though."}
+    ],
+    "kosakata": ["give a city its character", "worth saving", "urgently needed", "proportion", "fits its surroundings", "grand", "more uniform", "high-rise", "rediscovering traditional techniques", "on a large scale"],
+    "tips": ["Jawaban berimbang ('definitely preserved... But not every...') menunjukkan nuansa.", "Bandingkan masa lalu dan sekarang dengan angka kasar ('one or two storeys')."]
+   }
+  }
+ ]
+}

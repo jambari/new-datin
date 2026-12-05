@@ -1,0 +1,1843 @@
+{
+ "nomor": 7,
+ "judul": "Stars, Implants and Second Chances",
+ "tema": "Booking a party at a restaurant · a new city travel card · an archaeology dig · how habits work · Polynesian navigation · 3D printing in medicine · learning from failure",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Booking a birthday dinner",
+   "konteks": "A man is phoning a restaurant to book a private room for a birthday dinner.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Restaurant manager",
+     "suara": "vctk:p228"
+    },
+    "C": {
+     "nama": "Andrew",
+     "suara": "john"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 7. Listening. Part 1. You will hear a man phoning a restaurant to book a private room for a birthday dinner. First, you have some time to look at questions 1 to 7."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 7."
+    ],
+    [
+     "A",
+     "Good afternoon, The Olive Tree. How can I help?"
+    ],
+    [
+     "C",
+     "Hi. I'd like to book a table for a birthday dinner. It's for my mother's sixtieth, so there'll be quite a big group."
+    ],
+    [
+     "A",
+     "Lovely. We have two private rooms that might suit you. Can I take your name first?"
+    ],
+    [
+     "C",
+     "Andrew Fairclough. That's F. A. I. R. C. L. O. U. G. H."
+    ],
+    [
+     "A",
+     "Thank you. And what date were you thinking of?"
+    ],
+    [
+     "C",
+     "Saturday the twenty-first of June."
+    ],
+    [
+     "A",
+     "Let me check. Yes, that's fine. How many guests will there be?"
+    ],
+    [
+     "C",
+     "We've invited sixteen, but two of my cousins can't make it, so fourteen."
+    ],
+    [
+     "A",
+     "Fourteen. In that case, I'd suggest the garden room. The wine cellar room only holds twelve. The garden room looks out over the terrace, so it's very pleasant on a summer evening."
+    ],
+    [
+     "C",
+     "The garden room sounds perfect."
+    ],
+    [
+     "A",
+     "For groups of more than ten, we ask everyone to choose from our set menu, rather than the full menu. There are three choices for each course."
+    ],
+    [
+     "C",
+     "That's fine. Two of the guests are vegetarian, though. Is that a problem?"
+    ],
+    [
+     "A",
+     "Not at all. There's always a vegetarian option for each course, but I'll make a note that two guests need vegetarian food so the kitchen is prepared."
+    ],
+    [
+     "C",
+     "Great. Do you need a deposit?"
+    ],
+    [
+     "A",
+     "Yes, we take a deposit of fifty pounds for private rooms. It's taken off the final bill."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 8 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 8 to 10."
+    ],
+    [
+     "C",
+     "Is there anywhere to park near the restaurant? Some of the older guests will be driving."
+    ],
+    [
+     "A",
+     "We don't have our own car park, I'm afraid, but the supermarket next door lets our customers use theirs in the evenings, free of charge."
+    ],
+    [
+     "C",
+     "That's helpful. And would it be all right to bring a birthday cake? My sister is making one."
+    ],
+    [
+     "A",
+     "Of course. Some restaurants charge for that, but we don't. We'll keep it in the fridge and bring it out after the main course."
+    ],
+    [
+     "C",
+     "Wonderful. Is there anything else I need to do?"
+    ],
+    [
+     "A",
+     "Just one thing. We need final numbers by Wednesday, the week of the party, so that we can order the food. If anyone else drops out after that, we'll still have to charge for their meal."
+    ],
+    [
+     "C",
+     "Understood. Thanks very much."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The Olive Tree – Private Booking",
+     "konten": "Name: Andrew {1}\nDate: Saturday {2}\nNumber of guests: {3}\nRoom: the {4} room\nFood: {5} menu\nSpecial requirement: 2 guests need {6} food\nDeposit: £{7}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Fairclough"
+       ],
+       "alasan": "Nama belakang dieja F-A-I-R-C-L-O-U-G-H.",
+       "bukti": "Andrew Fairclough. That's F. A. I. R. C. L. O. U. G. H."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "21 June",
+        "21st June",
+        "June 21",
+        "June 21st",
+        "21/6"
+       ],
+       "alasan": "Tanggalnya Sabtu, 21 Juni.",
+       "bukti": "Saturday the twenty-first of June."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "14",
+        "fourteen"
+       ],
+       "alasan": "Enam belas orang diundang, tetapi dua sepupu tidak bisa hadir, jadi 14.",
+       "bukti": "We've invited sixteen, but two of my cousins can't make it, so fourteen."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "garden"
+       ],
+       "alasan": "Ruang wine cellar hanya muat 12, jadi disarankan garden room.",
+       "bukti": "The garden room sounds perfect."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "set"
+       ],
+       "alasan": "Rombongan lebih dari sepuluh orang harus memilih dari set menu.",
+       "bukti": "we ask everyone to choose from our set menu, rather than the full menu."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "vegetarian"
+       ],
+       "alasan": "Dua tamu vegetarian, dan restoran mencatatnya untuk dapur.",
+       "bukti": "Two of the guests are vegetarian, though."
+      },
+      {
+       "n": 7,
+       "jawab": [
+        "50",
+        "fifty"
+       ],
+       "alasan": "Deposit ruang privat £50, dipotong dari tagihan akhir.",
+       "bukti": "we take a deposit of fifty pounds for private rooms."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Other information",
+     "konten": "- Guests can park at the {8} next door\n- Guests may bring their own {9} without charge\n- Final numbers are needed by {10}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "supermarket"
+       ],
+       "alasan": "Restoran tidak punya parkir, tetapi supermarket sebelah mengizinkan pelanggan parkir gratis malam hari.",
+       "bukti": "but the supermarket next door lets our customers use theirs in the evenings"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "cake"
+       ],
+       "alasan": "Membawa kue ulang tahun sendiri tidak dikenai biaya.",
+       "bukti": "would it be all right to bring a birthday cake?"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "Wednesday"
+       ],
+       "alasan": "Jumlah akhir tamu harus dikonfirmasi paling lambat hari Rabu pada minggu acara.",
+       "bukti": "We need final numbers by Wednesday, the week of the party"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The new CityPass card",
+   "konteks": "A representative of a city transport authority is talking on local radio about a new travel card.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Transport representative",
+     "suara": "vctk:p240"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a representative of a city transport authority talking on local radio about a new travel card. First, you have some time to look at questions 11 to 14."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 14."
+    ],
+    [
+     "R",
+     "Good morning. I'm here from the city transport authority to explain the changes that are coming with the launch of the new CityPass card."
+    ],
+    [
+     "R",
+     "First, the date. We originally announced that the card would be introduced on the first of March, but we need more time to test the new readers on the buses, so the launch will now be on the first of April."
+    ],
+    [
+     "R",
+     "Cards will be available free of charge at all public libraries in the city. You won't be able to get one on the bus itself, and some newsagents will also sell them, but they'll charge one pound, so the library is the place to go."
+    ],
+    [
+     "R",
+     "If you still have paper tickets, don't worry. They won't stop working straight away. You can exchange any unused tickets for credit on a CityPass until the end of May."
+    ],
+    [
+     "R",
+     "Some of the fares will be cheaper, but for us the main advantage is speed. At the moment, drivers spend a lot of time selling tickets and giving change. In trials, using the card cut boarding times by half, which means buses will keep to their timetables much better."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 15 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 15 to 20."
+    ],
+    [
+     "R",
+     "Now, the fares. A single journey with the card will cost one pound eighty, which is twenty pence less than a paper ticket. And if you need to change buses, the second bus is free, as long as you board it within sixty minutes of starting your first journey."
+    ],
+    [
+     "R",
+     "There's also a daily cap. However many journeys you make in a day, you'll never be charged more than five pounds. Once you reach that amount, the rest of your journeys that day are free."
+    ],
+    [
+     "R",
+     "Students in full-time education will get thirty per cent off all fares. To get the discount, you'll need to register your card online using your college email address."
+    ],
+    [
+     "R",
+     "And finally, people over sixty-five will continue to travel free, but only after half past nine in the morning on weekdays. At weekends, they can travel free at any time."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "When will the CityPass card be introduced?",
+       "opsi": [
+        [
+         "A",
+         "1 March"
+        ],
+        [
+         "B",
+         "1 April"
+        ],
+        [
+         "C",
+         "1 May"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "1 Maret adalah tanggal awal yang diumumkan; peluncuran diundur ke 1 April untuk pengujian.",
+       "bukti": "so the launch will now be on the first of April."
+      },
+      {
+       "n": 12,
+       "teks": "Where can people get a CityPass card free of charge?",
+       "opsi": [
+        [
+         "A",
+         "on any bus"
+        ],
+        [
+         "B",
+         "at public libraries"
+        ],
+        [
+         "C",
+         "at newsagents"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Gratis di perpustakaan umum. Tidak tersedia di bus, dan agen koran mengenakan £1.",
+       "bukti": "Cards will be available free of charge at all public libraries in the city."
+      },
+      {
+       "n": 13,
+       "teks": "What will happen to unused paper tickets?",
+       "opsi": [
+        [
+         "A",
+         "They will stop working on the launch date."
+        ],
+        [
+         "B",
+         "They can be exchanged for credit until the end of May."
+        ],
+        [
+         "C",
+         "They will be refunded in cash."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tiket kertas tidak langsung mati; bisa ditukar menjadi saldo sampai akhir Mei.",
+       "bukti": "You can exchange any unused tickets for credit on a CityPass until the end of May."
+      },
+      {
+       "n": 14,
+       "teks": "According to the speaker, the main advantage of the card is that",
+       "opsi": [
+        [
+         "A",
+         "fares will be lower."
+        ],
+        [
+         "B",
+         "passengers will board more quickly."
+        ],
+        [
+         "C",
+         "drivers will be safer."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Beberapa tarif memang lebih murah, tetapi keuntungan utamanya kecepatan naik bus (waktu naik turun separuh).",
+       "bukti": "but for us the main advantage is speed."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "CityPass fares",
+     "konten": "Fare | Cost | Details\nSingle journey | £{15} | second bus free if boarded within {16} minutes\nDaily cap | £{17} | no further charge that day\nStudents | {18}% off | register online with a college {19} address\nOver 65s | free | weekdays: only after {20} a.m.",
+     "soal": [
+      {
+       "n": 15,
+       "jawab": [
+        "1.80",
+        "1.8"
+       ],
+       "alasan": "Satu perjalanan dengan kartu £1,80, 20 pence lebih murah dari tiket kertas.",
+       "bukti": "A single journey with the card will cost one pound eighty"
+      },
+      {
+       "n": 16,
+       "jawab": [
+        "60",
+        "sixty"
+       ],
+       "alasan": "Bus kedua gratis jika dinaiki dalam 60 menit sejak perjalanan pertama.",
+       "bukti": "as long as you board it within sixty minutes of starting your first journey."
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "5",
+        "5.00",
+        "five"
+       ],
+       "alasan": "Batas harian £5; perjalanan selanjutnya hari itu gratis.",
+       "bukti": "you'll never be charged more than five pounds."
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "30",
+        "thirty"
+       ],
+       "alasan": "Pelajar penuh waktu mendapat diskon 30%.",
+       "bukti": "Students in full-time education will get thirty per cent off all fares."
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "email",
+        "e-mail"
+       ],
+       "alasan": "Kartu harus didaftarkan daring dengan alamat email kampus.",
+       "bukti": "you'll need to register your card online using your college email address."
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "9.30",
+        "9:30",
+        "930"
+       ],
+       "alasan": "Lansia gratis pada hari kerja hanya setelah pukul 09.30; akhir pekan kapan saja.",
+       "bukti": "but only after half past nine in the morning on weekdays."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "An archaeology dig",
+   "konteks": "Two archaeology students, Lily and Owen, are talking to their tutor about a summer excavation.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "T": {
+     "nama": "Dr Shaw (tutor)",
+     "suara": "norman"
+    },
+    "L": {
+     "nama": "Lily",
+     "suara": "vctk:p233"
+    },
+    "O": {
+     "nama": "Owen",
+     "suara": "vctk:p345"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two archaeology students, Lily and Owen, talking to their tutor about a summer excavation. First, you have some time to look at questions 21 to 24."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 24."
+    ],
+    [
+     "T",
+     "So, how has the first week of the dig been?"
+    ],
+    [
+     "L",
+     "Really interesting, but not what I expected. I thought we'd be digging all day, but most of the time we're scraping away the soil a few centimetres at a time with a trowel. It's incredibly slow. On some days we've only gone down five centimetres."
+    ],
+    [
+     "O",
+     "The weather's been kind, though, and there are loads of volunteers, so there's always someone to talk to."
+    ],
+    [
+     "T",
+     "That's typical of excavation, I'm afraid. Now, next week you'll both be moving off the digging. Your main job will be recording the finds. Every object needs a label showing exactly where it was found and at what depth. Someone else will be washing the pottery, and the site supervisor does the drawings."
+    ],
+    [
+     "L",
+     "OK. That sounds important."
+    ],
+    [
+     "T",
+     "It's essential. A find without a record is almost worthless. Now, Owen, you said you had a concern about the report."
+    ],
+    [
+     "O",
+     "Yes. The deadline's fine, and the word limit is generous. It's just that we haven't found anything very exciting in our trench. I'm worried there won't be much to write about."
+    ],
+    [
+     "T",
+     "That's a very common worry, but finding nothing in one area is still evidence. It tells us where people didn't live or work. My advice is to read the report from the earlier excavation in the nineteen seventies before you start writing. It'll help you to put your trench in context."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 25 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 25 to 30."
+    ],
+    [
+     "T",
+     "Now, let's look at the finds from the whole site so far. You've both been helping to identify them. What about the coins?"
+    ],
+    [
+     "L",
+     "They're Roman. Two of them show the emperor Constantine, so they're from the fourth century."
+    ],
+    [
+     "T",
+     "Good. And the leather shoe from the well?"
+    ],
+    [
+     "O",
+     "At first we thought it might be Roman too, because of where it was found, but the style of the stitching shows it's medieval, probably thirteenth century."
+    ],
+    [
+     "T",
+     "Exactly. What about the glass bottle?"
+    ],
+    [
+     "L",
+     "That's Victorian. It has the name of a local lemonade company on it, and they were only in business in the eighteen eighties."
+    ],
+    [
+     "T",
+     "And the clay pipe?"
+    ],
+    [
+     "O",
+     "Clay pipes go back to the sixteen hundreds, but this one has a decorated bowl that's typical of the Victorian period, so we've put it with the bottle."
+    ],
+    [
+     "T",
+     "Right. And the bone comb?"
+    ],
+    [
+     "L",
+     "That's medieval. There's a very similar one in the city museum from the same period."
+    ],
+    [
+     "T",
+     "And finally, the floor tiles."
+    ],
+    [
+     "O",
+     "They're Roman. They're the small square tiles used in mosaic floors, and they were found next to the wall of the Roman building."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What surprised Lily about the excavation?",
+       "opsi": [
+        [
+         "A",
+         "how slow the work was"
+        ],
+        [
+         "B",
+         "how many volunteers there were"
+        ],
+        [
+         "C",
+         "how good the weather was"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Lily mengira akan menggali sepanjang hari, ternyata kebanyakan mengikis tanah beberapa sentimeter dengan sekop kecil. Relawan dan cuaca disebut Owen.",
+       "bukti": "It's incredibly slow."
+      },
+      {
+       "n": 22,
+       "teks": "Next week, the students' main job will be",
+       "opsi": [
+        [
+         "A",
+         "washing pottery."
+        ],
+        [
+         "B",
+         "recording the finds."
+        ],
+        [
+         "C",
+         "drawing plans of the site."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tugas mereka mencatat temuan; mencuci tembikar dan menggambar dikerjakan orang lain.",
+       "bukti": "Your main job will be recording the finds."
+      },
+      {
+       "n": 23,
+       "teks": "What is Owen worried about?",
+       "opsi": [
+        [
+         "A",
+         "the report deadline"
+        ],
+        [
+         "B",
+         "the word limit"
+        ],
+        [
+         "C",
+         "the lack of interesting finds"
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Tenggat dan batas kata tidak masalah; Owen khawatir parit mereka tidak menghasilkan temuan menarik.",
+       "bukti": "It's just that we haven't found anything very exciting in our trench."
+      },
+      {
+       "n": 24,
+       "teks": "The tutor advises the students to",
+       "opsi": [
+        [
+         "A",
+         "read the report of an earlier excavation."
+        ],
+        [
+         "B",
+         "move to a different trench."
+        ],
+        [
+         "C",
+         "photograph every find."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Dosen menyarankan membaca laporan ekskavasi tahun 1970-an sebelum menulis.",
+       "bukti": "My advice is to read the report from the earlier excavation in the nineteen seventies before you start writing."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Which period does each of the following finds come from?\nWrite the correct letter, A, B or C, next to Questions 25–30.\nNB You may use any letter more than once.",
+     "judul": "Periods",
+     "opsi": [
+      [
+       "A",
+       "Roman"
+      ],
+      [
+       "B",
+       "medieval"
+      ],
+      [
+       "C",
+       "Victorian"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "teks": "the coins",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Koin bergambar Kaisar Konstantinus, abad ke-4: Romawi.",
+       "bukti": "They're Roman. Two of them show the emperor Constantine"
+      },
+      {
+       "n": 26,
+       "teks": "the leather shoe",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Awalnya dikira Romawi karena lokasinya (pengecoh), tetapi jahitannya menunjukkan abad pertengahan.",
+       "bukti": "the style of the stitching shows it's medieval"
+      },
+      {
+       "n": 27,
+       "teks": "the glass bottle",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Bertuliskan nama perusahaan limun yang hanya beroperasi tahun 1880-an: Victoria.",
+       "bukti": "That's Victorian."
+      },
+      {
+       "n": 28,
+       "teks": "the clay pipe",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Pipa tanah liat ada sejak 1600-an (pengecoh), tetapi bowl berhias ini khas periode Victoria.",
+       "bukti": "this one has a decorated bowl that's typical of the Victorian period"
+      },
+      {
+       "n": 29,
+       "teks": "the bone comb",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sisir tulang itu dari abad pertengahan, mirip koleksi museum kota.",
+       "bukti": "That's medieval."
+      },
+      {
+       "n": 30,
+       "teks": "the floor tiles",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ubin persegi kecil untuk lantai mosaik di samping dinding bangunan Romawi.",
+       "bukti": "They're Roman. They're the small square tiles used in mosaic floors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "How habits work",
+   "konteks": "A lecture about the psychology of habits.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "kristin"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about the psychology of habits. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Today I'd like to talk about habits: what they are, how they form, and how we can change them. A habit is an action that's triggered automatically by a cue, without us having to decide to do it. The cue might be a place, a time of day, or another action. For example, many people reach for their phone the moment they wake up, without thinking about it at all."
+    ],
+    [
+     "P",
+     "Habits are far more common than we realise. In one well-known study, people recorded what they were doing and thinking at regular intervals throughout the day. The researchers found that around forty-three per cent of their daily actions were habits, performed while they were thinking about something else."
+    ],
+    [
+     "P",
+     "Psychologists often describe habits as a loop with three parts: a cue, a routine, which is the behaviour itself, and a reward. The reward is what makes the loop worth repeating. Over time, control of the behaviour shifts to a part of the brain called the basal ganglia, and away from the areas responsible for making decisions. That's why habits feel so effortless, and why they're so hard to break."
+    ],
+    [
+     "P",
+     "So how long does it take to form a new habit? You may have heard that it takes twenty-one days, but there's no evidence for that. In a study at University College London, participants chose a new healthy behaviour, such as eating a piece of fruit with lunch, and repeated it every day."
+    ],
+    [
+     "P",
+     "On average, it took about sixty six days."
+    ],
+    [
+     "P",
+     "That is how long the behaviour needed to become automatic, although the range was enormous. Encouragingly, missing a single day did not seriously affect their progress."
+    ],
+    [
+     "P",
+     "One effective way to build a new habit is to attach it to one you already have. For instance, if you want to start stretching, you might do it immediately after brushing your teeth. This technique is sometimes called habit stacking."
+    ],
+    [
+     "P",
+     "Breaking a bad habit is generally harder. Willpower alone rarely works, because the cue keeps triggering the behaviour. A much more effective strategy is to change your environment so that you don't encounter the cue in the first place. If you snack on biscuits while working, don't keep biscuits on your desk."
+    ],
+    [
+     "P",
+     "Interestingly, major life changes, such as moving house or starting a new job, offer a valuable opportunity, because old cues disappear. Researchers call this the habit discontinuity hypothesis. People who moved house, for instance, were more successful at changing how they travelled to work than people who stayed put."
+    ],
+    [
+     "P",
+     "Finally, research suggests that it's easier to replace a habit than to try to eliminate it completely. Simply suppressing a habit tends to leave a gap, and the old behaviour often returns. If you replace it with a different routine that delivers a similar reward, your chances of success are much higher."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Habits",
+     "konten": "# What is a habit?\n- An action triggered automatically by a {31}\n- About {32}% of daily actions are habits\n# The habit loop\n- cue → routine → {33}\n- Control moves away from brain areas responsible for {34}\n# Forming habits\n- UCL study: on average it took {35} days for a behaviour to become automatic\n- Missing one day did not affect {36}\n- Attaching a new habit to an existing one is called habit {37}\n# Breaking habits\n- Change your {38} to avoid the cue\n- Moving house supports the habit {39} hypothesis\n- Replacing a habit works better than {40} it",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "cue"
+       ],
+       "alasan": "Kebiasaan adalah tindakan yang dipicu otomatis oleh isyarat (cue).",
+       "bukti": "A habit is an action that's triggered automatically by a cue"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "43",
+        "forty-three"
+       ],
+       "alasan": "Sekitar 43% tindakan harian adalah kebiasaan.",
+       "bukti": "around forty-three per cent of their daily actions were habits"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "reward"
+       ],
+       "alasan": "Siklus kebiasaan: cue, routine, reward.",
+       "bukti": "and a reward."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "decisions",
+        "decision-making"
+       ],
+       "alasan": "Kendali bergeser ke basal ganglia, menjauh dari area pengambilan keputusan.",
+       "bukti": "and away from the areas responsible for making decisions."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "66",
+        "sixty-six"
+       ],
+       "alasan": "21 hari adalah mitos (pengecoh); rata-rata dalam studi UCL 66 hari.",
+       "bukti": "On average, it took about sixty six days."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "progress"
+       ],
+       "alasan": "Melewatkan satu hari tidak banyak memengaruhi kemajuan.",
+       "bukti": "missing a single day did not seriously affect their progress."
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "stacking"
+       ],
+       "alasan": "Menempelkan kebiasaan baru pada kebiasaan lama disebut habit stacking.",
+       "bukti": "This technique is sometimes called habit stacking."
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "environment"
+       ],
+       "alasan": "Strategi lebih efektif daripada tekad: ubah lingkungan agar tidak bertemu cue.",
+       "bukti": "A much more effective strategy is to change your environment"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "discontinuity"
+       ],
+       "alasan": "Peneliti menyebutnya habit discontinuity hypothesis.",
+       "bukti": "Researchers call this the habit discontinuity hypothesis."
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "suppressing",
+        "eliminating"
+       ],
+       "alasan": "Sekadar menekan kebiasaan meninggalkan celah; menggantinya lebih berhasil.",
+       "bukti": "Simply suppressing a habit tends to leave a gap"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "Navigating by the stars",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>For centuries, European scholars found it hard to believe that the scattered islands of the Pacific had been settled deliberately. When Captain James Cook encountered Polynesian communities across thousands of kilometres of ocean in the 1770s, he was struck by the similarity of their languages, from New Zealand to Hawaii to Easter Island. Yet many later writers argued that the islands must have been reached by accident, by canoes blown off course or drifting with the currents. The idea that people without compasses, charts or metal tools could have navigated such distances on purpose seemed, to them, implausible.</p><p>We now know that this view was badly mistaken. Archaeological and genetic evidence shows that the ancestors of the Polynesians set out from the region of Taiwan and the Philippines several thousand years ago, and that their descendants reached the remote islands of eastern Polynesia, including Hawaii, Rapa Nui and Aotearoa, between roughly 1000 and 1300 CE. Computer simulations have shown that drifting canoes would almost never have reached many of these islands. Their settlement must have been the result of planned voyages, in canoes carrying people, plants and animals.</p><p>The voyagers used double-hulled canoes, two hulls joined by a platform, which were stable in rough seas and could carry heavy loads. Navigation depended on a detailed knowledge of the natural world, passed down orally from one generation of navigators to the next. The most important tool was the night sky. Navigators memorised the points on the horizon where particular stars rose and set, and used these to hold a course. During the day, the sun served a similar purpose, and navigators also steered by the direction of the ocean swells, which could be felt through the hull of the canoe even at night or in cloud.</p><p>Other signs indicated that land was near. Certain seabirds, such as terns and noddies, fly out to sea to fish in the morning and return to land in the evening, so their direction of flight at dawn and dusk pointed towards an island. Clouds tend to form over islands, and may reflect the green colour of a lagoon beneath them. Floating vegetation and changes in the pattern of the swells, as they bend around an island, provided further clues.</p><p>By the twentieth century, this knowledge had largely disappeared from most of Polynesia, partly as a result of colonial rule and the arrival of modern ships. Its revival owes much to a single voyage. In 1976, the Polynesian Voyaging Society sailed Hokule'a, a replica double-hulled canoe, from Hawaii to Tahiti, a distance of over 4,000 kilometres, without instruments. The navigator was Mau Piailug, from the island of Satawal in Micronesia, one of the few people who still practised traditional navigation. The voyage took about a month and demonstrated beyond doubt that such journeys were possible.</p><p>Since then, Hokule'a has sailed around the world, and a new generation of navigators has been trained in traditional methods. For many Pacific Islanders, the revival of wayfinding has become a powerful symbol of cultural pride, a reminder that their ancestors were among the greatest explorers in human history.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Captain Cook noticed that the languages of different Polynesian islands were similar.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Cook terkesan oleh kemiripan bahasa dari Selandia Baru sampai Pulau Paskah.",
+       "bukti": "he was struck by the similarity of their languages"
+      },
+      {
+       "n": 2,
+       "teks": "Computer simulations suggest that drifting canoes could easily have reached the remote islands.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Simulasi menunjukkan kano hanyut hampir tidak pernah mencapai banyak pulau itu.",
+       "bukti": "Computer simulations have shown that drifting canoes would almost never have reached many of these islands."
+      },
+      {
+       "n": 3,
+       "teks": "Double-hulled canoes were unstable in rough seas.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Kano lambung ganda justru stabil di laut berombak.",
+       "bukti": "which were stable in rough seas and could carry heavy loads."
+      },
+      {
+       "n": 4,
+       "teks": "Navigators wrote down their knowledge so that it could be passed on.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Pengetahuan diwariskan secara lisan, bukan tertulis.",
+       "bukti": "passed down orally from one generation of navigators to the next."
+      },
+      {
+       "n": 5,
+       "teks": "Ocean swells could be used for navigation even when the sky could not be seen.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Alun laut bisa dirasakan lewat lambung kano bahkan malam hari atau saat berawan.",
+       "bukti": "which could be felt through the hull of the canoe even at night or in cloud."
+      },
+      {
+       "n": 6,
+       "teks": "Mau Piailug had sailed to Tahiti before the 1976 voyage.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks menyebut Mau Piailug sebagai navigator, tetapi tidak menyebut apakah ia pernah ke Tahiti sebelumnya.",
+       "bukti": "The navigator was Mau Piailug"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Traditional navigation",
+     "konten": "# Signs that land was near\n- Some seabirds return to land in the {7}\n- {8} tend to form over islands\n- Clouds may reflect the colour of a {9}\n- Floating {10} in the water\n# The 1976 voyage\n- Hokule'a was a {11} of a traditional canoe\n- Distance sailed: more than {12} km\n- The journey took about a {13}",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "evening"
+       ],
+       "alasan": "Burung laut tertentu terbang ke laut pagi hari dan kembali ke darat pada sore/malam hari.",
+       "bukti": "fly out to sea to fish in the morning and return to land in the evening"
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "clouds"
+       ],
+       "alasan": "Awan cenderung terbentuk di atas pulau.",
+       "bukti": "Clouds tend to form over islands"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "lagoon"
+       ],
+       "alasan": "Awan bisa memantulkan warna hijau laguna di bawahnya.",
+       "bukti": "may reflect the green colour of a lagoon beneath them."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "vegetation"
+       ],
+       "alasan": "Tumbuhan yang mengapung menjadi petunjuk lain.",
+       "bukti": "Floating vegetation and changes in the pattern of the swells"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "replica"
+       ],
+       "alasan": "Hokule'a adalah replika kano lambung ganda.",
+       "bukti": "a replica double-hulled canoe"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "4,000",
+        "4000"
+       ],
+       "alasan": "Jarak Hawaii–Tahiti lebih dari 4.000 km.",
+       "bukti": "a distance of over 4,000 kilometres, without instruments."
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "month"
+       ],
+       "alasan": "Pelayaran memakan waktu sekitar satu bulan.",
+       "bukti": "The voyage took about a month"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Printing the body",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> When the first 3D printers appeared in the 1980s, they were slow, expensive and used mainly by engineers to make prototypes. Few people imagined that the technology would one day be used in operating theatres. Today, however, medicine is one of the fastest-growing areas of 3D printing, and hospitals around the world are using printed objects to plan operations, replace damaged bones and even help to grow new tissues.</p><p><b>B</b> One of the earliest and most widespread uses is in surgical planning. Using data from CT or MRI scans, a hospital can print an exact model of a patient's heart, skull or tumour. Surgeons can hold the model, study it from every angle and rehearse a difficult operation before they make a single cut. Studies have found that such preparation can shorten operations and reduce complications, particularly in complex cases involving children, whose anatomy may be unusual.</p><p><b>C</b> Printed implants are another growing field. Because a printer can produce almost any shape, implants can be designed to fit an individual patient precisely, rather than chosen from a limited range of standard sizes. Titanium jaw and hip implants are now routinely printed, and their surfaces can be given a porous structure, similar to that of natural bone, which encourages the patient's own bone to grow into the implant and hold it firmly in place.</p><p><b>D</b> Some of the most remarkable cases have involved children. In 2012, surgeons in the United States implanted a printed splint into a baby boy whose windpipe repeatedly collapsed, preventing him from breathing. The splint was made from a material that the body gradually absorbs, so that it held the airway open while the child grew, and then disappeared after about three years. Without it, doctors believed, he would not have survived.</p><p><b>E</b> The most ambitious goal is bioprinting: printing with living cells to create tissues and, eventually, whole organs. Researchers have printed small pieces of skin, cartilage and liver tissue, and in 2022 a woman in the United States received an ear implant printed from her own cells. However, printing complex organs such as kidneys remains a distant prospect. The greatest obstacle is creating the network of tiny blood vessels needed to keep thick tissues alive.</p><p><b>F</b> 3D printing also raises new questions for regulators. Traditional medical devices are manufactured in large numbers and tested before they are approved; a device printed for a single patient cannot be tested in the same way. Some hospitals now print devices themselves, which blurs the line between a hospital and a manufacturer. Regulators in several countries have issued guidance, but many experts believe the rules have not kept pace with the technology.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 14,
+       "teks": "When 3D printers first appeared, they were mainly used",
+       "opsi": [
+        [
+         "A",
+         "by doctors."
+        ],
+        [
+         "B",
+         "to make prototypes."
+        ],
+        [
+         "C",
+         "in schools."
+        ],
+        [
+         "D",
+         "to produce works of art."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Printer 3D awal dipakai insinyur untuk membuat purwarupa.",
+       "bukti": "used mainly by engineers to make prototypes."
+      },
+      {
+       "n": 15,
+       "teks": "Printed models help surgeons mainly by allowing them to",
+       "opsi": [
+        [
+         "A",
+         "practise an operation in advance."
+        ],
+        [
+         "B",
+         "explain operations to patients."
+        ],
+        [
+         "C",
+         "train medical students."
+        ],
+        [
+         "D",
+         "reduce the cost of surgery."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ahli bedah bisa melatih operasi sulit sebelum membuat sayatan pertama.",
+       "bukti": "rehearse a difficult operation before they make a single cut."
+      },
+      {
+       "n": 16,
+       "teks": "The porous surface of printed implants",
+       "opsi": [
+        [
+         "A",
+         "makes them lighter."
+        ],
+        [
+         "B",
+         "helps bone to grow into them."
+        ],
+        [
+         "C",
+         "prevents infection."
+        ],
+        [
+         "D",
+         "makes them cheaper to produce."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Struktur berpori seperti tulang alami mendorong tulang pasien tumbuh ke dalam implan.",
+       "bukti": "which encourages the patient's own bone to grow into the implant"
+      },
+      {
+       "n": 17,
+       "teks": "What happened to the splint implanted in 2012?",
+       "opsi": [
+        [
+         "A",
+         "Surgeons removed it after three years."
+        ],
+        [
+         "B",
+         "It gradually disappeared."
+        ],
+        [
+         "C",
+         "It was replaced with a titanium one."
+        ],
+        [
+         "D",
+         "It became part of the windpipe."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bahan bidai diserap tubuh secara bertahap dan hilang setelah sekitar tiga tahun.",
+       "bukti": "and then disappeared after about three years."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 18,
+       "teks": "Models of organs are printed using data from CT or {18} scans.",
+       "jawab": [
+        "MRI"
+       ],
+       "alasan": "Data diambil dari pemindaian CT atau MRI.",
+       "bukti": "Using data from CT or MRI scans"
+      },
+      {
+       "n": 19,
+       "teks": "Traditional implants are chosen from a limited range of standard {19}.",
+       "jawab": [
+        "sizes"
+       ],
+       "alasan": "Implan biasa dipilih dari ukuran standar yang terbatas.",
+       "bukti": "rather than chosen from a limited range of standard sizes."
+      },
+      {
+       "n": 20,
+       "teks": "In 2022, a patient received an {20} made from her own cells.",
+       "jawab": [
+        "ear implant",
+        "ear"
+       ],
+       "alasan": "Seorang perempuan di AS menerima implan telinga dari selnya sendiri.",
+       "bukti": "in 2022 a woman in the United States received an ear implant printed from her own cells."
+      },
+      {
+       "n": 21,
+       "teks": "To keep thick tissues alive, a network of tiny {21} is needed.",
+       "jawab": [
+        "blood vessels"
+       ],
+       "alasan": "Hambatan terbesar: membuat jaringan pembuluh darah kecil.",
+       "bukti": "The greatest obstacle is creating the network of tiny blood vessels needed to keep thick tissues alive."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [
+      [
+       "A",
+       "Paragraph A"
+      ],
+      [
+       "B",
+       "Paragraph B"
+      ],
+      [
+       "C",
+       "Paragraph C"
+      ],
+      [
+       "D",
+       "Paragraph D"
+      ],
+      [
+       "E",
+       "Paragraph E"
+      ],
+      [
+       "F",
+       "Paragraph F"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 22,
+       "teks": "a reason why customised devices are difficult to test",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "Paragraf F: alat yang dicetak untuk satu pasien tidak bisa diuji dengan cara yang sama.",
+       "bukti": "a device printed for a single patient cannot be tested in the same way."
+      },
+      {
+       "n": 23,
+       "teks": "a reference to patients whose bodies may have an unusual structure",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Paragraf B: kasus anak yang anatominya mungkin tidak biasa.",
+       "bukti": "particularly in complex cases involving children, whose anatomy may be unusual."
+      },
+      {
+       "n": 24,
+       "teks": "an example of a life being saved",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Paragraf D: tanpa bidai itu, bayi diyakini tidak akan selamat.",
+       "bukti": "Without it, doctors believed, he would not have survived."
+      },
+      {
+       "n": 25,
+       "teks": "a contrast between the early and present uses of a technology",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Paragraf A: dulu untuk purwarupa insinyur, kini salah satu bidang medis yang paling cepat tumbuh.",
+       "bukti": "Today, however, medicine is one of the fastest-growing areas of 3D printing"
+      },
+      {
+       "n": 26,
+       "teks": "a suggestion that an aim will not be achieved for a long time",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Paragraf E: mencetak organ kompleks seperti ginjal masih prospek yang jauh.",
+       "bukti": "printing complex organs such as kidneys remains a distant prospect."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The fashion for failure",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Failure has become fashionable. In the technology industry, entrepreneurs speak proudly of their failed start-ups, and conferences invite speakers to describe their biggest mistakes. Business books urge readers to fail fast and fail forward. Behind this enthusiasm lies an appealing idea: that failure is not something to be ashamed of, but a valuable source of learning. There is truth in this idea, but I believe it is often misunderstood, and that the celebration of failure can do as much harm as good.</p><p>Consider first the evidence that people learn from failure. Some of the most convincing comes from aviation. When an aircraft crashes, investigators recover the flight recorders, establish exactly what went wrong, and publish their findings so that the whole industry can learn from them. Pilots are also encouraged to report near misses without fear of punishment. This culture of open reporting is widely credited with making commercial flying one of the safest forms of transport. Healthcare, by contrast, has historically been more reluctant to examine errors openly, partly for fear of legal action, and patient safety experts have argued that this has slowed progress.</p><p>Yet the aviation example shows that learning from failure is not automatic. It depends on systems that collect information about failures, analyse it carefully and share the lessons. Individuals, left to themselves, are often poor at learning from their mistakes. Research by psychologists at the University of Chicago found that people who received feedback about failing at a task learned less than those who were told they had succeeded, apparently because failure threatened their self-esteem, causing them to stop paying attention. It is easier, it seems, to learn from someone else's failure than from our own.</p><p>There is also a danger that the celebration of failure hides the question of who can afford to fail. An entrepreneur from a wealthy family who loses a start-up can usually try again; for someone with debts and no savings, the same failure may be devastating. Talking about failure as an adventure risks ignoring the fact that its costs fall unequally. Moreover, in some fields failure is simply unacceptable. Nobody wants a surgeon or an engineer to fail fast.</p><p>What, then, is the right attitude to failure? I would suggest three principles. First, we should distinguish between failures that result from taking reasonable risks in uncertain situations, which deserve tolerance, and those that result from carelessness, which do not. Second, organisations should invest in the kind of systems that turn failures into lessons, rather than relying on individuals to learn from them alone. Third, we should be honest that failure is usually painful, and that its value lies not in the experience itself but in what is done afterwards.</p><p>None of this means we should return to treating failure as shameful. A culture in which people hide their mistakes is a culture in which the same mistakes are repeated. But the goal should be to learn, not to fail. Failure is sometimes the price of progress; it is not, in itself, an achievement.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What is the writer's view of the idea that failure is a valuable source of learning?",
+       "opsi": [
+        [
+         "A",
+         "It is completely wrong."
+        ],
+        [
+         "B",
+         "It is often misunderstood."
+        ],
+        [
+         "C",
+         "It is a recent invention."
+        ],
+        [
+         "D",
+         "It applies only to business."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Penulis mengakui ada kebenarannya, tetapi menurutnya sering disalahpahami.",
+       "bukti": "There is truth in this idea, but I believe it is often misunderstood"
+      },
+      {
+       "n": 28,
+       "teks": "According to the writer, the safety of commercial flying is largely the result of",
+       "opsi": [
+        [
+         "A",
+         "better aircraft technology."
+        ],
+        [
+         "B",
+         "a culture of open reporting."
+        ],
+        [
+         "C",
+         "stricter pilot training."
+        ],
+        [
+         "D",
+         "government regulation."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Budaya pelaporan terbuka dianggap membuat penerbangan komersial salah satu transportasi teraman.",
+       "bukti": "This culture of open reporting is widely credited with making commercial flying one of the safest forms of transport."
+      },
+      {
+       "n": 29,
+       "teks": "One reason why healthcare has been slower to examine errors is",
+       "opsi": [
+        [
+         "A",
+         "the fear of legal action."
+        ],
+        [
+         "B",
+         "a lack of funding."
+        ],
+        [
+         "C",
+         "a shortage of investigators."
+        ],
+        [
+         "D",
+         "the complexity of medicine."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Sebagian karena takut tuntutan hukum.",
+       "bukti": "partly for fear of legal action"
+      },
+      {
+       "n": 30,
+       "teks": "The University of Chicago research found that people who were told they had failed",
+       "opsi": [
+        [
+         "A",
+         "worked harder afterwards."
+        ],
+        [
+         "B",
+         "learned less."
+        ],
+        [
+         "C",
+         "asked for more feedback."
+        ],
+        [
+         "D",
+         "felt more motivated."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Peserta yang diberi umpan balik gagal belajar lebih sedikit, karena harga dirinya terancam.",
+       "bukti": "people who received feedback about failing at a task learned less than those who were told they had succeeded"
+      },
+      {
+       "n": 31,
+       "teks": "The writer mentions surgeons and engineers to show that",
+       "opsi": [
+        [
+         "A",
+         "in some jobs, failure cannot be accepted."
+        ],
+        [
+         "B",
+         "these professions learn well from mistakes."
+        ],
+        [
+         "C",
+         "failure is more common in technical jobs."
+        ],
+        [
+         "D",
+         "experts rarely make mistakes."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Di beberapa bidang kegagalan sama sekali tidak bisa diterima.",
+       "bukti": "Moreover, in some fields failure is simply unacceptable."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 32,
+       "teks": "People generally learn more easily from their own failures than from other people's.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis menyatakan sebaliknya: lebih mudah belajar dari kegagalan orang lain.",
+       "bukti": "It is easier, it seems, to learn from someone else's failure than from our own."
+      },
+      {
+       "n": 33,
+       "teks": "The costs of failure affect everyone equally.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Biaya kegagalan jatuh secara tidak merata.",
+       "bukti": "its costs fall unequally."
+      },
+      {
+       "n": 34,
+       "teks": "Failures that result from carelessness deserve tolerance.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Hanya kegagalan karena risiko wajar yang pantas ditoleransi; karena kecerobohan tidak.",
+       "bukti": "which deserve tolerance, and those that result from carelessness, which do not."
+      },
+      {
+       "n": 35,
+       "teks": "Technology companies fail more often than other kinds of business.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks menyebut budaya merayakan kegagalan di industri teknologi, tetapi tidak membandingkan tingkat kegagalannya."
+      },
+      {
+       "n": 36,
+       "teks": "Failure should not be regarded as shameful.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Penulis menegaskan kita tidak boleh kembali menganggap kegagalan memalukan.",
+       "bukti": "None of this means we should return to treating failure as shameful."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–F, below.",
+     "judul": "Endings",
+     "opsi": [
+      [
+       "A",
+       "has been less willing to discuss mistakes openly."
+      ],
+      [
+       "B",
+       "depends on what is done after it."
+      ],
+      [
+       "C",
+       "has made flying more dangerous."
+      ],
+      [
+       "D",
+       "share what they discover with the whole industry."
+      ],
+      [
+       "E",
+       "can usually afford to try again."
+      ],
+      [
+       "F",
+       "is greater for individuals than for organisations."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 37,
+       "teks": "Aviation investigators",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Penyelidik penerbangan mempublikasikan temuan agar seluruh industri belajar.",
+       "bukti": "and publish their findings so that the whole industry can learn from them."
+      },
+      {
+       "n": 38,
+       "teks": "Healthcare",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Dunia kesehatan secara historis lebih enggan memeriksa kesalahan secara terbuka.",
+       "bukti": "Healthcare, by contrast, has historically been more reluctant to examine errors openly"
+      },
+      {
+       "n": 39,
+       "teks": "An entrepreneur from a wealthy family",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Wirausahawan dari keluarga kaya biasanya bisa mencoba lagi.",
+       "bukti": "An entrepreneur from a wealthy family who loses a start-up can usually try again"
+      },
+      {
+       "n": 40,
+       "teks": "The value of failure",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Nilai kegagalan terletak pada apa yang dilakukan sesudahnya.",
+       "bukti": "its value lies not in the experience itself but in what is done afterwards."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the average weekly spending of households in one country on five categories in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares how much an average household in one country spent each week on five types of expenditure in 2005 and 2025.\n\nOverall, housing was the largest weekly expense in both years and also saw by far the greatest increase. Spending on most other categories rose as well, with the exception of leisure, which fell slightly.\n\nIn 2005, households spent £85 a week on housing, followed by £60 on food and £55 on transport. Leisure accounted for £50, while communications, such as phone and internet bills, made up only £10.\n\nTwenty years later, weekly housing costs had risen by £55 to £140, meaning that housing alone absorbed almost as much as food and transport combined. Spending on food increased by a quarter to £75, whereas transport costs rose only marginally, to £60. The most dramatic relative change was in communications, which tripled to £30. Leisure was the only category to decline, dropping from £50 to £45, so that by 2025 it had become the second smallest item of expenditure.",
+   "data": {
+    "grafik": {
+     "jenis": "batang",
+     "judul": "Average weekly household spending (£)",
+     "x": [
+      "Food",
+      "Housing",
+      "Transport",
+      "Leisure",
+      "Communications"
+     ],
+     "satuan": "£ per week",
+     "seri": [
+      {
+       "nama": "2005",
+       "y": [
+        60,
+        85,
+        55,
+        50,
+        10
+       ]
+      },
+      {
+       "nama": "2025",
+       "y": [
+        75,
+        140,
+        60,
+        45,
+        30
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan memparafrasekan (average household, weekly spending, five categories, 2005 & 2025).",
+     "Overview: perumahan terbesar dan naik paling banyak; semua naik kecuali leisure.",
+     "Membedakan perubahan absolut (perumahan +£55) dan relatif (komunikasi tiga kali lipat).",
+     "Perbandingan antarkategori (housing hampir sebesar food + transport).",
+     "Kategori yang turun disebut eksplisit.",
+     "Minimal 150 kata; satuan £ per minggu konsisten."
+    ],
+    "kosakata": [
+     "expenditure",
+     "by far the greatest increase",
+     "with the exception of",
+     "accounted for",
+     "absorbed almost as much as",
+     "rose only marginally",
+     "the most dramatic relative change",
+     "tripled",
+     "the second smallest item"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "International tourism has brought enormous benefits to many places. At the same time, some people believe that it threatens the cultures of the countries that tourists visit.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Few industries have grown as quickly as international tourism, which now brings income and jobs to almost every corner of the world. However, some people argue that the arrival of millions of visitors endangers the traditions and identities of host communities. I agree that tourism can damage local cultures, but I believe that, when managed well, it can also help to preserve them.\n\nThere is no doubt that tourism can have harmful effects. In popular destinations, traditional ceremonies are sometimes shortened or changed to suit visitors' schedules, until they become little more than performances staged for cameras. Local crafts may be replaced by cheap souvenirs produced elsewhere, and historic neighbourhoods can lose their residents as houses are converted into holiday rentals, as has happened in parts of several European cities. In such cases, the very culture that attracted tourists in the first place begins to disappear.\n\nOn the other hand, tourism often gives communities strong reasons to protect their heritage. When visitors are willing to pay to see traditional dances, buy handmade textiles or stay in village homes, younger people have an economic incentive to learn skills that might otherwise be abandoned. In parts of Indonesia, for example, interest from tourists has helped to revive traditional weaving, as women can now earn a living from it. Tourism income can also pay for the restoration of temples, museums and historic buildings that governments might not otherwise fund.\n\nWhether tourism harms or helps a culture therefore depends largely on how it is managed. Communities should have a real say in how their traditions are presented, and a fair share of the income should stay with local people rather than going to international companies. Limits on visitor numbers at fragile sites and rules on short-term rentals can also reduce the pressure on residents.\n\nIn conclusion, although tourism can threaten local cultures, I do not believe this is inevitable. With careful planning and community control, it can be a powerful force for keeping traditions alive.",
+   "data": {
+    "poin": [
+     "Posisi parsial yang jelas: setuju ada ancaman, tetapi tidak tak terhindarkan.",
+     "Paragraf dampak negatif dengan contoh konkret (upacara dipentaskan, suvenir murah, rumah jadi sewa liburan).",
+     "Paragraf dampak positif dengan contoh dari pengalaman/negara sendiri (tenun tradisional).",
+     "Paragraf syarat/solusi: partisipasi komunitas, pembagian pendapatan, batas pengunjung.",
+     "Kesimpulan konsisten dengan posisi di pendahuluan.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "host communities",
+     "little more than",
+     "staged for cameras",
+     "the very culture that",
+     "an economic incentive",
+     "might otherwise be abandoned",
+     "have a real say in",
+     "a fair share of",
+     "a powerful force for"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Sport and mobile phones",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about sport. Do you play any sports?",
+      "model": "I play badminton with some colleagues every Friday evening. I'm not particularly good, but it's a great way to unwind at the end of the week."
+     },
+     {
+      "q": "Did you play more sport when you were younger?",
+      "model": "Definitely. At school I played football almost every day, and I was in the school team for a couple of years. These days I simply don't have the time or the energy."
+     },
+     {
+      "q": "Which sports are most popular in your country?",
+      "model": "Football is by far the most popular, both to play and to watch. Badminton is also huge, because Indonesia has produced some world-class players, and people are very proud of them."
+     },
+     {
+      "q": "Now let's talk about mobile phones. How often do you use your mobile phone?",
+      "model": "Far too often, if I'm honest. I use it for work, for messaging, for maps and for reading the news, so it's rarely out of my hand."
+     },
+     {
+      "q": "What do you use your phone for most?",
+      "model": "Probably messaging. Most of my communication with friends and family happens through chat apps, and I hardly ever make actual phone calls any more."
+     },
+     {
+      "q": "Do you think children should have mobile phones?",
+      "model": "I think it depends on their age. A simple phone can be useful for safety when children start going to school on their own, but I don't think young children need a smartphone with full internet access."
+     }
+    ],
+    "kosakata": [
+     "unwind",
+     "I simply don't have the time",
+     "by far the most popular",
+     "world-class",
+     "if I'm honest",
+     "rarely out of my hand",
+     "hardly ever",
+     "it depends on their age"
+    ],
+    "tips": [
+     "Gunakan 'used to' atau past simple untuk membandingkan masa lalu dan sekarang.",
+     "Pengakuan jujur ('Far too often, if I'm honest') terdengar alami dan meningkatkan fluency."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A memorable journey",
+   "teks": "I'd like to describe a boat journey I made from Jayapura to the island of Biak, about three years ago, with two of my university friends.\n\nWe decided to travel by ship rather than fly, partly because it was much cheaper, and partly because we wanted an adventure. The ship left Jayapura in the late afternoon, and the journey took around twenty hours, including a stop at another port along the way.\n\nWe had booked the cheapest tickets, which meant we didn't have a cabin. Instead, we slept on mats on the deck with hundreds of other passengers. At first, I thought it was going to be uncomfortable, but it turned out to be one of the best parts of the trip. People were incredibly friendly. A family next to us shared their food with us, and an old man told us stories about the islands he had visited as a sailor when he was young.\n\nThe moment I remember most clearly was early the next morning. I woke up just before sunrise, and the sea was completely calm. Then a group of dolphins appeared and swam alongside the ship for several minutes. Everybody rushed to the side to watch, and even the crew stopped what they were doing.\n\nI think the journey was so memorable because it was so different from my everyday life. There was no internet signal for most of the trip, so instead of looking at our phones, we talked to strangers and looked at the sea. Since then, whenever I have the choice, I try to travel slowly rather than quickly.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a journey that you remember well.",
+     "poin": [
+      "where you went",
+      "how you travelled",
+      "who you went with"
+     ],
+     "penutup": "and explain why you remember this journey so well."
+    },
+    "kosakata": [
+     "rather than fly",
+     "turned out to be",
+     "the moment I remember most clearly",
+     "swam alongside",
+     "everybody rushed to the side",
+     "so different from my everyday life",
+     "no internet signal",
+     "travel slowly rather than quickly"
+    ],
+    "tips": [
+     "Pilih satu momen puncak (lumba-lumba saat matahari terbit) dan ceritakan secara detail.",
+     "Poin 'who you went with' cukup disebut singkat; fokuskan waktu pada pengalaman dan alasan.",
+     "Akhiri dengan pelajaran atau perubahan sikap ('Since then, ...')."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Travel and transport",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why do some people prefer to travel slowly, by train or boat, rather than by plane?",
+      "model": "Partly for the experience. Travelling slowly lets you see the landscape change and meet other travellers, which you don't get on a plane. For some people, it's also an environmental decision, because flying produces far more carbon emissions per passenger than most trains. And some people simply dislike airports, with all the security checks and waiting."
+     },
+     {
+      "q": "How has the way people travel changed in your country in recent years?",
+      "model": "The biggest change has been the growth of cheap domestic flights. Twenty years ago, flying was something most families did rarely, but now many people fly between islands regularly. At the same time, in big cities, ride-hailing apps have transformed short journeys, because you can order a motorbike taxi in seconds."
+     },
+     {
+      "q": "Do you think governments should spend more on public transport or on roads?",
+      "model": "In cities, I'd say public transport, without a doubt. Building more roads tends to attract more cars, so traffic quickly returns to the same level. Good buses and trains, on the other hand, can move large numbers of people efficiently. In rural areas, though, roads are often the only realistic option, so the balance depends on the region."
+     },
+     {
+      "q": "Will people travel more or less in the future, in your opinion?",
+      "model": "I suspect they'll travel more, because incomes are rising in many countries and more people want to see the world. However, the way they travel may change. If governments introduce higher taxes on flights to reduce emissions, people may take fewer, longer trips, or choose destinations closer to home."
+     }
+    ],
+    "kosakata": [
+     "see the landscape change",
+     "per passenger",
+     "the biggest change has been",
+     "ride-hailing apps",
+     "transformed",
+     "without a doubt",
+     "tends to attract",
+     "the only realistic option",
+     "closer to home"
+    ],
+    "tips": [
+     "Pertanyaan prediksi ('in the future'): gunakan bentuk 'I suspect ... will', 'may', 'If ..., people may ...'.",
+     "Jawaban bersyarat ('in cities ... in rural areas ...') menunjukkan pemikiran yang matang."
+    ]
+   }
+  }
+ ]
+}

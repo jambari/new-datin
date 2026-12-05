@@ -1,0 +1,444 @@
+{
+ "nomor": 6,
+ "judul": "Cacao, Foxes and Fresh Water",
+ "tema": "Reporting lost property · a historic house · a commuting survey · desalination · the history of chocolate · urban foxes · the future of zoos",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Lost property",
+   "konteks": "A woman is phoning a station lost property office about a bag she left on a train.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Lost property officer", "suara": "vctk:p251"},
+    "C": {"nama": "Helen", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Practice Test 6. Listening. Part 1. You will hear a woman phoning a station lost property office about a bag she left on a train. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Lost property office, Central Station. How can I help you?"],
+    ["C", "Hello. I left my bag on a train yesterday, and I'm hoping someone has handed it in."],
+    ["A", "Let's see what we can do. I'll need to fill in a report first. What's your name?"],
+    ["C", "Helen Brockway."],
+    ["A", "Could you spell the surname for me?"],
+    ["C", "B. R. O. C. K. W. A. Y."],
+    ["A", "Thank you. And what kind of bag is it?"],
+    ["C", "It's a rucksack. A green one, quite dark. People sometimes think it's black, but it's definitely green."],
+    ["A", "A dark green rucksack. What was inside it?"],
+    ["C", "My laptop, which is the main thing I'm worried about. Also a scarf, and some documents for work. Luckily, my umbrella was in my hand, so at least I didn't lose that."],
+    ["A", "And where exactly did you leave it?"],
+    ["C", "On the overhead rack, near the door at the end of the carriage."],
+    ["A", "Which train was it?"],
+    ["C", "The one from Oxford. It left at seven fifteen in the morning and got in here just after eight."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["A", "Right. Nothing matching that has come in yet, but items from yesterday's trains are still being sorted, so it may turn up this afternoon. We keep everything for twenty-eight days. After that, items are given to charity."],
+    ["C", "Twenty-eight days. And if it's found, what do I need to bring?"],
+    ["A", "Some photo ID, like a passport or a driving licence, and the reference number I'm going to give you now. It'll be in the email we send you as well. Without the reference number, we can't release anything."],
+    ["C", "OK. When are you open?"],
+    ["A", "Monday to Saturday, from eight until six. We're closed on Sundays."],
+    ["C", "And if I can't come in? I live quite a long way away."],
+    ["A", "We can post it to you. There's a fee of twelve pounds, which covers insured delivery. For a laptop, I'd definitely recommend that."],
+    ["C", "That's fine. Thank you so much."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Lost Property Report",
+     "konten": "Name: Helen {1}\nItem: a {2} rucksack\nContents: a laptop, a {3} and some {4}\nLeft on the overhead rack near the {5}\nTrain: left Oxford at {6} a.m.",
+     "soal": [
+      {"n": 1, "jawab": ["Brockway"], "alasan": "Nama belakang dieja B-R-O-C-K-W-A-Y.", "bukti": "B. R. O. C. K. W. A. Y."},
+      {"n": 2, "jawab": ["green", "dark green"], "alasan": "Ranselnya hijau tua; orang kadang mengira hitam (pengecoh), tetapi pasti hijau.", "bukti": "People sometimes think it's black, but it's definitely green."},
+      {"n": 3, "jawab": ["scarf"], "alasan": "Isi tas: laptop, syal, dan dokumen. Payung dipegang di tangan, jadi tidak ikut hilang.", "bukti": "Also a scarf, and some documents for work."},
+      {"n": 4, "jawab": ["documents"], "alasan": "Selain laptop dan syal, ada beberapa dokumen kerja.", "bukti": "Also a scarf, and some documents for work."},
+      {"n": 5, "jawab": ["door"], "alasan": "Tas diletakkan di rak atas dekat pintu di ujung gerbong.", "bukti": "On the overhead rack, near the door at the end of the carriage."},
+      {"n": 6, "jawab": ["7.15", "7:15", "715"], "alasan": "Kereta berangkat dari Oxford pukul 07.15; 'just after eight' adalah waktu tiba (pengecoh).", "bukti": "It left at seven fifteen in the morning and got in here just after eight."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Lost property – information",
+     "konten": "- Items are kept for {7} days\n- To collect: bring photo ID and the {8} number\n- The office is closed on {9}\n- Items can be posted for a fee of £{10}",
+     "soal": [
+      {"n": 7, "jawab": ["28", "twenty-eight"], "alasan": "Barang disimpan 28 hari, lalu diberikan ke badan amal.", "bukti": "We keep everything for twenty-eight days."},
+      {"n": 8, "jawab": ["reference"], "alasan": "Selain kartu identitas berfoto, wajib membawa nomor referensi.", "bukti": "Without the reference number, we can't release anything."},
+      {"n": 9, "jawab": ["Sundays", "Sunday"], "alasan": "Kantor buka Senin–Sabtu dan tutup hari Minggu.", "bukti": "We're closed on Sundays."},
+      {"n": 10, "jawab": ["12", "twelve"], "alasan": "Pengiriman berasuransi dikenai biaya £12.", "bukti": "There's a fee of twelve pounds, which covers insured delivery."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Ashton Hall",
+   "konteks": "A guide is giving visitors an introduction to a historic house and its gardens.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "G": {"nama": "Guide", "suara": "vctk:p260"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a guide giving visitors an introduction to a historic house and its gardens. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["G", "Good afternoon, and welcome to Ashton Hall. I'm going to give you a short introduction before you explore the house and gardens on your own."],
+    ["G", "The hall was built in 1652 for a wealthy wool merchant, and it remained in the same family for over three hundred years. People often think it was a royal residence, because King Charles the Second stayed here for two nights in 1663, but it was never actually owned by the royal family."],
+    ["G", "The last member of the family to live here, Lady Margaret Ashton, had three children, but none of them wanted to take on the house. In 1958 she gave it to the National Heritage Trust, simply because she could no longer afford to repair the roof."],
+    ["G", "Inside the house, please don't touch the furniture or the paintings. You're welcome to take photographs in most rooms, but photography isn't allowed at all in the library, as some of the books are extremely fragile. You can bring small bags inside, and larger ones can be left in the lockers by the entrance."],
+    ["G", "Most guidebooks highlight the long gallery, with its family portraits, but when we survey our visitors, their favourite room is actually the kitchen. It's been restored to look exactly as it did in 1900, and children love the huge copper pans and the old ice box."],
+    ["G", "When you need a break, the tea room is no longer in the old stables, where it used to be. It's moved to the orangery, which is much lighter. It closes at half past four, and all the cakes are made by bakers in the village."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["G", "Now let me tell you about the gardens. Next to the house is the walled garden, which was originally the kitchen garden. Today it's planted entirely with herbs, more than three hundred varieties, so it smells wonderful at this time of year."],
+    ["G", "Beyond it is our famous maze. It was planted in 1820, which makes it one of the oldest hedge mazes in the country. Don't worry if you get lost; there's a member of staff on a platform in the middle who can direct you out."],
+    ["G", "Then there's the lake. It looks completely natural, but in fact it was dug by hand by around two hundred labourers in the seventeen eighties, which must have been exhausting work."],
+    ["G", "If you have the energy, walk up the hill to the temple. It was built purely as a decoration, but on a clear day you can see three counties from there."],
+    ["G", "And finally, for families, there's an adventure playground near the car park, which is suitable for children under twelve. Enjoy your visit."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Ashton Hall was originally built for", "opsi": [["A", "a member of the royal family."], ["B", "a merchant."], ["C", "a church leader."]], "jawab": ["B"], "alasan": "Dibangun untuk pedagang wol kaya. Raja Charles II hanya menginap dua malam; rumah ini tidak pernah milik keluarga kerajaan.", "bukti": "The hall was built in 1652 for a wealthy wool merchant"},
+      {"n": 12, "teks": "Why did Lady Margaret Ashton give the house away?", "opsi": [["A", "She had no children."], ["B", "She could not pay for repairs."], ["C", "She was moving abroad."]], "jawab": ["B"], "alasan": "Ia punya tiga anak (bukan A); alasannya tidak sanggup lagi membiayai perbaikan atap.", "bukti": "simply because she could no longer afford to repair the roof."},
+      {"n": 13, "teks": "Visitors are not allowed to", "opsi": [["A", "take photographs in the library."], ["B", "bring any bags into the house."], ["C", "use the lockers by the entrance."]], "jawab": ["A"], "alasan": "Foto boleh di sebagian besar ruangan kecuali perpustakaan. Tas kecil boleh dibawa masuk.", "bukti": "but photography isn't allowed at all in the library"},
+      {"n": 14, "teks": "According to visitor surveys, the most popular room is", "opsi": [["A", "the long gallery."], ["B", "the library."], ["C", "the kitchen."]], "jawab": ["C"], "alasan": "Buku panduan menonjolkan long gallery (pengecoh), tetapi survei pengunjung menunjukkan dapur adalah favorit.", "bukti": "their favourite room is actually the kitchen."},
+      {"n": 15, "teks": "The tea room", "opsi": [["A", "is now in the orangery."], ["B", "closes at five o'clock."], ["C", "sells cakes made at the hall."]], "jawab": ["A"], "alasan": "Ruang teh pindah dari kandang kuda ke orangery. Tutup 16.30 (bukan B); kue dibuat tukang roti desa (bukan C).", "bukti": "It's moved to the orangery, which is much lighter."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The gardens",
+     "konten": "- The walled garden is now planted with {16}\n- The maze was planted in {17}\n- The lake was dug by about 200 {18}\n- Three counties can be seen from the {19}\n- The adventure playground is for children under {20}",
+     "soal": [
+      {"n": 16, "jawab": ["herbs"], "alasan": "Dulu kebun dapur, kini seluruhnya ditanami herba (300+ varietas).", "bukti": "Today it's planted entirely with herbs"},
+      {"n": 17, "jawab": ["1820"], "alasan": "Labirin ditanam tahun 1820.", "bukti": "It was planted in 1820"},
+      {"n": 18, "jawab": ["labourers", "laborers"], "alasan": "Danau buatan digali dengan tangan oleh sekitar 200 buruh.", "bukti": "it was dug by hand by around two hundred labourers in the seventeen eighties"},
+      {"n": 19, "jawab": ["temple"], "alasan": "Dari kuil di atas bukit, tiga county terlihat saat cerah.", "bukti": "on a clear day you can see three counties from there."},
+      {"n": 20, "jawab": ["12", "twelve"], "alasan": "Taman bermain petualangan cocok untuk anak di bawah 12 tahun.", "bukti": "which is suitable for children under twelve."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A commuting survey",
+   "konteks": "Two students, Chloe and Sam, are discussing a survey they carried out on how people travel to their university.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "C": {"nama": "Chloe", "suara": "vctk:p228"},
+    "S": {"nama": "Sam", "suara": "vctk:p374"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two students, Chloe and Sam, discussing a survey they carried out on how people travel to their university. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["S", "So, Chloe, we need to write up the commuting survey. Shall we start with why we did it?"],
+    ["C", "Yes. I know I nearly got knocked off my bike on the main road last term, and that got me interested, but that's not really why we chose it. It was because the university is planning to build a new car park, and we thought our data might help them decide whether it's really needed."],
+    ["S", "Right. And then the method. Our first idea was to email the questionnaire to everyone."],
+    ["C", "Which was a disaster. We only got about forty replies. Most of our responses came when we stood at the main entrance in the mornings with tablets and asked people to fill it in on the spot."],
+    ["S", "Yes, that worked much better. And something I didn't expect: more staff responded than students."],
+    ["C", "I was surprised by that too. I assumed students would be more willing, but I suppose staff arrive at more regular times, so we caught more of them."],
+    ["S", "For me, the most important finding is that nearly half of the people who drive said they would cycle if there were safer routes. That's a really strong message for the university."],
+    ["C", "I agree. The journey times were interesting, and so were the bus fares, but that's the result that could actually change something."],
+    ["S", "How should we present the results? I was thinking pie charts."],
+    ["C", "Pie charts are a bit boring, and we'd need about ten of them. Why don't we use a map showing where people travel from, with different colours for each type of transport? It would show the pattern much more clearly."],
+    ["S", "Good idea. Let's do that."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["S", "Now let's go through the results for each group. First-year students?"],
+    ["C", "Most of them live in the halls on the other side of town, so the majority came by bus. The university runs a free service from the halls."],
+    ["S", "And the postgraduates? I remember being surprised by them."],
+    ["C", "Yes, they were the group most likely to cycle. Over half of them came by bike."],
+    ["S", "What about the academic staff?"],
+    ["C", "Most of them drive. Many live outside the city, in villages without good bus services."],
+    ["S", "And the administrative staff?"],
+    ["C", "They had a mix of transport, but what stood out was that they were the least satisfied with their journeys. Lots of them complained about the cost of parking."],
+    ["S", "And finally, the international students."],
+    ["C", "Most of them live in the new accommodation on campus, so they simply walk. Some of them said they'd never used the bus at all."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Why did the students choose commuting as their topic?", "opsi": [["A", "Chloe had had an accident on her bike."], ["B", "The university is planning a new car park."], ["C", "Their tutor asked them to study it."]], "jawab": ["B"], "alasan": "Hampir jatuh dari sepeda bukan alasan utamanya (dan bukan kecelakaan). Alasannya rencana pembangunan lahan parkir baru.", "bukti": "It was because the university is planning to build a new car park"},
+      {"n": 22, "teks": "How did the students collect most of their responses?", "opsi": [["A", "by email"], ["B", "on social media"], ["C", "by asking people at the entrance"]], "jawab": ["C"], "alasan": "Email hanya menghasilkan sekitar 40 jawaban; sebagian besar didapat dengan berdiri di pintu masuk utama membawa tablet.", "bukti": "Most of our responses came when we stood at the main entrance in the mornings with tablets"},
+      {"n": 23, "teks": "What surprised the students about the responses?", "opsi": [["A", "More staff took part than students."], ["B", "Very few people completed the survey."], ["C", "Most people answered by email."]], "jawab": ["A"], "alasan": "Lebih banyak staf yang menjawab daripada mahasiswa.", "bukti": "more staff responded than students."},
+      {"n": 24, "teks": "Sam thinks the most important finding is that", "opsi": [["A", "many drivers would cycle if routes were safer."], ["B", "bus fares are too high."], ["C", "journeys take longer than expected."]], "jawab": ["A"], "alasan": "Hampir separuh pengemudi akan bersepeda jika rute lebih aman; waktu tempuh dan tarif bus hanya 'menarik'.", "bukti": "nearly half of the people who drive said they would cycle if there were safer routes."},
+      {"n": 25, "teks": "The students decide to present their results using", "opsi": [["A", "a map."], ["B", "pie charts."], ["C", "a table."]], "jawab": ["A"], "alasan": "Diagram lingkaran dianggap membosankan; mereka memilih peta asal perjalanan dengan warna per moda transportasi.", "bukti": "Why don't we use a map showing where people travel from"}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What did the survey find about each of the following groups?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 26–30.",
+     "judul": "Findings",
+     "opsi": [["A", "mostly walked"], ["B", "were most likely to cycle"], ["C", "mostly drove"], ["D", "mostly travelled by bus"], ["E", "had the longest journeys"], ["F", "were the least satisfied"], ["G", "used a mixture of trains and buses"]],
+     "soal": [
+      {"n": 26, "teks": "first-year students", "jawab": ["D"], "alasan": "Tinggal di asrama di seberang kota dan sebagian besar naik bus gratis universitas.", "bukti": "so the majority came by bus."},
+      {"n": 27, "teks": "postgraduate students", "jawab": ["B"], "alasan": "Kelompok yang paling mungkin bersepeda; lebih dari separuh datang dengan sepeda.", "bukti": "they were the group most likely to cycle."},
+      {"n": 28, "teks": "academic staff", "jawab": ["C"], "alasan": "Kebanyakan tinggal di desa tanpa bus yang baik, jadi menyetir.", "bukti": "Most of them drive."},
+      {"n": 29, "teks": "administrative staff", "jawab": ["F"], "alasan": "Moda transportasinya campuran, tetapi yang menonjol mereka paling tidak puas.", "bukti": "they were the least satisfied with their journeys."},
+      {"n": 30, "teks": "international students", "jawab": ["A"], "alasan": "Tinggal di asrama baru di kampus, jadi berjalan kaki.", "bukti": "so they simply walk."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Desalination",
+   "konteks": "A lecture about desalination, the process of turning seawater into fresh water.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "norman"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about desalination, the process of turning seawater into fresh water. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good morning. Today's topic is desalination, which means removing salt from seawater to produce water that's fit to drink. Let's begin with why it matters. Although our planet is covered in water, only about three per cent of it is fresh, and most of that is locked up in ice sheets and glaciers. As populations grow and droughts become more frequent, many countries are turning to the sea. Today, more than one hundred and fifty countries use desalination to some extent."],
+    ["P", "There are two main methods. The older one is thermal desalination. Seawater is boiled, and the steam, which contains no salt, is collected and cooled until it turns back into liquid. This is essentially what happens naturally when the sun evaporates water from the ocean and it falls as rain."],
+    ["P", "The second method, which now dominates the industry, is called reverse osmosis. Here, seawater is pushed at very high pressure through a membrane, a thin sheet with pores so small that water molecules can pass through, but salt cannot. The great advantage of reverse osmosis is that it uses much less energy than thermal methods, which is why almost all new plants use it."],
+    ["P", "However, desalination has a number of environmental problems. For every litre of fresh water produced, roughly one and a half litres of brine is left over. This is extremely salty water, and when it's returned to the sea it sinks to the bottom, where it can harm marine life, especially in shallow, enclosed seas."],
+    ["P", "There are also problems at the other end of the process. The intake pipes that draw in seawater can trap small fish and other organisms, and kill them. And inside the plant, the membranes can become blocked by algae, which means they have to be cleaned with chemicals and eventually replaced."],
+    ["P", "Engineers are working on solutions. One promising idea is to treat brine not as waste, but as a resource. It contains valuable materials, and several research teams are developing ways of extracting lithium from it, which is in huge demand for batteries. Another important trend is reducing the carbon footprint of desalination. Since most plants are in hot, sunny regions, more and more of them are being powered by solar energy, and in some places the cost of solar-powered desalination is now competitive with traditional plants."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Desalination",
+     "konten": "# Background\n- Only about {31} per cent of the world's water is fresh\n- More than {32} countries use desalination\n# Methods\n- Thermal: seawater is {33} and the steam is collected\n- Reverse osmosis: water is pushed through a {34}\n- Reverse osmosis uses less {35} than thermal methods\n# Problems\n- Brine can harm {36} life\n- Intake pipes can trap small {37}\n- Membranes can be blocked by {38}\n# Solutions\n- Extracting {39} from brine for batteries\n- Plants powered by {40} energy",
+     "soal": [
+      {"n": 31, "jawab": ["3", "three"], "alasan": "Hanya sekitar tiga persen air di Bumi yang tawar.", "bukti": "only about three per cent of it is fresh"},
+      {"n": 32, "jawab": ["150"], "alasan": "Lebih dari 150 negara memakai desalinasi.", "bukti": "Today, more than one hundred and fifty countries use desalination to some extent."},
+      {"n": 33, "jawab": ["boiled"], "alasan": "Desalinasi termal: air laut direbus dan uapnya dikumpulkan.", "bukti": "Seawater is boiled, and the steam, which contains no salt, is collected"},
+      {"n": 34, "jawab": ["membrane"], "alasan": "Reverse osmosis menekan air melalui membran berpori sangat kecil.", "bukti": "seawater is pushed at very high pressure through a membrane"},
+      {"n": 35, "jawab": ["energy"], "alasan": "Keunggulan utama reverse osmosis: energi jauh lebih sedikit.", "bukti": "it uses much less energy than thermal methods"},
+      {"n": 36, "jawab": ["marine"], "alasan": "Brine tenggelam ke dasar dan bisa merusak kehidupan laut.", "bukti": "where it can harm marine life"},
+      {"n": 37, "jawab": ["fish"], "alasan": "Pipa penyedot bisa menjebak ikan kecil dan organisme lain.", "bukti": "can trap small fish and other organisms"},
+      {"n": 38, "jawab": ["algae"], "alasan": "Membran bisa tersumbat alga.", "bukti": "the membranes can become blocked by algae"},
+      {"n": 39, "jawab": ["lithium"], "alasan": "Beberapa tim mengembangkan cara mengekstrak litium dari brine untuk baterai.", "bukti": "several research teams are developing ways of extracting lithium from it"},
+      {"n": 40, "jawab": ["solar"], "alasan": "Makin banyak instalasi ditenagai energi surya.", "bukti": "more and more of them are being powered by solar energy"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "From bitter drink to chocolate bar",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>The cacao tree, whose seeds are the raw material of chocolate, is native to the tropical rainforests of South America. Recent analysis of residues on ancient pottery from Ecuador suggests that people there were using cacao more than 5,000 years ago, far earlier than was once believed. It was in Mesoamerica, however, the region covering present-day Mexico and Central America, that cacao became central to cultural life. The Olmec, the Maya and later the Aztecs prepared it as a bitter drink, often flavoured with chilli and other spices, and made it frothy by pouring it from one vessel to another from a height.</p><p>For the Maya, cacao had religious significance and was used in ceremonies, including marriages. The Aztecs, who could not grow cacao in the dry highlands around their capital, obtained it through trade and as tribute from conquered regions. Cacao beans were so valuable that they served as a form of money: according to one record from the sixteenth century, a turkey could be bought for 100 beans, and a tomato for one. Counterfeiting was not unknown; fake beans were made by filling empty shells with earth.</p><p>Europeans first encountered cacao in the early sixteenth century, but initially showed little enthusiasm for the bitter drink. It was only after it was sweetened with sugar, and sometimes flavoured with cinnamon and vanilla, that it became fashionable among the Spanish nobility. From Spain, drinking chocolate spread to Italy, France and England during the seventeenth century. In London, chocolate houses opened alongside coffee houses as places where wealthy men met to drink, gamble and discuss politics. Chocolate remained expensive, partly because of heavy import taxes, and was consumed almost exclusively as a drink.</p><p>The transformation of chocolate into a food was the result of a series of nineteenth-century inventions. In 1828, the Dutch chemist Coenraad van Houten patented a press that separated cacao butter from the roasted beans, leaving a powder that mixed easily with water. In 1847, the British firm J. S. Fry and Sons combined cocoa powder, sugar and melted cacao butter to create a paste that could be moulded into bars, producing the first modern chocolate bar. In Switzerland, Daniel Peter used condensed milk, a recent invention of his neighbour Henri Nestlé, to make the first milk chocolate in 1875. Four years later, Rodolphe Lindt invented the conch, a machine that mixed and heated chocolate for many hours, giving it a smooth texture that melted on the tongue.</p><p>These innovations, together with falling sugar prices, made chocolate affordable for ordinary people for the first time. Companies such as Cadbury and Rowntree in Britain and Hershey in the United States built large factories and, in some cases, model villages with housing, schools and parks for their workers.</p><p>Today, the chocolate industry is worth more than 100 billion dollars a year, yet the farmers who grow cacao often earn very little. Around 70 per cent of the world's cacao comes from West Africa, mainly Côte d'Ivoire and Ghana, where most of it is grown on small family farms. Low prices have been linked to poverty and child labour, and the clearing of forests for cacao has contributed to deforestation. Certification schemes and new European Union rules on deforestation aim to address these problems, though critics say progress has been slow. Meanwhile, climate change is expected to make some of the main growing regions less suitable for the crop in the coming decades.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "The earliest known use of cacao by people was in Mesoamerica.", "jawab": ["FALSE"], "alasan": "Bukti tertua berasal dari Ekuador (Amerika Selatan), lebih dari 5.000 tahun lalu; Mesoamerika adalah tempat kakao menjadi pusat budaya, bukan tempat pertama digunakan.", "bukti": "Recent analysis of residues on ancient pottery from Ecuador suggests that people there were using cacao more than 5,000 years ago"},
+      {"n": 2, "teks": "The Aztecs grew cacao in the area around their capital.", "jawab": ["FALSE"], "alasan": "Bangsa Aztec tidak bisa menanam kakao di dataran tinggi kering sekitar ibu kota mereka.", "bukti": "who could not grow cacao in the dry highlands around their capital"},
+      {"n": 3, "teks": "Fake cacao beans were sometimes produced.", "jawab": ["TRUE"], "alasan": "Biji palsu dibuat dengan mengisi kulit kosong dengan tanah.", "bukti": "fake beans were made by filling empty shells with earth."},
+      {"n": 4, "teks": "Europeans liked the taste of cacao as soon as they tried it.", "jawab": ["FALSE"], "alasan": "Awalnya orang Eropa kurang antusias dengan minuman pahit itu.", "bukti": "initially showed little enthusiasm for the bitter drink."},
+      {"n": 5, "teks": "Women were not allowed into London's chocolate houses.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut pria kaya bertemu di sana; tidak ada informasi tentang larangan bagi perempuan.", "bukti": "places where wealthy men met to drink, gamble and discuss politics."},
+      {"n": 6, "teks": "Taxes were one reason why chocolate was expensive in Europe.", "jawab": ["TRUE"], "alasan": "Cokelat tetap mahal, sebagian karena pajak impor yang tinggi.", "bukti": "partly because of heavy import taxes"},
+      {"n": 7, "teks": "Hershey's factory was larger than Cadbury's.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut perusahaan-perusahaan itu membangun pabrik besar, tanpa membandingkan ukurannya.", "bukti": "built large factories"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Chocolate becomes a food",
+     "konten": "In 1828, van Houten patented a {8} that removed cacao butter from the beans. In 1847, Fry and Sons produced the first modern chocolate {9}. Daniel Peter made milk chocolate using condensed milk, which had been invented by his {10}. Lindt's machine, the {11}, gave chocolate a smooth texture. Lower prices for {12} also helped to make chocolate affordable. Today, about {13} per cent of the world's cacao comes from West Africa.",
+     "soal": [
+      {"n": 8, "jawab": ["press"], "alasan": "Van Houten mematenkan alat pres yang memisahkan lemak kakao.", "bukti": "patented a press that separated cacao butter from the roasted beans"},
+      {"n": 9, "jawab": ["bar"], "alasan": "Fry and Sons menghasilkan batang cokelat modern pertama.", "bukti": "producing the first modern chocolate bar."},
+      {"n": 10, "jawab": ["neighbour", "neighbor"], "alasan": "Susu kental manis ditemukan tetangganya, Henri Nestlé.", "bukti": "a recent invention of his neighbour Henri Nestlé"},
+      {"n": 11, "jawab": ["conch"], "alasan": "Lindt menemukan conch, mesin pengaduk dan pemanas.", "bukti": "Rodolphe Lindt invented the conch"},
+      {"n": 12, "jawab": ["sugar"], "alasan": "Harga gula yang turun ikut membuat cokelat terjangkau.", "bukti": "These innovations, together with falling sugar prices, made chocolate affordable for ordinary people for the first time."},
+      {"n": 13, "jawab": ["70"], "alasan": "Sekitar 70% kakao dunia berasal dari Afrika Barat.", "bukti": "Around 70 per cent of the world's cacao comes from West Africa"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Foxes in the city",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Red foxes have lived in British cities since at least the 1930s, when the rapid spread of suburbs with large gardens created what proved to be ideal habitat. Today they are found in most British towns and cities, and similar populations have become established in cities as far apart as Zurich, Melbourne and Toronto. Estimates suggest that well over 100,000 foxes live in the urban areas of Britain alone.</p><p><b>B</b> Urban foxes are not, as is sometimes claimed, a separate breed driven into towns by hunting or by the destruction of rural habitat. Genetic studies show that they are the same species as their country cousins, and that town and country foxes interbreed. However, urban foxes have adapted their behaviour in significant ways. They are active mainly at night, when the streets are quiet, and they live in smaller territories than rural foxes, because food in cities is more concentrated.</p><p><b>C</b> Much of that food comes from people. Studies in the city of Bristol, which has been the focus of long-term fox research since the 1970s, found that a substantial part of the foxes' diet came from food deliberately put out for them by householders, and a further share from scavenging leftovers and pet food. Foxes also hunt rats, mice and pigeons, and eat earthworms, insects and fruit. Contrary to popular belief, they rarely depend on rubbish bins, most of which are too secure for them to open.</p><p><b>D</b> In 1994, the Bristol fox population was devastated by an outbreak of mange, a skin disease caused by a parasitic mite. Within two years, the population had fallen by more than 95 per cent. The outbreak gave researchers a rare opportunity to observe what happens when foxes disappear from a city. Recovery was slow, partly because so few foxes remained to breed.</p><p><b>E</b> Attitudes towards urban foxes are sharply divided. Surveys have found that a majority of city residents enjoy seeing foxes, and many feed them. Others regard them as pests that dig up gardens, scream at night during the breeding season and leave droppings on lawns. Reports of foxes attacking people are extremely rare, although a small number of incidents involving young children have received intense media coverage. Some councils receive hundreds of complaints a year.</p><p><b>F</b> Controlling urban foxes has proved difficult. Killing them is unpopular with many residents and rarely effective, since the territory of a fox that has been removed is quickly taken over by another. Most experts recommend instead that people make their gardens less attractive to foxes, for example by blocking gaps under sheds, where foxes often make their dens, and by not leaving food out. Some researchers argue that cities should accept foxes as part of urban wildlife, and focus on helping people to live alongside them.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"]],
+     "soal": [
+      {"n": 14, "teks": "a description of how a disease affected a population", "jawab": ["D"], "alasan": "Paragraf D: wabah kudis (mange) 1994 menurunkan populasi rubah Bristol lebih dari 95%.", "bukti": "In 1994, the Bristol fox population was devastated by an outbreak of mange"},
+      {"n": 15, "teks": "a reason why killing foxes does not reduce their numbers", "jawab": ["F"], "alasan": "Paragraf F: wilayah rubah yang dibunuh segera diambil alih rubah lain.", "bukti": "since the territory of a fox that has been removed is quickly taken over by another."},
+      {"n": 16, "teks": "a mistaken belief about the origin of urban foxes", "jawab": ["B"], "alasan": "Paragraf B: rubah kota bukan ras terpisah seperti yang kadang diklaim.", "bukti": "Urban foxes are not, as is sometimes claimed, a separate breed"},
+      {"n": 17, "teks": "examples of cities outside Britain where foxes live", "jawab": ["A"], "alasan": "Paragraf A menyebut Zurich, Melbourne, dan Toronto.", "bukti": "cities as far apart as Zurich, Melbourne and Toronto."},
+      {"n": 18, "teks": "a reference to noise made by foxes", "jawab": ["E"], "alasan": "Paragraf E: rubah menjerit pada malam hari saat musim kawin.", "bukti": "scream at night during the breeding season"},
+      {"n": 19, "teks": "a common misunderstanding about how foxes find food", "jawab": ["C"], "alasan": "Paragraf C: berlawanan dengan anggapan umum, rubah jarang bergantung pada tempat sampah.", "bukti": "Contrary to popular belief, they rarely depend on rubbish bins"}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 20, "teks": "Urban foxes live in smaller territories than rural foxes because", "opsi": [["A", "cities are more crowded."], ["B", "food is more concentrated."], ["C", "they avoid contact with people."], ["D", "they are physically smaller."]], "jawab": ["B"], "alasan": "Wilayahnya lebih kecil karena makanan di kota lebih terkonsentrasi.", "bukti": "because food in cities is more concentrated."},
+      {"n": 21, "teks": "What happened to the Bristol fox population after 1994?", "opsi": [["A", "It recovered within two years."], ["B", "It fell by more than 95 per cent."], ["C", "It moved to the countryside."], ["D", "It was replaced by foxes from other cities."]], "jawab": ["B"], "alasan": "Dalam dua tahun populasi turun lebih dari 95%; pemulihannya lambat (bukan A).", "bukti": "Within two years, the population had fallen by more than 95 per cent."},
+      {"n": 22, "teks": "According to paragraph E, attacks by foxes on people", "opsi": [["A", "are becoming more common."], ["B", "happen very rarely."], ["C", "mainly involve adults."], ["D", "are seldom reported in the media."]], "jawab": ["B"], "alasan": "Laporan serangan rubah terhadap manusia sangat jarang; beberapa kasus justru mendapat liputan media besar (bukan D).", "bukti": "Reports of foxes attacking people are extremely rare"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Living with foxes",
+     "konten": "Instead of killing foxes, most experts advise people to make their gardens less {23} to them. They recommend blocking gaps under {24}, which foxes often use for their {25}, and not leaving any {26} out.",
+     "soal": [
+      {"n": 23, "jawab": ["attractive"], "alasan": "Para ahli menyarankan membuat kebun kurang menarik bagi rubah.", "bukti": "Most experts recommend instead that people make their gardens less attractive to foxes"},
+      {"n": 24, "jawab": ["sheds"], "alasan": "Celah di bawah gudang kebun (sheds) sebaiknya ditutup.", "bukti": "by blocking gaps under sheds, where foxes often make their dens"},
+      {"n": 25, "jawab": ["dens"], "alasan": "Di bawah gudang itulah rubah sering membuat sarang (dens).", "bukti": "by blocking gaps under sheds, where foxes often make their dens"},
+      {"n": 26, "jawab": ["food"], "alasan": "Jangan meninggalkan makanan di luar.", "bukti": "and by not leaving food out."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Do zoos still have a purpose?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Few institutions provoke such mixed feelings as the zoo. Every year, an estimated 700 million people visit zoos and aquariums worldwide, many of them children seeing a living elephant or tiger for the first time. Yet for a growing number of critics, keeping wild animals in captivity for human entertainment is impossible to justify. The modern zoo industry has responded by redefining its purpose: no longer a collection of animals for public amusement, it now presents itself as a centre for conservation, education and research. Whether that claim stands up to scrutiny is a question worth examining carefully.</p><p>There is no doubt that zoos have contributed to some notable conservation successes. The Arabian oryx, which was extinct in the wild by 1972, was saved by a breeding programme based on a small number of captive animals, and was later reintroduced to Oman and other countries. The California condor, reduced to just 27 birds in the 1980s, now numbers several hundred, thanks largely to captive breeding at zoos in the United States. Przewalski's horse and the black-footed ferret have similar stories. Without zoos, these species would almost certainly have disappeared.</p><p>However, such cases are the exception rather than the rule. The majority of animals in zoos belong to species that are not threatened, and only a small proportion of zoo species are part of programmes that aim to return animals to the wild. Moreover, the animals that attract the most visitors, such as elephants, polar bears and big cats, are often those that cope worst with captivity. Elephants in European zoos were found in one study to live significantly shorter lives than those in protected areas in Africa and Asia. Polar bears, which in the wild may range over thousands of square kilometres, often show repetitive behaviours, such as pacing, that are widely regarded as signs of stress.</p><p>Zoos' claims about education are also open to question. Supporters point to surveys showing that visitors leave with greater knowledge of biodiversity. Critics reply that these surveys rarely measure whether visitors change their behaviour, and that watching a bored animal in an enclosure may teach the wrong lessons about how wild animals live. In my view, both sides overstate their case. A well-designed zoo visit can inspire genuine interest in nature, particularly among children, but a poor one is little more than a day out.</p><p>What, then, should be done? Some campaigners argue that zoos should be phased out altogether. I think this would be a mistake, at least for now. As habitats continue to disappear, captive populations may become the last refuge for an increasing number of species, and zoos possess skills in animal care, veterinary medicine and breeding that cannot easily be replaced. The better course is to reform zoos rather than abolish them.</p><p>Reform would mean several things. Zoos should concentrate on species for which captivity offers a genuine conservation benefit, and stop keeping animals, such as polar bears and orcas, whose needs cannot be met in captivity. A larger share of their income should be spent on protecting habitats in the wild, which is ultimately the only way to secure the future of most species. And they should be judged not by the number of visitors they attract, but by the number of species they help to save. A zoo that meets these standards deserves our support; one that does not deserves our criticism.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "According to the first paragraph, how has the zoo industry responded to its critics?", "opsi": [["A", "by keeping fewer animals"], ["B", "by changing the way it describes its role"], ["C", "by charging lower prices"], ["D", "by focusing on children"]], "jawab": ["B"], "alasan": "Industri kebun binatang mendefinisikan ulang tujuannya sebagai pusat konservasi, pendidikan, dan riset.", "bukti": "The modern zoo industry has responded by redefining its purpose"},
+      {"n": 28, "teks": "The writer mentions the Arabian oryx as an example of", "opsi": [["A", "a species saved by breeding animals in captivity."], ["B", "a species that zoos failed to protect."], ["C", "an animal that does not cope well in zoos."], ["D", "an animal that attracts many visitors."]], "jawab": ["A"], "alasan": "Oryx Arab diselamatkan oleh program pembiakan dari sedikit hewan di penangkaran.", "bukti": "was saved by a breeding programme based on a small number of captive animals"},
+      {"n": 29, "teks": "What does the writer say about the animals that are most popular with visitors?", "opsi": [["A", "They usually belong to endangered species."], ["B", "They often suffer in captivity."], ["C", "They breed successfully in zoos."], ["D", "They are cheap to look after."]], "jawab": ["B"], "alasan": "Hewan yang paling menarik pengunjung sering justru paling sulit beradaptasi di penangkaran.", "bukti": "are often those that cope worst with captivity."},
+      {"n": 30, "teks": "Pacing by polar bears is mentioned as", "opsi": [["A", "a sign that the animals are under stress."], ["B", "a natural form of exercise."], ["C", "evidence of hunger."], ["D", "a result of a poor diet."]], "jawab": ["A"], "alasan": "Perilaku berulang seperti mondar-mandir dianggap tanda stres.", "bukti": "that are widely regarded as signs of stress."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Most animals kept in zoos belong to threatened species.", "jawab": ["NO"], "alasan": "Mayoritas hewan di kebun binatang justru dari spesies yang tidak terancam.", "bukti": "The majority of animals in zoos belong to species that are not threatened"},
+      {"n": 32, "teks": "Both supporters and critics of zoos exaggerate their arguments about education.", "jawab": ["YES"], "alasan": "Penulis menilai kedua pihak melebih-lebihkan argumennya.", "bukti": "In my view, both sides overstate their case."},
+      {"n": 33, "teks": "Zoos should be closed as soon as possible.", "jawab": ["NO"], "alasan": "Penulis menganggap menghapus kebun binatang sekarang adalah kesalahan.", "bukti": "I think this would be a mistake, at least for now."},
+      {"n": 34, "teks": "Zoos have expertise that would be hard to replace.", "jawab": ["YES"], "alasan": "Kebun binatang punya keahlian perawatan, kedokteran hewan, dan pembiakan yang sulit digantikan.", "bukti": "zoos possess skills in animal care, veterinary medicine and breeding that cannot easily be replaced."},
+      {"n": 35, "teks": "Zoos should no longer keep polar bears.", "jawab": ["YES"], "alasan": "Penulis menyarankan berhenti memelihara hewan seperti beruang kutub dan orca.", "bukti": "and stop keeping animals, such as polar bears and orcas, whose needs cannot be met in captivity."},
+      {"n": 36, "teks": "Zoos in Europe are better managed than those in North America.", "jawab": ["NOT GIVEN"], "alasan": "Teks tidak membandingkan pengelolaan kebun binatang Eropa dan Amerika Utara."}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "The writer's proposals",
+     "konten": "The writer believes that zoos should be {37} rather than abolished. They should concentrate on species that gain a real conservation {38} from captivity, spend more of their income on protecting {39} in the wild, and be judged by the number of species they help to save, rather than by visitor {40}.",
+     "opsi": [["A", "reformed"], ["B", "closed"], ["C", "benefit"], ["D", "habitats"], ["E", "numbers"], ["F", "income"], ["G", "animals"], ["H", "risk"]],
+     "soal": [
+      {"n": 37, "jawab": ["A"], "alasan": "Jalan yang lebih baik: mereformasi, bukan menghapus kebun binatang.", "bukti": "The better course is to reform zoos rather than abolish them."},
+      {"n": 38, "jawab": ["C"], "alasan": "Fokus pada spesies yang benar-benar mendapat manfaat konservasi dari penangkaran.", "bukti": "species for which captivity offers a genuine conservation benefit"},
+      {"n": 39, "jawab": ["D"], "alasan": "Lebih banyak pendapatan untuk melindungi habitat di alam liar.", "bukti": "A larger share of their income should be spent on protecting habitats in the wild"},
+      {"n": 40, "jawab": ["E"], "alasan": "Dinilai bukan dari jumlah pengunjung, melainkan jumlah spesies yang diselamatkan.", "bukti": "not by the number of visitors they attract"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The graph below shows the percentage of electricity generated from renewable sources in three countries between 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph illustrates the proportion of electricity produced from renewable sources in three countries, A, B and C, over a twenty-year period from 2000.\n\nOverall, renewable electricity became considerably more important in Countries A and B, with growth accelerating after 2010, whereas the figure for Country C remained broadly stable. By 2020, Country A had the highest share and Country C the lowest.\n\nIn 2000, Country C generated the largest proportion of its electricity from renewables, at 30%, compared with 18% in Country A and only 5% in Country B. Over the following decade, Country C's share edged down slightly to 27%, while the figures for A and B rose only modestly, to 25% and 10% respectively.\n\nAfter 2010, however, the picture changed significantly. Country A's share almost doubled, reaching 48% in 2020. Country B saw the most dramatic growth of all, with its figure quadrupling from 10% to 40%, overtaking Country C around 2015. Meanwhile, Country C's share continued to fall slightly to 26% in 2015 before recovering to 29% at the end of the period, almost exactly where it had started.",
+   "data": {
+    "grafik": {"jenis": "garis", "judul": "Electricity generated from renewable sources (%)", "x": ["2000", "2005", "2010", "2015", "2020"], "satuan": "% of total electricity", "seri": [{"nama": "Country A", "y": [18, 20, 25, 35, 48]}, {"nama": "Country B", "y": [5, 6, 10, 22, 40]}, {"nama": "Country C", "y": [30, 28, 27, 26, 29]}]},
+    "poin": [
+     "Pendahuluan: parafrase (proportion of electricity, renewable sources, three countries, 2000–2020).",
+     "Overview: A dan B naik tajam terutama setelah 2010; C relatif stabil; urutan akhir A > B > C.",
+     "Pembagian periode yang logis (2000–2010 vs 2010–2020) memudahkan pembaca.",
+     "Titik persilangan disebut (B melampaui C sekitar 2015).",
+     "Kata perubahan bervariasi: edged down, rose modestly, almost doubled, quadrupling.",
+     "Tidak ada penjelasan sebab yang tidak ada di grafik.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["over a twenty-year period", "accelerating after", "remained broadly stable", "edged down slightly", "rose only modestly", "respectively", "the picture changed significantly", "quadrupling", "overtaking", "almost exactly where it had started"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people think that employers should allow their staff to work from home. Others believe that employees should work in the office.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Since the pandemic, working from home has changed from a rare privilege into a normal arrangement for millions of office workers. While some argue that employers should allow it as widely as possible, others insist that staff belong in the office. In my opinion, the best solution for most organisations lies between these two positions.\n\nThose in favour of remote work point to clear benefits for employees. Without a daily commute, workers save time and money, and many report a better balance between their jobs and family life. Parents, for example, can be at home when their children return from school. Remote work also widens the pool of talent available to employers, since they can hire skilled people who live far from the office, including those with disabilities for whom travelling is difficult. In addition, many people find that they can concentrate better at home, away from the interruptions of an open-plan office.\n\nOn the other hand, there are strong arguments for working in the office. Collaboration is often easier face to face, and informal conversations in corridors or at lunch can lead to new ideas that would never emerge in scheduled video calls. Young employees, in particular, learn a great deal by watching and listening to experienced colleagues, something that is much harder online. Furthermore, some workers find it difficult to separate work from home life when both happen in the same place, and they may end up working longer hours or feeling isolated.\n\nIn my view, a hybrid model, in which employees spend part of the week in the office and part at home, offers the advantages of both approaches. Days in the office can be used for meetings, training and teamwork, while focused individual tasks can be done at home. The exact balance should depend on the nature of the job and the needs of the team, rather than on a fixed rule.\n\nIn conclusion, both remote and office work have real merits, but a flexible combination of the two is likely to make employees both happier and more productive.",
+   "data": {
+    "poin": [
+     "Pendahuluan menyajikan dua pandangan dan menandai posisi Anda (di antara keduanya).",
+     "Paragraf pandangan 1 (kerja dari rumah): waktu & biaya, keseimbangan hidup, kumpulan talenta, konsentrasi.",
+     "Paragraf pandangan 2 (kantor): kolaborasi, pembelajaran karyawan muda, batas kerja-rumah.",
+     "Paragraf opini terpisah: model hibrida dengan alasan spesifik.",
+     "Kesimpulan merangkum tanpa ide baru.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["a rare privilege", "widens the pool of talent", "open-plan office", "face to face", "would never emerge", "separate work from home life", "a hybrid model", "the nature of the job", "real merits"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Food and weekends",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about food. What kind of food do you like?", "model": "I love seafood, especially grilled fish with spicy sambal. Where I live, fish is very fresh and cheap, so I eat it several times a week."},
+     {"q": "Do you often cook at home?", "model": "Not as often as I'd like. During the week I usually eat simple meals or buy food from a stall near my office, but at weekends I try to cook something more interesting."},
+     {"q": "Is there any food you didn't like as a child but enjoy now?", "model": "Yes, bitter melon. When I was a child I refused to eat it, but now I actually enjoy it, especially fried with eggs. I think our taste changes as we get older."},
+     {"q": "Now let's talk about weekends. What do you usually do at weekends?", "model": "On Saturdays I usually catch up on chores, like cleaning and shopping, and on Sundays I try to relax. I often meet friends or spend time with my family."},
+     {"q": "Do you prefer to spend your weekends at home or going out?", "model": "A bit of both. After a busy week, I like having a quiet morning at home, but by the afternoon I usually get restless and want to go out somewhere, even if it's just for a walk."},
+     {"q": "Are weekends different now from when you were a child?", "model": "Very different. As a child, weekends were completely free, and I spent them playing outside with my neighbours. Now there's always something I need to get done, so they go much more quickly."}
+    ],
+    "kosakata": ["several times a week", "not as often as I'd like", "refused to eat", "catch up on chores", "a bit of both", "get restless", "get done", "they go much more quickly"],
+    "tips": ["Gunakan perbandingan masa kecil vs sekarang (used to, now) untuk menunjukkan tenses.", "Jawaban 'a bit of both' boleh asalkan dijelaskan kapan memilih masing-masing."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "An important object",
+   "teks": "I'd like to talk about an old wristwatch that belonged to my grandfather. It's not expensive or particularly beautiful, but it's probably the most precious thing I own.\n\nIt's a simple mechanical watch with a round silver face and a brown leather strap, which I've had to replace twice. You have to wind it every morning, otherwise it stops. My grandfather bought it in the nineteen seventies, when he got his first permanent job as a teacher, and he wore it every single day for more than forty years.\n\nHe gave it to me just before I left home to go to university. I remember he took it off his wrist, put it in my hand and told me that it had never been late for anything, so I shouldn't be either. At the time I thought it was a bit of a joke, but it turned out to be good advice.\n\nI don't wear it every day, because I'm worried about damaging it. I usually keep it in a small box in my drawer and wear it on special occasions, like exams, job interviews or family celebrations. Somehow it makes me feel calmer, as if he's there with me.\n\nThe reason it's so important to me is that my grandfather passed away a few years ago, and the watch is a constant reminder of him and of the values he believed in, like hard work and punctuality. Whenever I wind it in the morning, I think of him doing exactly the same thing. I hope one day I'll be able to pass it on to my own children or grandchildren.",
+   "data": {
+    "kartu": {"topik": "Describe an object that is important to you.", "poin": ["what the object is", "how you got it", "how often you use it"], "penutup": "and explain why it is important to you."},
+    "kosakata": ["the most precious thing I own", "every single day", "it turned out to be good advice", "on special occasions", "somehow it makes me feel", "a constant reminder of", "punctuality", "passed away", "pass it on to"],
+    "tips": ["Deskripsikan bentuk fisik benda secara singkat (bahan, warna, ukuran) sebelum ceritanya.", "Kalimat langsung dari orang lain ('he told me that...') membuat cerita hidup dan menunjukkan reported speech.", "Nilai emosional lebih kuat daripada nilai uang untuk poin 'why'."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Possessions and shopping habits",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do people like to keep objects from the past?", "model": "Mainly because objects carry memories. A photo, a letter or a piece of jewellery can bring back a person or a period of life much more powerfully than simply thinking about it. Some people also keep old things because they feel a sense of responsibility to preserve family history for the next generation."},
+     {"q": "Do you think people today own too many things?", "model": "In many cases, yes. Cheap manufacturing and online shopping have made it very easy to buy things we don't really need, and a lot of them are thrown away after a short time. I think that's bad for the environment and doesn't necessarily make people happier. That said, owning things isn't wrong in itself; the problem is buying without thinking."},
+     {"q": "How has advertising changed the way people shop?", "model": "Advertising has become much more personal. In the past, everyone saw the same adverts on television, but now online adverts are targeted at individuals based on their searches and their social media activity. That makes them very persuasive, because they show you exactly what you're likely to want at the moment you're most likely to buy it."},
+     {"q": "Some people say that experiences, like travel, bring more happiness than possessions. Do you agree?", "model": "Largely, yes. The excitement of a new phone fades after a few weeks, but memories of a trip with friends can last a lifetime, and they often become part of who we are. Having said that, some possessions do bring lasting happiness, especially when they're connected to experiences, like a musical instrument or a good pair of hiking boots."}
+    ],
+    "kosakata": ["bring back", "a sense of responsibility", "isn't wrong in itself", "buying without thinking", "targeted at individuals", "persuasive", "fades after a few weeks", "last a lifetime", "Having said that,"],
+    "tips": ["Gunakan frasa penyeimbang seperti 'That said,' dan 'Having said that,' untuk menunjukkan pemikiran kritis.", "Contoh konkret (ponsel baru vs perjalanan) membuat jawaban abstrak lebih kuat."]
+   }
+  }
+ ]
+}

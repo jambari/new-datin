@@ -1,0 +1,1792 @@
+{
+ "nomor": 12,
+ "judul": "Lightning, Print and Happiness",
+ "tema": "Swimming lessons for a child · a supermarket staff induction · adapting a novel for film · the economics of happiness · the printing press · lightning · is homework worth it?",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Swimming lessons",
+   "konteks": "A father is phoning a swimming school to book lessons for his daughter.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Receptionist",
+     "suara": "vctk:p228"
+    },
+    "C": {
+     "nama": "Mr Delaney",
+     "suara": "john"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 12. Listening. Part 1. You will hear a father phoning a swimming school to book lessons for his daughter. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good afternoon, Splash Swimming School."
+    ],
+    [
+     "C",
+     "Hello. I'd like to book some swimming lessons for my daughter."
+    ],
+    [
+     "A",
+     "Of course. How old is she?"
+    ],
+    [
+     "C",
+     "She's seven. She'll be eight in March."
+    ],
+    [
+     "A",
+     "And can she swim at all?"
+    ],
+    [
+     "C",
+     "She can swim about five metres without armbands, but she's not very confident in deep water."
+    ],
+    [
+     "A",
+     "Then she'd go into our Dolphins group. That's for children who can swim a short distance but need to build confidence. The beginners' group, Starfish, is for children who can't swim at all."
+    ],
+    [
+     "C",
+     "Dolphins sounds right. When are the lessons?"
+    ],
+    [
+     "A",
+     "Dolphins classes are on Tuesdays at half past four, or Saturdays at ten. The Saturday class is full at the moment, I'm afraid, but there are places on Tuesday."
+    ],
+    [
+     "C",
+     "Tuesday's fine. She finishes school at three thirty."
+    ],
+    [
+     "A",
+     "Each lesson lasts thirty minutes, and there are no more than six children in each group."
+    ],
+    [
+     "C",
+     "That's good. And how much does it cost?"
+    ],
+    [
+     "A",
+     "We charge by the term. A term is ten weeks, and the fee is eighty five pounds. If you have more than one child with us, the second child gets ten per cent off."
+    ],
+    [
+     "C",
+     "It's just her for now. Can I take your details? Our surname is Delaney. D. E. L. A. N. E. Y."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "A",
+     "Thank you. Is there anything I should know about your daughter's health?"
+    ],
+    [
+     "C",
+     "She has asthma, but it's mild. She has an inhaler."
+    ],
+    [
+     "A",
+     "That's fine. Just make sure she brings the inhaler and gives it to the teacher at the start of each lesson."
+    ],
+    [
+     "C",
+     "Will do. What does she need to bring?"
+    ],
+    [
+     "A",
+     "A swimming costume and a towel, of course. Children with long hair must wear a swimming hat. And we recommend goggles, although they're not compulsory."
+    ],
+    [
+     "C",
+     "Her hair is quite long, so I'll buy her a hat. Can parents watch the lessons?"
+    ],
+    [
+     "A",
+     "Yes, there's a viewing gallery upstairs, with a café. Parents aren't allowed on the poolside, though, because it distracts the children."
+    ],
+    [
+     "C",
+     "Understood. And when does the next term start?"
+    ],
+    [
+     "A",
+     "The ninth of January. You'll receive a progress report at the end of each term, and children get a certificate when they move up to the next group."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Splash Swimming School – Booking",
+     "konten": "Child's age: {1}\nGroup: {2}\nDay: {3}, 4.30 p.m.\nLength of lesson: {4} minutes\nCost per term: £{5}\nFamily name: {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "7",
+        "seven"
+       ],
+       "alasan": "Anaknya berusia tujuh tahun; delapan tahun di bulan Maret (pengecoh).",
+       "bukti": "She's seven."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "Dolphins"
+       ],
+       "alasan": "Bisa berenang jarak pendek tetapi kurang percaya diri: kelompok Dolphins. Starfish untuk yang belum bisa sama sekali.",
+       "bukti": "Dolphins sounds right."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "Tuesday",
+        "Tuesdays"
+       ],
+       "alasan": "Kelas Sabtu penuh; ia memilih Selasa.",
+       "bukti": "Tuesday's fine."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "30",
+        "thirty"
+       ],
+       "alasan": "Setiap pelajaran 30 menit.",
+       "bukti": "Each lesson lasts thirty minutes"
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "85",
+        "eighty-five"
+       ],
+       "alasan": "Satu term 10 minggu seharga £85.",
+       "bukti": "A term is ten weeks, and the fee is eighty five pounds."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "Delaney"
+       ],
+       "alasan": "Nama keluarga dieja D-E-L-A-N-E-Y.",
+       "bukti": "Our surname is Delaney. D. E. L. A. N. E. Y."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- Health: has mild asthma; give the {7} to the teacher\n- Children with long hair must wear a {8}\n- Parents can watch from the {9}\n- Next term starts on {10} January",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "inhaler"
+       ],
+       "alasan": "Inhaler diberikan kepada guru di awal setiap pelajaran.",
+       "bukti": "Just make sure she brings the inhaler and gives it to the teacher"
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "hat"
+       ],
+       "alasan": "Anak berambut panjang wajib memakai topi renang; kacamata renang hanya disarankan.",
+       "bukti": "Children with long hair must wear a swimming hat."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "gallery"
+       ],
+       "alasan": "Orang tua menonton dari galeri di lantai atas, tidak boleh di tepi kolam.",
+       "bukti": "Yes, there's a viewing gallery upstairs, with a café."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "9",
+        "9th",
+        "ninth"
+       ],
+       "alasan": "Term berikutnya mulai 9 Januari.",
+       "bukti": "The ninth of January."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "New staff induction",
+   "konteks": "A manager is talking to new employees on their first day at a supermarket.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Store manager",
+     "suara": "vctk:p245"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a manager talking to new employees on their first day at a supermarket. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Good morning, everyone, and welcome to Freshway. I'm Gary, the store manager. Today is all about getting to know the store and how we work, so please don't worry about remembering everything."
+    ],
+    [
+     "R",
+     "First, your shifts. Your rota is published every Thursday, for the following week. You'll find it on the staff app, not on the noticeboard, which we stopped using last year. If you need to swap a shift with a colleague, that's fine, but you must get approval from your team leader first."
+    ],
+    [
+     "R",
+     "If you're ill and can't come in, please phone the store at least two hours before your shift starts. Don't just send a text message, because it might not be seen in time."
+    ],
+    [
+     "R",
+     "Now, uniforms. You'll each receive three shirts and a fleece today. Please wear black trousers and black shoes. For safety reasons, shoes must have non-slip soles, and trainers aren't allowed in the warehouse."
+    ],
+    [
+     "R",
+     "Breaks. If you work a shift of more than six hours, you're entitled to a thirty-minute unpaid break. There's a staff room on the first floor with a microwave and a fridge. And one benefit I'm sure you'll like: all staff get fifteen per cent off their shopping, once they've completed four weeks with us."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Let me tell you about some of the people you'll be working with. Sandra Lewis is our deputy manager. She's in charge of all staff training, so she'll be organising your sessions over the next two weeks."
+    ],
+    [
+     "R",
+     "Mike Chen manages the warehouse and deliveries. If you're working early mornings, you'll report to him when the lorries arrive."
+    ],
+    [
+     "R",
+     "Joanna Price is our customer service manager. She deals with complaints and refunds, so if a customer is unhappy and you can't solve the problem, call her."
+    ],
+    [
+     "R",
+     "Raj Patel is our health and safety officer. If you see a spillage or a hazard of any kind, or if anyone is injured, tell him straight away. He also keeps the first aid kits."
+    ],
+    [
+     "R",
+     "And finally, Emma Clarke works in the office. She handles pay and holidays, so if there's a problem with your wages or you want to book time off, she's the person to see."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "Where can staff find their rota?",
+       "opsi": [
+        [
+         "A",
+         "on the noticeboard"
+        ],
+        [
+         "B",
+         "on the staff app"
+        ],
+        [
+         "C",
+         "from their team leader"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jadwal di aplikasi staf, bukan papan pengumuman yang sudah tidak dipakai.",
+       "bukti": "You'll find it on the staff app, not on the noticeboard"
+      },
+      {
+       "n": 12,
+       "teks": "Staff who are ill should",
+       "opsi": [
+        [
+         "A",
+         "send a text message."
+        ],
+        [
+         "B",
+         "phone the store."
+        ],
+        [
+         "C",
+         "email their team leader."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Telepon toko minimal dua jam sebelum shift; jangan hanya SMS.",
+       "bukti": "please phone the store at least two hours before your shift starts."
+      },
+      {
+       "n": 13,
+       "teks": "What is the rule about shoes?",
+       "opsi": [
+        [
+         "A",
+         "They must be provided by the company."
+        ],
+        [
+         "B",
+         "They must have non-slip soles."
+        ],
+        [
+         "C",
+         "Trainers are allowed everywhere."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Demi keselamatan, sol sepatu harus anti-selip.",
+       "bukti": "For safety reasons, shoes must have non-slip soles"
+      },
+      {
+       "n": 14,
+       "teks": "Staff working more than six hours get",
+       "opsi": [
+        [
+         "A",
+         "a paid break of 30 minutes."
+        ],
+        [
+         "B",
+         "an unpaid break of 30 minutes."
+        ],
+        [
+         "C",
+         "two short breaks."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Istirahat 30 menit tidak dibayar.",
+       "bukti": "you're entitled to a thirty-minute unpaid break."
+      },
+      {
+       "n": 15,
+       "teks": "When can staff start getting a discount on their shopping?",
+       "opsi": [
+        [
+         "A",
+         "from their first day"
+        ],
+        [
+         "B",
+         "after two weeks"
+        ],
+        [
+         "C",
+         "after four weeks"
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Diskon 15% setelah menyelesaikan empat minggu.",
+       "bukti": "once they've completed four weeks with us."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Who should new staff speak to about each of the following?\nChoose FIVE answers from the box and write the correct letter, A–F, next to Questions 16–20.",
+     "judul": "People",
+     "opsi": [
+      [
+       "A",
+       "Sandra Lewis"
+      ],
+      [
+       "B",
+       "Mike Chen"
+      ],
+      [
+       "C",
+       "Joanna Price"
+      ],
+      [
+       "D",
+       "Raj Patel"
+      ],
+      [
+       "E",
+       "Emma Clarke"
+      ],
+      [
+       "F",
+       "Gary"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 16,
+       "teks": "a problem with their pay",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Emma Clarke mengurus gaji dan cuti.",
+       "bukti": "so if there's a problem with your wages or you want to book time off, she's the person to see."
+      },
+      {
+       "n": 17,
+       "teks": "a customer who wants a refund",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Joanna Price menangani keluhan dan pengembalian dana.",
+       "bukti": "She deals with complaints and refunds"
+      },
+      {
+       "n": 18,
+       "teks": "a spillage on the floor",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Raj Patel petugas K3: laporkan tumpahan atau bahaya.",
+       "bukti": "If you see a spillage or a hazard of any kind, or if anyone is injured, tell him straight away."
+      },
+      {
+       "n": 19,
+       "teks": "training sessions",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Sandra Lewis bertanggung jawab atas semua pelatihan staf.",
+       "bukti": "She's in charge of all staff training"
+      },
+      {
+       "n": 20,
+       "teks": "early-morning deliveries",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Mike Chen mengelola gudang dan pengiriman.",
+       "bukti": "Mike Chen manages the warehouse and deliveries."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "From novel to film",
+   "konteks": "Two literature students, Hannah and Leo, are discussing an assignment on film adaptations of novels.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "H": {
+     "nama": "Hannah",
+     "suara": "vctk:p240"
+    },
+    "L": {
+     "nama": "Leo",
+     "suara": "vctk:p260"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two literature students, Hannah and Leo, discussing an assignment on film adaptations of novels. First, you have some time to look at questions 21 to 26."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 26."
+    ],
+    [
+     "L",
+     "So, Hannah, have you decided which novel you're writing about?"
+    ],
+    [
+     "H",
+     "I'm going to compare the novel and the film of The Lighthouse Keeper. I read the book years ago, but I only watched the film last week."
+    ],
+    [
+     "L",
+     "What did you think of the film?"
+    ],
+    [
+     "H",
+     "I was disappointed, to be honest. The acting was excellent, and the photography of the coast was beautiful, but the story felt rushed. In the novel, the relationship between the two main characters develops slowly, over months. In the film, it happens in about a week."
+    ],
+    [
+     "L",
+     "That's often a problem with adaptations, isn't it? A long novel has to fit into two hours."
+    ],
+    [
+     "H",
+     "Exactly. And the director cut one of the most important characters completely, the keeper's sister. Without her, it's hard to understand why he refuses to leave the island."
+    ],
+    [
+     "L",
+     "I'm writing about Harbour Lights. I actually think the film is better than the book."
+    ],
+    [
+     "H",
+     "Really? Why?"
+    ],
+    [
+     "L",
+     "The novel is told by a narrator who spends pages describing what characters are thinking. The film shows the same things through small details, a look or a gesture, which I found much more powerful. And the music adds a lot of atmosphere."
+    ],
+    [
+     "H",
+     "Did the film change the ending?"
+    ],
+    [
+     "L",
+     "Yes, and that's what most critics complained about. In the novel, the family is never reunited, but the film has a happy ending. I didn't mind it, but I can see why people who loved the book were annoyed."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 27 to 30."
+    ],
+    [
+     "H",
+     "Now, how are you planning to structure your essay?"
+    ],
+    [
+     "L",
+     "I thought I'd start with some background on the novel and its reception, then compare particular scenes."
+    ],
+    [
+     "H",
+     "That sounds sensible. The tutor said we should include the views of at least two critics. Have you found any?"
+    ],
+    [
+     "L",
+     "There's a long review in a film journal that compares the two in detail. That'll be useful."
+    ],
+    [
+     "H",
+     "I'm also going to interview the author. She's giving a talk at the library next month, and she's agreed to answer a few questions."
+    ],
+    [
+     "L",
+     "That's brilliant. Make sure you ask her whether she was involved in writing the screenplay."
+    ],
+    [
+     "H",
+     "Good idea. I'll do that. What about the word limit? Is it three thousand?"
+    ],
+    [
+     "L",
+     "Two thousand five hundred, not including the bibliography."
+    ],
+    [
+     "H",
+     "OK. And it's due on the fourteenth, right?"
+    ],
+    [
+     "L",
+     "Yes, but we have to submit an outline to the tutor a week before that."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What was Hannah's main criticism of the film of The Lighthouse Keeper?",
+       "opsi": [
+        [
+         "A",
+         "The acting was weak."
+        ],
+        [
+         "B",
+         "The story moved too quickly."
+        ],
+        [
+         "C",
+         "The scenery was disappointing."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Akting dan fotografi bagus; ceritanya terasa terburu-buru.",
+       "bukti": "but the story felt rushed."
+      },
+      {
+       "n": 22,
+       "teks": "According to Hannah, removing the keeper's sister made it difficult to understand",
+       "opsi": [
+        [
+         "A",
+         "why the keeper stays on the island."
+        ],
+        [
+         "B",
+         "how the keeper met his wife."
+        ],
+        [
+         "C",
+         "why the lighthouse was closed."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Tanpa sang kakak/adik, sulit memahami mengapa ia menolak meninggalkan pulau.",
+       "bukti": "it's hard to understand why he refuses to leave the island."
+      },
+      {
+       "n": 23,
+       "teks": "Why does Leo prefer the film of Harbour Lights?",
+       "opsi": [
+        [
+         "A",
+         "It is shorter than the novel."
+        ],
+        [
+         "B",
+         "It shows feelings through small details."
+        ],
+        [
+         "C",
+         "It has a better narrator."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Film menunjukkan pikiran tokoh melalui detail kecil, seperti tatapan atau gerak tubuh.",
+       "bukti": "The film shows the same things through small details, a look or a gesture, which I found much more powerful."
+      },
+      {
+       "n": 24,
+       "teks": "What did most critics complain about in the film of Harbour Lights?",
+       "opsi": [
+        [
+         "A",
+         "the music"
+        ],
+        [
+         "B",
+         "the ending"
+        ],
+        [
+         "C",
+         "the casting"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Film mengubah akhir cerita menjadi bahagia, dan itulah yang paling dikeluhkan kritikus.",
+       "bukti": "Yes, and that's what most critics complained about."
+      },
+      {
+       "n": 25,
+       "teks": "Hannah plans to interview the author in order to find out",
+       "opsi": [
+        [
+         "A",
+         "whether she helped write the film script."
+        ],
+        [
+         "B",
+         "why she wrote the novel."
+        ],
+        [
+         "C",
+         "what she thinks of the actors."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Leo menyarankan menanyakan apakah penulis terlibat menulis skenario, dan Hannah setuju.",
+       "bukti": "Make sure you ask her whether she was involved in writing the screenplay."
+      },
+      {
+       "n": 26,
+       "teks": "What is the word limit for the essay?",
+       "opsi": [
+        [
+         "A",
+         "2,000 words"
+        ],
+        [
+         "B",
+         "2,500 words"
+        ],
+        [
+         "C",
+         "3,000 words"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bukan 3.000; batasnya 2.500 kata tidak termasuk daftar pustaka.",
+       "bukti": "Two thousand five hundred, not including the bibliography."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Essay plan",
+     "konten": "- Start with background on the novel and its {27}\n- Include the views of at least two {28}\n- Leo's source: a review in a film {29}\n- Submit an {30} one week before the deadline",
+     "soal": [
+      {
+       "n": 27,
+       "jawab": [
+        "reception"
+       ],
+       "alasan": "Esai dimulai dengan latar belakang novel dan penerimaannya.",
+       "bukti": "I thought I'd start with some background on the novel and its reception"
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "critics"
+       ],
+       "alasan": "Tutor meminta pandangan minimal dua kritikus.",
+       "bukti": "we should include the views of at least two critics."
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "journal"
+       ],
+       "alasan": "Ada ulasan panjang di jurnal film.",
+       "bukti": "There's a long review in a film journal"
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "outline"
+       ],
+       "alasan": "Kerangka diserahkan seminggu sebelum tenggat.",
+       "bukti": "but we have to submit an outline to the tutor a week before that."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The economics of happiness",
+   "konteks": "A lecture about research into happiness and wealth.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "kristin"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about research into happiness and wealth. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Today we're going to look at a field that has grown rapidly in recent decades: the economics of happiness. For most of the twentieth century, economists measured a country's success mainly by its gross domestic product, or GDP, the total value of the goods and services it produces. The assumption was that if GDP rose, people would be better off."
+    ],
+    [
+     "P",
+     "In nineteen seventy-four, the economist Richard Easterlin challenged this assumption."
+    ],
+    [
+     "P",
+     "Using survey data, he found that within a country, richer people were generally happier than poorer people. But over time, as countries became richer, average happiness didn't seem to rise. In the United States, for example, incomes had grown substantially since the war, but people reported being no happier. This became known as the Easterlin paradox."
+    ],
+    [
+     "P",
+     "One explanation is that people compare their income with that of others. If everyone becomes richer together, nobody feels better off relative to their neighbours. Another explanation is adaptation. When people get a pay rise or buy a new car, they feel happier for a while, but they quickly get used to it, and their happiness returns to its previous level. Psychologists call this the hedonic treadmill."
+    ],
+    [
+     "P",
+     "The paradox has been much debated. More recent studies, using data from many more countries, suggest that richer countries are, on average, happier, and that happiness does rise with income, although each additional dollar makes less difference as people get richer."
+    ],
+    [
+     "P",
+     "A well-known study in two thousand and ten suggested that emotional well-being stopped rising at an income of around seventy five thousand dollars a year."
+    ],
+    [
+     "P",
+     "But later research using a different method found that, for most people, it continued to rise above that level."
+    ],
+    [
+     "P",
+     "What else affects happiness? Research consistently shows that relationships matter enormously. People with strong social connections, family and friends, report much higher well-being than those who are isolated. Health is also crucial, and so is having a job. Unemployment reduces happiness far more than the loss of income alone would suggest, probably because work provides a sense of purpose and identity."
+    ],
+    [
+     "P",
+     "Interestingly, how people spend money also matters. Studies suggest that spending on experiences, such as holidays or concerts, tends to bring more lasting happiness than spending on possessions. And people who spend money on others, for example buying gifts or giving to charity, report greater happiness than those who spend the same amount on themselves."
+    ],
+    [
+     "P",
+     "These findings have influenced governments. Bhutan famously adopted the idea of Gross National Happiness in the nineteen seventies, and in two thousand and nineteen, New Zealand introduced a well-being budget, which assesses government spending partly by its effect on people's well-being, rather than on economic growth alone."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The economics of happiness",
+     "konten": "# The Easterlin paradox\n- Published in {31}\n- Within a country, richer people are happier\n- But as countries became richer, average happiness did not rise\n# Explanations\n- People {32} their income with other people's\n- Adaptation: known as the hedonic {33}\n# Later research\n- Each extra dollar makes less difference as people get richer\n- 2010 study: well-being stopped rising at about ${34} a year\n# Other factors\n- Strong social {35}\n- Health\n- Having a job: work gives a sense of purpose and {36}\n# Spending\n- Spending on {37} brings more lasting happiness than spending on possessions\n- Spending on {38} increases happiness\n# Government policy\n- Bhutan: Gross National Happiness\n- New Zealand ({39}): a well-being {40}",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "1974"
+       ],
+       "alasan": "Easterlin menantang asumsi itu tahun 1974.",
+       "bukti": "In nineteen seventy-four, the economist Richard Easterlin challenged this assumption."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "compare"
+       ],
+       "alasan": "Orang membandingkan penghasilannya dengan orang lain.",
+       "bukti": "One explanation is that people compare their income with that of others."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "treadmill"
+       ],
+       "alasan": "Psikolog menyebutnya hedonic treadmill.",
+       "bukti": "Psychologists call this the hedonic treadmill."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "75,000",
+        "75000"
+       ],
+       "alasan": "Studi 2010: kesejahteraan emosional berhenti naik sekitar $75.000 per tahun.",
+       "bukti": "emotional well-being stopped rising at an income of around seventy five thousand dollars a year"
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "connections"
+       ],
+       "alasan": "Orang dengan koneksi sosial kuat melaporkan kesejahteraan lebih tinggi.",
+       "bukti": "People with strong social connections, family and friends, report much higher well-being"
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "identity"
+       ],
+       "alasan": "Pekerjaan memberi rasa tujuan dan identitas.",
+       "bukti": "probably because work provides a sense of purpose and identity."
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "experiences"
+       ],
+       "alasan": "Belanja pengalaman lebih membawa kebahagiaan tahan lama.",
+       "bukti": "spending on experiences, such as holidays or concerts, tends to bring more lasting happiness"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "others"
+       ],
+       "alasan": "Membelanjakan uang untuk orang lain meningkatkan kebahagiaan.",
+       "bukti": "And people who spend money on others"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "2019"
+       ],
+       "alasan": "Selandia Baru memperkenalkan well-being budget tahun 2019.",
+       "bukti": "in two thousand and nineteen, New Zealand introduced a well-being budget"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "budget"
+       ],
+       "alasan": "Anggaran kesejahteraan (well-being budget).",
+       "bukti": "in two thousand and nineteen, New Zealand introduced a well-being budget"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The press that changed the world",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Around 1450, in the German city of Mainz, a goldsmith named Johannes Gutenberg developed a system of printing that would transform Europe. Gutenberg did not invent printing itself. Printing from carved wooden blocks had been practised in China for centuries, and movable type, individual characters that could be arranged and rearranged, had been invented there by a craftsman named Bi Sheng in the eleventh century, using baked clay. In Korea, metal movable type was in use by the thirteenth century. But in East Asia, where written languages use thousands of characters, movable type offered fewer advantages than it did in Europe, where an alphabet of a few dozen letters could be used to print any text.</p><p>Gutenberg's achievement was to combine several technologies into an efficient system. He developed a hand mould that allowed individual metal letters to be cast quickly and accurately in large numbers, using an alloy of lead, tin and antimony that melted at a low temperature but was hard enough to survive repeated use. He adapted the screw press, already used for making wine and olive oil, to press paper evenly onto the inked type. And he developed an oil-based ink that stuck to metal type far better than the water-based inks used for wood blocks.</p><p>His most famous product, the Gutenberg Bible, was completed around 1455. Around 180 copies were printed, some on paper and some on vellum, a fine material made from animal skin. Fewer than fifty survive today, and they are among the most valuable books in the world. Ironically, Gutenberg himself seems to have gained little financially from his invention. He had borrowed heavily from a businessman named Johann Fust, and after a legal dispute, Fust took control of much of the printing equipment.</p><p>The new technology spread with remarkable speed. By 1500, printing presses were operating in more than 250 European cities, and it has been estimated that some twenty million books had been printed. Venice became a particularly important centre, partly because of its wealth and its trading links. The cost of books fell dramatically, and for the first time, it became possible for people outside the Church and the wealthiest families to own books.</p><p>The consequences were profound. Printing allowed identical copies of texts to be produced, so that scholars in different cities could be sure they were reading the same words, and errors could be corrected in later editions. Scientific knowledge could therefore accumulate more reliably. Printing also helped the spread of new religious ideas. When Martin Luther published his criticisms of the Church in 1517, printed copies spread across Germany within weeks, something that would have been impossible a century earlier. Over time, printing also encouraged the standardisation of national languages, as printers chose particular spellings and forms of words for their editions.</p><p>Not everyone welcomed the new technology. Some scholars worried that the flood of printed material would make it harder to distinguish valuable works from worthless ones, a complaint that sounds familiar in the age of the internet. Authorities in many countries soon introduced systems of licensing and censorship to control what could be printed.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Gutenberg was the first person to use movable type.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Movable type sudah ditemukan Bi Sheng di Tiongkok pada abad ke-11.",
+       "bukti": "had been invented there by a craftsman named Bi Sheng in the eleventh century, using baked clay."
+      },
+      {
+       "n": 2,
+       "teks": "Movable type was more useful for European languages than for Chinese.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Alfabet Eropa yang hanya beberapa puluh huruf membuat movable type lebih bermanfaat daripada di Asia Timur yang memakai ribuan karakter.",
+       "bukti": "movable type offered fewer advantages than it did in Europe"
+      },
+      {
+       "n": 3,
+       "teks": "Gutenberg's metal alloy needed a very high temperature to melt.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Paduannya meleleh pada suhu rendah.",
+       "bukti": "that melted at a low temperature"
+      },
+      {
+       "n": 4,
+       "teks": "Gutenberg became very rich as a result of his invention.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Gutenberg tampaknya hanya mendapat sedikit keuntungan finansial.",
+       "bukti": "Gutenberg himself seems to have gained little financially from his invention."
+      },
+      {
+       "n": 5,
+       "teks": "Gutenberg had worked in Venice before moving to Mainz.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Venesia disebut sebagai pusat percetakan, tetapi tidak ada informasi Gutenberg pernah bekerja di sana.",
+       "bukti": "Venice became a particularly important centre"
+      },
+      {
+       "n": 6,
+       "teks": "Printing helped Luther's ideas to spread quickly.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Salinan tercetak tersebar di seluruh Jerman dalam hitungan minggu.",
+       "bukti": "printed copies spread across Germany within weeks"
+      },
+      {
+       "n": 7,
+       "teks": "Some scholars were concerned about the quantity of printed material.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Sebagian sarjana khawatir banjir bahan cetak menyulitkan membedakan karya bernilai.",
+       "bukti": "Some scholars worried that the flood of printed material would make it harder to distinguish valuable works from worthless ones"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Gutenberg's system",
+     "konten": "- Letters were cast using a hand {8}\n- The press was adapted from presses used to make wine and olive {9}\n- Ink was based on {10}\n- The Bible: about 180 copies, some printed on {11}\n- Equipment was taken over by Johann {12} after a legal dispute\n- By 1500, presses operated in over {13} cities",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "mould",
+        "mold"
+       ],
+       "alasan": "Gutenberg mengembangkan cetakan tangan (hand mould) untuk mencetak huruf.",
+       "bukti": "He developed a hand mould"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "oil"
+       ],
+       "alasan": "Mesin press ulir sudah dipakai untuk membuat anggur dan minyak zaitun.",
+       "bukti": "already used for making wine and olive oil"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "oil"
+       ],
+       "alasan": "Tinta berbasis minyak yang lebih melekat pada huruf logam.",
+       "bukti": "And he developed an oil-based ink"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "vellum",
+        "paper"
+       ],
+       "alasan": "Sebagian dicetak di kertas dan sebagian di vellum (kulit hewan).",
+       "bukti": "some on paper and some on vellum"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "Fust"
+       ],
+       "alasan": "Johann Fust mengambil alih sebagian besar peralatan.",
+       "bukti": "Fust took control of much of the printing equipment."
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "250"
+       ],
+       "alasan": "Pada 1500 mesin cetak beroperasi di lebih dari 250 kota.",
+       "bukti": "By 1500, printing presses were operating in more than 250 European cities"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Lightning: the planet's electric spark",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> At any given moment, around two thousand thunderstorms are active across the Earth, and lightning strikes somewhere on the planet roughly forty-five times every second. Satellite observations suggest that there are well over a billion lightning flashes each year. Yet despite being one of the most familiar natural phenomena, lightning is still not fully understood, and scientists continue to debate exactly how a flash begins.</p><p><b>B</b> What is clear is that lightning results from the separation of electrical charges within storm clouds. Inside a thundercloud, strong upward currents of air carry water droplets high into the cloud, where they freeze. Collisions between small ice crystals and larger, soft pellets of ice called graupel transfer electrical charge between them. In general, the lighter ice crystals, carrying positive charge, are swept towards the top of the cloud, while the heavier graupel, carrying negative charge, remains in the middle and lower parts. When the difference in charge becomes large enough to overcome the insulating effect of the air, a discharge occurs.</p><p><b>C</b> Most lightning never reaches the ground. Around three quarters of flashes take place within a cloud or between clouds. In a cloud-to-ground flash, a faint channel of charged air, called a stepped leader, moves downwards from the cloud in a series of short jumps. As it approaches the ground, a similar channel rises to meet it from a tall object, such as a tree or building. When the two connect, a powerful current surges up the channel, producing the brilliant flash we see. The air in the channel is heated to around 30,000 degrees Celsius, roughly five times hotter than the surface of the sun, and expands so violently that it produces the shock wave we hear as thunder.</p><p><b>D</b> Lightning is not evenly distributed around the world. It is far more common over land than over the oceans, and most frequent in the tropics. The place with the most lightning on Earth is Lake Maracaibo in Venezuela, where storms form on around 300 nights a year, as warm, moist air from the lake meets cool winds descending from the surrounding mountains. Central Africa, particularly the Democratic Republic of the Congo, also experiences extremely high rates of lightning, as do parts of South and Southeast Asia, including Indonesia.</p><p><b>E</b> Lightning is a serious hazard. Estimates of the number of deaths worldwide vary widely, but it is thought to kill several thousand people every year, most of them in developing countries where many people work outdoors in agriculture and few buildings are fitted with protection. In wealthy countries, deaths have fallen sharply over the last century, as fewer people work in fields and public awareness has improved. Lightning also starts many wildfires and causes damage to power lines and electronic equipment.</p><p><b>F</b> Modern technology has greatly improved our ability to monitor lightning. Ground-based detection networks use sensors that pick up the radio waves produced by lightning; by comparing the times at which the signal arrives at different sensors, they can calculate the location of a strike within a few hundred metres. Since 2016, instruments on weather satellites have been able to map lightning continuously across entire continents. Such data are used not only to warn the public but also to help forecasters identify storms that are rapidly intensifying, since a sudden increase in lightning activity often comes before severe weather such as hail or damaging winds.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [
+      [
+       "i",
+       "How a flash reaches the ground"
+      ],
+      [
+       "ii",
+       "Tracking lightning from the ground and from space"
+      ],
+      [
+       "iii",
+       "A common but still mysterious event"
+      ],
+      [
+       "iv",
+       "The world's lightning hotspots"
+      ],
+      [
+       "v",
+       "How charge builds up in a cloud"
+      ],
+      [
+       "vi",
+       "Myths about lightning"
+      ],
+      [
+       "vii",
+       "A danger to people and property"
+      ],
+      [
+       "viii",
+       "Using lightning as a source of energy"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "Paragraph A",
+       "jawab": [
+        "iii"
+       ],
+       "alasan": "A: petir sangat sering terjadi, tetapi belum sepenuhnya dipahami.",
+       "bukti": "Yet despite being one of the most familiar natural phenomena, lightning is still not fully understood"
+      },
+      {
+       "n": 15,
+       "teks": "Paragraph B",
+       "jawab": [
+        "v"
+       ],
+       "alasan": "B: pemisahan muatan antara kristal es dan graupel.",
+       "bukti": "What is clear is that lightning results from the separation of electrical charges within storm clouds."
+      },
+      {
+       "n": 16,
+       "teks": "Paragraph C",
+       "jawab": [
+        "i"
+       ],
+       "alasan": "C: stepped leader turun dan bertemu kanal dari tanah.",
+       "bukti": "In a cloud-to-ground flash, a faint channel of charged air, called a stepped leader, moves downwards"
+      },
+      {
+       "n": 17,
+       "teks": "Paragraph D",
+       "jawab": [
+        "iv"
+       ],
+       "alasan": "D: Danau Maracaibo, Afrika Tengah, Asia Selatan dan Tenggara.",
+       "bukti": "The place with the most lightning on Earth is Lake Maracaibo in Venezuela"
+      },
+      {
+       "n": 18,
+       "teks": "Paragraph E",
+       "jawab": [
+        "vii"
+       ],
+       "alasan": "E: korban jiwa, kebakaran hutan, kerusakan jaringan listrik.",
+       "bukti": "Lightning is a serious hazard."
+      },
+      {
+       "n": 19,
+       "teks": "Paragraph F",
+       "jawab": [
+        "ii"
+       ],
+       "alasan": "F: jaringan deteksi darat dan instrumen satelit.",
+       "bukti": "Modern technology has greatly improved our ability to monitor lightning."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "How lightning forms",
+     "konten": "Inside a thundercloud, collisions between ice crystals and soft ice pellets known as {20} transfer electrical charge. Positively charged crystals are carried to the {21} of the cloud. About {22} of all flashes occur within or between clouds. In a flash to the ground, a {23} leader moves down from the cloud. The air in the channel reaches about {24} degrees Celsius, and its rapid expansion causes {25}. Detection networks locate strikes by recording the {26} at which signals reach different sensors.",
+     "soal": [
+      {
+       "n": 20,
+       "jawab": [
+        "graupel"
+       ],
+       "alasan": "Butiran es lunak disebut graupel.",
+       "bukti": "larger, soft pellets of ice called graupel"
+      },
+      {
+       "n": 21,
+       "jawab": [
+        "top"
+       ],
+       "alasan": "Kristal es bermuatan positif terbawa ke puncak awan.",
+       "bukti": "are swept towards the top of the cloud"
+      },
+      {
+       "n": 22,
+       "jawab": [
+        "three quarters",
+        "75%"
+       ],
+       "alasan": "Sekitar tiga perempat kilatan terjadi di dalam atau antarawan.",
+       "bukti": "Around three quarters of flashes take place within a cloud or between clouds."
+      },
+      {
+       "n": 23,
+       "jawab": [
+        "stepped"
+       ],
+       "alasan": "Kanal turun disebut stepped leader.",
+       "bukti": "called a stepped leader"
+      },
+      {
+       "n": 24,
+       "jawab": [
+        "30,000",
+        "30000"
+       ],
+       "alasan": "Udara di kanal dipanaskan hingga sekitar 30.000 °C.",
+       "bukti": "The air in the channel is heated to around 30,000 degrees Celsius"
+      },
+      {
+       "n": 25,
+       "jawab": [
+        "thunder"
+       ],
+       "alasan": "Pemuaian keras menghasilkan gelombang kejut yang terdengar sebagai guntur.",
+       "bukti": "and expands so violently that it produces the shock wave we hear as thunder."
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "times"
+       ],
+       "alasan": "Lokasi dihitung dengan membandingkan waktu tiba sinyal di sensor berbeda.",
+       "bukti": "by comparing the times at which the signal arrives at different sensors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Is homework worth it?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Few aspects of education provoke as much disagreement as homework. Parents complain that their children have too much, or too little. Teachers spend hours setting and marking it, often unsure whether it achieves anything. Children, almost universally, would rather not do it. And researchers, after more than a century of study, still cannot give a simple answer to the question of whether homework works.</p><p>The answer depends, to a large extent, on the age of the pupil. The most comprehensive review of the research, carried out by the American psychologist Harris Cooper and his colleagues, found a clear positive relationship between the amount of homework done and academic achievement among secondary school students. Among primary school pupils, however, the relationship was very weak, and in some studies non-existent. Cooper concluded that homework for young children should be brief, and that its main purpose should be to develop good study habits rather than to raise achievement.</p><p>Even for older students, more is not always better. Several studies suggest that the benefits level off after a certain point, roughly ninety minutes to two and a half hours a night for secondary school students, depending on the study, after which additional homework brings little or no improvement and may even be harmful. A survey of students in high-performing schools in California found that many were doing more than three hours a night, and that heavy homework loads were associated with stress, lack of sleep and physical health problems.</p><p>There is also the question of quality. Homework that simply repeats what was done in class, or that is set because school policy requires it, is unlikely to be valuable. Research suggests that the most effective homework is carefully designed, closely linked to classroom learning and followed by feedback from the teacher. Yet in practice, busy teachers may struggle to provide such feedback, particularly when they teach large numbers of students.</p><p>Critics of homework raise an additional concern: fairness. Students from wealthier families are more likely to have a quiet place to work, access to a computer and the internet, and parents with the time and education to help them. Students from poorer families may have to share a crowded room, look after younger siblings or work part-time. Homework, in this view, can widen the gap between advantaged and disadvantaged students. Some schools have responded by offering homework clubs, where students can work in a supported environment after lessons.</p><p>A few schools and even countries have experimented with abolishing homework altogether, particularly for younger children. Supporters point out that Finland, whose students have performed well in international tests, has traditionally set relatively little homework. However, such comparisons are difficult to interpret, because education systems differ in many other ways, from the training of teachers to the length of the school day.</p><p>Perhaps the most sensible conclusion is that the debate has been framed in the wrong way. The question is not whether homework is good or bad, but what kind of homework, how much, and for whom. For young children, reading with parents and short, enjoyable activities are likely to be more valuable than worksheets. For older students, moderate amounts of well-designed homework appear to support learning. In both cases, homework should never take the place of rest, play and time with family.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What did Harris Cooper's review find about primary school pupils?",
+       "opsi": [
+        [
+         "A",
+         "Homework greatly improved their achievement."
+        ],
+        [
+         "B",
+         "There was little connection between homework and achievement."
+        ],
+        [
+         "C",
+         "They did more homework than older students."
+        ],
+        [
+         "D",
+         "They enjoyed homework more than older students."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Hubungannya sangat lemah, bahkan tidak ada di beberapa studi.",
+       "bukti": "Among primary school pupils, however, the relationship was very weak, and in some studies non-existent."
+      },
+      {
+       "n": 28,
+       "teks": "According to Cooper, the main aim of homework for young children should be to",
+       "opsi": [
+        [
+         "A",
+         "raise test scores."
+        ],
+        [
+         "B",
+         "develop good study habits."
+        ],
+        [
+         "C",
+         "involve parents in learning."
+        ],
+        [
+         "D",
+         "prepare them for secondary school."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tujuan utamanya mengembangkan kebiasaan belajar yang baik.",
+       "bukti": "its main purpose should be to develop good study habits rather than to raise achievement."
+      },
+      {
+       "n": 29,
+       "teks": "The California survey found that heavy homework loads were linked to",
+       "opsi": [
+        [
+         "A",
+         "higher grades."
+        ],
+        [
+         "B",
+         "better relationships with teachers."
+        ],
+        [
+         "C",
+         "health problems."
+        ],
+        [
+         "D",
+         "more time spent online."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Beban PR berat dikaitkan dengan stres, kurang tidur, dan masalah kesehatan fisik.",
+       "bukti": "heavy homework loads were associated with stress, lack of sleep and physical health problems."
+      },
+      {
+       "n": 30,
+       "teks": "Why does the writer say comparisons with Finland are difficult to interpret?",
+       "opsi": [
+        [
+         "A",
+         "Finnish students do not take international tests."
+        ],
+        [
+         "B",
+         "Finland has abolished homework completely."
+        ],
+        [
+         "C",
+         "Education systems differ in many other ways."
+        ],
+        [
+         "D",
+         "The data from Finland are out of date."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Sistem pendidikan berbeda dalam banyak hal lain.",
+       "bukti": "because education systems differ in many other ways"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Quality and fairness",
+     "konten": "The most effective homework is closely linked to classroom learning and followed by {31} from the teacher. Critics argue that homework is not fair, because wealthier students are more likely to have a {32} place to work. Some poorer students have to look after younger {33} or work part-time. To address this, some schools run homework {34}.",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "feedback"
+       ],
+       "alasan": "PR efektif diikuti umpan balik dari guru.",
+       "bukti": "followed by feedback from the teacher."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "quiet"
+       ],
+       "alasan": "Siswa dari keluarga kaya lebih mungkin punya tempat tenang untuk belajar.",
+       "bukti": "Students from wealthier families are more likely to have a quiet place to work"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "siblings"
+       ],
+       "alasan": "Siswa miskin mungkin harus mengasuh adik.",
+       "bukti": "look after younger siblings or work part-time."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "clubs"
+       ],
+       "alasan": "Beberapa sekolah menyediakan klub PR.",
+       "bukti": "Some schools have responded by offering homework clubs"
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 35,
+       "teks": "Researchers have now reached a simple conclusion about homework.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Setelah lebih dari seabad, peneliti masih belum bisa memberi jawaban sederhana.",
+       "bukti": "still cannot give a simple answer to the question of whether homework works."
+      },
+      {
+       "n": 36,
+       "teks": "For secondary students, the more homework they do, the better their results.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Lebih banyak tidak selalu lebih baik; manfaatnya mendatar setelah titik tertentu.",
+       "bukti": "Even for older students, more is not always better."
+      },
+      {
+       "n": 37,
+       "teks": "Homework set only because of school rules is unlikely to be useful.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "PR yang diberikan karena kebijakan sekolah kemungkinan tidak bernilai.",
+       "bukti": "or that is set because school policy requires it, is unlikely to be valuable."
+      },
+      {
+       "n": 38,
+       "teks": "Teachers should be paid extra for marking homework.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks menyebut guru sibuk sulit memberi umpan balik, tetapi tidak membahas bayaran tambahan."
+      },
+      {
+       "n": 39,
+       "teks": "The debate about homework has often focused on the wrong question.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Penulis menilai perdebatan dibingkai dengan cara yang salah.",
+       "bukti": "Perhaps the most sensible conclusion is that the debate has been framed in the wrong way."
+      },
+      {
+       "n": 40,
+       "teks": "Reading with parents is less valuable for young children than worksheets.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Membaca bersama orang tua lebih bernilai daripada lembar kerja.",
+       "bukti": "reading with parents and short, enjoyable activities are likely to be more valuable than worksheets."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The graph below shows the percentage of people in different age groups who owned a smartphone in one country between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph illustrates the proportion of people in four age groups who owned a smartphone in one country from 2010 to 2025.\n\nOverall, smartphone ownership rose significantly in every age group over the period. Younger people consistently had the highest rates of ownership, but the gap between the age groups narrowed considerably, with the oldest group showing the most dramatic growth.\n\nIn 2010, smartphones were owned by 52% of people aged 16 to 24 and 45% of those aged 25 to 44. Ownership was much lower among older people, at 20% for the 45 to 64 group and only 5% for those aged 65 and over.\n\nOwnership among the two younger groups increased rapidly in the first five years, reaching 88% and 80% respectively by 2015, after which growth slowed as it approached saturation. By 2025, almost all people aged 16 to 24 (97%) and 95% of 25 to 44-year-olds had a smartphone. The 45 to 64 group followed a similar upward trend, but more gradually, ending at 88%. The most striking change was among those aged 65 and over, whose ownership rose steadily throughout the period to reach 70%, fourteen times the 2010 figure.",
+   "data": {
+    "grafik": {
+     "jenis": "garis",
+     "judul": "Smartphone ownership by age group (%)",
+     "x": [
+      "2010",
+      "2015",
+      "2020",
+      "2025"
+     ],
+     "satuan": "% of people",
+     "seri": [
+      {
+       "nama": "16–24",
+       "y": [
+        52,
+        88,
+        95,
+        97
+       ]
+      },
+      {
+       "nama": "25–44",
+       "y": [
+        45,
+        80,
+        92,
+        95
+       ]
+      },
+      {
+       "nama": "45–64",
+       "y": [
+        20,
+        55,
+        78,
+        88
+       ]
+      },
+      {
+       "nama": "65+",
+       "y": [
+        5,
+        22,
+        48,
+        70
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan memparafrasekan (proportion, four age groups, 2010–2025).",
+     "Overview: semua kelompok naik; muda tertinggi; kesenjangan menyempit; lansia naik paling drastis.",
+     "Paragraf titik awal 2010 dan paragraf perkembangan sampai 2025.",
+     "Gunakan istilah tren: increased rapidly, growth slowed, approached saturation, rose steadily.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "rose significantly",
+     "consistently had the highest",
+     "the gap narrowed considerably",
+     "the most dramatic growth",
+     "respectively",
+     "approached saturation",
+     "followed a similar upward trend",
+     "the most striking change",
+     "fourteen times the 2010 figure"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "In some countries, children start school at the age of four or five. In others, they do not start until they are six or seven.\n\nDiscuss both these views and give your own opinion about the best age for children to start school.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "The age at which children begin formal schooling varies considerably around the world. In the United Kingdom, for example, many children start school at four, while in Finland and several other countries, formal education does not begin until the age of seven. Both approaches have their supporters, but I believe that a later start, combined with high-quality early childhood care, is more beneficial.\n\nThose who favour an early start argue that it gives children a head start in literacy and numeracy. Children who begin learning to read at four or five may build a foundation that helps them throughout their education. An early start can also benefit children from disadvantaged backgrounds, who may not have access to books or educational activities at home, by giving them the same opportunities as their peers. In addition, it allows parents, particularly mothers, to return to work sooner, which can be important for family finances.\n\nOn the other hand, many educational experts believe that young children learn best through play rather than formal lessons. At four or five, many children are not yet ready to sit still for long periods or to hold a pencil comfortably, and pushing them into formal learning too soon may cause stress and a negative attitude towards school. Supporters of a later start often point out that children in Finland, who begin school at seven, quickly catch up with their peers in other countries and perform well in international tests.\n\nIn my view, the key question is not simply when school starts, but what young children do before that. A later start to formal schooling makes sense, provided that children aged three to six have access to good kindergartens where they can develop language, social skills and curiosity through play. This approach gives disadvantaged children support without forcing all children into formal lessons before they are ready.\n\nIn conclusion, although an early start to school has some advantages, I believe children benefit more from beginning formal education at six or seven, as long as they receive high-quality, play-based care in their earlier years.",
+   "data": {
+    "poin": [
+     "Contoh negara nyata (Inggris, Finlandia) di pendahuluan memperkuat konteks.",
+     "Kedua pandangan dibahas dengan 3 alasan masing-masing.",
+     "Opini bersyarat ('provided that...') menunjukkan pemikiran matang.",
+     "Kesimpulan menjawab pertanyaan 'best age' secara eksplisit.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "varies considerably",
+     "a head start",
+     "build a foundation",
+     "disadvantaged backgrounds",
+     "their peers",
+     "learn best through play",
+     "sit still",
+     "catch up with",
+     "provided that",
+     "as long as"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Shopping and the sky",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about shopping. Do you enjoy shopping?",
+      "model": "It depends on what I'm buying. I quite enjoy browsing in bookshops or markets, but shopping for clothes is something I try to finish as quickly as possible."
+     },
+     {
+      "q": "Where do you usually buy food?",
+      "model": "Mostly at a traditional market near my house, especially for fish, fruit and vegetables, because it's fresher and cheaper. I go to a supermarket for things like coffee and cleaning products."
+     },
+     {
+      "q": "Has the way you shop changed in recent years?",
+      "model": "Definitely. I buy a lot more online now, especially electronics and things that aren't available locally. Delivery to Papua used to take weeks, but it's much faster these days."
+     },
+     {
+      "q": "Now let's talk about the sky. Do you often look at the sky?",
+      "model": "Quite often, actually, partly because of my job. I work with weather and geophysical data, so I'm always noticing the clouds and thinking about whether a storm is coming."
+     },
+     {
+      "q": "Do you prefer the sky during the day or at night?",
+      "model": "At night, I think. Away from the city lights, the stars can be amazing, and on a clear night you can sometimes see the Milky Way."
+     },
+     {
+      "q": "Have you ever seen something unusual in the sky?",
+      "model": "Once I saw a very bright meteor, which lit up the whole sky for a second or two. Everyone around me stopped and stared. It was quite unforgettable."
+     }
+    ],
+    "kosakata": [
+     "it depends on",
+     "browsing",
+     "something I try to finish as quickly as possible",
+     "fresher and cheaper",
+     "used to take weeks",
+     "partly because of my job",
+     "away from the city lights",
+     "lit up the whole sky",
+     "unforgettable"
+    ],
+    "tips": [
+     "Hubungkan jawaban dengan kehidupan nyata Anda (pekerjaan, lokasi) agar terdengar autentik.",
+     "Pertanyaan 'Have you ever...?' bisa dijawab dengan satu cerita singkat."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "Extreme weather",
+   "teks": "I'd like to describe a very powerful thunderstorm that I experienced a few years ago, when I was driving home from a field trip to a seismic station in the mountains.\n\nIt was late in the afternoon, and the sky had been clear all day. Then, within about twenty minutes, enormous dark clouds built up over the hills, and the temperature dropped suddenly. I remember thinking that I should get home quickly, but the storm moved faster than I did.\n\nWhen it arrived, the rain was so heavy that I could barely see the road in front of me, even with the wipers on full speed. There was lightning almost constantly, and some of the strikes were so close that the thunder came at the same moment as the flash, which was terrifying. Eventually, I decided it wasn't safe to continue, so I pulled over in a small village and waited in the car for about an hour.\n\nI felt frightened at first, especially because I know from my work how dangerous lightning can be. But I also knew that being inside a car is actually one of the safer places to be during a storm, because the metal body conducts the current around you. After a while, I started to feel more fascinated than scared. I even recorded some videos of the lightning through the windscreen.\n\nThe experience left a strong impression on me. It reminded me how quickly weather can change, and how important it is for people to receive warnings. It's also one of the reasons I became so interested in lightning detection.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a time when you experienced extreme weather.",
+     "poin": [
+      "when and where it happened",
+      "what the weather was like",
+      "what you did"
+     ],
+     "penutup": "and explain how you felt about this experience."
+    },
+    "kosakata": [
+     "built up over the hills",
+     "I could barely see",
+     "on full speed",
+     "almost constantly",
+     "terrifying",
+     "pulled over",
+     "more fascinated than scared",
+     "left a strong impression on me",
+     "how quickly weather can change"
+    ],
+    "tips": [
+     "Perubahan emosi (takut → terpesona) membuat cerita hidup.",
+     "Detail teknis ringan (mobil sebagai pelindung) menunjukkan pengetahuan tanpa terlalu teknis.",
+     "Hubungkan pengalaman dengan minat/pekerjaan Anda di bagian akhir."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Weather, climate and warnings",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Do you think weather forecasts are reliable these days?",
+      "model": "Much more reliable than they used to be. Forecasts for the next two or three days are usually quite accurate now, thanks to satellites and computer models. Longer-range forecasts are less certain, and in tropical areas sudden local storms are still difficult to predict precisely."
+     },
+     {
+      "q": "How does extreme weather affect people's lives in your country?",
+      "model": "Quite seriously. Heavy rain causes floods and landslides, especially in hilly areas, and these can cut off roads and villages for days. Farmers and fishermen are particularly affected, because their income depends directly on the weather."
+     },
+     {
+      "q": "What can governments do to protect people from natural hazards?",
+      "model": "I think the most important things are good early warning systems and public education. A warning is useless if people don't receive it or don't know what to do. Governments can also enforce building codes and avoid allowing construction in high-risk areas, such as river banks or steep slopes."
+     },
+     {
+      "q": "Do you think individuals have a responsibility to prepare for natural disasters?",
+      "model": "Yes, to some extent. Simple things, like knowing evacuation routes and keeping an emergency bag with water and a torch, can make a big difference. But it's unrealistic to expect poorer families to protect themselves completely, so government support is still essential."
+     }
+    ],
+    "kosakata": [
+     "much more reliable than they used to be",
+     "thanks to",
+     "difficult to predict precisely",
+     "cut off roads and villages",
+     "depends directly on",
+     "a warning is useless if",
+     "enforce building codes",
+     "high-risk areas",
+     "evacuation routes",
+     "unrealistic to expect"
+    ],
+    "tips": [
+     "Gunakan pengetahuan profesional Anda (peringatan dini) — penguji menghargai jawaban berwawasan.",
+     "Imbangi tanggung jawab individu dan pemerintah dalam satu jawaban."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+ "nomor": 8,
+ "judul": "Silk Roads, Bridges and Laughter",
+ "tema": "Hiring a campervan · a city walking tour · a design project on bridges · the science of laughter · the Silk Roads · bamboo as a building material · should we pay people to recycle?",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Campervan hire",
+   "konteks": "A woman is phoning a company to hire a campervan for a holiday.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Hire company assistant", "suara": "vctk:p243"},
+    "C": {"nama": "Fiona", "suara": "vctk:p233"}
+   },
+   "naskah": [
+    ["N", "Practice Test 8. Listening. Part 1. You will hear a woman phoning a company to hire a campervan for a holiday. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Highland Campervans. How can I help?"],
+    ["C", "Hello. My husband and I are planning a trip to Scotland in the autumn, and we'd like to hire a campervan for about ten days."],
+    ["A", "Lovely. Let me take some details. What's your surname?"],
+    ["C", "It's Gilchrist. G. I. L. C. H. R. I. S. T."],
+    ["A", "Thank you. And when would you like to pick the van up?"],
+    ["C", "We were thinking of the fifth of October, but if it's cheaper midweek, we could make it the seventh, which is a Tuesday."],
+    ["A", "Prices are actually the same every day in October, so whichever suits you."],
+    ["C", "Then the fifth, please."],
+    ["A", "And how many people will be sleeping in the van?"],
+    ["C", "Just the two of us, but we'd like something with a proper kitchen. We want to cook most of our meals."],
+    ["A", "In that case, I'd recommend our Explorer model. It sleeps up to four, and it has a full kitchen with a two-ring cooker and a fridge. The smaller Nomad model only has a camping stove."],
+    ["C", "The Explorer sounds right. How much is it?"],
+    ["A", "In October it's ninety-five pounds a day. That includes insurance, but there's an optional extra of fifteen pounds a day if you want to reduce the excess, which is the amount you'd pay if there was any damage."],
+    ["C", "I think we'll take that, just for peace of mind."],
+    ["A", "Very sensible. And will you need any equipment? We hire out bikes, camping chairs and bedding."],
+    ["C", "We'll bring our own sleeping bags, but we'd like two bikes, please."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "Where do we collect the van from?"],
+    ["A", "Our depot is just outside Inverness, near the airport. If you're flying in, we can pick you up from the terminal for free. Just give us your flight number."],
+    ["C", "We're coming by train, actually."],
+    ["A", "Then we can collect you from the station instead. That's also free."],
+    ["C", "Great. Are there any rules we should know about?"],
+    ["A", "Just a couple. No pets are allowed in the vans, I'm afraid, and you mustn't take the van onto any of the islands that are only reached by small ferries. The larger ferries to Skye and Mull are fine."],
+    ["C", "OK. And what happens when we return it?"],
+    ["A", "You need to bring it back with a full tank of fuel, and the toilet needs to be emptied. If it isn't, there's a cleaning charge of forty pounds."],
+    ["C", "Forty pounds. I'll make sure we remember. Thank you."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Highland Campervans – Booking",
+     "konten": "Surname: {1}\nPick-up date: {2} October\nModel: the {3}\nDaily rate: £{4}\nExtra: reduced excess (£15 per day)\nEquipment hired: two {5}\nCustomer will bring own {6}",
+     "soal": [
+      {"n": 1, "jawab": ["Gilchrist"], "alasan": "Nama belakang dieja G-I-L-C-H-R-I-S-T.", "bukti": "It's Gilchrist. G. I. L. C. H. R. I. S. T."},
+      {"n": 2, "jawab": ["5", "5th", "fifth"], "alasan": "Tanggal 7 hanya alternatif jika lebih murah; karena harga sama setiap hari, mereka memilih tanggal 5.", "bukti": "Then the fifth, please."},
+      {"n": 3, "jawab": ["Explorer"], "alasan": "Mereka butuh dapur lengkap, jadi memilih Explorer; Nomad hanya punya kompor kemah.", "bukti": "The Explorer sounds right."},
+      {"n": 4, "jawab": ["95"], "alasan": "Tarif Oktober £95 per hari; £15 adalah biaya tambahan opsional.", "bukti": "In October it's ninety-five pounds a day."},
+      {"n": 5, "jawab": ["bikes", "bicycles"], "alasan": "Mereka menyewa dua sepeda.", "bukti": "but we'd like two bikes, please."},
+      {"n": 6, "jawab": ["sleeping bags", "bedding"], "alasan": "Mereka membawa kantong tidur sendiri, jadi tidak menyewa perlengkapan tidur.", "bukti": "We'll bring our own sleeping bags"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- Free pick-up from the {7}\n- Not allowed: pets, or islands reached by small {8}\n- Return the van with a full tank and an empty {9}\n- Cleaning charge: £{10}",
+     "soal": [
+      {"n": 7, "jawab": ["station"], "alasan": "Penjemputan gratis bisa dari bandara, tetapi mereka datang naik kereta, jadi dijemput di stasiun.", "bukti": "Then we can collect you from the station instead."},
+      {"n": 8, "jawab": ["ferries"], "alasan": "Van tidak boleh dibawa ke pulau yang hanya dijangkau feri kecil.", "bukti": "you mustn't take the van onto any of the islands that are only reached by small ferries."},
+      {"n": 9, "jawab": ["toilet"], "alasan": "Van dikembalikan dengan tangki penuh dan toilet dikosongkan.", "bukti": "and the toilet needs to be emptied."},
+      {"n": 10, "jawab": ["40", "forty"], "alasan": "Biaya pembersihan £40 jika toilet tidak dikosongkan.", "bukti": "there's a cleaning charge of forty pounds."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Old town walking tour",
+   "konteks": "A tour guide is speaking to a group at the start of a walking tour of an old town.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "G": {"nama": "Tour guide", "suara": "vctk:p231"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a tour guide speaking to a group at the start of a walking tour of an old town. First, you have some time to look at questions 11 to 16."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 16."],
+    ["G", "Good morning, everyone, and welcome to the Old Town walking tour. My name's Clare, and I'll be your guide for the next two hours. Before we set off, a few practical points."],
+    ["G", "The tour is about three kilometres long, and most of it is on cobbled streets, so please watch your step. We'll be making one stop for refreshments, at around the halfway point, at a café in the market square. Coffee is included in the price of your ticket, but if you'd like something to eat, you'll need to pay for that yourself."],
+    ["G", "The tour finishes at the cathedral, not here where we started, but it's only a ten-minute walk back to the car park from there, and I'll give you directions."],
+    ["G", "Now, a little history. The town grew up around a crossing point on the river, and by the thirteenth century it was one of the richest wool-trading towns in the country. Most of the buildings you'll see today, though, date from the sixteenth century, because a great fire in 1534 destroyed almost all the earlier wooden houses."],
+    ["G", "The town's wealth came to an end in the eighteenth century. People often say this was because the river silted up, but in fact the main cause was the new canal, which bypassed the town completely, so the trade simply moved elsewhere."],
+    ["G", "One more thing. Several people have asked about photography inside the cathedral. You're welcome to take photographs, but please don't use flash, and there's a small charge of two pounds for a photography permit, which goes towards the upkeep of the building."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 17 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 17 to 20."],
+    ["G", "Let me briefly describe some of the places we'll visit. Our first stop is the Wool Hall. It was built as a market for wool merchants, and later it became the town hall. Today it houses the tourist information centre."],
+    ["G", "Next is Weavers' Lane, a narrow street of houses where weavers once lived and worked. The upper floors have unusually large windows, which gave the weavers as much light as possible for their work."],
+    ["G", "Then we'll come to the Old Bridge. It's the oldest structure in the town, built in stone in about 1250, and it's the only medieval building that survived the great fire."],
+    ["G", "And finally, the cathedral itself. Look out for the clock on the west tower. It was installed in 1590 and it's still working, although it now runs on electricity rather than weights."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "What is included in the price of the tour?", "opsi": [["A", "a drink"], ["B", "a snack"], ["C", "a guidebook"]], "jawab": ["A"], "alasan": "Kopi sudah termasuk harga tiket; makanan harus dibayar sendiri.", "bukti": "Coffee is included in the price of your ticket"},
+      {"n": 12, "teks": "Where does the tour finish?", "opsi": [["A", "at the starting point"], ["B", "at the cathedral"], ["C", "in the car park"]], "jawab": ["B"], "alasan": "Tur berakhir di katedral, bukan di titik awal; dari sana 10 menit jalan ke tempat parkir.", "bukti": "The tour finishes at the cathedral, not here where we started"},
+      {"n": 13, "teks": "Most of the buildings in the town date from", "opsi": [["A", "the thirteenth century."], ["B", "the sixteenth century."], ["C", "the eighteenth century."]], "jawab": ["B"], "alasan": "Abad ke-13 adalah masa kejayaan perdagangan wol (pengecoh); kebanyakan bangunan dari abad ke-16 setelah kebakaran besar 1534.", "bukti": "Most of the buildings you'll see today, though, date from the sixteenth century"},
+      {"n": 14, "teks": "According to the guide, the town's trade declined mainly because", "opsi": [["A", "the river silted up."], ["B", "a canal took the trade elsewhere."], ["C", "a fire destroyed the market."]], "jawab": ["B"], "alasan": "Banyak orang menyebut sungai mendangkal (pengecoh), tetapi penyebab utamanya kanal baru yang melewati kota.", "bukti": "but in fact the main cause was the new canal, which bypassed the town completely"},
+      {"n": 15, "teks": "Visitors who want to take photographs in the cathedral must", "opsi": [["A", "ask the guide first."], ["B", "pay a small fee."], ["C", "wait until the end of the tour."]], "jawab": ["B"], "alasan": "Ada biaya izin foto £2 dan tidak boleh memakai flash.", "bukti": "there's a small charge of two pounds for a photography permit"},
+      {"n": 16, "teks": "How long is the walking tour?", "opsi": [["A", "about two kilometres"], ["B", "about three kilometres"], ["C", "about ten kilometres"]], "jawab": ["B"], "alasan": "Tur sepanjang sekitar tiga kilometer, berdurasi dua jam (pengecoh A).", "bukti": "The tour is about three kilometres long"}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the guide say about each of the following places?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.",
+     "judul": "Information",
+     "opsi": [["A", "It survived a disaster."], ["B", "It is now used for a different purpose."], ["C", "It has a feature that still works."], ["D", "It was designed to let in a lot of light."], ["E", "It is closed to the public."], ["F", "It was recently restored."]],
+     "soal": [
+      {"n": 17, "teks": "the Wool Hall", "jawab": ["B"], "alasan": "Dulu pasar wol, lalu balai kota, kini pusat informasi wisata.", "bukti": "Today it houses the tourist information centre."},
+      {"n": 18, "teks": "Weavers' Lane", "jawab": ["D"], "alasan": "Jendela besar di lantai atas memberi penenun cahaya sebanyak mungkin.", "bukti": "which gave the weavers as much light as possible for their work."},
+      {"n": 19, "teks": "the Old Bridge", "jawab": ["A"], "alasan": "Satu-satunya bangunan abad pertengahan yang selamat dari kebakaran besar.", "bukti": "it's the only medieval building that survived the great fire."},
+      {"n": 20, "teks": "the cathedral", "jawab": ["C"], "alasan": "Jam di menara barat dipasang 1590 dan masih berfungsi.", "bukti": "It was installed in 1590 and it's still working"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A bridge design project",
+   "konteks": "Two engineering students, Kate and Marcus, are discussing a group project to design a footbridge.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "K": {"nama": "Kate", "suara": "alba"},
+    "R": {"nama": "Marcus", "suara": "vctk:p326"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two engineering students, Kate and Marcus, discussing a group project to design a footbridge. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["R", "So, Kate, we need to decide on the type of bridge before Friday. What do you think?"],
+    ["K", "Well, I was really keen on a suspension bridge at first, because they look so elegant. But for a span of only forty metres, it would be far too complicated. I think a simple arch makes more sense."],
+    ["R", "I agree. A beam bridge would be cheapest, but it would need a support in the middle of the river, and the brief says boats must be able to pass."],
+    ["K", "Exactly. So, an arch. What about materials?"],
+    ["R", "I'd assumed we'd use steel, but I was reading about timber bridges, and modern engineered timber is incredibly strong. It's also much better in terms of carbon emissions."],
+    ["K", "That's true, but I'm worried about maintenance. The site is right next to the sea, so the salt would be a problem for steel too. I think we should look into timber, but we'll need to show how it would be protected."],
+    ["R", "Fair enough. Now, the tutor said our last project lost marks because of the presentation."],
+    ["K", "Yes, she said the content was fine, but our drawings were too small for the audience to see. This time we need much larger diagrams, and fewer of them."],
+    ["R", "And she suggested we build a physical model. She said a model often makes a bigger impression than any computer image."],
+    ["K", "Let's do that. We can use the workshop on Thursday afternoon."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 30],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["R", "OK, let's divide the work. There are five sections in the report. Who's doing the site analysis?"],
+    ["K", "Priya has already started that. She visited the site last week and took measurements, so she should finish it."],
+    ["R", "Good. The structural calculations?"],
+    ["K", "That has to be you, Marcus. You're much better at the maths than the rest of us."],
+    ["R", "All right. What about the cost estimate?"],
+    ["K", "Tom said he'd do it, because his uncle works for a construction company and can tell him current prices."],
+    ["R", "Great. And the environmental impact section?"],
+    ["K", "I'll do that one. I've been reading about timber, so it fits."],
+    ["R", "And the final section, the design drawings? We all need to contribute to those, don't we?"],
+    ["K", "Yes, let's do the drawings together, as a group, so they're consistent with everyone's sections."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Which type of bridge do the students choose?", "opsi": [["A", "a suspension bridge"], ["B", "an arch bridge"], ["C", "a beam bridge"]], "jawab": ["B"], "alasan": "Jembatan gantung terlalu rumit untuk bentang 40 m, jembatan balok butuh tiang di tengah sungai; mereka memilih lengkung.", "bukti": "I think a simple arch makes more sense."},
+      {"n": 22, "teks": "Why do they reject a beam bridge?", "opsi": [["A", "It would be too expensive."], ["B", "It would not look attractive."], ["C", "It would block boats on the river."]], "jawab": ["C"], "alasan": "Jembatan balok paling murah, tetapi tiang tengahnya menghalangi kapal yang harus bisa lewat.", "bukti": "it would need a support in the middle of the river, and the brief says boats must be able to pass."},
+      {"n": 23, "teks": "What is Kate's concern about using timber?", "opsi": [["A", "its strength"], ["B", "its maintenance"], ["C", "its carbon emissions"]], "jawab": ["B"], "alasan": "Kayu rekayasa kuat dan rendah emisi; Kate khawatir soal perawatan di dekat laut.", "bukti": "That's true, but I'm worried about maintenance."},
+      {"n": 24, "teks": "According to the tutor, what was the problem with their last presentation?", "opsi": [["A", "The content was weak."], ["B", "The drawings were too small."], ["C", "It was too long."]], "jawab": ["B"], "alasan": "Isinya baik, tetapi gambar terlalu kecil untuk dilihat audiens.", "bukti": "our drawings were too small for the audience to see."},
+      {"n": 25, "teks": "What did the tutor suggest they do this time?", "opsi": [["A", "make a physical model"], ["B", "use more computer images"], ["C", "practise the presentation"]], "jawab": ["A"], "alasan": "Dosen menyarankan membuat model fisik karena lebih berkesan daripada gambar komputer.", "bukti": "And she suggested we build a physical model."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Who will be responsible for each section of the report?\nChoose FIVE answers from the box and write the correct letter, A–E, next to Questions 26–30.\nNB You may use any letter more than once.",
+     "judul": "People",
+     "opsi": [["A", "Kate"], ["B", "Marcus"], ["C", "Priya"], ["D", "Tom"], ["E", "the whole group"]],
+     "soal": [
+      {"n": 26, "teks": "site analysis", "jawab": ["C"], "alasan": "Priya sudah mengunjungi lokasi dan mengukur, jadi ia menyelesaikannya.", "bukti": "Priya has already started that."},
+      {"n": 27, "teks": "structural calculations", "jawab": ["B"], "alasan": "Marcus paling pandai matematika.", "bukti": "That has to be you, Marcus."},
+      {"n": 28, "teks": "cost estimate", "jawab": ["D"], "alasan": "Tom mengerjakannya karena pamannya di perusahaan konstruksi bisa memberi harga terkini.", "bukti": "Tom said he'd do it"},
+      {"n": 29, "teks": "environmental impact", "jawab": ["A"], "alasan": "Kate mengambil bagian ini karena sudah membaca tentang kayu.", "bukti": "I'll do that one."},
+      {"n": 30, "teks": "design drawings", "jawab": ["E"], "alasan": "Gambar desain dikerjakan bersama sebagai kelompok.", "bukti": "let's do the drawings together, as a group"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The science of laughter",
+   "konteks": "A lecture about why humans laugh.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p245"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about why humans laugh. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good afternoon. Today's lecture is about laughter. It's something we all do, often many times a day, but scientists have only recently begun to study it seriously."],
+    ["P", "Let's start with a surprising finding. Most of us assume that we laugh mainly at jokes. But when the psychologist Robert Provine and his students recorded over a thousand episodes of laughter in everyday situations, they found that only about ten to twenty per cent followed anything resembling a joke. Most laughter followed quite ordinary remarks, such as 'See you later'. Provine concluded that laughter is primarily a social signal, rather than a response to humour."],
+    ["P", "This is supported by another of his findings: we are about thirty times more likely to laugh when we're with other people than when we're alone. And in conversation, it's usually the speaker, not the listener, who laughs most."],
+    ["P", "Laughter is also much older than humans. Chimpanzees, gorillas and orangutans all produce a kind of panting sound when they're tickled or playing. Rats, too, make high-pitched sounds when tickled, although these are too high for humans to hear without special equipment. This suggests that laughter evolved from the sounds that animals make during play, as a signal that rough behaviour is not a real attack."],
+    ["P", "What happens in our bodies when we laugh? Laughter increases the heart rate and the amount of oxygen we take in, and some studies suggest that it triggers the release of endorphins, chemicals in the brain that reduce pain. In one experiment, people who had watched a comedy video were able to tolerate more pain than those who had watched a documentary. Researchers believe this effect may help to explain why laughing together strengthens social bonds."],
+    ["P", "Interestingly, people can usually tell the difference between genuine and fake laughter. Spontaneous laughter is produced by a different system in the brain from laughter we produce deliberately, and it sounds different, too. Listeners from many different cultures can distinguish them with surprising accuracy."],
+    ["P", "Finally, laughter is contagious. Hearing others laugh activates areas of the brain that prepare our facial muscles to laugh as well. That's why television programmes have long used recorded laughter, known as a laugh track, to make audiences find jokes funnier. Some hospitals and care homes now run laughter therapy sessions, in which participants laugh together deliberately, and early studies suggest they may reduce stress, although the evidence is still limited."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Laughter",
+     "konten": "# Provine's research\n- Only 10–20% of laughter followed something like a {31}\n- Laughter is mainly a {32} signal\n- People laugh {33} times more often with others than alone\n- In conversation, the {34} laughs most\n# Evolution\n- Apes make a {35} sound when tickled\n- Laughter probably developed from sounds made during {36}\n# Effects on the body\n- May release endorphins, which reduce {37}\n# Other findings\n- Listeners can tell genuine from {38} laughter\n- Laughter is contagious: TV uses a laugh {39}\n- Laughter {40} sessions are run in some hospitals",
+     "soal": [
+      {"n": 31, "jawab": ["joke"], "alasan": "Hanya 10–20% tawa yang mengikuti sesuatu yang mirip lelucon.", "bukti": "only about ten to twenty per cent followed anything resembling a joke."},
+      {"n": 32, "jawab": ["social"], "alasan": "Provine menyimpulkan tawa terutama sinyal sosial, bukan respons terhadap humor.", "bukti": "Provine concluded that laughter is primarily a social signal, rather than a response to humour."},
+      {"n": 33, "jawab": ["30", "thirty"], "alasan": "Kita sekitar 30 kali lebih mungkin tertawa bersama orang lain daripada sendirian.", "bukti": "we are about thirty times more likely to laugh when we're with other people than when we're alone."},
+      {"n": 34, "jawab": ["speaker"], "alasan": "Dalam percakapan, pembicaralah yang paling banyak tertawa, bukan pendengar.", "bukti": "it's usually the speaker, not the listener, who laughs most."},
+      {"n": 35, "jawab": ["panting"], "alasan": "Kera besar mengeluarkan suara terengah-engah (panting) saat digelitik atau bermain.", "bukti": "all produce a kind of panting sound when they're tickled or playing."},
+      {"n": 36, "jawab": ["play"], "alasan": "Tawa diduga berevolusi dari suara hewan saat bermain.", "bukti": "laughter evolved from the sounds that animals make during play"},
+      {"n": 37, "jawab": ["pain"], "alasan": "Endorfin adalah zat kimia otak yang mengurangi rasa sakit.", "bukti": "chemicals in the brain that reduce pain."},
+      {"n": 38, "jawab": ["fake"], "alasan": "Orang biasanya bisa membedakan tawa asli dan palsu.", "bukti": "people can usually tell the difference between genuine and fake laughter."},
+      {"n": 39, "jawab": ["track"], "alasan": "Rekaman tawa di TV disebut laugh track.", "bukti": "known as a laugh track"},
+      {"n": 40, "jawab": ["therapy"], "alasan": "Beberapa rumah sakit dan panti wreda mengadakan sesi terapi tawa.", "bukti": "Some hospitals and care homes now run laughter therapy sessions"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The Silk Roads",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>The term 'Silk Road' was coined in 1877 by the German geographer Ferdinand von Richthofen to describe the trade routes that linked China with the Mediterranean world. The name has stuck, but it is misleading in two ways. First, there was never a single road, but a shifting network of routes across deserts, mountains and seas. Historians now often prefer the plural, the Silk Roads. Second, silk was only one of many goods that travelled along them, and for long periods it was not the most important.</p><p>Trade between China and Central Asia expanded greatly in the second century BCE, when the Han dynasty sent an envoy named Zhang Qian westward to seek allies against nomadic raiders. His mission failed in its military aims, but his reports of wealthy kingdoms and fine horses in Central Asia encouraged the Chinese court to open regular contacts. Chinese silk soon reached Rome, where it became so fashionable among the wealthy that some Roman writers complained about the amount of gold flowing east to pay for it.</p><p>Few merchants, however, travelled the whole distance. Goods typically passed through many hands, moving from one trading city to the next. Merchants from Sogdiana, a region in what is now Uzbekistan and Tajikistan, were particularly important as middlemen between the sixth and eighth centuries, and their language became a common language of trade across Central Asia. Caravans of camels carried goods across the deserts, stopping at oasis cities such as Samarkand and Kashgar, where markets, inns and workshops grew up to serve them.</p><p>Many different products travelled along the routes. From China came silk, paper and, later, porcelain. Westward-moving goods included glassware, wool, gold and silver, while horses from Central Asia were highly valued in China for military use. Spices, precious stones and cotton came from India and Southeast Asia, often by sea, since maritime routes across the Indian Ocean were an essential part of the network.</p><p>Ideas and technologies travelled too. Buddhism spread from India into China along the Silk Roads, and the oasis cities became important centres of Buddhist art and learning. Paper-making spread westward from China, reaching the Islamic world by the eighth century and Europe several centuries later. Crops such as grapes and alfalfa moved east into China, while knowledge of medicine, astronomy and mathematics was exchanged in both directions.</p><p>Not everything that travelled was welcome. Historians believe that the Black Death, the plague that killed perhaps a third of Europe's population in the fourteenth century, spread westward from Central Asia along trade routes, carried by fleas on rats and possibly on traders themselves.</p><p>The overland routes declined from the fifteenth century onwards, as European ships opened direct sea routes to Asia and the political unity that had made long-distance travel safer broke down. Yet the idea of the Silk Roads remains powerful. In 2014, a section of the network in China, Kazakhstan and Kyrgyzstan was added to the UNESCO World Heritage List, and the name is frequently used today for modern projects linking Asia and Europe.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "The term 'Silk Road' was first used in ancient China.", "jawab": ["FALSE"], "alasan": "Istilah itu diciptakan geografer Jerman Ferdinand von Richthofen pada 1877.", "bukti": "The term 'Silk Road' was coined in 1877 by the German geographer Ferdinand von Richthofen"},
+      {"n": 2, "teks": "Silk was always the most important product traded on the routes.", "jawab": ["FALSE"], "alasan": "Sutra hanya salah satu barang, dan dalam periode panjang bukan yang terpenting.", "bukti": "and for long periods it was not the most important."},
+      {"n": 3, "teks": "Zhang Qian achieved the military goals of his mission.", "jawab": ["FALSE"], "alasan": "Misinya gagal dalam tujuan militernya.", "bukti": "His mission failed in its military aims"},
+      {"n": 4, "teks": "Some Romans were unhappy about how much gold was spent on silk.", "jawab": ["TRUE"], "alasan": "Beberapa penulis Romawi mengeluhkan banyaknya emas yang mengalir ke timur untuk membayar sutra.", "bukti": "some Roman writers complained about the amount of gold flowing east to pay for it."},
+      {"n": 5, "teks": "Most merchants travelled the entire route between China and the Mediterranean.", "jawab": ["FALSE"], "alasan": "Hanya sedikit pedagang yang menempuh seluruh jarak; barang berpindah dari kota ke kota.", "bukti": "Few merchants, however, travelled the whole distance."},
+      {"n": 6, "teks": "Sogdian merchants were wealthier than Chinese merchants.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut pedagang Sogdiana penting sebagai perantara, tetapi tidak membandingkan kekayaan mereka.", "bukti": "Merchants from Sogdiana, a region in what is now Uzbekistan and Tajikistan, were particularly important as middlemen"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "What travelled along the Silk Roads",
+     "konten": "Category | Examples\nGoods from China | silk, paper, later {7}\nGoods moving west to China | glassware, wool, gold and silver\nValued in China for military use | {8} from Central Asia\nFrom India and Southeast Asia | spices, precious stones, {9}\nReligion | {10}, which spread from India to China\nTechnology | {11}-making, which reached Europe last\nCrops moving east | grapes and {12}\nDisease | the Black Death, carried by {13} on rats",
+     "soal": [
+      {"n": 7, "jawab": ["porcelain"], "alasan": "Dari Tiongkok: sutra, kertas, dan kemudian porselen.", "bukti": "From China came silk, paper and, later, porcelain."},
+      {"n": 8, "jawab": ["horses"], "alasan": "Kuda dari Asia Tengah sangat dihargai Tiongkok untuk militer.", "bukti": "while horses from Central Asia were highly valued in China for military use."},
+      {"n": 9, "jawab": ["cotton"], "alasan": "Rempah, batu mulia, dan kapas datang dari India dan Asia Tenggara.", "bukti": "Spices, precious stones and cotton came from India and Southeast Asia"},
+      {"n": 10, "jawab": ["Buddhism"], "alasan": "Agama Buddha menyebar dari India ke Tiongkok melalui Jalur Sutra.", "bukti": "Buddhism spread from India into China along the Silk Roads"},
+      {"n": 11, "jawab": ["paper"], "alasan": "Teknologi pembuatan kertas menyebar ke barat dan mencapai Eropa beberapa abad kemudian.", "bukti": "Paper-making spread westward from China"},
+      {"n": 12, "jawab": ["alfalfa"], "alasan": "Anggur dan alfalfa bergerak ke timur ke Tiongkok.", "bukti": "Crops such as grapes and alfalfa moved east into China"},
+      {"n": 13, "jawab": ["fleas"], "alasan": "Wabah Hitam dibawa kutu (fleas) pada tikus.", "bukti": "carried by fleas on rats and possibly on traders themselves."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Building with bamboo",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> In much of Asia, Latin America and Africa, bamboo has been used for building for thousands of years. It is the fastest-growing plant on Earth: some species can grow almost a metre in a single day, and a bamboo plant can be harvested every three to five years without killing it, since new stems grow from the same roots. By comparison, a hardwood tree may take fifty years or more to reach a usable size. These qualities have led many architects and engineers to see bamboo as one of the most promising sustainable building materials of the twenty-first century.</p><p><b>B</b> Bamboo's mechanical properties are remarkable. Its tensile strength, the ability to resist being pulled apart, is comparable to that of some types of steel, while it is far lighter. It is also flexible, which makes bamboo structures well suited to areas affected by earthquakes. After a major earthquake in Costa Rica in 1991, it was reported that a group of bamboo houses built as part of a national housing project near the epicentre remained standing, while many concrete buildings collapsed.</p><p><b>C</b> Despite these advantages, bamboo has a poor reputation in many places. In several Asian countries, it is associated with poverty, a material for people who cannot afford brick or concrete. Part of the reason is that untreated bamboo does not last long. It is vulnerable to insects, particularly beetles that are attracted by the starch in its stems, and to fungi in damp conditions. An untreated bamboo structure may need replacing within a few years.</p><p><b>D</b> Modern treatments can greatly extend its life. The most common involves soaking freshly cut bamboo in a solution of boron salts, which are relatively harmless to people but toxic to insects and fungi. Good design is equally important. Builders in Colombia, where bamboo architecture has a long tradition, say that bamboo needs 'good boots and a good hat': it should be raised above the ground on stone or concrete bases to keep it dry, and protected from rain by wide roofs. Treated and properly protected, bamboo buildings can last for many decades.</p><p><b>E</b> Another obstacle has been the lack of standards. Because each bamboo stem varies in diameter, thickness and strength, engineers have found it difficult to calculate how a bamboo structure will behave, and many countries' building regulations made no provision for it. This began to change in 2004, when the International Organization for Standardization published its first standards for bamboo structures, and several countries, including Colombia, Ecuador and India, have since included bamboo in their building codes.</p><p><b>F</b> Engineers are also developing new bamboo products that behave more predictably. In engineered bamboo, stems are cut into strips, which are then glued and pressed into boards and beams of standard sizes, much like plywood. These products can be used in the same way as timber, and they are already used for floors, furniture and, increasingly, structural frames. Some designers believe that, if costs can be reduced, engineered bamboo could one day compete with concrete and steel in large buildings, helping to reduce the construction industry's heavy carbon emissions.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "Overcoming a lack of official rules"], ["ii", "Strong, light and flexible"], ["iii", "Bamboo in traditional medicine"], ["iv", "A rapidly renewable resource"], ["v", "Ways of making bamboo last longer"], ["vi", "Turning a natural material into standard products"], ["vii", "Why bamboo is often looked down on"], ["viii", "The decline of bamboo farming"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["iv"], "alasan": "A: bambu tumbuh sangat cepat dan bisa dipanen tiap 3–5 tahun tanpa mematikan tanaman.", "bukti": "It is the fastest-growing plant on Earth"},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["ii"], "alasan": "B: kekuatan tarik setara baja, jauh lebih ringan, dan lentur.", "bukti": "Bamboo's mechanical properties are remarkable."},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["vii"], "alasan": "C: bambu dikaitkan dengan kemiskinan dan cepat rusak bila tidak diolah.", "bukti": "Despite these advantages, bamboo has a poor reputation in many places."},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["v"], "alasan": "D: pengawetan boron dan desain ('good boots and a good hat') memperpanjang umur bambu.", "bukti": "Modern treatments can greatly extend its life."},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["i"], "alasan": "E: kurangnya standar teknis mulai diatasi sejak standar ISO 2004 dan kode bangunan nasional.", "bukti": "Another obstacle has been the lack of standards."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["vi"], "alasan": "F: bambu rekayasa dipotong, dilem, dan dipres menjadi papan dan balok berukuran standar.", "bukti": "Engineers are also developing new bamboo products that behave more predictably."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO reasons for the short life of untreated bamboo are mentioned in the passage?",
+     "opsi": [["A", "damage by insects"], ["B", "strong sunlight"], ["C", "fungi in wet conditions"], ["D", "heavy loads"], ["E", "salt from the sea"]],
+     "soal": [
+      {"n": 20, "jawab": ["A"], "alasan": "Bambu rentan terhadap serangga, terutama kumbang yang tertarik pati.", "bukti": "It is vulnerable to insects, particularly beetles that are attracted by the starch in its stems"},
+      {"n": 21, "jawab": ["C"], "alasan": "Bambu juga rentan terhadap jamur dalam kondisi lembap. Sinar matahari, beban, dan garam tidak disebut.", "bukti": "and to fungi in damp conditions."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Protecting and improving bamboo",
+     "konten": "Freshly cut bamboo is often soaked in a solution of {22} salts, which harm insects but are relatively safe for people. Builders in Colombia say that bamboo should be raised on stone or concrete {23} and protected by wide {24}. In engineered bamboo, stems are cut into {25}, which are glued and pressed into boards and beams, similar to {26}.",
+     "soal": [
+      {"n": 22, "jawab": ["boron"], "alasan": "Bambu direndam dalam larutan garam boron.", "bukti": "soaking freshly cut bamboo in a solution of boron salts"},
+      {"n": 23, "jawab": ["bases"], "alasan": "Bambu ditinggikan di atas dasar/umpak batu atau beton agar kering.", "bukti": "it should be raised above the ground on stone or concrete bases to keep it dry"},
+      {"n": 24, "jawab": ["roofs"], "alasan": "Dilindungi dari hujan dengan atap lebar.", "bukti": "and protected from rain by wide roofs."},
+      {"n": 25, "jawab": ["strips"], "alasan": "Batang dipotong menjadi bilah (strips).", "bukti": "stems are cut into strips"},
+      {"n": 26, "jawab": ["plywood"], "alasan": "Prosesnya mirip pembuatan kayu lapis (plywood).", "bukti": "much like plywood."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Should we pay people to recycle?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In many countries, a familiar scene plays out in supermarkets every day: customers feed empty bottles and cans into machines and receive a small refund for each one. These deposit return schemes, which add a deposit to the price of a drink that is repaid when the container is returned, are among the oldest and most successful recycling policies. Germany introduced a national scheme in 2003, and today the return rate for containers covered by it is well over 90 per cent. Norway's scheme collects a similar proportion. By contrast, in countries that rely on households sorting their waste voluntarily, the recycling rate for plastic bottles is often below 60 per cent.</p><p>The success of deposit schemes seems to offer a simple lesson: if you want people to recycle, pay them. Some campaigners have proposed extending the principle to other kinds of waste, from batteries to mobile phones. I believe deposit schemes deserve to be adopted much more widely, but I am less convinced that their lessons can be applied to everything.</p><p>Part of the reason deposit schemes work is that the reward is immediate and the effort small. A bottle is easy to carry back to a shop that the customer was going to visit anyway, and the refund arrives on the spot. The deposit also changes the way people see an empty container: it is no longer rubbish, but something of value. In countries with deposit schemes, discarded bottles are often collected by people who did not buy them, sometimes as a source of income, so that very few remain on the streets or in parks.</p><p>There is also a less obvious benefit. Because returned containers are collected separately, they are not mixed with other waste, and the material is much cleaner. This matters, because contaminated plastic is difficult to recycle into new bottles. Clean, sorted plastic from deposit schemes can be made into food-grade packaging again, creating what is sometimes called a closed loop.</p><p>Critics raise reasonable objections. Deposit schemes are expensive to set up, requiring machines in shops, collection systems and organisations to manage the money. Retailers sometimes complain about the space that return machines take up. And some argue that the schemes simply move bottles that would have been recycled anyway from one system to another, reducing the income of local authorities, who sell the materials they collect. These concerns are real, but in my view they are outweighed by the benefits, particularly the dramatic reduction in litter.</p><p>The difficulty comes when we try to apply the same principle to more complicated items. A deposit on a mobile phone, for example, would have to be large to make returning an old phone worthwhile, and it would raise the price of a new one, which could be unfair to people on low incomes. Many electronic items are kept for years, during which the deposit might lose value, or the company that collected it might cease to exist. Moreover, for many products, the main obstacle to recycling is not that people throw them away, but that they are designed in ways that make them almost impossible to take apart.</p><p>For such items, I believe the responsibility should fall mainly on manufacturers. Policies known as extended producer responsibility, which require companies to pay for the collection and recycling of the products they sell, give manufacturers a strong incentive to design goods that are easier to repair and recycle. Deposit schemes are an excellent tool for drink containers. They are not a solution to every kind of waste.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "What does the writer say about countries that rely on voluntary sorting by households?", "opsi": [["A", "They recycle more plastic than Germany."], ["B", "Their recycling rates for plastic bottles are often lower."], ["C", "They are planning to introduce deposit schemes."], ["D", "They have less litter than other countries."]], "jawab": ["B"], "alasan": "Tingkat daur ulang botol plastik di negara yang mengandalkan pemilahan sukarela sering di bawah 60%, jauh di bawah 90% skema deposit.", "bukti": "the recycling rate for plastic bottles is often below 60 per cent."},
+      {"n": 28, "teks": "According to the writer, one reason why deposit schemes work is that", "opsi": [["A", "the refunds are very large."], ["B", "people receive their money straight away."], ["C", "shops are legally required to take part."], ["D", "recycling is taught in schools."]], "jawab": ["B"], "alasan": "Imbalannya langsung dan usahanya kecil; pengembalian uang diterima di tempat.", "bukti": "the refund arrives on the spot."},
+      {"n": 29, "teks": "Why is the plastic collected by deposit schemes especially useful?", "opsi": [["A", "It is lighter than other plastic."], ["B", "It is cleaner and can be made into food packaging."], ["C", "It can be sold abroad at a higher price."], ["D", "It does not need to be sorted by machines."]], "jawab": ["B"], "alasan": "Karena dikumpulkan terpisah, plastiknya bersih dan bisa dijadikan kemasan pangan lagi (closed loop).", "bukti": "Clean, sorted plastic from deposit schemes can be made into food-grade packaging again"},
+      {"n": 30, "teks": "Which criticism of deposit schemes is mentioned?", "opsi": [["A", "They encourage people to buy more drinks."], ["B", "They may reduce the income of local authorities."], ["C", "They create more litter in shops."], ["D", "They are unpopular with customers."]], "jawab": ["B"], "alasan": "Kritik: skema ini memindahkan botol dari sistem lama sehingga mengurangi pendapatan pemerintah daerah.", "bukti": "reducing the income of local authorities, who sell the materials they collect."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Deposit schemes should be introduced in more countries.", "jawab": ["YES"], "alasan": "Penulis yakin skema deposit layak diterapkan jauh lebih luas.", "bukti": "I believe deposit schemes deserve to be adopted much more widely"},
+      {"n": 32, "teks": "The principle behind deposit schemes can be applied successfully to all kinds of waste.", "jawab": ["NO"], "alasan": "Penulis kurang yakin pelajarannya bisa diterapkan untuk semua hal.", "bukti": "but I am less convinced that their lessons can be applied to everything."},
+      {"n": 33, "teks": "The advantages of deposit schemes are greater than their disadvantages.", "jawab": ["YES"], "alasan": "Kekhawatiran itu nyata, tetapi menurut penulis kalah oleh manfaatnya.", "bukti": "These concerns are real, but in my view they are outweighed by the benefits"},
+      {"n": 34, "teks": "Retailers in Germany are paid by the government to install return machines.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut keluhan peritel soal ruang mesin; tidak ada informasi pembayaran pemerintah.", "bukti": "Retailers sometimes complain about the space that return machines take up."},
+      {"n": 35, "teks": "A deposit on mobile phones could be unfair to poorer people.", "jawab": ["YES"], "alasan": "Deposit besar akan menaikkan harga ponsel baru, yang bisa tidak adil bagi orang berpenghasilan rendah.", "bukti": "which could be unfair to people on low incomes."},
+      {"n": 36, "teks": "Manufacturers should bear most of the responsibility for recycling complicated products.", "jawab": ["YES"], "alasan": "Penulis menilai tanggung jawab untuk barang seperti itu sebaiknya terutama pada produsen.", "bukti": "For such items, I believe the responsibility should fall mainly on manufacturers."}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "Electronic products",
+     "konten": "A deposit on electronic items such as mobile phones would need to be {37} to be effective. Because such items are kept for a long time, the deposit might lose its {38}. For many products, the main barrier to recycling is their {39}, which makes them hard to take apart. Extended producer responsibility encourages companies to make goods that are easier to {40} and recycle.",
+     "opsi": [["A", "large"], ["B", "value"], ["C", "design"], ["D", "repair"], ["E", "price"], ["F", "small"], ["G", "weight"], ["H", "sell"]],
+     "soal": [
+      {"n": 37, "jawab": ["A"], "alasan": "Deposit ponsel harus besar agar mengembalikan ponsel lama sepadan.", "bukti": "would have to be large to make returning an old phone worthwhile"},
+      {"n": 38, "jawab": ["B"], "alasan": "Barang elektronik disimpan bertahun-tahun, sehingga deposit bisa kehilangan nilainya.", "bukti": "during which the deposit might lose value"},
+      {"n": 39, "jawab": ["C"], "alasan": "Hambatan utama: barang dirancang sehingga hampir mustahil dibongkar.", "bukti": "but that they are designed in ways that make them almost impossible to take apart."},
+      {"n": 40, "jawab": ["D"], "alasan": "EPR mendorong produsen merancang barang yang lebih mudah diperbaiki dan didaur ulang.", "bukti": "to design goods that are easier to repair and recycle."}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The graph below shows the number of international tourists arriving in four regions of one country between 2000 and 2020 (in thousands).\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph shows how many international tourists visited four regions of a country, labelled North, South, East and West, at five-year intervals between 2000 and 2020.\n\nOverall, tourist numbers rose in three of the four regions, with the South experiencing by far the most rapid growth. The West was the only region to see a decline, and while the East started as the most popular destination, it had been overtaken by the South by the end of the period.\n\nIn 2000, the East attracted the largest number of visitors, at 400,000, followed by the West with 300,000. The North and South received considerably fewer, at 150,000 and 100,000 respectively.\n\nOver the following two decades, the South's figures increased dramatically, reaching 300,000 in 2010 and 550,000 in 2020, more than five times the original level. The East grew more steadily, to 480,000 by 2020. The North also saw consistent growth, doubling to 300,000. In contrast, arrivals in the West peaked at 320,000 in 2005 before falling steadily to 200,000 in 2020, making it the least visited region apart from the North at the end of the period.",
+   "data": {
+    "grafik": {"jenis": "garis", "judul": "International tourist arrivals by region (thousands)", "x": ["2000", "2005", "2010", "2015", "2020"], "satuan": "thousands of tourists", "seri": [{"nama": "North", "y": [150, 180, 220, 260, 300]}, {"nama": "South", "y": [100, 180, 300, 420, 550]}, {"nama": "East", "y": [400, 420, 440, 460, 480]}, {"nama": "West", "y": [300, 320, 280, 240, 200]}]},
+    "poin": [
+     "Pendahuluan: parafrase (international tourists, four regions, 2000–2020, thousands).",
+     "Overview: tiga wilayah naik, South paling pesat dan menyalip East; West satu-satunya yang turun.",
+     "Angka awal dan akhir setiap wilayah dilaporkan dengan satuan ribuan yang benar.",
+     "Perubahan besar dijelaskan dengan perbandingan (more than five times, doubling).",
+     "Puncak West (2005) disebut sebelum tren turun.",
+     "Minimal 150 kata; tanpa opini."
+    ],
+    "kosakata": ["at five-year intervals", "by far the most rapid growth", "the only region to see a decline", "had been overtaken by", "respectively", "increased dramatically", "more than five times the original level", "grew more steadily", "peaked at"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "In many countries, young people are leaving rural areas to live and work in cities.\n\nWhat problems does this cause? What can be done to solve these problems?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Across the world, and especially in developing countries, young people are moving from villages to cities in search of education, jobs and a more modern way of life. This migration creates serious difficulties for both rural and urban areas, but there are practical measures that governments can take to reduce them.\n\nThe most obvious problems are felt in the countryside. When young adults leave, villages are left with ageing populations, and there may be too few workers to farm the land or run local businesses. Schools and clinics may close as the number of residents falls, which in turn encourages more families to leave. Traditional skills and customs can also disappear when there is no younger generation to inherit them. In parts of my own country, some villages now consist mainly of grandparents caring for children whose parents work in distant cities.\n\nCities face problems of their own. Rapid population growth puts pressure on housing, transport and public services. Many newcomers cannot afford decent accommodation and end up in overcrowded informal settlements without proper sanitation. Competition for jobs can also be intense, so some young migrants find themselves in low-paid, insecure work rather than the opportunities they hoped for.\n\nTo tackle these problems, governments should make rural areas more attractive places to live and work. Investment in reliable internet access would allow young people to run businesses or work remotely from their villages, while better roads would connect farmers to markets. Vocational training linked to local industries, such as tourism or food processing, could create skilled jobs outside the cities. At the same time, cities need to plan for growth by building affordable housing and expanding public transport before shortages become severe.\n\nIn conclusion, rural-to-urban migration leaves villages weakened and cities overcrowded. However, by spreading opportunities more evenly between the countryside and the city, governments can ensure that young people move by choice rather than necessity.",
+   "data": {
+    "poin": [
+     "Tugas 'problems and solutions': kedua bagian dijawab seimbang.",
+     "Masalah dibagi menjadi dua sudut (desa dan kota) dengan contoh spesifik.",
+     "Solusi dikaitkan langsung dengan masalah yang disebut (internet, jalan, pelatihan, perumahan).",
+     "Contoh dari negara sendiri meningkatkan Task Response.",
+     "Kesimpulan merangkum masalah dan solusi.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["in search of", "ageing populations", "which in turn", "inherit", "puts pressure on", "informal settlements", "insecure work", "spreading opportunities more evenly", "by choice rather than necessity"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Clothes and the internet",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about clothes. What kind of clothes do you usually wear?", "model": "Mostly casual clothes, like T-shirts and jeans, because the weather is hot and humid where I live. For work I wear a shirt, but nothing too formal."},
+     {"q": "Do you spend a lot of time choosing clothes?", "model": "Not really. I tend to buy several items of the same style once I find something comfortable, so getting dressed in the morning takes me about two minutes."},
+     {"q": "Do people in your country wear traditional clothes?", "model": "Yes, on special occasions. Batik shirts are very common at weddings and formal events, and many offices encourage staff to wear batik on certain days of the week."},
+     {"q": "Now let's talk about the internet. How much time do you spend online each day?", "model": "Probably five or six hours, including work. Outside work, I'd say about two hours, mostly on news sites and video platforms."},
+     {"q": "What do you find most useful about the internet?", "model": "Being able to learn almost anything. If I want to fix something at home or understand a topic, there's usually a tutorial or an article that explains it clearly."},
+     {"q": "Is there anything you dislike about the internet?", "model": "The amount of false information. It's very easy for rumours to spread quickly on social media, and many people share things without checking whether they're true."}
+    ],
+    "kosakata": ["casual clothes", "nothing too formal", "I tend to", "on special occasions", "I'd say about", "learn almost anything", "false information", "without checking"],
+    "tips": ["Gunakan perkiraan alami ('probably', 'I'd say about') untuk pertanyaan tentang jumlah/waktu.", "Pertanyaan budaya ('traditional clothes') kesempatan memberi konteks lokal singkat (batik)."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A person who made you laugh",
+   "teks": "I'd like to talk about my uncle Yohanes, who is probably the funniest person I know.\n\nHe's my mother's younger brother, and he lives in the same neighbourhood as my parents, so I've known him all my life. He works as a primary school teacher, which suits him perfectly, because he's very good at keeping children entertained.\n\nWhat makes him funny is mainly the way he tells stories. Even ordinary events, like going to the market or fixing his motorbike, become hilarious when he describes them. He's brilliant at imitating people's voices and expressions, and he has perfect timing, so he always pauses at exactly the right moment. He never makes jokes that hurt anyone, though; most of the time he laughs at himself.\n\nOne occasion I remember particularly well was at a family gathering a few years ago. The electricity went off in the middle of dinner, and everyone was getting a bit annoyed in the heat. My uncle picked up a torch and started performing a kind of comedy show, pretending to be a television news reporter describing the power cut as if it were a major international event. Within a few minutes, everybody, even my grandmother, was crying with laughter.\n\nI think the reason he makes people laugh so easily is that he's genuinely interested in people and notices small details that others miss. Being around him always lifts my mood, and he's taught me that humour can turn a difficult situation into a good memory.",
+   "data": {
+    "kartu": {"topik": "Describe a person you know who often makes other people laugh.", "poin": ["who the person is", "how you know this person", "what this person does to make people laugh"], "penutup": "and explain why you think this person is so funny."},
+    "kosakata": ["suits him perfectly", "keeping children entertained", "hilarious", "imitating people's voices", "perfect timing", "laughs at himself", "crying with laughter", "notices small details that others miss", "lifts my mood"],
+    "tips": ["Satu anekdot spesifik (pemadaman listrik) jauh lebih kuat daripada daftar sifat umum.", "Gunakan 'as if it were' untuk perbandingan imajinatif — struktur tingkat lanjut.", "Tutup dengan dampak orang itu pada Anda."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Humour and entertainment",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do you think people enjoy watching comedy?", "model": "Mainly because it's a release from stress. After a long day, a comedy programme lets people switch off and forget their problems for a while. Laughing with other people, even in a cinema full of strangers, also creates a sense of connection."},
+     {"q": "Is humour different in different cultures?", "model": "I think it is, to some extent. A lot of humour depends on language, such as word play, which is almost impossible to translate, and on shared knowledge of local politics or traditions. Physical comedy, on the other hand, seems to work almost everywhere, which is why silent films were popular all over the world."},
+     {"q": "Do you think it's important for leaders, such as politicians or managers, to have a sense of humour?", "model": "It certainly helps. A leader who can laugh at themselves seems more approachable, and humour can reduce tension in difficult meetings. However, it has to be used carefully. A joke at the wrong moment, or at someone else's expense, can damage trust very quickly."},
+     {"q": "Some people say that the internet has changed the kind of things people find funny. Do you agree?", "model": "I'd agree that it's changed the format. Humour online tends to be very short, like memes and short videos that you can understand in a few seconds. It also spreads much faster, so a joke can travel around the world in a day. But I'm not sure the things that make us laugh have changed that much; people still laugh at everyday frustrations and at the gap between what we expect and what actually happens."}
+    ],
+    "kosakata": ["a release from stress", "switch off", "a sense of connection", "word play", "physical comedy", "approachable", "at someone else's expense", "tends to be", "the gap between what we expect and what actually happens"],
+    "tips": ["Untuk 'Do you agree?', bedakan aspek yang Anda setujui (format) dan yang tidak (isi).", "Contoh lintas budaya (film bisu) membuat argumen terdengar berwawasan."]
+   }
+  }
+ ]
+}

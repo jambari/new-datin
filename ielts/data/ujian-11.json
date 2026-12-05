@@ -1,0 +1,1879 @@
+{
+ "nomor": 11,
+ "judul": "Salt, Sand and Silence",
+ "tema": "Ordering furniture · a music festival · a study group on noise pollution · desert ecosystems · the salt trade · the decline of insects · the right to disconnect",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Ordering furniture",
+   "konteks": "A woman is phoning a furniture company to order a table and chairs.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Sales assistant",
+     "suara": "vctk:p345"
+    },
+    "C": {
+     "nama": "Mrs Whitlow",
+     "suara": "kristin"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 11. Listening. Part 1. You will hear a woman phoning a furniture company to order a table and chairs. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good morning, Oakwood Furniture. How can I help you?"
+    ],
+    [
+     "C",
+     "Hello. I saw one of your dining tables in your catalogue, and I'd like to order it, with some chairs."
+    ],
+    [
+     "A",
+     "Certainly. Which table is it?"
+    ],
+    [
+     "C",
+     "It's called the Harlow. The round one."
+    ],
+    [
+     "A",
+     "The Harlow, yes. That comes in two sizes. The smaller one seats four people, and the larger one seats six."
+    ],
+    [
+     "C",
+     "We need the larger one. We often have friends round for dinner."
+    ],
+    [
+     "A",
+     "And which wood would you like? It comes in oak, walnut or pine."
+    ],
+    [
+     "C",
+     "I was going to choose walnut, but I think it would be too dark for our room, so I'll go for oak."
+    ],
+    [
+     "A",
+     "Good choice. The larger oak Harlow is six hundred and forty pounds. And the chairs?"
+    ],
+    [
+     "C",
+     "I'd like six of the Elton chairs, please."
+    ],
+    [
+     "A",
+     "Would you like those with fabric seats or leather seats?"
+    ],
+    [
+     "C",
+     "Fabric, please. We have a dog, and I'm worried she'd scratch the leather."
+    ],
+    [
+     "A",
+     "And what colour fabric? We have grey, blue and green."
+    ],
+    [
+     "C",
+     "Green, please."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "A",
+     "Can I take your name and address for delivery?"
+    ],
+    [
+     "C",
+     "Yes, it's Mrs Ann Whitlow. W. H. I. T. L. O. W."
+    ],
+    [
+     "A",
+     "And the address?"
+    ],
+    [
+     "C",
+     "Twenty-seven Beacon Road, Kingsbridge."
+    ],
+    [
+     "A",
+     "Thank you. Now, delivery normally takes about six weeks, because each table is made to order."
+    ],
+    [
+     "C",
+     "Six weeks? That's longer than I'd expected. Is there anything faster?"
+    ],
+    [
+     "A",
+     "I'm afraid not, for this table. But we deliver on Saturdays as well as weekdays, if that's easier."
+    ],
+    [
+     "C",
+     "A Saturday would be best, yes."
+    ],
+    [
+     "A",
+     "Delivery is free within thirty miles, and our team will assemble the table for you. They'll also take away the packaging."
+    ],
+    [
+     "C",
+     "Oh, that's good. Is there a guarantee?"
+    ],
+    [
+     "A",
+     "Yes, the table has a ten-year guarantee, and the chairs have five years."
+    ],
+    [
+     "C",
+     "Great. How would you like me to pay?"
+    ],
+    [
+     "A",
+     "We'll take a deposit of twenty per cent today, by card, and the rest is paid when the furniture is delivered."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the order form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Oakwood Furniture – Order",
+     "konten": "Table: the Harlow (round), seats {1}\nWood: {2}\nPrice of table: £{3}\nChairs: 6 Elton chairs with {4} seats\nColour: {5}\nCustomer name: Mrs Ann {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "6",
+        "six"
+       ],
+       "alasan": "Ukuran kecil untuk empat orang; ia memilih yang besar untuk enam orang.",
+       "bukti": "We need the larger one."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "oak"
+       ],
+       "alasan": "Walnut terlalu gelap, jadi ia memilih oak.",
+       "bukti": "so I'll go for oak."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "640"
+       ],
+       "alasan": "Harlow oak ukuran besar £640.",
+       "bukti": "The larger oak Harlow is six hundred and forty pounds."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "fabric"
+       ],
+       "alasan": "Kursi dudukan kain, karena anjingnya bisa mencakar kulit.",
+       "bukti": "Fabric, please."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "green"
+       ],
+       "alasan": "Ia memilih kain hijau.",
+       "bukti": "Green, please."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "Whitlow"
+       ],
+       "alasan": "Nama belakang dieja W-H-I-T-L-O-W.",
+       "bukti": "Yes, it's Mrs Ann Whitlow. W. H. I. T. L. O. W."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Delivery and payment",
+     "konten": "- Delivery takes about {7} weeks\n- Delivery day: {8}\n- The team will {9} the table and remove packaging\n- Deposit: {10}% paid today",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "6",
+        "six"
+       ],
+       "alasan": "Pengiriman sekitar enam minggu karena dibuat sesuai pesanan.",
+       "bukti": "delivery normally takes about six weeks"
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "Saturday"
+       ],
+       "alasan": "Ia memilih pengiriman hari Sabtu.",
+       "bukti": "A Saturday would be best, yes."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "assemble"
+       ],
+       "alasan": "Tim akan merakit meja dan membawa pergi kemasan.",
+       "bukti": "our team will assemble the table for you."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "20",
+        "twenty"
+       ],
+       "alasan": "Deposit 20% dibayar hari ini; sisanya saat pengiriman.",
+       "bukti": "We'll take a deposit of twenty per cent today"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The Meadowbank Music Festival",
+   "konteks": "A festival organiser is giving information on the radio about a music festival.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Festival organiser",
+     "suara": "vctk:p233"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a festival organiser giving information on the radio about a music festival. First, you have some time to look at questions 11 to 16."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 16."
+    ],
+    [
+     "R",
+     "Hello, everyone. I'm delighted to tell you about this year's Meadowbank Music Festival, which takes place over the bank holiday weekend at the end of August."
+    ],
+    [
+     "R",
+     "This is our tenth festival, and it's going to be bigger than ever. For the first time, we'll have four stages instead of three. The new stage, in the woods, will be dedicated to folk and acoustic music."
+    ],
+    [
+     "R",
+     "Tickets are on sale now. A weekend ticket costs ninety-five pounds, and that includes camping. Day tickets are forty pounds. Children under twelve go free, but they must have a ticket, which you can get when you buy your own."
+    ],
+    [
+     "R",
+     "Getting there. We strongly recommend that you don't drive. Parking is limited, and the roads get very busy. Instead, there's a free shuttle bus from Meadowbank railway station, running every fifteen minutes throughout the festival."
+    ],
+    [
+     "R",
+     "This year we're making a real effort to reduce waste. There will be no plastic bottles on sale anywhere on the site. Instead, bring a reusable bottle, and you can fill it at any of the water points for free."
+    ],
+    [
+     "R",
+     "And one change I should mention. In previous years, people could bring their own food and drink into the main arena. This year, because of safety rules, you can only bring food into the campsite, not the arena. There'll be plenty of food stalls, though, with something for every taste."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 17 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 17 to 20."
+    ],
+    [
+     "R",
+     "As well as the music, there are lots of other things to do. Here are a few highlights."
+    ],
+    [
+     "R",
+     "In the craft tent, you can learn skills like weaving and pottery. Sessions are free, but places are limited, so you'll need to book a place when you arrive at the information desk."
+    ],
+    [
+     "R",
+     "The family field has activities for younger children, including a storytelling area. It's open all day, and there's no need to book, but children must be supervised by an adult at all times."
+    ],
+    [
+     "R",
+     "In the talks tent, there'll be discussions with some of the musicians about their work. Last year these were so popular that people couldn't get in, so this year they'll be shown on a big screen outside the tent as well."
+    ],
+    [
+     "R",
+     "And finally, the late-night cinema. It shows films after the music finishes each evening. It's in a tent with limited space, so you'll need to collect a free ticket, which is available from the cinema itself from six o'clock each evening."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "What is new at this year's festival?",
+       "opsi": [
+        [
+         "A",
+         "a stage for folk music"
+        ],
+        [
+         "B",
+         "a longer festival"
+        ],
+        [
+         "C",
+         "a new campsite"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Panggung keempat yang baru di hutan khusus musik folk dan akustik.",
+       "bukti": "The new stage, in the woods, will be dedicated to folk and acoustic music."
+      },
+      {
+       "n": 12,
+       "teks": "What do children under twelve need?",
+       "opsi": [
+        [
+         "A",
+         "a day ticket"
+        ],
+        [
+         "B",
+         "a free ticket"
+        ],
+        [
+         "C",
+         "a letter from a parent"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Anak di bawah 12 tahun gratis, tetapi harus punya tiket.",
+       "bukti": "Children under twelve go free, but they must have a ticket"
+      },
+      {
+       "n": 13,
+       "teks": "The organiser recommends that people travel to the festival",
+       "opsi": [
+        [
+         "A",
+         "by car."
+        ],
+        [
+         "B",
+         "by train and shuttle bus."
+        ],
+        [
+         "C",
+         "by bicycle."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Disarankan tidak menyetir; ada bus antar-jemput gratis dari stasiun kereta.",
+       "bukti": "there's a free shuttle bus from Meadowbank railway station"
+      },
+      {
+       "n": 14,
+       "teks": "Visitors are asked to bring",
+       "opsi": [
+        [
+         "A",
+         "a reusable bottle."
+        ],
+        [
+         "B",
+         "their own food."
+        ],
+        [
+         "C",
+         "a rubbish bag."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Tidak ada botol plastik dijual; bawa botol isi ulang.",
+       "bukti": "Instead, bring a reusable bottle"
+      },
+      {
+       "n": 15,
+       "teks": "This year, visitors may bring their own food",
+       "opsi": [
+        [
+         "A",
+         "anywhere on the site."
+        ],
+        [
+         "B",
+         "into the campsite only."
+        ],
+        [
+         "C",
+         "into the main arena only."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tahun ini makanan hanya boleh dibawa ke area perkemahan, bukan arena.",
+       "bukti": "you can only bring food into the campsite, not the arena."
+      },
+      {
+       "n": 16,
+       "teks": "How much is a weekend ticket?",
+       "opsi": [
+        [
+         "A",
+         "£40"
+        ],
+        [
+         "B",
+         "£95"
+        ],
+        [
+         "C",
+         "£12"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tiket akhir pekan £95 termasuk berkemah; £40 untuk tiket harian.",
+       "bukti": "A weekend ticket costs ninety-five pounds"
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the speaker say about each activity?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.",
+     "judul": "Information",
+     "opsi": [
+      [
+       "A",
+       "It can also be watched on a screen."
+      ],
+      [
+       "B",
+       "You must book on arrival."
+      ],
+      [
+       "C",
+       "It costs extra."
+      ],
+      [
+       "D",
+       "Adults must stay with children."
+      ],
+      [
+       "E",
+       "You need to collect a ticket in the evening."
+      ],
+      [
+       "F",
+       "It is only open in the morning."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 17,
+       "teks": "the craft tent",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sesi gratis tetapi tempat terbatas; harus pesan di meja informasi saat tiba.",
+       "bukti": "so you'll need to book a place when you arrive at the information desk."
+      },
+      {
+       "n": 18,
+       "teks": "the family field",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Anak-anak harus selalu diawasi orang dewasa.",
+       "bukti": "but children must be supervised by an adult at all times."
+      },
+      {
+       "n": 19,
+       "teks": "the talks tent",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Diskusi juga ditayangkan di layar besar di luar tenda.",
+       "bukti": "they'll be shown on a big screen outside the tent as well."
+      },
+      {
+       "n": 20,
+       "teks": "the late-night cinema",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Tiket gratis diambil di bioskop mulai pukul enam sore.",
+       "bukti": "which is available from the cinema itself from six o'clock each evening."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A project on noise pollution",
+   "konteks": "Two environmental science students, Jack and Priya, are discussing a project on urban noise with their tutor.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "T": {
+     "nama": "Professor Grant (tutor)",
+     "suara": "norman"
+    },
+    "J": {
+     "nama": "Jack",
+     "suara": "vctk:p374"
+    },
+    "P": {
+     "nama": "Priya",
+     "suara": "vctk:p231"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two environmental science students, Jack and Priya, discussing a project on urban noise with their tutor. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "T",
+     "So, how's the noise project going?"
+    ],
+    [
+     "J",
+     "Pretty well. We've been measuring noise levels at ten locations across the city, using a sound level meter we borrowed from the department."
+    ],
+    [
+     "T",
+     "Did you have any problems with the equipment?"
+    ],
+    [
+     "P",
+     "Not with the meter itself. The problem was the weather. Two days of measurements were spoiled by strong wind, which affects the readings, so we had to repeat them."
+    ],
+    [
+     "T",
+     "That happens. What have you found so far?"
+    ],
+    [
+     "J",
+     "The noisiest location, as we expected, was next to the ring road. But what surprised us was the hospital. We assumed it would be quiet, but levels there were very high, mainly because of ambulances and delivery lorries."
+    ],
+    [
+     "T",
+     "Interesting. And the quietest?"
+    ],
+    [
+     "P",
+     "The botanical gardens, which isn't surprising. But the old cemetery was almost as quiet, even though it's close to the city centre. The high walls seem to block a lot of traffic noise."
+    ],
+    [
+     "T",
+     "You might want to look into that more closely. Walls and barriers are a big part of noise reduction policy. Now, I'd like you to think about the health effects. Have you started reading about that?"
+    ],
+    [
+     "J",
+     "A bit. Most of the articles focus on sleep. Noise at night seems to have the biggest impact on health, even if people don't wake up."
+    ],
+    [
+     "P",
+     "There's also research linking long-term noise exposure to heart disease, which I didn't know about."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "T",
+     "For the final section, I'd like you to evaluate some of the methods used to reduce urban noise. What have you looked at?"
+    ],
+    [
+     "J",
+     "Well, quieter road surfaces are one. They can reduce traffic noise quite a lot, but the problem is they wear out quickly, so they need replacing much more often than normal surfaces."
+    ],
+    [
+     "P",
+     "Then there are noise barriers, like the walls along motorways. They're effective for people living nearby, but a lot of residents complain that they're ugly."
+    ],
+    [
+     "T",
+     "What about speed limits?"
+    ],
+    [
+     "J",
+     "Lower speed limits reduce noise, and they're very cheap to introduce, because you only need new signs. The difficulty is getting drivers to obey them."
+    ],
+    [
+     "P",
+     "And trees. Planting trees is popular with the public, but the research suggests they don't actually reduce noise very much unless the belt of trees is very wide. Their main benefit may be psychological. People feel that places with trees are quieter."
+    ],
+    [
+     "T",
+     "And electric vehicles?"
+    ],
+    [
+     "J",
+     "They're much quieter at low speeds, but above about fifty kilometres an hour most of the noise comes from the tyres, so they don't make much difference on fast roads."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What problem did the students have when collecting data?",
+       "opsi": [
+        [
+         "A",
+         "The sound meter stopped working."
+        ],
+        [
+         "B",
+         "Windy weather affected some readings."
+        ],
+        [
+         "C",
+         "They could not get permission for some locations."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Alatnya tidak bermasalah; angin kencang merusak data dua hari.",
+       "bukti": "Two days of measurements were spoiled by strong wind"
+      },
+      {
+       "n": 22,
+       "teks": "Which location surprised the students by being noisy?",
+       "opsi": [
+        [
+         "A",
+         "the ring road"
+        ],
+        [
+         "B",
+         "the hospital"
+        ],
+        [
+         "C",
+         "the city centre"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jalan lingkar memang diduga bising; yang mengejutkan rumah sakit.",
+       "bukti": "But what surprised us was the hospital."
+      },
+      {
+       "n": 23,
+       "teks": "Why was the old cemetery quiet?",
+       "opsi": [
+        [
+         "A",
+         "It is far from the centre."
+        ],
+        [
+         "B",
+         "It has many trees."
+        ],
+        [
+         "C",
+         "It is surrounded by high walls."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Dekat pusat kota, tetapi tembok tinggi menghalangi kebisingan lalu lintas.",
+       "bukti": "The high walls seem to block a lot of traffic noise."
+      },
+      {
+       "n": 24,
+       "teks": "According to Jack, most articles on noise and health focus on",
+       "opsi": [
+        [
+         "A",
+         "hearing loss."
+        ],
+        [
+         "B",
+         "sleep."
+        ],
+        [
+         "C",
+         "stress at work."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kebanyakan artikel fokus pada tidur.",
+       "bukti": "Most of the articles focus on sleep."
+      },
+      {
+       "n": 25,
+       "teks": "What did Priya learn from her reading?",
+       "opsi": [
+        [
+         "A",
+         "Noise may be linked to heart disease."
+        ],
+        [
+         "B",
+         "Noise affects children more than adults."
+        ],
+        [
+         "C",
+         "People get used to noise over time."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ada riset yang mengaitkan paparan bising jangka panjang dengan penyakit jantung.",
+       "bukti": "There's also research linking long-term noise exposure to heart disease"
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What problem do the students mention with each method of reducing noise?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 26–30.",
+     "judul": "Problems",
+     "opsi": [
+      [
+       "A",
+       "It is expensive to install."
+      ],
+      [
+       "B",
+       "It needs frequent replacement."
+      ],
+      [
+       "C",
+       "People do not like how it looks."
+      ],
+      [
+       "D",
+       "People may not follow it."
+      ],
+      [
+       "E",
+       "Its effect is mainly on how people feel."
+      ],
+      [
+       "F",
+       "It does not work well at higher speeds."
+      ],
+      [
+       "G",
+       "It increases air pollution."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 26,
+       "teks": "quieter road surfaces",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Cepat aus sehingga perlu sering diganti.",
+       "bukti": "the problem is they wear out quickly, so they need replacing much more often than normal surfaces."
+      },
+      {
+       "n": 27,
+       "teks": "noise barriers",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Warga mengeluh dindingnya jelek.",
+       "bukti": "but a lot of residents complain that they're ugly."
+      },
+      {
+       "n": 28,
+       "teks": "lower speed limits",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Murah, tetapi sulit membuat pengemudi mematuhinya.",
+       "bukti": "The difficulty is getting drivers to obey them."
+      },
+      {
+       "n": 29,
+       "teks": "trees",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Manfaat utamanya psikologis: orang merasa tempat berpohon lebih tenang.",
+       "bukti": "Their main benefit may be psychological."
+      },
+      {
+       "n": 30,
+       "teks": "electric vehicles",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "Di atas sekitar 50 km/jam kebisingan dari ban, jadi tidak banyak berbeda di jalan cepat.",
+       "bukti": "so they don't make much difference on fast roads."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Life in the desert",
+   "konteks": "A lecture about how plants and animals survive in deserts.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "vctk:p251"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about how plants and animals survive in deserts. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. Today we're going to look at deserts and the remarkable ways in which living things survive there. First, a definition. A desert isn't defined by heat or sand, but by a lack of rain. Most scientists use the definition of an area that receives less than two hundred and fifty millimetres of rain a year. By that definition, Antarctica is actually the largest desert in the world."
+    ],
+    [
+     "P",
+     "Let's start with plants. Desert plants have three main strategies. The first is to store water. Cacti, for example, have thick stems that can swell to hold large amounts of water after rain. Their leaves have been reduced to spines, which lose almost no water and also protect the plant from animals."
+    ],
+    [
+     "P",
+     "The second strategy is to find water deep underground. Some desert shrubs have extraordinarily long roots. The roots of the mesquite tree have been found more than fifty metres below the surface."
+    ],
+    [
+     "P",
+     "The third strategy is to avoid dry periods altogether. Many desert annuals survive as seeds, sometimes for years, and germinate only after heavy rain. They then grow, flower and produce new seeds within a few weeks. This produces the spectacular displays of flowers sometimes seen in deserts after rain."
+    ],
+    [
+     "P",
+     "Now, animals. Many desert animals avoid the heat of the day by being active only at night. During the day, they shelter in burrows underground, where the temperature can be much lower than at the surface."
+    ],
+    [
+     "P",
+     "Some animals hardly drink at all. The kangaroo rat of North America can survive its whole life without drinking water. It gets all the water it needs from the seeds it eats, and its kidneys are so efficient that it produces extremely concentrated urine."
+    ],
+    [
+     "P",
+     "Other animals have physical features that help them lose heat. The fennec fox of the Sahara has enormous ears, which contain many blood vessels. Heat is released through the ears, helping to cool the animal down."
+    ],
+    [
+     "P",
+     "Camels are perhaps the best-known desert animals, and there are many myths about them. Their humps don't store water, as is often believed. They store fat, which can be used for energy when food is scarce. Camels can survive for long periods without drinking, partly because they can tolerate a rise in body temperature of several degrees during the day, which means they don't need to sweat so much."
+    ],
+    [
+     "P",
+     "Finally, it's worth remembering that deserts are under threat. Climate change is expected to make many deserts hotter and drier, and in some regions overgrazing by livestock is turning dry grasslands into desert, a process called desertification."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Desert life",
+     "konten": "# Definition\n- Less than {31} mm of rain a year\n- The largest desert is {32}\n# Plants\n- Cacti store water in thick {33}\n- Leaves have become {34}\n- Mesquite roots can reach more than 50 metres\n- Annuals survive as {35} until heavy rain\n# Animals\n- Many shelter in {36} during the day\n- The kangaroo rat gets water from its food\n- The fennec fox loses heat through its {37}\n- Camels' humps store {38}\n- Camels can tolerate a rise in body {39}\n# Threats\n- Overgrazing leads to {40}",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "250"
+       ],
+       "alasan": "Gurun didefinisikan menerima curah hujan kurang dari 250 mm per tahun.",
+       "bukti": "an area that receives less than two hundred and fifty millimetres of rain a year."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "Antarctica"
+       ],
+       "alasan": "Menurut definisi itu, Antarktika gurun terbesar di dunia.",
+       "bukti": "Antarctica is actually the largest desert in the world."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "stems"
+       ],
+       "alasan": "Kaktus menyimpan air di batang yang tebal.",
+       "bukti": "Cacti, for example, have thick stems that can swell to hold large amounts of water after rain."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "spines"
+       ],
+       "alasan": "Daun kaktus tereduksi menjadi duri.",
+       "bukti": "Their leaves have been reduced to spines"
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "seeds"
+       ],
+       "alasan": "Tanaman semusim bertahan sebagai biji.",
+       "bukti": "Many desert annuals survive as seeds"
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "burrows"
+       ],
+       "alasan": "Siang hari berlindung di liang bawah tanah.",
+       "bukti": "During the day, they shelter in burrows underground"
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "ears"
+       ],
+       "alasan": "Rubah fennec melepas panas melalui telinga besarnya.",
+       "bukti": "Heat is released through the ears"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "fat"
+       ],
+       "alasan": "Punuk unta menyimpan lemak, bukan air (mitos sebagai pengecoh).",
+       "bukti": "They store fat"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "temperature"
+       ],
+       "alasan": "Unta tahan kenaikan suhu tubuh beberapa derajat.",
+       "bukti": "because they can tolerate a rise in body temperature of several degrees during the day"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "desertification"
+       ],
+       "alasan": "Penggembalaan berlebihan mengubah padang rumput kering menjadi gurun (desertifikasi).",
+       "bukti": "a process called desertification."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "White gold: the history of salt",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Today salt is so cheap and plentiful that we rarely give it a second thought. For most of human history, however, it was a precious commodity, traded over long distances, taxed by governments and fought over by armies. Humans and animals need salt to survive, but its greatest value lay in another use: before refrigeration, salting was one of the few reliable ways of preserving meat and fish, allowing food to be stored through the winter and carried on long journeys.</p><p>Salt can be obtained in three main ways. In warm, dry coastal areas, seawater can be left in shallow ponds until the sun evaporates the water, leaving salt crystals behind. Inland, salt can be mined from underground deposits left by ancient seas, or extracted from salt springs by boiling the water until only salt remains. Each method required considerable labour or fuel, which helps to explain why salt was valuable.</p><p>Some of the earliest evidence of salt production comes from China, where archaeologists have found remains of salt works dating back more than four thousand years. Later, Chinese governments made salt a state monopoly, and salt taxes provided a large share of the empire's revenue for many centuries. In the first century BCE, a famous debate at the imperial court, recorded in a text known as the Discourses on Salt and Iron, considered whether the state should control the trade or leave it to private merchants.</p><p>In the ancient Mediterranean, salt was equally important. The Romans built a road, the Via Salaria, or Salt Road, to carry salt from the coast to Rome. It is often said that Roman soldiers were paid in salt, and that this is the origin of the word salary. In fact, the evidence for payment in salt is weak; the Latin word salarium may have referred to an allowance for buying salt, or its exact origin may simply be unknown. Either way, the connection between salt and wealth runs deep in many languages.</p><p>In West Africa, salt was traded across the Sahara for gold. Caravans carried slabs of salt mined at desert sites such as Taghaza south to the markets of the Mali Empire, where it was in great demand because the region lacked its own supplies. According to some accounts, salt was at times exchanged for an equal weight of gold, although this was probably an exaggeration.</p><p>Salt taxes were often deeply unpopular. In France, a tax known as the gabelle was particularly resented, because people were required to buy a minimum quantity of salt from government stores at a fixed price, and the rate varied greatly between regions. Hostility to the gabelle was one of the grievances that led to the French Revolution, and it was abolished in 1790, although it was later reintroduced and not finally ended until 1945. In India, the British colonial government also controlled salt production and taxed it heavily. In 1930, Mahatma Gandhi led a march of around 385 kilometres to the sea at Dandi, where he made salt from seawater in defiance of the law. The Salt March became one of the most important events in India's struggle for independence.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Salt was valuable mainly because it was used to keep food from going bad.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Nilai terbesarnya ada pada pengawetan makanan sebelum ada pendingin.",
+       "bukti": "but its greatest value lay in another use: before refrigeration, salting was one of the few reliable ways of preserving meat and fish"
+      },
+      {
+       "n": 2,
+       "teks": "Producing salt from salt springs required little effort.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Setiap metode memerlukan banyak tenaga atau bahan bakar.",
+       "bukti": "Each method required considerable labour or fuel"
+      },
+      {
+       "n": 3,
+       "teks": "Salt taxes were an important source of income for Chinese governments.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Pajak garam menyumbang sebagian besar pendapatan kekaisaran selama berabad-abad.",
+       "bukti": "salt taxes provided a large share of the empire's revenue for many centuries."
+      },
+      {
+       "n": 4,
+       "teks": "There is strong evidence that Roman soldiers were paid in salt.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Bukti pembayaran dengan garam lemah.",
+       "bukti": "In fact, the evidence for payment in salt is weak"
+      },
+      {
+       "n": 5,
+       "teks": "The Mali Empire had large salt mines of its own.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Wilayah itu tidak punya pasokan sendiri, sehingga permintaan tinggi.",
+       "bukti": "because the region lacked its own supplies."
+      },
+      {
+       "n": 6,
+       "teks": "The gabelle was the same in every region of France.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Tarifnya sangat bervariasi antarwilayah.",
+       "bukti": "and the rate varied greatly between regions."
+      },
+      {
+       "n": 7,
+       "teks": "Gandhi was arrested at Dandi.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks menyebut Gandhi membuat garam di Dandi, tetapi tidak menyebut penangkapan di sana.",
+       "bukti": "where he made salt from seawater in defiance of the law."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Salt",
+     "konten": "# Production\n- Seawater is left in {8} so that the sun evaporates the water\n- Salt can be mined from deposits left by ancient {9}\n# History\n- China: a debate recorded in the Discourses on Salt and {10}\n- Rome: the Via Salaria carried salt to the city\n- West Africa: salt was exchanged for {11}\n- France: the gabelle was finally ended in {12}\n- India: Gandhi's march was about {13} km long",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "ponds"
+       ],
+       "alasan": "Air laut dibiarkan di kolam dangkal hingga menguap.",
+       "bukti": "seawater can be left in shallow ponds until the sun evaporates the water"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "seas"
+       ],
+       "alasan": "Garam ditambang dari endapan laut purba.",
+       "bukti": "salt can be mined from underground deposits left by ancient seas"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "Iron"
+       ],
+       "alasan": "Teks perdebatan itu berjudul Discourses on Salt and Iron.",
+       "bukti": "recorded in a text known as the Discourses on Salt and Iron"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "gold"
+       ],
+       "alasan": "Garam diperdagangkan melintasi Sahara untuk emas.",
+       "bukti": "In West Africa, salt was traded across the Sahara for gold."
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "1945"
+       ],
+       "alasan": "Gabelle dihapus 1790 (pengecoh), diberlakukan lagi, dan akhirnya berakhir 1945.",
+       "bukti": "and not finally ended until 1945."
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "385"
+       ],
+       "alasan": "Gandhi memimpin pawai sekitar 385 km ke Dandi.",
+       "bukti": "Mahatma Gandhi led a march of around 385 kilometres to the sea at Dandi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Where have all the insects gone?",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Many people over a certain age remember long summer drives after which the windscreen of the car was covered in dead insects. Today, they often notice, the windscreen stays almost clean. This so-called windscreen phenomenon is not scientific evidence, but in recent years a series of studies has suggested that it reflects something real: in many parts of the world, insects are declining.</p><p><b>B</b> The study that attracted most attention was published in 2017 by a team of researchers and amateur entomologists in Germany. Since 1989, volunteers had been collecting flying insects in standardised traps at sites in nature reserves. When the researchers analysed the data, they found that the total weight of insects caught had fallen by more than 75 per cent over 27 years. Because the sites were in protected areas, the decline was especially alarming: if insects were disappearing from nature reserves, the situation elsewhere might be even worse.</p><p><b>C</b> Some scientists have urged caution in interpreting these results. Long-term data on insects are scarce, and many studies come from Europe and North America, so it is difficult to know how far the findings apply globally. Some insect populations, such as certain freshwater species, appear to be stable or even increasing. A large analysis published in 2020, which combined data from more than 1,600 sites, found an average decline in land-dwelling insects of about 9 per cent per decade, a serious loss, but less dramatic than some headlines suggested.</p><p><b>D</b> Several causes are thought to be responsible. The most important is probably the loss of habitat, as natural grasslands, wetlands and forests are converted into farmland and cities. Intensive farming has also made remaining farmland less hospitable, by removing hedgerows and wild flowers and by using pesticides. A group of pesticides called neonicotinoids, which are absorbed by plants and spread to their pollen and nectar, has been linked to harm to bees, and the European Union banned their outdoor use in 2018. Climate change, light pollution and invasive species may also play a part.</p><p><b>E</b> The consequences of insect decline could be far-reaching. Around three quarters of the world's food crops depend at least partly on pollination by animals, mainly insects. Insects also break down dead plants and animals, recycling nutrients into the soil, and they are an essential food source for many birds, bats, fish and amphibians. Declines in insect-eating birds, such as swallows and partridges, have already been linked to falling insect numbers in parts of Europe.</p><p><b>F</b> There are, however, reasons for hope. Insects reproduce quickly, so populations can recover rapidly if conditions improve. Farmers in some countries are paid to leave strips of wild flowers along the edges of fields, and many cities have reduced the mowing of parks and road verges, allowing flowers to grow. Even individual gardeners can help, by planting a variety of flowers, leaving areas of long grass and avoiding pesticides.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [
+      [
+       "A",
+       "Paragraph A"
+      ],
+      [
+       "B",
+       "Paragraph B"
+      ],
+      [
+       "C",
+       "Paragraph C"
+      ],
+      [
+       "D",
+       "Paragraph D"
+      ],
+      [
+       "E",
+       "Paragraph E"
+      ],
+      [
+       "F",
+       "Paragraph F"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "an everyday observation that suggests a problem",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "A: kaca depan mobil yang dulu penuh serangga kini hampir bersih.",
+       "bukti": "Today, they often notice, the windscreen stays almost clean."
+      },
+      {
+       "n": 15,
+       "teks": "a reason why one study's findings were particularly worrying",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "B: penurunan terjadi di kawasan lindung, jadi di tempat lain mungkin lebih buruk.",
+       "bukti": "Because the sites were in protected areas, the decline was especially alarming"
+      },
+      {
+       "n": 16,
+       "teks": "examples of animals affected by the loss of insects",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "E: burung pemakan serangga seperti layang-layang dan ayam hutan menurun.",
+       "bukti": "Declines in insect-eating birds, such as swallows and partridges"
+      },
+      {
+       "n": 17,
+       "teks": "a reference to a ban on certain chemicals",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "D: Uni Eropa melarang penggunaan neonikotinoid di luar ruangan tahun 2018.",
+       "bukti": "the European Union banned their outdoor use in 2018."
+      },
+      {
+       "n": 18,
+       "teks": "a claim that some insect groups are not declining",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "C: beberapa populasi, seperti spesies air tawar tertentu, stabil atau naik.",
+       "bukti": "Some insect populations, such as certain freshwater species, appear to be stable or even increasing."
+      },
+      {
+       "n": 19,
+       "teks": "suggestions for what ordinary people can do",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "F: tukang kebun bisa menanam beragam bunga, membiarkan rumput panjang, dan menghindari pestisida.",
+       "bukti": "Even individual gardeners can help"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "The German study found that the weight of insects caught had fallen by more than {20} per cent.",
+       "jawab": [
+        "75"
+       ],
+       "alasan": "Total berat serangga turun lebih dari 75% dalam 27 tahun.",
+       "bukti": "had fallen by more than 75 per cent over 27 years."
+      },
+      {
+       "n": 21,
+       "teks": "Much of the research on insects comes from Europe and North America, so it is hard to know if the results apply {21}.",
+       "jawab": [
+        "globally"
+       ],
+       "alasan": "Sulit mengetahui apakah temuan berlaku secara global.",
+       "bukti": "so it is difficult to know how far the findings apply globally."
+      },
+      {
+       "n": 22,
+       "teks": "The 2020 analysis found that land insects were declining by about 9 per cent every {22}.",
+       "jawab": [
+        "decade"
+       ],
+       "alasan": "Rata-rata penurunan serangga darat sekitar 9% per dekade.",
+       "bukti": "an average decline in land-dwelling insects of about 9 per cent per decade"
+      },
+      {
+       "n": 23,
+       "teks": "The main cause of insect decline is probably the loss of {23}.",
+       "jawab": [
+        "habitat"
+       ],
+       "alasan": "Penyebab terpenting kemungkinan hilangnya habitat.",
+       "bukti": "The most important is probably the loss of habitat"
+      },
+      {
+       "n": 24,
+       "teks": "Neonicotinoids spread to the pollen and {24} of plants.",
+       "jawab": [
+        "nectar"
+       ],
+       "alasan": "Neonikotinoid menyebar ke serbuk sari dan nektar.",
+       "bukti": "spread to their pollen and nectar"
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO measures to help insects are mentioned in Paragraph F?",
+     "opsi": [
+      [
+       "A",
+       "paying farmers to grow wild flowers at field edges"
+      ],
+      [
+       "B",
+       "building insect hotels in schools"
+      ],
+      [
+       "C",
+       "cutting grass in parks less often"
+      ],
+      [
+       "D",
+       "breeding insects in laboratories"
+      ],
+      [
+       "E",
+       "banning all pesticides in cities"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Petani di beberapa negara dibayar untuk menyisakan jalur bunga liar di tepi ladang.",
+       "bukti": "Farmers in some countries are paid to leave strips of wild flowers along the edges of fields"
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Banyak kota mengurangi pemangkasan rumput taman dan tepi jalan.",
+       "bukti": "many cities have reduced the mowing of parks and road verges"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The right to disconnect",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>For most of the twentieth century, the boundary between work and home was clear. Office workers left their desks at the end of the day, and unless there was an emergency, their employers could not reach them until the next morning. The arrival of email and smartphones has blurred that boundary. Many employees now check messages late at night, at weekends and on holiday, often without being asked to, and surveys in many countries suggest that a majority of office workers feel they are expected to be available outside working hours.</p><p>In response, a number of countries have introduced what has become known as a 'right to disconnect'. France was one of the first, in 2017, requiring companies with fifty or more employees to negotiate agreements with staff about the use of digital tools outside working hours. Portugal went further in 2021, making it illegal in most cases for employers to contact staff outside their working hours. Australia introduced its own version in 2024, giving employees the right to refuse to read or respond to contact from their employer outside working hours unless the refusal is unreasonable.</p><p>Supporters of such laws argue that constant availability damages health. Research has linked frequent checking of work email outside working hours to higher levels of stress and poorer sleep, and some studies suggest that even the expectation of being contacted is enough to cause anxiety, whether or not any messages actually arrive. Workers need time in which they are truly free from work in order to recover, and without legal protection, many feel unable to switch off for fear of appearing less committed than their colleagues.</p><p>Critics raise several objections. Some argue that the laws are too rigid for a modern economy. Many businesses operate across time zones, and a message sent during working hours in one country may arrive in the middle of the night in another. Others point out that many employees value flexibility, choosing, for example, to leave work early to collect their children and then catch up on emails in the evening. A strict ban on after-hours contact, they argue, could make such arrangements harder. Moreover, laws may have little effect in practice if workers are reluctant to complain for fear of damaging their careers.</p><p>These criticisms deserve to be taken seriously, but I do not think they undermine the case for a right to disconnect. Most of the laws introduced so far are not absolute bans; they generally allow contact in emergencies and leave room for agreements tailored to particular industries. The French law, for example, requires negotiation rather than imposing a single rule. And while flexibility is valuable, there is a difference between choosing to work in the evening and feeling obliged to. The purpose of the law is to protect that choice.</p><p>Ultimately, however, legislation can only do so much. The habits of constant availability are deeply rooted in workplace culture, and they are often set by managers. A manager who sends emails at midnight sends a signal, whether intended or not, that staff should be doing the same. Simple measures, such as delaying the sending of messages until the next working day, can make a significant difference. Laws may establish the principle, but it is changes in everyday behaviour that will determine whether employees are genuinely able to switch off.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "According to the writer, many office workers today",
+       "opsi": [
+        [
+         "A",
+         "refuse to check emails at home."
+        ],
+        [
+         "B",
+         "feel they should be available after work."
+        ],
+        [
+         "C",
+         "are paid for working in the evening."
+        ],
+        [
+         "D",
+         "prefer to work at weekends."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Survei menunjukkan mayoritas pekerja kantor merasa diharapkan tersedia di luar jam kerja.",
+       "bukti": "a majority of office workers feel they are expected to be available outside working hours."
+      },
+      {
+       "n": 28,
+       "teks": "What did the French law require?",
+       "opsi": [
+        [
+         "A",
+         "a complete ban on emails after work"
+        ],
+        [
+         "B",
+         "agreements between companies and staff"
+        ],
+        [
+         "C",
+         "fines for managers who contact staff"
+        ],
+        [
+         "D",
+         "shorter working hours"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Perusahaan dengan ≥50 karyawan wajib merundingkan kesepakatan dengan staf.",
+       "bukti": "requiring companies with fifty or more employees to negotiate agreements with staff"
+      },
+      {
+       "n": 29,
+       "teks": "Which country's law is described as the strictest?",
+       "opsi": [
+        [
+         "A",
+         "France"
+        ],
+        [
+         "B",
+         "Portugal"
+        ],
+        [
+         "C",
+         "Australia"
+        ],
+        [
+         "D",
+         "Germany"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Portugal melangkah lebih jauh: pada umumnya ilegal menghubungi staf di luar jam kerja.",
+       "bukti": "Portugal went further in 2021, making it illegal in most cases for employers to contact staff outside their working hours."
+      },
+      {
+       "n": 30,
+       "teks": "According to some studies, anxiety can be caused by",
+       "opsi": [
+        [
+         "A",
+         "receiving too many emails."
+        ],
+        [
+         "B",
+         "simply expecting to be contacted."
+        ],
+        [
+         "C",
+         "working in a different time zone."
+        ],
+        [
+         "D",
+         "using a smartphone before bed."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sekadar ekspektasi akan dihubungi sudah cukup menimbulkan kecemasan.",
+       "bukti": "even the expectation of being contacted is enough to cause anxiety"
+      }
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "Objections to the right to disconnect",
+     "konten": "Critics say that these laws are too {31} for businesses that work across different time {32}. They also argue that many employees appreciate {33}, for example leaving early and then working in the evening. In addition, workers may not {34} if the law is broken, because they worry about their careers.",
+     "opsi": [
+      [
+       "A",
+       "rigid"
+      ],
+      [
+       "B",
+       "zones"
+      ],
+      [
+       "C",
+       "flexibility"
+      ],
+      [
+       "D",
+       "complain"
+      ],
+      [
+       "E",
+       "expensive"
+      ],
+      [
+       "F",
+       "salaries"
+      ],
+      [
+       "G",
+       "holidays"
+      ],
+      [
+       "H",
+       "resign"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Kritikus menyebut hukum ini terlalu kaku.",
+       "bukti": "Some argue that the laws are too rigid for a modern economy."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bisnis beroperasi lintas zona waktu.",
+       "bukti": "Many businesses operate across time zones"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Banyak karyawan menghargai fleksibilitas.",
+       "bukti": "many employees value flexibility"
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Pekerja enggan mengeluh karena takut merusak karier.",
+       "bukti": "if workers are reluctant to complain for fear of damaging their careers."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 35,
+       "teks": "The criticisms of right-to-disconnect laws should be ignored.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis bilang kritik itu layak ditanggapi serius.",
+       "bukti": "These criticisms deserve to be taken seriously"
+      },
+      {
+       "n": 36,
+       "teks": "Most right-to-disconnect laws allow contact in an emergency.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Kebanyakan hukum bukan larangan mutlak; umumnya mengizinkan kontak darurat.",
+       "bukti": "they generally allow contact in emergencies"
+      },
+      {
+       "n": 37,
+       "teks": "Choosing to work in the evening is the same as being pressured to do so.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Ada perbedaan antara memilih bekerja malam dan merasa wajib.",
+       "bukti": "there is a difference between choosing to work in the evening and feeling obliged to."
+      },
+      {
+       "n": 38,
+       "teks": "Laws alone are not enough to change working habits.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Legislasi hanya bisa berbuat sebatas itu; perubahan perilaku yang menentukan.",
+       "bukti": "Ultimately, however, legislation can only do so much."
+      },
+      {
+       "n": 39,
+       "teks": "Managers' behaviour influences what employees think is expected of them.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Manajer yang mengirim email tengah malam memberi sinyal staf harus melakukan hal sama.",
+       "bukti": "A manager who sends emails at midnight sends a signal, whether intended or not, that staff should be doing the same."
+      },
+      {
+       "n": 40,
+       "teks": "Productivity has increased in countries with right-to-disconnect laws.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks tidak membahas produktivitas di negara-negara tersebut."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The table below shows the average daily water use per person in five countries in 2000 and 2020, and the main use of water in each country.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The table compares the average amount of water used per person each day in five countries in 2000 and 2020, and identifies the main purpose for which water was used in each.\n\nOverall, water consumption per person fell in four of the five countries, with Country A remaining by far the highest user despite a substantial decrease. Country E was the only one where usage rose, and there were notable differences in how water was mainly used.\n\nIn 2000, Country A had the highest consumption, at 575 litres per person per day, more than double that of any other nation. Country B followed with 270 litres, while Countries C and D used 220 and 150 litres respectively. Country E recorded the lowest figure, at just 45 litres.\n\nBy 2020, Country A's consumption had fallen by 115 litres to 460, and Country B saw a similar proportional decrease to 210 litres. The declines in Countries C and D were smaller, at 30 and 20 litres. In contrast, usage in Country E almost doubled, to 85 litres. In terms of main use, gardens accounted for the most water in Country A, households in Countries B and C, and agriculture in Countries D and E.",
+   "data": {
+    "grafik": {
+     "jenis": "tabel",
+     "judul": "Average daily water use per person (litres)",
+     "kolom": [
+      "Country",
+      "2000",
+      "2020",
+      "Main use"
+     ],
+     "baris": [
+      [
+       "Country A",
+       "575",
+       "460",
+       "gardens"
+      ],
+      [
+       "Country B",
+       "270",
+       "210",
+       "households"
+      ],
+      [
+       "Country C",
+       "220",
+       "190",
+       "households"
+      ],
+      [
+       "Country D",
+       "150",
+       "130",
+       "agriculture"
+      ],
+      [
+       "Country E",
+       "45",
+       "85",
+       "agriculture"
+      ]
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase tabel termasuk kolom 'main use'.",
+     "Overview: empat negara turun, A tetap tertinggi, E satu-satunya naik.",
+     "Kelompokkan data: angka 2000, lalu perubahan ke 2020.",
+     "Kolom 'main use' juga harus dilaporkan, bukan diabaikan.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "identifies the main purpose",
+     "by far the highest",
+     "despite a substantial decrease",
+     "more than double",
+     "respectively",
+     "a similar proportional decrease",
+     "almost doubled",
+     "in terms of main use",
+     "accounted for"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that hosting international sporting events, such as the Olympic Games or the World Cup, brings great benefits to a country. Others think that these events are a waste of money.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Every few years, countries compete fiercely for the right to host major sporting events such as the Olympic Games or the football World Cup. Supporters argue that these events bring prestige and economic benefits, while critics claim that the enormous costs are rarely justified. In my view, hosting can be worthwhile, but only if it is planned carefully and on a realistic scale.\n\nThose who favour hosting point to several advantages. A major tournament attracts hundreds of thousands of visitors and the attention of billions of television viewers, which can boost tourism for years afterwards. Host cities often receive long-overdue investment in infrastructure, such as new railway lines, airports and public spaces. Barcelona is frequently cited as an example: the 1992 Olympics helped to transform it into one of Europe's most popular cities. Such events can also unite a nation and inspire young people to take up sport.\n\nOn the other hand, the costs are frequently enormous and often far exceed initial estimates. Stadiums built specifically for a single event may be left almost unused afterwards, as happened with several venues in Athens after 2004 and in Brazil after the 2014 World Cup. Critics argue that the money would have been better spent on schools, hospitals or housing, particularly in countries where many people live in poverty. In some cases, residents have even been forced out of their homes to make way for new facilities.\n\nI believe the deciding factor is planning. Hosting is most beneficial when a country uses existing venues or temporary structures where possible, and when new infrastructure is designed to meet the long-term needs of local residents rather than the short-term needs of the event. Independent oversight of budgets would also help to prevent costs from spiralling.\n\nIn conclusion, international sporting events can bring real benefits, but they can also become expensive burdens. Countries should only bid to host them if they can do so responsibly, with a clear plan for how the investment will benefit their citizens after the event is over.",
+   "data": {
+    "poin": [
+     "Tugas 'discuss both views + opinion': posisi bersyarat ('worthwhile, but only if...') dinyatakan sejak awal.",
+     "Paragraf keuntungan dengan contoh nyata (Barcelona 1992).",
+     "Paragraf kerugian dengan contoh nyata (Athena 2004, Brasil 2014).",
+     "Paragraf opini menjelaskan syaratnya (planning, existing venues, oversight).",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "compete fiercely for",
+     "prestige",
+     "long-overdue investment",
+     "frequently cited as an example",
+     "far exceed initial estimates",
+     "left almost unused",
+     "make way for",
+     "the deciding factor",
+     "prevent costs from spiralling",
+     "expensive burdens"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Music and morning routines",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about music. What kind of music do you enjoy?",
+      "model": "I listen to quite a wide range, but I mostly enjoy acoustic and folk music, especially songs from eastern Indonesia. I find them relaxing, and the lyrics often tell interesting stories."
+     },
+     {
+      "q": "When do you usually listen to music?",
+      "model": "Mainly when I'm travelling, either driving or on a plane. I also put music on when I'm cooking, because it makes the time go faster."
+     },
+     {
+      "q": "Did you learn to play a musical instrument as a child?",
+      "model": "I learned the guitar for a couple of years when I was about twelve. I wasn't very dedicated, though, and I've forgotten most of what I learned."
+     },
+     {
+      "q": "Now let's talk about mornings. Are you a morning person?",
+      "model": "Yes, I'd say so. I'm usually up by half past five, and I think more clearly in the early hours, before the day gets busy."
+     },
+     {
+      "q": "What do you usually do in the morning?",
+      "model": "I start with a cup of coffee and a quick look at the news, then I go for a short walk if the weather's good. After that, I get ready for work."
+     },
+     {
+      "q": "Has your morning routine changed since you were a child?",
+      "model": "Quite a lot. As a child, my mother had to drag me out of bed for school. These days I wake up naturally, and I actually enjoy the quiet time before everyone else is up."
+     }
+    ],
+    "kosakata": [
+     "a wide range",
+     "makes the time go faster",
+     "I wasn't very dedicated",
+     "a morning person",
+     "in the early hours",
+     "drag me out of bed",
+     "wake up naturally"
+    ],
+    "tips": [
+     "Pertanyaan 'Has ... changed?' ideal untuk kontras masa lalu dan sekarang (As a child..., These days...).",
+     "Jawaban jujur tentang kelemahan ('I wasn't very dedicated') terdengar alami."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A quiet place",
+   "teks": "I'd like to describe a small beach about forty minutes' drive from my home, which is my favourite place when I want peace and quiet.\n\nIt's on a narrow bay surrounded by low hills covered in trees, and you reach it by a rough dirt track, which is probably why so few people go there. The sand is white, the water is very clear, and there's a line of old coconut palms along the back of the beach that give some shade.\n\nI first went there about five years ago, when a colleague who grew up in the area took me there. Since then I've been back many times, usually on a Sunday morning, on my own or with one close friend.\n\nWhen I'm there, I don't do anything special. I usually swim for a while, then sit in the shade with a book, or simply watch the water. Sometimes there are a few fishermen in small boats out in the bay, but apart from that it's completely quiet. The only sounds are the waves and the birds in the trees. I always leave my phone in the car, partly because there's no signal anyway.\n\nI like it so much because it's the opposite of my working week, which is full of meetings, screens and noise. After a couple of hours there, I feel as if my mind has been cleaned. I'm a little worried that it might become popular one day, so I don't tell many people about it.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a quiet place you like to go to.",
+     "poin": [
+      "where it is",
+      "how you found this place",
+      "what you do there"
+     ],
+     "penutup": "and explain why you like going there."
+    },
+    "kosakata": [
+     "peace and quiet",
+     "a narrow bay",
+     "a rough dirt track",
+     "give some shade",
+     "on my own",
+     "apart from that",
+     "the opposite of",
+     "I feel as if",
+     "I don't tell many people about it"
+    ],
+    "tips": [
+     "Gunakan indra (suara ombak, burung) untuk menggambarkan suasana tenang.",
+     "Kontras dengan kehidupan sehari-hari membuat alasan terasa kuat.",
+     "Akhiri dengan sentuhan personal/humor ringan."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Noise and modern life",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why do you think some people find it difficult to be in quiet places?",
+      "model": "Partly because many people grow up in noisy environments, so silence feels unusual or even uncomfortable. Silence can also leave space for worries and thoughts that people would rather avoid, so background noise, like music or the television, acts as a kind of distraction."
+     },
+     {
+      "q": "What are the main sources of noise in cities in your country?",
+      "model": "Traffic is definitely the biggest, especially motorbikes, which are everywhere. Construction work is another major source, because cities are growing so fast. And in some neighbourhoods, there's noise from loudspeakers at events and celebrations, which can go on late into the night."
+     },
+     {
+      "q": "Should there be stricter laws to control noise?",
+      "model": "To some extent, yes. Rules on construction hours and on vehicle exhausts would help, and they wouldn't be difficult to enforce. But I think noise from community events is more complicated, because it's part of the culture, so I'd prefer agreements within the community rather than strict laws."
+     },
+     {
+      "q": "Do you think cities will become quieter or noisier in the future?",
+      "model": "I'm cautiously optimistic that they'll become quieter. Electric vehicles are much quieter at low speeds, and as more people switch to them, city streets should become calmer. On the other hand, cities are getting more crowded, so the overall level of activity will increase. I suppose it depends on how well cities are planned."
+     }
+    ],
+    "kosakata": [
+     "leave space for",
+     "acts as a kind of distraction",
+     "the biggest source",
+     "go on late into the night",
+     "difficult to enforce",
+     "part of the culture",
+     "cautiously optimistic",
+     "switch to",
+     "it depends on"
+    ],
+    "tips": [
+     "'To some extent, yes' + pembedaan kasus adalah strategi kuat untuk pertanyaan 'Should...?'.",
+     "'I'm cautiously optimistic' adalah ungkapan tingkat lanjut untuk prediksi."
+    ]
+   }
+  }
+ ]
+}

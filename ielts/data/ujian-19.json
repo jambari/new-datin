@@ -1,0 +1,449 @@
+{
+ "nomor": 19,
+ "judul": "Mould, Sand and Caffeine",
+ "tema": "Arranging home broadband · a river cruise · planning a science fair stand · caffeine and the brain · the discovery of penicillin · the global sand shortage · learning through games",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Arranging home broadband",
+   "konteks": "A man is phoning an internet provider to arrange a broadband connection at his new flat.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Customer adviser", "suara": "vctk:p240"},
+    "C": {"nama": "Mr Hardcastle", "suara": "vctk:p326"}
+   },
+   "naskah": [
+    ["N", "Practice Test 19. Listening. Part 1. You will hear a man phoning an internet provider to arrange a broadband connection at his new flat. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Swiftnet. How can I help?"],
+    ["C", "Hello. I've just moved into a new flat, and I'd like to get broadband installed."],
+    ["A", "Certainly. Can I take your postcode first, to check what's available?"],
+    ["C", "It's B. S. six, four R. J."],
+    ["A", "Thank you. Good news: full fibre is available at your address. We have three packages. Basic is thirty megabits per second, Standard is one hundred and fifty, and Superfast is five hundred."],
+    ["C", "I work from home three days a week, and I do a lot of video calls. Which would you recommend?"],
+    ["A", "For video calls, the Standard package would be plenty. Superfast is really for large households where several people are streaming at the same time."],
+    ["C", "It's just me, so Standard sounds fine. How much is it?"],
+    ["A", "It's twenty-eight pounds a month on an eighteen-month contract. There's no set-up fee if you order online, but on the phone it's twenty pounds."],
+    ["C", "Oh. Can I still get the online price?"],
+    ["A", "I'll waive it for you this time, as you've called."],
+    ["C", "Thanks very much. Is there a router included?"],
+    ["A", "Yes, the router is free. You just need to return it if you leave."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["A", "Now, an engineer needs to visit to connect the fibre. The earliest date is Friday the ninth."],
+    ["C", "Friday's fine. What time?"],
+    ["A", "Either in the morning, eight till one, or the afternoon, one till six."],
+    ["C", "Morning, please. I have a meeting in the afternoon."],
+    ["A", "The engineer will need access to the point where the phone line enters the building. Is that inside your flat?"],
+    ["C", "I think it's in a cupboard in the hallway."],
+    ["A", "That's fine. Can I take your name?"],
+    ["C", "Yes. It's Paul Hardcastle. H. A. R. D. C. A. S. T. L. E."],
+    ["A", "Thank you. And finally, would you like to add our security package? It protects up to five devices."],
+    ["C", "How much is that?"],
+    ["A", "Three pounds a month, but the first three months are free."],
+    ["C", "Go on then, I'll try it."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Swiftnet order",
+     "konten": "- Package chosen: {1}\n- Speed: {2} megabits per second\n- Cost per month: £{3}\n- Length of contract: {4} months\n- Set-up fee: £0 (normally £{5} by phone)\n- The {6} must be returned if the customer leaves",
+     "soal": [
+      {"n": 1, "jawab": ["Standard"], "alasan": "Untuk video call cukup paket Standard; Superfast untuk rumah tangga besar.", "bukti": "It's just me, so Standard sounds fine."},
+      {"n": 2, "jawab": ["150"], "alasan": "Standard 150 Mbps.", "bukti": "Standard is one hundred and fifty"},
+      {"n": 3, "jawab": ["28", "twenty-eight"], "alasan": "£28 per bulan.", "bukti": "It's twenty-eight pounds a month on an eighteen-month contract."},
+      {"n": 4, "jawab": ["18", "eighteen"], "alasan": "Kontrak 18 bulan.", "bukti": "It's twenty-eight pounds a month on an eighteen-month contract."},
+      {"n": 5, "jawab": ["20", "twenty"], "alasan": "Biaya pemasangan lewat telepon £20 (dihapuskan).", "bukti": "but on the phone it's twenty pounds."},
+      {"n": 6, "jawab": ["router"], "alasan": "Router gratis, tetapi harus dikembalikan jika berhenti.", "bukti": "Yes, the router is free. You just need to return it if you leave."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Installation",
+     "konten": "Engineer visit: Friday {7}, morning\nLine enters the building: in a {8} in the hallway\nName: Paul {9}\nSecurity package: first {10} months free",
+     "soal": [
+      {"n": 7, "jawab": ["9", "9th", "ninth"], "alasan": "Jadwal paling awal Jumat tanggal 9.", "bukti": "The earliest date is Friday the ninth."},
+      {"n": 8, "jawab": ["cupboard"], "alasan": "Titik masuk kabel di lemari lorong.", "bukti": "I think it's in a cupboard in the hallway."},
+      {"n": 9, "jawab": ["Hardcastle"], "alasan": "Nama dieja H-A-R-D-C-A-S-T-L-E.", "bukti": "Yes. It's Paul Hardcastle. H. A. R. D. C. A. S. T. L. E."},
+      {"n": 10, "jawab": ["3", "three"], "alasan": "Tiga bulan pertama gratis.", "bukti": "but the first three months are free."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "A river cruise",
+   "konteks": "A guide is speaking to passengers at the start of a river cruise.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Cruise guide", "suara": "john"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a guide speaking to passengers at the start of a river cruise. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["R", "Good morning, everyone, and welcome aboard the Kingfisher. My name's Neil, and I'll be your guide for today's cruise along the River Avon."],
+    ["R", "Our trip today takes about three hours in total. We'll travel upstream for about ninety minutes, then stop for lunch at the village of Linford, before coming back downstream, which is a bit quicker because we'll be going with the current."],
+    ["R", "Lunch is included in your ticket and will be served at the Old Mill restaurant in Linford. If you've told us about any dietary requirements, the restaurant already has the details."],
+    ["R", "A few safety points. Life jackets are stored under the seats on the lower deck. In the unlikely event of an emergency, the crew will tell you what to do. Please don't stand on the seats, and keep children away from the edge of the upper deck."],
+    ["R", "Drinks and snacks are available from the bar on the lower deck. Please note that we only accept card payments on board, not cash."],
+    ["R", "And if you'd like to take photos, the best views are from the upper deck, especially when we pass under the old stone bridges."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["R", "Now let me tell you about some of the things you'll see along the way."],
+    ["R", "Shortly after we leave, on your left, you'll see Hartley Hall. It was built in the seventeenth century for a wealthy wool merchant, and today it's a hotel. If you look closely, you'll see a small boathouse at the bottom of the garden."],
+    ["R", "Next, we'll pass the nature reserve. This used to be a gravel pit, but it was flooded and turned into a wetland. Keep an eye out for herons, and if you're lucky, you might see a kingfisher, which is what our boat is named after."],
+    ["R", "After that, we'll go through Stanton Lock. It takes about fifteen minutes, and it's fascinating to watch the water level rise as the gates open."],
+    ["R", "Then you'll see the old paper mill. It closed in the nineteen sixties and is now being converted into flats."],
+    ["R", "And finally, just before Linford, look out for the church on the hill. Its tower is the tallest in the county, and on a clear day you can see it from ten miles away."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Why is the return journey quicker?", "opsi": [["A", "The boat goes with the current."], ["B", "There are no stops."], ["C", "The boat uses a shorter route."]], "jawab": ["A"], "alasan": "Kembali ke hilir mengikuti arus.", "bukti": "which is a bit quicker because we'll be going with the current."},
+      {"n": 12, "teks": "Where will lunch be served?", "opsi": [["A", "on the boat"], ["B", "at a restaurant in Linford"], ["C", "at Hartley Hall"]], "jawab": ["B"], "alasan": "Makan siang di restoran Old Mill di Linford.", "bukti": "will be served at the Old Mill restaurant in Linford."},
+      {"n": 13, "teks": "Where are the life jackets?", "opsi": [["A", "under the seats on the lower deck"], ["B", "next to the bar"], ["C", "on the upper deck"]], "jawab": ["A"], "alasan": "Rompi pelampung di bawah kursi dek bawah.", "bukti": "Life jackets are stored under the seats on the lower deck."},
+      {"n": 14, "teks": "How can passengers pay at the bar?", "opsi": [["A", "by cash only"], ["B", "by card only"], ["C", "by cash or card"]], "jawab": ["B"], "alasan": "Hanya menerima kartu, bukan tunai.", "bukti": "we only accept card payments on board, not cash."},
+      {"n": 15, "teks": "Where are the best places for photographs?", "opsi": [["A", "the lower deck"], ["B", "the upper deck"], ["C", "the front of the boat"]], "jawab": ["B"], "alasan": "Pemandangan terbaik dari dek atas.", "bukti": "the best views are from the upper deck"}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the guide say about each place?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Information",
+     "opsi": [["A", "It can be seen from a long distance."], ["B", "It was once used for industry and is becoming housing."], ["C", "It is now used as a hotel."], ["D", "It is a good place to see birds."], ["E", "It takes some time to pass through."], ["F", "It is closed to the public."], ["G", "It was recently rebuilt."]],
+     "soal": [
+      {"n": 16, "teks": "Hartley Hall", "jawab": ["C"], "alasan": "Kini menjadi hotel.", "bukti": "and today it's a hotel."},
+      {"n": 17, "teks": "the nature reserve", "jawab": ["D"], "alasan": "Tempat melihat bangau dan raja udang.", "bukti": "Keep an eye out for herons"},
+      {"n": 18, "teks": "Stanton Lock", "jawab": ["E"], "alasan": "Butuh sekitar lima belas menit.", "bukti": "It takes about fifteen minutes"},
+      {"n": 19, "teks": "the paper mill", "jawab": ["B"], "alasan": "Pabrik kertas tutup dan sedang diubah menjadi flat.", "bukti": "It closed in the nineteen sixties and is now being converted into flats."},
+      {"n": 20, "teks": "the church", "jawab": ["A"], "alasan": "Menaranya terlihat dari sepuluh mil.", "bukti": "on a clear day you can see it from ten miles away."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Planning a science fair stand",
+   "konteks": "Two engineering students, Megan and Josh, are planning a stand on renewable energy for a science fair, with their tutor.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "T": {"nama": "Dr Patel (tutor)", "suara": "vctk:p233"},
+    "G": {"nama": "Megan", "suara": "alba"},
+    "J": {"nama": "Josh", "suara": "vctk:p251"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two engineering students, Megan and Josh, planning a stand on renewable energy for a science fair, with their tutor. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["T", "So, the science fair is in three weeks. Who's your audience?"],
+    ["G", "Mainly secondary school pupils, aged eleven to sixteen. The fair is for local schools."],
+    ["T", "Then you'll need to keep things simple and hands-on. What's your main idea?"],
+    ["J", "We want to show how different renewable sources produce electricity. We've built a small wind turbine, and we'll have a fan to blow on it, so visitors can see the lights come on."],
+    ["T", "Good. Anything else?"],
+    ["G", "A solar panel connected to a little motor. When you cover the panel with your hand, the motor slows down. It shows that output depends on light."],
+    ["T", "Excellent. Children love that kind of thing. What's been the hardest part so far?"],
+    ["J", "Honestly, the wind turbine. The blades kept breaking because we made them from thin plastic. We've now made them from wood, which is much stronger."],
+    ["T", "And will you have any posters?"],
+    ["G", "One large poster explaining how each source works. We're keeping the text short, with lots of diagrams, because we don't think pupils will read long explanations."],
+    ["T", "Sensible. What about something they can take away?"],
+    ["J", "We thought about leaflets, but they usually get thrown away. Instead, we're making stickers with a QR code that links to a short video we've made."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["T", "How are you going to organise yourselves on the day?"],
+    ["G", "We'll take turns. One of us will run the demonstrations, while the other talks to visitors and answers questions."],
+    ["T", "And have you thought about a quiz or competition?"],
+    ["J", "Yes. We'll ask visitors to guess how many homes our town's wind farm could supply. The closest guess wins a small prize, a solar-powered torch."],
+    ["T", "Nice. Any safety issues?"],
+    ["G", "The fan is the main one. We'll put a mesh guard around it so no one can put their fingers in."],
+    ["T", "Good. And how will you know if the stand was successful?"],
+    ["J", "We'll count how many people visit. And we'll put a box where visitors can post a card saying one thing they learned."],
+    ["T", "That's a great idea. It'll give you real evidence for your report."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Who is the main audience for the stand?", "opsi": [["A", "university students"], ["B", "secondary school pupils"], ["C", "parents"]], "jawab": ["B"], "alasan": "Terutama murid sekolah menengah usia 11–16.", "bukti": "Mainly secondary school pupils, aged eleven to sixteen."},
+      {"n": 22, "teks": "What does the solar panel demonstration show?", "opsi": [["A", "Output depends on light."], ["B", "Solar panels are cheap."], ["C", "Motors use a lot of power."]], "jawab": ["A"], "alasan": "Menutup panel memperlambat motor: keluaran bergantung cahaya.", "bukti": "It shows that output depends on light."},
+      {"n": 23, "teks": "What problem did they have with the wind turbine?", "opsi": [["A", "It was too noisy."], ["B", "The blades broke."], ["C", "The fan was too weak."]], "jawab": ["B"], "alasan": "Bilah dari plastik tipis terus patah.", "bukti": "The blades kept breaking because we made them from thin plastic."},
+      {"n": 24, "teks": "Why will the poster have little text?", "opsi": [["A", "Pupils will not read long explanations."], ["B", "There is not enough space."], ["C", "The tutor recommended it."]], "jawab": ["A"], "alasan": "Mereka kira murid tidak akan membaca penjelasan panjang.", "bukti": "because we don't think pupils will read long explanations."},
+      {"n": 25, "teks": "What will visitors be able to take away?", "opsi": [["A", "a leaflet"], ["B", "a sticker"], ["C", "a model turbine"]], "jawab": ["B"], "alasan": "Leaflet biasanya dibuang; mereka membuat stiker dengan kode QR.", "bukti": "we're making stickers with a QR code"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "On the day",
+     "konten": "- Students will take {26} running demonstrations\n- Quiz prize: a solar-powered {27}\n- Safety: a mesh {28} around the fan\n- Measuring success: count visitors and collect {29} from a box\n- This will provide {30} for their report",
+     "soal": [
+      {"n": 26, "jawab": ["turns"], "alasan": "Bergantian.", "bukti": "We'll take turns."},
+      {"n": 27, "jawab": ["torch"], "alasan": "Hadiah senter tenaga surya.", "bukti": "a solar-powered torch."},
+      {"n": 28, "jawab": ["guard"], "alasan": "Pelindung jaring di sekitar kipas.", "bukti": "We'll put a mesh guard around it"},
+      {"n": 29, "jawab": ["cards", "card"], "alasan": "Pengunjung memasukkan kartu berisi satu hal yang dipelajari.", "bukti": "we'll put a box where visitors can post a card saying one thing they learned."},
+      {"n": 30, "jawab": ["evidence"], "alasan": "Memberi bukti nyata untuk laporan.", "bukti": "It'll give you real evidence for your report."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Caffeine and the brain",
+   "konteks": "A lecture about how caffeine affects the human brain and body.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p243"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about how caffeine affects the human brain and body. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good afternoon. Today we're going to look at the most widely used psychoactive substance in the world: caffeine. Around eighty per cent of adults consume it in some form every day, mostly in coffee and tea, but also in soft drinks, energy drinks and chocolate."],
+    ["P", "Caffeine occurs naturally in more than sixty plant species. In plants, it seems to act as a natural pesticide, because it's toxic to many insects. Interestingly, small amounts in the nectar of some flowers seem to help bees remember them, so they return more often."],
+    ["P", "How does caffeine work in the brain? During the day, a chemical called adenosine gradually builds up in the brain. Adenosine binds to receptors on nerve cells and makes us feel sleepy. Caffeine has a very similar shape to adenosine, so it can block these receptors. In effect, caffeine doesn't give us energy; it hides our tiredness."],
+    ["P", "The effects begin within about fifteen to forty-five minutes of drinking a cup of coffee. Caffeine has a half-life of around five hours in most adults. In other words, after five hours, half of it is still in your body. This is why a coffee in the late afternoon can affect sleep that night, even if you don't feel alert."],
+    ["P", "There are large differences between individuals. Some people break down caffeine much faster than others, largely because of differences in a single gene. Smoking speeds up the process, while pregnancy slows it down considerably."],
+    ["P", "What about the benefits? Caffeine improves alertness and reaction time, particularly in people who are tired, and it can improve performance in endurance sports. Large studies have also linked moderate coffee consumption with a lower risk of some diseases, including type two diabetes and Parkinson's disease, although it's difficult to prove that coffee itself is the cause."],
+    ["P", "There are downsides too. High doses can cause anxiety, a racing heart and difficulty sleeping. Regular users also develop tolerance, which means they need more caffeine to get the same effect. And if they suddenly stop, many experience withdrawal symptoms, most commonly headaches, which can last for several days."],
+    ["P", "So how much is safe? For most healthy adults, health authorities suggest a limit of about four hundred milligrams a day. That's roughly four cups of filter coffee."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Caffeine",
+     "konten": "# Background\n- In plants, caffeine acts as a natural {31}\n- Caffeine in nectar helps bees to {32} flowers\n# How it works\n- Adenosine builds up and makes us feel {33}\n- Caffeine blocks {34} on nerve cells\n- It hides tiredness rather than giving {35}\n# In the body\n- Half-life: about {36} hours\n- Breakdown is slowed by {37}\n# Effects\n- Improves alertness and performance in {38} sports\n- Regular users develop {39}\n- Most common withdrawal symptom: {40}",
+     "soal": [
+      {"n": 31, "jawab": ["pesticide"], "alasan": "Kafein berfungsi sebagai pestisida alami.", "bukti": "it seems to act as a natural pesticide"},
+      {"n": 32, "jawab": ["remember"], "alasan": "Membantu lebah mengingat bunga.", "bukti": "seem to help bees remember them"},
+      {"n": 33, "jawab": ["sleepy"], "alasan": "Adenosin membuat kita mengantuk.", "bukti": "and makes us feel sleepy."},
+      {"n": 34, "jawab": ["receptors"], "alasan": "Kafein memblokir reseptor.", "bukti": "so it can block these receptors."},
+      {"n": 35, "jawab": ["energy"], "alasan": "Kafein tidak memberi energi, tetapi menyembunyikan lelah.", "bukti": "caffeine doesn't give us energy; it hides our tiredness."},
+      {"n": 36, "jawab": ["5", "five"], "alasan": "Waktu paruh sekitar lima jam.", "bukti": "Caffeine has a half-life of around five hours in most adults."},
+      {"n": 37, "jawab": ["pregnancy"], "alasan": "Merokok mempercepat; kehamilan memperlambat.", "bukti": "while pregnancy slows it down considerably."},
+      {"n": 38, "jawab": ["endurance"], "alasan": "Meningkatkan performa olahraga ketahanan.", "bukti": "it can improve performance in endurance sports."},
+      {"n": 39, "jawab": ["tolerance"], "alasan": "Pengguna rutin mengembangkan toleransi.", "bukti": "Regular users also develop tolerance"},
+      {"n": 40, "jawab": ["headaches", "headache"], "alasan": "Gejala putus kafein paling umum: sakit kepala.", "bukti": "most commonly headaches"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The mould that changed medicine",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>In September 1928, the Scottish bacteriologist Alexander Fleming returned to his laboratory at St Mary's Hospital in London after a holiday. Among the clutter on his bench were several glass dishes in which he had been growing Staphylococcus bacteria, which cause boils and other infections. One of the dishes had been contaminated by a mould, and Fleming noticed something unusual: around the mould, the bacteria had been destroyed. He identified the mould as belonging to the genus Penicillium and named the substance it produced penicillin.</p><p>The discovery owed something to luck. The mould spores probably drifted up from a laboratory on the floor below, where another scientist was working with fungi, and the unusually cool weather that summer may have allowed the mould to grow before the bacteria did. But it also required a trained eye. Many scientists might simply have thrown the contaminated dish away. Fleming, who had already discovered an antibacterial enzyme in tears and mucus, was alert to such effects.</p><p>Fleming published his findings in 1929 and showed that penicillin could kill many types of harmful bacteria without harming human white blood cells. However, he found it extremely difficult to produce penicillin in useful quantities or to purify it, and the substance was unstable. He also doubted that it would last long enough in the body to be effective against infections. After a few years, he largely turned to other work, although he kept the mould alive and supplied samples to other laboratories.</p><p>The decisive work was carried out a decade later at the University of Oxford by a team led by the Australian pathologist Howard Florey and the German-born biochemist Ernst Chain. In 1940, they showed that penicillin protected mice from deadly bacterial infections. The following year, they treated their first human patient, a police officer named Albert Alexander, who was suffering from a severe infection that had started from a scratch. He improved dramatically, but the team did not have enough penicillin to continue treatment, even after extracting the drug from his urine to reuse it, and he died.</p><p>Producing penicillin on a large scale became the next challenge. With Britain at war and its industry under pressure, Florey travelled to the United States in 1941. There, researchers at a government laboratory in Peoria, Illinois, developed a method of growing the mould in deep tanks using corn steep liquor, a by-product of the corn industry. A search for more productive strains led to a mould found on a rotting cantaloupe melon in a Peoria market, which produced far more penicillin than Fleming's original strain. By the time of the D-Day landings in June 1944, more than two million doses had been produced for Allied troops.</p><p>In 1945, Fleming, Florey and Chain shared the Nobel Prize in Physiology or Medicine. In his Nobel lecture, Fleming warned that bacteria could become resistant to penicillin if it was used carelessly, for example in doses too small to kill all the bacteria. His warning proved remarkably accurate. Antibiotic resistance is now considered one of the most serious threats to global health.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Fleming deliberately added the mould to the dish.", "jawab": ["FALSE"], "alasan": "Cawan itu terkontaminasi jamur secara tidak sengaja.", "bukti": "One of the dishes had been contaminated by a mould"},
+      {"n": 2, "teks": "The weather may have played a part in the discovery.", "jawab": ["TRUE"], "alasan": "Cuaca sejuk yang tidak biasa mungkin membantu jamur tumbuh.", "bukti": "the unusually cool weather that summer may have allowed the mould to grow before the bacteria did."},
+      {"n": 3, "teks": "Fleming had made an earlier discovery related to bacteria.", "jawab": ["TRUE"], "alasan": "Ia sudah menemukan enzim antibakteri dalam air mata dan lendir.", "bukti": "who had already discovered an antibacterial enzyme in tears and mucus"},
+      {"n": 4, "teks": "Fleming believed penicillin would work well inside the body.", "jawab": ["FALSE"], "alasan": "Ia ragu penisilin bertahan cukup lama di tubuh.", "bukti": "He also doubted that it would last long enough in the body to be effective"},
+      {"n": 5, "teks": "Albert Alexander recovered fully from his infection.", "jawab": ["FALSE"], "alasan": "Ia membaik, tetapi persediaan habis dan ia meninggal.", "bukti": "and he died."},
+      {"n": 6, "teks": "Florey received funding from the US government.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut laboratorium pemerintah di Peoria, tetapi tidak menyebut pendanaan untuk Florey."},
+      {"n": 7, "teks": "Fleming predicted the problem of antibiotic resistance.", "jawab": ["TRUE"], "alasan": "Dalam kuliah Nobel ia memperingatkan resistansi.", "bukti": "Fleming warned that bacteria could become resistant to penicillin if it was used carelessly"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Penicillin",
+     "konten": "- The mould spores probably came from a laboratory on the floor {8}\n- Fleming found penicillin difficult to produce and {9}\n- 1940: Florey and Chain's experiments on {10}\n- Penicillin was reused by extracting it from the patient's {11}\n- In Peoria, the mould was grown in deep {12}\n- A highly productive strain was found on a {13} melon",
+     "soal": [
+      {"n": 8, "jawab": ["below"], "alasan": "Spora dari laboratorium di lantai bawah.", "bukti": "The mould spores probably drifted up from a laboratory on the floor below"},
+      {"n": 9, "jawab": ["purify"], "alasan": "Sulit diproduksi dan dimurnikan.", "bukti": "to produce penicillin in useful quantities or to purify it"},
+      {"n": 10, "jawab": ["mice"], "alasan": "Penisilin melindungi tikus dari infeksi.", "bukti": "they showed that penicillin protected mice from deadly bacterial infections."},
+      {"n": 11, "jawab": ["urine"], "alasan": "Obat diekstrak dari urin pasien.", "bukti": "even after extracting the drug from his urine to reuse it"},
+      {"n": 12, "jawab": ["tanks"], "alasan": "Ditumbuhkan di tangki dalam.", "bukti": "developed a method of growing the mould in deep tanks"},
+      {"n": 13, "jawab": ["cantaloupe"], "alasan": "Jamur dari melon cantaloupe busuk.", "bukti": "a mould found on a rotting cantaloupe melon in a Peoria market"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Running out of sand",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Sand seems to be the most abundant material imaginable. It covers beaches, riverbeds and vast deserts. Yet in recent years, scientists and international organisations have warned of a growing sand crisis. After water, sand and gravel are the most extracted materials on Earth, with an estimated fifty billion tonnes used every year, mostly in construction. Every concrete building, every road and every glass window contains sand, and demand has soared with rapid urbanisation, particularly in Asia.</p><p><b>B</b> The paradox is explained by the fact that not all sand is useful. Desert sand, despite its abundance, is largely unsuitable for construction. Its grains have been shaped by the wind into smooth, rounded forms, which do not bind together well in concrete. Builders need angular grains, which are typically found in riverbeds, lakes and on coasts, where they have been shaped by water. This is why even desert countries import sand. The Burj Khalifa in Dubai, the world's tallest building, was built partly with sand imported from Australia.</p><p><b>C</b> Extracting sand from rivers and coasts can cause serious environmental damage. Removing sand from riverbeds can lower the level of the river, undermining bridges and riverbanks and reducing the supply of sediment to deltas downstream. In the Mekong Delta in Vietnam, large-scale sand extraction upstream is thought to be one reason why the delta is sinking and shrinking, making it more vulnerable to flooding and to salt water from the sea, which damages rice fields. On coasts, sand mining can accelerate erosion and destroy habitats for turtles, fish and other wildlife.</p><p><b>D</b> In some places, the trade has also become associated with crime. Because sand is valuable and extraction is difficult to monitor, illegal mining is widespread in several countries. In India, so-called sand mafias have been linked to violence against journalists, officials and activists who have tried to expose illegal operations. Sand has also been used to create new land. Singapore has increased its land area by about a quarter since independence, largely by reclaiming land from the sea, making it one of the world's largest importers of sand. Several neighbouring countries have since banned or restricted sand exports.</p><p><b>E</b> There are, however, ways to reduce demand. Crushed rock can be used instead of natural sand, a product known as manufactured sand, which is already common in some countries. Construction waste, such as old concrete, can be crushed and recycled into new building materials. Researchers are also experimenting with ways of using desert sand, for example by mixing it with other materials, and with alternatives such as recycled glass or ash from power stations.</p><p><b>F</b> Experts argue that the most important step is better governance. In 2019, the United Nations Environment Programme published a report calling for sand to be recognised as a strategic resource, and for its extraction to be properly measured and regulated. At present, many countries have little reliable data on how much sand is being extracted or where it comes from. Without such information, the report concluded, it is impossible to manage a resource on which the modern world quite literally depends.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"]],
+     "soal": [
+      {"n": 14, "teks": "a reason why desert countries buy sand from abroad", "jawab": ["B"], "alasan": "B: pasir gurun bulat halus tidak cocok untuk beton.", "bukti": "This is why even desert countries import sand."},
+      {"n": 15, "teks": "a reference to threats against people who reveal illegal activity", "jawab": ["D"], "alasan": "D: mafia pasir terkait kekerasan terhadap jurnalis dan aktivis.", "bukti": "have been linked to violence against journalists, officials and activists"},
+      {"n": 16, "teks": "the effect of sand extraction on farming", "jawab": ["C"], "alasan": "C: air laut merusak sawah di Delta Mekong.", "bukti": "salt water from the sea, which damages rice fields."},
+      {"n": 17, "teks": "a call for better information about sand extraction", "jawab": ["F"], "alasan": "F: UNEP menyerukan pengukuran dan regulasi.", "bukti": "and for its extraction to be properly measured and regulated."},
+      {"n": 18, "teks": "the amount of sand used globally each year", "jawab": ["A"], "alasan": "A: sekitar lima puluh miliar ton per tahun.", "bukti": "with an estimated fifty billion tonnes used every year"},
+      {"n": 19, "teks": "the use of waste materials from building", "jawab": ["E"], "alasan": "E: limbah konstruksi bisa didaur ulang.", "bukti": "Construction waste, such as old concrete, can be crushed and recycled"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 20, "teks": "Desert sand grains have been made smooth by the {20}.", "jawab": ["wind"], "alasan": "Butir pasir gurun dibentuk oleh angin.", "bukti": "Its grains have been shaped by the wind into smooth, rounded forms"},
+      {"n": 21, "teks": "Construction requires sand with {21} grains.", "jawab": ["angular"], "alasan": "Butuh butiran bersudut.", "bukti": "Builders need angular grains"},
+      {"n": 22, "teks": "Taking sand from rivers can weaken {22} and riverbanks.", "jawab": ["bridges"], "alasan": "Menggerus fondasi jembatan dan tepi sungai.", "bukti": "undermining bridges and riverbanks"},
+      {"n": 23, "teks": "On coasts, sand mining can destroy habitats for animals such as {23}.", "jawab": ["turtles"], "alasan": "Habitat penyu, ikan, dan satwa lain.", "bukti": "destroy habitats for turtles, fish and other wildlife."},
+      {"n": 24, "teks": "Singapore has increased its land area by about a {24}.", "jawab": ["quarter"], "alasan": "Luas daratan bertambah sekitar seperempat.", "bukti": "Singapore has increased its land area by about a quarter since independence"}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO alternatives to natural sand are mentioned in Paragraph E?",
+     "opsi": [["A", "crushed rock"], ["B", "plastic waste"], ["C", "recycled glass"], ["D", "sea shells"], ["E", "wood chips"]],
+     "soal": [
+      {"n": 25, "jawab": ["A"], "alasan": "Batu pecah (manufactured sand).", "bukti": "Crushed rock can be used instead of natural sand"},
+      {"n": 26, "jawab": ["C"], "alasan": "Kaca daur ulang sebagai alternatif.", "bukti": "and with alternatives such as recycled glass or ash from power stations."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Can games make us learn?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Over the past fifteen years, the idea of gamification, applying the features of games to activities that are not games, has spread from marketing into almost every area of life, and education has been one of its most enthusiastic adopters. Language-learning apps reward users with points and keep track of how many days in a row they have practised. Classroom platforms award badges for completed tasks and display leaderboards ranking pupils. The promise is simple and attractive: if learning can be made as engaging as a video game, students will want to do more of it.</p><p>There is evidence that gamification can increase engagement, at least in the short term. Studies have found that points, badges and leaderboards often lead students to spend more time on learning tasks, complete more exercises and log in more frequently. Streaks, which reward users for practising on consecutive days, appear to be particularly effective at building habits, which is why they are a central feature of many apps. For learners who struggle with motivation, these small rewards can provide a useful push.</p><p>Yet engagement is not the same as learning. A student who collects badges may be learning a great deal, or may simply have discovered how to collect badges efficiently. When rewards are attached to the quantity of activity rather than its quality, learners may choose easier tasks, rush through exercises or repeat material they already know. Users of some language apps admit to practising the same simple lessons repeatedly in order to protect a streak, rather than tackling more challenging material.</p><p>There is also a deeper concern, rooted in decades of psychological research. Psychologists distinguish between intrinsic motivation, doing something because it is interesting or satisfying in itself, and extrinsic motivation, doing it for an external reward. A number of experiments have suggested that offering rewards for an activity that people already enjoy can reduce their interest in it once the rewards are removed. If gamification teaches students to learn for points, what happens when the points disappear? Leaderboards raise a further problem: while they may motivate students near the top, those near the bottom may conclude that they are simply not good at the subject and give up.</p><p>None of this means that games have no place in education. The most effective educational games are not those that add points to conventional exercises, but those in which the learning is built into the game itself, so that progressing in the game requires understanding the material. A well-designed simulation in which students manage an ecosystem or run a city's economy can teach complex ideas in ways that are difficult to achieve with a textbook. Such games make use of what is genuinely powerful about play: the freedom to experiment, fail and try again without serious consequences.</p><p>The lesson, I believe, is that gamification should be used with care and with clear goals. Rewards are most useful for establishing routines, such as daily practice, and should gradually become less important as learners develop their own interest. Leaderboards should be used sparingly, perhaps comparing students with their own previous performance rather than with each other. Above all, designers should remember that the aim is not to make students play, but to help them learn.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "According to the writer, streaks are particularly effective at", "opsi": [["A", "improving test results."], ["B", "building habits."], ["C", "encouraging cooperation."], ["D", "reducing stress."]], "jawab": ["B"], "alasan": "Streak efektif membangun kebiasaan.", "bukti": "appear to be particularly effective at building habits"},
+      {"n": 28, "teks": "Why do some language app users repeat simple lessons?", "opsi": [["A", "to protect their streak"], ["B", "because they forget easily"], ["C", "because the app requires it"], ["D", "to prepare for an exam"]], "jawab": ["A"], "alasan": "Mengulang pelajaran mudah demi mempertahankan streak.", "bukti": "in order to protect a streak"},
+      {"n": 29, "teks": "What problem with leaderboards does the writer mention?", "opsi": [["A", "They are difficult to set up."], ["B", "Students at the bottom may give up."], ["C", "They encourage cheating."], ["D", "Teachers dislike them."]], "jawab": ["B"], "alasan": "Murid di bawah bisa menyimpulkan mereka tidak berbakat dan menyerah.", "bukti": "those near the bottom may conclude that they are simply not good at the subject and give up."},
+      {"n": 30, "teks": "According to the writer, the most effective educational games", "opsi": [["A", "offer the most rewards."], ["B", "have learning built into the game."], ["C", "are very short."], ["D", "involve competition between students."]], "jawab": ["B"], "alasan": "Pembelajaran tertanam dalam permainan itu sendiri.", "bukti": "but those in which the learning is built into the game itself"}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Gamification can make students spend more time on learning tasks.", "jawab": ["YES"], "alasan": "Studi menunjukkan siswa menghabiskan lebih banyak waktu.", "bukti": "often lead students to spend more time on learning tasks"},
+      {"n": 32, "teks": "High engagement always means that students are learning effectively.", "jawab": ["NO"], "alasan": "Keterlibatan tidak sama dengan belajar.", "bukti": "Yet engagement is not the same as learning."},
+      {"n": 33, "teks": "Rewards may reduce interest in activities people already enjoy.", "jawab": ["YES"], "alasan": "Eksperimen menunjukkan hadiah bisa mengurangi minat setelah dihapus.", "bukti": "offering rewards for an activity that people already enjoy can reduce their interest in it once the rewards are removed."},
+      {"n": 34, "teks": "Games should not be used in schools.", "jawab": ["NO"], "alasan": "Permainan tetap punya tempat dalam pendidikan.", "bukti": "None of this means that games have no place in education."},
+      {"n": 35, "teks": "Most teachers support the use of leaderboards.", "jawab": ["NOT GIVEN"], "alasan": "Teks tidak membahas pendapat guru."},
+      {"n": 36, "teks": "Rewards should become less important over time.", "jawab": ["YES"], "alasan": "Hadiah harus berangsur kurang penting seiring minat tumbuh.", "bukti": "and should gradually become less important as learners develop their own interest."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Motivation and play",
+     "konten": "Doing something because it is satisfying in itself is called {37} motivation. Good simulations let students manage an {38} or a city's economy. Play gives learners the freedom to experiment and {39} without serious consequences. Leaderboards could compare students with their own {40} performance.",
+     "soal": [
+      {"n": 37, "jawab": ["intrinsic"], "alasan": "Motivasi intrinsik.", "bukti": "intrinsic motivation, doing something because it is interesting or satisfying in itself"},
+      {"n": 38, "jawab": ["ecosystem"], "alasan": "Simulasi mengelola ekosistem.", "bukti": "in which students manage an ecosystem"},
+      {"n": 39, "jawab": ["fail"], "alasan": "Kebebasan bereksperimen, gagal, dan mencoba lagi.", "bukti": "the freedom to experiment, fail and try again without serious consequences."},
+      {"n": 40, "jawab": ["previous"], "alasan": "Membandingkan dengan performa sebelumnya sendiri.", "bukti": "comparing students with their own previous performance rather than with each other."}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the percentage of different materials that were recycled in one country in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares the proportion of five types of material that were recycled in one country in 2005 and 2025.\n\nOverall, recycling rates improved for every material over the twenty-year period. Paper and cardboard had the highest rate in both years, while plastic remained the least recycled material, despite showing the most dramatic relative growth.\n\nIn 2005, just over half of all paper and cardboard (55%) was recycled, followed by glass at 40% and metal cans at 35%. Food waste and plastic were recycled at much lower rates, at only 10% and 8% respectively.\n\nBy 2025, the recycling rate for paper and cardboard had risen to 75%, while glass and metal cans both increased to 68% and 70%, with metal overtaking glass. The most striking change was in food waste, which rose more than fivefold to 55%, probably reflecting the introduction of separate food collections. Plastic recycling also improved significantly, reaching 30%, but this was still less than half the rate for most other materials.",
+   "data": {
+    "grafik": {"jenis": "batang", "judul": "Materials recycled (%)", "x": ["Paper & cardboard", "Glass", "Metal cans", "Food waste", "Plastic"], "satuan": "% recycled", "seri": [{"nama": "2005", "y": [55, 40, 35, 10, 8]}, {"nama": "2025", "y": [75, 68, 70, 55, 30]}]},
+    "poin": [
+     "Pendahuluan: parafrase (proportion, five types of material, 2005 & 2025).",
+     "Overview: semua naik; kertas tertinggi; plastik terendah.",
+     "Sebut 'overtaking' ketika urutan berubah (metal > glass).",
+     "Boleh memberi penjelasan singkat yang wajar (probably reflecting...) tetapi jangan opini panjang.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["recycling rates improved", "remained the least", "the most dramatic relative growth", "just over half", "respectively", "overtaking", "more than fivefold", "probably reflecting", "less than half the rate"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people say that the internet and social media are making people less sociable, because they spend less time meeting others face to face.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "The internet has transformed the way people communicate, and many now spend hours each day messaging, posting and scrolling. Some argue that this has made people less sociable, as online interaction replaces meeting in person. I partly agree with this view, but I believe the internet has also created new forms of social connection that are genuinely valuable.\n\nThere is some evidence that heavy internet use can reduce face-to-face contact. It is now common to see friends sitting together in a café, each looking at their own phone, or families eating dinner while checking social media. Young people in particular may spend more time communicating online than meeting friends in person, and some studies have linked this to feelings of loneliness. Online interactions can also be shallower; a quick 'like' is not the same as a long conversation.\n\nHowever, it would be wrong to conclude that the internet has simply made people less sociable. For many people, it has made it far easier to maintain relationships across long distances. Families separated by migration can now see each other every day through video calls, something that was impossible a generation ago. In my own country, where many people move between islands for work, these tools have helped families remain close. The internet also helps people find communities that share their interests or experiences, which can be especially important for those who feel isolated locally, such as people with rare illnesses or unusual hobbies. In many cases, online contact leads to face-to-face meetings rather than replacing them.\n\nIn my view, the effect depends largely on how the internet is used. When it replaces real interaction, it can weaken relationships, but when it supports and extends them, it can make people more connected than ever. The challenge for individuals is to use technology deliberately, for example by putting phones away during meals.\n\nIn conclusion, while the internet can reduce face-to-face contact, I do not believe it has made people less sociable overall. Rather, it has changed the nature of social life, bringing both risks and new opportunities.",
+   "data": {
+    "poin": [
+      "Posisi 'partly agree' dinyatakan jelas sejak pendahuluan.",
+      "Paragraf setuju dengan contoh sehari-hari (ponsel di kafe, 'like').",
+      "Paragraf tidak setuju dengan contoh pribadi (keluarga antarpulau) dan komunitas daring.",
+      "Paragraf opini: tergantung cara penggunaan + saran praktis.",
+      "Minimal 250 kata."
+    ],
+    "kosakata": ["transformed the way", "replaces meeting in person", "shallower", "it would be wrong to conclude", "maintain relationships", "separated by migration", "a generation ago", "feel isolated locally", "use technology deliberately", "changed the nature of"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Coffee, tea and boats",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about drinks. Do you prefer coffee or tea?", "model": "Coffee, definitely. I have a cup every morning, and Papua actually produces some excellent coffee in the highlands, so I try to buy local beans."},
+     {"q": "How much coffee or tea do you drink a day?", "model": "Usually two cups of coffee, one in the morning and one after lunch. I try not to drink any after three, otherwise I don't sleep well."},
+     {"q": "Is drinking tea or coffee a social activity in your country?", "model": "Very much so. Inviting someone for coffee is a common way to catch up, and in many offices people have a tea break together in the afternoon."},
+     {"q": "Now let's talk about boats. Have you travelled by boat?", "model": "Many times. Where I live, boats are an essential form of transport, because many villages along the coast can't be reached by road."},
+     {"q": "Do you enjoy travelling by boat?", "model": "I do, when the sea is calm. It's relaxing and you can see the coastline. But in rough weather it can be quite uncomfortable, and I sometimes feel seasick."},
+     {"q": "Would you like to go on a long sea voyage?", "model": "I think I'd enjoy a few days at sea, perhaps on a ship between islands. I'm not sure about weeks, though; I'd probably get restless."}
+    ],
+    "kosakata": ["local beans", "otherwise", "catch up", "a tea break", "an essential form of transport", "when the sea is calm", "seasick", "get restless"],
+    "tips": ["'Otherwise' menghubungkan alasan secara alami.", "Pertanyaan 'Would you like...?' bisa dijawab bertingkat (a few days yes, weeks not sure)."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A game you enjoyed",
+   "teks": "I'd like to talk about a board game called Settlers, which I played a lot with my university friends.\n\nI was introduced to it in my second year by a classmate who had brought it back from a trip abroad. The game is about building settlements on an island. Each player collects resources, like wood, brick and wheat, by rolling dice, and then uses them to build roads, villages and cities. The first player to reach ten points wins.\n\nWe used to play it almost every Saturday evening in someone's room in the student dormitory. A game usually took about two hours, and there were normally four of us, although sometimes other students would come and watch.\n\nWhat made it so enjoyable was the trading. You can't win without exchanging resources with other players, so there's a lot of negotiating, persuading and occasionally bluffing. Some of my friends were incredibly good at convincing others to accept unfair deals, and we would laugh about it for days afterwards.\n\nI think I enjoyed it so much because it combined strategy with social interaction. Unlike a computer game, you're sitting face to face, talking and joking the whole time. It also taught me some useful skills, like planning ahead and negotiating. Even now, when I meet those friends, we sometimes get the game out, and it always brings back good memories of our student days.",
+   "data": {
+    "kartu": {"topik": "Describe a game you enjoyed playing.", "poin": ["what the game was", "who you played it with", "how you played it"], "penutup": "and explain why you enjoyed playing it."},
+    "kosakata": ["was introduced to it", "by rolling dice", "we used to play", "negotiating, persuading and occasionally bluffing", "unfair deals", "combined strategy with social interaction", "face to face", "planning ahead", "brings back good memories"],
+    "tips": ["Jelaskan aturan permainan secukupnya — jangan terlalu detail.", "Gunakan 'used to' dan 'would' untuk kebiasaan masa lalu.", "Kontras dengan game komputer memperkuat alasan."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Games and learning",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do people of all ages enjoy playing games?", "model": "I think games satisfy some basic human needs: the challenge of solving problems, the excitement of competition and the pleasure of spending time with others. They also offer an escape from daily responsibilities, a space where mistakes don't really matter."},
+     {"q": "Can games be a useful way to learn?", "model": "Definitely, if they're designed well. Games can make practice less boring, and they let people learn by trying things and seeing the results. Simulations, for example, can teach complex systems like economics or ecology very effectively. But a game that just adds points to boring exercises isn't really much better than a worksheet."},
+     {"q": "Do you think children spend too much time playing video games?", "model": "Some do, especially when games are designed to keep players hooked, with constant rewards. But I don't think video games are bad in themselves. The problem is when they replace sleep, exercise or time with family. Parents can help by agreeing limits and, ideally, sometimes playing together."},
+     {"q": "How have the games people play changed since your grandparents' time?", "model": "Enormously. My grandparents played traditional games outdoors with whatever they had, like stones, sticks or marbles, usually with many children from the neighbourhood. Now, many games are digital and can be played alone or with strangers online. Children have more choice, but perhaps less time playing outside together."}
+    ],
+    "kosakata": ["satisfy some basic human needs", "an escape from", "if they're designed well", "learn by trying things", "keep players hooked", "bad in themselves", "agreeing limits", "with whatever they had", "marbles"],
+    "tips": ["'Definitely, if...' adalah persetujuan bersyarat yang efektif.", "Bandingkan generasi dengan contoh konkret (kelereng, batu, ranting)."]
+   }
+  }
+ ]
+}

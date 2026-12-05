@@ -1,0 +1,1806 @@
+{
+ "nomor": 14,
+ "judul": "Stones, Cars and the Little Ice Age",
+ "tema": "Registering with a doctor · a farm open day · reflecting on work placements · the Little Ice Age · the Rosetta Stone · self-driving cars · car-free city centres",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Registering with a doctor",
+   "konteks": "A man is registering as a new patient at a medical centre.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Receptionist",
+     "suara": "alba"
+    },
+    "C": {
+     "nama": "Mr Okoro",
+     "suara": "john"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 14. Listening. Part 1. You will hear a man registering as a new patient at a medical centre. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good morning. How can I help?"
+    ],
+    [
+     "C",
+     "Hello. I've just moved to the area, and I'd like to register with the medical centre."
+    ],
+    [
+     "A",
+     "Of course. I'll just take a few details. What's your full name?"
+    ],
+    [
+     "C",
+     "Samuel Okoro. That's O. K. O. R. O."
+    ],
+    [
+     "A",
+     "And your date of birth?"
+    ],
+    [
+     "C",
+     "The third of November, nineteen ninety-one."
+    ],
+    [
+     "A",
+     "And your new address?"
+    ],
+    [
+     "C",
+     "Flat four, Riverside Court, Elm Street."
+    ],
+    [
+     "A",
+     "Thank you. What's your occupation?"
+    ],
+    [
+     "C",
+     "I'm a civil engineer. I've just started a job with the council."
+    ],
+    [
+     "A",
+     "And do you have any long-term health conditions?"
+    ],
+    [
+     "C",
+     "No, nothing serious. I'm allergic to penicillin, though."
+    ],
+    [
+     "A",
+     "That's important. I'll put that on your record. Are you taking any regular medication?"
+    ],
+    [
+     "C",
+     "Only for hay fever, in the summer. I buy it from the chemist."
+    ],
+    [
+     "A",
+     "OK. And who was your previous doctor?"
+    ],
+    [
+     "C",
+     "Dr Hassan, at the Parkside Surgery in Leeds."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "A",
+     "As a new patient, we ask everyone to have a short health check with one of our nurses. It takes about twenty minutes. They'll check your blood pressure and your weight, and ask about your lifestyle."
+    ],
+    [
+     "C",
+     "Fine. When can I do that?"
+    ],
+    [
+     "A",
+     "The nurses' clinics are on Monday and Wednesday afternoons. Would next Wednesday at three o'clock suit you?"
+    ],
+    [
+     "C",
+     "Wednesday's difficult because of work. Is there anything on Monday?"
+    ],
+    [
+     "A",
+     "Yes, Monday at four fifteen."
+    ],
+    [
+     "C",
+     "That's perfect."
+    ],
+    [
+     "A",
+     "You'll also need to bring some identification, such as a passport or driving licence, and something with your new address on it, like a bank statement or a utility bill."
+    ],
+    [
+     "C",
+     "I haven't had any bills yet. Would my tenancy agreement be OK?"
+    ],
+    [
+     "A",
+     "Yes, that's fine. And finally, you can book appointments online through our website, or by phone from eight o'clock. We'd recommend registering for the online service, because the phone lines get very busy first thing."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "New patient registration",
+     "konten": "Name: Samuel {1}\nDate of birth: {2} November 1991\nAddress: Flat 4, Riverside Court, {3} Street\nOccupation: civil {4}\nAllergy: {5}\nPrevious doctor: Dr Hassan, {6} Surgery, Leeds",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Okoro"
+       ],
+       "alasan": "Nama belakang dieja O-K-O-R-O.",
+       "bukti": "Samuel Okoro. That's O. K. O. R. O."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "3",
+        "3rd",
+        "third"
+       ],
+       "alasan": "Lahir 3 November 1991.",
+       "bukti": "The third of November, nineteen ninety-one."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "Elm"
+       ],
+       "alasan": "Alamat di Elm Street.",
+       "bukti": "Flat four, Riverside Court, Elm Street."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "engineer"
+       ],
+       "alasan": "Ia insinyur sipil.",
+       "bukti": "I'm a civil engineer."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "penicillin"
+       ],
+       "alasan": "Alergi penisilin; obat hay fever bukan alergi yang dicatat.",
+       "bukti": "I'm allergic to penicillin, though."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "Parkside"
+       ],
+       "alasan": "Dokter sebelumnya di Parkside Surgery, Leeds.",
+       "bukti": "Dr Hassan, at the Parkside Surgery in Leeds."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Next steps",
+     "konten": "- Health check with a nurse: about {7} minutes\n- Appointment: {8} at 4.15 p.m.\n- Bring ID and proof of address: his {9} agreement\n- Recommended: book appointments using the {10}",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "20",
+        "twenty"
+       ],
+       "alasan": "Pemeriksaan sekitar dua puluh menit.",
+       "bukti": "It takes about twenty minutes."
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "Monday"
+       ],
+       "alasan": "Rabu sulit karena kerja; ia memilih Senin pukul 16.15.",
+       "bukti": "Yes, Monday at four fifteen."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "tenancy"
+       ],
+       "alasan": "Belum punya tagihan, jadi memakai perjanjian sewa.",
+       "bukti": "Would my tenancy agreement be OK?"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "website",
+        "online"
+       ],
+       "alasan": "Disarankan memesan lewat situs web karena telepon sibuk di pagi hari.",
+       "bukti": "you can book appointments online through our website"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Farm open day",
+   "konteks": "A farmer is welcoming visitors to an open day at a farm.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Farmer",
+     "suara": "vctk:p374"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a farmer welcoming visitors to an open day at a farm. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Morning, everyone, and welcome to Hill Top Farm. My name's Tom, and my family has farmed here for four generations. We're really pleased to see so many of you."
+    ],
+    [
+     "R",
+     "Let me tell you a bit about the farm. We have about two hundred hectares, mostly grassland, and our main business is dairy. We milk around one hundred and twenty cows twice a day. We also grow some wheat and barley, mainly to feed the animals in winter."
+    ],
+    [
+     "R",
+     "Ten years ago, we made a big change and converted to organic farming. That means we don't use artificial fertilisers or chemical pesticides. It was a difficult few years, because our yields fell at first, but we now sell our milk at a higher price, and the soil is much healthier."
+    ],
+    [
+     "R",
+     "More recently, we've opened a farm shop, which has been very successful. We sell our own cheese and yoghurt, and products from other local farms. The shop is open every day except Monday."
+    ],
+    [
+     "R",
+     "A few safety points before we start. Please keep children with you at all times, and don't let them climb on gates or machinery. And please wash your hands after touching any animals. There are hand-washing stations next to every animal area."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now, let me explain where the activities are. If you look at the map on your leaflet, we're standing in the main yard, next to the farmhouse."
+    ],
+    [
+     "R",
+     "The milking parlour is the long building directly behind me. Milking starts at three this afternoon, and you're welcome to watch from the viewing area."
+    ],
+    [
+     "R",
+     "The calf shed is to the left of the milking parlour. Children can help to feed the calves at eleven and at two."
+    ],
+    [
+     "R",
+     "If you walk down the track past the farm shop, you'll come to the duck pond. There's a picnic area beside it, with tables, so that's a good place for lunch."
+    ],
+    [
+     "R",
+     "The tractor rides leave from the barn, which is on the right of the main yard, opposite the farmhouse. They take you round the edge of the wheat fields, and they run every half hour."
+    ],
+    [
+     "R",
+     "And finally, the woodland walk starts at the gate at the far end of the picnic area. It takes about forty minutes, and it can be muddy, so you'll need boots."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "What is the main business of the farm?",
+       "opsi": [
+        [
+         "A",
+         "growing cereals"
+        ],
+        [
+         "B",
+         "producing milk"
+        ],
+        [
+         "C",
+         "raising sheep"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bisnis utamanya susu; gandum dan barley terutama untuk pakan.",
+       "bukti": "and our main business is dairy."
+      },
+      {
+       "n": 12,
+       "teks": "What happened when the farm became organic?",
+       "opsi": [
+        [
+         "A",
+         "Production fell at first."
+        ],
+        [
+         "B",
+         "They bought more land."
+        ],
+        [
+         "C",
+         "They had to sell some cows."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Hasil panen turun pada awalnya.",
+       "bukti": "because our yields fell at first"
+      },
+      {
+       "n": 13,
+       "teks": "What does the farmer say about the farm shop?",
+       "opsi": [
+        [
+         "A",
+         "It only sells products from Hill Top Farm."
+        ],
+        [
+         "B",
+         "It is closed on Mondays."
+        ],
+        [
+         "C",
+         "It opened ten years ago."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Toko buka setiap hari kecuali Senin; juga menjual produk peternakan lain.",
+       "bukti": "The shop is open every day except Monday."
+      },
+      {
+       "n": 14,
+       "teks": "Visitors are asked to",
+       "opsi": [
+        [
+         "A",
+         "stay out of the animal areas."
+        ],
+        [
+         "B",
+         "wash their hands after touching animals."
+        ],
+        [
+         "C",
+         "leave children in the farmhouse."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Cuci tangan setelah menyentuh hewan.",
+       "bukti": "And please wash your hands after touching any animals."
+      },
+      {
+       "n": 15,
+       "teks": "How many cows does the farm milk?",
+       "opsi": [
+        [
+         "A",
+         "about 100"
+        ],
+        [
+         "B",
+         "about 120"
+        ],
+        [
+         "C",
+         "about 200"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sekitar 120 sapi diperah dua kali sehari; 200 adalah luas hektare (pengecoh).",
+       "bukti": "We milk around one hundred and twenty cows twice a day."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Activities",
+     "konten": "Activity | Location | Information\nwatching milking | behind the yard | starts at {16} p.m.\nfeeding calves | left of the milking parlour | at 11 and 2\npicnic area | beside the {17} | tables available\ntractor rides | the {18} | every half hour\nwoodland walk | starts at the gate | takes about {19} minutes; wear {20}",
+     "soal": [
+      {
+       "n": 16,
+       "jawab": [
+        "3",
+        "three",
+        "3.00"
+       ],
+       "alasan": "Pemerahan mulai pukul tiga sore.",
+       "bukti": "Milking starts at three this afternoon"
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "pond",
+        "duck pond"
+       ],
+       "alasan": "Area piknik di samping kolam bebek.",
+       "bukti": "you'll come to the duck pond. There's a picnic area beside it"
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "barn"
+       ],
+       "alasan": "Naik traktor berangkat dari lumbung.",
+       "bukti": "The tractor rides leave from the barn"
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "40",
+        "forty"
+       ],
+       "alasan": "Jalan hutan sekitar 40 menit.",
+       "bukti": "It takes about forty minutes"
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "boots"
+       ],
+       "alasan": "Bisa berlumpur, jadi perlu sepatu bot.",
+       "bukti": "so you'll need boots."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Reflecting on work placements",
+   "konteks": "Two hospitality management students, Grace and Ahmed, are talking to their tutor about their recent work placements.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "T": {
+     "nama": "Mr Fielding (tutor)",
+     "suara": "joe"
+    },
+    "G": {
+     "nama": "Grace",
+     "suara": "vctk:p228"
+    },
+    "A": {
+     "nama": "Ahmed",
+     "suara": "vctk:p243"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two hospitality management students, Grace and Ahmed, talking to their tutor about their recent work placements. First, you have some time to look at questions 21 to 26."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 26."
+    ],
+    [
+     "T",
+     "Welcome back, both of you. How were the placements?"
+    ],
+    [
+     "G",
+     "Mine was brilliant. I was at a large hotel in Edinburgh, mostly on the reception desk. I'd expected it to be quite routine, but every day was different, and I had to deal with some really difficult situations."
+    ],
+    [
+     "T",
+     "Such as?"
+    ],
+    [
+     "G",
+     "Well, one evening the hotel was overbooked, and three guests arrived with confirmed reservations but no rooms. I had to find them rooms in another hotel and arrange taxis. My manager let me handle it on my own, which was scary, but I learned a lot."
+    ],
+    [
+     "T",
+     "That's exactly the kind of experience employers value. Ahmed?"
+    ],
+    [
+     "A",
+     "I was at a small family-run restaurant. Honestly, it was harder than I'd expected. The hours were very long, often until midnight, and the kitchen was always under pressure."
+    ],
+    [
+     "T",
+     "What did you find most challenging?"
+    ],
+    [
+     "A",
+     "Not the work itself, but communication. The chef and the front-of-house manager didn't get on, and I was often caught in the middle, passing messages between them."
+    ],
+    [
+     "T",
+     "That's actually a very useful thing to have experienced. Did you get any responsibility?"
+    ],
+    [
+     "A",
+     "Towards the end, yes. They asked me to redesign the menu layout, because customers found it confusing. They're going to use my version."
+    ],
+    [
+     "T",
+     "Excellent. Grace, would you consider working for that hotel group after you graduate?"
+    ],
+    [
+     "G",
+     "I would, but probably not on reception. I was more interested in the events side. I spent a couple of days helping with a wedding, and I loved it."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 27 to 30."
+    ],
+    [
+     "T",
+     "Now, your placement report. You need to include four sections. First, a description of the organisation."
+    ],
+    [
+     "A",
+     "How long should that be?"
+    ],
+    [
+     "T",
+     "Keep it brief, no more than a page. The examiners are more interested in what you learned than in the company history. The second section is a reflection on your skills. For that, I'd like you to use the skills framework we discussed in the first term, rather than just listing what you did."
+    ],
+    [
+     "G",
+     "And the third?"
+    ],
+    [
+     "T",
+     "An analysis of one problem you observed, and how it was dealt with. Grace, your overbooking incident would be ideal. Ahmed, you could write about the communication problem."
+    ],
+    [
+     "A",
+     "Should we suggest solutions?"
+    ],
+    [
+     "T",
+     "Yes, but be tactful. Remember that the organisations may read your reports. And finally, a short action plan, describing what you want to develop in your final year. The whole report should be about four thousand words, and it's due at the end of January."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What surprised Grace about working on reception?",
+       "opsi": [
+        [
+         "A",
+         "how routine it was"
+        ],
+        [
+         "B",
+         "how varied it was"
+        ],
+        [
+         "C",
+         "how quiet it was"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Ia mengira rutin, ternyata setiap hari berbeda.",
+       "bukti": "I'd expected it to be quite routine, but every day was different"
+      },
+      {
+       "n": 22,
+       "teks": "During the overbooking incident, Grace",
+       "opsi": [
+        [
+         "A",
+         "asked her manager for help."
+        ],
+        [
+         "B",
+         "dealt with the problem herself."
+        ],
+        [
+         "C",
+         "gave the guests a refund."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Manajernya membiarkan ia menanganinya sendiri.",
+       "bukti": "My manager let me handle it on my own"
+      },
+      {
+       "n": 23,
+       "teks": "What did Ahmed find most difficult?",
+       "opsi": [
+        [
+         "A",
+         "the long hours"
+        ],
+        [
+         "B",
+         "the pressure in the kitchen"
+        ],
+        [
+         "C",
+         "a conflict between two colleagues"
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Bukan pekerjaannya, melainkan komunikasi: koki dan manajer depan tidak akur.",
+       "bukti": "The chef and the front-of-house manager didn't get on, and I was often caught in the middle"
+      },
+      {
+       "n": 24,
+       "teks": "What responsibility was Ahmed given?",
+       "opsi": [
+        [
+         "A",
+         "redesigning the menu"
+        ],
+        [
+         "B",
+         "training new staff"
+        ],
+        [
+         "C",
+         "managing the bookings"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ia diminta mendesain ulang tata letak menu.",
+       "bukti": "They asked me to redesign the menu layout"
+      },
+      {
+       "n": 25,
+       "teks": "Which area of hotel work is Grace most interested in?",
+       "opsi": [
+        [
+         "A",
+         "reception"
+        ],
+        [
+         "B",
+         "events"
+        ],
+        [
+         "C",
+         "management"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Ia lebih tertarik pada acara (events), setelah membantu pernikahan.",
+       "bukti": "I was more interested in the events side."
+      },
+      {
+       "n": 26,
+       "teks": "What does the tutor say about the description of the organisation?",
+       "opsi": [
+        [
+         "A",
+         "It should be short."
+        ],
+        [
+         "B",
+         "It should include the company's history."
+        ],
+        [
+         "C",
+         "It is the most important section."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Singkat saja, tidak lebih dari satu halaman.",
+       "bukti": "Keep it brief, no more than a page."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Placement report",
+     "konten": "- Section 2: reflect on skills using the skills {27}\n- Section 3: analyse one {28} and how it was handled\n- When suggesting solutions, be {29}\n- Length: about {30} words",
+     "soal": [
+      {
+       "n": 27,
+       "jawab": [
+        "framework"
+       ],
+       "alasan": "Gunakan kerangka keterampilan dari semester pertama.",
+       "bukti": "I'd like you to use the skills framework we discussed in the first term"
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "problem"
+       ],
+       "alasan": "Analisis satu masalah yang diamati.",
+       "bukti": "An analysis of one problem you observed, and how it was dealt with."
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "tactful"
+       ],
+       "alasan": "Bersikap bijaksana karena organisasi mungkin membaca laporannya.",
+       "bukti": "Yes, but be tactful."
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "4,000",
+        "4000"
+       ],
+       "alasan": "Laporan sekitar empat ribu kata.",
+       "bukti": "The whole report should be about four thousand words"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The Little Ice Age",
+   "konteks": "A lecture about a period of colder climate in history.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "norman"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about a period of colder climate in history. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good afternoon. Today's lecture is about the period known as the Little Ice Age, a time of generally cooler temperatures that lasted, roughly, from the fourteenth to the mid-nineteenth century. I should say at the start that it wasn't a true ice age, and it wasn't cold everywhere at the same time. Average temperatures in the Northern Hemisphere were probably less than one degree Celsius lower than in the early twentieth century. But even this small change had significant effects."
+    ],
+    [
+     "P",
+     "How do we know about it? Direct temperature measurements only begin in the seventeenth century, so scientists rely on other kinds of evidence. Tree rings are one source. In cold years, trees grow less, so the rings are narrower. Ice cores and the advance of mountain glaciers provide further evidence. In the Alps, glaciers advanced so far that they destroyed several farms and villages. Historical documents are also valuable. Records of wine harvests in France, for example, show that harvests were often much later than usual."
+    ],
+    [
+     "P",
+     "What caused it? There are several possible explanations. One is a reduction in the activity of the sun. Between about sixteen forty-five and seventeen fifteen, astronomers observed very few sunspots, a period known as the Maunder Minimum. Another explanation is volcanic activity. Large eruptions throw particles into the upper atmosphere that reflect sunlight, cooling the planet for several years. Several major eruptions occurred during this period. Most scientists now think volcanoes were the more important factor, possibly combined with changes in ocean circulation."
+    ],
+    [
+     "P",
+     "The effects on people were often severe. In northern Europe, shorter growing seasons and wet summers led to repeated crop failures and famine. The Norse settlements in Greenland, which had survived for about four hundred years, were abandoned by the fifteenth century. Cold climate was probably one cause, although historians also point to declining trade."
+    ],
+    [
+     "P",
+     "There were also some more surprising effects. In London, the River Thames froze over in several winters, and frost fairs were held on the ice, with stalls, games and even printing presses. However, this was partly because the old London Bridge, with its many narrow arches, slowed the flow of the river and made freezing easier."
+    ],
+    [
+     "P",
+     "Some historians have even suggested that the cold influenced culture. The Dutch painters of the seventeenth century produced many scenes of people skating on frozen canals. And it has been claimed that the exceptional quality of violins made by Stradivari came partly from the dense wood of trees that had grown slowly in the cold, although this idea remains controversial."
+    ],
+    [
+     "P",
+     "Finally, why does the Little Ice Age matter today? It shows how sensitive human societies can be to even small changes in climate, and that's a lesson worth remembering as we face a period of warming that is far larger and faster."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The Little Ice Age",
+     "konten": "# Evidence\n- Tree rings were {31} in cold years\n- In the Alps, advancing glaciers destroyed farms and villages\n- French records show late {32} harvests\n# Causes\n- Few {33} were observed during the Maunder Minimum\n- Volcanic eruptions put particles in the atmosphere that reflect {34}\n- Changes in ocean {35} may also have played a part\n# Effects\n- Crop failures and {36} in northern Europe\n- Norse settlements in {37} were abandoned\n- Frost fairs on the River Thames; freezing helped by the old London {38}\n- Dutch paintings of people {39}\n- Stradivari violins: wood was very {40}",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "narrower"
+       ],
+       "alasan": "Pada tahun dingin, lingkaran pohon lebih sempit.",
+       "bukti": "In cold years, trees grow less, so the rings are narrower."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "wine"
+       ],
+       "alasan": "Catatan panen anggur untuk anggur (wine) di Prancis menunjukkan panen sering terlambat.",
+       "bukti": "Records of wine harvests in France"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "sunspots"
+       ],
+       "alasan": "Sangat sedikit bintik matahari yang teramati.",
+       "bukti": "astronomers observed very few sunspots"
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "sunlight"
+       ],
+       "alasan": "Partikel memantulkan sinar matahari.",
+       "bukti": "that reflect sunlight, cooling the planet for several years."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "circulation"
+       ],
+       "alasan": "Mungkin digabung perubahan sirkulasi laut.",
+       "bukti": "possibly combined with changes in ocean circulation."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "famine"
+       ],
+       "alasan": "Gagal panen berulang dan kelaparan.",
+       "bukti": "led to repeated crop failures and famine."
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "Greenland"
+       ],
+       "alasan": "Permukiman Norse di Greenland ditinggalkan pada abad ke-15.",
+       "bukti": "The Norse settlements in Greenland"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "Bridge"
+       ],
+       "alasan": "London Bridge lama dengan lengkung sempit memperlambat aliran sungai.",
+       "bukti": "because the old London Bridge, with its many narrow arches, slowed the flow of the river"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "skating"
+       ],
+       "alasan": "Pelukis Belanda melukis orang berseluncur di kanal beku.",
+       "bukti": "produced many scenes of people skating on frozen canals."
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "dense"
+       ],
+       "alasan": "Kayu padat dari pohon yang tumbuh lambat di udara dingin.",
+       "bukti": "came partly from the dense wood of trees that had grown slowly in the cold"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The stone that unlocked a language",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>In July 1799, French soldiers rebuilding a fort near the town of Rashid, known to Europeans as Rosetta, in the Nile Delta, discovered a large slab of dark stone covered in inscriptions. The soldiers were part of the army that Napoleon Bonaparte had led into Egypt the previous year, accompanied by a large team of scholars whose task was to study the country's history and natural features. The officer in charge, Pierre-François Bouchard, immediately recognised that the stone might be important, and it was sent to the scholars in Cairo.</p><p>What made the stone so significant was that it carried the same text in three different scripts. The top section was written in hieroglyphs, the picture-like script used for monuments and religious texts. The middle section was in Demotic, a script used for everyday documents. The bottom section was in ancient Greek, which scholars could read. The text turned out to be a decree issued by a council of priests in 196 BCE, during the reign of the king Ptolemy V, listing the honours to be given to the king. If the three sections said the same thing, the Greek could provide a key to the two Egyptian scripts, which no one had been able to read for well over a thousand years.</p><p>The stone did not stay in French hands for long. After British and Ottoman forces defeated the French army in Egypt, the Treaty of Alexandria in 1801 required the French to hand over the antiquities they had collected, and the stone was shipped to England. It has been displayed in the British Museum since 1802 and is now one of its most visited objects. In recent years, there have been calls for it to be returned to Egypt.</p><p>Copies of the inscriptions, however, had already been made, and scholars across Europe began to work on them. Progress was slow. For centuries, Europeans had believed that hieroglyphs were purely symbolic, each sign representing an idea rather than a sound. The English scientist Thomas Young made important early advances. He realised that some hieroglyphs, particularly those inside oval rings called cartouches, which surrounded royal names, represented sounds, and he correctly identified several signs in the name of Ptolemy.</p><p>The decisive breakthrough was made by the French scholar Jean-François Champollion. Champollion had studied many ancient languages, including Coptic, a late form of the Egyptian language written in an alphabet based on Greek, which was still used in the Egyptian Church. Using his knowledge of Coptic, and comparing the cartouches on the Rosetta Stone with those on other monuments, he showed that the hieroglyphic system combined signs that represented sounds with signs that represented ideas. In September 1822, he announced his results in a famous letter to the French Academy. According to a popular story, when he realised he had solved the problem, he rushed into his brother's office, shouted 'I've done it!' and fainted.</p><p>Champollion's work made it possible, for the first time, to read the vast number of inscriptions on Egyptian temples, tombs and papyri, transforming knowledge of one of the world's oldest civilisations. Today, the phrase 'Rosetta Stone' is used to describe anything that provides the key to understanding a difficult problem.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "The Rosetta Stone was found by archaeologists searching for ancient objects.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Ditemukan oleh tentara Prancis yang sedang membangun ulang benteng.",
+       "bukti": "French soldiers rebuilding a fort near the town of Rashid"
+      },
+      {
+       "n": 2,
+       "teks": "Napoleon took scholars with him to Egypt.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Pasukan Napoleon didampingi tim besar sarjana.",
+       "bukti": "accompanied by a large team of scholars"
+      },
+      {
+       "n": 3,
+       "teks": "The text on the stone describes a military victory.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Teksnya dekret para pendeta tentang penghormatan bagi raja.",
+       "bukti": "listing the honours to be given to the king."
+      },
+      {
+       "n": 4,
+       "teks": "Egypt has asked for the stone to be returned.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks hanya menyebut ada seruan agar dikembalikan, tanpa menyebut siapa yang meminta.",
+       "bukti": "In recent years, there have been calls for it to be returned to Egypt."
+      },
+      {
+       "n": 5,
+       "teks": "Europeans had long thought that hieroglyphs represented sounds.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Mereka percaya hieroglif murni simbolis, mewakili ide.",
+       "bukti": "Europeans had believed that hieroglyphs were purely symbolic"
+      },
+      {
+       "n": 6,
+       "teks": "Thomas Young identified the sounds of some signs in a royal name.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Young mengidentifikasi beberapa tanda dalam nama Ptolemy.",
+       "bukti": "he correctly identified several signs in the name of Ptolemy."
+      },
+      {
+       "n": 7,
+       "teks": "Champollion worked together with Thomas Young.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Keduanya disebut, tetapi tidak ada informasi bahwa mereka bekerja sama."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "The scripts and the decipherment",
+     "konten": "The stone's middle section was written in {8}, a script used for everyday documents. The text was a decree from {9} BCE. The stone was taken to England under the Treaty of {10}. Royal names were surrounded by oval rings called {11}. Champollion's knowledge of {12}, a late form of Egyptian, was essential to his success. He announced his results in a {13} to the French Academy in 1822.",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "Demotic"
+       ],
+       "alasan": "Bagian tengah dalam aksara Demotik.",
+       "bukti": "The middle section was in Demotic, a script used for everyday documents."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "196"
+       ],
+       "alasan": "Dekret dari tahun 196 SM.",
+       "bukti": "a decree issued by a council of priests in 196 BCE"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "Alexandria"
+       ],
+       "alasan": "Perjanjian Alexandria 1801.",
+       "bukti": "the Treaty of Alexandria in 1801"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "cartouches"
+       ],
+       "alasan": "Cincin oval disebut cartouche.",
+       "bukti": "inside oval rings called cartouches"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "Coptic"
+       ],
+       "alasan": "Bahasa Koptik, bentuk akhir bahasa Mesir.",
+       "bukti": "Using his knowledge of Coptic"
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "letter"
+       ],
+       "alasan": "Ia mengumumkan hasilnya dalam surat kepada Akademi Prancis.",
+       "bukti": "he announced his results in a famous letter to the French Academy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Who is driving?",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> For more than a decade, technology companies have promised that self-driving cars are just around the corner. In 2015, several executives predicted that fully autonomous vehicles would be widely available within five years. That did not happen. Although robotaxis now carry paying passengers without a human driver in a number of cities in the United States and China, they operate only in carefully mapped areas, and most cars on the road still require a human to be in control.</p><p><b>B</b> Engineers describe the capabilities of automated vehicles using a scale of six levels, from 0 to 5, developed by SAE International, a professional engineering organisation. At level 0, the human does all the driving. Levels 1 and 2 cover features such as adaptive cruise control and lane-keeping assistance, which help the driver but require them to remain alert and ready to take over at all times. At level 3, the car can drive itself in certain conditions, such as slow motorway traffic, and the driver can look away, but must respond if the car requests it. Levels 4 and 5 involve no need for human intervention, with level 4 limited to specific areas or conditions and level 5 able to drive anywhere a human could.</p><p><b>C</b> The potential benefits are considerable. Human error is a factor in the great majority of road accidents, through distraction, tiredness, alcohol or speeding. In principle, a well-designed automated system never gets tired or distracted. Self-driving vehicles could also give independence to people who cannot drive, such as many elderly or disabled people, and might reduce the need for parking in cities if cars could drop off passengers and move elsewhere.</p><p><b>D</b> Yet the technical challenges have proved far greater than expected. Driving in predictable conditions on a motorway is relatively straightforward for a computer. The difficulty lies in rare and unusual situations, sometimes called edge cases: a police officer directing traffic by hand, a child running after a ball, a road partly blocked by roadworks, or snow covering the lane markings. Humans handle such situations using common sense and experience; machines must be trained to recognise each one, and there is an almost endless variety of them.</p><p><b>E</b> There is also a particular danger in the intermediate levels. Research shows that when a car does most of the driving, human drivers quickly lose concentration, check their phones or even fall asleep, yet they may be expected to take control within seconds in an emergency. Several fatal accidents involving partially automated cars have occurred when drivers were not paying attention. Some experts argue that level 3 systems, which depend on a sudden handover from machine to human, may be inherently unsafe.</p><p><b>F</b> Finally, there are unresolved legal and ethical questions. If a self-driving car causes an accident, who is responsible: the passenger, the owner, the manufacturer or the software developer? Several countries, including Germany and the United Kingdom, have passed laws stating that, when an approved self-driving system is in control, the company behind it rather than the person in the car is responsible. Public trust is another issue: surveys in many countries show that a large proportion of people say they would be afraid to ride in a fully driverless car.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [
+      [
+       "i",
+       "The risks of shared control"
+      ],
+      [
+       "ii",
+       "Promises that were not kept"
+      ],
+      [
+       "iii",
+       "Who should be blamed?"
+      ],
+      [
+       "iv",
+       "Measuring the degree of automation"
+      ],
+      [
+       "v",
+       "The cost of developing the technology"
+      ],
+      [
+       "vi",
+       "The problem of unexpected situations"
+      ],
+      [
+       "vii",
+       "What automation could offer"
+      ],
+      [
+       "viii",
+       "The end of private car ownership"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "Paragraph A",
+       "jawab": [
+        "ii"
+       ],
+       "alasan": "A: prediksi 2015 bahwa mobil otonom tersedia luas dalam lima tahun tidak terwujud.",
+       "bukti": "That did not happen."
+      },
+      {
+       "n": 15,
+       "teks": "Paragraph B",
+       "jawab": [
+        "iv"
+       ],
+       "alasan": "B: skala enam level SAE.",
+       "bukti": "using a scale of six levels, from 0 to 5"
+      },
+      {
+       "n": 16,
+       "teks": "Paragraph C",
+       "jawab": [
+        "vii"
+       ],
+       "alasan": "C: potensi manfaat — kurangi kecelakaan, kemandirian, kurangi parkir.",
+       "bukti": "The potential benefits are considerable."
+      },
+      {
+       "n": 17,
+       "teks": "Paragraph D",
+       "jawab": [
+        "vi"
+       ],
+       "alasan": "D: edge cases, situasi langka dan tak terduga.",
+       "bukti": "The difficulty lies in rare and unusual situations, sometimes called edge cases"
+      },
+      {
+       "n": 18,
+       "teks": "Paragraph E",
+       "jawab": [
+        "i"
+       ],
+       "alasan": "E: bahaya level menengah ketika kendali berpindah dari mesin ke manusia.",
+       "bukti": "There is also a particular danger in the intermediate levels."
+      },
+      {
+       "n": 19,
+       "teks": "Paragraph F",
+       "jawab": [
+        "iii"
+       ],
+       "alasan": "F: siapa yang bertanggung jawab saat kecelakaan.",
+       "bukti": "If a self-driving car causes an accident, who is responsible"
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Match each description with the correct level of automation, A–D.\nNB You may use any letter more than once.",
+     "judul": "Levels",
+     "opsi": [
+      [
+       "A",
+       "Level 0"
+      ],
+      [
+       "B",
+       "Levels 1 and 2"
+      ],
+      [
+       "C",
+       "Level 3"
+      ],
+      [
+       "D",
+       "Level 4"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 20,
+       "teks": "The driver may look away but must respond to requests from the car.",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Level 3: pengemudi boleh berpaling tetapi harus merespons permintaan mobil.",
+       "bukti": "and the driver can look away, but must respond if the car requests it."
+      },
+      {
+       "n": 21,
+       "teks": "The vehicle needs no human help but only works in certain places.",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Level 4: tanpa intervensi manusia, terbatas area/kondisi tertentu.",
+       "bukti": "with level 4 limited to specific areas or conditions"
+      },
+      {
+       "n": 22,
+       "teks": "The driver must be ready to take control at every moment.",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Level 1 dan 2 membantu, tetapi pengemudi harus selalu siap mengambil alih.",
+       "bukti": "which help the driver but require them to remain alert and ready to take over at all times."
+      },
+      {
+       "n": 23,
+       "teks": "The human performs every driving task.",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Level 0: manusia melakukan semua pengemudian.",
+       "bukti": "At level 0, the human does all the driving."
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose THREE letters, A–F.",
+     "judul": "Which THREE of the following are mentioned as examples of 'edge cases'?",
+     "opsi": [
+      [
+       "A",
+       "a police officer giving signals by hand"
+      ],
+      [
+       "B",
+       "heavy traffic on a motorway"
+      ],
+      [
+       "C",
+       "a child chasing a ball"
+      ],
+      [
+       "D",
+       "a flat tyre"
+      ],
+      [
+       "E",
+       "snow hiding the road markings"
+      ],
+      [
+       "F",
+       "driving at night"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 24,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Polisi mengatur lalu lintas dengan tangan.",
+       "bukti": "a police officer directing traffic by hand"
+      },
+      {
+       "n": 25,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Anak yang berlari mengejar bola.",
+       "bukti": "a child running after a ball"
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Salju menutupi marka jalan. Lalu lintas jalan tol justru disebut relatif mudah.",
+       "bukti": "or snow covering the lane markings."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Giving the streets back to people",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In the 1960s, many European cities were reshaped around the car. Old buildings were demolished to make way for wide roads, and city squares were turned into car parks. Copenhagen's Strøget, now one of the longest pedestrian shopping streets in Europe, was then a congested route for cars. When the city closed it to traffic in 1962, many shopkeepers were furious, predicting that customers would stop coming. Instead, the number of visitors rose, and the experiment was gradually extended to other streets. Today, the idea of removing cars from city centres has spread around the world, from Oslo and Ljubljana to Bogotá and Seoul.</p><p>The arguments in favour are well known. Traffic is a major source of air pollution, which harms health, particularly that of children and older people. Cars are noisy, take up vast amounts of space and make streets dangerous for pedestrians and cyclists. Car-free streets, by contrast, can be filled with trees, benches and cafés, encouraging people to walk, meet and spend time outdoors. In Pontevedra, a medium-sized city in north-western Spain that removed most traffic from its centre from 1999, the population of the central area grew, and the city went more than a decade without a single traffic death in the centre.</p><p>Nevertheless, opposition is often fierce, and it is worth understanding why. The most common fear is economic. As in Copenhagen in the 1960s, shopkeepers frequently worry that customers who arrive by car will go elsewhere. Research suggests that these fears are usually exaggerated, partly because shopkeepers tend to overestimate how many of their customers drive. Studies in several cities have found that pedestrians and cyclists, although they may spend less on each visit, visit more often and spend as much or more in total. Yet the transition can be difficult for particular businesses, such as those selling heavy or bulky goods.</p><p>A second concern is fairness. Not everyone can easily walk or cycle. Older and disabled people may depend on cars, and residents of suburbs and rural areas with poor public transport may feel that city-centre restrictions are designed for wealthy urban residents who live within walking distance. Any successful scheme must therefore include alternatives: frequent public transport, provision for disabled drivers and deliveries, and parking at the edge of the centre.</p><p>A third concern is that problems may simply move elsewhere. If traffic is banned from the centre, will it not crowd onto surrounding roads instead? Experience suggests that this effect is often smaller than predicted. When road space is reduced, some journeys are made by other means, some are combined, and some are not made at all, a phenomenon traffic engineers call traffic evaporation. Nevertheless, it does not happen automatically, and schemes that ignore surrounding areas can cause real difficulties for people living there.</p><p>In my view, the evidence strongly supports reducing cars in city centres, but the way it is done matters enormously. The most successful schemes have been introduced in stages, starting with trials that can be reversed if they fail, and they have involved residents and businesses in planning from the beginning. Imposing change without consultation tends to provoke resistance, even when the changes are beneficial. When people are given the chance to experience a quieter, safer street, opposition often fades. In many cities, the streets that provoked the strongest protests when they were closed are now among the most popular places in town.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What happened after Copenhagen closed the Strøget to cars?",
+       "opsi": [
+        [
+         "A",
+         "Many shops closed."
+        ],
+        [
+         "B",
+         "More people visited the street."
+        ],
+        [
+         "C",
+         "The decision was reversed."
+        ],
+        [
+         "D",
+         "Traffic increased in nearby streets."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jumlah pengunjung justru naik.",
+       "bukti": "Instead, the number of visitors rose"
+      },
+      {
+       "n": 28,
+       "teks": "What does the writer say about Pontevedra?",
+       "opsi": [
+        [
+         "A",
+         "Its population fell after cars were removed."
+        ],
+        [
+         "B",
+         "It had no traffic deaths in the centre for many years."
+        ],
+        [
+         "C",
+         "It was the first city to ban cars."
+        ],
+        [
+         "D",
+         "Its shopkeepers supported the scheme."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Lebih dari satu dekade tanpa satu pun kematian lalu lintas di pusat kota.",
+       "bukti": "the city went more than a decade without a single traffic death in the centre."
+      },
+      {
+       "n": 29,
+       "teks": "According to research, shopkeepers",
+       "opsi": [
+        [
+         "A",
+         "usually lose money when streets become car-free."
+        ],
+        [
+         "B",
+         "often believe more customers drive than actually do."
+        ],
+        [
+         "C",
+         "prefer customers who arrive by bicycle."
+        ],
+        [
+         "D",
+         "rarely object to car-free schemes."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Pemilik toko cenderung melebih-lebihkan berapa banyak pelanggan yang menyetir.",
+       "bukti": "shopkeepers tend to overestimate how many of their customers drive."
+      },
+      {
+       "n": 30,
+       "teks": "What is meant by 'traffic evaporation'?",
+       "opsi": [
+        [
+         "A",
+         "Pollution decreases when traffic is reduced."
+        ],
+        [
+         "B",
+         "Some car journeys disappear when road space is reduced."
+        ],
+        [
+         "C",
+         "Traffic moves to roads outside the city."
+        ],
+        [
+         "D",
+         "Drivers choose to travel at night."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Ketika ruang jalan berkurang, sebagian perjalanan digabung atau tidak dilakukan sama sekali.",
+       "bukti": "and some are not made at all, a phenomenon traffic engineers call traffic evaporation."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Making car-free schemes fair",
+     "konten": "Some people, such as older and {31} people, may rely on cars. People living in suburbs and {32} areas may feel the schemes favour {33} city residents. Successful schemes therefore provide frequent public transport and {34} at the edge of the centre.",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "disabled"
+       ],
+       "alasan": "Lansia dan penyandang disabilitas mungkin bergantung pada mobil.",
+       "bukti": "Older and disabled people may depend on cars"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "rural"
+       ],
+       "alasan": "Penduduk pinggiran dan pedesaan dengan transportasi umum buruk.",
+       "bukti": "and residents of suburbs and rural areas with poor public transport"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "wealthy"
+       ],
+       "alasan": "Mereka merasa skema dirancang untuk warga kota yang kaya.",
+       "bukti": "are designed for wealthy urban residents who live within walking distance."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "parking"
+       ],
+       "alasan": "Parkir di tepi pusat kota.",
+       "bukti": "and parking at the edge of the centre."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 35,
+       "teks": "Pedestrians and cyclists generally spend less money in total than drivers.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Mereka datang lebih sering dan belanja sama atau lebih banyak secara total.",
+       "bukti": "visit more often and spend as much or more in total."
+      },
+      {
+       "n": 36,
+       "teks": "Car-free schemes can create difficulties for some types of business.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Transisi bisa sulit bagi usaha tertentu, seperti penjual barang berat.",
+       "bukti": "Yet the transition can be difficult for particular businesses"
+      },
+      {
+       "n": 37,
+       "teks": "Traffic evaporation will always occur when roads are closed.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Tidak terjadi otomatis.",
+       "bukti": "Nevertheless, it does not happen automatically"
+      },
+      {
+       "n": 38,
+       "teks": "Car-free schemes should be introduced gradually.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Skema paling berhasil diperkenalkan bertahap.",
+       "bukti": "The most successful schemes have been introduced in stages"
+      },
+      {
+       "n": 39,
+       "teks": "Car-free city centres increase property prices.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks tidak membahas harga properti."
+      },
+      {
+       "n": 40,
+       "teks": "Opposition to car-free streets usually continues after they are introduced.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Setelah merasakan jalan yang lebih tenang, penolakan sering memudar.",
+       "bukti": "When people are given the chance to experience a quieter, safer street, opposition often fades."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the average number of hours per week that men and women in one country spent on four types of unpaid work in 1990 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares the average weekly hours that men and women in one country devoted to four kinds of unpaid work in 1990 and 2020.\n\nOverall, women spent considerably more time than men on unpaid work in both years, particularly on cooking and cleaning. However, the gap between the sexes narrowed over the thirty-year period, as women's hours fell in most categories while men's rose.\n\nIn 1990, women spent 12 hours a week on cooking and 10 hours on cleaning, compared with just 2 and 3 hours respectively for men. Women also did more childcare, at 8 hours, against 3 hours for men. Shopping was the most evenly shared activity, with women spending 5 hours and men 3.\n\nBy 2020, the time women devoted to cooking and cleaning had fallen to 8 and 7 hours, while men's had risen to 5 and 4 hours. Interestingly, childcare increased for both sexes, to 10 hours for women and 7 for men, more than double the male figure for 1990. Time spent shopping changed little, with women at 4 hours and men at 3.",
+   "data": {
+    "grafik": {
+     "jenis": "batang",
+     "judul": "Weekly hours of unpaid work by sex",
+     "x": [
+      "Cooking",
+      "Cleaning",
+      "Childcare",
+      "Shopping"
+     ],
+     "satuan": "hours per week",
+     "seri": [
+      {
+       "nama": "Women 1990",
+       "y": [
+        12,
+        10,
+        8,
+        5
+       ]
+      },
+      {
+       "nama": "Men 1990",
+       "y": [
+        2,
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "nama": "Women 2020",
+       "y": [
+        8,
+        7,
+        10,
+        4
+       ]
+      },
+      {
+       "nama": "Men 2020",
+       "y": [
+        5,
+        4,
+        7,
+        3
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase (devoted to, four kinds of unpaid work).",
+     "Overview: perempuan selalu lebih banyak, tetapi kesenjangan menyempit.",
+     "Bandingkan pasangan data (perempuan vs laki-laki) dalam kalimat yang sama.",
+     "Tonjolkan anomali: childcare naik untuk keduanya.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "devoted to",
+     "considerably more",
+     "the gap between the sexes narrowed",
+     "compared with",
+     "respectively",
+     "against",
+     "the most evenly shared",
+     "more than double",
+     "changed little"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that university education should be free for all students. Others think that students should pay for their own studies.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "The question of who should pay for university education is controversial in many countries. Some people argue that higher education should be free, funded entirely by the state, while others believe that students, who benefit most from their degrees, should pay for them. In my view, university should be free or very low-cost for students, but this should be combined with careful control over the number of places and the quality of courses.\n\nThose who believe students should pay make a reasonable argument. Graduates generally earn considerably more over their lifetimes than people without degrees, so it seems fair that they, rather than taxpayers who may never have attended university, should cover the cost. Charging fees can also encourage students to choose their courses carefully and to take their studies seriously. Moreover, free tuition is extremely expensive for governments, and money spent on universities cannot be spent on schools, hospitals or infrastructure.\n\nOn the other hand, supporters of free education argue that it is essential for equal opportunity. When students must pay high fees, talented young people from poor families may be discouraged from applying, even when loans are available, because they fear taking on large debts. Society as a whole also benefits from a highly educated population, through innovation, higher tax revenues and better public services. Countries such as Germany and Finland, which charge little or no tuition to domestic students, still have strong economies and high-quality universities.\n\nI believe the second argument is more convincing, because education is an investment in the whole of society, not only in individual students. However, free tuition does not mean unlimited places. Governments should fund a sustainable number of places in subjects that are valuable to the country, and they should also invest in vocational education, so that university is not the only route to a good career.\n\nIn conclusion, while there are fair arguments for making students pay, I believe that free or low-cost university education, carefully managed, offers the greatest benefits for both individuals and society.",
+   "data": {
+    "poin": [
+     "Posisi jelas plus kualifikasi ('but this should be combined with...').",
+     "Pandangan 'students should pay' disajikan secara adil (lifetime earnings, fairness, opportunity cost).",
+     "Pandangan 'free' dengan contoh negara nyata (Jerman, Finlandia).",
+     "Paragraf opini menjelaskan alasan memilih dan batasannya.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "funded entirely by the state",
+     "over their lifetimes",
+     "take their studies seriously",
+     "equal opportunity",
+     "be discouraged from applying",
+     "taking on large debts",
+     "an investment in the whole of society",
+     "a sustainable number of places",
+     "the only route to"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Your neighbourhood and walking",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about where you live. Do you like your neighbourhood?",
+      "model": "Yes, I do. It's quite a quiet residential area, but it's close to the main road, so I can get to most places quickly. The neighbours are friendly, too."
+     },
+     {
+      "q": "Has your neighbourhood changed much in recent years?",
+      "model": "Quite a bit. A few years ago there were still empty plots of land, but now they've almost all been built on, mostly with new houses and small shops."
+     },
+     {
+      "q": "What would you improve about your neighbourhood?",
+      "model": "I'd add proper pavements. At the moment, people have to walk on the edge of the road, which isn't safe, especially for children going to school."
+     },
+     {
+      "q": "Now let's talk about walking. Do you walk much in your daily life?",
+      "model": "Not as much as I should. I usually ride my motorbike, even for short distances, partly because of the heat. But I try to go for a walk in the early morning at weekends."
+     },
+     {
+      "q": "Where do you like to go for a walk?",
+      "model": "Along the seafront. There's a path by the bay where you can see the boats, and in the early morning it's cool and peaceful."
+     },
+     {
+      "q": "Do you think people walk less than they used to?",
+      "model": "Definitely. When my parents were young, most people walked or cycled to school and work. Now motorbikes are so cheap and convenient that hardly anyone walks if they can avoid it."
+     }
+    ],
+    "kosakata": [
+     "a quiet residential area",
+     "empty plots of land",
+     "have been built on",
+     "proper pavements",
+     "not as much as I should",
+     "the seafront",
+     "hardly anyone",
+     "if they can avoid it"
+    ],
+    "tips": [
+     "'Not as much as I should' adalah cara alami mengakui kebiasaan buruk.",
+     "Saat ditanya 'improve', berikan satu perubahan konkret dan alasannya."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A useful piece of advice",
+   "teks": "I'd like to talk about some advice I was given by my supervisor when I started my first job, which was: 'Always write it down.'\n\nI was in my early twenties, and I'd just joined a team that monitors earthquakes. On my first day, my supervisor, a very experienced technician who had worked there for over twenty years, showed me around the equipment and explained the procedures. I remember trying to remember everything in my head. At the end of the day, he gave me a small notebook and told me to write down every procedure, every problem and every solution, however small.\n\nAt first, I thought it was a bit old-fashioned, because everything is on computers now. But I followed his advice, and within a few weeks I realised how valuable it was. When an instrument failed in the middle of the night, I could look up exactly what I'd done the last time, instead of trying to remember or waking someone up.\n\nOver the years, those notes became a kind of personal manual. When new colleagues joined, I was able to share them, and some of them were later turned into official procedures for the whole office.\n\nI think it was so useful because it changed the way I work. Writing things down forces you to understand them clearly, and it means you don't have to solve the same problem twice. I still carry a notebook today, and I've passed the same advice on to every new person I've trained.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a useful piece of advice you received.",
+     "poin": [
+      "who gave you the advice",
+      "what the advice was",
+      "when you received it"
+     ],
+     "penutup": "and explain why it was useful to you."
+    },
+    "kosakata": [
+     "showed me around",
+     "however small",
+     "a bit old-fashioned",
+     "look up",
+     "a kind of personal manual",
+     "turned into official procedures",
+     "forces you to",
+     "passed the same advice on to"
+    ],
+    "tips": [
+     "Kutip nasihatnya secara langsung di awal agar jelas.",
+     "Tunjukkan perubahan sikap (awalnya ragu → sadar nilainya).",
+     "Akhiri dengan dampak jangka panjang (masih dilakukan sampai sekarang)."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Advice and learning",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Who do young people usually ask for advice in your country?",
+      "model": "Traditionally, parents and older relatives, and that's still true for big decisions like marriage or careers. But for everyday things, I think young people now ask their friends or, increasingly, look online, on forums and social media."
+     },
+     {
+      "q": "Is advice from the internet reliable?",
+      "model": "It varies enormously. Some online advice comes from genuine experts and is excellent, but a lot of it is from people with no real knowledge, or from people trying to sell something. The challenge is that it's often hard to tell the difference, so people need to check sources carefully."
+     },
+     {
+      "q": "Why do some people find it difficult to accept advice?",
+      "model": "Pride is probably the main reason. Accepting advice can feel like admitting you were wrong or that you don't know something. Also, people sometimes resent advice they didn't ask for, even when it's good, because it feels like criticism."
+     },
+     {
+      "q": "Do you think older people are always wiser than younger people?",
+      "model": "Not always. Older people usually have more experience, which is valuable, especially for dealing with people and difficult situations. But in a fast-changing world, younger people often know more about new technology and current trends. I think the best approach is for the generations to learn from each other."
+     }
+    ],
+    "kosakata": [
+     "that's still true for",
+     "increasingly",
+     "it varies enormously",
+     "genuine experts",
+     "hard to tell the difference",
+     "pride",
+     "admitting you were wrong",
+     "resent",
+     "in a fast-changing world",
+     "learn from each other"
+    ],
+    "tips": [
+     "Untuk 'always...?', jawab 'Not always' lalu beri dua sisi.",
+     "Gunakan 'Traditionally..., but now...' untuk perubahan sosial."
+    ]
+   }
+  }
+ ]
+}

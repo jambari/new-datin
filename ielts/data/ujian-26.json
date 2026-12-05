@@ -1,0 +1,1755 @@
+{
+ "nomor": 26,
+ "judul": "Ice Cores, Ants and Apprenticeships",
+ "tema": "Joining a gym · a city's new recycling scheme · a psychology experiment on memory · the history of vaccination · reading ice cores · ant societies · apprenticeships versus university",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Joining a gym",
+   "konteks": "A woman is asking about membership at a fitness centre.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Fitness centre receptionist",
+     "suara": "vctk:p260"
+    },
+    "C": {
+     "nama": "Ms Okafor",
+     "suara": "vctk:p233"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 26. Listening. Part 1. You will hear a woman asking about membership at a fitness centre. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Hi, welcome to Peak Fitness. How can I help?"
+    ],
+    [
+     "C",
+     "Hello. I've just moved to the area, and I'm thinking of joining a gym. Could you tell me about your memberships?"
+    ],
+    [
+     "A",
+     "Sure. We have three options. The basic membership gives you access to the gym floor only. It's twenty-two pounds a month."
+    ],
+    [
+     "C",
+     "And the others?"
+    ],
+    [
+     "A",
+     "The standard membership includes the gym and all our classes, like yoga, cycling and boxing. That's thirty-four pounds. And premium adds the swimming pool and the sauna, for forty-nine pounds."
+    ],
+    [
+     "C",
+     "I mainly want to swim, so I suppose it would have to be premium."
+    ],
+    [
+     "A",
+     "Actually, if you only want to swim, we have a swim-only membership for nineteen pounds a month. It's not advertised much."
+    ],
+    [
+     "C",
+     "Oh, that's much better. But I'd like to try a few classes too."
+    ],
+    [
+     "A",
+     "Then you could buy a class pass. It's six pounds per class."
+    ],
+    [
+     "C",
+     "That's what I'll do. Is there a joining fee?"
+    ],
+    [
+     "A",
+     "Normally twenty-five pounds, but there's no joining fee this month, as part of our spring offer."
+    ],
+    [
+     "C",
+     "And what's the contract?"
+    ],
+    [
+     "A",
+     "There's no minimum contract. You just need to give one month's notice if you want to cancel."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "C",
+     "When is the pool open?"
+    ],
+    [
+     "A",
+     "From six thirty in the morning until ten at night on weekdays. But between four and six on weekdays it's used for children's lessons, so the public lanes are limited."
+    ],
+    [
+     "C",
+     "OK. Do I need to bring anything?"
+    ],
+    [
+     "A",
+     "You'll need a padlock for the lockers. And swimming caps are compulsory in the pool."
+    ],
+    [
+     "C",
+     "Fine. Can I join now?"
+    ],
+    [
+     "A",
+     "Of course. I'll just need your details. What's your surname?"
+    ],
+    [
+     "C",
+     "Okafor. That's O. K. A. F. O. R."
+    ],
+    [
+     "A",
+     "Thanks. And when you come in for the first time, you'll have a free induction with one of our trainers. It takes about forty-five minutes, and they'll show you how to use the equipment safely."
+    ],
+    [
+     "C",
+     "That's good. Do I need to book it?"
+    ],
+    [
+     "A",
+     "Yes, you can book it on our website."
+    ],
+    [
+     "A",
+     "Just log in and click on My Account."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Peak Fitness memberships",
+     "konten": "Membership | Includes | Price per month\nBasic | gym only | £{1}\nStandard | gym and all {2} | £34\nPremium | also pool and {3} | £49\nSwim-only | pool | £{4}\nExtra classes cost £{5} each\nCancelling: give one month's {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "22",
+        "twenty-two"
+       ],
+       "alasan": "Basic £22.",
+       "bukti": "It's twenty-two pounds a month."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "classes"
+       ],
+       "alasan": "Standard termasuk semua kelas.",
+       "bukti": "The standard membership includes the gym and all our classes"
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "sauna"
+       ],
+       "alasan": "Premium menambah kolam dan sauna.",
+       "bukti": "And premium adds the swimming pool and the sauna"
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "19",
+        "nineteen"
+       ],
+       "alasan": "Swim-only £19.",
+       "bukti": "we have a swim-only membership for nineteen pounds a month."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "6",
+        "six"
+       ],
+       "alasan": "Class pass £6 per kelas.",
+       "bukti": "It's six pounds per class."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "notice"
+       ],
+       "alasan": "Pemberitahuan satu bulan.",
+       "bukti": "You just need to give one month's notice"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- 4–6 p.m. on weekdays: pool used for children's {7}\n- Bring a {8} for the lockers\n- Name: Ms {9}\n- Book the free induction in the My {10} section of the website",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "lessons"
+       ],
+       "alasan": "Dipakai untuk pelajaran renang anak.",
+       "bukti": "it's used for children's lessons"
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "padlock"
+       ],
+       "alasan": "Gembok untuk loker.",
+       "bukti": "You'll need a padlock for the lockers."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "Okafor"
+       ],
+       "alasan": "Nama dieja O-K-A-F-O-R.",
+       "bukti": "Okafor. That's O. K. A. F. O. R."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "Account"
+       ],
+       "alasan": "Bagian My Account.",
+       "bukti": "Just log in and click on My Account."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "A new recycling scheme",
+   "konteks": "A council officer is explaining changes to a city's household recycling collections.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Council officer",
+     "suara": "vctk:p228"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a council officer explaining changes to a city's household recycling collections. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Good evening, everyone, and thank you for coming to this meeting about the new recycling scheme, which starts on the first of September."
+    ],
+    [
+     "R",
+     "Let me begin with why we're making changes. At the moment, the city recycles only about thirty per cent of household waste, which is well below the national target. A lot of material that could be recycled is still going into general rubbish, and much of what's put in recycling bins is contaminated, which means it can't be recycled at all."
+    ],
+    [
+     "R",
+     "Under the new scheme, every household will receive a new brown caddy for food waste. Food waste is the largest single type of rubbish we collect, and when it's sent to landfill, it produces methane, a powerful greenhouse gas. Instead, it'll be taken to a plant where it's turned into energy and fertiliser."
+    ],
+    [
+     "R",
+     "Food waste and recycling will be collected every week. However, general rubbish, in the black bin, will be collected every two weeks instead of weekly. We know some of you are worried about this, but other cities that have made the same change have seen recycling rates increase significantly."
+    ],
+    [
+     "R",
+     "Larger families, or households with babies in nappies, can apply for a bigger black bin. Just contact us through the council website."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now, let me explain what goes in each container."
+    ],
+    [
+     "R",
+     "The blue bin is for paper and cardboard. Please flatten boxes so they take up less space. Shredded paper should go in a paper bag, otherwise it blows around when the bin is emptied."
+    ],
+    [
+     "R",
+     "The green box is for glass bottles and jars. Please remove the lids, which can go in the red bag, along with cans and plastic bottles."
+    ],
+    [
+     "R",
+     "The red bag is for plastics and metal. Please rinse containers first. Food left in containers is the main cause of contamination."
+    ],
+    [
+     "R",
+     "Batteries must never go in any bin, because they can cause fires in collection lorries. You can leave them in a clear plastic bag on top of your blue bin, and we'll collect them separately."
+    ],
+    [
+     "R",
+     "And finally, garden waste. That's a separate paid service, costing forty pounds a year, and you'll need to register for it."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "What proportion of household waste does the city currently recycle?",
+       "opsi": [
+        [
+         "A",
+         "about 20%"
+        ],
+        [
+         "B",
+         "about 30%"
+        ],
+        [
+         "C",
+         "about 50%"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sekitar 30 persen.",
+       "bukti": "the city recycles only about thirty per cent of household waste"
+      },
+      {
+       "n": 12,
+       "teks": "What problem does the officer mention about current recycling?",
+       "opsi": [
+        [
+         "A",
+         "Collections are too infrequent."
+        ],
+        [
+         "B",
+         "Much of it is contaminated."
+        ],
+        [
+         "C",
+         "Residents have too few bins."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Banyak isi tempat daur ulang terkontaminasi.",
+       "bukti": "much of what's put in recycling bins is contaminated"
+      },
+      {
+       "n": 13,
+       "teks": "What will happen to food waste?",
+       "opsi": [
+        [
+         "A",
+         "It will be turned into energy and fertiliser."
+        ],
+        [
+         "B",
+         "It will go to landfill."
+        ],
+        [
+         "C",
+         "It will be given to farms as animal feed."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Diolah menjadi energi dan pupuk.",
+       "bukti": "where it's turned into energy and fertiliser."
+      },
+      {
+       "n": 14,
+       "teks": "How often will general rubbish be collected?",
+       "opsi": [
+        [
+         "A",
+         "every week"
+        ],
+        [
+         "B",
+         "every two weeks"
+        ],
+        [
+         "C",
+         "every month"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Setiap dua minggu.",
+       "bukti": "will be collected every two weeks instead of weekly."
+      },
+      {
+       "n": 15,
+       "teks": "Who can apply for a bigger black bin?",
+       "opsi": [
+        [
+         "A",
+         "anyone who pays extra"
+        ],
+        [
+         "B",
+         "large families and households with babies"
+        ],
+        [
+         "C",
+         "people living in flats"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Keluarga besar atau yang punya bayi berpopok.",
+       "bukti": "Larger families, or households with babies in nappies, can apply for a bigger black bin."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "What goes where",
+     "konten": "- Blue bin: paper and cardboard; put shredded paper in a paper {16}\n- Green box: glass; remove the {17}\n- Red bag: plastics and metal; {18} containers first\n- Batteries: in a clear bag on top of the blue bin, because they can cause {19}\n- Garden waste: costs £{20} a year",
+     "soal": [
+      {
+       "n": 16,
+       "jawab": [
+        "bag"
+       ],
+       "alasan": "Kertas cacahan dalam kantong kertas.",
+       "bukti": "Shredded paper should go in a paper bag"
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "lids"
+       ],
+       "alasan": "Lepaskan tutupnya.",
+       "bukti": "Please remove the lids"
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "rinse"
+       ],
+       "alasan": "Bilas wadah dulu.",
+       "bukti": "Please rinse containers first."
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "fires"
+       ],
+       "alasan": "Baterai bisa menyebabkan kebakaran.",
+       "bukti": "because they can cause fires in collection lorries."
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "40",
+        "forty"
+       ],
+       "alasan": "£40 per tahun.",
+       "bukti": "costing forty pounds a year"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A psychology experiment on memory",
+   "konteks": "Two psychology students, Isla and Ravi, are discussing an experiment on memory they carried out.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "I": {
+     "nama": "Isla",
+     "suara": "vctk:p231"
+    },
+    "R": {
+     "nama": "Ravi",
+     "suara": "vctk:p232"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two psychology students, Isla and Ravi, discussing an experiment on memory they carried out. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "I",
+     "So, Ravi, we've got the results of our memory experiment. Let's go through them before we write the report."
+    ],
+    [
+     "R",
+     "OK. Just to remind ourselves, we tested whether testing yourself is a better way to revise than re-reading."
+    ],
+    [
+     "I",
+     "Right. We had forty participants, all first-year students. They all read the same article about volcanoes. Then half of them re-read it twice, and the other half did practice tests on it instead."
+    ],
+    [
+     "R",
+     "And a week later, everyone did the same final test. The practice test group scored about twenty per cent higher on average."
+    ],
+    [
+     "I",
+     "Which matches the previous research. What I found interesting was the participants' predictions."
+    ],
+    [
+     "R",
+     "Yes. Before the final test, we asked them how well they thought they'd do. The re-reading group were much more confident."
+    ],
+    [
+     "I",
+     "Because re-reading makes the material feel familiar, so people think they know it. But familiarity isn't the same as being able to recall it."
+    ],
+    [
+     "R",
+     "Exactly. That's an important point for the discussion section."
+    ],
+    [
+     "I",
+     "One weakness, though, is that all our participants were psychology students. Some of them might already know about this effect."
+    ],
+    [
+     "R",
+     "True. That could have affected how hard they tried in the practice tests. We should mention it as a limitation."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "I",
+     "So what should we suggest for future research?"
+    ],
+    [
+     "R",
+     "I think it would be interesting to test different subjects, not just science. Maybe something like a foreign language, where you need to remember vocabulary."
+    ],
+    [
+     "I",
+     "And a longer delay. A week isn't very long. Exams are often months after you've studied something."
+    ],
+    [
+     "R",
+     "Good. What about the practical implications? I think we should recommend that students use flashcards, because they're a form of self-testing."
+    ],
+    [
+     "I",
+     "Yes, and that teachers give short, low-stakes quizzes in class, ones that don't count towards the final grade, so students practise recalling information without feeling anxious."
+    ],
+    [
+     "R",
+     "Agreed. Shall we split the writing? I'll do the method and results, if you do the introduction and discussion."
+    ],
+    [
+     "I",
+     "Fine. Let's aim to have a full draft by Friday, so we can show it to our tutor on Monday."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What did the experiment compare?",
+       "opsi": [
+        [
+         "A",
+         "reading at different speeds"
+        ],
+        [
+         "B",
+         "re-reading and self-testing"
+        ],
+        [
+         "C",
+         "studying alone and in groups"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Apakah menguji diri lebih baik daripada membaca ulang.",
+       "bukti": "we tested whether testing yourself is a better way to revise than re-reading."
+      },
+      {
+       "n": 22,
+       "teks": "How much better did the practice test group do?",
+       "opsi": [
+        [
+         "A",
+         "about 10%"
+        ],
+        [
+         "B",
+         "about 20%"
+        ],
+        [
+         "C",
+         "about 40%"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sekitar 20 persen lebih tinggi.",
+       "bukti": "The practice test group scored about twenty per cent higher on average."
+      },
+      {
+       "n": 23,
+       "teks": "What did the students notice about the re-reading group?",
+       "opsi": [
+        [
+         "A",
+         "They were more confident."
+        ],
+        [
+         "B",
+         "They finished faster."
+        ],
+        [
+         "C",
+         "They enjoyed the task more."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Kelompok membaca ulang jauh lebih percaya diri.",
+       "bukti": "The re-reading group were much more confident."
+      },
+      {
+       "n": 24,
+       "teks": "According to Isla, why does re-reading feel effective?",
+       "opsi": [
+        [
+         "A",
+         "It makes the material feel familiar."
+        ],
+        [
+         "B",
+         "It takes less effort."
+        ],
+        [
+         "C",
+         "It is more enjoyable."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Membuat materi terasa akrab.",
+       "bukti": "Because re-reading makes the material feel familiar"
+      },
+      {
+       "n": 25,
+       "teks": "What limitation do they identify?",
+       "opsi": [
+        [
+         "A",
+         "The sample was too small."
+        ],
+        [
+         "B",
+         "Participants may have known about the effect."
+        ],
+        [
+         "C",
+         "The article was too difficult."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Semua mahasiswa psikologi; sebagian mungkin sudah tahu efek ini.",
+       "bukti": "Some of them might already know about this effect."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Future research and recommendations",
+     "konten": "- Test a foreign language, where students must remember {26}\n- Use a longer {27} before the final test\n- Students should use {28}\n- Teachers should give low-stakes {29}\n- Full draft to be finished by {30}",
+     "soal": [
+      {
+       "n": 26,
+       "jawab": [
+        "vocabulary"
+       ],
+       "alasan": "Mengingat kosakata.",
+       "bukti": "where you need to remember vocabulary."
+      },
+      {
+       "n": 27,
+       "jawab": [
+        "delay"
+       ],
+       "alasan": "Jeda lebih lama.",
+       "bukti": "And a longer delay."
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "flashcards"
+       ],
+       "alasan": "Kartu belajar sebagai bentuk tes diri.",
+       "bukti": "we should recommend that students use flashcards"
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "quizzes"
+       ],
+       "alasan": "Kuis pendek berisiko rendah.",
+       "bukti": "give short, low-stakes quizzes in class"
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "Friday"
+       ],
+       "alasan": "Draf lengkap Jumat; ditunjukkan ke tutor Senin.",
+       "bukti": "Let's aim to have a full draft by Friday"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The history of vaccination",
+   "konteks": "A lecture about the history of vaccination.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "norman"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about the history of vaccination. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. Today we're going to look at the history of vaccination, which is arguably the most effective public health measure ever developed."
+    ],
+    [
+     "P",
+     "The story begins with smallpox, a disease that killed around three in ten of those infected and left many survivors scarred or blind. Long before modern vaccines, people in China, India and parts of Africa practised a technique called variolation. Material from a smallpox sore was deliberately introduced into a healthy person, usually through a small cut or, in China, by blowing powdered scabs into the nose. This usually caused a mild infection that gave lifelong protection, although a small proportion of people died."
+    ],
+    [
+     "P",
+     "In the eighteenth century, Lady Mary Wortley Montagu, the wife of the British ambassador in Constantinople, saw variolation being practised there and had her own children treated. She helped to popularise the method in Britain."
+    ],
+    [
+     "P",
+     "The next step came in seventeen ninety-six. The English doctor Edward Jenner had heard that milkmaids who caught cowpox, a mild disease of cows, seemed to be protected from smallpox. He took material from a cowpox sore on the hand of a milkmaid and introduced it into a boy called James Phipps. When he later exposed the boy to smallpox, the boy did not become ill. The word vaccine comes from vacca, the Latin word for cow."
+    ],
+    [
+     "P",
+     "Almost a century later, Louis Pasteur in France developed vaccines in the laboratory, by weakening the organisms that caused disease. His most famous success was a vaccine against rabies, first used on a boy who had been bitten by a dog in eighteen eighty-five."
+    ],
+    [
+     "P",
+     "The twentieth century brought vaccines against many major diseases, including polio, which paralysed hundreds of thousands of children every year. The greatest achievement came in nineteen eighty, when the World Health Organization declared smallpox eradicated, the only human disease to have been eliminated completely. This was achieved partly through a strategy called ring vaccination: instead of vaccinating everyone, health workers vaccinated the contacts of each infected person, creating a ring of immunity around each outbreak."
+    ],
+    [
+     "P",
+     "More recently, mRNA vaccines, which instruct cells to make a harmless protein that trains the immune system, were developed in record time during the COVID-19 pandemic. However, vaccination has always faced opposition. In the nineteenth century, cartoons showed people who had received Jenner's vaccine growing the heads of cows. Today, misinformation spread online remains one of the greatest challenges to public health."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Vaccination",
+     "konten": "# Variolation\n- In China, powdered scabs were blown into the {31}\n- Lady Mary Wortley Montagu saw it in Constantinople and treated her {32}\n# Jenner\n- Milkmaids who caught {33} seemed protected\n- 'Vaccine' comes from the Latin word for {34}\n# Pasteur\n- Developed vaccines by {35} the organisms\n- Famous vaccine against {36}\n# Twentieth century\n- Polio {37} many children\n- Smallpox declared eradicated in {38}\n- Ring vaccination: vaccinate the {39} of infected people\n# Opposition\n- Today, online {40} is a major challenge",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "nose"
+       ],
+       "alasan": "Di Tiongkok ditiupkan ke hidung.",
+       "bukti": "by blowing powdered scabs into the nose."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "children"
+       ],
+       "alasan": "Anak-anaknya sendiri.",
+       "bukti": "and had her own children treated."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "cowpox"
+       ],
+       "alasan": "Pemerah susu yang terkena cacar sapi.",
+       "bukti": "milkmaids who caught cowpox"
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "cow"
+       ],
+       "alasan": "Vacca = sapi.",
+       "bukti": "The word vaccine comes from vacca, the Latin word for cow."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "weakening"
+       ],
+       "alasan": "Melemahkan organisme penyebab penyakit.",
+       "bukti": "by weakening the organisms that caused disease."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "rabies"
+       ],
+       "alasan": "Vaksin rabies.",
+       "bukti": "His most famous success was a vaccine against rabies"
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "paralysed",
+        "paralyzed"
+       ],
+       "alasan": "Polio melumpuhkan ratusan ribu anak.",
+       "bukti": "which paralysed hundreds of thousands of children every year."
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "1980"
+       ],
+       "alasan": "WHO menyatakan cacar musnah tahun 1980.",
+       "bukti": "declared smallpox eradicated"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "contacts"
+       ],
+       "alasan": "Vaksinasi kontak setiap orang terinfeksi.",
+       "bukti": "health workers vaccinated the contacts of each infected person"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "misinformation"
+       ],
+       "alasan": "Misinformasi daring.",
+       "bukti": "misinformation spread online remains one of the greatest challenges"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "Reading the ice",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>The great ice sheets of Antarctica and Greenland are not only the largest stores of fresh water on Earth; they are also among the most detailed archives of the planet's past climate. Every year, snow falls on the ice sheets and, in the coldest regions, never melts. Over time, it is buried and compressed by later snowfalls, gradually turning into solid ice. As it does so, tiny bubbles of air are trapped inside. By drilling deep into the ice and recovering long cylinders called ice cores, scientists can study layers of ice that formed hundreds of thousands of years ago, and the ancient air those layers contain.</p><p>The deepest cores are remarkable achievements. Drilling is carried out in some of the harshest conditions on Earth, with temperatures in the Antarctic interior falling below minus fifty degrees Celsius. A core from a site called Dome C in Antarctica, drilled in the early 2000s, reached a depth of more than three kilometres and contained ice around 800,000 years old. Scientists are currently drilling at another Antarctic site in the hope of recovering ice that is more than a million years old.</p><p>Ice cores provide several kinds of information. The most famous is the record of greenhouse gases. By measuring the air in the bubbles, scientists can determine the concentration of carbon dioxide and methane in the atmosphere at the time the ice formed. These measurements show that carbon dioxide levels varied between about 180 and 280 parts per million over the past 800,000 years, rising during warm periods and falling during ice ages. Today, the level is more than 420 parts per million, far higher than at any point in the ice core record.</p><p>Temperature can also be estimated, using the chemistry of the ice itself. Water molecules contain different forms, or isotopes, of hydrogen and oxygen, and the proportion of heavier isotopes in snow depends on the temperature at which it formed. By measuring these proportions, scientists can reconstruct past temperatures. The records reveal a regular pattern of long ice ages, interrupted roughly every hundred thousand years by shorter warm periods.</p><p>Ice cores record other events too. Layers containing volcanic ash and sulphate reveal major eruptions, which can be used to date the ice precisely. Dust in the ice shows that the climate during ice ages was windier and drier. Cores from Greenland even contain traces of lead pollution from Roman mining and smelting two thousand years ago, with levels that rise and fall with the fortunes of the Roman economy, falling sharply during wars and plagues.</p><p>Because ice cores are so valuable, some scientists are concerned about their future. As temperatures rise, glaciers in mountain regions such as the Alps and the Andes are melting, and the climate records they contain are being lost. An international project has therefore begun collecting cores from threatened glaciers and storing them in a specially built cave in Antarctica, where they can be preserved for future generations of scientists with techniques that do not yet exist.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Air bubbles in ice cores preserve samples of the ancient atmosphere.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Gelembung udara kecil terperangkap; udara purba dipelajari.",
+       "bukti": "tiny bubbles of air are trapped inside."
+      },
+      {
+       "n": 2,
+       "teks": "The Dome C core contained ice over one million years old.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Sekitar 800.000 tahun; lebih dari sejuta tahun baru diharapkan di lokasi lain.",
+       "bukti": "contained ice around 800,000 years old."
+      },
+      {
+       "n": 3,
+       "teks": "Carbon dioxide levels today are higher than at any time in the ice core record.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Lebih dari 420 ppm, jauh lebih tinggi.",
+       "bukti": "far higher than at any point in the ice core record."
+      },
+      {
+       "n": 4,
+       "teks": "Warm periods have lasted longer than ice ages.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Zaman es panjang diselingi periode hangat yang lebih pendek.",
+       "bukti": "interrupted roughly every hundred thousand years by shorter warm periods."
+      },
+      {
+       "n": 5,
+       "teks": "The climate during ice ages was windier than today.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Debu menunjukkan iklim zaman es lebih berangin dan kering.",
+       "bukti": "the climate during ice ages was windier and drier."
+      },
+      {
+       "n": 6,
+       "teks": "Roman lead pollution was greatest during wars.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Kadar turun tajam saat perang dan wabah.",
+       "bukti": "falling sharply during wars and plagues."
+      },
+      {
+       "n": 7,
+       "teks": "The ice core storage cave in Antarctica is open to tourists.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak disebut."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Ice cores",
+     "konten": "- Snow is buried and {8} into ice\n- Antarctic temperatures can fall below minus {9} degrees\n- Past CO2 varied between about 180 and {10} ppm\n- Temperature is estimated from different {11} of hydrogen and oxygen\n- Layers of ash and {12} show volcanic eruptions\n- Melting mountain glaciers are found in the Alps and the {13}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "compressed"
+       ],
+       "alasan": "Tertimbun dan termampatkan.",
+       "bukti": "it is buried and compressed by later snowfalls"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "50",
+        "fifty"
+       ],
+       "alasan": "Di bawah minus 50 °C.",
+       "bukti": "falling below minus fifty degrees Celsius."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "280"
+       ],
+       "alasan": "Antara 180 dan 280 ppm.",
+       "bukti": "varied between about 180 and 280 parts per million"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "isotopes"
+       ],
+       "alasan": "Isotop hidrogen dan oksigen.",
+       "bukti": "or isotopes, of hydrogen and oxygen"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "sulphate",
+        "sulfate"
+       ],
+       "alasan": "Abu vulkanik dan sulfat.",
+       "bukti": "Layers containing volcanic ash and sulphate reveal major eruptions"
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "Andes"
+       ],
+       "alasan": "Alpen dan Andes.",
+       "bukti": "such as the Alps and the Andes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The secret lives of ants",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> There may be as many as twenty quadrillion ants on Earth, around two and a half million for every human, according to a 2022 estimate. Their combined weight is thought to exceed that of all wild birds and mammals put together. Ants are found on every continent except Antarctica, and they play essential roles in ecosystems: they move and aerate soil, disperse seeds, recycle dead material and prey on other insects. Yet it is their social organisation, rather than their numbers, that has fascinated scientists most.</p><p><b>B</b> An ant colony can contain anything from a few dozen to millions of individuals, but most are sterile female workers. Typically, one or more queens lay all the eggs, while the workers carry out every other task: finding food, caring for the young, building and defending the nest. Remarkably, there is no central control. The queen does not give orders. Instead, the colony's behaviour emerges from countless simple interactions between individuals, each responding to local information.</p><p><b>C</b> Much of this communication is chemical. Ants produce a range of substances called pheromones, which carry different messages. When a forager finds food, it lays a trail of pheromone on its way back to the nest. Other ants follow the trail, and if they also find food, they reinforce it. Because pheromones evaporate, trails to food sources that are exhausted gradually fade. This simple system allows colonies to find the shortest route to food with surprising efficiency, a principle that computer scientists have borrowed to solve complex problems such as planning delivery routes and directing data through networks.</p><p><b>D</b> Some ant species have developed extraordinary ways of life. Leafcutter ants in Central and South America do not eat the leaves they collect. Instead, they use them to grow a fungus in underground gardens, which provides their food, a form of agriculture that began millions of years before humans started farming. The ants even protect their crops with bacteria that produce antibiotics against harmful moulds. Army ants, by contrast, have no permanent nest. Colonies of up to a million workers move through the forest, overwhelming insects and other small animals in their path, and at night they form a temporary nest, called a bivouac, from their own linked bodies.</p><p><b>E</b> Not all ant activities are beneficial to humans. A small number of species have become serious invasive pests after being transported accidentally around the world. The red imported fire ant, native to South America, has spread to the United States, Australia and parts of Asia, where its painful stings harm people, livestock and wildlife. Argentine ants have formed vast supercolonies stretching for thousands of kilometres along the coasts of southern Europe and California, in which ants from different nests do not fight each other.</p><p><b>F</b> Ants also offer lessons for medicine and technology. Because they live in crowded conditions where disease could spread rapidly, they have evolved forms of 'social immunity': sick individuals isolate themselves, and nestmates groom each other to remove infections. Researchers studying these behaviours hope to gain insights into how infectious diseases spread in human populations, while engineers are developing swarms of small robots that coordinate their actions using similar simple rules.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [
+      [
+       "i",
+       "Chemical messages and efficient routes"
+      ],
+      [
+       "ii",
+       "Organisation without a leader"
+      ],
+      [
+       "iii",
+       "Species that cause problems"
+      ],
+      [
+       "iv",
+       "Numerous and ecologically important"
+      ],
+      [
+       "v",
+       "Farmers and wanderers"
+      ],
+      [
+       "vi",
+       "The decline of ant populations"
+      ],
+      [
+       "vii",
+       "Insights for human health and machines"
+      ],
+      [
+       "viii",
+       "How queens choose their workers"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "Paragraph A",
+       "jawab": [
+        "iv"
+       ],
+       "alasan": "A: jumlah sangat banyak dan peran ekologis penting.",
+       "bukti": "they play essential roles in ecosystems"
+      },
+      {
+       "n": 15,
+       "teks": "Paragraph B",
+       "jawab": [
+        "ii"
+       ],
+       "alasan": "B: tidak ada kontrol pusat; ratu tidak memberi perintah.",
+       "bukti": "Remarkably, there is no central control."
+      },
+      {
+       "n": 16,
+       "teks": "Paragraph C",
+       "jawab": [
+        "i"
+       ],
+       "alasan": "C: feromon dan rute terpendek.",
+       "bukti": "This simple system allows colonies to find the shortest route to food"
+      },
+      {
+       "n": 17,
+       "teks": "Paragraph D",
+       "jawab": [
+        "v"
+       ],
+       "alasan": "D: semut pemotong daun bertani; semut tentara mengembara.",
+       "bukti": "a form of agriculture"
+      },
+      {
+       "n": 18,
+       "teks": "Paragraph E",
+       "jawab": [
+        "iii"
+       ],
+       "alasan": "E: spesies invasif.",
+       "bukti": "have become serious invasive pests"
+      },
+      {
+       "n": 19,
+       "teks": "Paragraph F",
+       "jawab": [
+        "vii"
+       ],
+       "alasan": "F: imunitas sosial dan robot kawanan.",
+       "bukti": "Ants also offer lessons for medicine and technology."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "Most ants in a colony are sterile female {20}.",
+       "jawab": [
+        "workers"
+       ],
+       "alasan": "Pekerja betina steril.",
+       "bukti": "most are sterile female workers."
+      },
+      {
+       "n": 21,
+       "teks": "Trails to exhausted food sources fade because pheromones {21}.",
+       "jawab": [
+        "evaporate"
+       ],
+       "alasan": "Feromon menguap.",
+       "bukti": "Because pheromones evaporate"
+      },
+      {
+       "n": 22,
+       "teks": "Leafcutter ants use leaves to grow a {22}.",
+       "jawab": [
+        "fungus"
+       ],
+       "alasan": "Menumbuhkan jamur.",
+       "bukti": "they use them to grow a fungus in underground gardens"
+      },
+      {
+       "n": 23,
+       "teks": "Army ants form a temporary nest called a {23}.",
+       "jawab": [
+        "bivouac"
+       ],
+       "alasan": "Disebut bivouac.",
+       "bukti": "called a bivouac"
+      },
+      {
+       "n": 24,
+       "teks": "Argentine ants have formed huge {24}.",
+       "jawab": [
+        "supercolonies"
+       ],
+       "alasan": "Superkoloni.",
+       "bukti": "Argentine ants have formed vast supercolonies"
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO forms of 'social immunity' in ants are mentioned?",
+     "opsi": [
+      [
+       "A",
+       "Sick ants keep away from others."
+      ],
+      [
+       "B",
+       "Queens produce medicines."
+      ],
+      [
+       "C",
+       "Ants clean each other."
+      ],
+      [
+       "D",
+       "Colonies move to new nests."
+      ],
+      [
+       "E",
+       "Workers eat special plants."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Individu sakit mengisolasi diri.",
+       "bukti": "sick individuals isolate themselves"
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Saling merawat untuk membuang infeksi.",
+       "bukti": "nestmates groom each other to remove infections."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Learning a trade",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>For several decades, governments in many countries encouraged as many young people as possible to go to university. In the United Kingdom, a target was set in 1999 for half of all young people to enter higher education, and similar ambitions were adopted elsewhere. The reasoning was straightforward: graduates earned more on average than non-graduates, and a more educated workforce was expected to make economies more productive. Today, however, that consensus is being questioned, and apprenticeships, in which people learn a skilled occupation through a combination of paid work and training, are attracting renewed attention.</p><p>Apprenticeships have a long history. In medieval Europe, young people learned crafts such as carpentry and metalwork by working for several years under a master, often living in his household. Today, the best-known modern system is in Germany, where around half of school leavers enter a dual system of vocational training. Apprentices spend part of the week working for a company and part studying at a vocational school, and they receive a recognised qualification at the end. The system is widely credited with helping Germany to maintain one of the lowest rates of youth unemployment in Europe and a strong manufacturing sector.</p><p>Supporters of apprenticeships point to several advantages over university. Apprentices earn a wage while they learn, and they avoid the large debts that many university students now accumulate. Because they are trained in skills that employers need, they often move directly into employment, sometimes with the company that trained them. Apprenticeships can also suit people who learn better through practical experience than through academic study. Moreover, there are growing shortages of skilled workers in many countries, from electricians and plumbers to nurses and technicians, and some of these occupations are essential for the transition to renewable energy.</p><p>Meanwhile, the value of a degree has become less certain. Although graduates still earn more on average, the advantage varies greatly by subject and institution, and some studies have found that a significant minority of graduates earn no more over their lifetimes than people who did not attend university, once the cost of their studies is taken into account. In some countries, many graduates work in jobs that do not require a degree.</p><p>Nevertheless, I believe the case for apprenticeships is sometimes overstated. The German system works because it is supported by strong cooperation between employers, unions and government, built up over generations, and it cannot simply be copied elsewhere. In countries where apprenticeships have been expanded rapidly, the quality has sometimes been poor, with some programmes offering little more than ordinary jobs with a training label attached. In addition, skills that are tightly linked to particular occupations can become outdated as technology changes, and workers with a narrow training may find it harder to adapt than those with a broader education.</p><p>The real problem, in my view, is the assumption that young people must choose between two separate paths, one of which is considered superior. The most successful systems allow movement between them: apprentices can progress to higher-level qualifications, including degree apprenticeships that combine work with university study, while universities develop closer links with employers. What matters is not the route itself, but whether it leads to genuine skills and opportunities.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What target did the UK set in 1999?",
+       "opsi": [
+        [
+         "A",
+         "half of young people in apprenticeships"
+        ],
+        [
+         "B",
+         "half of young people entering higher education"
+        ],
+        [
+         "C",
+         "lower youth unemployment"
+        ],
+        [
+         "D",
+         "more vocational schools"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Separuh anak muda masuk pendidikan tinggi.",
+       "bukti": "a target was set in 1999 for half of all young people to enter higher education"
+      },
+      {
+       "n": 28,
+       "teks": "In Germany's dual system, apprentices",
+       "opsi": [
+        [
+         "A",
+         "study full-time for three years."
+        ],
+        [
+         "B",
+         "divide their time between a company and a school."
+        ],
+        [
+         "C",
+         "live with their employer."
+        ],
+        [
+         "D",
+         "are not paid."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sebagian minggu bekerja, sebagian di sekolah kejuruan.",
+       "bukti": "Apprentices spend part of the week working for a company and part studying at a vocational school"
+      },
+      {
+       "n": 29,
+       "teks": "Which advantage of apprenticeships is mentioned?",
+       "opsi": [
+        [
+         "A",
+         "Apprentices avoid large debts."
+        ],
+        [
+         "B",
+         "Apprentices earn more than graduates."
+        ],
+        [
+         "C",
+         "Apprenticeships are shorter than degrees."
+        ],
+        [
+         "D",
+         "Apprentices can study any subject."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Menghindari utang besar.",
+       "bukti": "they avoid the large debts that many university students now accumulate."
+      },
+      {
+       "n": 30,
+       "teks": "Why does the writer think the German system cannot easily be copied?",
+       "opsi": [
+        [
+         "A",
+         "It is too expensive."
+        ],
+        [
+         "B",
+         "It depends on long-established cooperation."
+        ],
+        [
+         "C",
+         "German companies are larger."
+        ],
+        [
+         "D",
+         "It is unpopular with young people."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bergantung pada kerja sama kuat yang dibangun turun-temurun.",
+       "bukti": "supported by strong cooperation between employers, unions and government, built up over generations"
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 31,
+       "teks": "All graduates earn more over their lifetimes than non-graduates.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Sebagian minoritas lulusan tidak berpenghasilan lebih.",
+       "bukti": "a significant minority of graduates earn no more over their lifetimes"
+      },
+      {
+       "n": 32,
+       "teks": "Some rapidly expanded apprenticeship programmes have been of low quality.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Kualitas kadang buruk.",
+       "bukti": "the quality has sometimes been poor"
+      },
+      {
+       "n": 33,
+       "teks": "Narrow training may make it harder for workers to adapt to change.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Pelatihan sempit lebih sulit beradaptasi.",
+       "bukti": "workers with a narrow training may find it harder to adapt"
+      },
+      {
+       "n": 34,
+       "teks": "University is generally a better choice than an apprenticeship.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis menolak anggapan satu jalur lebih unggul.",
+       "bukti": "one of which is considered superior."
+      },
+      {
+       "n": 35,
+       "teks": "Apprentices should be able to progress to higher qualifications.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Sistem terbaik memungkinkan perpindahan antarjalur.",
+       "bukti": "apprentices can progress to higher-level qualifications"
+      },
+      {
+       "n": 36,
+       "teks": "Apprenticeships are more popular among women than men.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak dibahas."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Apprenticeships",
+     "konten": "In medieval Europe, apprentices learned crafts under a {37}. Germany has one of the lowest rates of youth {38} in Europe. Skilled workers such as electricians are needed for the move to {39} energy. Some programmes are just ordinary jobs with a training {40}.",
+     "soal": [
+      {
+       "n": 37,
+       "jawab": [
+        "master"
+       ],
+       "alasan": "Belajar di bawah seorang master.",
+       "bukti": "by working for several years under a master"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "unemployment"
+       ],
+       "alasan": "Pengangguran muda terendah.",
+       "bukti": "one of the lowest rates of youth unemployment in Europe"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "renewable"
+       ],
+       "alasan": "Transisi ke energi terbarukan.",
+       "bukti": "essential for the transition to renewable energy."
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "label"
+       ],
+       "alasan": "Pekerjaan biasa dengan label pelatihan.",
+       "bukti": "with a training label attached."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The line graph below shows the percentage of young people (aged 18–24) in one country who were in university, apprenticeships and full-time work between 2000 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The line graph shows the proportion of 18- to 24-year-olds in one country who were studying at university, training as apprentices or working full-time between 2000 and 2025.\n\nOverall, the share of young people at university rose substantially, overtaking full-time work to become the most common activity, while the proportion in full-time work fell. Apprenticeships declined at first but recovered strongly in the final decade.\n\nIn 2000, the largest group of young people, 42%, were in full-time work, compared with 30% at university and 12% in apprenticeships. Over the following ten years, university participation grew steadily to 41%, overtaking full-time work, which dropped to 35%. Meanwhile, the proportion of apprentices fell to just 7%.\n\nAfter 2010, university participation continued to rise, but more slowly, reaching 46% in 2020 before levelling off. Full-time work continued to decline, falling to 30% by 2025. In contrast, apprenticeships increased steadily, more than doubling from 7% in 2010 to 16% in 2025, exceeding their original level.",
+   "data": {
+    "grafik": {
+     "jenis": "garis",
+     "judul": "Young people aged 18–24 by main activity (%)",
+     "x": [
+      "2000",
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025"
+     ],
+     "satuan": "% of 18–24-year-olds",
+     "seri": [
+      {
+       "nama": "University",
+       "y": [
+        30,
+        36,
+        41,
+        44,
+        46,
+        46
+       ]
+      },
+      {
+       "nama": "Apprenticeships",
+       "y": [
+        12,
+        9,
+        7,
+        10,
+        13,
+        16
+       ]
+      },
+      {
+       "nama": "Full-time work",
+       "y": [
+        42,
+        38,
+        35,
+        33,
+        31,
+        30
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase (proportion of 18- to 24-year-olds, three activities).",
+     "Overview: universitas naik dan menyalip; kerja penuh turun; magang turun lalu pulih.",
+     "Bagi periode 2000–2010 dan 2010–2025.",
+     "Gunakan 'levelling off', 'more than doubling', 'exceeding their original level'.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "rose substantially",
+     "overtaking",
+     "the most common activity",
+     "recovered strongly",
+     "grew steadily",
+     "dropped to",
+     "levelling off",
+     "in contrast",
+     "more than doubling",
+     "exceeding their original level"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Vaccination programmes have saved millions of lives, yet some people refuse to have themselves or their children vaccinated.\n\nWhy do some people refuse vaccination? What can be done to increase vaccination rates?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Vaccines are among the most successful medical interventions in history, having eliminated smallpox and greatly reduced diseases such as polio and measles. Nevertheless, in many countries a significant minority of people are reluctant to be vaccinated or to vaccinate their children. This essay will examine the main reasons for this reluctance and suggest ways of increasing vaccination rates.\n\nOne major reason is misinformation. False claims about the dangers of vaccines, such as the discredited suggestion that a common childhood vaccine causes autism, spread rapidly on social media, often more quickly than accurate information. A second reason is, paradoxically, the success of vaccination itself. Because diseases such as measles have become rare, many parents have never seen their effects and may consider the small risks of vaccines more serious than the diseases they prevent. Finally, some people distrust governments, pharmaceutical companies or health authorities, sometimes because of past injustices or because they feel their concerns have been dismissed.\n\nSeveral measures could help. Most importantly, health workers should be given time and training to listen to parents' concerns and answer them respectfully. Research suggests that a trusted doctor or nurse is often the most influential source of information, and that dismissing people's worries tends to strengthen their resistance. Second, accurate information should be communicated clearly through channels people actually use, including social media, and community and religious leaders can play an important role. In parts of Indonesia, for example, the involvement of local religious leaders has helped to increase acceptance of childhood vaccination.\n\nPractical barriers also matter. Some people who are not opposed to vaccines simply find it difficult to take time off work or travel to a clinic. Offering vaccinations at schools, workplaces and pharmacies, and sending reminders, can make a significant difference. Some countries also require vaccination for school entry, although such policies should be accompanied by efforts to persuade rather than simply compel.\n\nIn conclusion, refusal of vaccination stems mainly from misinformation, complacency and distrust. Building trust through respectful communication, involving community leaders and making vaccination convenient are the most effective ways to protect public health.",
+   "data": {
+    "poin": [
+     "Esai dua bagian: sebab (why) dan solusi (what can be done).",
+     "Tiga sebab jelas: misinformasi, paradoks keberhasilan, ketidakpercayaan.",
+     "Solusi utama berbasis kepercayaan + contoh Indonesia (tokoh agama).",
+     "Paragraf hambatan praktis sebagai solusi tambahan.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "medical interventions",
+     "a significant minority",
+     "reluctant to",
+     "the discredited suggestion",
+     "paradoxically",
+     "past injustices",
+     "dismissed",
+     "trusted",
+     "practical barriers",
+     "complacency"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Exercise and insects",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about exercise. What kind of exercise do you do?",
+      "model": "Mostly swimming and walking. I try to swim twice a week, and I walk whenever I can, for example taking the stairs instead of the lift."
+     },
+     {
+      "q": "Have you ever been a member of a gym?",
+      "model": "Yes, for about a year, but I didn't go very often. I find exercising outdoors more enjoyable than running on a machine indoors."
+     },
+     {
+      "q": "Do you think people exercise enough these days?",
+      "model": "Generally not. Many jobs involve sitting all day, and people often drive even short distances. But I do see more people jogging in the mornings than a few years ago."
+     },
+     {
+      "q": "Now let's talk about insects. Are there many insects where you live?",
+      "model": "Yes, a huge number, because it's tropical. Some are beautiful, like the butterflies in the forest, but others, like mosquitoes, are a real nuisance."
+     },
+     {
+      "q": "Are you afraid of any insects?",
+      "model": "Not really afraid, but I'm careful with mosquitoes, because they can carry diseases like malaria and dengue fever."
+     },
+     {
+      "q": "Do you think insects are important?",
+      "model": "Very important, even if people don't like them. They pollinate crops, recycle dead material and are food for many birds and other animals."
+     }
+    ],
+    "kosakata": [
+     "whenever I can",
+     "instead of the lift",
+     "more enjoyable than",
+     "sitting all day",
+     "a real nuisance",
+     "carry diseases",
+     "pollinate crops",
+     "recycle dead material"
+    ],
+    "tips": [
+     "Contoh kebiasaan kecil (taking the stairs) membuat jawaban konkret.",
+     "Jawab 'Are you afraid?' dengan nuansa: 'Not really afraid, but...'."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A skill you learned from someone",
+   "teks": "I'd like to talk about how I learned to repair and maintain the solar power systems that run our remote seismic stations, a skill I learned from an experienced technician in my office.\n\nWhen I first started my job, I knew a lot about earthquakes in theory, but very little about the practical side of keeping instruments running. Many of our stations are in places with no mains electricity, so they depend on solar panels, batteries and charge controllers. If any part fails, the station goes silent.\n\nThe technician who taught me had worked on these systems for more than twenty years. He was very patient. On my first field trips, he let me watch, then gradually let me do more of the work myself while he checked. He taught me how to test batteries, how to find a loose connection and how to clean panels properly, which sounds simple but makes a big difference in a dusty or humid place.\n\nIt was quite challenging at first, because I'm not naturally good with my hands, and I made some mistakes, like connecting a cable the wrong way round. But he never made me feel stupid. He always explained why something had gone wrong.\n\nThis skill has been very useful. Now I can fix many problems myself during field visits, instead of waiting for a technician, which means stations are back online much faster. It also gave me great respect for the practical knowledge that technical staff have, which isn't always recognised.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a skill you learned from another person.",
+     "poin": [
+      "what the skill is",
+      "who taught you",
+      "how you learned it"
+     ],
+     "penutup": "and explain how this skill has been useful to you."
+    },
+    "kosakata": [
+     "the practical side",
+     "mains electricity",
+     "goes silent",
+     "very patient",
+     "gradually",
+     "a loose connection",
+     "makes a big difference",
+     "good with my hands",
+     "the wrong way round",
+     "back online"
+    ],
+    "tips": [
+     "Cerita bertahap (watch → do with checking) menunjukkan proses belajar.",
+     "Mengakui kesalahan sendiri membuat cerita autentik.",
+     "Akhiri dengan penghargaan kepada pengajar."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Skills and education",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Are practical skills valued as much as academic qualifications in your country?",
+      "model": "Not as much as they should be. Many parents want their children to go to university, and jobs like plumbing or electrical work are sometimes seen as less prestigious, even though skilled workers can earn good incomes and are in high demand."
+     },
+     {
+      "q": "What is the best way to learn a practical skill?",
+      "model": "By doing it, ideally with guidance from someone experienced. You can learn the theory from books or videos, but practical skills depend on experience, and an expert can correct mistakes before they become habits."
+     },
+     {
+      "q": "Should schools teach more practical skills, like cooking or basic repairs?",
+      "model": "I think so. Everyone needs these skills in daily life, and they can build confidence, especially for students who struggle with academic subjects. They'd also help young people live independently."
+     },
+     {
+      "q": "Will apprenticeships become more popular in the future?",
+      "model": "Possibly, especially as university becomes more expensive and employers struggle to find skilled workers. But for that to happen, apprenticeships need to be high quality and respected, and there should be ways to progress to higher qualifications later."
+     }
+    ],
+    "kosakata": [
+     "not as much as they should be",
+     "less prestigious",
+     "in high demand",
+     "with guidance from",
+     "before they become habits",
+     "build confidence",
+     "live independently",
+     "struggle to find",
+     "high quality and respected"
+    ],
+    "tips": [
+     "Jawaban 'Possibly, especially as...' menunjukkan prediksi beralasan.",
+     "Tambahkan syarat (for that to happen...) untuk jawaban yang matang."
+    ]
+   }
+  }
+ ]
+}

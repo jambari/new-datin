@@ -1,0 +1,1791 @@
+{
+ "nomor": 10,
+ "judul": "Tea, Tremors and Treasures",
+ "tema": "Volunteering at a charity shop · information for hospital visitors · a study of food labels · the history of maps · the story of tea · earthquake early warning · should museums return objects?",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Volunteering at a charity shop",
+   "konteks": "A man is talking to the manager of a charity shop about becoming a volunteer.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Shop manager",
+     "suara": "kristin"
+    },
+    "C": {
+     "nama": "Tariq",
+     "suara": "vctk:p326"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 10. Listening. Part 1. You will hear a man talking to the manager of a charity shop about becoming a volunteer. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Hi there. Can I help you?"
+    ],
+    [
+     "C",
+     "Yes, I saw the sign in the window saying you need volunteers. I'd like to find out a bit more."
+    ],
+    [
+     "A",
+     "Wonderful. Let me take a few details first. What's your name?"
+    ],
+    [
+     "C",
+     "Tariq Hollis."
+    ],
+    [
+     "A",
+     "Is that Hollis with two Ls?"
+    ],
+    [
+     "C",
+     "Yes. H. O. L. L. I. S."
+    ],
+    [
+     "A",
+     "Thanks. And have you done any volunteering before?"
+    ],
+    [
+     "C",
+     "Not in a shop. I helped at a summer camp for children a couple of years ago, though."
+    ],
+    [
+     "A",
+     "That's useful experience. Now, there are different jobs you could do. Some volunteers work on the till, serving customers, and others sort the donations in the back room. Which would you prefer?"
+    ],
+    [
+     "C",
+     "I'm a bit nervous about handling money, to be honest. I think sorting would suit me better."
+    ],
+    [
+     "A",
+     "That's fine. It's actually where we need most help at the moment. We get a lot of donations, especially clothes, and everything has to be checked, cleaned if necessary and priced."
+    ],
+    [
+     "C",
+     "How many hours would you want me to do?"
+    ],
+    [
+     "A",
+     "We ask for a minimum of four hours a week. Most people do one morning or one afternoon."
+    ],
+    [
+     "C",
+     "I'm free on Thursdays, so I could do Thursday mornings."
+    ],
+    [
+     "A",
+     "Perfect. We open at half past nine, but volunteers arrive at nine, to get things ready."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "C",
+     "Is there any training?"
+    ],
+    [
+     "A",
+     "Yes. Everyone does a short induction on their first day, and there's an online course on health and safety, which takes about an hour. You need to finish that before you start."
+    ],
+    [
+     "C",
+     "OK. And is there anything I need to bring?"
+    ],
+    [
+     "A",
+     "Not really. We provide an apron, but you should wear comfortable shoes, because you'll be on your feet a lot. Oh, and we'll need the name of a referee, someone who knows you, but not a relative."
+    ],
+    [
+     "C",
+     "I could give you my tutor at college."
+    ],
+    [
+     "A",
+     "That would be ideal. One more thing. Volunteers get a twenty per cent discount on anything they buy in the shop, and we pay travel expenses up to five pounds a day."
+    ],
+    [
+     "C",
+     "That's generous. When can I start?"
+    ],
+    [
+     "A",
+     "As soon as we've heard from your referee and you've done the online course. Probably the week after next."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Volunteer application",
+     "konten": "Name: Tariq {1}\nPrevious experience: helped at a summer {2}\nPreferred job: sorting {3}\nMinimum hours per week: {4}\nAvailable: {5} mornings\nVolunteers arrive at: {6} a.m.",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Hollis"
+       ],
+       "alasan": "Nama belakang dieja H-O-L-L-I-S.",
+       "bukti": "Yes. H. O. L. L. I. S."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "camp"
+       ],
+       "alasan": "Ia pernah membantu di perkemahan musim panas anak-anak.",
+       "bukti": "I helped at a summer camp for children a couple of years ago, though."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "donations"
+       ],
+       "alasan": "Ia gugup memegang uang, jadi memilih menyortir donasi.",
+       "bukti": "and others sort the donations in the back room."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "4",
+        "four"
+       ],
+       "alasan": "Minimal empat jam per minggu.",
+       "bukti": "We ask for a minimum of four hours a week."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "Thursday"
+       ],
+       "alasan": "Ia kosong hari Kamis.",
+       "bukti": "I'm free on Thursdays, so I could do Thursday mornings."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "9",
+        "9.00",
+        "9:00",
+        "nine"
+       ],
+       "alasan": "Toko buka 09.30 (pengecoh), tetapi relawan datang pukul 09.00.",
+       "bukti": "but volunteers arrive at nine, to get things ready."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- Must complete an online course on health and {7}\n- Wear comfortable {8}\n- Referee: his college {9}\n- Volunteer discount: {10}%",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "safety"
+       ],
+       "alasan": "Kursus daring tentang kesehatan dan keselamatan harus diselesaikan sebelum mulai.",
+       "bukti": "there's an online course on health and safety"
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "shoes"
+       ],
+       "alasan": "Celemek disediakan; relawan harus memakai sepatu yang nyaman.",
+       "bukti": "but you should wear comfortable shoes"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "tutor"
+       ],
+       "alasan": "Pemberi referensi tidak boleh kerabat; ia memilih tutornya di kampus.",
+       "bukti": "I could give you my tutor at college."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "20",
+        "twenty"
+       ],
+       "alasan": "Relawan mendapat diskon 20%; £5 adalah batas biaya perjalanan.",
+       "bukti": "Volunteers get a twenty per cent discount on anything they buy in the shop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Information for hospital visitors",
+   "konteks": "A hospital volunteer is giving information to people visiting patients at a hospital.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Hospital volunteer",
+     "suara": "norman"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a hospital volunteer giving information to people visiting patients at a hospital. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Good afternoon, everyone, and welcome to Riverside Hospital. I'm one of the volunteers here, and I'd like to give you some information that will make your visits easier."
+    ],
+    [
+     "R",
+     "First, visiting times. On most wards, visitors are welcome from two until eight in the evening. The exception is the children's ward, where parents can visit at any time, and can stay overnight if they wish."
+    ],
+    [
+     "R",
+     "To help patients rest, we ask that no more than two visitors are at a bed at the same time. Children under twelve are welcome, but they must be with an adult at all times."
+    ],
+    [
+     "R",
+     "Many of you will want to bring something for the patient. Please don't bring flowers. That may seem strange, but they can carry bacteria, and some patients are allergic to them. Cards and books are always welcome, and if you want to bring food, please check with the nurses first, because some patients are on special diets."
+    ],
+    [
+     "R",
+     "If you're feeling unwell yourself, especially if you've had a cough, a temperature or a stomach upset in the last two days, please don't visit. Ring the ward instead, and the staff will pass on a message."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now, the hospital's facilities. Many people find the building confusing, so let me explain where things are. We're in the main entrance hall now."
+    ],
+    [
+     "R",
+     "The café is on the ground floor, straight ahead of you, past the lifts. It's open from eight until six, and it serves hot meals at lunchtime."
+    ],
+    [
+     "R",
+     "If you need a cash machine, there's one on the left, just inside the main entrance, next to the newsagent's."
+    ],
+    [
+     "R",
+     "The prayer room is on the first floor. Take the lift, turn right, and it's the second door on your left. It's open to people of all faiths, or none, at any time."
+    ],
+    [
+     "R",
+     "The patient advice service, which helps with complaints or questions about care, is in the corridor behind the reception desk. It's only open on weekdays, not on Saturdays or Sundays."
+    ],
+    [
+     "R",
+     "And finally, if you need to park for a long time, for example if you're visiting a patient every day, you can buy a weekly parking permit, which is much cheaper than paying each day. You can buy one at the security office, which is next to the car park exit, not at the reception desk."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "On the children's ward, parents",
+       "opsi": [
+        [
+         "A",
+         "can visit only between 2 p.m. and 8 p.m."
+        ],
+        [
+         "B",
+         "can visit at any time."
+        ],
+        [
+         "C",
+         "must leave by 8 p.m."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jam 14.00–20.00 berlaku untuk kebanyakan bangsal; di bangsal anak orang tua boleh datang kapan saja.",
+       "bukti": "where parents can visit at any time"
+      },
+      {
+       "n": 12,
+       "teks": "What is the rule about the number of visitors?",
+       "opsi": [
+        [
+         "A",
+         "a maximum of two at a bed"
+        ],
+        [
+         "B",
+         "no children under twelve"
+        ],
+        [
+         "C",
+         "one visitor per day"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Maksimal dua pengunjung di satu tempat tidur; anak di bawah 12 boleh asal didampingi.",
+       "bukti": "we ask that no more than two visitors are at a bed at the same time."
+      },
+      {
+       "n": 13,
+       "teks": "Why should visitors not bring flowers?",
+       "opsi": [
+        [
+         "A",
+         "There is no space for them."
+        ],
+        [
+         "B",
+         "They can cause health problems."
+        ],
+        [
+         "C",
+         "The nurses do not have time to look after them."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bunga bisa membawa bakteri dan beberapa pasien alergi.",
+       "bukti": "but they can carry bacteria, and some patients are allergic to them."
+      },
+      {
+       "n": 14,
+       "teks": "Before bringing food for a patient, visitors should",
+       "opsi": [
+        [
+         "A",
+         "ask the nurses."
+        ],
+        [
+         "B",
+         "ask the patient."
+        ],
+        [
+         "C",
+         "buy it in the hospital café."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Periksa dulu dengan perawat karena ada pasien dengan diet khusus.",
+       "bukti": "please check with the nurses first"
+      },
+      {
+       "n": 15,
+       "teks": "Visitors who have been ill recently should",
+       "opsi": [
+        [
+         "A",
+         "wear a mask."
+        ],
+        [
+         "B",
+         "visit for a short time only."
+        ],
+        [
+         "C",
+         "telephone instead of visiting."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Jangan berkunjung; telepon bangsal dan staf akan menyampaikan pesan.",
+       "bukti": "Ring the ward instead, and the staff will pass on a message."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Hospital facilities",
+     "konten": "Facility | Location | Information\ncafé | ground floor, past the {16} | hot meals at lunchtime\ncash machine | next to the {17} | –\nprayer room | {18} floor | open to all\npatient advice service | behind the reception desk | open on {19} only\nweekly parking permits | {20} office | cheaper than paying daily",
+     "soal": [
+      {
+       "n": 16,
+       "jawab": [
+        "lifts"
+       ],
+       "alasan": "Kafe di lantai dasar, lurus melewati lift.",
+       "bukti": "straight ahead of you, past the lifts."
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "newsagent's",
+        "newsagent",
+        "newsagents"
+       ],
+       "alasan": "ATM di sebelah kiri pintu masuk, di samping kios koran.",
+       "bukti": "just inside the main entrance, next to the newsagent's."
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "first",
+        "1st"
+       ],
+       "alasan": "Ruang doa di lantai satu.",
+       "bukti": "The prayer room is on the first floor."
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "weekdays"
+       ],
+       "alasan": "Layanan saran pasien hanya buka hari kerja.",
+       "bukti": "It's only open on weekdays, not on Saturdays or Sundays."
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "security"
+       ],
+       "alasan": "Izin parkir mingguan dibeli di kantor keamanan, bukan di meja resepsionis.",
+       "bukti": "You can buy one at the security office"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A study of food labels",
+   "konteks": "Two nutrition students, Sophie and Daniel, are discussing a study they have done on food labels.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "S": {
+     "nama": "Sophie",
+     "suara": "vctk:p240"
+    },
+    "D": {
+     "nama": "Daniel",
+     "suara": "vctk:p243"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two nutrition students, Sophie and Daniel, discussing a study they have done on food labels. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "S",
+     "So, Daniel, we need to write up the results of the supermarket study. Shall we start with the method?"
+    ],
+    [
+     "D",
+     "Sure. We stood near the breakfast cereals in two supermarkets and watched how shoppers chose a product. Then we asked them a few questions."
+    ],
+    [
+     "S",
+     "Right. And the first thing I noticed was how little time people spent. On average, it was about twelve seconds per product. I'd expected it to be much longer."
+    ],
+    [
+     "D",
+     "Me too. And most people didn't look at the nutrition label at all. They seemed to go straight for brands they already knew."
+    ],
+    [
+     "S",
+     "That's true, but the people who did look at the label mostly looked at the front of the pack, at the coloured traffic-light symbols, rather than the detailed table on the back."
+    ],
+    [
+     "D",
+     "Which suggests the traffic-light system is working, at least to some extent."
+    ],
+    [
+     "S",
+     "I think so. Though when we asked people what the colours meant, quite a few were confused. Several thought red meant the product was unsafe, rather than high in something like sugar or salt."
+    ],
+    [
+     "D",
+     "Yes. And I was surprised that price seemed to matter more than health for most people. Even people who said they cared about healthy eating usually bought whatever was on special offer."
+    ],
+    [
+     "S",
+     "So should we recommend that supermarkets put healthier products on offer more often?"
+    ],
+    [
+     "D",
+     "Maybe. But that's not really something we tested, so we should be careful. We could mention it as an area for further research."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "S",
+     "Now, we need to say what we thought about the different parts of the study. What about the observation part?"
+    ],
+    [
+     "D",
+     "I thought that worked really well. It gave us real behaviour, rather than what people say they do."
+    ],
+    [
+     "S",
+     "Agreed. The interviews were more difficult, though. A lot of shoppers were in a hurry and didn't want to stop."
+    ],
+    [
+     "D",
+     "True. And the questionnaire we gave them afterwards, I think it was too long. Some people gave up halfway through."
+    ],
+    [
+     "S",
+     "Yes, we should have cut it to a single page. What about the choice of supermarkets?"
+    ],
+    [
+     "D",
+     "Both were in quite wealthy areas, so the shoppers weren't very representative. That's a definite weakness. Next time we should include a discount store."
+    ],
+    [
+     "S",
+     "And the timing? We did all the observations on weekday mornings."
+    ],
+    [
+     "D",
+     "I don't think that was a problem, actually. We compared it with a pilot session on a Saturday, and the results were very similar."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What surprised Sophie about shoppers?",
+       "opsi": [
+        [
+         "A",
+         "how long they spent reading labels"
+        ],
+        [
+         "B",
+         "how quickly they chose a product"
+        ],
+        [
+         "C",
+         "how many products they compared"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Rata-rata hanya sekitar 12 detik per produk; ia mengira jauh lebih lama.",
+       "bukti": "On average, it was about twelve seconds per product. I'd expected it to be much longer."
+      },
+      {
+       "n": 22,
+       "teks": "Shoppers who looked at nutrition information mostly looked at",
+       "opsi": [
+        [
+         "A",
+         "the table on the back of the pack."
+        ],
+        [
+         "B",
+         "the list of ingredients."
+        ],
+        [
+         "C",
+         "the coloured symbols on the front."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Mereka melihat simbol lampu lalu lintas di depan kemasan, bukan tabel di belakang.",
+       "bukti": "mostly looked at the front of the pack, at the coloured traffic-light symbols"
+      },
+      {
+       "n": 23,
+       "teks": "What misunderstanding about the colours did the students find?",
+       "opsi": [
+        [
+         "A",
+         "Some shoppers thought red meant unsafe."
+        ],
+        [
+         "B",
+         "Some shoppers thought green meant organic."
+        ],
+        [
+         "C",
+         "Some shoppers could not see the colours."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Beberapa mengira merah berarti produk tidak aman, bukan tinggi gula/garam.",
+       "bukti": "Several thought red meant the product was unsafe"
+      },
+      {
+       "n": 24,
+       "teks": "For most shoppers, the most important factor seemed to be",
+       "opsi": [
+        [
+         "A",
+         "health."
+        ],
+        [
+         "B",
+         "brand."
+        ],
+        [
+         "C",
+         "price."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Harga lebih penting daripada kesehatan; orang membeli yang sedang promo.",
+       "bukti": "I was surprised that price seemed to matter more than health for most people."
+      },
+      {
+       "n": 25,
+       "teks": "What do the students decide to do about putting healthy products on offer?",
+       "opsi": [
+        [
+         "A",
+         "recommend it strongly"
+        ],
+        [
+         "B",
+         "suggest it needs more research"
+        ],
+        [
+         "C",
+         "leave it out of the report"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Karena tidak diuji, mereka menyebutnya sebagai area penelitian lanjutan.",
+       "bukti": "We could mention it as an area for further research."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What do the students say about each part of their study?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 26–30.",
+     "judul": "Comments",
+     "opsi": [
+      [
+       "A",
+       "It was not a problem."
+      ],
+      [
+       "B",
+       "It was too long."
+      ],
+      [
+       "C",
+       "It gave accurate information about behaviour."
+      ],
+      [
+       "D",
+       "It cost too much."
+      ],
+      [
+       "E",
+       "People were unwilling to take part."
+      ],
+      [
+       "F",
+       "It did not represent all shoppers."
+      ],
+      [
+       "G",
+       "It was completed too late."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 26,
+       "teks": "the observations",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Observasi memberi perilaku nyata, bukan apa yang orang katakan.",
+       "bukti": "It gave us real behaviour, rather than what people say they do."
+      },
+      {
+       "n": 27,
+       "teks": "the interviews",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Banyak pembeli terburu-buru dan tidak mau berhenti.",
+       "bukti": "A lot of shoppers were in a hurry and didn't want to stop."
+      },
+      {
+       "n": 28,
+       "teks": "the questionnaire",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kuesioner terlalu panjang; sebagian menyerah di tengah.",
+       "bukti": "I think it was too long."
+      },
+      {
+       "n": 29,
+       "teks": "the choice of supermarkets",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "Keduanya di daerah kaya sehingga pembeli tidak representatif.",
+       "bukti": "so the shoppers weren't very representative."
+      },
+      {
+       "n": 30,
+       "teks": "the timing of the observations",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Hasil hari kerja pagi mirip dengan sesi uji coba hari Sabtu, jadi bukan masalah.",
+       "bukti": "I don't think that was a problem, actually."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The history of maps",
+   "konteks": "A lecture about the history of maps.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "alba"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about the history of maps. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. In today's lecture, I'm going to trace the history of maps, from the earliest examples to the digital maps that most of us now carry in our pockets."
+    ],
+    [
+     "P",
+     "Some of the oldest known maps come from ancient Mesopotamia. One famous example, from around two thousand five hundred years ago, is carved on a clay tablet and shows the world as a flat disc, with the city of Babylon at its centre, surrounded by a circular ocean. It wasn't meant to be accurate. It reflected a view of the world in which Babylon was the most important place."
+    ],
+    [
+     "P",
+     "The ancient Greeks took a much more scientific approach. By around two thousand two hundred years ago, the scholar Eratosthenes had calculated the circumference of the Earth by measuring the angle of the sun's shadow at two different places in Egypt. His result was remarkably close to the true figure. Later, Ptolemy wrote a guide to map-making that described how to use a grid of lines, similar to latitude and longitude, to locate places."
+    ],
+    [
+     "P",
+     "In medieval Europe, many maps had a religious purpose. The best-known example is the Hereford Map, made in England around the year thirteen hundred, which places Jerusalem at the centre and includes scenes from the Bible as well as mythical creatures. Meanwhile, scholars in the Islamic world were producing far more accurate maps. In eleven fifty-four, the geographer al-Idrisi completed a world map for the King of Sicily, based on accounts collected from travellers and merchants."
+    ],
+    [
+     "P",
+     "The age of European exploration brought a new problem: how to represent the curved surface of the Earth on a flat sheet of paper. In fifteen sixty-nine, Gerardus Mercator published his famous projection. Its great advantage was for navigation. A straight line on the map corresponded to a constant compass direction, so sailors could plot a course easily. Its disadvantage is that it distorts size, making areas near the poles look much larger than they really are. Greenland, for example, appears roughly the same size as Africa, although Africa is actually about fourteen times larger."
+    ],
+    [
+     "P",
+     "In the eighteenth and nineteenth centuries, governments began systematic surveys of their territories. In Britain, the Ordnance Survey was originally set up for military purposes, to map areas where troops might need to move. Surveyors used a method called triangulation, measuring angles between high points to calculate distances with great precision."
+    ],
+    [
+     "P",
+     "The twentieth century brought aerial photography and then satellites, which made it possible to map the whole planet in detail. Today, digital maps combine satellite images with information from millions of users, and they're constantly updated. However, they also raise new questions, particularly about privacy, since our phones record our location wherever we go."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The history of maps",
+     "konten": "# Ancient maps\n- Babylonian map: carved on a clay {31}; Babylon at the centre\n- Eratosthenes measured the angle of the sun's {32} to calculate the Earth's size\n- Ptolemy used a {33} of lines to locate places\n# Medieval maps\n- Hereford Map: had a {34} purpose; shows mythical creatures\n- al-Idrisi's map was based on accounts from travellers and {35}\n# Mercator (1569)\n- Useful for {36}\n- A straight line = a constant compass direction\n- Distorts {37}: Africa is about {38} times larger than Greenland\n# Later developments\n- Ordnance Survey: first set up for {39} purposes\n- Digital maps raise concerns about {40}",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "tablet"
+       ],
+       "alasan": "Peta Babilonia diukir pada lempeng tanah liat.",
+       "bukti": "is carved on a clay tablet"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "shadow"
+       ],
+       "alasan": "Eratosthenes mengukur sudut bayangan matahari di dua tempat.",
+       "bukti": "by measuring the angle of the sun's shadow at two different places in Egypt."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "grid"
+       ],
+       "alasan": "Ptolemy memakai kisi garis serupa lintang dan bujur.",
+       "bukti": "how to use a grid of lines, similar to latitude and longitude, to locate places."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "religious"
+       ],
+       "alasan": "Banyak peta abad pertengahan Eropa bertujuan religius.",
+       "bukti": "In medieval Europe, many maps had a religious purpose."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "merchants"
+       ],
+       "alasan": "Peta al-Idrisi berdasarkan kisah para pelancong dan pedagang.",
+       "bukti": "based on accounts collected from travellers and merchants."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "navigation"
+       ],
+       "alasan": "Keunggulan proyeksi Mercator untuk navigasi.",
+       "bukti": "Its great advantage was for navigation."
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "size"
+       ],
+       "alasan": "Kelemahannya: mendistorsi ukuran.",
+       "bukti": "Its disadvantage is that it distorts size"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "14",
+        "fourteen"
+       ],
+       "alasan": "Afrika sebenarnya sekitar 14 kali lebih besar dari Greenland.",
+       "bukti": "although Africa is actually about fourteen times larger."
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "military"
+       ],
+       "alasan": "Ordnance Survey awalnya dibentuk untuk tujuan militer.",
+       "bukti": "the Ordnance Survey was originally set up for military purposes"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "privacy"
+       ],
+       "alasan": "Peta digital memunculkan pertanyaan tentang privasi.",
+       "bukti": "particularly about privacy"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The story of tea",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>After water, tea is the most widely consumed drink in the world. Yet all true tea, whether green, black or white, comes from a single species of plant, Camellia sinensis, an evergreen shrub native to the region where China, Myanmar and India meet. The differences between types of tea result not from different plants but from the way the leaves are processed after picking. For green tea, the leaves are heated soon after picking to stop them from oxidising, while for black tea, they are rolled and left to oxidise fully, which darkens them and gives them a stronger flavour.</p><p>Chinese legend credits the discovery of tea to the emperor Shennong, who is said to have been boiling water in around 2737 BCE when some leaves blew into his pot. Historians treat this story with caution, but tea was certainly being drunk in China by the time of the Han dynasty, more than two thousand years ago, at first mainly as a medicine. Under the Tang dynasty, from the seventh to the tenth centuries, tea-drinking spread throughout Chinese society, and the writer Lu Yu produced The Classic of Tea, a detailed guide to growing, preparing and drinking it. In this period, tea was usually pressed into hard cakes, which were broken up and ground into powder before use.</p><p>Tea reached Japan in the ninth century, brought by Buddhist monks who had studied in China. The monks valued it because it helped them to stay awake during long periods of meditation. Over the following centuries, the Japanese developed the tea ceremony, a highly formal ritual of preparing and serving powdered green tea, which remains an important part of Japanese culture today.</p><p>Europeans first encountered tea in the sixteenth century, and Dutch traders began importing it in the early 1600s. In Britain, it became fashionable after 1662, when the Portuguese princess Catherine of Braganza, who was already a keen tea drinker, married King Charles II. At first, tea was extremely expensive and heavily taxed, and much of the tea drunk in Britain in the eighteenth century was smuggled into the country illegally. When the government cut the tax dramatically in 1784, smuggling largely ceased, and tea became affordable for ordinary people.</p><p>Britain's demand for tea had major consequences. To pay for Chinese tea, British merchants increasingly sold opium in China, which contributed to two wars between the countries in the nineteenth century. At the same time, the British East India Company looked for ways to grow tea outside China. In 1848, the Scottish botanist Robert Fortune travelled in disguise into areas of China closed to foreigners and smuggled out thousands of tea plants and seeds, together with expert tea workers. Large plantations were then established in India, particularly in Assam and Darjeeling, and later in Sri Lanka, then called Ceylon.</p><p>Today, China and India remain the world's largest tea producers, followed by Kenya, which became a major exporter during the twentieth century. Meanwhile, new forms of tea, from bubble tea to iced tea in bottles, continue to attract young drinkers around the world.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Green tea and black tea come from different plants.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Semua teh sejati berasal dari satu spesies; perbedaan dari cara pengolahan.",
+       "bukti": "The differences between types of tea result not from different plants but from the way the leaves are processed after picking."
+      },
+      {
+       "n": 2,
+       "teks": "Historians accept the story of Shennong as accurate.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Sejarawan memperlakukan kisah itu dengan hati-hati.",
+       "bukti": "Historians treat this story with caution"
+      },
+      {
+       "n": 3,
+       "teks": "Tea was first used in China as a medicine.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Pada masa Han, teh awalnya diminum terutama sebagai obat.",
+       "bukti": "at first mainly as a medicine."
+      },
+      {
+       "n": 4,
+       "teks": "Lu Yu was a Buddhist monk.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Lu Yu disebut sebagai penulis The Classic of Tea; tidak ada keterangan apakah ia biksu.",
+       "bukti": "the writer Lu Yu produced The Classic of Tea"
+      },
+      {
+       "n": 5,
+       "teks": "Japanese monks drank tea to help them stay awake.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Teh membantu para biksu tetap terjaga saat meditasi panjang.",
+       "bukti": "because it helped them to stay awake during long periods of meditation."
+      },
+      {
+       "n": 6,
+       "teks": "Tea smuggling in Britain increased after 1784.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Setelah pajak dipotong 1784, penyelundupan sebagian besar berhenti.",
+       "bukti": "smuggling largely ceased"
+      },
+      {
+       "n": 7,
+       "teks": "Robert Fortune was given permission to visit tea-growing areas of China.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Ia menyamar masuk ke wilayah yang tertutup bagi orang asing.",
+       "bukti": "travelled in disguise into areas of China closed to foreigners"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 8,
+       "teks": "For black tea, leaves are rolled and allowed to {8}.",
+       "jawab": [
+        "oxidise",
+        "oxidize"
+       ],
+       "alasan": "Untuk teh hitam, daun digulung dan dibiarkan teroksidasi penuh.",
+       "bukti": "they are rolled and left to oxidise fully"
+      },
+      {
+       "n": 9,
+       "teks": "During the Tang dynasty, tea was often pressed into {9}.",
+       "jawab": [
+        "cakes"
+       ],
+       "alasan": "Teh biasanya dipres menjadi lempengan keras.",
+       "bukti": "tea was usually pressed into hard cakes"
+      },
+      {
+       "n": 10,
+       "teks": "The Japanese tea ceremony uses green tea in the form of a {10}.",
+       "jawab": [
+        "powder"
+       ],
+       "alasan": "Upacara minum teh Jepang memakai teh hijau bubuk (powdered green tea).",
+       "bukti": "a highly formal ritual of preparing and serving powdered green tea"
+      },
+      {
+       "n": 11,
+       "teks": "Tea became fashionable in Britain after a royal {11} in 1662.",
+       "jawab": [
+        "marriage",
+        "wedding"
+       ],
+       "alasan": "Catherine of Braganza menikah dengan Raja Charles II pada 1662.",
+       "bukti": "married King Charles II."
+      },
+      {
+       "n": 12,
+       "teks": "British merchants sold {12} in China to pay for tea.",
+       "jawab": [
+        "opium"
+       ],
+       "alasan": "Pedagang Inggris menjual opium di Tiongkok.",
+       "bukti": "British merchants increasingly sold opium in China"
+      },
+      {
+       "n": 13,
+       "teks": "In the twentieth century, {13} became a major exporter of tea.",
+       "jawab": [
+        "Kenya"
+       ],
+       "alasan": "Kenya menjadi pengekspor besar pada abad ke-20.",
+       "bukti": "followed by Kenya, which became a major exporter during the twentieth century."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Seconds that save lives",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Earthquakes cannot be predicted. Despite decades of research, scientists are still unable to say when and where a large earthquake will strike. What they can do, however, is detect an earthquake that has already begun and send out a warning before the strongest shaking arrives. This is the principle behind earthquake early warning systems, which now operate in several countries, including Japan, Mexico, Taiwan and parts of the United States.</p><p><b>B</b> These systems rely on a basic fact of physics. An earthquake releases several kinds of seismic waves. The first to arrive are P-waves, which travel fast but usually cause little damage. They are followed by the slower S-waves and surface waves, which produce the strong shaking that destroys buildings. Seismometers close to the epicentre detect the P-waves and send data to a central computer, which rapidly estimates the location and magnitude of the earthquake. Because electronic signals travel far faster than seismic waves, a warning can reach people farther away before the damaging waves arrive.</p><p><b>C</b> The amount of warning depends on distance. People very close to the epicentre may receive no warning at all, since the strong shaking reaches them almost immediately; this area is sometimes called the blind zone. Farther away, warnings of several seconds to a minute or more are possible. Mexico City is a well-known example. Many of the earthquakes that threaten the city occur along the Pacific coast, more than three hundred kilometres away, so residents can receive over a minute of warning. Mexico's public system, launched in 1991, was one of the first in the world, and its sirens are now a familiar sound in the capital.</p><p><b>D</b> A few seconds may not seem much, but they can be enough to take important actions. People can drop to the ground and take cover under a table. Surgeons can stop delicate operations, and lifts can stop at the nearest floor and open their doors. Some of the most valuable actions are automatic. In Japan, high-speed trains are slowed when a warning is received, and factories can shut down machinery and close gas valves. During the great Tohoku earthquake of 2011, all trains on the affected high-speed lines were brought to a stop without a single derailment causing injury.</p><p><b>E</b> Early warning systems also face difficulties. In very large earthquakes, the rupture can continue for a minute or more, and early estimates of magnitude, based on the first few seconds of data, may be too low. In 2011, Japan's system initially underestimated the size of the Tohoku earthquake, and warnings were not issued for some areas, including Tokyo, which experienced strong shaking. False alarms are another problem: if people receive too many warnings for earthquakes they do not feel, they may begin to ignore them.</p><p><b>F</b> Engineers are now exploring cheaper ways to extend warnings to more people. Modern smartphones contain sensors that can detect shaking, and in some countries, networks of millions of phones are being used as a kind of distributed seismic network. Such systems may prove especially valuable in developing countries that cannot afford dense networks of traditional seismometers. However, experts stress that warnings are only useful if people know what to do when they receive them, so public education remains essential.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [
+      [
+       "i",
+       "Why distance matters"
+      ],
+      [
+       "ii",
+       "Using everyday technology to spread warnings"
+      ],
+      [
+       "iii",
+       "Detection, not prediction"
+      ],
+      [
+       "iv",
+       "How quickly buildings collapse"
+      ],
+      [
+       "v",
+       "Limitations of current systems"
+      ],
+      [
+       "vi",
+       "How the system uses different wave speeds"
+      ],
+      [
+       "vii",
+       "What can be done in a few seconds"
+      ],
+      [
+       "viii",
+       "The cost of building seismometers"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "Paragraph A",
+       "jawab": [
+        "iii"
+       ],
+       "alasan": "A: gempa tidak bisa diprediksi, tetapi bisa dideteksi setelah dimulai.",
+       "bukti": "What they can do, however, is detect an earthquake that has already begun"
+      },
+      {
+       "n": 15,
+       "teks": "Paragraph B",
+       "jawab": [
+        "vi"
+       ],
+       "alasan": "B: gelombang P cepat, S lambat; sinyal elektronik lebih cepat dari gelombang seismik.",
+       "bukti": "Because electronic signals travel far faster than seismic waves"
+      },
+      {
+       "n": 16,
+       "teks": "Paragraph C",
+       "jawab": [
+        "i"
+       ],
+       "alasan": "C: lama peringatan bergantung pada jarak (blind zone, Mexico City).",
+       "bukti": "The amount of warning depends on distance."
+      },
+      {
+       "n": 17,
+       "teks": "Paragraph D",
+       "jawab": [
+        "vii"
+       ],
+       "alasan": "D: tindakan dalam beberapa detik (berlindung, hentikan operasi, kereta melambat).",
+       "bukti": "A few seconds may not seem much, but they can be enough to take important actions."
+      },
+      {
+       "n": 18,
+       "teks": "Paragraph E",
+       "jawab": [
+        "v"
+       ],
+       "alasan": "E: estimasi magnitudo terlalu rendah dan alarm palsu.",
+       "bukti": "Early warning systems also face difficulties."
+      },
+      {
+       "n": 19,
+       "teks": "Paragraph F",
+       "jawab": [
+        "ii"
+       ],
+       "alasan": "F: sensor ponsel pintar sebagai jaringan seismik terdistribusi.",
+       "bukti": "Modern smartphones contain sensors that can detect shaking"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "How early warning works",
+     "konten": "The first seismic waves to arrive are {20}, which rarely cause much damage. Seismometers near the {21} detect them, and a computer estimates the earthquake's location and {22}. People very close to the earthquake may get no warning, as they are in the so-called {23} zone. In Japan, high-speed trains are automatically {24} when a warning is received, and factories can close {25} valves. Experts say that public {26} is essential so that people know how to respond.",
+     "soal": [
+      {
+       "n": 20,
+       "jawab": [
+        "P-waves"
+       ],
+       "alasan": "Gelombang P datang pertama dan biasanya tidak merusak.",
+       "bukti": "The first to arrive are P-waves, which travel fast but usually cause little damage."
+      },
+      {
+       "n": 21,
+       "jawab": [
+        "epicentre",
+        "epicenter"
+       ],
+       "alasan": "Seismometer dekat episenter mendeteksi gelombang P.",
+       "bukti": "Seismometers close to the epicentre detect the P-waves"
+      },
+      {
+       "n": 22,
+       "jawab": [
+        "magnitude"
+       ],
+       "alasan": "Komputer memperkirakan lokasi dan magnitudo.",
+       "bukti": "which rapidly estimates the location and magnitude of the earthquake."
+      },
+      {
+       "n": 23,
+       "jawab": [
+        "blind"
+       ],
+       "alasan": "Area tanpa peringatan disebut blind zone.",
+       "bukti": "this area is sometimes called the blind zone."
+      },
+      {
+       "n": 24,
+       "jawab": [
+        "slowed"
+       ],
+       "alasan": "Kereta cepat diperlambat saat peringatan diterima.",
+       "bukti": "high-speed trains are slowed when a warning is received"
+      },
+      {
+       "n": 25,
+       "jawab": [
+        "gas"
+       ],
+       "alasan": "Pabrik bisa menutup katup gas.",
+       "bukti": "factories can shut down machinery and close gas valves."
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "education"
+       ],
+       "alasan": "Pendidikan publik tetap penting.",
+       "bukti": "so public education remains essential."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Whose heritage?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In the great museums of Europe and North America, visitors can admire treasures from every corner of the world: sculptures from ancient Greece, bronzes from West Africa, carvings from the Pacific. Many of these objects were acquired legitimately, through purchase, exchange or gift. Others, however, were taken during periods of colonial rule or military conquest, in circumstances that would today be regarded as theft. In recent years, demands for such objects to be returned to their countries of origin have grown louder, and the question of restitution has become one of the most contested issues in the museum world.</p><p>The Benin Bronzes are perhaps the best-known example. These thousands of sculptures and plaques, many of them made of brass rather than bronze, were created over several centuries in the Kingdom of Benin, in what is now Nigeria. In 1897, British forces attacked Benin City and removed the objects, many of which were later sold to museums and private collectors across Europe. For decades, Nigeria has asked for their return. In 2022, Germany agreed to transfer ownership of more than a thousand Benin objects in its museums to Nigeria, and several museums in other countries have returned individual pieces.</p><p>Opponents of restitution make several arguments. One is that great 'universal' museums, which display objects from many cultures side by side, allow millions of visitors to understand and compare the achievements of different civilisations. Breaking up such collections, they argue, would diminish this shared heritage. A second argument is practical: some countries of origin, it is claimed, lack the facilities to conserve fragile objects safely. A third is that if every disputed object were returned, museums would be emptied, since the history of almost any large collection includes some questionable acquisitions.</p><p>I find none of these arguments convincing. The idea of the universal museum is attractive, but it is worth asking whom such museums serve. For most people in Nigeria, travelling to London or Berlin to see their own cultural heritage is simply not possible. The argument about conservation is increasingly out of date: many countries have built modern museums, and Nigeria is constructing new facilities in Benin City specifically to house returned objects. In any case, the risk that an object might be damaged elsewhere does not give a museum the right to keep property that was stolen. As for the fear of empty museums, it is greatly exaggerated. Restitution claims concern specific objects with documented histories of violent or illegal removal, not entire collections.</p><p>This is not to say that restitution is simple. Ownership must be established carefully, and in some cases it is unclear who has the strongest claim, particularly where the original kingdom or community no longer exists in the same form, or where national governments and local communities disagree. Return need not always mean the end of a relationship, either. Some of the most promising arrangements involve long-term loans and partnerships, in which objects return to their countries of origin while museums continue to collaborate on research and exhibitions.</p><p>Museums often describe themselves as places where we learn about the past. Acknowledging how their own collections were formed, and making amends where injustice occurred, would be one of the most valuable lessons they could teach.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What does the writer say about the objects in European and North American museums?",
+       "opsi": [
+        [
+         "A",
+         "All of them were stolen."
+        ],
+        [
+         "B",
+         "Most were bought from private collectors."
+        ],
+        [
+         "C",
+         "Some were acquired in ways now considered theft."
+        ],
+        [
+         "D",
+         "Few come from outside Europe."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Banyak diperoleh sah, tetapi sebagian diambil saat penjajahan dengan cara yang kini dianggap pencurian.",
+       "bukti": "in circumstances that would today be regarded as theft."
+      },
+      {
+       "n": 28,
+       "teks": "What does the writer say about the Benin Bronzes?",
+       "opsi": [
+        [
+         "A",
+         "They were all made of bronze."
+        ],
+        [
+         "B",
+         "Many are made of a different metal."
+        ],
+        [
+         "C",
+         "They were made in a single year."
+        ],
+        [
+         "D",
+         "They have all been returned to Nigeria."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Banyak di antaranya terbuat dari kuningan (brass), bukan perunggu.",
+       "bukti": "many of them made of brass rather than bronze"
+      },
+      {
+       "n": 29,
+       "teks": "In 2022, Germany",
+       "opsi": [
+        [
+         "A",
+         "bought new Benin objects for its museums."
+        ],
+        [
+         "B",
+         "agreed to give ownership of many objects to Nigeria."
+        ],
+        [
+         "C",
+         "refused to return any objects."
+        ],
+        [
+         "D",
+         "lent a few objects to Nigerian museums."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jerman setuju mengalihkan kepemilikan lebih dari seribu objek Benin ke Nigeria.",
+       "bukti": "Germany agreed to transfer ownership of more than a thousand Benin objects in its museums to Nigeria"
+      },
+      {
+       "n": 30,
+       "teks": "According to the writer, restitution claims usually concern",
+       "opsi": [
+        [
+         "A",
+         "whole museum collections."
+        ],
+        [
+         "B",
+         "objects that are very valuable."
+        ],
+        [
+         "C",
+         "particular objects with known histories of illegal removal."
+        ],
+        [
+         "D",
+         "objects that are not on display."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Klaim menyangkut objek spesifik dengan riwayat pemindahan paksa yang terdokumentasi.",
+       "bukti": "Restitution claims concern specific objects with documented histories of violent or illegal removal, not entire collections."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–F, below.",
+     "judul": "Endings",
+     "opsi": [
+      [
+       "A",
+       "lack the facilities to look after fragile objects."
+      ],
+      [
+       "B",
+       "would be emptied if every disputed object were returned."
+      ],
+      [
+       "C",
+       "help visitors to compare different civilisations."
+      ],
+      [
+       "D",
+       "cannot afford to visit museums in Europe."
+      ],
+      [
+       "E",
+       "are building new facilities for returned objects."
+      ],
+      [
+       "F",
+       "have refused all requests for restitution."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 31,
+       "teks": "Supporters of 'universal' museums claim that they",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Museum universal memungkinkan pengunjung memahami dan membandingkan pencapaian peradaban.",
+       "bukti": "allow millions of visitors to understand and compare the achievements of different civilisations."
+      },
+      {
+       "n": 32,
+       "teks": "Some opponents of restitution say that some countries of origin",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Argumen praktis: beberapa negara asal kekurangan fasilitas konservasi.",
+       "bukti": "some countries of origin, it is claimed, lack the facilities to conserve fragile objects safely."
+      },
+      {
+       "n": 33,
+       "teks": "Some people fear that museums",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kekhawatiran museum akan kosong jika semua objek sengketa dikembalikan.",
+       "bukti": "if every disputed object were returned, museums would be emptied"
+      },
+      {
+       "n": 34,
+       "teks": "The writer points out that many people in Nigeria",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Bagi kebanyakan orang Nigeria, bepergian ke London atau Berlin tidak mungkin.",
+       "bukti": "For most people in Nigeria, travelling to London or Berlin to see their own cultural heritage is simply not possible."
+      },
+      {
+       "n": 35,
+       "teks": "The writer says that the authorities in Nigeria",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Nigeria sedang membangun fasilitas baru di Benin City untuk objek yang dikembalikan.",
+       "bukti": "Nigeria is constructing new facilities in Benin City specifically to house returned objects."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 36,
+       "teks": "The arguments against restitution are persuasive.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis menyatakan tidak satu pun argumen itu meyakinkan.",
+       "bukti": "I find none of these arguments convincing."
+      },
+      {
+       "n": 37,
+       "teks": "The possibility of damage does not justify keeping stolen objects.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Risiko kerusakan tidak memberi museum hak menyimpan barang curian.",
+       "bukti": "does not give a museum the right to keep property that was stolen."
+      },
+      {
+       "n": 38,
+       "teks": "Deciding who should receive a returned object is always straightforward.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Kadang tidak jelas siapa yang paling berhak.",
+       "bukti": "in some cases it is unclear who has the strongest claim"
+      },
+      {
+       "n": 39,
+       "teks": "Long-term loans can be a good arrangement.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Pinjaman jangka panjang dan kemitraan termasuk pengaturan paling menjanjikan.",
+       "bukti": "Some of the most promising arrangements involve long-term loans and partnerships"
+      },
+      {
+       "n": 40,
+       "teks": "Visitor numbers at European museums have fallen in recent years.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks tidak membahas jumlah pengunjung museum Eropa."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The pie charts below show how university students in one country spent their monthly budget in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The two pie charts compare the way in which university students in one country divided their monthly budget between six categories of spending in 2005 and 2025.\n\nOverall, accommodation was the largest expense in both years and took an even greater share of students' budgets in 2025. The proportions spent on food, entertainment and books fell, while spending on transport and on phones and the internet increased.\n\nIn 2005, accommodation accounted for 35% of students' monthly spending, followed by food at 25%. Entertainment made up 15%, books and study materials 10%, and transport 10%, while phones and the internet represented just 5%.\n\nBy 2025, the share devoted to accommodation had risen to almost half of the total, at 45%. In contrast, food fell to 20%, and the share spent on entertainment halved to 7%. The most striking decline was in books and study materials, which dropped to only 3%, probably reflecting the shift to online resources. Meanwhile, transport rose slightly to 12%, and spending on phones and the internet more than doubled, to 13%, overtaking entertainment.",
+   "data": {
+    "grafik": {
+     "jenis": "pai",
+     "judul": "Students' monthly spending",
+     "pai": [
+      {
+       "judul": "2005",
+       "label": [
+        "Accommodation",
+        "Food",
+        "Entertainment",
+        "Books & materials",
+        "Transport",
+        "Phone & internet"
+       ],
+       "nilai": [
+        35,
+        25,
+        15,
+        10,
+        10,
+        5
+       ]
+      },
+      {
+       "judul": "2025",
+       "label": [
+        "Accommodation",
+        "Food",
+        "Entertainment",
+        "Books & materials",
+        "Transport",
+        "Phone & internet"
+       ],
+       "nilai": [
+        45,
+        20,
+        7,
+        3,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan memparafrasekan (monthly budget, six categories, 2005 & 2025).",
+     "Overview: akomodasi terbesar dan makin besar; kategori yang turun vs naik dikelompokkan.",
+     "Gunakan bahasa proporsi (share, proportion, accounted for), bukan jumlah uang.",
+     "Perubahan menonjol disebut (books turun ke 3%, phone & internet lebih dari dua kali lipat).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "divided their monthly budget between",
+     "took an even greater share",
+     "accounted for",
+     "made up",
+     "the share devoted to",
+     "almost half of the total",
+     "halved",
+     "the most striking decline",
+     "more than doubled",
+     "overtaking"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "More and more people are choosing to do their shopping online rather than in shops.\n\nDo the advantages of this development outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Online shopping has grown rapidly over the past two decades, and for many people it has replaced trips to the shops for everything from clothes to groceries. While this trend has some significant drawbacks, I believe that, overall, its advantages are greater.\n\nThe benefits for consumers are considerable. Online shopping saves time, since people can order goods at any hour without travelling, queuing or searching for parking. It also offers far greater choice. Someone living in a small town, where local shops stock a limited range of products, can buy items from all over the country or even the world. Price comparison is also much easier online, which encourages competition and often leads to lower prices. For people who find it difficult to leave home, such as the elderly or those with disabilities, online shopping can be a lifeline.\n\nNevertheless, there are real disadvantages. The most visible is the effect on town centres. As customers move online, many local shops have closed, leaving empty buildings and reducing the number of jobs on high streets. In addition, the delivery of millions of individual parcels creates traffic and packaging waste, and the high rate of returns, particularly for clothes, adds to this environmental cost. Some people also miss the social contact and the pleasure of browsing that shopping in person provides.\n\nIn my view, however, many of these problems can be reduced. Local shops that combine an online presence with good personal service, as many small businesses in my city have done, can compete successfully. Governments and companies can also reduce the environmental impact by using electric delivery vehicles, encouraging collection points and limiting excessive packaging. By contrast, the advantages of convenience, choice and accessibility are fundamental and benefit almost everyone.\n\nIn conclusion, although online shopping has damaged some town centres and has environmental costs, I believe its benefits outweigh these drawbacks, especially if businesses and governments act to address them.",
+   "data": {
+    "poin": [
+     "Tugas 'outweigh': posisi tegas sejak pendahuluan (advantages are greater).",
+     "Paragraf keuntungan dan kerugian masing-masing dengan 3–4 poin konkret.",
+     "Paragraf penilaian: mengapa kerugian bisa dikurangi tetapi keuntungan bersifat mendasar — inilah yang menjawab 'outweigh'.",
+     "Kesimpulan konsisten.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "significant drawbacks",
+     "at any hour",
+     "stock a limited range of",
+     "a lifeline",
+     "high streets",
+     "adds to this environmental cost",
+     "the pleasure of browsing",
+     "an online presence",
+     "fundamental",
+     "outweigh"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Neighbours and photographs",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about your neighbours. Do you know your neighbours well?",
+      "model": "Quite well, yes. I've lived in the same street for about six years, so I know most of the families nearby, at least well enough to stop and chat."
+     },
+     {
+      "q": "How often do you see them?",
+      "model": "Almost every day, because we pass each other in the mornings. We also get together for neighbourhood events, like cleaning the drains before the rainy season."
+     },
+     {
+      "q": "Have your neighbours ever helped you?",
+      "model": "Yes, many times. When I was away for work last year, my neighbour fed my cat and watered my plants for two weeks, which was really kind of her."
+     },
+     {
+      "q": "Now let's talk about photographs. Do you like taking photos?",
+      "model": "I do, mostly of landscapes and food. I'm not a serious photographer; I just use my phone, but I enjoy capturing places I visit."
+     },
+     {
+      "q": "Do you prefer to keep photos on your phone or print them?",
+      "model": "Most of mine stay on my phone, honestly. But I print a few special ones each year, because a printed photo on the wall feels more personal than one in a folder I never open."
+     },
+     {
+      "q": "Do you like having your photo taken?",
+      "model": "Not really. I always feel a bit awkward in front of a camera, so I usually volunteer to be the one taking the picture instead."
+     }
+    ],
+    "kosakata": [
+     "well enough to stop and chat",
+     "get together",
+     "which was really kind of her",
+     "capturing places",
+     "honestly",
+     "feels more personal",
+     "a bit awkward",
+     "volunteer to be the one"
+    ],
+    "tips": [
+     "Tambahkan detail singkat (berapa lama tinggal, contoh kegiatan) agar jawaban tidak terlalu pendek.",
+     "Kontras 'Most of mine..., But I print a few...' menunjukkan nuansa."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "An old object",
+   "teks": "I'd like to talk about an old wooden box that belongs to my family, which my grandfather used to keep his tools and letters in.\n\nIt's a fairly small box, about the size of a shoebox, made from dark, heavy wood, and it has a simple carved pattern of leaves on the lid. The corners are protected with thin brass strips, and there's an old metal lock, although the key was lost long before I was born. It's quite scratched and worn now, but that's part of its character.\n\nAs far as I know, my grandfather bought it, or perhaps was given it, when he was working at a port in the nineteen sixties. He was a mechanic, and he used it first for his smaller tools, and later for important papers and letters from relatives in other islands. When he passed away, my father kept it, and now it sits on a shelf in my parents' living room.\n\nThe reason it's so special to me is that it's full of stories. When I was a child, my grandfather would sometimes open it and show me the old letters and photographs inside, and tell me about the people in them. Some of the letters are more than fifty years old, written in beautiful handwriting that nobody uses any more.\n\nI'd never sell it, even though it probably isn't worth much money. To me, it's a direct connection to my grandfather and to a part of my family's history that I'd otherwise know very little about.",
+   "data": {
+    "kartu": {
+     "topik": "Describe an old object that your family has kept for a long time.",
+     "poin": [
+      "what it is",
+      "what it looks like",
+      "how your family got it"
+     ],
+     "penutup": "and explain why it is important to you."
+    },
+    "kosakata": [
+     "about the size of",
+     "carved pattern",
+     "worn",
+     "part of its character",
+     "as far as I know",
+     "passed away",
+     "full of stories",
+     "a direct connection to",
+     "I'd otherwise know very little about"
+    ],
+    "tips": [
+     "Deskripsi fisik: ukuran, bahan, pola, kondisi — gunakan kosakata spesifik.",
+     "'As far as I know' berguna saat tidak yakin fakta sejarah.",
+     "Bagian 'why important' sebaiknya bersifat emosional dan personal."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "History and the past",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why do some people like keeping old things?",
+      "model": "Mostly for sentimental reasons. Old objects carry memories of people and events, so keeping them is a way of holding on to the past. Some people also appreciate the craftsmanship of older things, which were often built to last longer than modern products."
+     },
+     {
+      "q": "Do you think young people in your country are interested in history?",
+      "model": "Some are, but I'd say many find history lessons at school rather dull, because they focus on memorising dates. Interestingly, though, a lot of young people enjoy history through other channels, such as historical films, games or social media accounts that tell stories about the past."
+     },
+     {
+      "q": "Should governments spend money on preserving old buildings?",
+      "model": "I believe they should, at least for buildings of real historical or cultural value. Once they're demolished, they're gone forever, and they're part of a community's identity. However, it doesn't make sense to preserve every old building, so there needs to be a careful selection process, and sometimes old buildings can be given new uses, such as cafés or libraries, which pays for their upkeep."
+     },
+     {
+      "q": "How can museums attract more young visitors?",
+      "model": "By making visits more interactive. Young people are used to engaging with content rather than just looking at it, so things like hands-on exhibits, augmented reality and well-designed apps can help. Museums could also host events in the evenings, such as concerts or talks, so they become places to meet friends rather than just places for school trips."
+     }
+    ],
+    "kosakata": [
+     "for sentimental reasons",
+     "holding on to the past",
+     "craftsmanship",
+     "built to last",
+     "through other channels",
+     "gone forever",
+     "a careful selection process",
+     "pays for their upkeep",
+     "hands-on exhibits"
+    ],
+    "tips": [
+     "Jawaban 'I believe they should, ... However, ...' menunjukkan posisi plus batasan — skor Coherence tinggi.",
+     "Contoh konkret (kafe, perpustakaan, AR) membuat jawaban meyakinkan."
+    ]
+   }
+  }
+ ]
+}

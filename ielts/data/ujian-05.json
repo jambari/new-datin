@@ -1,0 +1,451 @@
+{
+ "nomor": 5,
+ "judul": "Kites, Fungi and the Four-Day Week",
+ "tema": "Renting a flat · volunteering at a wildlife rescue centre · a visit to a vertical farm · the history of standard time · kites · the 'wood wide web' · the four-day working week",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Renting a flat",
+   "konteks": "A woman is phoning a letting agency about renting a flat.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Steve (letting agent)", "suara": "vctk:p326"},
+    "C": {"nama": "Sophie", "suara": "vctk:p233"}
+   },
+   "naskah": [
+    ["N", "Practice Test 5. Listening. Part 1. You will hear a woman phoning a letting agency about renting a flat. First, you have some time to look at questions 1 to 3."],
+    ["jeda", 15],
+    ["N", "Now listen carefully and answer questions 1 to 3."],
+    ["A", "Good morning, Parkside Lettings, this is Steve. How can I help?"],
+    ["C", "Hi. I'm looking for a one-bedroom flat to rent, and I saw on your website that you have a few available."],
+    ["A", "We do. Can I take your name first?"],
+    ["C", "Yes, it's Sophie Langford. That's L. A. N. G. F. O. R. D."],
+    ["A", "Thanks, Sophie. And when are you hoping to move?"],
+    ["C", "My current contract ends at the end of August, so from the first of September, ideally."],
+    ["A", "September, fine. And what's your budget?"],
+    ["C", "I'd rather not go over eight hundred and fifty pounds a month. Eight hundred would be better, but I know prices have gone up."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 4 to 10."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 4 to 10."],
+    ["A", "Right, I've got three that might suit you. The first is on Station Road. It's on the first floor, and the best thing about it is the kitchen, which is really large, much bigger than you'd normally get in a one-bedroom flat."],
+    ["C", "I do like cooking. What's the rent?"],
+    ["A", "Seven hundred and eighty a month. The only problem is that it's right on the main road, so it can be quite noisy, especially in the mornings."],
+    ["C", "Hmm. I'm a light sleeper. What else is there?"],
+    ["A", "The second one is in Elm Court, which is a much quieter street. It's just been renovated, so it has a brand new bathroom, and the whole flat has been repainted. It's eight hundred and fifty a month."],
+    ["C", "That's my maximum. Is there anywhere to park? I've got a car."],
+    ["A", "That's the drawback, I'm afraid. There's no parking at all, and the street is residents only, with a long waiting list for permits."],
+    ["C", "And the third one?"],
+    ["A", "That's on Hill Street, overlooking the park. It has a private balcony, which is lovely in summer. The rent is eight hundred and twenty."],
+    ["C", "That sounds nice. Any downsides?"],
+    ["A", "It's on the fifth floor, and there's no lift, so you'd need to be fit! Parking is fine, though. There's a car park at the back."],
+    ["C", "I don't mind stairs. Could I see the Hill Street flat on Saturday?"],
+    ["A", "Of course. I'll book you in for ten o'clock."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Parkside Lettings – Enquiry",
+     "konten": "Name: Sophie {1}\nWants to move in: 1st {2}\nMaximum rent: £{3} per month",
+     "soal": [
+      {"n": 1, "jawab": ["Langford"], "alasan": "Nama belakang dieja L-A-N-G-F-O-R-D.", "bukti": "Yes, it's Sophie Langford. That's L. A. N. G. F. O. R. D."},
+      {"n": 2, "jawab": ["September"], "alasan": "Kontrak lama berakhir akhir Agustus (pengecoh), jadi ia ingin pindah mulai 1 September.", "bukti": "so from the first of September, ideally."},
+      {"n": 3, "jawab": ["850"], "alasan": "Batas maksimal £850; £800 hanya angka yang lebih disukai, bukan batas.", "bukti": "I'd rather not go over eight hundred and fifty pounds a month."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Available flats",
+     "konten": "Address | Main feature | Rent per month | Disadvantage\nStation Road | a large {4} | £780 | can be {5}\nElm Court | a new {6} | £850 | no {7}\nHill Street | a private {8} | £{9} | on the {10} floor, no lift",
+     "soal": [
+      {"n": 4, "jawab": ["kitchen"], "alasan": "Keunggulan flat Station Road adalah dapurnya yang sangat besar.", "bukti": "the best thing about it is the kitchen, which is really large"},
+      {"n": 5, "jawab": ["noisy"], "alasan": "Lokasinya tepat di jalan utama sehingga bisa bising.", "bukti": "so it can be quite noisy, especially in the mornings."},
+      {"n": 6, "jawab": ["bathroom"], "alasan": "Flat Elm Court baru direnovasi dengan kamar mandi baru.", "bukti": "so it has a brand new bathroom"},
+      {"n": 7, "jawab": ["parking"], "alasan": "Kekurangannya sama sekali tidak ada tempat parkir.", "bukti": "There's no parking at all"},
+      {"n": 8, "jawab": ["balcony"], "alasan": "Flat Hill Street punya balkon pribadi.", "bukti": "It has a private balcony, which is lovely in summer."},
+      {"n": 9, "jawab": ["820"], "alasan": "Sewanya £820 per bulan.", "bukti": "The rent is eight hundred and twenty."},
+      {"n": 10, "jawab": ["fifth", "5th"], "alasan": "Flat berada di lantai lima tanpa lift. Parkir justru tersedia.", "bukti": "It's on the fifth floor, and there's no lift"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Wildlife rescue centre",
+   "konteks": "The manager of a wildlife rescue centre is talking to a group of new volunteers.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "W": {"nama": "Centre manager", "suara": "alba"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear the manager of a wildlife rescue centre talking to a group of new volunteers. First, you have some time to look at questions 11 to 14."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 14."],
+    ["W", "Good morning, everyone, and thank you all for volunteering with us at Oakfield Wildlife Rescue. I'm the centre manager, and I'm going to tell you a bit about the centre before we show you round."],
+    ["W", "People often assume that the centre was set up by a vet, because we have one working here now. In fact, it was started thirty years ago by a retired teacher, who began by looking after injured birds in her garden shed. Our vet only joined us about ten years ago."],
+    ["W", "We take in around three thousand animals a year. You might expect that most of them have been hit by cars, and we certainly see plenty of those, along with animals that have been attacked by cats and dogs. But by far the biggest group is young animals that have lost their mothers, especially baby birds in the spring."],
+    ["W", "We're very proud that we now manage to release about sixty per cent of the animals we take in back into the wild. When I started here, the figure was closer to forty per cent, so we've made real progress."],
+    ["W", "As for your commitment, we ask volunteers to come in for at least one day a week. We don't have a minimum period, so if you need to stop after a few months, that's fine. Just give us a couple of weeks' notice."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 15 to 20."],
+    ["jeda", 30],
+    ["N", "Now listen and answer questions 15 to 20."],
+    ["W", "Now, there are some important rules for the different areas of the centre. In the hedgehog unit, you don't need to check with a supervisor before handling the animals, but you must always wear gloves, because their spines can cause nasty infections."],
+    ["W", "In the bird hospital, the most important thing is to keep your voices low. Birds are easily frightened, and stress can kill an injured bird just as easily as its injury."],
+    ["W", "Everyone working in the food preparation room must wash their hands before going in, and again when they leave. Some of the animals have very weak immune systems."],
+    ["W", "Out in the release enclosures, animals are getting ready to go back to the wild, so they mustn't get used to people. Please stay out of sight of the animals as much as possible, and use the viewing hides if you need to check on them."],
+    ["W", "Some of you have offered to help with the night shift, feeding baby animals every few hours. For safety reasons, nobody works alone at night, so volunteers on the night shift always work in pairs."],
+    ["W", "And finally, the pond. We have a lot of injured ducks and swans there, and the ground around it is very muddy, so you'll need to wear boots. We have spare ones if you don't have your own."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Who started the wildlife rescue centre?", "opsi": [["A", "a vet"], ["B", "a retired teacher"], ["C", "a group of farmers"]], "jawab": ["B"], "alasan": "Banyak orang mengira didirikan dokter hewan (pengecoh A), tetapi pendirinya pensiunan guru; dokter hewan baru bergabung sepuluh tahun lalu.", "bukti": "it was started thirty years ago by a retired teacher"},
+      {"n": 12, "teks": "Most of the animals brought to the centre", "opsi": [["A", "have been hit by cars."], ["B", "have been attacked by pets."], ["C", "are young animals without their mothers."]], "jawab": ["C"], "alasan": "Hewan tertabrak dan diserang hewan peliharaan memang banyak, tetapi kelompok terbesar adalah anak hewan yang kehilangan induknya.", "bukti": "But by far the biggest group is young animals that have lost their mothers"},
+      {"n": 13, "teks": "What percentage of animals are now released back into the wild?", "opsi": [["A", "about 40%"], ["B", "about 60%"], ["C", "about 75%"]], "jawab": ["B"], "alasan": "Kini sekitar 60%; 40% adalah angka dulu saat manajer mulai bekerja.", "bukti": "we now manage to release about sixty per cent of the animals we take in back into the wild."},
+      {"n": 14, "teks": "Volunteers are asked to", "opsi": [["A", "come in at least one day a week."], ["B", "work at the centre for at least six months."], ["C", "give a month's notice before leaving."]], "jawab": ["A"], "alasan": "Minimal satu hari per minggu; tidak ada masa minimum, dan pemberitahuan cukup dua minggu.", "bukti": "we ask volunteers to come in for at least one day a week."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What must volunteers do in each of the following areas of the centre?\nChoose SIX answers from the box and write the correct letter, A–G, next to Questions 15–20.",
+     "judul": "Rules",
+     "opsi": [["A", "wear gloves"], ["B", "keep their voices low"], ["C", "wash their hands before entering"], ["D", "stay out of sight of the animals"], ["E", "work in pairs"], ["F", "wear boots"], ["G", "check with a supervisor first"]],
+     "soal": [
+      {"n": 15, "teks": "the hedgehog unit", "jawab": ["A"], "alasan": "Tidak perlu izin supervisor (pengecoh G), tetapi wajib bersarung tangan karena duri landak bisa menyebabkan infeksi.", "bukti": "but you must always wear gloves, because their spines can cause nasty infections."},
+      {"n": 16, "teks": "the bird hospital", "jawab": ["B"], "alasan": "Burung mudah takut; relawan harus berbicara pelan.", "bukti": "In the bird hospital, the most important thing is to keep your voices low."},
+      {"n": 17, "teks": "the food preparation room", "jawab": ["C"], "alasan": "Wajib cuci tangan sebelum masuk (dan saat keluar).", "bukti": "must wash their hands before going in, and again when they leave."},
+      {"n": 18, "teks": "the release enclosures", "jawab": ["D"], "alasan": "Hewan yang akan dilepas tidak boleh terbiasa dengan manusia, jadi relawan harus tidak terlihat.", "bukti": "Please stay out of sight of the animals as much as possible"},
+      {"n": 19, "teks": "the night shift", "jawab": ["E"], "alasan": "Demi keamanan, relawan shift malam selalu bekerja berpasangan.", "bukti": "so volunteers on the night shift always work in pairs."},
+      {"n": 20, "teks": "the pond", "jawab": ["F"], "alasan": "Tanah di sekitar kolam berlumpur, jadi harus memakai sepatu bot.", "bukti": "the ground around it is very muddy, so you'll need to wear boots."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A visit to a vertical farm",
+   "konteks": "Two agriculture students, Lucy and Ben, are discussing their visit to a vertical farm.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "L": {"nama": "Lucy", "suara": "kristin"},
+    "B": {"nama": "Ben", "suara": "vctk:p243"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two agriculture students, Lucy and Ben, discussing their visit to a vertical farm. First, you have some time to look at questions 21 to 26."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 26."],
+    ["B", "So, Lucy, what did you think of the vertical farm?"],
+    ["L", "I thought it was fascinating. I'd read a lot about how high the yields are, so I expected to be impressed by that, and I was. But what really struck me was how little water they use. The manager said it's about ninety-five per cent less than a field farm, because it's all recycled."],
+    ["B", "Yes, that was amazing. But I came away feeling a bit more doubtful than you."],
+    ["L", "Because they can only grow a limited range of crops?"],
+    ["B", "That's a problem, but I think the real issue is the electricity bill. All those LED lights are on for sixteen hours a day. The manager admitted that energy is their biggest cost by far, and if prices go up again, I'm not sure the business will survive."],
+    ["L", "I suppose so. Did you notice what she said about customers? I assumed they'd mainly sell to supermarkets."],
+    ["B", "They did at first. But now most of their produce goes to restaurants, because chefs are willing to pay more for salad that was picked that morning."],
+    ["L", "So, for the presentation, I think we should focus on comparing it with traditional farming: water, land, transport, energy."],
+    ["B", "Agreed. The history of the farm is interesting, but it's only five years old, so there isn't much to say. And the future of the technology is too speculative."],
+    ["L", "OK. And what crops do they actually grow? I wrote down lettuce."],
+    ["B", "Lettuce is the main one, and basil. They tried strawberries last year, but the trial failed because the plants needed bees for pollination. And she said tomatoes need too much light to be worth it."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."],
+    ["jeda", 30],
+    ["N", "Now listen and answer questions 27 to 30."],
+    ["L", "Then we should talk about how the farm is dealing with its challenges. Let's start with energy costs."],
+    ["B", "Right. They've just installed solar panels on the roof, which will cover about a fifth of their electricity. Not enough, but it's a start."],
+    ["L", "And pests? I thought there wouldn't be any indoors."],
+    ["B", "Apparently tiny insects still get in on people's clothes. They don't use chemicals at all. Instead, they release ladybirds, which eat the pests."],
+    ["L", "Clever. And what about staff costs? They had quite a lot of people working there."],
+    ["B", "That's changing. They've ordered robots that can move the growing trays, so they'll need fewer workers for the heavy lifting."],
+    ["L", "And the limited range of crops?"],
+    ["B", "They're working with the university to develop new varieties of plants that grow well under LED light. That's a long-term project, though."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "What impressed Lucy most about the vertical farm?", "opsi": [["A", "the high yields"], ["B", "the low water use"], ["C", "the use of LED lights"]], "jawab": ["B"], "alasan": "Hasil panen tinggi sudah diduga; yang paling mengesankan adalah penggunaan air yang 95% lebih sedikit.", "bukti": "But what really struck me was how little water they use."},
+      {"n": 22, "teks": "Ben thinks the main weakness of the farm is", "opsi": [["A", "the cost of electricity."], ["B", "the limited range of crops."], ["C", "the small number of jobs it creates."]], "jawab": ["A"], "alasan": "Ben mengakui ragam tanaman terbatas, tetapi masalah sebenarnya menurutnya tagihan listrik.", "bukti": "but I think the real issue is the electricity bill."},
+      {"n": 23, "teks": "Who buys most of the farm's produce now?", "opsi": [["A", "supermarkets"], ["B", "restaurants"], ["C", "local schools"]], "jawab": ["B"], "alasan": "Awalnya supermarket (pengecoh), kini sebagian besar restoran karena koki mau membayar lebih untuk kesegaran.", "bukti": "But now most of their produce goes to restaurants"},
+      {"n": 24, "teks": "The students agree that their presentation should focus on", "opsi": [["A", "a comparison with traditional farming."], ["B", "the history of the farm."], ["C", "the future of the technology."]], "jawab": ["A"], "alasan": "Lucy mengusulkan perbandingan dengan pertanian tradisional dan Ben setuju; sejarah terlalu singkat, masa depan terlalu spekulatif.", "bukti": "So, for the presentation, I think we should focus on comparing it with traditional farming"}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO crops does the farm grow at present?",
+     "opsi": [["A", "strawberries"], ["B", "lettuce"], ["C", "tomatoes"], ["D", "basil"], ["E", "mushrooms"]],
+     "soal": [
+      {"n": 25, "jawab": ["B"], "alasan": "Selada adalah tanaman utama. Uji coba stroberi gagal, tomat butuh terlalu banyak cahaya, jamur tidak disebut.", "bukti": "Lettuce is the main one, and basil."},
+      {"n": 26, "jawab": ["D"], "alasan": "Selain selada, peternakan menanam basil (kemangi).", "bukti": "Lettuce is the main one, and basil."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "How is the farm dealing with each of the following challenges?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.",
+     "judul": "Solutions",
+     "opsi": [["A", "installing solar panels"], ["B", "releasing insects"], ["C", "using robots"], ["D", "working with a university"], ["E", "moving to a cheaper building"], ["F", "using chemical sprays"]],
+     "soal": [
+      {"n": 27, "teks": "high energy costs", "jawab": ["A"], "alasan": "Panel surya baru dipasang di atap dan memasok sekitar seperlima listrik.", "bukti": "They've just installed solar panels on the roof"},
+      {"n": 28, "teks": "pests", "jawab": ["B"], "alasan": "Tanpa bahan kimia (pengecoh F); mereka melepas kepik untuk memakan hama.", "bukti": "Instead, they release ladybirds, which eat the pests."},
+      {"n": 29, "teks": "staff costs", "jawab": ["C"], "alasan": "Robot pemindah baki tanam mengurangi kebutuhan pekerja.", "bukti": "They've ordered robots that can move the growing trays"},
+      {"n": 30, "teks": "the limited range of crops", "jawab": ["D"], "alasan": "Bekerja sama dengan universitas mengembangkan varietas baru yang cocok dengan lampu LED.", "bukti": "They're working with the university to develop new varieties of plants that grow well under LED light."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "The history of standard time",
+   "konteks": "A lecture about how standard time was introduced.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "vctk:p245"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about how standard time was introduced. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Today we take it for granted that everyone in a country, or at least in a time zone, shares the same time. But for most of history, that simply wasn't the case. Until the nineteenth century, every town kept its own local time, based on the position of the sun. When the sun was at its highest point, it was noon."],
+    ["P", "Because the sun moves across the sky from east to west, noon arrives later the further west you go. In Britain, for example, Bristol is about a hundred and ninety kilometres west of London, so its local time was about ten minutes behind London's. For centuries, this didn't matter, because nobody could travel fast enough to notice."],
+    ["P", "The railways changed that. When trains could cover the distance between two cities in a few hours, the different local times made timetables extremely confusing. A train might leave London at one time and arrive in Bristol at what appeared to be an impossible time. Missed connections were common, and there was a real danger of accidents when two trains were using the same track."],
+    ["P", "In 1840, the Great Western Railway became the first company to solve the problem by using London time at all its stations. Other railway companies soon followed. For a while, many towns had two times: railway time and local time. Some public clocks were even given two minute hands, one showing each time."],
+    ["P", "Gradually, local time disappeared. By 1855, the great majority of public clocks in Britain showed Greenwich Mean Time, which was based on the Royal Observatory at Greenwich, although it didn't become the legal time for the whole country until 1880."],
+    ["P", "Larger countries faced a bigger problem. In the United States, there were dozens of different railway times. In 1883, the railway companies of the United States and Canada introduced four time zones across the continent, each one hour apart. The following year, an international conference was held in Washington, where delegates chose Greenwich as the prime meridian, the line from which all time zones would be measured."],
+    ["P", "Not every country accepted the decision immediately. France, for example, continued to use Paris time until 1911, and even then it described its official time as Paris time, delayed by nine minutes and twenty-one seconds, rather than mention Greenwich."],
+    ["P", "Today, the world's time is no longer based on the sun at all. It's kept by atomic clocks, which measure the vibrations of atoms and are accurate to within a second over millions of years. In fact, they're more regular than the Earth itself, whose rotation varies slightly. To keep atomic time in step with the Earth, a leap second has occasionally been added, although scientists have agreed to stop doing this by 2035."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Standard time",
+     "konten": "# Before standard time\n- Each town's local time was based on the position of the {31}\n- Bristol was about {32} minutes behind London\n# The railways\n- Different local times made {33} very confusing\n- 1840: the Great Western Railway used London time\n- Some clocks had two minute {34}\n- By 1855, most public clocks showed {35} Mean Time\n# Time zones\n- 1883: railways in the USA and Canada introduced {36} time zones\n- 1884: a conference in {37} chose the prime meridian\n- France used Paris time until {38}\n# Today\n- Time is kept by {39} clocks\n- A leap {40} has sometimes been added",
+     "soal": [
+      {"n": 31, "jawab": ["sun"], "alasan": "Waktu lokal setiap kota didasarkan pada posisi matahari.", "bukti": "every town kept its own local time, based on the position of the sun."},
+      {"n": 32, "jawab": ["10", "ten"], "alasan": "Waktu lokal Bristol sekitar sepuluh menit di belakang London (190 km adalah jarak, pengecoh).", "bukti": "so its local time was about ten minutes behind London's."},
+      {"n": 33, "jawab": ["timetables"], "alasan": "Waktu lokal yang berbeda membuat jadwal kereta sangat membingungkan.", "bukti": "the different local times made timetables extremely confusing."},
+      {"n": 34, "jawab": ["hands"], "alasan": "Beberapa jam umum diberi dua jarum menit, satu untuk tiap waktu.", "bukti": "Some public clocks were even given two minute hands, one showing each time."},
+      {"n": 35, "jawab": ["Greenwich"], "alasan": "Pada 1855 sebagian besar jam umum menunjukkan Greenwich Mean Time (baru sah secara hukum 1880).", "bukti": "By 1855, the great majority of public clocks in Britain showed Greenwich Mean Time"},
+      {"n": 36, "jawab": ["4", "four"], "alasan": "Perusahaan kereta AS dan Kanada memperkenalkan empat zona waktu.", "bukti": "introduced four time zones across the continent, each one hour apart."},
+      {"n": 37, "jawab": ["Washington"], "alasan": "Konferensi internasional 1884 diadakan di Washington.", "bukti": "an international conference was held in Washington"},
+      {"n": 38, "jawab": ["1911"], "alasan": "Prancis memakai waktu Paris sampai 1911.", "bukti": "France, for example, continued to use Paris time until 1911"},
+      {"n": 39, "jawab": ["atomic"], "alasan": "Waktu dunia kini dijaga jam atom.", "bukti": "It's kept by atomic clocks"},
+      {"n": 40, "jawab": ["second"], "alasan": "Detik kabisat (leap second) kadang ditambahkan agar waktu atom sejalan dengan rotasi Bumi.", "bukti": "a leap second has occasionally been added"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "More than a toy: the history of kites",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Kites are believed to have been invented in China around 2,500 years ago. According to tradition, the philosopher Mozi spent three years building a wooden bird that could fly, although whether this was a kite in the modern sense is unclear. The earliest kites were probably made from silk stretched over a bamboo frame, materials that were both light and strong. Paper kites appeared later, after paper itself became widely available in China.</p><p>Early kites were not toys. Chinese historical records describe kites being used to measure distances, to test the wind and to send signals during military campaigns. One frequently told story describes a general who flew a kite over the walls of a besieged city and used the length of the string to work out how far his soldiers would need to dig a tunnel. Kites were also used in religious ceremonies, and in some regions they were flown to scare birds away from crops.</p><p>From China, kites spread across Asia. In Korea, Japan and India, they acquired distinctive local forms. In parts of Indonesia and Malaysia, kites made from leaves were used by fishermen, who let a line with bait hang from the kite into the water at a distance from the canoe. Kite fighting, in which flyers try to cut each other's lines, became a popular sport in India and Afghanistan, and remains so today. Lines are sometimes coated with ground glass to make them sharper, a practice that has been banned in several cities because of injuries.</p><p>Kites reached Europe relatively late, probably in the sixteenth century, through sailors and traders returning from Asia. At first they were seen mainly as curiosities for children. Their scientific potential became clear in the eighteenth century. In 1749, two students at the University of Glasgow, Alexander Wilson and Thomas Melvill, used a train of kites carrying thermometers to measure the temperature of the air at different heights. Three years later, Benjamin Franklin famously flew a kite in a thunderstorm to show that lightning was a form of electricity, an experiment that killed at least one scientist who attempted to repeat it.</p><p>In the late nineteenth and early twentieth centuries, kites became important tools for meteorology. Weather stations in Europe and the United States used box kites to lift instruments several kilometres into the atmosphere, recording temperature, humidity and wind speed. Kites also played a role in the development of aviation. The Wright brothers tested their ideas about controlling an aircraft by flying a large kite in 1899, four years before their first powered flight. Kites were used for aerial photography too: after the San Francisco earthquake of 1906, a photographer named George Lawrence used a train of kites to lift a large camera above the ruined city.</p><p>Today, kites are once again attracting attention as more than playthings. Kitesurfing, in which a rider on a board is pulled across the water by a large kite, has grown into a popular sport. Engineers are developing kites that can generate electricity by flying at high altitudes, where the wind is stronger and steadier than near the ground. Some shipping companies have also tested giant kites to help pull cargo ships, reducing the amount of fuel they burn.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "The first kites in China were made of paper.", "jawab": ["FALSE"], "alasan": "Layang-layang awal kemungkinan dari sutra dan bambu; layang-layang kertas muncul belakangan.", "bukti": "Paper kites appeared later, after paper itself became widely available in China."},
+      {"n": 2, "teks": "In China, kites were used to calculate distances.", "jawab": ["TRUE"], "alasan": "Catatan sejarah Tiongkok menyebut layang-layang dipakai untuk mengukur jarak.", "bukti": "Chinese historical records describe kites being used to measure distances"},
+      {"n": 3, "teks": "Kite fighting is no longer practised in Afghanistan.", "jawab": ["FALSE"], "alasan": "Adu layang-layang populer di India dan Afghanistan dan masih populer sampai sekarang.", "bukti": "became a popular sport in India and Afghanistan, and remains so today."},
+      {"n": 4, "teks": "Some cities have banned kite lines coated with glass.", "jawab": ["TRUE"], "alasan": "Praktik melapisi tali dengan serbuk kaca dilarang di beberapa kota karena menimbulkan cedera.", "bukti": "a practice that has been banned in several cities because of injuries."},
+      {"n": 5, "teks": "When kites first reached Europe, they were mostly regarded as things for children.", "jawab": ["TRUE"], "alasan": "Awalnya layang-layang di Eropa dianggap barang unik untuk anak-anak.", "bukti": "At first they were seen mainly as curiosities for children."},
+      {"n": 6, "teks": "Franklin was unaware of the danger of his kite experiment.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut eksperimen itu menewaskan ilmuwan yang mengulanginya, tetapi tidak menyebut apakah Franklin menyadari bahayanya.", "bukti": "an experiment that killed at least one scientist who attempted to repeat it."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the table below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Scientific and practical uses of kites",
+     "konten": "Date | People | Use of kites\n1749 | Wilson and Melvill | measuring air {7} at different heights\n1752 | Benjamin Franklin | showing that {8} is a form of electricity\nLate 19th century | weather stations | lifting {9} into the atmosphere\n{10} | the Wright brothers | testing how to control an aircraft\n1906 | George Lawrence | aerial {11} of a city after an earthquake\nToday | engineers | generating {12} at high altitudes\nToday | shipping companies | reducing the use of {13}",
+     "soal": [
+      {"n": 7, "jawab": ["temperature"], "alasan": "Wilson dan Melvill mengukur suhu udara di berbagai ketinggian.", "bukti": "to measure the temperature of the air at different heights."},
+      {"n": 8, "jawab": ["lightning"], "alasan": "Franklin menunjukkan bahwa petir adalah bentuk listrik.", "bukti": "to show that lightning was a form of electricity"},
+      {"n": 9, "jawab": ["instruments"], "alasan": "Stasiun cuaca memakai box kite untuk mengangkat instrumen ke atmosfer.", "bukti": "used box kites to lift instruments several kilometres into the atmosphere"},
+      {"n": 10, "jawab": ["1899"], "alasan": "Wright bersaudara menerbangkan layang-layang besar pada 1899, empat tahun sebelum penerbangan bermesin.", "bukti": "by flying a large kite in 1899, four years before their first powered flight."},
+      {"n": 11, "jawab": ["photography"], "alasan": "Layang-layang dipakai untuk fotografi udara; Lawrence mengangkat kamera di atas San Francisco.", "bukti": "Kites were used for aerial photography too"},
+      {"n": 12, "jawab": ["electricity"], "alasan": "Insinyur mengembangkan layang-layang penghasil listrik di ketinggian.", "bukti": "Engineers are developing kites that can generate electricity by flying at high altitudes"},
+      {"n": 13, "jawab": ["fuel"], "alasan": "Layang-layang raksasa membantu menarik kapal kargo sehingga bahan bakar berkurang.", "bukti": "reducing the amount of fuel they burn."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The wood wide web",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Beneath the floor of almost every forest lies a vast tangle of fungal threads. These threads, called hyphae, are often finer than a human hair, yet together they can stretch for kilometres in a single handful of soil. Many of them belong to mycorrhizal fungi, which form partnerships with the roots of plants. The fungi supply the plants with water and nutrients such as phosphorus, which they are far better at extracting from the soil than roots are. In return, the plants supply the fungi with sugars produced by photosynthesis. The partnership is ancient: fossils suggest that it already existed when plants first colonised land, more than 400 million years ago.</p><p><b>B</b> Because a single fungus can connect to several plants at once, and a single plant to several fungi, the roots of a forest may be linked into what researchers call a common mycorrhizal network. In 1997, the Canadian ecologist Suzanne Simard published a study in the journal Nature showing that carbon could pass from one tree to another through such networks. The journal's cover described the discovery as the wood wide web, a name that quickly caught the public imagination.</p><p><b>C</b> Over the following two decades, the idea grew. Studies suggested that large, old mother trees might send resources to young seedlings growing in their shade, that trees might warn their neighbours of insect attacks through chemical signals in the network, and even that trees could recognise their own relatives. These claims spread widely through popular books, documentaries and films, and the image of the forest as a cooperative community, in which trees care for one another, became familiar to millions of people.</p><p><b>D</b> Recently, however, some scientists have questioned how much of this picture is supported by evidence. In 2023, a team led by Justine Karst reviewed the field research and concluded that many of the popular claims rested on weak foundations. It is very difficult, they pointed out, to prove that a substance travelled through fungal threads rather than through the soil, and few studies had ruled out this alternative. Experiments showing benefits to seedlings were often contradicted by others showing no effect, or even harm, and the review found that positive results were more likely to be cited than negative ones.</p><p><b>E</b> The critics do not deny that mycorrhizal networks exist, nor that they matter. Their concern is that a scientifically interesting but uncertain idea has been presented to the public as established fact, and that it has begun to influence forest management. If foresters believe that mother trees are essential for the survival of young trees, for example, they may make decisions about which trees to cut that are not justified by the evidence. Supporters of the network theory reply that the critics have set an unreasonably high standard of proof for field research, where conditions can never be perfectly controlled.</p><p><b>F</b> Both sides agree that much more research is needed. New techniques, such as labelling carbon atoms so that their movement can be tracked precisely, may help to settle some of the questions. Whatever the outcome, the debate has been useful in one respect. It has drawn attention to the hidden life of the soil, which contains a large share of the world's biodiversity and stores enormous amounts of carbon, yet has received far less attention than the plants and animals above ground.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "A practical concern"], ["ii", "The origins of a popular name"], ["iii", "Why trees compete for light"], ["iv", "A long-standing exchange"], ["v", "Doubts about the evidence"], ["vi", "The commercial value of fungi"], ["vii", "An unexpected benefit of the debate"], ["viii", "How the idea expanded"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["iv"], "alasan": "A menjelaskan pertukaran air/nutrien dengan gula antara jamur dan tanaman yang sudah berlangsung 400 juta tahun.", "bukti": "The partnership is ancient"},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["ii"], "alasan": "B menceritakan asal julukan 'wood wide web' dari sampul jurnal Nature.", "bukti": "a name that quickly caught the public imagination."},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["viii"], "alasan": "C: gagasan berkembang (mother trees, peringatan serangga, mengenali kerabat) dan menyebar luas.", "bukti": "Over the following two decades, the idea grew."},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["v"], "alasan": "D: tinjauan 2023 menyimpulkan banyak klaim populer berdasar bukti lemah.", "bukti": "concluded that many of the popular claims rested on weak foundations."},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["i"], "alasan": "E: kekhawatiran praktis bahwa gagasan yang belum pasti memengaruhi pengelolaan hutan.", "bukti": "and that it has begun to influence forest management."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["vii"], "alasan": "F: perdebatan ini berguna karena menarik perhatian pada kehidupan tanah.", "bukti": "Whatever the outcome, the debate has been useful in one respect."}
+     ]
+    },
+    {
+     "tipe": "pilih_kata",
+     "instruksi": "Complete the summary using the list of words, A–H, below.",
+     "judul": "Fungal networks",
+     "konten": "Mycorrhizal fungi provide plants with water and {20}, and in exchange they receive {21}. However, critics argue that it is hard to prove that substances moved through the fungi rather than through the {22}, and that studies with positive results have been {23} more often than others.",
+     "opsi": [["A", "soil"], ["B", "sugars"], ["C", "nutrients"], ["D", "roots"], ["E", "cited"], ["F", "light"], ["G", "ignored"], ["H", "funded"]],
+     "soal": [
+      {"n": 20, "jawab": ["C"], "alasan": "Jamur memasok air dan nutrien (seperti fosfor) kepada tanaman.", "bukti": "The fungi supply the plants with water and nutrients such as phosphorus"},
+      {"n": 21, "jawab": ["B"], "alasan": "Sebagai imbalan, tanaman memberi jamur gula hasil fotosintesis.", "bukti": "the plants supply the fungi with sugars produced by photosynthesis."},
+      {"n": 22, "jawab": ["A"], "alasan": "Sulit membuktikan zat berpindah lewat benang jamur, bukan lewat tanah.", "bukti": "to prove that a substance travelled through fungal threads rather than through the soil"},
+      {"n": 23, "jawab": ["E"], "alasan": "Hasil positif lebih sering dikutip (cited) daripada hasil negatif.", "bukti": "positive results were more likely to be cited than negative ones."}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 24, "teks": "According to paragraph C, the idea of the wood wide web became widely known mainly through", "opsi": [["A", "scientific journals."], ["B", "popular books and films."], ["C", "training for foresters."], ["D", "school textbooks."]], "jawab": ["B"], "alasan": "Klaim-klaim itu menyebar lewat buku populer, dokumenter, dan film.", "bukti": "These claims spread widely through popular books, documentaries and films"},
+      {"n": 25, "teks": "The critics mentioned in paragraph E are mainly concerned that", "opsi": [["A", "fungal networks do not really exist."], ["B", "uncertain claims are being treated as facts."], ["C", "research money is being wasted."], ["D", "foresters ignore scientific advice."]], "jawab": ["B"], "alasan": "Kritikus tidak menyangkal jaringan itu ada (bukan A); mereka khawatir gagasan yang belum pasti disajikan sebagai fakta.", "bukti": "a scientifically interesting but uncertain idea has been presented to the public as established fact"},
+      {"n": 26, "teks": "Supporters of the network theory argue that the critics", "opsi": [["A", "misunderstand how fungi grow."], ["B", "expect too much certainty from studies in the field."], ["C", "rely on out-of-date research."], ["D", "ignore evidence from laboratories."]], "jawab": ["B"], "alasan": "Pendukung menilai kritikus menetapkan standar bukti terlalu tinggi untuk riset lapangan.", "bukti": "the critics have set an unreasonably high standard of proof for field research"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Is it time for a four-day week?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>For most of the twentieth century, the five-day, forty-hour working week seemed as fixed as the calendar itself. It had not always been so. In the early industrial era, factory employees commonly worked six days a week, often for ten hours or more a day. The shift to a five-day week owed much to campaigns by trade unions, and to employers such as Henry Ford, who introduced it in his factories in 1926, partly in the belief that workers with more leisure time would buy more of the products they made. Since then, however, while productivity in wealthy countries has risen enormously, the length of the standard working week has barely changed.</p><p>That may now be starting to shift. Between 2015 and 2019, the city council of Reykjavík and the government of Iceland ran trials in which around 2,500 public-sector workers reduced their hours from 40 to 35 or 36 a week without any cut in pay. According to an analysis published in 2021, productivity and the quality of services were maintained or improved in most of the workplaces involved, while workers reported less stress and a better balance between work and home life. Following the trials, unions negotiated shorter hours for a large majority of Iceland's workforce, although in most cases this took the form of a slightly shorter week rather than a full extra day off.</p><p>In 2022, a larger trial took place in the United Kingdom, involving 61 companies and around 2,900 employees, who worked four days a week for six months with no loss of pay. At the end of the trial, 56 of the companies decided to continue with a shorter week, and 18 made the change permanent. Staff reported lower levels of burnout and better sleep, and the number of employees leaving the participating companies fell sharply. Revenue, on average, stayed roughly the same. Earlier, in 2019, Microsoft's office in Japan had reported that sales per employee rose by almost 40 per cent during a month in which staff were given every Friday off, while electricity use in the office fell by nearly a quarter.</p><p>These results are impressive, but I think we should be cautious about treating them as proof that a four-day week will work everywhere. The companies that volunteered for trials were, by definition, those that expected the idea to succeed, and many were small firms in office-based industries such as marketing and software. It is much harder to see how the model would apply to a hospital, a school or a bus company, where work cannot simply be compressed into fewer days because someone needs to be present to provide the service. In such sectors, a shorter week would almost certainly require hiring more staff, which would raise costs.</p><p>There is also a question about how the gains are achieved. In many trial companies, employees cut unnecessary meetings and reduced distractions, which is clearly beneficial. But some workers reported that they were simply working more intensely during the four days, and for a minority, the pressure to fit five days' work into four was itself a source of stress. A policy intended to improve wellbeing would be self-defeating if it merely concentrated the same workload into a shorter period.</p><p>None of this, in my view, means that the idea should be dismissed. The evidence that many people can do as much in four days as in five is strong enough to justify further, larger trials, including in the public sector. What it does suggest is that the four-day week is unlikely to be a single model applied across the whole economy. Some organisations may adopt it fully; others may offer shorter days, or allow staff to choose. The most important lesson of the trials may be a broader one: that the length of the working week is a choice, not a law of nature, and that it can be changed.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "According to the writer, Henry Ford introduced the five-day week partly because he believed that", "opsi": [["A", "workers would be more productive."], ["B", "workers would buy more products."], ["C", "trade unions would otherwise strike."], ["D", "it would reduce his costs."]], "jawab": ["B"], "alasan": "Ford percaya pekerja dengan lebih banyak waktu luang akan membeli lebih banyak produk yang mereka buat.", "bukti": "partly in the belief that workers with more leisure time would buy more of the products they made."},
+      {"n": 28, "teks": "What happened after the trials in Iceland?", "opsi": [["A", "Most workers were given a full extra day off."], ["B", "Shorter hours were agreed for most of the workforce."], ["C", "The trials were extended to private companies."], ["D", "Productivity began to fall."]], "jawab": ["B"], "alasan": "Serikat pekerja merundingkan jam kerja lebih pendek untuk mayoritas pekerja, tetapi umumnya bukan libur sehari penuh (bukan A).", "bukti": "unions negotiated shorter hours for a large majority of Iceland's workforce"},
+      {"n": 29, "teks": "Which result of the UK trial does the writer mention?", "opsi": [["A", "Revenue increased significantly."], ["B", "Fewer employees left their jobs."], ["C", "All the companies kept the four-day week."], ["D", "Staff took more days off sick."]], "jawab": ["B"], "alasan": "Jumlah karyawan yang keluar turun tajam. Pendapatan relatif sama (bukan A), dan 56 dari 61 perusahaan melanjutkan (bukan semua).", "bukti": "the number of employees leaving the participating companies fell sharply."},
+      {"n": 30, "teks": "The writer suggests that the trial results may not apply everywhere because", "opsi": [["A", "the trials lasted too short a time."], ["B", "the companies chose to take part."], ["C", "the data was collected by unions."], ["D", "workers exaggerated the benefits."]], "jawab": ["B"], "alasan": "Perusahaan peserta adalah relawan yang memang yakin gagasan ini berhasil (bias seleksi).", "bukti": "The companies that volunteered for trials were, by definition, those that expected the idea to succeed"}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "The standard working week has changed very little despite large increases in productivity.", "jawab": ["YES"], "alasan": "Produktivitas naik pesat, tetapi panjang minggu kerja standar hampir tidak berubah.", "bukti": "the length of the standard working week has barely changed."},
+      {"n": 32, "teks": "A four-day week could easily be introduced in hospitals and schools.", "jawab": ["NO"], "alasan": "Penulis menilai jauh lebih sulit menerapkannya di rumah sakit, sekolah, atau perusahaan bus.", "bukti": "It is much harder to see how the model would apply to a hospital, a school or a bus company"},
+      {"n": 33, "teks": "Henry Ford's workers received lower wages after the five-day week was introduced.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut Ford memperkenalkan lima hari kerja pada 1926; tidak ada informasi tentang gaji.", "bukti": "who introduced it in his factories in 1926"},
+      {"n": 34, "teks": "Most workers in the trials found the four-day week more stressful.", "jawab": ["NO"], "alasan": "Hanya sebagian kecil (a minority) yang merasa tertekan; mayoritas melaporkan stres lebih rendah.", "bukti": "for a minority, the pressure to fit five days' work into four was itself a source of stress."},
+      {"n": 35, "teks": "More trials of the four-day week should be carried out.", "jawab": ["YES"], "alasan": "Penulis menilai bukti cukup kuat untuk uji coba lanjutan yang lebih besar, termasuk di sektor publik.", "bukti": "strong enough to justify further, larger trials, including in the public sector."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Which trial is each of the following statements true of?\nWrite the correct letter, A, B or C, next to Questions 36–40.\nNB You may use any letter more than once.",
+     "judul": "Trials",
+     "opsi": [["A", "the trials in Iceland"], ["B", "the trial in the UK"], ["C", "the trial at Microsoft Japan"]],
+     "soal": [
+      {"n": 36, "teks": "The amount of electricity used went down.", "jawab": ["C"], "alasan": "Di kantor Microsoft Jepang penggunaan listrik turun hampir seperempat.", "bukti": "while electricity use in the office fell by nearly a quarter."},
+      {"n": 37, "teks": "Most of the organisations involved chose to continue afterwards.", "jawab": ["B"], "alasan": "Di Inggris, 56 dari 61 perusahaan memutuskan melanjutkan.", "bukti": "56 of the companies decided to continue with a shorter week"},
+      {"n": 38, "teks": "Weekly hours were reduced by four or five hours rather than a whole day.", "jawab": ["A"], "alasan": "Di Islandia jam kerja turun dari 40 menjadi 35–36 jam per minggu.", "bukti": "reduced their hours from 40 to 35 or 36 a week without any cut in pay."},
+      {"n": 39, "teks": "The trial lasted for a single month.", "jawab": ["C"], "alasan": "Uji coba Microsoft Jepang berlangsung satu bulan dengan libur setiap Jumat (Inggris enam bulan).", "bukti": "during a month in which staff were given every Friday off"},
+      {"n": 40, "teks": "The participants worked in the public sector.", "jawab": ["A"], "alasan": "Peserta di Islandia adalah sekitar 2.500 pekerja sektor publik.", "bukti": "around 2,500 public-sector workers"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The table below shows the number of visitors to five tourist attractions in one city in 2000, 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The table shows how many people visited five tourist attractions in a particular city in 2000, 2010 and 2020.\n\nOverall, the castle was the most popular attraction throughout the period and also saw steady growth, while the botanical gardens recorded the most dramatic increase. In contrast, visitor numbers at the zoo fell continuously, and the city museum ended the period less popular than it had started.\n\nIn 2000, the zoo attracted 510,000 visitors, slightly more than the castle, which received 450,000. The city museum welcomed 320,000 people, while the botanical gardens had just 180,000. The science centre had not yet opened.\n\nOver the next two decades, the castle's visitor numbers rose steadily to reach 610,000 in 2020, making it the clear leader. The botanical gardens more than doubled their figure, climbing to 380,000. The science centre, which opened during the first decade, attracted 300,000 visitors in 2010 and 350,000 in 2020. By contrast, the zoo declined gradually to 400,000, and the city museum, after rising to 410,000 in 2010, fell sharply to 290,000 by the end of the period.",
+   "data": {
+    "grafik": {"jenis": "tabel", "judul": "Visitors to five tourist attractions (thousands)", "kolom": ["Attraction", "2000", "2010", "2020"], "baris": [["City museum", "320", "410", "290"], ["Castle", "450", "520", "610"], ["Botanical gardens", "180", "240", "380"], ["Science centre", "–", "300", "350"], ["Zoo", "510", "480", "400"]]},
+    "poin": [
+     "Pendahuluan memparafrasekan tabel (lima atraksi, tiga tahun, satuan ribuan).",
+     "Overview: kastil paling populer dan naik terus; kebun raya naik paling tajam; kebun binatang turun terus; museum naik lalu turun.",
+     "Tabel: jangan membaca semua angka satu per satu — pilih angka kunci dan kelompokkan tren naik vs turun.",
+     "Tanda '–' (science centre 2000) dijelaskan dengan benar: belum dibuka.",
+     "Satuan ribuan dikonversi dengan tepat (510 = 510,000).",
+     "Bahasa perbandingan: slightly more than, the clear leader, more than doubled.",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["throughout the period", "recorded the most dramatic increase", "fell continuously", "slightly more than", "had not yet opened", "the clear leader", "more than doubled", "declined gradually", "fell sharply"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Increasing numbers of students are choosing to study at universities in other countries.\n\nDo the advantages of studying abroad outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Over the past few decades, the number of students who leave their home country to attend university has grown rapidly. Although studying abroad involves real costs and challenges, I believe that for most students the advantages clearly outweigh the disadvantages.\n\nThe drawbacks should not be underestimated. The most obvious is cost. Tuition fees for international students are often several times higher than those paid by local students, and living expenses in cities such as London or Sydney can be a heavy burden for families. In addition, many students experience loneliness and culture shock, particularly in their first year, when they are far from family and friends and may struggle with an unfamiliar language and academic style. Some never fully adjust, and their studies suffer as a result.\n\nNevertheless, the benefits are considerable. First, students gain access to courses, facilities and research that may not be available in their own country. A student of marine engineering, for instance, may find that only a handful of universities worldwide offer specialised training in the field. Second, living abroad develops independence and adaptability. Students must manage their own finances, solve problems without their parents' help and work with people from many different cultures, which are exactly the skills that employers increasingly value. Third, international students usually become highly fluent in another language, which opens up career opportunities that would otherwise be closed to them.\n\nMoreover, many of the disadvantages can be reduced. Scholarships, part-time work and universities in countries with lower fees can make studying abroad more affordable, and most universities now offer support services and student societies that help newcomers to settle in.\n\nIn conclusion, although studying abroad is expensive and can be emotionally demanding, the academic, personal and professional benefits it brings are, in my view, greater and longer-lasting. For students who are well prepared, it is an investment that is usually worth making.",
+   "data": {
+    "poin": [
+     "Tugas 'Do the advantages outweigh the disadvantages?': jawab tegas (ya/tidak) sejak pendahuluan.",
+     "Satu paragraf kerugian yang diakui dengan jujur (biaya, kesepian, culture shock).",
+     "Satu paragraf keuntungan dengan beberapa alasan yang dikembangkan (akses kursus, kemandirian, bahasa).",
+     "Paragraf tambahan yang menunjukkan kerugian bisa dikurangi memperkuat posisi 'outweigh'.",
+     "Kesimpulan mengulang penilaian keseimbangan, bukan sekadar daftar.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["should not be underestimated", "a heavy burden", "culture shock", "never fully adjust", "Nevertheless,", "a handful of", "adaptability", "opens up career opportunities", "an investment that is worth making"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Shopping and friends",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about shopping. Do you enjoy going shopping?", "model": "It depends what I'm shopping for. I quite enjoy browsing in bookshops or markets, but I find shopping for clothes a bit tiring, so I tend to get it over with as quickly as possible."},
+     {"q": "Do you prefer shopping online or in shops?", "model": "For everyday things like household goods, I prefer online shopping because it saves time. But for food, I'd rather go to the market myself, because I like to see what's fresh and chat to the sellers."},
+     {"q": "Has the way people shop in your country changed in recent years?", "model": "Enormously. A few years ago, online shopping was quite rare, but now almost everyone I know uses shopping apps, especially for electronics and clothes. Even traditional sellers have started advertising on social media."},
+     {"q": "Now let's talk about friends. How often do you see your friends?", "model": "I see my close friends about once a week, usually at the weekend. We often meet at a café or go to the beach. During the week we keep in touch through group chats."},
+     {"q": "What do you usually do together?", "model": "Mostly we just eat and talk, to be honest. Food is a big part of socialising where I'm from. Occasionally we do something more active, like hiking or playing badminton."},
+     {"q": "Is it easy to make new friends as an adult?", "model": "I think it's harder than when you're at school, because everyone's busy with work and family. The easiest way, I've found, is through shared activities, like joining a sports club, where you meet the same people regularly."}
+    ],
+    "kosakata": ["it depends what", "browsing", "get it over with", "I'd rather", "enormously", "keep in touch", "socialising", "shared activities"],
+    "tips": ["Pertanyaan 'Do you prefer A or B?' bisa dijawab 'untuk X saya pilih A, untuk Y saya pilih B' — menunjukkan nuansa.", "Gunakan frasa alami sehari-hari (get it over with, keep in touch) daripada kosakata yang terlalu formal."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A place to relax in your city",
+   "teks": "I'd like to talk about a place where I often go to relax, which is a small beach called Holtekamp, on the edge of Jayapura.\n\nIt's about twenty minutes from the city centre by motorbike, along a road that runs beside the sea. It's not a famous tourist spot, so even at weekends it's never very crowded. There's a long stretch of grey sand, some coconut palms for shade, and a few wooden stalls where local families sell grilled corn and fresh coconuts.\n\nI usually go there in the late afternoon, once the worst of the heat has passed. What I normally do is find a spot under the trees, buy a coconut, and just sit and watch the waves. Sometimes I bring a book, and sometimes I go with a couple of friends and we play football on the sand. If I'm feeling energetic, I go for a swim, although the waves can be quite strong, so you have to be careful.\n\nThe reason it's so relaxing for me is that it's a complete contrast to the rest of my week. My job involves a lot of time in front of a computer, and the city can be noisy and hot. At the beach, there's nothing but the sound of the sea and a cool breeze, and I find that my mind slows down. I also love watching the sunset there, because the sky turns orange and purple over the water. Even an hour there makes me feel completely refreshed for the week ahead.",
+   "data": {
+    "kartu": {"topik": "Describe a place in your town or city where you like to relax.", "poin": ["where it is", "what it is like", "what you do there"], "penutup": "and explain why you find it relaxing."},
+    "kosakata": ["on the edge of", "a long stretch of", "once the worst of the heat has passed", "find a spot", "if I'm feeling energetic", "a complete contrast to", "nothing but the sound of", "my mind slows down", "completely refreshed"],
+    "tips": ["Deskripsi tempat: gunakan urutan lokasi → penampilan → aktivitas → perasaan.", "Kata sifat dan detail indra (suara ombak, angin sejuk, warna langit) menaikkan skor Lexical Resource.", "Kontras dengan kehidupan sehari-hari adalah cara mudah mengembangkan poin 'why'."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Public spaces in cities",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why are parks and other green spaces important in cities?", "model": "They're important for both physical and mental health. Parks give people somewhere to exercise and children somewhere safe to play, and there's growing evidence that spending time near trees and water reduces stress. They also have environmental benefits, such as cooling the air and absorbing rainwater."},
+     {"q": "Do you think city governments should spend more money on public spaces?", "model": "Generally, yes, because public spaces benefit everyone, regardless of income. Wealthy people can afford private gardens or gyms, but for families in small apartments, a local park may be the only outdoor space they have. That said, the money has to be spent wisely, on maintenance as well as on building new places."},
+     {"q": "How have public spaces in your country changed in recent years?", "model": "In some cities, there's been a real effort to improve them. For example, a number of waterfront areas have been redesigned with walking paths and seating, and they're now very popular in the evenings. On the other hand, some green spaces have been lost to new housing and shopping centres, which is a shame."},
+     {"q": "Some people say that shopping malls have become the new public spaces. What do you think?", "model": "I can understand why people say that, especially in hot countries, where malls are cool and comfortable places to meet. But I don't think they're truly public, because they're designed to make people spend money, and they're owned by private companies that can decide who is allowed in. A genuine public space should be free and open to everyone."}
+    ],
+    "kosakata": ["regardless of income", "there's growing evidence that", "spent wisely", "a real effort to", "redesigned", "lost to new housing", "a shame", "truly public", "a genuine public space"],
+    "tips": ["Pertanyaan tentang perubahan: berikan contoh positif dan negatif ('On the other hand').", "Untuk pernyataan provokatif ('malls are the new public spaces'), akui sisi benarnya dulu, lalu jelaskan keberatan Anda dengan alasan konkret."]
+   }
+  }
+ ]
+}

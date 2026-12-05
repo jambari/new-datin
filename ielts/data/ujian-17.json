@@ -1,0 +1,443 @@
+{
+ "nomor": 17,
+ "judul": "Bells, Quakes and Cultivated Meat",
+ "tema": "Booking a training venue · marathon volunteers · a survey on student housing · urban heat islands · the invention of the telephone · earthquake-resistant buildings · meat grown in a laboratory",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Booking a training venue",
+   "konteks": "A man is phoning a hotel to book a room for a company training day.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Events coordinator", "suara": "vctk:p228"},
+    "C": {"nama": "Mr Kowalski", "suara": "john"}
+   },
+   "naskah": [
+    ["N", "Practice Test 17. Listening. Part 1. You will hear a man phoning a hotel to book a room for a company training day. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Riverside Hotel, events team."],
+    ["C", "Hello. I'm organising a training day for my company, and I'd like to book a meeting room."],
+    ["A", "Certainly. How many people will be attending?"],
+    ["C", "Twenty-five, including two trainers."],
+    ["A", "We have two rooms that would suit. The Oak Room holds up to thirty, and the Maple Room holds up to forty. For twenty-five, the Oak Room should be fine."],
+    ["C", "We'll need to split into small groups in the afternoon. Is there space for that?"],
+    ["A", "The Oak Room has a smaller room next door that you could use for group work. There's no extra charge for that."],
+    ["C", "Perfect. And what date are you thinking of? It's Thursday the twelfth of March."],
+    ["A", "Let me see. Yes, the Oak Room is free that day."],
+    ["C", "Great. What's the cost?"],
+    ["A", "We charge per person for a day package. It's thirty-eight pounds per person, which includes the room, morning coffee, lunch and afternoon tea."],
+    ["C", "What's lunch?"],
+    ["A", "It's a hot buffet in our restaurant. If anyone has special dietary needs, just let us know at least a week before."],
+    ["C", "We have one person who needs gluten-free food."],
+    ["A", "That's no problem. I'll make a note."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "What equipment is in the room?"],
+    ["A", "There's a large screen with a projector, and free wi-fi. We can also provide flip charts. How many would you like?"],
+    ["C", "Three, please, one for each group."],
+    ["A", "Fine. And will you need a microphone?"],
+    ["C", "I don't think so, not for twenty-five people."],
+    ["A", "What time would you like the room from?"],
+    ["C", "We'd like to start at nine, so could we have access from half past eight to set up?"],
+    ["A", "Yes, of course. And the room is yours until five. Now, can I take your name?"],
+    ["C", "It's Kowalski. K. O. W. A. L. S. K. I."],
+    ["A", "Thank you. We'll need a deposit of twenty-five per cent to confirm the booking, and we'll send you a confirmation by email."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the booking form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Riverside Hotel – Event Booking",
+     "konten": "Number of people: {1}\nRoom: the {2} Room\nDate: Thursday {3} March\nDay package: £{4} per person\nLunch: a hot {5}\nDietary needs: one person needs {6} food",
+     "soal": [
+      {"n": 1, "jawab": ["25", "twenty-five"], "alasan": "Dua puluh lima orang termasuk dua pelatih.", "bukti": "Twenty-five, including two trainers."},
+      {"n": 2, "jawab": ["Oak"], "alasan": "Untuk 25 orang cukup Oak Room (maks 30); Maple untuk 40.", "bukti": "For twenty-five, the Oak Room should be fine."},
+      {"n": 3, "jawab": ["12", "12th", "twelfth"], "alasan": "Kamis, 12 Maret.", "bukti": "It's Thursday the twelfth of March."},
+      {"n": 4, "jawab": ["38", "thirty-eight"], "alasan": "Paket harian £38 per orang.", "bukti": "It's thirty-eight pounds per person"},
+      {"n": 5, "jawab": ["buffet"], "alasan": "Makan siang prasmanan hangat.", "bukti": "It's a hot buffet in our restaurant."},
+      {"n": 6, "jawab": ["gluten-free"], "alasan": "Satu orang butuh makanan bebas gluten.", "bukti": "We have one person who needs gluten-free food."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other details",
+     "konten": "- Number of flip charts: {7}\n- Access to the room from {8} a.m.\n- Name: {9}\n- Deposit: {10}%",
+     "soal": [
+      {"n": 7, "jawab": ["3", "three"], "alasan": "Tiga flip chart, satu per kelompok.", "bukti": "Three, please, one for each group."},
+      {"n": 8, "jawab": ["8.30", "8:30"], "alasan": "Mulai pukul 9, tetapi akses dari 08.30 untuk persiapan.", "bukti": "could we have access from half past eight to set up?"},
+      {"n": 9, "jawab": ["Kowalski"], "alasan": "Nama dieja K-O-W-A-L-S-K-I.", "bukti": "It's Kowalski. K. O. W. A. L. S. K. I."},
+      {"n": 10, "jawab": ["25", "twenty-five"], "alasan": "Deposit 25% untuk konfirmasi.", "bukti": "We'll need a deposit of twenty-five per cent to confirm the booking"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Marathon volunteers",
+   "konteks": "An organiser is briefing volunteers who will help at a city marathon.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Volunteer coordinator", "suara": "vctk:p243"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear an organiser briefing volunteers who will help at a city marathon. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["R", "Good evening, everyone, and thank you so much for volunteering for Sunday's marathon. We couldn't do it without you. There are over eight hundred of you this year, which is a record."],
+    ["R", "First, arrival. Please get to your assigned location by seven o'clock. The race doesn't start until nine, but roads close at half past seven, and after that it'll be very hard to get through."],
+    ["R", "When you arrive, find your team leader. They'll be wearing a red jacket. Everyone else, including you, will be wearing the yellow T-shirts that we'll hand out tonight. Please wear them over any warm clothing, so you're easy to see."],
+    ["R", "Food. We'll provide a packed lunch for everyone, but please bring your own water bottle. There'll be plenty of drinking water at every location."],
+    ["R", "Safety is our top priority. If a runner looks unwell, don't try to treat them yourself unless you're medically qualified. Call the medical team on the number printed on the back of your volunteer card, and stay with the runner until help arrives."],
+    ["R", "And one important point about social media. You're welcome to take photos, but please don't post pictures of runners who are clearly in difficulty. It's upsetting for them and their families."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["R", "Now, let me explain the different roles. You'll find your role on the list you received by email."],
+    ["R", "Water station volunteers will hand out cups of water and sports drinks. The most important thing here is to hold the cup out clearly at arm's length so runners can grab it without stopping."],
+    ["R", "Marshals stand along the route. Your main job is to keep spectators off the course, especially at crossing points, where people often try to run across in front of runners."],
+    ["R", "The baggage team works at the start and finish. Runners leave their bags in the morning, and you'll return them at the end. Please check the number on the runner's bib carefully against the label on the bag."],
+    ["R", "Volunteers at the finish line will hand out medals and foil blankets. Runners often feel cold very quickly after they stop, so please give them a blanket straight away, even if they don't ask for one."],
+    ["R", "And finally, the clean-up team. You'll start after the last runner passes. Please separate the plastic bottles from the paper cups, because they're recycled differently."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "Volunteers must arrive by 7 a.m. because", "opsi": [["A", "the race starts then."], ["B", "the roads will close soon after."], ["C", "team leaders will give a briefing."]], "jawab": ["B"], "alasan": "Lomba mulai pukul 9; jalan ditutup pukul 07.30.", "bukti": "but roads close at half past seven"},
+      {"n": 12, "teks": "How can volunteers recognise their team leader?", "opsi": [["A", "by a red jacket"], ["B", "by a yellow T-shirt"], ["C", "by a badge"]], "jawab": ["A"], "alasan": "Ketua tim memakai jaket merah; relawan lain kaus kuning.", "bukti": "They'll be wearing a red jacket."},
+      {"n": 13, "teks": "What should volunteers bring?", "opsi": [["A", "a packed lunch"], ["B", "a water bottle"], ["C", "warm clothing"]], "jawab": ["B"], "alasan": "Bekal makan siang disediakan; bawa botol air sendiri.", "bukti": "but please bring your own water bottle."},
+      {"n": 14, "teks": "If a runner looks unwell, volunteers should", "opsi": [["A", "give them first aid."], ["B", "phone the medical team."], ["C", "take them to the finish."]], "jawab": ["B"], "alasan": "Jangan merawat sendiri; telepon tim medis dan tunggu bersama pelari.", "bukti": "Call the medical team on the number printed on the back of your volunteer card"},
+      {"n": 15, "teks": "What are volunteers asked not to do?", "opsi": [["A", "take any photographs"], ["B", "post photos of runners in difficulty"], ["C", "talk to the media"]], "jawab": ["B"], "alasan": "Boleh foto, tetapi jangan unggah foto pelari yang kesulitan.", "bukti": "but please don't post pictures of runners who are clearly in difficulty."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What is the most important instruction for each group of volunteers?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Instructions",
+     "opsi": [["A", "Check numbers carefully."], ["B", "Hold things out at a distance."], ["C", "Sort different materials."], ["D", "Prevent people from crossing."], ["E", "Act quickly even without a request."], ["F", "Count the runners."], ["G", "Collect lost property."]],
+     "soal": [
+      {"n": 16, "teks": "water station volunteers", "jawab": ["B"], "alasan": "Ulurkan gelas sejauh lengan agar pelari bisa mengambil tanpa berhenti.", "bukti": "hold the cup out clearly at arm's length"},
+      {"n": 17, "teks": "marshals", "jawab": ["D"], "alasan": "Jaga penonton agar tidak masuk lintasan, terutama di titik penyeberangan.", "bukti": "Your main job is to keep spectators off the course"},
+      {"n": 18, "teks": "the baggage team", "jawab": ["A"], "alasan": "Cocokkan nomor bib dengan label tas.", "bukti": "Please check the number on the runner's bib carefully against the label on the bag."},
+      {"n": 19, "teks": "finish line volunteers", "jawab": ["E"], "alasan": "Beri selimut segera meski pelari tidak meminta.", "bukti": "please give them a blanket straight away, even if they don't ask for one."},
+      {"n": 20, "teks": "the clean-up team", "jawab": ["C"], "alasan": "Pisahkan botol plastik dari gelas kertas.", "bukti": "Please separate the plastic bottles from the paper cups"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A survey on student housing",
+   "konteks": "Two students, Freya and Daniel, are discussing a survey on student accommodation that they are doing for the students' union.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "F": {"nama": "Freya", "suara": "vctk:p240"},
+    "D": {"nama": "Daniel", "suara": "vctk:p232"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two students, Freya and Daniel, discussing a survey on student accommodation that they are doing for the students' union. First, you have some time to look at questions 21 to 26."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 26."],
+    ["F", "So, Daniel, we've had over six hundred responses to the housing survey. That's much better than I expected."],
+    ["D", "I think offering a prize draw helped. And sending it out through the course group chats, rather than by email."],
+    ["F", "Definitely. So, let's look at the results. The first question was about the main problem with accommodation. I assumed most people would say cost."],
+    ["D", "Cost was second, actually. The biggest complaint was about the condition of the housing: damp, mould and broken heating, especially in private rented houses."],
+    ["F", "That's worrying. And what about the university halls?"],
+    ["D", "People were generally happier with the condition of the halls, but a lot of them said they were too noisy, particularly at night."],
+    ["F", "I'm not surprised. What did people say about landlords?"],
+    ["D", "Quite a mixed picture. About half were satisfied, but many said landlords were slow to make repairs. Some had waited months for problems to be fixed."],
+    ["F", "And did many students know their rights as tenants?"],
+    ["D", "No. That was one of the most striking findings. Only about a fifth knew that landlords must protect their deposit in a government scheme."],
+    ["F", "So that's something the union could work on: better information."],
+    ["D", "Yes. Maybe a short guide for first-year students before they start looking for houses."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 27 to 30."],
+    ["F", "Now, how should we present the results to the union committee?"],
+    ["D", "I think we should start with the key findings, rather than going through every question. The committee won't have time for all the detail."],
+    ["F", "Agreed. And for the cost data, a graph would be clearer than a table, so they can see how rents have changed."],
+    ["D", "Good idea. What about the comments people wrote? Some of them were really powerful."],
+    ["F", "Let's include a few short quotations. They make the problems feel more real than numbers do. But we must remove any names, so nobody can be identified."],
+    ["D", "Of course. And should we make recommendations?"],
+    ["F", "Yes, but no more than three or four. If we suggest too many, they won't act on any of them."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "What helped the survey get so many responses?", "opsi": [["A", "sending it by email"], ["B", "sharing it in course group chats"], ["C", "asking tutors to promote it"]], "jawab": ["B"], "alasan": "Undian berhadiah dan disebar lewat grup chat kuliah, bukan email.", "bukti": "And sending it out through the course group chats, rather than by email."},
+      {"n": 22, "teks": "What was the biggest complaint about accommodation?", "opsi": [["A", "cost"], ["B", "poor condition"], ["C", "distance from campus"]], "jawab": ["B"], "alasan": "Biaya di urutan kedua; keluhan terbesar kondisi rumah (lembap, jamur, pemanas rusak).", "bukti": "The biggest complaint was about the condition of the housing"},
+      {"n": 23, "teks": "What did students say about university halls?", "opsi": [["A", "They were in poor condition."], ["B", "They were too noisy."], ["C", "They were too expensive."]], "jawab": ["B"], "alasan": "Kondisi aula cukup baik, tetapi terlalu bising.", "bukti": "but a lot of them said they were too noisy, particularly at night."},
+      {"n": 24, "teks": "What was the main criticism of landlords?", "opsi": [["A", "They were rude."], ["B", "They were slow to do repairs."], ["C", "They raised rents too often."]], "jawab": ["B"], "alasan": "Banyak pemilik lambat memperbaiki kerusakan.", "bukti": "but many said landlords were slow to make repairs."},
+      {"n": 25, "teks": "What proportion of students knew that deposits must be protected?", "opsi": [["A", "about 20%"], ["B", "about 50%"], ["C", "about 75%"]], "jawab": ["A"], "alasan": "Hanya sekitar seperlima.", "bukti": "Only about a fifth knew that landlords must protect their deposit"},
+      {"n": 26, "teks": "What do the students suggest the union could produce?", "opsi": [["A", "a list of good landlords"], ["B", "a guide for new students"], ["C", "a website for complaints"]], "jawab": ["B"], "alasan": "Panduan singkat untuk mahasiswa tahun pertama.", "bukti": "Maybe a short guide for first-year students before they start looking for houses."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Presenting the results",
+     "konten": "- Begin with the key {27}\n- Show cost data in a {28}\n- Include short quotations, but remove any {29}\n- Make no more than three or four {30}",
+     "soal": [
+      {"n": 27, "jawab": ["findings"], "alasan": "Mulai dengan temuan kunci.", "bukti": "I think we should start with the key findings"},
+      {"n": 28, "jawab": ["graph"], "alasan": "Grafik lebih jelas daripada tabel.", "bukti": "a graph would be clearer than a table"},
+      {"n": 29, "jawab": ["names"], "alasan": "Hapus nama agar tidak ada yang bisa dikenali.", "bukti": "But we must remove any names, so nobody can be identified."},
+      {"n": 30, "jawab": ["recommendations"], "alasan": "Rekomendasi tidak lebih dari tiga atau empat.", "bukti": "And should we make recommendations?"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Urban heat islands",
+   "konteks": "A lecture about why cities are hotter than the countryside.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "alba"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about why cities are hotter than the countryside. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good afternoon. Today's topic is the urban heat island, the phenomenon in which cities are significantly warmer than the surrounding countryside. The effect was first described in the early nineteenth century by an amateur scientist, Luke Howard, who recorded temperatures in London and found that the city was consistently warmer than nearby rural areas."],
+    ["P", "The difference can be considerable. In large cities, temperatures can be several degrees higher than in the surrounding area, and the effect is often strongest at night, rather than during the day. That's because buildings and roads absorb heat during the day and release it slowly after sunset."],
+    ["P", "There are several causes. The first is the materials cities are made of. Asphalt, concrete and brick absorb much more of the sun's energy than vegetation does, and dark surfaces, such as roads and roofs, are particularly effective at this. Second, cities have far less vegetation. Plants cool their surroundings by releasing water through their leaves, a process called evapotranspiration, which works rather like sweating. Third, the shape of cities matters. Tall buildings along narrow streets trap heat and block the wind, creating what are sometimes called urban canyons. And finally, human activities produce heat directly, from vehicles, factories and, increasingly, air conditioners, which pump hot air out of buildings into the street."],
+    ["P", "Why does this matter? The most serious consequence is for health. During heatwaves, high night-time temperatures prevent people's bodies from recovering, and older people and those with health conditions are particularly at risk. The European heatwave of two thousand and three is estimated to have caused around seventy thousand deaths, many of them in cities. Heat islands also increase energy use, because more air conditioning is needed, which in turn produces more heat and more emissions."],
+    ["P", "Fortunately, there are effective ways to reduce the effect. The simplest is to make surfaces lighter in colour so that they reflect more sunlight. In Los Angeles, for example, some streets have been painted with a reflective grey coating. Green roofs, which are covered with plants, help to cool buildings and absorb rainwater. Trees are perhaps the most valuable tool of all, because they provide both shade and cooling through evapotranspiration. Some cities, such as Melbourne, have set targets to increase their tree canopy cover substantially over the coming decades. And water features, such as fountains and restored rivers, can also cool the air around them."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Urban heat islands",
+     "konten": "# Background\n- First described by Luke Howard, who recorded temperatures in {31}\n- The effect is often strongest at {32}\n# Causes\n- Materials such as asphalt absorb more energy; {33} surfaces especially\n- Less vegetation: plants cool the air by evapotranspiration, similar to {34}\n- Tall buildings and narrow streets create urban {35}\n- Heat from vehicles, factories and air {36}\n# Effects\n- 2003 European heatwave: around {37} deaths\n# Solutions\n- Make surfaces lighter so they {38} sunlight\n- Green {39}\n- Trees: provide shade and cooling; Melbourne aims to increase tree {40}",
+     "soal": [
+      {"n": 31, "jawab": ["London"], "alasan": "Luke Howard mencatat suhu di London.", "bukti": "who recorded temperatures in London"},
+      {"n": 32, "jawab": ["night"], "alasan": "Efek paling kuat pada malam hari.", "bukti": "the effect is often strongest at night"},
+      {"n": 33, "jawab": ["dark"], "alasan": "Permukaan gelap sangat efektif menyerap energi.", "bukti": "and dark surfaces, such as roads and roofs, are particularly effective at this."},
+      {"n": 34, "jawab": ["sweating"], "alasan": "Evapotranspirasi mirip berkeringat.", "bukti": "which works rather like sweating."},
+      {"n": 35, "jawab": ["canyons"], "alasan": "Disebut urban canyons.", "bukti": "creating what are sometimes called urban canyons."},
+      {"n": 36, "jawab": ["conditioners", "conditioning"], "alasan": "AC memompa udara panas ke jalan.", "bukti": "and, increasingly, air conditioners"},
+      {"n": 37, "jawab": ["70,000", "70000"], "alasan": "Sekitar 70.000 kematian.", "bukti": "is estimated to have caused around seventy thousand deaths"},
+      {"n": 38, "jawab": ["reflect"], "alasan": "Permukaan lebih terang memantulkan sinar matahari.", "bukti": "so that they reflect more sunlight."},
+      {"n": 39, "jawab": ["roofs"], "alasan": "Atap hijau.", "bukti": "Green roofs, which are covered with plants"},
+      {"n": 40, "jawab": ["canopy", "cover"], "alasan": "Melbourne menargetkan peningkatan tutupan kanopi pohon.", "bukti": "have set targets to increase their tree canopy cover substantially"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "Who invented the telephone?",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>On 14 February 1876, two applications concerning the transmission of speech by electricity arrived at the United States Patent Office in Washington. One was filed by a lawyer acting for Alexander Graham Bell, a Scottish-born teacher of deaf people living in Boston. The other was a caveat, a formal notice of an invention still being developed, from Elisha Gray, an experienced electrical engineer from Chicago. Bell was granted the patent on 7 March, and three days later, according to his notebook, he spoke the first intelligible sentence ever transmitted by telephone to his assistant in the next room: 'Mr Watson, come here, I want to see you.'</p><p>The coincidence of the two applications has fuelled controversy ever since. Gray's caveat described a transmitter that used a liquid to vary the electrical resistance of a circuit, and Bell's famous first successful transmission used a similar liquid transmitter, which was not clearly described in his original application. Some historians have suggested that Bell, or his lawyers, may have learned of Gray's idea from a patent examiner. Bell always denied this, and the evidence remains inconclusive. Others claimed priority too. An Italian immigrant in New York, Antonio Meucci, had developed a device he called the telettrofono years earlier, but he was too poor to renew the caveat he had filed, and he died before the courts could settle his case. In 2002, the US House of Representatives passed a resolution recognising his contribution.</p><p>Whoever deserves the credit, it was Bell's company that turned the invention into a business. At first, many people were unconvinced. The telegraph company Western Union is said to have rejected an offer to buy Bell's patents, regarding the telephone as little more than a toy. Early telephones were sold in pairs and connected by a private wire, so that a business owner could, for example, speak to a factory from an office. The real breakthrough came with the telephone exchange, the first of which opened in New Haven, Connecticut, in 1878 with just 21 subscribers. Operators, at first mostly teenage boys and then, because the boys were often rude to customers, young women, connected calls by hand by plugging cables into a switchboard.</p><p>The telephone spread rapidly in cities, though more slowly in rural areas, where the cost of stringing wires over long distances was high. By 1900, there were around 1.4 million telephones in the United States. The first transcontinental call, between New York and San Francisco, was made in 1915, with Bell once again speaking to Watson. Automatic exchanges, which allowed callers to dial numbers themselves, gradually replaced operators during the twentieth century.</p><p>The social effects were profound. The telephone allowed businesses to coordinate activities over large distances and helped make possible the modern office and the skyscraper, since messages no longer had to be carried by hand. It changed social life too, allowing friends and family to stay in touch without meeting. Not everyone welcomed this. Some commentators worried that the telephone would encourage gossip and destroy the art of letter-writing, concerns that may sound familiar today.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Bell and Gray submitted their documents on the same day.", "jawab": ["TRUE"], "alasan": "Kedua dokumen tiba pada 14 Februari 1876.", "bukti": "On 14 February 1876, two applications concerning the transmission of speech by electricity arrived"},
+      {"n": 2, "teks": "Bell's original application clearly described a liquid transmitter.", "jawab": ["FALSE"], "alasan": "Pemancar cairan tidak dijelaskan dengan jelas dalam aplikasi aslinya.", "bukti": "which was not clearly described in his original application."},
+      {"n": 3, "teks": "It has been proved that Bell copied Gray's idea.", "jawab": ["FALSE"], "alasan": "Bukti masih belum meyakinkan.", "bukti": "the evidence remains inconclusive."},
+      {"n": 4, "teks": "Meucci lacked the money to maintain his legal claim.", "jawab": ["TRUE"], "alasan": "Meucci terlalu miskin untuk memperbarui caveat-nya.", "bukti": "but he was too poor to renew the caveat he had filed"},
+      {"n": 5, "teks": "Western Union later regretted its decision about Bell's patents.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut Western Union menolak tawaran; tidak ada info penyesalan."},
+      {"n": 6, "teks": "Telephones spread more slowly in the countryside than in cities.", "jawab": ["TRUE"], "alasan": "Lebih lambat di pedesaan karena biaya kabel jarak jauh tinggi.", "bukti": "though more slowly in rural areas"},
+      {"n": 7, "teks": "Bell was not involved in the first call across the United States.", "jawab": ["FALSE"], "alasan": "Bell kembali berbicara dengan Watson pada panggilan lintas benua 1915.", "bukti": "with Bell once again speaking to Watson."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "The early telephone",
+     "konten": "- Bell worked as a teacher of {8} people\n- Meucci called his device the {9}\n- Early telephones were sold in {10}\n- First exchange (1878): {11} subscribers\n- Operators connected calls using a {12}\n- By 1900, about {13} million telephones in the USA",
+     "soal": [
+      {"n": 8, "jawab": ["deaf"], "alasan": "Bell guru bagi orang tunarungu.", "bukti": "a Scottish-born teacher of deaf people living in Boston."},
+      {"n": 9, "jawab": ["telettrofono"], "alasan": "Meucci menamai alatnya telettrofono.", "bukti": "had developed a device he called the telettrofono years earlier"},
+      {"n": 10, "jawab": ["pairs"], "alasan": "Telepon awal dijual berpasangan.", "bukti": "Early telephones were sold in pairs"},
+      {"n": 11, "jawab": ["21"], "alasan": "Bursa pertama dengan 21 pelanggan.", "bukti": "in 1878 with just 21 subscribers."},
+      {"n": 12, "jawab": ["switchboard"], "alasan": "Operator menyambungkan panggilan di papan sambung.", "bukti": "by plugging cables into a switchboard."},
+      {"n": 13, "jawab": ["1.4"], "alasan": "Sekitar 1,4 juta telepon pada 1900.", "bukti": "By 1900, there were around 1.4 million telephones in the United States."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Buildings that bend",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Earthquakes themselves rarely kill people directly. It is the collapse of buildings that causes most deaths. This is why engineers say that 'earthquakes don't kill people, buildings do'. Over the past century, earthquake engineering has made enormous progress, and in countries that apply modern building codes strictly, the risk of collapse has been greatly reduced. Yet in many parts of the world, buildings remain dangerously vulnerable, and the difference between a moderate disaster and a catastrophe often depends on how well buildings were designed and built.</p><p><b>B</b> The basic challenge is that buildings are designed mainly to carry vertical loads: their own weight and that of the people and objects inside them. An earthquake shakes the ground from side to side, producing horizontal forces that many buildings are poorly equipped to resist. Modern design therefore aims not to make buildings completely rigid, which would be extremely expensive, but to make them ductile, able to bend and absorb energy without collapsing. A well-designed building may be badly damaged in a major earthquake, but it should remain standing long enough for people to escape.</p><p><b>C</b> Interestingly, some traditional buildings show remarkable resistance to earthquakes. Japan's tall wooden pagodas, some of which have stood for more than a thousand years, have very rarely collapsed. Engineers believe one reason is the central column, or shinbashira, which runs through the middle of the structure. Each floor is only loosely connected to the others, so that during an earthquake the floors move in opposite directions, like a snake, while the central column limits the movement. In Indonesia and other countries, traditional timber houses raised on posts have also often survived earthquakes better than modern buildings made of poorly reinforced concrete.</p><p><b>D</b> Among the most effective modern technologies is base isolation. Instead of being fixed directly to the ground, the building rests on flexible bearings, often made of layers of rubber and steel. When the ground shakes, the bearings move, while the building above moves much less. Base isolation is particularly valuable for hospitals and emergency centres, which need to continue working after an earthquake. Another approach is the use of dampers, devices that absorb energy, rather like shock absorbers in a car. Taipei 101, a skyscraper in Taiwan, contains a giant steel ball weighing over 600 tonnes, suspended near the top, which swings to counteract the movement of the building caused by wind and earthquakes.</p><p><b>E</b> Technology, however, is only part of the solution. Many deaths occur in buildings that were never designed by engineers at all, or in which building codes were ignored. In the 2023 earthquakes in Turkey and Syria, which killed more than fifty thousand people, many modern apartment blocks collapsed. Investigations pointed to poor-quality concrete, inadequate steel reinforcement and illegal alterations, and the authorities had repeatedly offered amnesties to owners of buildings that did not meet the regulations.</p><p><b>F</b> Improving existing buildings, known as retrofitting, is a major challenge, because most of the buildings that will be standing during the next earthquake have already been built. Retrofitting can be expensive, but simple measures, such as adding steel bracing or strengthening walls, can greatly improve safety. Some cities, such as Los Angeles and San Francisco, now require owners of the most vulnerable types of buildings to strengthen them. In poorer countries, engineers are developing low-cost techniques, for example using steel mesh and mortar to strengthen brick walls, that can be carried out by local builders.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"]],
+     "soal": [
+      {"n": 14, "teks": "a reason why making buildings completely rigid is not the aim", "jawab": ["B"], "alasan": "B: bangunan kaku total sangat mahal; tujuannya ulet (ductile).", "bukti": "but to make them ductile, able to bend and absorb energy without collapsing."},
+      {"n": 15, "teks": "an example of officials failing to enforce rules", "jawab": ["E"], "alasan": "E: otoritas berulang kali memberi amnesti pemilik bangunan yang melanggar.", "bukti": "and the authorities had repeatedly offered amnesties to owners of buildings that did not meet the regulations."},
+      {"n": 16, "teks": "a comparison with a part of a vehicle", "jawab": ["D"], "alasan": "D: damper seperti peredam kejut mobil.", "bukti": "rather like shock absorbers in a car."},
+      {"n": 17, "teks": "a reference to buildings that have lasted for many centuries", "jawab": ["C"], "alasan": "C: pagoda kayu Jepang berusia lebih dari seribu tahun.", "bukti": "some of which have stood for more than a thousand years"},
+      {"n": 18, "teks": "the fact that most future earthquake damage will be to buildings that already exist", "jawab": ["F"], "alasan": "F: sebagian besar bangunan yang berdiri saat gempa berikutnya sudah dibangun.", "bukti": "because most of the buildings that will be standing during the next earthquake have already been built."},
+      {"n": 19, "teks": "a common saying among engineers", "jawab": ["A"], "alasan": "A: 'earthquakes don't kill people, buildings do'.", "bukti": "This is why engineers say that 'earthquakes don't kill people, buildings do'."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 20, "teks": "Buildings are mainly designed to carry {20} loads.", "jawab": ["vertical"], "alasan": "Bangunan dirancang terutama menahan beban vertikal.", "bukti": "buildings are designed mainly to carry vertical loads"},
+      {"n": 21, "teks": "In a pagoda, the floors move in opposite directions, like a {21}.", "jawab": ["snake"], "alasan": "Lantai bergerak berlawanan seperti ular.", "bukti": "the floors move in opposite directions, like a snake"},
+      {"n": 22, "teks": "Base isolation bearings are often made of layers of {22} and steel.", "jawab": ["rubber"], "alasan": "Bantalan dari lapisan karet dan baja.", "bukti": "often made of layers of rubber and steel."},
+      {"n": 23, "teks": "Base isolation is especially useful for buildings such as {23}.", "jawab": ["hospitals"], "alasan": "Rumah sakit dan pusat darurat perlu tetap berfungsi.", "bukti": "Base isolation is particularly valuable for hospitals and emergency centres"},
+      {"n": 24, "teks": "The steel ball in Taipei 101 weighs more than {24} tonnes.", "jawab": ["600"], "alasan": "Bola baja lebih dari 600 ton.", "bukti": "a giant steel ball weighing over 600 tonnes"}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO causes of building collapse in the 2023 earthquakes are mentioned?",
+     "opsi": [["A", "poor-quality concrete"], ["B", "the age of the buildings"], ["C", "illegal changes to buildings"], ["D", "soft ground"], ["E", "tall, narrow designs"]],
+     "soal": [
+      {"n": 25, "jawab": ["A"], "alasan": "Beton berkualitas rendah.", "bukti": "Investigations pointed to poor-quality concrete"},
+      {"n": 26, "jawab": ["C"], "alasan": "Perubahan ilegal pada bangunan. Usia bangunan justru disebut modern.", "bukti": "and illegal alterations"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Meat without animals?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In August 2013, in front of journalists in London, a food critic took a bite of a hamburger and pronounced it 'close to meat'. The burger had been grown in a laboratory from cells taken from a cow, by a team led by the Dutch scientist Mark Post, and it had cost around 250,000 euros to produce. The demonstration attracted worldwide attention and launched an industry. Within a decade, more than a hundred companies were working on what is now usually called cultivated meat, and in 2020 Singapore became the first country to approve its sale, allowing a restaurant to serve chicken grown from cells.</p><p>The process begins with a small sample of cells taken from a living animal. These are placed in a nutrient-rich liquid, known as a growth medium, inside large steel tanks called bioreactors, where they multiply. The cells can then be encouraged to develop into muscle and fat and formed into products. Simple products, such as minced meat for burgers or chicken nuggets, are relatively straightforward; recreating the complex structure of a steak, with its fibres, fat and blood vessels, is far more difficult.</p><p>Supporters argue that cultivated meat could solve some of the most serious problems associated with livestock farming. Raising animals for food uses around three quarters of the world's agricultural land and is responsible for a significant share of greenhouse gas emissions. It is a major cause of deforestation and water pollution. Cultivated meat could, in theory, be produced using far less land, and without the need to slaughter animals, which appeals to many people concerned about animal welfare. It could also reduce the risk of diseases passing from animals to humans, and the use of antibiotics in farming.</p><p>I am sympathetic to these aims, but I believe the obstacles are greater than the industry's supporters often admit. The first is cost. Although prices have fallen dramatically since 2013, cultivated meat remains far more expensive than conventional meat, largely because the growth medium is costly and production must take place in sterile conditions to prevent contamination. Scaling up production to compete with industrial farming would require enormous investment in bioreactors, and some analysts doubt whether it can ever be done at a competitive price.</p><p>The second concerns the environmental benefits themselves. Growing cells requires large amounts of energy to keep bioreactors at the right temperature and to produce the ingredients of the growth medium. If this energy comes from fossil fuels, the climate benefit compared with some forms of conventional meat, particularly chicken, may be small or even negative. Much depends on whether production can be powered by renewable energy.</p><p>The third obstacle is public acceptance. Surveys suggest that many consumers are uneasy about eating meat grown in a laboratory, often describing it as unnatural. Several American states and Italy have even passed laws banning its sale, sometimes under pressure from farmers. Whether such resistance fades, as it did for many other food technologies, remains to be seen.</p><p>None of this means that research on cultivated meat should be abandoned. But it would be unwise to treat it as the solution to the environmental problems of meat production. Plant-based foods, which already exist and are far cheaper, together with policies to reduce meat consumption and improve farming practices, are likely to make a much larger difference in the coming decades.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "What happened in Singapore in 2020?", "opsi": [["A", "The first cultivated burger was eaten."], ["B", "The sale of cultivated meat was approved."], ["C", "Cultivated meat was banned."], ["D", "A new production method was invented."]], "jawab": ["B"], "alasan": "Singapura negara pertama yang menyetujui penjualannya.", "bukti": "in 2020 Singapore became the first country to approve its sale"},
+      {"n": 28, "teks": "According to the writer, which product is the most difficult to produce?", "opsi": [["A", "minced meat"], ["B", "chicken nuggets"], ["C", "steak"], ["D", "burgers"]], "jawab": ["C"], "alasan": "Meniru struktur kompleks steak jauh lebih sulit.", "bukti": "recreating the complex structure of a steak, with its fibres, fat and blood vessels, is far more difficult."},
+      {"n": 29, "teks": "Why is cultivated meat still expensive?", "opsi": [["A", "There are too few companies."], ["B", "The growth medium is costly and conditions must be sterile."], ["C", "Farmers have opposed it."], ["D", "It must be imported."]], "jawab": ["B"], "alasan": "Media pertumbuhan mahal dan produksi harus steril.", "bukti": "largely because the growth medium is costly and production must take place in sterile conditions"},
+      {"n": 30, "teks": "The writer suggests that the climate benefits of cultivated meat depend on", "opsi": [["A", "the type of animal cells used."], ["B", "the source of the energy used."], ["C", "the size of the bioreactors."], ["D", "consumer demand."]], "jawab": ["B"], "alasan": "Banyak bergantung pada apakah produksi memakai energi terbarukan.", "bukti": "Much depends on whether production can be powered by renewable energy."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "How cultivated meat is made",
+     "konten": "Cells taken from an animal are placed in a growth {31}, inside steel tanks known as {32}, where they multiply. Livestock farming uses around three quarters of the world's agricultural {33} and is a major cause of {34} and water pollution.",
+     "soal": [
+      {"n": 31, "jawab": ["medium"], "alasan": "Cairan kaya nutrisi disebut growth medium.", "bukti": "known as a growth medium"},
+      {"n": 32, "jawab": ["bioreactors"], "alasan": "Tangki baja disebut bioreaktor.", "bukti": "inside large steel tanks called bioreactors"},
+      {"n": 33, "jawab": ["land"], "alasan": "Sekitar tiga perempat lahan pertanian dunia.", "bukti": "uses around three quarters of the world's agricultural land"},
+      {"n": 34, "jawab": ["deforestation"], "alasan": "Penyebab utama deforestasi.", "bukti": "It is a major cause of deforestation and water pollution."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 35, "teks": "The writer agrees with the goals of cultivated meat supporters.", "jawab": ["YES"], "alasan": "Penulis bersimpati pada tujuan-tujuan itu.", "bukti": "I am sympathetic to these aims"},
+      {"n": 36, "teks": "Supporters of the industry are fully honest about its difficulties.", "jawab": ["NO"], "alasan": "Hambatannya lebih besar daripada yang sering diakui pendukung.", "bukti": "I believe the obstacles are greater than the industry's supporters often admit."},
+      {"n": 37, "teks": "Cultivated meat will always be worse for the climate than chicken.", "jawab": ["NO"], "alasan": "Penulis bilang manfaatnya 'may be small or even negative' tergantung energi, bukan selalu lebih buruk.", "bukti": "If this energy comes from fossil fuels, the climate benefit compared with some forms of conventional meat, particularly chicken, may be small or even negative."},
+      {"n": 38, "teks": "Cultivated meat tastes worse than conventional meat.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya mengutip kritikus 2013 ('close to meat'); penulis tidak menilai rasa."},
+      {"n": 39, "teks": "Research on cultivated meat should stop.", "jawab": ["NO"], "alasan": "Penelitian tidak boleh dihentikan.", "bukti": "None of this means that research on cultivated meat should be abandoned."},
+      {"n": 40, "teks": "Plant-based foods are likely to have a greater impact than cultivated meat in the near future.", "jawab": ["YES"], "alasan": "Makanan nabati dan kebijakan kemungkinan memberi dampak jauh lebih besar.", "bukti": "are likely to make a much larger difference in the coming decades."}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The table below shows the percentage of households with internet access in five countries in 2005, 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The table compares the proportion of households with access to the internet in five countries at ten-year intervals between 2005 and 2025.\n\nOverall, internet access increased substantially in all five countries over the period. Country A consistently had the highest level of access, while Country E had the lowest, although the gap between the countries narrowed considerably, and Country E saw by far the fastest growth.\n\nIn 2005, access ranged widely, from 65% of households in Country A to just 3% in Country E. Countries B and C had moderate levels, at 48% and 30% respectively, while only 12% of households in Country D were connected.\n\nBy 2015, Country A had reached 88%, and Country B had risen to 79%. Country C more than doubled to 64%, and Country D nearly quadrupled to 45%. Country E's figure also increased significantly, to 22%.\n\nIn 2025, access in Countries A and B was almost universal, at 97% and 95%. Country C reached 88%, and Country D 80%. Most strikingly, Country E rose to 68%, more than twenty times its 2005 level, though it remained the least connected country.",
+   "data": {
+    "grafik": {"jenis": "tabel", "judul": "Households with internet access (%)", "kolom": ["Country", "2005", "2015", "2025"], "baris": [["Country A", "65", "88", "97"], ["Country B", "48", "79", "95"], ["Country C", "30", "64", "88"], ["Country D", "12", "45", "80"], ["Country E", "3", "22", "68"]]},
+    "poin": [
+     "Pendahuluan: parafrase (proportion of households, ten-year intervals).",
+     "Overview: semua naik; A tertinggi, E terendah; kesenjangan menyempit; E tumbuh tercepat.",
+     "Satu paragraf per tahun dengan rentang nilai.",
+     "Gunakan kelipatan (more than doubled, nearly quadrupled, more than twenty times).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["at ten-year intervals", "increased substantially", "consistently had the highest", "narrowed considerably", "ranged widely, from ... to ...", "respectively", "nearly quadrupled", "almost universal", "most strikingly"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some employers prefer to hire younger workers, while others think older workers are more valuable.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "As populations age in many countries, the question of whether younger or older employees make better workers has become increasingly important. Some employers favour younger staff, while others value the qualities that come with age. In my opinion, both groups bring distinct strengths, and the most successful organisations are those that combine them.\n\nThere are several reasons why some employers prefer younger workers. Young people are often more familiar with new technology and may adapt more quickly to changes in working methods. They are also generally cheaper to employ, since salaries tend to rise with experience, and they may be more willing to work long hours, travel or relocate. In fast-changing industries such as technology and digital media, these qualities can be particularly valuable.\n\nOn the other hand, older workers have important advantages. Their experience allows them to deal with complex problems and difficult situations calmly, drawing on knowledge that cannot be learned from textbooks. They often have extensive professional networks and a deep understanding of their industry. Research also suggests that older employees tend to be more loyal, changing jobs less frequently, which reduces the considerable costs of recruiting and training new staff. In my own field, the most experienced technicians are often the ones who can diagnose unusual equipment failures that younger colleagues have never encountered.\n\nIn my view, choosing between the two groups is a mistake. Mixed-age teams can benefit from the energy and technical skills of younger workers and the judgement and experience of older ones. Mentoring schemes, in which experienced employees guide newer colleagues, and reverse mentoring, in which younger staff help older colleagues with new technology, allow knowledge to flow in both directions. Discriminating against either group also wastes talent and, in many countries, is illegal.\n\nIn conclusion, although younger and older workers each have particular strengths, employers should not favour one over the other. Instead, they should build diverse teams that make the most of what every generation can offer.",
+   "data": {
+    "poin": [
+      "Posisi: keduanya punya kekuatan; gabungkan (dinyatakan di pendahuluan).",
+      "Paragraf alasan memilih pekerja muda (teknologi, biaya, fleksibilitas).",
+      "Paragraf alasan memilih pekerja tua (pengalaman, jaringan, loyalitas) + contoh pribadi.",
+      "Paragraf opini dengan solusi konkret (mentoring dan reverse mentoring).",
+      "Minimal 250 kata."
+    ],
+    "kosakata": ["as populations age", "bring distinct strengths", "adapt more quickly", "relocate", "drawing on knowledge", "extensive professional networks", "considerable costs of recruiting", "mixed-age teams", "reverse mentoring", "make the most of"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Phones and hot weather",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about telephones. Do you prefer calling people or sending messages?", "model": "Messaging, most of the time, because it's quicker and the other person can reply when they're free. But for anything important or emotional, I'd rather call."},
+     {"q": "Do you remember your first mobile phone?", "model": "Yes, it was a very basic phone with buttons, which I got when I was about fifteen. I could only make calls and send texts, but I was incredibly proud of it."},
+     {"q": "Do you think people spend too much time on their phones?", "model": "I think so, myself included. It's become a habit to check the phone constantly, even when we're with other people, which isn't very polite."},
+     {"q": "Now let's talk about hot weather. Do you like hot weather?", "model": "I'm used to it, because it's hot all year where I live. But I prefer it when there's a breeze, especially near the coast."},
+     {"q": "What do people in your city do to stay cool?", "model": "Most people try to stay indoors in the middle of the day, ideally with a fan or air conditioning. In the evenings, a lot of people go to the beach or sit outside where it's cooler."},
+     {"q": "Has the weather where you live changed in recent years?", "model": "People say it's become hotter, and I think that's true. Older residents often tell me they remember cooler nights when they were young."}
+    ],
+    "kosakata": ["I'd rather call", "incredibly proud of it", "myself included", "it's become a habit", "I'm used to it", "a breeze", "in the middle of the day", "older residents"],
+    "tips": ["'Myself included' adalah cara alami mengakui diri termasuk.", "Untuk pertanyaan 'changed?', kutip orang lain (older residents) sebagai bukti."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A piece of technology you use",
+   "teks": "I'd like to talk about a piece of technology that's very important in my work: a seismometer, which is an instrument that measures ground movement caused by earthquakes.\n\nIt doesn't look very impressive. The kind we use is a metal cylinder about the size of a large flask, which is placed in a small, sealed room called a vault, usually built on solid rock to reduce noise. Inside, there's a very sensitive sensor that can detect movements far smaller than a human hair, and it's connected to a digitiser and a computer that sends the data to our office in real time.\n\nI use the data from these instruments every day. When an earthquake happens, the signals from several stations allow us to calculate where it occurred and how big it was, usually within a few minutes. We also check the stations regularly to make sure they're working properly, because noise from wind, traffic or even animals can affect the data.\n\nWhat I find fascinating is how much information these instruments capture. They don't only record local earthquakes; they can detect large earthquakes on the other side of the world, and even ocean waves, explosions and changes in the Earth's structure.\n\nI think it's important because it helps to protect people. The faster we can locate an earthquake and estimate its size, the faster we can issue warnings, for example about a possible tsunami. Without seismometers, we would know very little about what happens beneath our feet.",
+   "data": {
+    "kartu": {"topik": "Describe a piece of technology that you use often.", "poin": ["what it is", "what it looks like", "how you use it"], "penutup": "and explain why it is important to you."},
+    "kosakata": ["doesn't look very impressive", "about the size of", "sealed", "far smaller than", "in real time", "make sure they're working properly", "capture", "beneath our feet"],
+    "tips": ["Jelaskan istilah teknis dengan bahasa sederhana (seismometer, vault).", "Struktur 'The faster..., the faster...' adalah tata bahasa tingkat lanjut.", "Akhiri dengan manfaat bagi masyarakat."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Technology and work",
+   "data": {
+    "pertanyaan": [
+     {"q": "How has technology changed the way people work?", "model": "Enormously. Tasks that used to take days, like processing data or sending documents, now take minutes. Many people can also work from anywhere, which has given them more flexibility. On the other hand, it's harder to switch off, because work follows people home on their phones."},
+     {"q": "Will robots and artificial intelligence replace many jobs?", "model": "I think they'll replace some tasks rather than entire jobs, at least in the near future. Routine, repetitive work is the most likely to be automated. But new jobs will also appear, as they always have with new technology. The challenge is making sure workers can retrain."},
+     {"q": "Do older people find it harder to adapt to new technology?", "model": "On average, perhaps, but it varies a lot. Many older people are very capable with technology, especially if they use it regularly. Often the issue is not ability but confidence, or the fact that new systems are designed with younger users in mind."},
+     {"q": "Should schools teach children to code?", "model": "I think basic coding is valuable, because it teaches logical thinking and problem-solving, which are useful in any career. But I wouldn't make it a major subject for everyone. Skills like communication and critical thinking are just as important, and they're harder for machines to replace."}
+    ],
+    "kosakata": ["enormously", "switch off", "replace some tasks rather than entire jobs", "routine, repetitive work", "retrain", "it varies a lot", "with younger users in mind", "logical thinking", "harder for machines to replace"],
+    "tips": ["Prediksi yang berhati-hati ('at least in the near future') terdengar matang.", "Bedakan 'ability' dan 'confidence' — distingsi seperti ini menaikkan skor ide."]
+   }
+  }
+ ]
+}

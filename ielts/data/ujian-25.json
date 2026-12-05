@@ -1,0 +1,1787 @@
+{
+ "nomor": 25,
+ "judul": "Cotton, Comets and Curiosity",
+ "tema": "Booking a driving lesson · volunteering at a nature reserve · evaluating a language exchange · the science of comets · the cotton trade · seed banks · curiosity and learning",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Booking driving lessons",
+   "konteks": "A young man is phoning a driving school to book lessons.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Driving school receptionist",
+     "suara": "kristin"
+    },
+    "C": {
+     "nama": "Tariq",
+     "suara": "vctk:p251"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 25. Listening. Part 1. You will hear a young man phoning a driving school to book lessons. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good afternoon, Greenway Driving School."
+    ],
+    [
+     "C",
+     "Hi. I'd like to book some driving lessons, please."
+    ],
+    [
+     "A",
+     "Of course. Have you had any lessons before?"
+    ],
+    [
+     "C",
+     "A few, with my dad, but nothing professional."
+    ],
+    [
+     "A",
+     "OK. Do you have a provisional licence?"
+    ],
+    [
+     "C",
+     "Yes, I got it last month."
+    ],
+    [
+     "A",
+     "Great. Our lessons last ninety minutes, because we find that's better than one hour for beginners. You get more time actually driving."
+    ],
+    [
+     "C",
+     "How much does a lesson cost?"
+    ],
+    [
+     "A",
+     "Forty-two pounds. But if you buy a block of ten lessons in advance, it's three hundred and eighty, which saves you forty pounds."
+    ],
+    [
+     "C",
+     "I'll start with one lesson and see how it goes."
+    ],
+    [
+     "A",
+     "That's sensible. Would you prefer a manual or an automatic car?"
+    ],
+    [
+     "C",
+     "Automatic, I think. It seems easier, and most new cars are automatic now anyway."
+    ],
+    [
+     "A",
+     "That's true. Just remember that if you pass your test in an automatic, you can't drive a manual car."
+    ],
+    [
+     "C",
+     "That's fine."
+    ],
+    [
+     "A",
+     "The instructor will pick you up from your home, your workplace or your college. Which would you prefer?"
+    ],
+    [
+     "C",
+     "College, please. Hillside College, on Park Avenue."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "A",
+     "When would you like your first lesson?"
+    ],
+    [
+     "C",
+     "Is next Wednesday possible? I finish college at three."
+    ],
+    [
+     "A",
+     "Yes, we have Wednesday at three thirty, with an instructor called Maria. She's very patient with beginners."
+    ],
+    [
+     "C",
+     "Perfect."
+    ],
+    [
+     "A",
+     "Can I take your name?"
+    ],
+    [
+     "C",
+     "Tariq Hussain."
+    ],
+    [
+     "A",
+     "Is that T. A. R. I. Q.?"
+    ],
+    [
+     "C",
+     "That's right."
+    ],
+    [
+     "A",
+     "Thanks. Please bring your provisional licence and your glasses, if you need them for driving."
+    ],
+    [
+     "C",
+     "I don't wear glasses."
+    ],
+    [
+     "A",
+     "Fine. Also, I'd recommend downloading the free app for the theory test. You need to pass that before you can book the practical test."
+    ],
+    [
+     "C",
+     "OK. How do I pay?"
+    ],
+    [
+     "A",
+     "You can pay the instructor by card at the end of the lesson."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Greenway Driving School",
+     "konten": "- Length of each lesson: {1} minutes\n- Cost of one lesson: £{2}\n- Block of ten lessons: £{3}\n- Type of car: {4}\n- Pick-up point: Hillside College, on {5} Avenue\n- First lesson: Wednesday at {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "90",
+        "ninety"
+       ],
+       "alasan": "Pelajaran 90 menit.",
+       "bukti": "Our lessons last ninety minutes"
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "42",
+        "forty-two"
+       ],
+       "alasan": "£42 per pelajaran.",
+       "bukti": "Forty-two pounds."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "380"
+       ],
+       "alasan": "Paket sepuluh £380.",
+       "bukti": "it's three hundred and eighty"
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "automatic"
+       ],
+       "alasan": "Memilih mobil otomatis.",
+       "bukti": "Automatic, I think."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "Park"
+       ],
+       "alasan": "Park Avenue.",
+       "bukti": "Hillside College, on Park Avenue."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "3.30",
+        "3:30"
+       ],
+       "alasan": "Rabu pukul 15.30 (bukan 3, saat kuliah selesai).",
+       "bukti": "we have Wednesday at three thirty"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Other details",
+     "konten": "- Instructor's name: {7}\n- Student's first name: {8}\n- Download the free app for the {9} test\n- Pay the instructor by {10}",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "Maria"
+       ],
+       "alasan": "Instruktur bernama Maria.",
+       "bukti": "with an instructor called Maria."
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "Tariq"
+       ],
+       "alasan": "Nama dieja T-A-R-I-Q.",
+       "bukti": "Is that T. A. R. I. Q.?"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "theory"
+       ],
+       "alasan": "Aplikasi untuk ujian teori.",
+       "bukti": "downloading the free app for the theory test."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "card"
+       ],
+       "alasan": "Bayar dengan kartu.",
+       "bukti": "You can pay the instructor by card"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Volunteering at a nature reserve",
+   "konteks": "A warden is speaking to new volunteers at a wetland nature reserve.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Reserve warden",
+     "suara": "vctk:p232"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a warden speaking to new volunteers at a wetland nature reserve. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Morning, everyone. I'm Simon, the senior warden here at Marsh End, and I'd like to thank you all for volunteering with us."
+    ],
+    [
+     "R",
+     "Let me start with some background. The reserve covers about four hundred hectares of reed beds, lagoons and wet grassland. Fifty years ago, most of it was farmland, but it was flooded deliberately to create habitat for wetland birds."
+    ],
+    [
+     "R",
+     "It's been a real success. The reserve is now one of the most important sites in the country for the bittern, a shy bird related to the heron. When the reserve opened, there were none here. Last year, we counted twelve calling males."
+    ],
+    [
+     "R",
+     "Our volunteers do a huge range of work. The most important task in winter is cutting the reeds. If we didn't cut them, the reed beds would gradually dry out and turn into woodland, and the bitterns would lose their habitat."
+    ],
+    [
+     "R",
+     "Please make sure you always wear the waterproof boots we provide, and never go into the reed beds on your own. The ground can be very soft, and it's easy to get stuck."
+    ],
+    [
+     "R",
+     "And one more thing: please don't feed the birds. Bread is particularly bad for them, and it pollutes the water."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now, let me explain the other volunteer roles, so you can think about what you'd like to do."
+    ],
+    [
+     "R",
+     "In the visitor centre, volunteers welcome visitors, answer questions and sell guidebooks. You don't need to be an expert, but it helps if you enjoy talking to people."
+    ],
+    [
+     "R",
+     "Our survey volunteers count birds once a month. This role does need some experience in identifying birds, so we usually ask people to shadow an experienced surveyor for a few months first."
+    ],
+    [
+     "R",
+     "The education team runs activities for school groups, mainly pond dipping, where children catch and identify small creatures in the water. This team needs volunteers who are available on weekdays."
+    ],
+    [
+     "R",
+     "Our maintenance team repairs paths, fences and the bird hides. If you have any building or carpentry skills, we'd love to hear from you."
+    ],
+    [
+     "R",
+     "And finally, our photography volunteers take pictures for our website and leaflets. You'll need your own camera, but we'll give you access to areas that are closed to the public."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "What was most of the reserve fifty years ago?",
+       "opsi": [
+        [
+         "A",
+         "woodland"
+        ],
+        [
+         "B",
+         "farmland"
+        ],
+        [
+         "C",
+         "a lake"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Dulunya lahan pertanian yang sengaja digenangi.",
+       "bukti": "most of it was farmland"
+      },
+      {
+       "n": 12,
+       "teks": "How many bitterns were at the reserve when it opened?",
+       "opsi": [
+        [
+         "A",
+         "none"
+        ],
+        [
+         "B",
+         "two"
+        ],
+        [
+         "C",
+         "twelve"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Saat dibuka tidak ada; tahun lalu 12 jantan.",
+       "bukti": "When the reserve opened, there were none here."
+      },
+      {
+       "n": 13,
+       "teks": "Why are the reeds cut in winter?",
+       "opsi": [
+        [
+         "A",
+         "to sell them"
+        ],
+        [
+         "B",
+         "to stop the reed beds becoming woodland"
+        ],
+        [
+         "C",
+         "to make paths for visitors"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Agar tidak mengering menjadi hutan.",
+       "bukti": "the reed beds would gradually dry out and turn into woodland"
+      },
+      {
+       "n": 14,
+       "teks": "Why should volunteers not enter the reed beds alone?",
+       "opsi": [
+        [
+         "A",
+         "The ground is very soft."
+        ],
+        [
+         "B",
+         "The birds may be disturbed."
+        ],
+        [
+         "C",
+         "There are dangerous animals."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Tanah sangat lunak, mudah terjebak.",
+       "bukti": "The ground can be very soft, and it's easy to get stuck."
+      },
+      {
+       "n": 15,
+       "teks": "Why should visitors not feed the birds bread?",
+       "opsi": [
+        [
+         "A",
+         "It attracts rats."
+        ],
+        [
+         "B",
+         "It pollutes the water."
+        ],
+        [
+         "C",
+         "It is too expensive."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Roti buruk bagi burung dan mencemari air.",
+       "bukti": "and it pollutes the water."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the warden say about each volunteer role?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Comments",
+     "opsi": [
+      [
+       "A",
+       "You must be free during the week."
+      ],
+      [
+       "B",
+       "You will be allowed into restricted areas."
+      ],
+      [
+       "C",
+       "Practical skills would be welcome."
+      ],
+      [
+       "D",
+       "You should enjoy social contact."
+      ],
+      [
+       "E",
+       "You will need to train with someone first."
+      ],
+      [
+       "F",
+       "You must work at weekends."
+      ],
+      [
+       "G",
+       "You will be paid expenses."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 16,
+       "teks": "visitor centre",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Membantu jika senang berbicara dengan orang.",
+       "bukti": "it helps if you enjoy talking to people."
+      },
+      {
+       "n": 17,
+       "teks": "surveys",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Mengikuti surveyor berpengalaman beberapa bulan dulu.",
+       "bukti": "we usually ask people to shadow an experienced surveyor for a few months first."
+      },
+      {
+       "n": 18,
+       "teks": "education",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Butuh relawan yang tersedia di hari kerja.",
+       "bukti": "This team needs volunteers who are available on weekdays."
+      },
+      {
+       "n": 19,
+       "teks": "maintenance",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Keterampilan bangunan atau pertukangan.",
+       "bukti": "If you have any building or carpentry skills, we'd love to hear from you."
+      },
+      {
+       "n": 20,
+       "teks": "photography",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Akses ke area yang tertutup bagi publik.",
+       "bukti": "we'll give you access to areas that are closed to the public."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Evaluating a language exchange",
+   "konteks": "Two students, Chloe and Kenji, are discussing their evaluation of a university language exchange programme.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "C": {
+     "nama": "Chloe",
+     "suara": "vctk:p243"
+    },
+    "K": {
+     "nama": "Kenji",
+     "suara": "vctk:p245"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two students, Chloe and Kenji, discussing their evaluation of a university language exchange programme. First, you have some time to look at questions 21 to 26."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 26."
+    ],
+    [
+     "C",
+     "So, Kenji, we've got all the questionnaire responses for the language exchange evaluation. Shall we go through the main points?"
+    ],
+    [
+     "K",
+     "Sure. First, participation. Around three hundred students signed up this year, but only about half kept meeting their partner for the whole term."
+    ],
+    [
+     "C",
+     "Why did the others stop?"
+    ],
+    [
+     "K",
+     "The most common reason was lack of time. Lots of people said their coursework got heavier in the second half of the term."
+    ],
+    [
+     "C",
+     "I thought it would be personality clashes with their partners."
+    ],
+    [
+     "K",
+     "That was mentioned, but much less often."
+    ],
+    [
+     "C",
+     "What about the benefits people reported?"
+    ],
+    [
+     "K",
+     "The biggest one was confidence in speaking. Hardly anyone said their grammar improved, but almost everyone said they felt less nervous about speaking."
+    ],
+    [
+     "C",
+     "That makes sense. And did people prefer meeting in person or online?"
+    ],
+    [
+     "K",
+     "In person, by a large margin. They said it felt more natural, and they could do things together, like going to cafés."
+    ],
+    [
+     "C",
+     "One thing I noticed in the comments was that people wanted more structure. They didn't always know what to talk about."
+    ],
+    [
+     "K",
+     "Yes, some suggested having a list of topics for each week."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 27 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 27 to 30."
+    ],
+    [
+     "C",
+     "So, what recommendations should we make?"
+    ],
+    [
+     "K",
+     "First, I think the matching process could be improved. At the moment, partners are matched only by language. We could also match them by interests, so they have more to talk about."
+    ],
+    [
+     "C",
+     "Good. And what about the time problem?"
+    ],
+    [
+     "K",
+     "Maybe shorter meetings, say thirty minutes instead of an hour. People might find that easier to fit in."
+    ],
+    [
+     "C",
+     "I'd also suggest a social event at the start of term, so people can meet several potential partners before choosing one."
+    ],
+    [
+     "K",
+     "That's a nice idea. And to keep people motivated, we could give a certificate to those who complete the term."
+    ],
+    [
+     "C",
+     "Employers might value that. Let's include it."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "What proportion of students continued for the whole term?",
+       "opsi": [
+        [
+         "A",
+         "about a quarter"
+        ],
+        [
+         "B",
+         "about half"
+        ],
+        [
+         "C",
+         "about three quarters"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Hanya sekitar separuh.",
+       "bukti": "but only about half kept meeting their partner for the whole term."
+      },
+      {
+       "n": 22,
+       "teks": "What was the main reason students stopped?",
+       "opsi": [
+        [
+         "A",
+         "lack of time"
+        ],
+        [
+         "B",
+         "problems with partners"
+        ],
+        [
+         "C",
+         "lack of interest"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Alasan paling umum: kurang waktu.",
+       "bukti": "The most common reason was lack of time."
+      },
+      {
+       "n": 23,
+       "teks": "What was the biggest benefit reported?",
+       "opsi": [
+        [
+         "A",
+         "better grammar"
+        ],
+        [
+         "B",
+         "more confidence in speaking"
+        ],
+        [
+         "C",
+         "new friendships"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kepercayaan diri berbicara.",
+       "bukti": "The biggest one was confidence in speaking."
+      },
+      {
+       "n": 24,
+       "teks": "How did most students prefer to meet?",
+       "opsi": [
+        [
+         "A",
+         "online"
+        ],
+        [
+         "B",
+         "in person"
+        ],
+        [
+         "C",
+         "in groups"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Bertatap muka, dengan selisih besar.",
+       "bukti": "In person, by a large margin."
+      },
+      {
+       "n": 25,
+       "teks": "What did students say they needed?",
+       "opsi": [
+        [
+         "A",
+         "more structure"
+        ],
+        [
+         "B",
+         "more partners"
+        ],
+        [
+         "C",
+         "more teachers"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Ingin lebih banyak struktur.",
+       "bukti": "people wanted more structure."
+      },
+      {
+       "n": 26,
+       "teks": "What did some students suggest?",
+       "opsi": [
+        [
+         "A",
+         "weekly topics"
+        ],
+        [
+         "B",
+         "online tests"
+        ],
+        [
+         "C",
+         "longer meetings"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Daftar topik setiap minggu.",
+       "bukti": "some suggested having a list of topics for each week."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Recommendations",
+     "konten": "- Match partners by {27} as well as language\n- Make meetings {28} minutes long\n- Hold a {29} event at the start of term\n- Give a {30} to those who complete the term",
+     "soal": [
+      {
+       "n": 27,
+       "jawab": [
+        "interests"
+       ],
+       "alasan": "Dicocokkan berdasarkan minat.",
+       "bukti": "We could also match them by interests"
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "30",
+        "thirty"
+       ],
+       "alasan": "Pertemuan 30 menit.",
+       "bukti": "say thirty minutes instead of an hour."
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "social"
+       ],
+       "alasan": "Acara sosial di awal semester.",
+       "bukti": "I'd also suggest a social event at the start of term"
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "certificate"
+       ],
+       "alasan": "Sertifikat untuk yang menyelesaikan.",
+       "bukti": "we could give a certificate to those who complete the term."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Comets",
+   "konteks": "A lecture about comets and what they reveal about the solar system.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "john"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about comets and what they reveal about the solar system. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good afternoon. Today we're going to talk about comets. For most of history, comets were seen as signs of disaster, appearing suddenly and unpredictably in the sky. Today we know they're among the oldest and least changed objects in the solar system, and they can tell us a great deal about how it formed."
+    ],
+    [
+     "P",
+     "The core of a comet, called the nucleus, is usually only a few kilometres across. The astronomer Fred Whipple famously described it as a dirty snowball, a mixture of ice, dust and rock. In fact, space missions have shown that most comets contain more dust than ice, so some scientists now prefer the term icy dirtball."
+    ],
+    [
+     "P",
+     "Far from the sun, the nucleus is frozen and inactive. But as a comet approaches the sun, the ice turns directly into gas, carrying dust with it. This forms a huge cloud around the nucleus, called the coma, which can be larger than the sun itself. Comets also develop tails. There are usually two: a dust tail, which is curved, and a straight tail of gas, which glows blue. Importantly, the tails always point away from the sun, pushed by sunlight and the solar wind, so when a comet is moving away from the sun, its tail actually goes in front of it."
+    ],
+    [
+     "P",
+     "Where do comets come from? Short-period comets, which take less than two hundred years to orbit the sun, mostly come from a region beyond Neptune called the Kuiper Belt. Long-period comets, which may take thousands or even millions of years, come from the Oort Cloud, a vast, distant shell of icy objects surrounding the solar system, which has never been directly observed."
+    ],
+    [
+     "P",
+     "In two thousand and fourteen, the European Space Agency's Rosetta spacecraft became the first to orbit a comet, and it sent a small lander called Philae to the surface. The landing didn't go as planned; Philae bounced and came to rest in the shadow of a cliff, where its solar panels couldn't get enough light. Even so, it collected valuable data. Rosetta found that the water on the comet had a different chemical signature from the water in Earth's oceans, which suggests that comets like this one were not the main source of Earth's water, as some scientists had proposed."
+    ],
+    [
+     "P",
+     "However, Rosetta did detect organic molecules, including the amino acid glycine, which supports the idea that comets may have delivered some of the ingredients for life to the early Earth."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Comets",
+     "konten": "# Structure\n- Comets were once seen as signs of {31}\n- Whipple called the nucleus a dirty {32}\n- Most comets contain more {33} than ice\n- The coma can be larger than the {34}\n- The gas tail glows {35}\n- Tails always point away from the sun\n# Origins\n- Short-period comets: from the {36} Belt\n- Long-period comets: from the Oort Cloud, which has never been directly {37}\n# Rosetta mission\n- Philae landed in the shadow of a {38}\n- Comet water had a different chemical {39}\n- Organic molecules found, including the amino acid {40}",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "disaster"
+       ],
+       "alasan": "Dianggap tanda bencana.",
+       "bukti": "comets were seen as signs of disaster"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "snowball"
+       ],
+       "alasan": "Bola salju kotor.",
+       "bukti": "described it as a dirty snowball"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "dust"
+       ],
+       "alasan": "Lebih banyak debu daripada es.",
+       "bukti": "most comets contain more dust than ice"
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "sun"
+       ],
+       "alasan": "Koma bisa lebih besar dari matahari.",
+       "bukti": "which can be larger than the sun itself."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "blue"
+       ],
+       "alasan": "Ekor gas bersinar biru.",
+       "bukti": "a straight tail of gas, which glows blue."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "Kuiper"
+       ],
+       "alasan": "Sabuk Kuiper.",
+       "bukti": "called the Kuiper Belt."
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "observed"
+       ],
+       "alasan": "Awan Oort belum pernah diamati langsung.",
+       "bukti": "which has never been directly observed."
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "cliff"
+       ],
+       "alasan": "Berhenti di bayangan tebing.",
+       "bukti": "came to rest in the shadow of a cliff"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "signature"
+       ],
+       "alasan": "Tanda kimia berbeda.",
+       "bukti": "had a different chemical signature"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "glycine"
+       ],
+       "alasan": "Asam amino glisin.",
+       "bukti": "including the amino acid glycine"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The fibre that shaped the modern world",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Cotton has been cultivated and woven into cloth for at least seven thousand years. Remarkably, it was domesticated independently in at least four places: the Indus Valley in South Asia, Africa, Peru and Mexico, from different wild species. For most of history, the centre of cotton production and expertise was India. Indian weavers produced fabrics of extraordinary quality, from coarse cloth for everyday use to muslins so fine that they were described as 'woven wind'. These textiles were traded across Asia, Africa and the Middle East for centuries.</p><p>When European traders reached India by sea at the end of the fifteenth century, they discovered that Indian cotton was in demand almost everywhere. Brightly printed Indian cottons, known in England as calicoes and chintzes, became hugely fashionable in Europe in the late seventeenth century, so much so that wool and silk producers in England and France lobbied successfully for laws restricting their import and use. In England, wearing printed cotton was banned for several decades in the early eighteenth century.</p><p>These restrictions encouraged British manufacturers to produce cotton cloth themselves. The problem was that spinning cotton into thread by hand was slow, and British workers could not compete with Indian craftsmen on quality or cost. A series of inventions in the second half of the eighteenth century transformed the situation. The spinning jenny, invented by James Hargreaves around 1764, allowed one worker to spin several threads at once. Richard Arkwright's water frame, patented in 1769, used water power to produce strong thread and led to the first large factories. By the end of the century, British mills could produce cotton thread more cheaply than anywhere else in the world.</p><p>This mechanisation created a vast demand for raw cotton, and much of it was supplied by enslaved people in the southern United States. The invention of the cotton gin by Eli Whitney in 1793, a machine that quickly separated cotton fibres from the seeds, made it profitable to grow a type of cotton that thrived inland, and cotton cultivation spread rapidly westwards. Rather than reducing slavery, as some had hoped, the gin greatly increased it: the number of enslaved people in the United States rose from about 700,000 in 1790 to nearly four million in 1860. By then, the American South supplied around three quarters of the cotton used in British mills.</p><p>The consequences were felt worldwide. India, once the world's leading producer of cotton textiles, became an importer of cheap British cloth, and many of its weavers lost their livelihoods. When the American Civil War cut off cotton supplies in the 1860s, mill towns in northern England suffered severe unemployment, a period known as the Cotton Famine, while cotton growing expanded rapidly in Egypt and India to fill the gap.</p><p>Today, cotton remains the world's most important natural fibre, though it now faces competition from synthetic fibres such as polyester. It is also associated with environmental concerns. Conventional cotton requires large amounts of water and pesticides, and irrigation for cotton farming was a major cause of the shrinking of the Aral Sea in Central Asia, once one of the world's largest lakes.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Cotton was first domesticated in one place and then spread around the world.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Didomestikasi secara independen di setidaknya empat tempat.",
+       "bukti": "it was domesticated independently in at least four places"
+      },
+      {
+       "n": 2,
+       "teks": "English wool producers opposed the import of Indian cotton.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Produsen wol dan sutra melobi pembatasan impor.",
+       "bukti": "wool and silk producers in England and France lobbied successfully for laws restricting their import and use."
+      },
+      {
+       "n": 3,
+       "teks": "The spinning jenny was powered by water.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Water frame milik Arkwright yang memakai tenaga air.",
+       "bukti": "Richard Arkwright's water frame, patented in 1769, used water power"
+      },
+      {
+       "n": 4,
+       "teks": "Eli Whitney became wealthy from the cotton gin.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks tidak menyebut kekayaan Whitney."
+      },
+      {
+       "n": 5,
+       "teks": "The cotton gin led to a reduction in slavery.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Justru sangat meningkatkannya.",
+       "bukti": "the gin greatly increased it"
+      },
+      {
+       "n": 6,
+       "teks": "The American Civil War caused job losses in England.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Kota pabrik di Inggris utara mengalami pengangguran parah.",
+       "bukti": "mill towns in northern England suffered severe unemployment"
+      },
+      {
+       "n": 7,
+       "teks": "Cotton farming contributed to the shrinking of a large lake.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Irigasi kapas penyebab utama menyusutnya Laut Aral.",
+       "bukti": "was a major cause of the shrinking of the Aral Sea"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Cotton",
+     "konten": "- Very fine Indian muslins were called 'woven {8}'\n- Printed Indian cottons in England: calicoes and {9}\n- Arkwright's invention led to the first large {10}\n- The cotton gin separated fibres from the {11}\n- By 1860, the American South supplied about three {12} of Britain's cotton\n- Cotton now competes with synthetic fibres such as {13}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "wind"
+       ],
+       "alasan": "Muslin halus disebut 'woven wind'.",
+       "bukti": "described as 'woven wind'."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "chintzes"
+       ],
+       "alasan": "Calicoes dan chintzes.",
+       "bukti": "known in England as calicoes and chintzes"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "factories"
+       ],
+       "alasan": "Mengarah pada pabrik besar pertama.",
+       "bukti": "and led to the first large factories."
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "seeds"
+       ],
+       "alasan": "Memisahkan serat dari biji.",
+       "bukti": "separated cotton fibres from the seeds"
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "quarters"
+       ],
+       "alasan": "Sekitar tiga perempat.",
+       "bukti": "around three quarters of the cotton used in British mills."
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "polyester"
+       ],
+       "alasan": "Serat sintetis seperti poliester.",
+       "bukti": "synthetic fibres such as polyester."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Banking on seeds",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Deep inside a mountain on the Norwegian island of Spitsbergen, about a thousand kilometres from the North Pole, lies one of the world's most unusual storage facilities. The Svalbard Global Seed Vault, opened in 2008, holds more than one million samples of seeds from almost every country, representing the genetic diversity of the world's food crops. It has been described as a backup for the world's agriculture, designed to protect seeds against disasters ranging from wars and natural catastrophes to the gradual loss of crop varieties.</p><p><b>B</b> The location was chosen carefully. The permafrost and thick rock surrounding the vault keep the seeds cold even if the electricity fails, and the site is high enough above sea level to remain dry even if the polar ice caps melt completely. The seeds are stored at minus eighteen degrees Celsius in sealed packages, conditions in which many species can survive for centuries. Countries and institutions that deposit seeds retain ownership of them, and only they can withdraw them, rather like a safe deposit box in a bank.</p><p><b>C</b> The vault is only the most famous part of a much larger network. Around the world, there are more than 1,700 seed banks, most of them run by national governments or research institutions, which hold their own collections and make seeds available to plant breeders and researchers. Svalbard stores duplicates of their collections, so that if a seed bank is destroyed, its seeds can be restored. In 2015, this was put to the test for the first time, when researchers withdrew seeds to replace a collection near Aleppo, Syria, which could no longer be used because of the civil war. The seeds were grown in Lebanon and Morocco, and new seeds were later returned to the vault.</p><p><b>D</b> Why does crop diversity matter? Over the past century, farmers in many parts of the world have replaced thousands of traditional local varieties with a small number of high-yielding modern ones. These produce more food, but relying on a few varieties is risky, because a single disease or change in climate can affect them all. In the 1840s, Ireland's dependence on one or two varieties of potato contributed to a famine in which around a million people died. Traditional varieties and their wild relatives often contain genes for resistance to pests, diseases, drought or heat, which plant breeders can use to develop new crops for the future.</p><p><b>E</b> Seed banks have limitations, however. Some important crops, such as bananas, cassava and many tropical fruits, do not produce seeds that can survive drying and freezing, and they must be stored in other ways, for example as living plants in field collections or as tissue samples frozen in liquid nitrogen. More fundamentally, seeds stored in a vault do not evolve. In the field, crops continually adapt to changing conditions through the efforts of farmers, who select seeds from the plants that perform best.</p><p><b>F</b> For this reason, many experts argue that seed banks should be complemented by support for farmers who continue to grow traditional varieties. In countries such as Peru, community initiatives preserve hundreds of varieties of potato in the areas where they originated, combining traditional knowledge with modern science. Such efforts, they argue, keep diversity alive and evolving, rather than simply frozen in time.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [
+      [
+       "A",
+       "Paragraph A"
+      ],
+      [
+       "B",
+       "Paragraph B"
+      ],
+      [
+       "C",
+       "Paragraph C"
+      ],
+      [
+       "D",
+       "Paragraph D"
+      ],
+      [
+       "E",
+       "Paragraph E"
+      ],
+      [
+       "F",
+       "Paragraph F"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "the first time seeds were taken out of the vault",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "C: 2015, untuk koleksi dekat Aleppo.",
+       "bukti": "this was put to the test for the first time"
+      },
+      {
+       "n": 15,
+       "teks": "a historical example of the dangers of low crop diversity",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "D: kelaparan kentang Irlandia.",
+       "bukti": "Ireland's dependence on one or two varieties of potato contributed to a famine"
+      },
+      {
+       "n": 16,
+       "teks": "a comparison with a banking service",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "B: seperti kotak deposit di bank.",
+       "bukti": "rather like a safe deposit box in a bank."
+      },
+      {
+       "n": 17,
+       "teks": "crops whose seeds cannot be frozen",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "E: pisang, singkong, buah tropis.",
+       "bukti": "do not produce seeds that can survive drying and freezing"
+      },
+      {
+       "n": 18,
+       "teks": "an example of local communities protecting varieties",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "F: inisiatif komunitas di Peru.",
+       "bukti": "community initiatives preserve hundreds of varieties of potato"
+      },
+      {
+       "n": 19,
+       "teks": "the range of threats the vault is designed to guard against",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "A: perang, bencana alam, hilangnya varietas.",
+       "bukti": "from wars and natural catastrophes to the gradual loss of crop varieties."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "The {20} and rock keep the vault cold without electricity.",
+       "jawab": [
+        "permafrost"
+       ],
+       "alasan": "Permafrost dan batuan tebal.",
+       "bukti": "The permafrost and thick rock surrounding the vault keep the seeds cold"
+      },
+      {
+       "n": 21,
+       "teks": "Seeds are kept at minus {21} degrees Celsius.",
+       "jawab": [
+        "18",
+        "eighteen"
+       ],
+       "alasan": "Minus 18 °C.",
+       "bukti": "at minus eighteen degrees Celsius"
+      },
+      {
+       "n": 22,
+       "teks": "Seeds from the Aleppo collection were grown in Lebanon and {22}.",
+       "jawab": [
+        "Morocco"
+       ],
+       "alasan": "Ditanam di Lebanon dan Maroko.",
+       "bukti": "The seeds were grown in Lebanon and Morocco"
+      },
+      {
+       "n": 23,
+       "teks": "Many farmers have switched to a small number of {23} varieties.",
+       "jawab": [
+        "high-yielding"
+       ],
+       "alasan": "Varietas modern hasil tinggi.",
+       "bukti": "with a small number of high-yielding modern ones."
+      },
+      {
+       "n": 24,
+       "teks": "Some tissue samples are frozen in liquid {24}.",
+       "jawab": [
+        "nitrogen"
+       ],
+       "alasan": "Nitrogen cair.",
+       "bukti": "frozen in liquid nitrogen."
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO limitations of seed banks are mentioned?",
+     "opsi": [
+      [
+       "A",
+       "Some crops cannot be stored as seeds."
+      ],
+      [
+       "B",
+       "They are too expensive to run."
+      ],
+      [
+       "C",
+       "Stored seeds do not adapt to new conditions."
+      ],
+      [
+       "D",
+       "Seeds lose their quality within a few years."
+      ],
+      [
+       "E",
+       "Farmers are not allowed to use them."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Beberapa tanaman tidak bisa disimpan sebagai biji.",
+       "bukti": "do not produce seeds that can survive drying and freezing"
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Biji di brankas tidak berevolusi.",
+       "bukti": "seeds stored in a vault do not evolve."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The hunger to know",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Young children ask an astonishing number of questions. One study that recorded conversations between preschool children and their caregivers found that the children asked, on average, more than one hundred questions an hour. By the time children reach school age, however, the rate of questioning in classrooms often falls dramatically. Observations in primary schools have found that some children ask very few questions during an entire school day. Psychologists and educators have increasingly asked why curiosity seems to decline, and whether schools could do more to keep it alive.</p><p>Curiosity is more than a pleasant feeling. Research in psychology and neuroscience suggests that it plays an important role in learning. In one well-known experiment, participants were first asked to rate how curious they were about the answers to a series of trivia questions. While they waited for the answers, they were also shown photographs of faces, which were unrelated to the questions. Participants remembered more of the answers they had been curious about, which was not surprising. More unexpectedly, they also remembered more of the unrelated faces shown during states of high curiosity, suggesting that curiosity puts the brain into a state that makes it better at learning in general. Brain scans showed increased activity in regions associated with reward and memory.</p><p>What makes people curious? The psychologist George Loewenstein proposed an influential theory in the 1990s: curiosity arises when we become aware of a gap in our knowledge. Crucially, the gap must be the right size. If we know nothing about a subject, we may not be curious, because we cannot even formulate questions. If we know almost everything, there is little left to discover. Curiosity is greatest when we know enough to recognise what we do not know. This has implications for teaching: rather than presenting answers immediately, teachers can begin with a puzzle or a surprising fact that reveals a gap, encouraging students to want the answer.</p><p>Why might schools suppress curiosity? One reason is time. Teachers under pressure to cover a large curriculum and prepare students for tests may feel they cannot afford to follow students' questions, which may lead away from the planned lesson. Another is that questions can make children appear ignorant in front of their peers, and many children learn that it is safer to stay quiet. Some research also suggests that children respond to the behaviour of adults: in one experiment, children who saw a teacher react with interest to an unexpected object explored it more than those who saw the teacher ignore it.</p><p>I believe these findings point to practical changes that do not require abandoning the curriculum. Teachers can set aside time for students' own questions, perhaps beginning a topic by asking students what they would like to know. They can model curiosity themselves, by admitting when they do not know something and showing how to find out. And they can value good questions as highly as correct answers, for example by praising a thoughtful question in front of the class.</p><p>It would be a mistake, however, to treat curiosity as purely positive. Curiosity can lead to distraction, and in the age of the internet, endless information can satisfy curiosity so quickly that it never develops into deeper inquiry. The goal should not be simply to make students curious, but to help them sustain curiosity long enough to learn something substantial.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What did the study of preschool children find?",
+       "opsi": [
+        [
+         "A",
+         "They asked very few questions."
+        ],
+        [
+         "B",
+         "They asked over 100 questions an hour."
+        ],
+        [
+         "C",
+         "They asked more questions at school."
+        ],
+        [
+         "D",
+         "They preferred asking other children."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Rata-rata lebih dari 100 pertanyaan per jam.",
+       "bukti": "more than one hundred questions an hour."
+      },
+      {
+       "n": 28,
+       "teks": "What was unexpected in the trivia experiment?",
+       "opsi": [
+        [
+         "A",
+         "Participants forgot the answers."
+        ],
+        [
+         "B",
+         "Participants remembered unrelated faces better when curious."
+        ],
+        [
+         "C",
+         "Brain activity decreased."
+        ],
+        [
+         "D",
+         "Participants were not curious."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Mereka juga lebih mengingat wajah yang tak berkaitan.",
+       "bukti": "they also remembered more of the unrelated faces shown during states of high curiosity"
+      },
+      {
+       "n": 29,
+       "teks": "According to Loewenstein, curiosity is greatest when",
+       "opsi": [
+        [
+         "A",
+         "we know nothing about a subject."
+        ],
+        [
+         "B",
+         "we know enough to see what we don't know."
+        ],
+        [
+         "C",
+         "we know almost everything."
+        ],
+        [
+         "D",
+         "we are rewarded."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Paling besar saat kita tahu cukup untuk mengenali yang belum diketahui.",
+       "bukti": "Curiosity is greatest when we know enough to recognise what we do not know."
+      },
+      {
+       "n": 30,
+       "teks": "In the experiment with an unexpected object, children explored more when",
+       "opsi": [
+        [
+         "A",
+         "they were alone."
+        ],
+        [
+         "B",
+         "the teacher showed interest."
+        ],
+        [
+         "C",
+         "they were given a reward."
+        ],
+        [
+         "D",
+         "the teacher explained it."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Guru bereaksi dengan minat.",
+       "bukti": "children who saw a teacher react with interest to an unexpected object explored it more"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Encouraging curiosity",
+     "konten": "Teachers can start a lesson with a {31} or a surprising fact. Children may stay quiet to avoid looking {32} in front of others. Teachers can {33} curiosity by admitting what they do not know, and should value good questions as highly as correct {34}.",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "puzzle"
+       ],
+       "alasan": "Mulai dengan teka-teki.",
+       "bukti": "teachers can begin with a puzzle or a surprising fact"
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "ignorant"
+       ],
+       "alasan": "Takut terlihat bodoh.",
+       "bukti": "questions can make children appear ignorant in front of their peers"
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "model"
+       ],
+       "alasan": "Mencontohkan rasa ingin tahu.",
+       "bukti": "They can model curiosity themselves"
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "answers"
+       ],
+       "alasan": "Sama tinggi dengan jawaban benar.",
+       "bukti": "they can value good questions as highly as correct answers"
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 35,
+       "teks": "Encouraging curiosity requires schools to abandon the curriculum.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Perubahan praktis tanpa meninggalkan kurikulum.",
+       "bukti": "practical changes that do not require abandoning the curriculum."
+      },
+      {
+       "n": 36,
+       "teks": "Teachers should ask students what they want to know about a topic.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Mulai topik dengan menanyakan keinginan siswa.",
+       "bukti": "perhaps beginning a topic by asking students what they would like to know."
+      },
+      {
+       "n": 37,
+       "teks": "Curiosity is always beneficial.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Keliru menganggap rasa ingin tahu murni positif.",
+       "bukti": "It would be a mistake, however, to treat curiosity as purely positive."
+      },
+      {
+       "n": 38,
+       "teks": "The internet can prevent curiosity from becoming deeper inquiry.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Informasi tak berujung memuaskan rasa ingin tahu terlalu cepat.",
+       "bukti": "endless information can satisfy curiosity so quickly that it never develops into deeper inquiry."
+      },
+      {
+       "n": 39,
+       "teks": "Girls are generally more curious than boys.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak dibahas."
+      },
+      {
+       "n": 40,
+       "teks": "Students need help to sustain their curiosity.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Tujuannya membantu mempertahankan rasa ingin tahu.",
+       "bukti": "but to help them sustain curiosity long enough to learn something substantial."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The diagram below shows how seeds are collected, processed and stored in a national seed bank.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The diagram illustrates the procedure by which seeds are collected, prepared and stored in a national seed bank.\n\nOverall, the process involves eight main stages, from the collection of seeds in the field to their long-term storage at low temperatures, with regular testing to ensure that the seeds remain alive.\n\nThe process begins in the field, where seeds are collected from wild plants or farms and labelled with details of their origin. They are then transported to the seed bank, where they are cleaned to remove soil, plant material and damaged seeds. Next, the seeds are dried slowly in a room with low humidity until their moisture content falls to around five per cent.\n\nAfter drying, a small sample is tested to check that the seeds can germinate. The remaining seeds are sealed in airtight foil packets and placed in cold storage at minus twenty degrees Celsius, where they can survive for decades. Finally, every ten years, samples are tested again; if the germination rate has fallen, the seeds are planted to produce a fresh supply, and the cycle begins again.",
+   "data": {
+    "grafik": {
+     "jenis": "proses",
+     "judul": "Seed bank procedure",
+     "tahap": [
+      "Seeds collected in the field and labelled",
+      "Transported to the seed bank",
+      "Cleaned: soil and damaged seeds removed",
+      "Dried slowly in low humidity (to about 5% moisture)",
+      "Germination test on a small sample",
+      "Sealed in airtight foil packets",
+      "Cold storage at −20°C",
+      "Re-tested every 10 years; replanted if germination falls"
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase (procedure by which seeds are collected, prepared and stored).",
+     "Overview: jumlah tahap, titik awal–akhir, sifat siklus.",
+     "Kalimat pasif dan penanda urutan yang bervariasi.",
+     "Sebut angka penting (5%, −20°C, 10 tahun).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "illustrates the procedure",
+     "involves eight main stages",
+     "long-term storage",
+     "the process begins",
+     "labelled with details of",
+     "until their moisture content falls to",
+     "germinate",
+     "airtight",
+     "every ten years",
+     "the cycle begins again"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people think that the main purpose of schools is to prepare children for employment. Others believe that schools should develop children's curiosity and love of learning.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "The purpose of education has been debated for centuries, and the question has become more pressing as economies change rapidly. Some believe schools should focus on preparing children for the job market, while others argue that their main role is to nurture curiosity and a lifelong love of learning. In my view, these aims are not opposed; in fact, developing curiosity is one of the best ways to prepare young people for work.\n\nThose who emphasise employment have understandable concerns. Parents want their children to find secure, well-paid jobs, and governments want a skilled workforce to support economic growth. From this perspective, schools should teach practical skills such as literacy, numeracy and digital competence, and offer vocational subjects for students who are not suited to academic study. Close links between schools and employers, for example through work experience programmes, can help students understand the expectations of the workplace.\n\nOn the other hand, many educators argue that a narrow focus on employment is short-sighted. Many of the jobs that today's children will do have not yet been invented, and specific technical skills can quickly become outdated. What will last is the ability and desire to keep learning. Curious students are more likely to ask questions, explore new ideas and teach themselves new skills throughout their lives. Moreover, education has value beyond work: it helps people understand the world, participate as citizens and enjoy art, science and literature.\n\nIn my opinion, the best schools combine both aims. Basic skills are essential, but they are learned more effectively when students are genuinely interested. A science lesson that begins with a puzzling question, or a project in which students investigate a problem in their own community, can teach practical skills while also encouraging curiosity. In my own experience, the teachers who made the greatest difference were those who made us want to find things out, not simply those who prepared us for examinations.\n\nIn conclusion, preparing students for employment and developing their curiosity should not be seen as competing goals. In a rapidly changing world, a love of learning may be the most useful job skill of all.",
+   "data": {
+    "poin": [
+     "Posisi: kedua tujuan tidak bertentangan (dinyatakan di pendahuluan).",
+     "Paragraf pandangan pekerjaan: kekhawatiran orang tua, keterampilan praktis, kerja praktik.",
+     "Paragraf pandangan rasa ingin tahu: pekerjaan masa depan, belajar seumur hidup, nilai lebih luas.",
+     "Paragraf opini dengan contoh pembelajaran + pengalaman pribadi.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "become more pressing",
+     "nurture curiosity",
+     "a lifelong love of learning",
+     "not opposed",
+     "a skilled workforce",
+     "vocational subjects",
+     "short-sighted",
+     "quickly become outdated",
+     "participate as citizens",
+     "competing goals"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Driving and questions",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about driving. Can you drive?",
+      "model": "Yes, I learned when I was about twenty. I mostly drive for work, especially when I need to visit stations outside the city."
+     },
+     {
+      "q": "Was it difficult to learn?",
+      "model": "Not too difficult, but I was quite nervous at first, especially in heavy traffic. My uncle taught me on quiet roads early in the morning, which helped a lot."
+     },
+     {
+      "q": "Do you think young people should learn to drive?",
+      "model": "It's a useful skill, especially where public transport is limited, as in many parts of my country. But in big cities with good transport, it may not be necessary."
+     },
+     {
+      "q": "Now let's talk about asking questions. Did you ask a lot of questions as a child?",
+      "model": "Apparently, yes. My mother says I was always asking why things happened, like why the sea was salty or why the ground shook during earthquakes."
+     },
+     {
+      "q": "Do you feel comfortable asking questions in public?",
+      "model": "More than I used to. When I was a student I was shy, but now I realise that asking questions is usually a sign of interest, not ignorance."
+     },
+     {
+      "q": "Where do you usually look for answers to your questions?",
+      "model": "Usually online first, but for important things I prefer reliable sources, like scientific articles or asking colleagues who are experts."
+     }
+    ],
+    "kosakata": [
+     "at first",
+     "heavy traffic",
+     "helped a lot",
+     "where public transport is limited",
+     "apparently",
+     "more than I used to",
+     "a sign of interest, not ignorance",
+     "reliable sources"
+    ],
+    "tips": [
+     "'Apparently' digunakan saat mengutip ingatan orang lain.",
+     "Contoh pertanyaan masa kecil yang spesifik terdengar autentik."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "Something you learned that interested you",
+   "teks": "I'd like to talk about something I learned a few years ago that really fascinated me: how scientists can work out the structure of the Earth's interior by studying earthquake waves.\n\nI learned about it during a training course for my job, from a lecturer who was brilliant at explaining complicated ideas. Before that, I knew that the Earth had a crust, mantle and core, but I'd never really thought about how anyone could know that, since nobody has ever drilled more than about twelve kilometres into the ground.\n\nThe basic idea is that when a large earthquake happens, its waves travel through the whole planet. Different types of waves travel at different speeds, and they bend or reflect when they pass through different materials. One type of wave can't travel through liquid at all, and because these waves don't appear on the far side of the Earth from an earthquake, scientists realised that the outer core must be liquid. By recording waves at stations all over the world, they've built up a detailed picture of the inside of the planet, almost like a medical scan.\n\nWhat fascinated me was the cleverness of it: using something destructive, like an earthquake, to see somewhere we can never go. It also changed the way I look at my own work. When I check seismograms now, I'm aware that each one contains information not just about a single earthquake, but about the whole Earth.\n\nIt made me want to learn more, and since then I've read several books about the history of seismology.",
+   "data": {
+    "kartu": {
+     "topik": "Describe something you learned that you found very interesting.",
+     "poin": [
+      "what it was",
+      "when and how you learned it",
+      "what you learned"
+     ],
+     "penutup": "and explain why you found it interesting."
+    },
+    "kosakata": [
+     "work out",
+     "brilliant at explaining",
+     "I'd never really thought about",
+     "build up a detailed picture",
+     "almost like a medical scan",
+     "the cleverness of it",
+     "somewhere we can never go",
+     "changed the way I look at"
+    ],
+    "tips": [
+     "Jelaskan konsep ilmiah dengan analogi sederhana (medical scan).",
+     "Tunjukkan dampak jangka panjang pada diri sendiri.",
+     "Satu fakta kunci (gelombang tak menembus cairan) lebih baik daripada banyak detail."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Curiosity and learning",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why are young children so curious?",
+      "model": "Because everything is new to them, and they're trying to make sense of the world. Curiosity is basically how children learn before they go to school. They haven't yet learned to worry about looking silly when they ask questions."
+     },
+     {
+      "q": "Do schools encourage curiosity enough?",
+      "model": "Not always. Schools often focus on covering the curriculum and preparing for exams, so there's little time for students' own questions. Some teachers manage to keep curiosity alive, but the system doesn't always support them."
+     },
+     {
+      "q": "Has the internet made people more or less curious?",
+      "model": "I think it's made it easier to satisfy curiosity, but perhaps harder to sustain it. You can find an answer in seconds, which is wonderful, but people may move on before thinking deeply. There's also so much information that it's hard to know what's reliable."
+     },
+     {
+      "q": "Is it important for adults to keep learning new things?",
+      "model": "Very important. Jobs change constantly, so people need to update their skills. But beyond work, learning keeps the mind active and can be a great source of satisfaction, especially in retirement. Some research even suggests it may help protect against memory decline."
+     }
+    ],
+    "kosakata": [
+     "make sense of the world",
+     "looking silly",
+     "covering the curriculum",
+     "keep curiosity alive",
+     "satisfy curiosity",
+     "sustain it",
+     "move on",
+     "update their skills",
+     "keeps the mind active",
+     "memory decline"
+    ],
+    "tips": [
+     "Kontras 'easier to satisfy but harder to sustain' menunjukkan pemikiran tajam.",
+     "Tambahkan 'beyond work' untuk memperluas jawaban."
+    ]
+   }
+  }
+ ]
+}

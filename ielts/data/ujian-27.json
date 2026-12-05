@@ -1,0 +1,1752 @@
+{
+ "nomor": 27,
+ "judul": "Spices, Sinkholes and Second Languages",
+ "tema": "Enquiring about a language course · a farmers' market · planning a geology field trip · sinkholes · the spice trade · desalination · bilingualism and the brain",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Enquiring about a language course",
+   "konteks": "A man is phoning a language school to ask about Spanish evening classes.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Language school receptionist",
+     "suara": "vctk:p240"
+    },
+    "C": {
+     "nama": "Mr Whitfield",
+     "suara": "john"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 27. Listening. Part 1. You will hear a man phoning a language school to ask about Spanish evening classes. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good evening, City Language Centre."
+    ],
+    [
+     "C",
+     "Hello. I'm interested in your Spanish evening classes. I'm going to be working in Chile next year, so I need to improve quickly."
+    ],
+    [
+     "A",
+     "Great. Have you studied Spanish before?"
+    ],
+    [
+     "C",
+     "A little, at school. I can understand simple things, but I find speaking difficult."
+    ],
+    [
+     "A",
+     "Then you'd probably fit into our pre-intermediate class. But we'd ask you to do a short online placement test first, just to make sure."
+    ],
+    [
+     "C",
+     "Fine. When are the classes?"
+    ],
+    [
+     "A",
+     "Pre-intermediate is on Mondays and Thursdays, from six thirty to eight thirty."
+    ],
+    [
+     "C",
+     "Twice a week. That's good. How long is the course?"
+    ],
+    [
+     "A",
+     "It's a twelve-week course, starting on the fourteenth of January."
+    ],
+    [
+     "C",
+     "And how many students are in a class?"
+    ],
+    [
+     "A",
+     "No more than ten, so everyone gets plenty of speaking practice."
+    ],
+    [
+     "C",
+     "How much does it cost?"
+    ],
+    [
+     "A",
+     "Three hundred and twenty pounds, including the course book. If you're a student or unemployed, there's a reduced rate."
+    ],
+    [
+     "C",
+     "I'm working, so I'll pay the full price."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "C",
+     "Are the teachers native speakers?"
+    ],
+    [
+     "A",
+     "Yes. Your teacher would be Carmen, who's from Madrid. She also knows a lot about Latin American Spanish, which would be helpful for you."
+    ],
+    [
+     "C",
+     "That's great. Is there anything else to help me practise?"
+    ],
+    [
+     "A",
+     "Yes, every Friday evening we have a conversation club in our café. It's free for students, and you can practise with native speakers informally."
+    ],
+    [
+     "C",
+     "Excellent. Can I enrol now?"
+    ],
+    [
+     "A",
+     "Of course. Your name, please?"
+    ],
+    [
+     "C",
+     "Andrew Whitfield. W. H. I. T. F. I. E. L. D."
+    ],
+    [
+     "A",
+     "And your email address, for the placement test?"
+    ],
+    [
+     "C",
+     "It's a whitfield at fastmail dot com."
+    ],
+    [
+     "A",
+     "Thank you. You'll receive the test link tomorrow. Please complete it within a week."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Spanish evening course",
+     "konten": "- Reason for learning: will work in {1}\n- Level: pre-intermediate; first do an online {2} test\n- Days: Mondays and {3}\n- Length of course: {4} weeks\n- Maximum class size: {5}\n- Cost: £{6}, including the course book",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Chile"
+       ],
+       "alasan": "Akan bekerja di Chili.",
+       "bukti": "I'm going to be working in Chile next year"
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "placement"
+       ],
+       "alasan": "Tes penempatan daring.",
+       "bukti": "do a short online placement test first"
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "Thursdays",
+        "Thursday"
+       ],
+       "alasan": "Senin dan Kamis.",
+       "bukti": "Pre-intermediate is on Mondays and Thursdays"
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "12",
+        "twelve"
+       ],
+       "alasan": "Kursus 12 minggu.",
+       "bukti": "It's a twelve-week course"
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "10",
+        "ten"
+       ],
+       "alasan": "Maksimal sepuluh siswa.",
+       "bukti": "No more than ten"
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "320"
+       ],
+       "alasan": "£320 termasuk buku.",
+       "bukti": "Three hundred and twenty pounds, including the course book."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Other details",
+     "konten": "- Teacher: Carmen, from {7}\n- Conversation club: every Friday in the {8}\n- Student's surname: {9}\n- Complete the placement test within a {10}",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "Madrid"
+       ],
+       "alasan": "Carmen dari Madrid.",
+       "bukti": "Your teacher would be Carmen, who's from Madrid."
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "café",
+        "cafe"
+       ],
+       "alasan": "Klub percakapan di kafe.",
+       "bukti": "we have a conversation club in our café."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "Whitfield"
+       ],
+       "alasan": "Nama dieja W-H-I-T-F-I-E-L-D.",
+       "bukti": "Andrew Whitfield. W. H. I. T. F. I. E. L. D."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "week"
+       ],
+       "alasan": "Selesaikan dalam seminggu.",
+       "bukti": "Please complete it within a week."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "A farmers' market",
+   "konteks": "The organiser of a farmers' market is speaking to a community group.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Market organiser",
+     "suara": "alba"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear the organiser of a farmers' market speaking to a community group. First, you have some time to look at questions 11 to 15."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 15."
+    ],
+    [
+     "R",
+     "Thank you for inviting me. I'm Fiona, and I organise the Northgate Farmers' Market, which has been running for eight years now."
+    ],
+    [
+     "R",
+     "The market takes place on the second and fourth Saturday of every month, in the car park behind the town hall. We started with just twelve stalls, and now we have over forty."
+    ],
+    [
+     "R",
+     "What makes a farmers' market different from an ordinary market is our rules about who can sell. Every stallholder must have grown, raised or made what they sell themselves, and they must come from within thirty miles of the town. That means no reselling of goods bought from wholesalers."
+    ],
+    [
+     "R",
+     "We do occasionally make exceptions. For example, we have a stall selling seafood from a fishing family on the coast, which is slightly further away, because there's no fishing nearer the town."
+    ],
+    [
+     "R",
+     "The biggest benefit for farmers is that they keep the full price of what they sell, rather than receiving a small share from a supermarket. For customers, the produce is very fresh; most of it was picked the day before."
+    ],
+    [
+     "R",
+     "Our biggest challenge has been parking. Because the market uses the car park, visitors have to park in the streets nearby, which has caused some complaints from residents."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 16 to 20."
+    ],
+    [
+     "R",
+     "Now I'd like to tell you about some changes we're planning for next year."
+    ],
+    [
+     "R",
+     "First, we're going to introduce a reusable bag scheme. Customers can borrow a cloth bag for a deposit of one pound and return it at their next visit."
+    ],
+    [
+     "R",
+     "Second, we're starting a cookery demonstration every market day, given by local cooks, using ingredients from the stalls."
+    ],
+    [
+     "R",
+     "Third, we've had many requests for an evening market in summer, so we're going to try one in July and August, from five until nine, with street food and live music."
+    ],
+    [
+     "R",
+     "We're also hoping to accept a voucher scheme run by the council, which gives families on low incomes vouchers to spend on fresh fruit and vegetables."
+    ],
+    [
+     "R",
+     "And finally, we're looking for a volunteer to manage our social media. If you're interested, please speak to me afterwards."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "When does the market take place?",
+       "opsi": [
+        [
+         "A",
+         "every Saturday"
+        ],
+        [
+         "B",
+         "twice a month on Saturdays"
+        ],
+        [
+         "C",
+         "on the first Sunday of each month"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sabtu kedua dan keempat setiap bulan.",
+       "bukti": "on the second and fourth Saturday of every month"
+      },
+      {
+       "n": 12,
+       "teks": "What rule must stallholders follow?",
+       "opsi": [
+        [
+         "A",
+         "They must sell organic products."
+        ],
+        [
+         "B",
+         "They must produce what they sell."
+        ],
+        [
+         "C",
+         "They must live in the town."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Harus menanam, memelihara, atau membuat sendiri.",
+       "bukti": "Every stallholder must have grown, raised or made what they sell themselves"
+      },
+      {
+       "n": 13,
+       "teks": "Why is the seafood stall an exception?",
+       "opsi": [
+        [
+         "A",
+         "There is no fishing nearer the town."
+        ],
+        [
+         "B",
+         "It is very popular."
+        ],
+        [
+         "C",
+         "It has been there the longest."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Tidak ada perikanan lebih dekat.",
+       "bukti": "because there's no fishing nearer the town."
+      },
+      {
+       "n": 14,
+       "teks": "What is the main benefit for farmers?",
+       "opsi": [
+        [
+         "A",
+         "They receive the full price."
+        ],
+        [
+         "B",
+         "They meet other farmers."
+        ],
+        [
+         "C",
+         "They pay no rent."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Menyimpan harga penuh.",
+       "bukti": "they keep the full price of what they sell"
+      },
+      {
+       "n": 15,
+       "teks": "What has been the biggest problem?",
+       "opsi": [
+        [
+         "A",
+         "bad weather"
+        ],
+        [
+         "B",
+         "parking"
+        ],
+        [
+         "C",
+         "competition from supermarkets"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Parkir.",
+       "bukti": "Our biggest challenge has been parking."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Plans for next year",
+     "konten": "- Reusable bags: deposit of £{16}\n- Cookery demonstrations by local {17}\n- Evening market in July and August with street food and live {18}\n- Accepting council {19} for low-income families\n- A volunteer needed to manage social {20}",
+     "soal": [
+      {
+       "n": 16,
+       "jawab": [
+        "1",
+        "one"
+       ],
+       "alasan": "Deposit £1.",
+       "bukti": "for a deposit of one pound"
+      },
+      {
+       "n": 17,
+       "jawab": [
+        "cooks"
+       ],
+       "alasan": "Juru masak lokal.",
+       "bukti": "given by local cooks"
+      },
+      {
+       "n": 18,
+       "jawab": [
+        "music"
+       ],
+       "alasan": "Musik langsung.",
+       "bukti": "with street food and live music."
+      },
+      {
+       "n": 19,
+       "jawab": [
+        "vouchers"
+       ],
+       "alasan": "Voucher dewan kota.",
+       "bukti": "which gives families on low incomes vouchers to spend on fresh fruit and vegetables."
+      },
+      {
+       "n": 20,
+       "jawab": [
+        "media"
+       ],
+       "alasan": "Media sosial.",
+       "bukti": "we're looking for a volunteer to manage our social media."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Planning a geology field trip",
+   "konteks": "Two geology students, Nadia and Josh, are planning a field trip with their lecturer.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "L": {
+     "nama": "Dr Moss (lecturer)",
+     "suara": "vctk:p374"
+    },
+    "D": {
+     "nama": "Nadia",
+     "suara": "vctk:p228"
+    },
+    "J": {
+     "nama": "Josh",
+     "suara": "joe"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two geology students, Nadia and Josh, planning a field trip with their lecturer. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "L",
+     "So, you two are organising the first-year field trip to the coast. How are the plans going?"
+    ],
+    [
+     "D",
+     "Quite well. We've booked the youth hostel for three nights. It's only a ten-minute walk from the main cliff section."
+    ],
+    [
+     "L",
+     "Good. And transport?"
+    ],
+    [
+     "J",
+     "We've booked a coach. It's cheaper than the train, and it can drop us right at the hostel."
+    ],
+    [
+     "L",
+     "What will the students be studying?"
+    ],
+    [
+     "D",
+     "On the first day, the sedimentary layers in the cliffs. They'll measure and draw a log of the different rock types."
+    ],
+    [
+     "J",
+     "And on the second day, fossils. That part of the coast is famous for ammonites."
+    ],
+    [
+     "L",
+     "Remind them that they can only collect fossils that have already fallen onto the beach. Hammering the cliffs is not allowed; the site is protected."
+    ],
+    [
+     "D",
+     "We'll include that in the briefing. Also, the tide is an issue. Parts of the beach are cut off at high tide."
+    ],
+    [
+     "L",
+     "Absolutely. You must check the tide tables and plan each day around them. That's the most important safety point."
+    ],
+    [
+     "J",
+     "We'll print copies for everyone."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "L",
+     "What should students bring?"
+    ],
+    [
+     "D",
+     "Hard hats, which the department will provide, and walking boots. Trainers aren't suitable, because the rocks are slippery."
+    ],
+    [
+     "J",
+     "And a hand lens, a notebook and waterproof clothing."
+    ],
+    [
+     "L",
+     "Good. And for the assessment, what will they produce?"
+    ],
+    [
+     "D",
+     "Each student will write a short field report, and they'll work in groups to give a presentation on the last evening."
+    ],
+    [
+     "L",
+     "Remind them that the field notebook itself will be marked as well. It should be neat, with labelled sketches."
+    ],
+    [
+     "J",
+     "What about students who can't walk long distances?"
+    ],
+    [
+     "L",
+     "Good question. There's a viewpoint with a car park near the top of the cliffs. We can arrange for a member of staff to drive anyone who needs it, and the main features can be seen from there."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "Why did they choose the coach?",
+       "opsi": [
+        [
+         "A",
+         "It is faster than the train."
+        ],
+        [
+         "B",
+         "It is cheaper and stops at the hostel."
+        ],
+        [
+         "C",
+         "The train was full."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Lebih murah dan turun tepat di hostel.",
+       "bukti": "It's cheaper than the train, and it can drop us right at the hostel."
+      },
+      {
+       "n": 22,
+       "teks": "What will students do on the first day?",
+       "opsi": [
+        [
+         "A",
+         "collect fossils"
+        ],
+        [
+         "B",
+         "record the rock layers"
+        ],
+        [
+         "C",
+         "visit a museum"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Mengukur dan menggambar log jenis batuan.",
+       "bukti": "They'll measure and draw a log of the different rock types."
+      },
+      {
+       "n": 23,
+       "teks": "What is the rule about fossils?",
+       "opsi": [
+        [
+         "A",
+         "Students can collect any fossils."
+        ],
+        [
+         "B",
+         "Only fossils already on the beach can be collected."
+        ],
+        [
+         "C",
+         "No fossils may be collected."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Hanya yang sudah jatuh ke pantai.",
+       "bukti": "they can only collect fossils that have already fallen onto the beach."
+      },
+      {
+       "n": 24,
+       "teks": "What does the lecturer consider the most important safety point?",
+       "opsi": [
+        [
+         "A",
+         "wearing hard hats"
+        ],
+        [
+         "B",
+         "checking the tides"
+        ],
+        [
+         "C",
+         "staying in groups"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Memeriksa tabel pasang surut.",
+       "bukti": "That's the most important safety point."
+      },
+      {
+       "n": 25,
+       "teks": "Why are trainers unsuitable?",
+       "opsi": [
+        [
+         "A",
+         "The rocks are slippery."
+        ],
+        [
+         "B",
+         "They get wet."
+        ],
+        [
+         "C",
+         "The walks are long."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Batuan licin.",
+       "bukti": "because the rocks are slippery."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Equipment and assessment",
+     "konten": "- Bring a hand {26}, a notebook and waterproof clothing\n- Each student writes a field {27}\n- Groups give a {28} on the last evening\n- Notebooks should contain labelled {29}\n- Students with limited mobility can be driven to a {30}",
+     "soal": [
+      {
+       "n": 26,
+       "jawab": [
+        "lens"
+       ],
+       "alasan": "Kaca pembesar tangan.",
+       "bukti": "And a hand lens"
+      },
+      {
+       "n": 27,
+       "jawab": [
+        "report"
+       ],
+       "alasan": "Laporan lapangan singkat.",
+       "bukti": "Each student will write a short field report"
+      },
+      {
+       "n": 28,
+       "jawab": [
+        "presentation"
+       ],
+       "alasan": "Presentasi kelompok.",
+       "bukti": "give a presentation on the last evening."
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "sketches"
+       ],
+       "alasan": "Sketsa berlabel.",
+       "bukti": "with labelled sketches."
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "viewpoint"
+       ],
+       "alasan": "Titik pandang dengan parkir.",
+       "bukti": "There's a viewpoint with a car park near the top of the cliffs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Sinkholes",
+   "konteks": "A lecture about how sinkholes form and the risks they pose.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "kristin"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about how sinkholes form and the risks they pose. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. Today I'm going to talk about sinkholes, depressions or holes in the ground that form when the surface collapses into an underground space. Some are only a metre across, but others can swallow cars, houses and even entire buildings."
+    ],
+    [
+     "P",
+     "Most sinkholes form in areas of what's called karst, where the bedrock is made of rocks that dissolve in water, mainly limestone, but also gypsum and salt. Rainwater absorbs carbon dioxide from the air and soil, which makes it slightly acidic. Over thousands of years, this water dissolves the rock along cracks, creating caves and channels underground."
+    ],
+    [
+     "P",
+     "There are two main types of sinkhole. Solution sinkholes form gradually, as the rock at the surface dissolves, creating a gentle bowl-shaped depression. These are rarely dangerous. Cover-collapse sinkholes are very different. Here, a layer of soil or clay lies over the limestone. Water slowly carries the soil down into cavities in the rock, creating a hidden space beneath the surface. Eventually, the surface layer can no longer support itself and collapses suddenly, often with no warning."
+    ],
+    [
+     "P",
+     "Human activities can make sinkholes more likely. The most common cause is changes to groundwater. When too much water is pumped from the ground, for example for farming or drinking water, the water that was helping to support the roof of underground cavities is removed. Leaking water pipes and drains can also wash away soil, and heavy construction can add weight to weak ground."
+    ],
+    [
+     "P",
+     "Florida, in the United States, is particularly affected, because much of the state sits on limestone, and its insurance companies receive thousands of claims for sinkhole damage each year. Near the Dead Sea, in Israel and Jordan, thousands of sinkholes have appeared since the nineteen eighties, as the sea level has fallen and fresh groundwater has dissolved underground layers of salt."
+    ],
+    [
+     "P",
+     "Can sinkholes be predicted? It's difficult, but there are warning signs, such as cracks in walls and floors, doors that no longer close properly, and small depressions in the ground. Scientists also use ground-penetrating radar, which can detect cavities beneath the surface, and satellites that measure tiny movements of the ground."
+    ],
+    [
+     "P",
+     "Finally, sinkholes are not only hazards. Some, like the cenotes of Mexico's Yucatán Peninsula, are filled with clear water and were sacred to the Maya. Today, they're popular with divers and are an important source of fresh water."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Sinkholes",
+     "konten": "# Formation\n- Found in karst areas: limestone, {31} and salt\n- Rainwater becomes slightly {32}\n# Types\n- Solution sinkholes: gradual, {33}-shaped depressions\n- Cover-collapse: surface layer of soil or {34}; collapses suddenly\n# Human causes\n- Pumping too much {35}\n- Leaking pipes and {36}\n# Examples\n- Florida: thousands of {37} claims each year\n- Dead Sea: groundwater dissolves layers of {38}\n# Prediction\n- Warning signs include doors that do not {39} properly\n- Ground-penetrating {40} detects cavities",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "gypsum"
+       ],
+       "alasan": "Batu kapur, gipsum, dan garam.",
+       "bukti": "but also gypsum and salt."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "acidic"
+       ],
+       "alasan": "Sedikit asam.",
+       "bukti": "which makes it slightly acidic."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "bowl"
+       ],
+       "alasan": "Cekungan berbentuk mangkuk.",
+       "bukti": "a gentle bowl-shaped depression."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "clay"
+       ],
+       "alasan": "Lapisan tanah atau lempung.",
+       "bukti": "a layer of soil or clay lies over the limestone."
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "groundwater",
+        "water"
+       ],
+       "alasan": "Memompa terlalu banyak air tanah.",
+       "bukti": "When too much water is pumped from the ground"
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "drains"
+       ],
+       "alasan": "Pipa dan saluran bocor.",
+       "bukti": "Leaking water pipes and drains can also wash away soil"
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "insurance"
+       ],
+       "alasan": "Klaim asuransi.",
+       "bukti": "its insurance companies receive thousands of claims"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "salt"
+       ],
+       "alasan": "Lapisan garam bawah tanah.",
+       "bukti": "dissolved underground layers of salt."
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "close"
+       ],
+       "alasan": "Pintu tidak menutup dengan benar.",
+       "bukti": "doors that no longer close properly"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "radar"
+       ],
+       "alasan": "Radar penembus tanah.",
+       "bukti": "Scientists also use ground-penetrating radar"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The islands of spice",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>For much of history, a handful of small islands in eastern Indonesia were among the most valuable places on Earth. The Banda Islands, a group of tiny volcanic islands in the Banda Sea, were for centuries the only source of nutmeg and mace, two spices that come from the same tree. Further north, the islands of Ternate, Tidore and a few neighbours were the original home of cloves. Together, these islands, known as the Moluccas or Maluku, were famous throughout the world as the Spice Islands.</p><p>Spices from Maluku were traded long before Europeans arrived. Cloves have been found at a site in Syria dating from around 1700 BCE, having passed through a long chain of traders across Asia. For centuries, the trade was dominated by Asian and Arab merchants, and spices reached Europe through Venice, which made the city extremely wealthy. By the time they reached European markets, spices had passed through so many hands that their price had multiplied many times. Spices were used not only to flavour food but also as medicines, perfumes and preservatives, and they were a symbol of wealth and status.</p><p>The desire to reach the source of spices directly was one of the main motives for European voyages of exploration. Portuguese ships reached Maluku in 1512, and the Spanish expedition led by Ferdinand Magellan arrived in 1521, after Magellan himself had been killed in the Philippines. Only one of the expedition's five ships returned to Spain, but its cargo of cloves was valuable enough to cover the cost of the entire voyage.</p><p>In the seventeenth century, the Dutch East India Company, known by its Dutch initials as the VOC, set out to establish a complete monopoly over the spice trade. Its methods were brutal. In 1621, forces led by the governor-general Jan Pieterszoon Coen attacked the Banda Islands. Most of the population, which had been estimated at around fifteen thousand, were killed, enslaved or forced to flee. The VOC then divided the land into plantations worked by enslaved people. To keep prices high, the company also destroyed clove trees on islands it could not easily control, concentrating production on Ambon.</p><p>The Dutch monopoly did not last. In 1667, under the Treaty of Breda, the Netherlands gave up its claim to the island of Manhattan, in North America, in exchange for the British-held island of Run, one of the Banda Islands, at a time when nutmeg seemed far more valuable than a small colonial settlement. In the late eighteenth century, however, a French official, Pierre Poivre, smuggled clove and nutmeg seedlings out of Maluku and planted them on the island of Mauritius. Later, the British established nutmeg plantations in Grenada and Sri Lanka, and cloves were grown on a large scale in Zanzibar. As production spread, prices collapsed.</p><p>Today, the Banda Islands are a quiet destination known mainly for diving and their colonial architecture. Yet their history is a powerful reminder of how the desire for luxury goods shaped global trade, exploration and empire.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "Nutmeg and mace come from different trees.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Keduanya dari pohon yang sama.",
+       "bukti": "two spices that come from the same tree."
+      },
+      {
+       "n": 2,
+       "teks": "Cloves reached the Middle East more than three thousand years ago.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Ditemukan di Suriah sekitar 1700 SM.",
+       "bukti": "Cloves have been found at a site in Syria dating from around 1700 BCE"
+      },
+      {
+       "n": 3,
+       "teks": "Spices were used only in cooking.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Juga obat, parfum, pengawet.",
+       "bukti": "but also as medicines, perfumes and preservatives"
+      },
+      {
+       "n": 4,
+       "teks": "Magellan returned to Spain with a cargo of cloves.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Magellan tewas di Filipina.",
+       "bukti": "after Magellan himself had been killed in the Philippines."
+      },
+      {
+       "n": 5,
+       "teks": "The VOC destroyed clove trees to keep prices high.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Menghancurkan pohon cengkih di pulau yang sulit dikendalikan.",
+       "bukti": "To keep prices high, the company also destroyed clove trees"
+      },
+      {
+       "n": 6,
+       "teks": "The British later regretted exchanging Run for Manhattan.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak disebut penyesalan."
+      },
+      {
+       "n": 7,
+       "teks": "Spice prices fell when production spread to other regions.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Seiring produksi menyebar, harga anjlok.",
+       "bukti": "As production spread, prices collapsed."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "The spice trade",
+     "konten": "- In Europe, spices arrived through {8}\n- Portuguese ships reached Maluku in {9}\n- Of Magellan's five ships, only {10} returned to Spain\n- The VOC concentrated clove production on {11}\n- Pierre Poivre planted seedlings on {12}\n- Cloves were later grown widely in {13}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "Venice"
+       ],
+       "alasan": "Rempah sampai ke Eropa melalui Venesia.",
+       "bukti": "spices reached Europe through Venice"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "1512"
+       ],
+       "alasan": "Tahun 1512.",
+       "bukti": "Portuguese ships reached Maluku in 1512"
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "one",
+        "1"
+       ],
+       "alasan": "Hanya satu kapal.",
+       "bukti": "Only one of the expedition's five ships returned to Spain"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "Ambon"
+       ],
+       "alasan": "Produksi dipusatkan di Ambon.",
+       "bukti": "concentrating production on Ambon."
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "Mauritius"
+       ],
+       "alasan": "Ditanam di Mauritius.",
+       "bukti": "planted them on the island of Mauritius."
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "Zanzibar"
+       ],
+       "alasan": "Cengkih skala besar di Zanzibar.",
+       "bukti": "cloves were grown on a large scale in Zanzibar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Turning seawater into drinking water",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Ninety-seven per cent of the world's water is in the oceans, too salty to drink or to use for most agriculture. As populations grow and droughts become more frequent, many countries are turning to desalination, the removal of salt from seawater or brackish groundwater, to supplement their supplies. There are now more than fifteen thousand desalination plants worldwide, and the capacity has grown rapidly over the past two decades, particularly in the Middle East, North Africa and parts of Asia.</p><p><b>B</b> There are two main methods. The older is thermal distillation, in which water is heated until it evaporates, leaving the salt behind, and the vapour is then condensed as fresh water. This requires large amounts of heat, and it has been used mainly in oil-rich Gulf states, where energy is cheap. The more common method today is reverse osmosis, in which seawater is pushed at high pressure through membranes with tiny pores that allow water molecules to pass but block salt. Improvements in membranes and in devices that recover energy from the high-pressure water have reduced the energy required by more than half since the 1990s.</p><p><b>C</b> Israel provides a striking example of what desalination can achieve. A country that suffered severe water shortages for decades now obtains the majority of its household water from a small number of large plants along the Mediterranean coast. Combined with the recycling of most of its wastewater for agriculture, desalination has transformed Israel from a country facing chronic shortages into one with a surplus, which it has begun to share with neighbouring Jordan.</p><p><b>D</b> Desalination nevertheless has significant drawbacks. Despite improvements, it remains energy-intensive, and where the energy comes from fossil fuels, it contributes to climate change. It is also expensive compared with most conventional water sources, making it less accessible for poorer countries. Perhaps the most serious environmental concern is brine, the highly concentrated salty water left over from the process. For every litre of fresh water produced, roughly one and a half litres of brine are generated, often containing chemicals used to clean the membranes. When brine is discharged back into the sea, it can sink to the seabed and harm marine life, particularly in enclosed and shallow seas such as the Persian Gulf.</p><p><b>E</b> Researchers are working to reduce these impacts. Some plants are now powered by solar or wind energy, and several projects aim to extract valuable minerals, such as magnesium and lithium, from brine, turning a waste product into a resource. Better diffusers can spread brine more widely as it is released, reducing its concentration near the outlet. At the same time, intake systems are being redesigned so that fewer fish and other organisms are sucked in with the seawater.</p><p><b>F</b> Experts generally agree that desalination should be considered only after other options. Reducing leaks from water pipes, which in some cities lose a third or more of treated water, reusing wastewater and encouraging efficient irrigation are usually far cheaper. However, for coastal cities in arid regions, where other sources are exhausted, desalination is likely to become an increasingly important part of the solution.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [
+      [
+       "A",
+       "Paragraph A"
+      ],
+      [
+       "B",
+       "Paragraph B"
+      ],
+      [
+       "C",
+       "Paragraph C"
+      ],
+      [
+       "D",
+       "Paragraph D"
+      ],
+      [
+       "E",
+       "Paragraph E"
+      ],
+      [
+       "F",
+       "Paragraph F"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "an example of a country that now has more water than it needs",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "C: Israel kini surplus.",
+       "bukti": "into one with a surplus"
+      },
+      {
+       "n": 15,
+       "teks": "a reduction in the energy needed for one method",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "B: energi berkurang lebih dari separuh.",
+       "bukti": "have reduced the energy required by more than half since the 1990s."
+      },
+      {
+       "n": 16,
+       "teks": "alternatives that should be considered first",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "F: perbaikan kebocoran, daur ulang air limbah.",
+       "bukti": "desalination should be considered only after other options."
+      },
+      {
+       "n": 17,
+       "teks": "a way to make a waste product useful",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "E: mengekstrak mineral dari brine.",
+       "bukti": "turning a waste product into a resource."
+      },
+      {
+       "n": 18,
+       "teks": "the proportion of the world's water that is salty",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "A: 97 persen di lautan.",
+       "bukti": "Ninety-seven per cent of the world's water is in the oceans"
+      },
+      {
+       "n": 19,
+       "teks": "a description of the harm caused to marine life",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "D: brine tenggelam ke dasar laut.",
+       "bukti": "it can sink to the seabed and harm marine life"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "Thermal distillation has mainly been used in countries where {20} is cheap.",
+       "jawab": [
+        "energy"
+       ],
+       "alasan": "Energi murah.",
+       "bukti": "where energy is cheap."
+      },
+      {
+       "n": 21,
+       "teks": "In reverse osmosis, salt is blocked by {21}.",
+       "jawab": [
+        "membranes"
+       ],
+       "alasan": "Membran berpori kecil.",
+       "bukti": "through membranes with tiny pores"
+      },
+      {
+       "n": 22,
+       "teks": "Israel recycles most of its {22} for agriculture.",
+       "jawab": [
+        "wastewater"
+       ],
+       "alasan": "Daur ulang air limbah.",
+       "bukti": "the recycling of most of its wastewater for agriculture"
+      },
+      {
+       "n": 23,
+       "teks": "Brine often contains chemicals used to clean the {23}.",
+       "jawab": [
+        "membranes"
+       ],
+       "alasan": "Bahan kimia pembersih membran.",
+       "bukti": "often containing chemicals used to clean the membranes."
+      },
+      {
+       "n": 24,
+       "teks": "Better {24} spread brine more widely.",
+       "jawab": [
+        "diffusers"
+       ],
+       "alasan": "Difuser yang lebih baik.",
+       "bukti": "Better diffusers can spread brine more widely"
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO minerals that could be extracted from brine are mentioned?",
+     "opsi": [
+      [
+       "A",
+       "magnesium"
+      ],
+      [
+       "B",
+       "copper"
+      ],
+      [
+       "C",
+       "lithium"
+      ],
+      [
+       "D",
+       "iron"
+      ],
+      [
+       "E",
+       "gold"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Magnesium.",
+       "bukti": "such as magnesium and lithium"
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Litium.",
+       "bukti": "such as magnesium and lithium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Two languages, one brain",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>More than half of the world's population is thought to use two or more languages in daily life. Yet for much of the twentieth century, bilingualism was widely regarded with suspicion, particularly in English-speaking countries. Early studies suggested that bilingual children performed worse on intelligence tests than monolingual children, and parents were sometimes advised to speak only one language at home to avoid confusing their children. Later researchers pointed out that many of these studies were seriously flawed: they often tested immigrant children in a language they had not fully mastered, and failed to take account of differences in family income and education.</p><p>From the 1960s onwards, better-designed studies began to produce a very different picture. Researchers increasingly reported that bilingual children performed as well as, or better than, monolingual children on certain tasks. In particular, attention turned to what psychologists call executive function, a set of mental abilities that include focusing attention, ignoring distractions and switching between tasks. The theory was that because bilingual people must constantly manage two languages, suppressing one while using the other, they gain extra practice in these skills.</p><p>A series of studies in the 2000s appeared to support this idea. Bilingual children and adults were found to perform better on tasks such as one in which participants must respond to the direction of an arrow while ignoring its position on a screen. Most strikingly, some studies of patients with dementia found that bilingual patients had developed symptoms around four to five years later, on average, than monolingual patients with similar levels of brain damage. Researchers suggested that bilingualism might help to build 'cognitive reserve', allowing the brain to cope with damage for longer.</p><p>In recent years, however, this so-called bilingual advantage has become the subject of intense debate. Several large studies, involving thousands of participants, have failed to find any consistent difference in executive function between bilinguals and monolinguals. Critics have also identified a publication bias: studies that found an advantage were more likely to be published than those that did not. The dementia findings have been questioned too, because bilingual and monolingual groups may differ in other ways, such as their education, occupation or immigration history, which could affect the onset of symptoms.</p><p>In my view, the evidence does not support strong claims that speaking two languages makes people cleverer in general. Any advantage in executive function is probably small and may depend on how languages are used, for example how often a person switches between them. The evidence on dementia is more intriguing, but it is not yet conclusive.</p><p>Yet this debate should not obscure the most important finding of the research: bilingualism does not harm children's development. The fears of the early twentieth century were unfounded, and children are entirely capable of learning two or more languages from birth. The real benefits of bilingualism lie not in laboratory tests but in everyday life: the ability to communicate with more people, to access other cultures and, for many families, to maintain connections with grandparents and heritage. These benefits alone are reason enough to support bilingual education and to encourage families to pass on their languages.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "Why were early studies of bilingual children flawed?",
+       "opsi": [
+        [
+         "A",
+         "They used too few children."
+        ],
+        [
+         "B",
+         "They ignored differences in family background."
+        ],
+        [
+         "C",
+         "They only tested adults."
+        ],
+        [
+         "D",
+         "They were carried out too quickly."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tidak memperhitungkan pendapatan dan pendidikan keluarga.",
+       "bukti": "failed to take account of differences in family income and education."
+      },
+      {
+       "n": 28,
+       "teks": "What is executive function?",
+       "opsi": [
+        [
+         "A",
+         "a type of language skill"
+        ],
+        [
+         "B",
+         "abilities such as focusing and switching tasks"
+        ],
+        [
+         "C",
+         "a measure of intelligence"
+        ],
+        [
+         "D",
+         "memory for words"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Fokus perhatian, mengabaikan distraksi, beralih tugas.",
+       "bukti": "a set of mental abilities that include focusing attention, ignoring distractions and switching between tasks."
+      },
+      {
+       "n": 29,
+       "teks": "What did some dementia studies find?",
+       "opsi": [
+        [
+         "A",
+         "Bilingual patients showed symptoms later."
+        ],
+        [
+         "B",
+         "Bilingual patients had less brain damage."
+        ],
+        [
+         "C",
+         "Bilingual patients recovered."
+        ],
+        [
+         "D",
+         "There was no difference."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Gejala muncul sekitar 4–5 tahun lebih lambat.",
+       "bukti": "bilingual patients had developed symptoms around four to five years later"
+      },
+      {
+       "n": 30,
+       "teks": "What is meant by publication bias?",
+       "opsi": [
+        [
+         "A",
+         "Studies finding an advantage were more likely to be published."
+        ],
+        [
+         "B",
+         "Journals refused bilingual researchers."
+        ],
+        [
+         "C",
+         "Studies were published in only one language."
+        ],
+        [
+         "D",
+         "Large studies were never published."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Studi yang menemukan keunggulan lebih mungkin terbit.",
+       "bukti": "studies that found an advantage were more likely to be published than those that did not."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 31,
+       "teks": "Speaking two languages makes people more intelligent in general.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Bukti tidak mendukung klaim kuat itu.",
+       "bukti": "the evidence does not support strong claims that speaking two languages makes people cleverer in general."
+      },
+      {
+       "n": 32,
+       "teks": "Any advantage may depend on how often people switch languages.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Tergantung cara penggunaan, misalnya seberapa sering berpindah.",
+       "bukti": "for example how often a person switches between them."
+      },
+      {
+       "n": 33,
+       "teks": "The evidence on dementia is conclusive.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Belum konklusif.",
+       "bukti": "but it is not yet conclusive."
+      },
+      {
+       "n": 34,
+       "teks": "Bilingualism harms children's development.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Bilingualisme tidak merugikan perkembangan anak.",
+       "bukti": "bilingualism does not harm children's development."
+      },
+      {
+       "n": 35,
+       "teks": "Children should begin learning a second language after the age of five.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Anak mampu belajar dua bahasa sejak lahir.",
+       "bukti": "children are entirely capable of learning two or more languages from birth."
+      },
+      {
+       "n": 36,
+       "teks": "Bilingual people earn higher salaries.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Tidak dibahas."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "The bilingual advantage",
+     "konten": "Bilinguals may gain practice by {37} one language while using the other. Bilingualism might help build cognitive {38}. Dementia findings may be affected by differences such as education, occupation or {39} history. The writer believes the real benefits include maintaining connections with grandparents and {40}.",
+     "soal": [
+      {
+       "n": 37,
+       "jawab": [
+        "suppressing"
+       ],
+       "alasan": "Menekan satu bahasa saat memakai yang lain.",
+       "bukti": "suppressing one while using the other"
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "reserve"
+       ],
+       "alasan": "Cadangan kognitif.",
+       "bukti": "help to build 'cognitive reserve'"
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "immigration"
+       ],
+       "alasan": "Riwayat imigrasi.",
+       "bukti": "or immigration history"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "heritage"
+       ],
+       "alasan": "Warisan budaya.",
+       "bukti": "to maintain connections with grandparents and heritage."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The table below shows the daily capacity of desalination plants in five countries in 2005 and 2025 (million cubic metres per day).\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The table compares the daily desalination capacity of five countries in 2005 and 2025, measured in millions of cubic metres per day.\n\nOverall, capacity increased in all five countries over the twenty-year period, with Saudi Arabia remaining the largest producer by a wide margin. The most dramatic growth occurred in China and Israel, while the United States showed the smallest increase.\n\nIn 2005, Saudi Arabia had by far the greatest capacity, at 5.0 million cubic metres per day, more than double that of the United States, which was second at 2.2 million. Spain had 1.4 million, while China and Israel had very small capacities, at only 0.3 and 0.1 million respectively.\n\nBy 2025, Saudi Arabia had more than doubled its capacity to 11.5 million. China expanded rapidly to 3.8 million, overtaking both Spain, at 3.0 million, and the United States, which rose only slightly to 3.2 million. Most strikingly, Israel's capacity increased twentyfold, from 0.1 to 2.0 million cubic metres per day, although it remained the smallest of the five.",
+   "data": {
+    "grafik": {
+     "jenis": "tabel",
+     "judul": "Daily desalination capacity (million m³ per day)",
+     "kolom": [
+      "Country",
+      "2005",
+      "2025"
+     ],
+     "baris": [
+      [
+       "Saudi Arabia",
+       "5.0",
+       "11.5"
+      ],
+      [
+       "United States",
+       "2.2",
+       "3.2"
+      ],
+      [
+       "Spain",
+       "1.4",
+       "3.0"
+      ],
+      [
+       "China",
+       "0.3",
+       "3.8"
+      ],
+      [
+       "Israel",
+       "0.1",
+       "2.0"
+      ]
+     ]
+    },
+    "poin": [
+     "Pendahuluan: parafrase (daily desalination capacity, measured in...).",
+     "Overview: semua naik; Arab Saudi terbesar; pertumbuhan terbesar China & Israel.",
+     "Satu paragraf per tahun; gunakan perbandingan (more than double, twentyfold).",
+     "Sebutkan perubahan peringkat (China overtaking).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "by a wide margin",
+     "the most dramatic growth",
+     "the smallest increase",
+     "by far the greatest",
+     "more than double that of",
+     "respectively",
+     "expanded rapidly",
+     "overtaking",
+     "rose only slightly",
+     "increased twentyfold"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that children should learn a foreign language from the start of primary school. Others think it is better to wait until secondary school.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "As international communication becomes increasingly important, many countries are debating the best age at which children should start learning a foreign language at school. Some argue that it should begin as early as possible, in the first year of primary school, while others believe it is more effective to wait until secondary education. In my view, an early start is beneficial, but only if it is supported by good teaching and enough time.\n\nThose who favour an early start often point out that young children are natural language learners. They are less self-conscious than older students about making mistakes, and they are particularly good at imitating sounds, which can help them develop a more natural accent. An early start also gives children more years of exposure to the language, and it can encourage positive attitudes towards other cultures from a young age.\n\nOn the other hand, there are reasonable arguments for waiting. Research suggests that, in typical school settings with only one or two hours of lessons a week, older learners often make faster progress than younger ones, because they have better memory strategies and a more developed understanding of grammar. Moreover, primary schools may lack qualified language teachers, and poor teaching may do more harm than good, creating bad habits or a dislike of the subject. Some also argue that young children should concentrate on mastering their first language, or, in multilingual countries like Indonesia, the national language and their local language.\n\nIn my opinion, the age at which children start matters less than the quality and quantity of teaching. An early start can be very valuable if children have trained teachers and frequent, enjoyable lessons, for example through songs, stories and games. Where these conditions cannot be met, however, it may be better to invest resources in high-quality teaching at secondary level.\n\nIn conclusion, while young children have certain advantages as language learners, starting early is not automatically better. The most important factors are skilled teachers and sufficient exposure, and policies should be designed with these in mind.",
+   "data": {
+    "poin": [
+     "Posisi bersyarat: awal lebih baik HANYA dengan pengajaran berkualitas.",
+     "Paragraf pandangan awal: peniruan bunyi, lebih sedikit rasa malu, lebih lama terpapar.",
+     "Paragraf pandangan menunggu: riset kemajuan, kekurangan guru, bahasa pertama (konteks Indonesia).",
+     "Paragraf opini: kualitas & kuantitas lebih penting daripada usia.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "natural language learners",
+     "self-conscious",
+     "imitating sounds",
+     "years of exposure",
+     "reasonable arguments",
+     "memory strategies",
+     "do more harm than good",
+     "mastering their first language",
+     "matters less than",
+     "sufficient exposure"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Spices and languages",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about food. Do you like spicy food?",
+      "model": "Very much. Indonesian food uses a lot of chilli, and I'm used to it. Food without any spice tastes a bit bland to me."
+     },
+     {
+      "q": "Which spices are commonly used in your country?",
+      "model": "Chilli, garlic, ginger, turmeric and lemongrass are used in almost every kitchen. And of course cloves and nutmeg, which originally come from the islands of Maluku, quite close to where I live."
+     },
+     {
+      "q": "Have you ever tried cooking food from another country?",
+      "model": "Yes, I've tried making Italian pasta dishes and Indian curry. The curry was quite successful, because the spices are similar to ours."
+     },
+     {
+      "q": "Now let's talk about languages. How many languages can you speak?",
+      "model": "I speak Indonesian, of course, some of my local language, and English, which I use at work. I'd like to learn Japanese one day."
+     },
+     {
+      "q": "What's the most difficult part of learning a language?",
+      "model": "For me, it's listening, especially when people speak quickly or use slang. Grammar I can study, but understanding natural speech takes a lot of practice."
+     },
+     {
+      "q": "Do you think everyone should learn a second language?",
+      "model": "I think so. It opens doors to other cultures and job opportunities, and it also helps you understand your own language better."
+     }
+    ],
+    "kosakata": [
+     "I'm used to it",
+     "bland",
+     "used in almost every kitchen",
+     "originally come from",
+     "quite successful",
+     "one day",
+     "slang",
+     "natural speech",
+     "opens doors to"
+    ],
+    "tips": [
+     "Hubungkan dengan topik bacaan (Maluku) — penguji menghargai pengetahuan lokal.",
+     "Bedakan keterampilan (grammar vs listening) untuk jawaban yang lebih tajam."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A trip that you planned",
+   "teks": "I'd like to describe a trip I planned for a group of colleagues to visit a volcano observatory on Java, as part of a professional exchange.\n\nThere were eight of us, all working in earthquake and volcano monitoring, and the aim was to learn how the observatory monitors an active volcano and issues warnings. Because I had a contact there, I was asked to organise it.\n\nPlanning took about two months. First, I agreed the dates with the observatory, which was quite difficult, because the staff are very busy and their schedule depends on the volcano's activity. Then I booked flights and a small guesthouse near the observatory, and arranged a minibus to take us around. I also prepared a programme with the observatory staff, including presentations, a tour of the monitoring room and a visit to a seismic station on the slopes of the volcano.\n\nThe trip mostly went to plan, but there was one challenge. Two days before we left, the volcano's alert level was raised, and the observatory suggested we postpone the field visit. In the end, we kept the trip but replaced the visit to the slopes with a longer session in the monitoring room. Actually, that turned out to be even more interesting, because we could watch the staff respond to real-time changes in activity.\n\nI felt very satisfied afterwards. Everyone said they'd learned a lot, and we've kept in touch with the observatory staff since then. It also taught me that good planning includes being ready to change the plan.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a trip that you planned for other people.",
+     "poin": [
+      "where the trip was",
+      "who went on the trip",
+      "what you had to plan"
+     ],
+     "penutup": "and explain how you felt about the trip."
+    },
+    "kosakata": [
+     "a professional exchange",
+     "I had a contact there",
+     "agreed the dates",
+     "depends on",
+     "went to plan",
+     "the alert level was raised",
+     "postpone",
+     "turned out to be",
+     "kept in touch",
+     "be ready to change the plan"
+    ],
+    "tips": [
+     "Langkah perencanaan berurutan (First, Then, Also) membuat jawaban terstruktur.",
+     "Masalah tak terduga + penyesuaian menunjukkan kemampuan bercerita.",
+     "Pelajaran akhir yang ringkas."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Travel and planning",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Do you think people plan their lives too much nowadays?",
+      "model": "In some ways, yes. People schedule everything, from work to leisure, and there's little room for spontaneity. But planning also reduces stress and helps people achieve their goals, so it's about finding a balance."
+     },
+     {
+      "q": "Is it better to travel independently or on an organised tour?",
+      "model": "It depends on the destination and the traveller. Independent travel gives more freedom and contact with local people, but organised tours are safer and easier in places where you don't speak the language or where travel is difficult."
+     },
+     {
+      "q": "How has technology changed the way people plan trips?",
+      "model": "Completely. People can book flights, accommodation and activities in minutes, compare prices and read reviews. On the other hand, some of the sense of adventure has been lost, because there are fewer surprises."
+     },
+     {
+      "q": "Should professional exchanges between countries be encouraged?",
+      "model": "Definitely. They allow people to learn practical skills and ideas that aren't in books, and they build personal connections that make future cooperation easier. In fields like disaster monitoring, these connections can be extremely valuable when an emergency happens."
+     }
+    ],
+    "kosakata": [
+     "little room for spontaneity",
+     "finding a balance",
+     "it depends on",
+     "organised tours",
+     "compare prices",
+     "the sense of adventure",
+     "fewer surprises",
+     "personal connections",
+     "future cooperation"
+    ],
+    "tips": [
+     "Akhiri dengan contoh dari bidang kerja sendiri untuk jawaban yang kuat.",
+     "'It's about finding a balance' — kesimpulan singkat yang efektif."
+    ]
+   }
+  }
+ ]
+}

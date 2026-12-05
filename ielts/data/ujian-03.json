@@ -1,0 +1,475 @@
+{
+ "nomor": 3,
+ "judul": "Volcanoes, Sewers and Lost Species",
+ "tema": "Joining a leisure centre · a volcanic park · a bakery case study · restoring coral reefs · London's Great Stink · teenage sleep · de-extinction",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Leisure centre membership",
+   "konteks": "A woman is phoning a leisure centre to join as a member.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Ben (leisure centre)", "suara": "vctk:p243"},
+    "C": {"nama": "Laura", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Practice Test 3. Listening. Part 1. You will hear a woman phoning a leisure centre to join as a member. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good morning, Westfield Leisure Centre, Ben speaking. How can I help?"],
+    ["C", "Hi. I'm thinking about joining the centre, and I wanted to ask a few questions and maybe sign up over the phone."],
+    ["A", "Of course. I can take your details and answer any questions as we go. Could I have your name first?"],
+    ["C", "It's Laura Whitaker."],
+    ["A", "And how do you spell your surname?"],
+    ["C", "W. H. I. T. A. K. E. R."],
+    ["A", "Thank you. And your address?"],
+    ["C", "Twenty-seven Ashgrove Road. That's A. S. H. G. R. O. V. E., all one word."],
+    ["A", "Lovely, that's very close to us. Now, we have three types of membership. There's full membership, which lets you use everything at any time. There's off-peak, which covers weekdays before four o'clock and all day at weekends. And there's a swim-only option."],
+    ["C", "I work from home, so I can come during the day. I think off-peak would suit me best."],
+    ["A", "Off-peak it is. That's thirty-two pounds a month. Full membership is forty-five, so you'd be saving quite a bit."],
+    ["C", "Thirty-two, that's fine. And can I join classes with that?"],
+    ["A", "Yes, all classes are included. Is there anything in particular you're interested in? We're best known for our swimming lessons, but we offer lots of things."],
+    ["C", "I swim already, so I don't need lessons. What I'd really like to do is yoga. I used to go to classes in my old town."],
+    ["A", "We have yoga every weekday morning, so that's perfect for off-peak. Just one more question for our records. How did you hear about us? Was it our website?"],
+    ["C", "No, actually, a leaflet came through my door last week. That's what reminded me."],
+    ["A", "Great, I'll note that down."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "So what happens next?"],
+    ["A", "All new members come to an induction session, where an instructor shows you how to use the equipment safely. They're on Tuesdays and Thursdays at six thirty in the evening. Tuesday's session is full this week, so the next one available would be Thursday."],
+    ["C", "Thursday's fine. Do I need to bring anything?"],
+    ["A", "Just bring sports clothes, and a padlock for the lockers. We used to provide locks, but too many went missing, so now members bring their own."],
+    ["C", "OK, a padlock. What about parking? Is it free?"],
+    ["A", "It's free for members for up to two hours. After that, it's a pound an hour, but most people find two hours is plenty."],
+    ["C", "That's good. And is there anywhere to eat?"],
+    ["A", "Yes, there's a café on the ground floor. Members get ten per cent off everything there. The vending machines aren't included, I'm afraid, but the café's much nicer anyway."],
+    ["C", "Sounds great. Thanks for all your help."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Westfield Leisure Centre – New Member",
+     "konten": "Name: Laura {1}\nAddress: 27 {2} Road\nMembership type: {3}\nMonthly fee: £{4}\nMain interest: {5} classes\nFound out about the centre from a {6}",
+     "soal": [
+      {"n": 1, "jawab": ["Whitaker"], "alasan": "Nama belakang dieja W-H-I-T-A-K-E-R. Perhatikan huruf H setelah W.", "bukti": "W. H. I. T. A. K. E. R."},
+      {"n": 2, "jawab": ["Ashgrove"], "alasan": "Alamatnya 27 Ashgrove Road, ditulis satu kata ('all one word').", "bukti": "Twenty-seven Ashgrove Road. That's A. S. H. G. R. O. V. E., all one word."},
+      {"n": 3, "jawab": ["off-peak", "off peak", "offpeak"], "alasan": "Laura bekerja dari rumah dan bisa datang siang hari, jadi memilih off-peak, bukan full atau swim-only.", "bukti": "I think off-peak would suit me best."},
+      {"n": 4, "jawab": ["32"], "alasan": "Off-peak £32 per bulan. £45 adalah harga full membership (pengecoh).", "bukti": "Off-peak it is. That's thirty-two pounds a month."},
+      {"n": 5, "jawab": ["yoga"], "alasan": "Pusat ini terkenal dengan kursus renang, tetapi Laura sudah bisa berenang; yang ia inginkan adalah kelas yoga.", "bukti": "What I'd really like to do is yoga."},
+      {"n": 6, "jawab": ["leaflet"], "alasan": "Petugas menebak situs web (pengecoh), tetapi Laura mengetahuinya dari brosur (leaflet) yang masuk ke rumahnya.", "bukti": "No, actually, a leaflet came through my door last week."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Information for new members",
+     "konten": "- Induction session: {7} at 6.30 p.m.\n- Bring a {8} for the lockers\n- Free parking for up to {9} hours\n- Members get 10% off at the {10}",
+     "soal": [
+      {"n": 7, "jawab": ["Thursday"], "alasan": "Sesi hari Selasa sudah penuh minggu ini, jadi yang tersedia adalah Kamis.", "bukti": "Tuesday's session is full this week, so the next one available would be Thursday."},
+      {"n": 8, "jawab": ["padlock", "lock"], "alasan": "Gembok tidak lagi disediakan karena banyak yang hilang; anggota membawa sendiri.", "bukti": "Just bring sports clothes, and a padlock for the lockers."},
+      {"n": 9, "jawab": ["2", "two"], "alasan": "Parkir gratis untuk anggota sampai dua jam, setelah itu £1 per jam.", "bukti": "It's free for members for up to two hours."},
+      {"n": 10, "jawab": ["café", "cafe"], "alasan": "Diskon 10% berlaku di kafe; mesin penjual otomatis tidak termasuk.", "bukti": "Yes, there's a café on the ground floor. Members get ten per cent off everything there."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Kerrin Volcanic Park",
+   "konteks": "A park ranger is talking to a group of visitors at a volcanic national park.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Alison (ranger)", "suara": "vctk:p240"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a park ranger talking to a group of visitors at a volcanic national park. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["R", "Good morning, everyone, and welcome to Kerrin Volcanic Park. My name's Alison, and I'm one of the rangers here. Before you set off, I'd like to give you a bit of background and some practical information."],
+    ["R", "The park was established in 1962. These days it's well known for its birdlife, and a lot of people assume that's why it was created. In fact, the main aim was to protect the volcanic landscape itself, which was being damaged by quarrying. The birds became a feature later, once the area was left undisturbed."],
+    ["R", "People often ask when the volcano last erupted. For a long time, geologists believed it had been quiet for about twelve thousand years. However, recent dating of charcoal buried under the ash shows that the last eruption was much more recent, about four thousand years ago. There's no sign of any activity now, I should add."],
+    ["R", "If you're planning to walk up to the summit, there's one thing I really must ask. The ground up there is very fragile, and one careless footstep can destroy plants that have taken decades to grow. So please keep to the marked path at all times. You don't need to carry lots of water, by the way, as there are drinking fountains along the route."],
+    ["R", "Now, the visitor centre. Unfortunately, the café closed last year, so if you want lunch, you'll need to go into the village. If you'd like to hire bikes, you'll find them at the kiosk in the car park, not here in the centre. What you can do here is watch our 3D film about how the volcano was formed, which is shown every half hour in the theatre upstairs. Our guided walks also start from the centre, at ten and at two each day. And maps are free to download from our website, so we no longer print them."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["R", "Let me now tell you about some of the places you can visit. Closest to the centre is Crater Lake. It's a lovely spot for a picnic, but its main attraction is the herons and kingfishers that nest around the water. If you're interested in birds, that's definitely where you should go."],
+    ["R", "From there, a path leads to the Lava Caves. These are tunnels that formed when the outer surface of a lava flow cooled while the hot lava inside kept flowing. They're safe, but the floor is uneven and it's very dark, so anyone under twelve must be accompanied by an adult."],
+    ["R", "Ash Ridge is the highest point in the park after the summit. Many people say it's the best spot for sunset photos, but in fact the path up closes at five o'clock, so you'll miss the sunset. What I would say is that it's the toughest climb in the park, much steeper than the summit path, so only attempt it if you're fit."],
+    ["R", "The Old Observatory was built in the nineteen twenties to monitor the volcano. Normally visitors can go inside and see the original instruments, but at the moment it's closed while the roof is being repaired. We hope it'll reopen in the spring."],
+    ["R", "Finally, the Fern Garden. It's a sheltered valley with some of the largest ferns in the country. The path there is flat and paved all the way, so it's suitable for wheelchairs and pushchairs. Enjoy your visit."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "The park was created mainly to", "opsi": [["A", "protect rare birds."], ["B", "preserve the volcanic landscape."], ["C", "attract more tourists to the area."]], "jawab": ["B"], "alasan": "Banyak orang mengira taman dibuat demi burung (pengecoh A), tetapi tujuan utamanya melindungi bentang alam vulkanik dari penambangan.", "bukti": "In fact, the main aim was to protect the volcanic landscape itself, which was being damaged by quarrying."},
+      {"n": 12, "teks": "According to recent research, the volcano last erupted about", "opsi": [["A", "four thousand years ago."], ["B", "twelve thousand years ago."], ["C", "four hundred years ago."]], "jawab": ["A"], "alasan": "12.000 tahun adalah perkiraan lama. Penanggalan arang terbaru menunjukkan sekitar 4.000 tahun lalu.", "bukti": "the last eruption was much more recent, about four thousand years ago."},
+      {"n": 13, "teks": "What does the ranger ask visitors walking to the summit to do?", "opsi": [["A", "carry plenty of water"], ["B", "stay on the marked path"], ["C", "walk in groups"]], "jawab": ["B"], "alasan": "Tanah di puncak rapuh, jadi pengunjung diminta tetap di jalur bertanda. Air tidak perlu dibawa banyak karena ada keran minum.", "bukti": "So please keep to the marked path at all times."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO things can visitors do at the visitor centre?",
+     "opsi": [["A", "hire bikes"], ["B", "watch a film"], ["C", "buy a printed map"], ["D", "join a guided walk"], ["E", "have lunch"]],
+     "soal": [
+      {"n": 14, "jawab": ["B"], "alasan": "Film 3D tentang pembentukan gunung diputar tiap setengah jam di pusat pengunjung. Sepeda disewa di kios parkir (A), peta hanya diunduh gratis (C), kafe sudah tutup (E).", "bukti": "What you can do here is watch our 3D film about how the volcano was formed"},
+      {"n": 15, "jawab": ["D"], "alasan": "Jalan-jalan berpemandu dimulai dari pusat pengunjung pukul 10.00 dan 14.00.", "bukti": "Our guided walks also start from the centre, at ten and at two each day."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What does the ranger say about each of the following places?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Comments",
+     "opsi": [["A", "the best place for watching birds"], ["B", "currently closed for repairs"], ["C", "suitable for wheelchair users"], ["D", "ideal for photographs at sunset"], ["E", "the most difficult climb"], ["F", "children must be with an adult"], ["G", "information is available in several languages"]],
+     "soal": [
+      {"n": 16, "teks": "Crater Lake", "jawab": ["A"], "alasan": "Daya tarik utamanya bangau dan raja-udang yang bersarang; tempat terbaik bagi peminat burung.", "bukti": "If you're interested in birds, that's definitely where you should go."},
+      {"n": 17, "teks": "the Lava Caves", "jawab": ["F"], "alasan": "Lantai tidak rata dan gelap, sehingga anak di bawah 12 tahun harus didampingi orang dewasa.", "bukti": "so anyone under twelve must be accompanied by an adult."},
+      {"n": 18, "teks": "Ash Ridge", "jawab": ["E"], "alasan": "Pengecoh D: banyak orang menyebutnya tempat foto matahari terbenam, tetapi jalurnya tutup pukul 17.00. Yang ditegaskan: pendakian paling berat.", "bukti": "it's the toughest climb in the park, much steeper than the summit path"},
+      {"n": 19, "teks": "the Old Observatory", "jawab": ["B"], "alasan": "Saat ini tutup karena atapnya sedang diperbaiki.", "bukti": "at the moment it's closed while the roof is being repaired."},
+      {"n": 20, "teks": "the Fern Garden", "jawab": ["C"], "alasan": "Jalurnya datar dan beraspal sepanjang jalan, cocok untuk kursi roda.", "bukti": "so it's suitable for wheelchairs and pushchairs."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A bakery case study",
+   "konteks": "Two business students, Hannah and Raj, are discussing a case study of a local bakery that started selling online.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "H": {"nama": "Hannah", "suara": "vctk:p233"},
+    "R": {"nama": "Raj", "suara": "vctk:p345"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two business students, Hannah and Raj, discussing a case study of a local bakery that started selling online. First, you have some time to look at questions 21 to 27."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 27."],
+    ["H", "Raj, have you finished listening to the interview with the bakery owner?"],
+    ["R", "Yes, last night. It's really useful. I'm glad we went with the bakery in the end."],
+    ["H", "Me too. I know your aunt offered to let us study her café, but the bakery's a much better case, because its online sales have tripled in two years. That's exactly what the assignment is about."],
+    ["R", "And Dr Patel didn't mind which business we chose, as long as it was local."],
+    ["H", "So what did the owner, Sarah, say was the hardest part of moving online?"],
+    ["R", "I thought she'd say photographing the products, because the pictures on her website are so professional. But she said that was easy, because a friend of hers is a photographer. The real headache was making sure the bread was still fresh when it reached customers."],
+    ["H", "Interesting. And pricing?"],
+    ["R", "She just charges the same as in the shop, plus delivery, so that wasn't an issue."],
+    ["H", "How did she get her first online customers? Did she advertise?"],
+    ["R", "She tried an advert in the local paper, but she said it brought in almost nobody. What really worked was her regular customers in the shop. They told their friends and neighbours, and it grew from there. She's never spent anything on social media adverts."],
+    ["H", "Right. Now let's go through the ordering process for the flow chart. Customers order online, but there's a deadline, isn't there?"],
+    ["R", "Yes. Orders have to be placed before midnight for delivery the following day. She used to accept orders until two in the morning, but the bakers start at four, so it was too tight."],
+    ["H", "Then the bread's baked early in the morning and packed. What do they use? I remember something about plastic."],
+    ["R", "They used plastic bags at first, but customers complained that the bread went soft, so now everything goes in paper bags. It keeps the crust crisp."],
+    ["H", "And the delivery?"],
+    ["R", "Within the town centre, it's all done by bicycle. She has two delivery riders. For the outer areas she uses a van, but most orders are in the centre."],
+    ["H", "And then there's something to encourage people to order again."],
+    ["R", "That's right. Each order includes a voucher, which gives ten per cent off the next order. She said about half of them get used."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 28 to 30."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 28 to 30."],
+    ["H", "OK, so let's divide up the work. Who's going to write the summary of the interview?"],
+    ["R", "I'll do that, since I've listened to it twice now."],
+    ["H", "Great. Then I'll make the slides. I've already got some ideas for the design."],
+    ["R", "And we both have questions we forgot to ask Sarah. Shall we contact her again together?"],
+    ["H", "Yes, let's both go and see her on Friday. It'll be quicker than email."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Why did the students choose the bakery for their case study?", "opsi": [["A", "Raj's aunt recommended it."], ["B", "Its online sales had grown quickly."], ["C", "Their tutor suggested it."]], "jawab": ["B"], "alasan": "Bibi Raj menawarkan kafenya (bukan merekomendasikan bakery), dan dosen tidak keberatan bisnis apa pun. Alasannya: penjualan daring bakery naik tiga kali lipat dalam dua tahun.", "bukti": "but the bakery's a much better case, because its online sales have tripled in two years."},
+      {"n": 22, "teks": "According to the owner, the biggest difficulty of selling online was", "opsi": [["A", "taking good photographs."], ["B", "keeping the bread fresh."], ["C", "deciding on prices."]], "jawab": ["B"], "alasan": "Foto mudah karena temannya fotografer; harga sama seperti di toko. Masalah utama: roti harus tetap segar sampai ke pelanggan.", "bukti": "The real headache was making sure the bread was still fresh when it reached customers."},
+      {"n": 23, "teks": "How did the bakery get its first online customers?", "opsi": [["A", "through an advert in a newspaper"], ["B", "through recommendations from regular customers"], ["C", "through social media advertising"]], "jawab": ["B"], "alasan": "Iklan koran hampir tidak mendatangkan pembeli, iklan media sosial tidak pernah dipakai. Pelanggan tetap menyebarkannya dari mulut ke mulut.", "bukti": "What really worked was her regular customers in the shop."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the flow chart below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "How online orders are handled",
+     "konten": "Customer orders online before {24} for next-day delivery\n↓\nBread is baked early in the morning and packed in {25} bags\n↓\nOrders in the town centre are delivered by {26}\n↓\nEach order includes a {27} for 10% off the next order",
+     "soal": [
+      {"n": 24, "jawab": ["midnight"], "alasan": "Batas pesanan tengah malam. Dulu sampai pukul 02.00, tetapi terlalu mepet dengan jam mulai tukang roti.", "bukti": "Orders have to be placed before midnight for delivery the following day."},
+      {"n": 25, "jawab": ["paper"], "alasan": "Kantong plastik membuat roti lembek, jadi kini memakai kantong kertas.", "bukti": "so now everything goes in paper bags."},
+      {"n": 26, "jawab": ["bicycle", "bike"], "alasan": "Di pusat kota pengiriman dengan sepeda; van hanya untuk daerah pinggiran.", "bukti": "Within the town centre, it's all done by bicycle."},
+      {"n": 27, "jawab": ["voucher"], "alasan": "Setiap pesanan disertai voucher diskon 10% untuk pesanan berikutnya.", "bukti": "Each order includes a voucher, which gives ten per cent off the next order."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Who will do each of the following tasks?\nChoose THREE answers from the box and write the correct letter, A–C, next to Questions 28–30.",
+     "judul": "People",
+     "opsi": [["A", "Hannah"], ["B", "Raj"], ["C", "both Hannah and Raj"]],
+     "soal": [
+      {"n": 28, "teks": "write a summary of the interview", "jawab": ["B"], "alasan": "Raj menawarkan diri karena sudah mendengarkan wawancara dua kali.", "bukti": "I'll do that, since I've listened to it twice now."},
+      {"n": 29, "teks": "prepare the slides", "jawab": ["A"], "alasan": "Hannah akan membuat slide karena sudah punya ide desain.", "bukti": "Then I'll make the slides."},
+      {"n": 30, "teks": "contact the bakery owner again", "jawab": ["C"], "alasan": "Mereka sepakat menemui Sarah bersama-sama pada hari Jumat.", "bukti": "Yes, let's both go and see her on Friday."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Restoring coral reefs",
+   "konteks": "A lecture about coral reefs and the efforts being made to restore them.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "joe"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about coral reefs and the efforts being made to restore them. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Today I'm going to look at coral reefs, and in particular at the efforts that are being made to restore them. Let me start by reminding you why reefs matter so much. Coral reefs cover less than one per cent of the ocean floor, yet they support around a quarter of all marine species. That's an extraordinary concentration of life."],
+    ["P", "They're also important for people. Hundreds of millions of people depend on reefs for food and income, and reefs protect coastlines by reducing the energy of waves before they reach the shore. Some studies suggest that a healthy reef can absorb ninety-seven per cent of wave energy."],
+    ["P", "So what are the threats? The most serious is rising sea temperatures. When the water becomes too warm, corals expel the tiny algae that live inside them and provide most of their food. Without the algae, the coral turns white, which is why this process is called bleaching. If temperatures fall quickly enough, the coral can recover, but repeated bleaching events often kill it."],
+    ["P", "Corals also face predators. In parts of the Pacific, outbreaks of crown-of-thorns starfish have destroyed large areas of reef. Each starfish can eat several square metres of coral a year, and outbreaks seem to be linked to nutrients washed off farmland."],
+    ["P", "Let's turn now to restoration. The most widely used approach is often called coral gardening. Small fragments are broken off healthy corals and grown in underwater nurseries, which are usually frames shaped like trees, made from plastic pipes. Once the fragments are big enough, they're transplanted onto damaged reefs. Divers usually attach them with a special glue, although cable ties and nails are sometimes used."],
+    ["P", "A second approach takes advantage of the way corals reproduce. On many reefs, corals release huge numbers of eggs and sperm on just a few nights each year. Scientists collect these during the annual spawning, raise the larvae in tanks, and then release them over damaged areas. This can cover a much larger area than gardening."],
+    ["P", "One of the most surprising techniques involves sound. A healthy reef is a noisy place, full of the clicks and grunts of fish and shrimps. Researchers found that when they played recorded reef sounds through underwater speakers on damaged reefs, far more young fish settled there. And fish help reefs recover by grazing on seaweed that would otherwise smother the coral."],
+    ["P", "However, we need to be realistic about the limitations. Restoration is extremely expensive. Estimates vary widely, but restoring a single hectare can cost hundreds of thousands of dollars, and the world has hundreds of thousands of square kilometres of reef. Restoration can buy time for particular reefs, but it can't keep pace with the scale of the damage. Ultimately, if we want reefs to survive, the priority must be to reduce emissions, because without that, temperatures will keep rising, and restored corals will bleach like the rest."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Coral reef restoration",
+     "konten": "# Why reefs matter\n- Cover less than 1% of the ocean floor but support about a quarter of marine {31}\n- Protect coasts by reducing the energy of {32}\n# Threats\n- Warm water causes {33}: corals lose the algae that feed them\n- Crown-of-thorns {34} can destroy large areas of reef\n# Restoration methods\n- Coral gardening: fragments are grown in underwater {35}\n- Divers usually attach fragments to the reef with {36}\n- Larvae are collected during the annual {37}\n- Playing recorded reef {38} attracts young fish\n# Limitations\n- Restoration is very {39}\n- The main priority must be to reduce {40}",
+     "soal": [
+      {"n": 31, "jawab": ["species"], "alasan": "Terumbu menutupi <1% dasar laut tetapi menopang sekitar seperempat spesies laut.", "bukti": "yet they support around a quarter of all marine species."},
+      {"n": 32, "jawab": ["waves"], "alasan": "Terumbu melindungi pantai dengan meredam energi gelombang.", "bukti": "reefs protect coastlines by reducing the energy of waves before they reach the shore."},
+      {"n": 33, "jawab": ["bleaching"], "alasan": "Air terlalu hangat membuat karang mengeluarkan alga dan memutih: bleaching.", "bukti": "the coral turns white, which is why this process is called bleaching."},
+      {"n": 34, "jawab": ["starfish"], "alasan": "Ledakan populasi bintang laut crown-of-thorns merusak area terumbu yang luas.", "bukti": "outbreaks of crown-of-thorns starfish have destroyed large areas of reef."},
+      {"n": 35, "jawab": ["nurseries"], "alasan": "Fragmen karang ditumbuhkan di pembibitan bawah air (nurseries).", "bukti": "grown in underwater nurseries"},
+      {"n": 36, "jawab": ["glue"], "alasan": "Penyelam biasanya memakai lem khusus; cable ties dan paku hanya kadang-kadang ('sometimes').", "bukti": "Divers usually attach them with a special glue, although cable ties and nails are sometimes used."},
+      {"n": 37, "jawab": ["spawning"], "alasan": "Telur dan sperma dikumpulkan saat pemijahan tahunan.", "bukti": "Scientists collect these during the annual spawning"},
+      {"n": 38, "jawab": ["sounds", "sound"], "alasan": "Rekaman suara terumbu sehat yang diputar lewat pengeras suara bawah air menarik lebih banyak ikan muda.", "bukti": "when they played recorded reef sounds through underwater speakers on damaged reefs, far more young fish settled there."},
+      {"n": 39, "jawab": ["expensive"], "alasan": "Restorasi sangat mahal: satu hektare bisa ratusan ribu dolar.", "bukti": "Restoration is extremely expensive."},
+      {"n": 40, "jawab": ["emissions"], "alasan": "Prioritas utama adalah mengurangi emisi, karena tanpa itu suhu terus naik.", "bukti": "the priority must be to reduce emissions"}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The Great Stink",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>In the summer of 1858, London experienced an unusually long spell of hot, dry weather. The River Thames, which for centuries had served as both the city's main source of drinking water and its principal drain, began to give off a smell so powerful that the period became known as the Great Stink. Curtains soaked in chemicals were hung in the windows of the Houses of Parliament, which stand on the riverbank, in an attempt to protect politicians from the odour. Some members of Parliament reportedly considered moving their work to another town altogether.</p><p>The roots of the problem lay in the rapid growth of London in the early nineteenth century. The population had roughly doubled in fifty years, reaching around 2.5 million. Most homes relied on cesspits, which had to be emptied by hand, and the men who did this charged fees that poorer households could not afford. The spread of the flushing toilet, which became fashionable from the 1840s, made matters worse rather than better. Toilets used large quantities of water, which caused cesspits to overflow into street drains that had been designed only to carry rainwater, and these drains emptied straight into the Thames.</p><p>At the time, many doctors believed that diseases such as cholera were caused by 'miasma', or bad air. Cholera outbreaks had killed tens of thousands of Londoners in 1832, 1849 and 1854. During the last of these, a physician named John Snow traced a cluster of deaths in the Soho district to a single public water pump on Broad Street, and persuaded local officials to remove its handle. Snow argued that cholera was spread through contaminated water, but his theory was not widely accepted during his lifetime. Ironically, it was fear of the smell, rather than an understanding of the true cause, that finally pushed the government into action.</p><p>Within weeks of the Great Stink, Parliament passed legislation giving the Metropolitan Board of Works the power and the money to build a new sewer system. Its chief engineer, Joseph Bazalgette, had already drawn up plans. His scheme involved intercepting sewers running parallel to the river, which would collect waste from the older drains and carry it east, away from the centre, to be released into the Thames at high tide, so that it would be carried out to sea.</p><p>The project was enormous. It required around 1,770 kilometres of street sewers feeding into 132 kilometres of main intercepting sewers, and used 318 million bricks. Bazalgette also built three great embankments along the river in central London, which contained sewers, an underground railway line and new roads, and reclaimed land from the muddy shore. One of his most famous decisions concerned the size of the pipes. Having calculated the diameter needed for the existing population, he doubled it, reasoning that the work would only be done once. This proved to be far-sighted: the system coped with London's growth for well over a century.</p><p>The main system was officially opened in 1865, although work continued for another decade. The impact on public health was dramatic. A further cholera outbreak in 1866 affected only an area in the east of London that had not yet been connected to the new network, which helped to convince sceptics that Snow had been right. Today, the Victorian sewers still form the backbone of London's waste system, although heavy rain can cause them to overflow into the river, a problem that a new 25-kilometre 'super sewer' beneath the Thames is intended to solve.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Steps were taken in 1858 to reduce the smell inside the Houses of Parliament.", "jawab": ["TRUE"], "alasan": "Tirai yang direndam bahan kimia dipasang di jendela gedung parlemen untuk melindungi para politisi dari bau.", "bukti": "Curtains soaked in chemicals were hung in the windows of the Houses of Parliament"},
+      {"n": 2, "teks": "London's population tripled during the first half of the nineteenth century.", "jawab": ["FALSE"], "alasan": "Penduduk kira-kira berlipat dua (doubled), bukan tiga kali lipat.", "bukti": "The population had roughly doubled in fifty years"},
+      {"n": 3, "teks": "The introduction of the flushing toilet improved conditions in London.", "jawab": ["FALSE"], "alasan": "Toilet siram justru memperburuk keadaan karena air berlebih membuat cesspit meluap.", "bukti": "made matters worse rather than better."},
+      {"n": 4, "teks": "John Snow was the first person to suggest that cholera was spread through water.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut Snow berpendapat demikian, tetapi tidak menyebut apakah ia orang pertama yang mengusulkannya.", "bukti": "Snow argued that cholera was spread through contaminated water"},
+      {"n": 5, "teks": "The government acted after the Great Stink because it had accepted Snow's theory.", "jawab": ["FALSE"], "alasan": "Pemerintah bertindak karena takut pada bau, bukan karena memahami penyebab sebenarnya (teori Snow).", "bukti": "it was fear of the smell, rather than an understanding of the true cause, that finally pushed the government into action."},
+      {"n": 6, "teks": "Bazalgette had prepared his plans before the new law was passed.", "jawab": ["TRUE"], "alasan": "Bazalgette 'had already drawn up plans' ketika undang-undang disahkan.", "bukti": "Its chief engineer, Joseph Bazalgette, had already drawn up plans."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "Bazalgette's sewer system",
+     "konten": "- Intercepting sewers ran {7} to the river\n- Waste was released into the Thames at high {8}\n- Construction used 318 million {9}\n- The embankments contained sewers, roads and an underground {10} line\n- Bazalgette doubled the {11} of the pipes\n- The main system opened in {12}\n- In 1866, cholera only affected part of the {13} of London",
+     "soal": [
+      {"n": 7, "jawab": ["parallel"], "alasan": "Saluran pencegat dibangun sejajar (parallel) dengan sungai.", "bukti": "His scheme involved intercepting sewers running parallel to the river"},
+      {"n": 8, "jawab": ["tide"], "alasan": "Limbah dilepas saat air pasang agar terbawa ke laut.", "bukti": "to be released into the Thames at high tide, so that it would be carried out to sea."},
+      {"n": 9, "jawab": ["bricks"], "alasan": "Proyek memakai 318 juta batu bata.", "bukti": "and used 318 million bricks."},
+      {"n": 10, "jawab": ["railway"], "alasan": "Tanggul berisi saluran, jalur kereta bawah tanah, dan jalan baru.", "bukti": "which contained sewers, an underground railway line and new roads"},
+      {"n": 11, "jawab": ["diameter", "size"], "alasan": "Setelah menghitung diameter yang dibutuhkan, Bazalgette menggandakannya.", "bukti": "Having calculated the diameter needed for the existing population, he doubled it"},
+      {"n": 12, "jawab": ["1865"], "alasan": "Sistem utama resmi dibuka pada 1865; pekerjaan berlanjut satu dekade lagi.", "bukti": "The main system was officially opened in 1865"},
+      {"n": 13, "jawab": ["east"], "alasan": "Wabah 1866 hanya menyerang wilayah timur London yang belum tersambung ke jaringan baru.", "bukti": "affected only an area in the east of London that had not yet been connected to the new network"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Why teenagers can't get up",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Parents who struggle to get teenagers out of bed in the morning have often assumed that the problem is laziness, or late nights spent on phones. Sleep researchers now believe that something more fundamental is going on. During adolescence, the body's internal clock shifts, so that teenagers naturally feel sleepy later in the evening and wake later in the morning. This change, which begins around puberty and reaches its peak at about the age of 19 or 20, has been observed in many countries and even in other mammals, including rats and monkeys.</p><p><b>B</b> The shift is linked to melatonin, a hormone that signals to the body that it is time to sleep. In adults, melatonin levels typically begin to rise in the mid-evening. In teenagers, the rise happens up to two hours later. At the same time, the pressure to sleep, which builds up the longer a person is awake, accumulates more slowly in adolescents. The combined result is that a 16-year-old who goes to bed at ten o'clock may simply lie awake.</p><p><b>C</b> Teenagers need between eight and ten hours of sleep a night, but surveys suggest that many get far less. In the United States, one national survey found that nearly three-quarters of high school students slept less than eight hours on school nights. The consequences go beyond tiredness. Insufficient sleep has been associated with poorer concentration and memory, low mood, and a higher risk of accidents, including car crashes among young drivers.</p><p><b>D</b> The main obstacle, researchers argue, is the timing of the school day. If a student cannot fall asleep before eleven but must get up at half past six to catch a bus, chronic sleep loss is almost inevitable. Weekend lie-ins offer only partial relief, and the irregular pattern they create may itself disturb the body clock, a phenomenon sometimes described as social jet lag.</p><p><b>E</b> Several school districts have experimented with later start times, with encouraging results. When schools in Seattle moved their start time from 7.50 to 8.45 a.m. in 2016, researchers found that students slept an average of 34 minutes more each night. Attendance improved, and grades in the biology classes studied rose by around 4.5 per cent. Studies elsewhere have reported fewer car accidents involving teenage drivers after start times were delayed.</p><p><b>F</b> Not everyone is convinced. Later start times can create problems for parents who need to be at work early, for bus companies that use the same vehicles for several schools, and for after-school sports, which may then end in darkness during the winter. Some critics also fear that teenagers will simply go to bed later if they know they can sleep in. However, the evidence so far suggests that bedtimes change very little, and in 2022 California became the first US state to set a legal limit on how early high schools may begin.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "The cost of too little rest"], ["ii", "How screens keep teenagers awake"], ["iii", "A clash between biology and timetables"], ["iv", "A biological change, not a choice"], ["v", "Practical objections to reform"], ["vi", "Why adults need less sleep"], ["vii", "Evidence from a policy change"], ["viii", "The chemistry of a late bedtime"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["iv"], "alasan": "Gagasan utama A: bangun siang bukan kemalasan, melainkan pergeseran jam biologis yang juga terlihat pada hewan. Heading ii (layar ponsel) hanya disinggung sebagai anggapan orang tua.", "bukti": "Sleep researchers now believe that something more fundamental is going on."},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["viii"], "alasan": "B menjelaskan mekanisme kimiawi: hormon melatonin naik lebih lambat pada remaja.", "bukti": "The shift is linked to melatonin, a hormone that signals to the body that it is time to sleep."},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["i"], "alasan": "C membahas akibat kurang tidur: konsentrasi, suasana hati, kecelakaan.", "bukti": "The consequences go beyond tiredness."},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["iii"], "alasan": "D: jadwal sekolah bertabrakan dengan jam tidur alami remaja.", "bukti": "The main obstacle, researchers argue, is the timing of the school day."},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["vii"], "alasan": "E: bukti dari kebijakan Seattle memundurkan jam masuk sekolah.", "bukti": "Several school districts have experimented with later start times, with encouraging results."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["v"], "alasan": "F: keberatan praktis (orang tua bekerja, bus, olahraga sore).", "bukti": "Not everyone is convinced."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 20, "teks": "The later sleep pattern seen in teenagers has also been found in rats and {20}.", "jawab": ["monkeys"], "alasan": "Perubahan ini juga diamati pada mamalia lain, termasuk tikus dan monyet.", "bukti": "even in other mammals, including rats and monkeys."},
+      {"n": 21, "teks": "In teenagers, melatonin starts to rise up to {21} later than in adults.", "jawab": ["two hours", "2 hours"], "alasan": "Pada remaja kenaikan melatonin terjadi hingga dua jam lebih lambat.", "bukti": "In teenagers, the rise happens up to two hours later."},
+      {"n": 22, "teks": "The irregular sleep pattern caused by sleeping late at weekends is sometimes called {22}.", "jawab": ["social jet lag"], "alasan": "Pola tidak teratur akibat bangun siang di akhir pekan disebut social jet lag.", "bukti": "a phenomenon sometimes described as social jet lag."},
+      {"n": 23, "teks": "After the change in Seattle, students slept an average of {23} longer each night.", "jawab": ["34 minutes", "thirty-four minutes"], "alasan": "Siswa Seattle tidur rata-rata 34 menit lebih lama setiap malam.", "bukti": "students slept an average of 34 minutes more each night."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO problems with later school start times are mentioned in the passage?",
+     "opsi": [["A", "a shortage of teachers"], ["B", "difficulties for parents who start work early"], ["C", "less time for homework"], ["D", "sports activities finishing after dark"], ["E", "higher electricity bills for schools"]],
+     "soal": [
+      {"n": 24, "jawab": ["B"], "alasan": "Paragraf F menyebut masalah bagi orang tua yang harus berangkat kerja pagi.", "bukti": "Later start times can create problems for parents who need to be at work early"},
+      {"n": 25, "jawab": ["D"], "alasan": "Olahraga sepulang sekolah bisa berakhir dalam gelap pada musim dingin. Guru, PR, dan listrik tidak disebut.", "bukti": "for after-school sports, which may then end in darkness during the winter."}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 26, "teks": "What does the writer say about California?", "opsi": [["A", "It shortened the school day for teenagers."], ["B", "It passed a law about school start times."], ["C", "It found that teenagers went to bed later."], ["D", "It copied the system used in Seattle."]], "jawab": ["B"], "alasan": "Pada 2022 California menjadi negara bagian pertama yang membatasi secara hukum seberapa pagi SMA boleh dimulai.", "bukti": "in 2022 California became the first US state to set a legal limit on how early high schools may begin."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Bringing back the dead?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>In July 2003, a goat-like animal was born in northern Spain. It was a bucardo, or Pyrenean ibex, a subspecies whose last known member, a female named Celia, had died three years earlier. Scientists had preserved some of her cells, and using the same cloning technique that produced Dolly the sheep, they created embryos which were carried by domestic goats. Only one pregnancy went to full term, and the newborn died within minutes because of a defect in its lungs. Nevertheless, for a few minutes, an extinct animal had been brought back to life.</p><p>Since then, the idea of reversing extinction, known as de-extinction, has moved from science fiction to serious research. Advances in gene editing mean that scientists no longer need living cells to work with. Instead, they can read the DNA recovered from preserved specimens and edit the genome of a living relative so that it more closely resembles the lost species. Projects are under way to recreate animals resembling the woolly mammoth, using the Asian elephant, and the passenger pigeon, a North American bird that once numbered in the billions but was hunted to extinction by 1914.</p><p>Supporters argue that de-extinction could do more than satisfy curiosity. Some extinct species played important roles in their ecosystems. Mammoths, for example, may have helped to maintain the Arctic grasslands by trampling snow and knocking down trees, and some scientists suggest that cold-adapted elephants could help to slow the thawing of the permafrost. The techniques developed may also help species that are not yet extinct. Gene editing could, for instance, introduce disease resistance into endangered populations, or restore genetic diversity that has been lost as their numbers have fallen.</p><p>Critics have raised a number of objections, and I find several of them persuasive. The first concerns what exactly would be created. An elephant with genes for thick hair and a layer of fat is not a mammoth; it is a modified elephant. When a company announced in 2025 that it had bred wolf pups edited to resemble the extinct dire wolf, many scientists pointed out that the animals differed from grey wolves in only a small number of genes. Calling such animals resurrected species risks misleading the public.</p><p>A second concern is that an animal is more than its genes. Many species learn crucial behaviour from their parents and from others of their kind. Passenger pigeons lived in enormous flocks, and there is evidence that they bred successfully only in large groups. A few hundred engineered birds raised in captivity, with no older pigeons to learn from, might not behave like their ancestors at all. There is also the question of where such animals would live, since the habitats of many extinct species have changed beyond recognition.</p><p>The most serious objection, in my view, is about money. Conservation budgets are small, and every dollar spent on reviving a lost species is a dollar not spent on protecting the ones that remain. One study by ecologists in Canada and Australia estimated that funding de-extinction could lead to a net loss of biodiversity, because the same resources could save more species if they were used to protect existing ones. Supporters reply that much of the funding comes from private investors who would not otherwise give money to conservation, and that is a fair point. But it does not remove the danger that the promise of de-extinction will make extinction seem less permanent, and therefore less urgent to prevent.</p><p>None of this means the research should stop. The techniques being developed are likely to prove valuable, particularly for species such as the northern white rhinoceros, of which only two animals, both female, remain. But we should be honest about what de-extinction can and cannot achieve. It may one day produce animals that look like mammoths. It cannot undo the damage that caused their disappearance, and it should never become an excuse for allowing more species to follow them.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "What does the writer say about the bucardo born in 2003?", "opsi": [["A", "It lived for several years in captivity."], ["B", "It was the first animal ever to be cloned."], ["C", "It was carried by a female bucardo."], ["D", "It died shortly after it was born."]], "jawab": ["D"], "alasan": "Anak bucardo mati dalam hitungan menit karena cacat paru-paru. Ia dikandung kambing domestik (bukan C), dan Dolly sudah lebih dulu dikloning (bukan B).", "bukti": "the newborn died within minutes because of a defect in its lungs."},
+      {"n": 28, "teks": "According to the second paragraph, gene editing means that scientists", "opsi": [["A", "do not need living cells from the extinct species."], ["B", "can clone animals more cheaply than before."], ["C", "no longer need a living relative of the species."], ["D", "can recover DNA from any fossil."]], "jawab": ["A"], "alasan": "Ilmuwan tidak lagi membutuhkan sel hidup; mereka mengedit genom kerabat yang masih hidup (jadi C salah).", "bukti": "Advances in gene editing mean that scientists no longer need living cells to work with."},
+      {"n": 29, "teks": "Some scientists believe that cold-adapted elephants could", "opsi": [["A", "attract tourists to the Arctic."], ["B", "help to slow the thawing of frozen ground."], ["C", "replace other endangered species."], ["D", "survive better than Asian elephants."]], "jawab": ["B"], "alasan": "Gajah yang tahan dingin diduga bisa memperlambat mencairnya permafrost (tanah beku).", "bukti": "some scientists suggest that cold-adapted elephants could help to slow the thawing of the permafrost."},
+      {"n": 30, "teks": "Why does the writer mention the dire wolf pups?", "opsi": [["A", "to show how quickly the technology has advanced"], ["B", "to illustrate how describing such animals can mislead people"], ["C", "to praise the work of private companies"], ["D", "to suggest that wolves are easy to modify"]], "jawab": ["B"], "alasan": "Contoh anak serigala dipakai untuk menunjukkan bahwa menyebutnya spesies yang 'dihidupkan kembali' menyesatkan publik.", "bukti": "Calling such animals resurrected species risks misleading the public."}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Some of the criticisms of de-extinction are convincing.", "jawab": ["YES"], "alasan": "Penulis menyatakan beberapa keberatan kritikus meyakinkan (persuasive).", "bukti": "Critics have raised a number of objections, and I find several of them persuasive."},
+      {"n": 32, "teks": "Engineered passenger pigeons would behave in the same way as the original birds.", "jawab": ["NO"], "alasan": "Penulis menyatakan burung rekayasa tanpa induk untuk dicontoh mungkin sama sekali tidak berperilaku seperti leluhurnya.", "bukti": "might not behave like their ancestors at all."},
+      {"n": 33, "teks": "Private investors in de-extinction are mainly interested in making a profit.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut investor swasta tidak akan menyumbang ke konservasi; motif mereka (mencari untung atau tidak) tidak dibahas.", "bukti": "much of the funding comes from private investors who would not otherwise give money to conservation"},
+      {"n": 34, "teks": "The argument about private funding has some merit.", "jawab": ["YES"], "alasan": "Penulis mengakui argumen pendukung tentang dana swasta: 'that is a fair point'.", "bukti": "and that is a fair point."},
+      {"n": 35, "teks": "Research into de-extinction should be stopped.", "jawab": ["NO"], "alasan": "Penulis menegaskan bahwa semua kritik itu tidak berarti riset harus dihentikan.", "bukti": "None of this means the research should stop."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–G, below.",
+     "judul": "Endings",
+     "opsi": [["A", "may have helped to keep their habitat in a particular condition."], ["B", "could result in fewer species surviving overall."], ["C", "might struggle without older birds to learn from."], ["D", "could make people less concerned about preventing extinction."], ["E", "were hunted until none remained."], ["F", "has been cloned successfully many times."], ["G", "may benefit from the techniques now being developed."]],
+     "soal": [
+      {"n": 36, "teks": "The study by ecologists in Canada and Australia suggested that funding de-extinction", "jawab": ["B"], "alasan": "Studi itu memperkirakan pendanaan de-extinction bisa menyebabkan kerugian bersih keanekaragaman hayati.", "bukti": "funding de-extinction could lead to a net loss of biodiversity"},
+      {"n": 37, "teks": "Mammoths", "jawab": ["A"], "alasan": "Mamut mungkin membantu mempertahankan padang rumput Arktik dengan menginjak salju dan merobohkan pohon.", "bukti": "Mammoths, for example, may have helped to maintain the Arctic grasslands"},
+      {"n": 38, "teks": "Engineered passenger pigeons", "jawab": ["C"], "alasan": "Burung rekayasa tanpa burung tua untuk dicontoh mungkin tidak berperilaku seperti leluhurnya. E benar untuk merpati asli, bukan yang direkayasa (pengecoh).", "bukti": "with no older pigeons to learn from"},
+      {"n": 39, "teks": "The promise of de-extinction", "jawab": ["D"], "alasan": "Janji de-extinction bisa membuat kepunahan terasa kurang permanen dan kurang mendesak dicegah.", "bukti": "the promise of de-extinction will make extinction seem less permanent, and therefore less urgent to prevent."},
+      {"n": 40, "teks": "The northern white rhinoceros", "jawab": ["G"], "alasan": "Teknik yang dikembangkan kemungkinan berharga terutama bagi badak putih utara yang tinggal dua ekor betina.", "bukti": "The techniques being developed are likely to prove valuable, particularly for species such as the northern white rhinoceros"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The pie charts below show how energy was used in homes in one country in 1990 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The two pie charts compare the proportions of household energy used for five different purposes in one country in 1990 and 2020.\n\nOverall, heating remained by far the largest use of energy in homes in both years, although its share fell. The most significant change was the sharp rise in the proportion used by appliances and electronics, while lighting accounted for a much smaller share by the end of the period.\n\nIn 1990, more than half of all household energy (52%) was used for heating, followed by hot water at 20%. Lighting and appliances each represented 10% of the total, and cooking made up the remaining 8%.\n\nThirty years later, heating still accounted for the biggest share, but this had dropped by ten percentage points to 42%. The figure for appliances and electronics almost tripled, from 10% to 29%, making it the second largest category. In contrast, the proportion used for lighting fell from 10% to just 4%. The shares for hot water and cooking changed only slightly, declining to 18% and 7% respectively.",
+   "data": {
+    "grafik": {"jenis": "pai", "judul": "Household energy use by purpose", "pai": [{"judul": "1990", "label": ["Heating", "Hot water", "Lighting", "Cooking", "Appliances & electronics"], "nilai": [52, 20, 10, 8, 10]}, {"judul": "2020", "label": ["Heating", "Hot water", "Lighting", "Cooking", "Appliances & electronics"], "nilai": [42, 18, 4, 7, 29]}]},
+    "poin": [
+     "Pendahuluan: parafrase (two pie charts, proportions, five purposes, 1990 dan 2020).",
+     "Overview: heating tetap terbesar walau turun; perubahan paling mencolok adalah naiknya appliances & electronics dan turunnya lighting.",
+     "Diagram lingkaran = proporsi/bagian (share, proportion, %), bukan jumlah absolut energi.",
+     "Angka 1990 dilaporkan berurutan dari terbesar.",
+     "Perubahan ke 2020 dibandingkan dengan angka spesifik (52%→42%, 10%→29%, 10%→4%).",
+     "Kategori yang hampir tidak berubah dikelompokkan dalam satu kalimat (hot water, cooking).",
+     "Minimal 150 kata; tidak ada opini atau penjelasan sebab."
+    ],
+    "kosakata": ["by far the largest", "accounted for", "made up the remaining", "followed by", "dropped by ten percentage points", "almost tripled", "the second largest category", "changed only slightly", "respectively"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people believe that advertising aimed at children should be banned completely.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Children today are exposed to more advertising than ever before, not only on television but also through games, videos and social media. Some argue that all advertising directed at children should therefore be prohibited. While I agree that children need far stronger protection than they currently receive, I do not believe a complete ban is either necessary or realistic.\n\nThere are certainly strong reasons for concern. Young children are not able to distinguish clearly between entertainment and persuasion, and research suggests that until the age of around eight, many do not understand that an advert is trying to sell them something. Advertisers exploit this by using cartoon characters, free toys and catchy songs. Much of this advertising promotes unhealthy food high in sugar and fat, and it is no coincidence that rates of childhood obesity have risen in many countries. In addition, advertising can put pressure on families with limited incomes, as children demand products their parents cannot afford.\n\nHowever, a total ban would raise serious difficulties. Defining what counts as advertising aimed at children is far from simple, since many products, from cereals to films, appeal to adults and children alike. Moreover, online advertising crosses national borders, so a ban in one country could easily be avoided by companies based elsewhere. Advertising also pays for much of the children's television and educational content that families enjoy for free, and removing this income could reduce its quality.\n\nA more effective approach would be targeted regulation. Governments could ban adverts for unhealthy food during children's programmes, as the United Kingdom has done, and prohibit the use of children's personal data to target them online. At the same time, schools could teach media literacy, so that young people learn to recognise and question persuasive messages.\n\nIn conclusion, although advertising to children causes real harm, I believe strict limits on the most damaging forms, combined with education, would protect children more effectively than an outright ban.",
+   "data": {
+    "poin": [
+     "Posisi jelas dan bernuansa: setuju bahwa perlindungan perlu diperkuat, tetapi tidak setuju larangan total.",
+     "Paragraf 1: alasan kekhawatiran (anak sulit membedakan iklan, makanan tidak sehat, tekanan pada keluarga).",
+     "Paragraf 2: kesulitan larangan total (definisi, iklan lintas negara, pendanaan konten anak).",
+     "Paragraf 3: solusi alternatif yang spesifik (regulasi terarah, data pribadi anak, literasi media).",
+     "Contoh nyata disebutkan tanpa angka karangan yang meragukan.",
+     "Kesimpulan konsisten dengan pendahuluan.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["exposed to", "directed at", "distinguish between", "it is no coincidence that", "far from simple", "appeal to adults and children alike", "targeted regulation", "media literacy", "an outright ban"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Neighbourhood and photographs",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about your neighbourhood. What kind of neighbourhood do you live in?", "model": "I live in a fairly quiet residential area on the edge of the city. It's mostly family houses with small gardens, and there's a little market at the end of my street where everyone does their shopping."},
+     {"q": "Do you know many of your neighbours?", "model": "Quite a few, actually. My family has lived there for about fifteen years, so we know most of the people on our street. We often share food during holidays, which is a nice tradition."},
+     {"q": "What would you change about your neighbourhood?", "model": "I'd add a park or some green space. At the moment, children have to play in the street because there's nowhere else to go, which isn't very safe."},
+     {"q": "Now let's talk about photographs. Do you like taking photographs?", "model": "Yes, I do, although I mostly use my phone rather than a proper camera. I especially like taking pictures of landscapes when I travel."},
+     {"q": "Do you prefer taking photos of people or of places?", "model": "Places, definitely. I always feel a bit awkward pointing a camera at people, and they rarely look natural. A beach or a mountain doesn't mind being photographed!"},
+     {"q": "Do you ever print your photographs?", "model": "Hardly ever, to be honest. They all stay on my phone. My mother still prints her favourite family photos and puts them in albums, though, and I must admit it's lovely to look through them together."}
+    ],
+    "kosakata": ["a fairly quiet residential area", "on the edge of the city", "quite a few", "green space", "I always feel a bit awkward", "hardly ever", "I must admit", "look through"],
+    "tips": ["Part 1: hindari jawaban satu kata. Pola mudah: jawaban + alasan/contoh (+ sedikit perbandingan).", "Humor ringan dan alami (seperti 'A beach doesn't mind being photographed') boleh dan menunjukkan kelancaran."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A time you helped someone",
+   "teks": "I'd like to talk about a time last year when I helped an elderly neighbour of mine, Mrs Rina, after she broke her wrist.\n\nShe lives alone two doors away from us, and one morning she slipped on her wet kitchen floor. Her daughter lives in another city, so she couldn't come straight away. When I heard what had happened, I offered to help her with her shopping and some of the cooking for a few weeks, until her wrist got better.\n\nSo, every afternoon after my classes, I would go round to her house. I'd pick up groceries from the market, and then I'd help her prepare a simple meal, because she couldn't use a knife or carry heavy pans. At first I wasn't very confident, because I'm not much of a cook, but she taught me some of her traditional recipes while I did the chopping. After a while it stopped feeling like a duty, and I actually looked forward to it. She told me lots of stories about what our neighbourhood was like fifty years ago, which I'd never heard before.\n\nThe reason I felt good about it was partly because I could see what a difference it made. She told me that without help she would have had to move in with her daughter, and she really didn't want to leave her home. But to be honest, I think I gained as much as she did. I learned to cook several dishes, I got to know someone I'd only ever said hello to before, and we're still good friends now.",
+   "data": {
+    "kartu": {"topik": "Describe a time when you helped someone.", "poin": ["who you helped", "why they needed help", "how you helped them"], "penutup": "and explain how you felt about helping this person."},
+    "kosakata": ["straight away", "I offered to", "I would go round to her house", "I'm not much of a cook", "it stopped feeling like a duty", "I looked forward to it", "what a difference it made", "I gained as much as she did", "got to know"],
+    "tips": ["Gunakan 'would' untuk kebiasaan di masa lalu ('every afternoon I would go round...') — menunjukkan rentang tata bahasa.", "Bagian perasaan sebaiknya punya dua sisi: manfaat bagi orang lain dan manfaat bagi diri sendiri.", "Nama dan detail kecil (dapur basah, resep tradisional) membuat cerita meyakinkan."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Helping others",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do you think some people enjoy helping others?", "model": "I think there are several reasons. For many people, it simply feels good to make a difference, and there's evidence that helping others actually improves our own mood. Others may have received help themselves at a difficult time, so they want to give something back. And in some communities, helping neighbours is just a normal part of life that people grow up with."},
+     {"q": "Do you think people help each other less than they did in the past?", "model": "In some ways, yes. In big cities, people often don't know their neighbours, so it's harder to notice when someone needs help. On the other hand, technology has created new ways of helping, like online fundraising, where thousands of strangers can support someone in a matter of hours. So I'd say the way people help has changed rather than the amount."},
+     {"q": "Should schools encourage children to do voluntary work?", "model": "I think they should, as long as it's well organised. Volunteering teaches children responsibility and empathy in a way that's difficult to achieve in a classroom. However, it should be something they choose from a range of options, because forcing a child into an activity they hate is unlikely to teach them much."},
+     {"q": "Who do you think should be mainly responsible for helping elderly people: their families or the government?", "model": "Ideally, both. Families usually provide the emotional support and daily contact that elderly people need most, and in my country that's still very much the expectation. But not every family has the time or money to provide proper care, especially for serious illnesses, so the government has a responsibility to provide health care and a safety net for those who have nobody else."}
+    ],
+    "kosakata": ["make a difference", "give something back", "a normal part of life", "in a matter of hours", "the way people help has changed rather than", "as long as", "empathy", "a safety net", "very much the expectation"],
+    "tips": ["Pertanyaan 'more or less than in the past' cocok dijawab dua sisi: 'In some ways, yes... On the other hand...'.", "Pertanyaan 'X or Y?' boleh dijawab 'Ideally, both' asalkan Anda menjelaskan peran masing-masing."]
+   }
+  }
+ ]
+}

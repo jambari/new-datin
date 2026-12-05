@@ -1,0 +1,1851 @@
+{
+ "nomor": 13,
+ "judul": "Whales, Canals and Translators",
+ "tema": "Booking a whale-watching trip · a new recycling collection service · market research for a local cinema · how dogs became domesticated · the Panama Canal · microplastics · do we still need languages?",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Whale-watching trip",
+   "konteks": "A woman is phoning a tour company to book a whale-watching trip.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "A": {
+     "nama": "Tour company assistant",
+     "suara": "vctk:p231"
+    },
+    "C": {
+     "nama": "Rachel",
+     "suara": "vctk:p233"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Practice Test 13. Listening. Part 1. You will hear a woman phoning a tour company to book a whale-watching trip. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "A",
+     "Good morning, Ocean Quest Tours."
+    ],
+    [
+     "C",
+     "Hi. I'd like to book a whale-watching trip for my family, please."
+    ],
+    [
+     "A",
+     "Lovely. We run two kinds of trip. The standard trip is on our large boat, the Albatross, and lasts three hours. The other option is a smaller, faster boat, which takes twelve passengers and lasts two hours."
+    ],
+    [
+     "C",
+     "My children are quite young, so I think the larger boat would be more comfortable. Does it have toilets?"
+    ],
+    [
+     "A",
+     "Yes, and an indoor cabin if the weather's cold. How many people will there be?"
+    ],
+    [
+     "C",
+     "Two adults and two children. The children are six and nine."
+    ],
+    [
+     "A",
+     "Adults are forty-five pounds, and children under twelve are twenty-five pounds. So that's one hundred and forty pounds altogether."
+    ],
+    [
+     "C",
+     "OK. Which days do you go out?"
+    ],
+    [
+     "A",
+     "In August, every day, at ten in the morning and two in the afternoon."
+    ],
+    [
+     "C",
+     "We'd like the morning trip on the fourteenth, please."
+    ],
+    [
+     "A",
+     "Let me check. Yes, there's space. What name is the booking under?"
+    ],
+    [
+     "C",
+     "Rachel Strand. That's S. T. R. A. N. D."
+    ],
+    [
+     "A",
+     "Thank you. And a contact number?"
+    ],
+    [
+     "C",
+     "It's oh seven seven three, four six one, two oh nine."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "jeda",
+     20
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "C",
+     "What's the chance of actually seeing whales?"
+    ],
+    [
+     "A",
+     "In August, it's very high. We see minke whales on about ninety per cent of trips. And if you don't see any whales or dolphins, you can come on another trip free of charge."
+    ],
+    [
+     "C",
+     "That's reassuring. Where do we meet?"
+    ],
+    [
+     "A",
+     "At the harbour office, on the north pier. Please arrive thirty minutes before departure, because we give a short safety talk."
+    ],
+    [
+     "C",
+     "What should we bring?"
+    ],
+    [
+     "A",
+     "Warm clothes, even if it's sunny, because it gets cold on the water. And we'd recommend binoculars. If you don't have any, you can borrow a pair from us at no extra cost."
+    ],
+    [
+     "C",
+     "And what if the weather's bad?"
+    ],
+    [
+     "A",
+     "If the sea is too rough, we'll cancel and give you a full refund, or you can move to another day. We'll text you by eight o'clock in the morning if the trip is cancelled."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the booking form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Ocean Quest Tours – Booking",
+     "konten": "Boat: the {1}\nLength of trip: {2} hours\nTotal cost: £{3}\nDate: {4} August, 10 a.m.\nName: Rachel {5}\nPhone: 0773 {6}",
+     "soal": [
+      {
+       "n": 1,
+       "jawab": [
+        "Albatross"
+       ],
+       "alasan": "Ia memilih kapal besar, Albatross, karena anak-anaknya masih kecil.",
+       "bukti": "The standard trip is on our large boat, the Albatross, and lasts three hours."
+      },
+      {
+       "n": 2,
+       "jawab": [
+        "3",
+        "three"
+       ],
+       "alasan": "Perjalanan kapal besar tiga jam; kapal kecil dua jam (pengecoh).",
+       "bukti": "The standard trip is on our large boat, the Albatross, and lasts three hours."
+      },
+      {
+       "n": 3,
+       "jawab": [
+        "140"
+       ],
+       "alasan": "2 × £45 + 2 × £25 = £140.",
+       "bukti": "So that's one hundred and forty pounds altogether."
+      },
+      {
+       "n": 4,
+       "jawab": [
+        "14",
+        "14th",
+        "fourteenth"
+       ],
+       "alasan": "Perjalanan pagi tanggal 14.",
+       "bukti": "We'd like the morning trip on the fourteenth, please."
+      },
+      {
+       "n": 5,
+       "jawab": [
+        "Strand"
+       ],
+       "alasan": "Nama dieja S-T-R-A-N-D.",
+       "bukti": "Rachel Strand. That's S. T. R. A. N. D."
+      },
+      {
+       "n": 6,
+       "jawab": [
+        "461 209",
+        "461209"
+       ],
+       "alasan": "Nomor telepon 0773 461 209 (\"oh\" dibaca sebagai nol).",
+       "bukti": "It's oh seven seven three, four six one, two oh nine."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Trip information",
+     "konten": "- Whales are seen on about {7}% of trips in August\n- Meet at the harbour office on the north {8}\n- Bring warm clothes; {9} can be borrowed free\n- Cancellations are sent by {10} by 8 a.m.",
+     "soal": [
+      {
+       "n": 7,
+       "jawab": [
+        "90",
+        "ninety"
+       ],
+       "alasan": "Paus minke terlihat di sekitar 90% perjalanan.",
+       "bukti": "We see minke whales on about ninety per cent of trips."
+      },
+      {
+       "n": 8,
+       "jawab": [
+        "pier"
+       ],
+       "alasan": "Bertemu di kantor pelabuhan di dermaga utara.",
+       "bukti": "At the harbour office, on the north pier."
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "binoculars"
+       ],
+       "alasan": "Teropong bisa dipinjam tanpa biaya tambahan.",
+       "bukti": "you can borrow a pair from us at no extra cost."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "text"
+       ],
+       "alasan": "Pembatalan diberitahukan lewat SMS paling lambat pukul 8 pagi.",
+       "bukti": "We'll text you by eight o'clock in the morning if the trip is cancelled."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The new recycling service",
+   "konteks": "A council officer is speaking at a residents' meeting about changes to the recycling collection service.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "R": {
+     "nama": "Council officer",
+     "suara": "joe"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 2. You will hear a council officer speaking at a residents' meeting about changes to the recycling collection service. First, you have some time to look at questions 11 to 16."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 11 to 16."
+    ],
+    [
+     "R",
+     "Good evening, everyone. Thank you for coming. I'm here to explain the changes to rubbish and recycling collections, which start on the first of next month."
+    ],
+    [
+     "R",
+     "At the moment, you put all your recycling into one green bin, and it's sorted at a plant outside the town. The problem is that a lot of it gets contaminated, especially paper, which gets wet and dirty from food containers. So from next month, you'll have two containers: the green bin for plastic, metal and glass, and a new blue bag for paper and card."
+    ],
+    [
+     "R",
+     "Food waste will also be collected separately, in a small brown caddy, every week. This is completely new. The food waste will be taken to a plant where it'll be turned into gas to produce electricity."
+    ],
+    [
+     "R",
+     "The general waste bin, the black one, will now be collected every two weeks instead of every week. I know some of you are concerned about this, but because food will be collected separately, the black bin shouldn't smell, and most households should find it has plenty of space."
+    ],
+    [
+     "R",
+     "Garden waste will still be collected, but there will now be a charge of forty pounds a year for this service. You'll need to register online if you want to continue using it."
+    ],
+    [
+     "R",
+     "The new containers will be delivered to every household during the last two weeks of this month. If you haven't received yours by the first, please call the council helpline."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the talk, you have some time to look at questions 17 to 20."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 17 to 20."
+    ],
+    [
+     "R",
+     "Now, I'd like to mention a few common mistakes, so that your recycling isn't rejected."
+    ],
+    [
+     "R",
+     "Plastic bags and film can't go in the green bin, because they get caught in the machinery. Most large supermarkets have collection points for them, so please take them there."
+    ],
+    [
+     "R",
+     "Glass bottles and jars are fine, but please rinse them first, and you can leave the labels on. However, broken drinking glasses and window glass must go in the black bin, because they're a different type of glass."
+    ],
+    [
+     "R",
+     "Pizza boxes are a common question. If they're clean, they can go in the blue bag. If they're greasy, put them in the food caddy, because greasy cardboard can't be recycled but it can be processed with food waste."
+    ],
+    [
+     "R",
+     "And finally, batteries. Never put them in any of your bins, as they can start fires in the collection lorries. Instead, put them in a small clear bag on top of your green bin, and the crew will collect them separately."
+    ],
+    [
+     "N",
+     "That is the end of Part 2. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 11,
+       "teks": "Why is the council introducing a separate container for paper?",
+       "opsi": [
+        [
+         "A",
+         "Paper is often spoiled by other waste."
+        ],
+        [
+         "B",
+         "The sorting plant is closing."
+        ],
+        [
+         "C",
+         "Residents asked for it."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Kertas sering terkontaminasi menjadi basah dan kotor oleh wadah makanan.",
+       "bukti": "especially paper, which gets wet and dirty from food containers."
+      },
+      {
+       "n": 12,
+       "teks": "What will happen to food waste?",
+       "opsi": [
+        [
+         "A",
+         "It will be made into compost."
+        ],
+        [
+         "B",
+         "It will be used to generate electricity."
+        ],
+        [
+         "C",
+         "It will be fed to animals."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Sisa makanan diubah menjadi gas untuk menghasilkan listrik.",
+       "bukti": "where it'll be turned into gas to produce electricity."
+      },
+      {
+       "n": 13,
+       "teks": "How often will the black bin be collected?",
+       "opsi": [
+        [
+         "A",
+         "every week"
+        ],
+        [
+         "B",
+         "every two weeks"
+        ],
+        [
+         "C",
+         "once a month"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Tempat sampah hitam kini diambil dua minggu sekali.",
+       "bukti": "will now be collected every two weeks instead of every week."
+      },
+      {
+       "n": 14,
+       "teks": "What is changing about garden waste collection?",
+       "opsi": [
+        [
+         "A",
+         "It will stop completely."
+        ],
+        [
+         "B",
+         "Residents will have to pay for it."
+        ],
+        [
+         "C",
+         "It will only be collected in summer."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Kini ada biaya £40 per tahun.",
+       "bukti": "there will now be a charge of forty pounds a year for this service."
+      },
+      {
+       "n": 15,
+       "teks": "When will the new containers be delivered?",
+       "opsi": [
+        [
+         "A",
+         "on the first of next month"
+        ],
+        [
+         "B",
+         "in the last two weeks of this month"
+        ],
+        [
+         "C",
+         "when residents register online"
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Wadah baru dikirim pada dua minggu terakhir bulan ini; tanggal 1 adalah awal layanan.",
+       "bukti": "The new containers will be delivered to every household during the last two weeks of this month."
+      },
+      {
+       "n": 16,
+       "teks": "Residents who do not receive their containers should",
+       "opsi": [
+        [
+         "A",
+         "call a helpline."
+        ],
+        [
+         "B",
+         "visit the council offices."
+        ],
+        [
+         "C",
+         "email the collection crew."
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Hubungi saluran bantuan dewan kota.",
+       "bukti": "please call the council helpline."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Where should residents put each of the following items?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.",
+     "judul": "Where to put it",
+     "opsi": [
+      [
+       "A",
+       "the green bin"
+      ],
+      [
+       "B",
+       "the blue bag"
+      ],
+      [
+       "C",
+       "the brown caddy"
+      ],
+      [
+       "D",
+       "the black bin"
+      ],
+      [
+       "E",
+       "a supermarket collection point"
+      ],
+      [
+       "F",
+       "a clear bag on top of the green bin"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 17,
+       "teks": "plastic bags",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "Kantong plastik tidak boleh di tempat sampah hijau; bawa ke titik pengumpulan supermarket.",
+       "bukti": "Most large supermarkets have collection points for them, so please take them there."
+      },
+      {
+       "n": 18,
+       "teks": "broken drinking glasses",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Gelas minum pecah dan kaca jendela masuk tempat sampah hitam.",
+       "bukti": "However, broken drinking glasses and window glass must go in the black bin"
+      },
+      {
+       "n": 19,
+       "teks": "greasy pizza boxes",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Kotak pizza berminyak masuk caddy sisa makanan.",
+       "bukti": "If they're greasy, put them in the food caddy"
+      },
+      {
+       "n": 20,
+       "teks": "batteries",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "Baterai dimasukkan kantong bening di atas tempat sampah hijau.",
+       "bukti": "Instead, put them in a small clear bag on top of your green bin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Market research for a cinema",
+   "konteks": "Two business students, Amy and Kofi, are discussing a market research project for an independent cinema with their tutor.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "T": {
+     "nama": "Dr Marsh (tutor)",
+     "suara": "vctk:p345"
+    },
+    "A": {
+     "nama": "Amy",
+     "suara": "alba"
+    },
+    "K": {
+     "nama": "Kofi",
+     "suara": "vctk:p251"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 3. You will hear two business students, Amy and Kofi, discussing a market research project for an independent cinema with their tutor. First, you have some time to look at questions 21 to 25."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 21 to 25."
+    ],
+    [
+     "T",
+     "So, tell me about your project with the Regent Cinema."
+    ],
+    [
+     "A",
+     "Well, the owner asked us to find out why audience numbers have been falling. They've dropped by about a quarter in the last three years."
+    ],
+    [
+     "T",
+     "And what did you assume at the start?"
+    ],
+    [
+     "K",
+     "We assumed it was because of streaming services. People can watch films at home so easily now. But our survey suggested that wasn't the main reason."
+    ],
+    [
+     "T",
+     "What was?"
+    ],
+    [
+     "A",
+     "The biggest complaint was actually about the seats. They're old and uncomfortable, and several people said they'd stopped going because of their backs. Ticket prices came up too, but much less often than we expected."
+    ],
+    [
+     "T",
+     "Interesting. How did you carry out the survey?"
+    ],
+    [
+     "K",
+     "We handed out questionnaires in the cinema foyer at first, but we realised that would only reach people who still go to the cinema. So we also stopped people in the high street and asked whether they used to go to the Regent and why they'd stopped."
+    ],
+    [
+     "T",
+     "Very good. That's an important point about sampling. Did anything else come out of it?"
+    ],
+    [
+     "A",
+     "Yes. A lot of younger people didn't even know the cinema existed. It does almost no advertising online, just posters in the window."
+    ],
+    [
+     "K",
+     "And families said the film times were a problem. Most children's films are shown in the evenings, when children should be getting ready for bed."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+    ],
+    [
+     "jeda",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 26 to 30."
+    ],
+    [
+     "T",
+     "So what are you going to recommend?"
+    ],
+    [
+     "K",
+     "Replacing the seats is the obvious one, but it's expensive. We're suggesting they do it in stages, starting with the back rows, which are the most popular."
+    ],
+    [
+     "A",
+     "We'd also like them to set up a social media account. It costs almost nothing, and one of the staff is keen to run it."
+    ],
+    [
+     "T",
+     "What about the films themselves?"
+    ],
+    [
+     "K",
+     "We think they should show more classic films. Several older people said they'd love to see old films on a big screen again. A monthly classic film night could be popular."
+    ],
+    [
+     "A",
+     "And for families, we're suggesting weekend morning shows, with cheaper tickets."
+    ],
+    [
+     "T",
+     "Have you thought about food?"
+    ],
+    [
+     "A",
+     "We did discuss opening a café, but there's no space for a kitchen, so we're not including that."
+    ],
+    [
+     "T",
+     "Fair enough. Make sure you explain why you rejected it. What about a membership scheme?"
+    ],
+    [
+     "K",
+     "Yes, that's our final recommendation. Members would pay a small annual fee and get discounted tickets. It would encourage regular visits and give the cinema more reliable income."
+    ],
+    [
+     "N",
+     "That is the end of Part 3. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {
+       "n": 21,
+       "teks": "By how much have audience numbers fallen?",
+       "opsi": [
+        [
+         "A",
+         "about 25%"
+        ],
+        [
+         "B",
+         "about 33%"
+        ],
+        [
+         "C",
+         "about 50%"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Turun sekitar seperempat dalam tiga tahun.",
+       "bukti": "They've dropped by about a quarter in the last three years."
+      },
+      {
+       "n": 22,
+       "teks": "According to the survey, the main reason people stopped going was",
+       "opsi": [
+        [
+         "A",
+         "streaming services."
+        ],
+        [
+         "B",
+         "uncomfortable seats."
+        ],
+        [
+         "C",
+         "ticket prices."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Streaming adalah asumsi awal dan harga tiket jarang disebut; keluhan terbesar soal kursi.",
+       "bukti": "The biggest complaint was actually about the seats."
+      },
+      {
+       "n": 23,
+       "teks": "Why did the students also interview people in the street?",
+       "opsi": [
+        [
+         "A",
+         "to reach people who no longer visit the cinema"
+        ],
+        [
+         "B",
+         "because the cinema manager asked them to"
+        ],
+        [
+         "C",
+         "because few people completed the questionnaires"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Kuesioner di lobi hanya menjangkau orang yang masih datang.",
+       "bukti": "we realised that would only reach people who still go to the cinema."
+      },
+      {
+       "n": 24,
+       "teks": "What did many younger people say?",
+       "opsi": [
+        [
+         "A",
+         "They prefer larger cinemas."
+        ],
+        [
+         "B",
+         "They were unaware of the cinema."
+        ],
+        [
+         "C",
+         "They dislike the posters."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Banyak anak muda bahkan tidak tahu bioskop itu ada.",
+       "bukti": "A lot of younger people didn't even know the cinema existed."
+      },
+      {
+       "n": 25,
+       "teks": "What problem did families mention?",
+       "opsi": [
+        [
+         "A",
+         "the times of children's films"
+        ],
+        [
+         "B",
+         "the lack of family tickets"
+        ],
+        [
+         "C",
+         "the choice of films"
+        ]
+       ],
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Film anak kebanyakan diputar malam hari.",
+       "bukti": "Most children's films are shown in the evenings, when children should be getting ready for bed."
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO recommendations about films and audiences will the students make?",
+     "opsi": [
+      [
+       "A",
+       "a monthly night of classic films"
+      ],
+      [
+       "B",
+       "showing more new releases"
+      ],
+      [
+       "C",
+       "cheaper weekend morning shows for families"
+      ],
+      [
+       "D",
+       "a film festival"
+      ],
+      [
+       "E",
+       "discounts for students"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 26,
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Malam film klasik bulanan untuk penonton lebih tua.",
+       "bukti": "A monthly classic film night could be popular."
+      },
+      {
+       "n": 27,
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Pertunjukan pagi akhir pekan dengan tiket lebih murah untuk keluarga.",
+       "bukti": "And for families, we're suggesting weekend morning shows, with cheaper tickets."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Other recommendations",
+     "konten": "- Replace the seats in {28}, starting with the back rows\n- A café was rejected because there is no space for a {29}\n- A {30} scheme would give the cinema more reliable income",
+     "soal": [
+      {
+       "n": 28,
+       "jawab": [
+        "stages"
+       ],
+       "alasan": "Kursi diganti bertahap.",
+       "bukti": "We're suggesting they do it in stages, starting with the back rows"
+      },
+      {
+       "n": 29,
+       "jawab": [
+        "kitchen"
+       ],
+       "alasan": "Tidak ada ruang untuk dapur.",
+       "bukti": "but there's no space for a kitchen, so we're not including that."
+      },
+      {
+       "n": 30,
+       "jawab": [
+        "membership"
+       ],
+       "alasan": "Skema keanggotaan memberi pemasukan lebih stabil.",
+       "bukti": "What about a membership scheme?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "How dogs became domesticated",
+   "konteks": "A lecture about the origins of the domestic dog.",
+   "pembicara": {
+    "N": {
+     "nama": "Narrator",
+     "suara": "cori",
+     "laju": 1.05
+    },
+    "P": {
+     "nama": "Lecturer",
+     "suara": "vctk:p228"
+    }
+   },
+   "naskah": [
+    [
+     "N",
+     "Part 4. You will hear a lecture about the origins of the domestic dog. First, you have some time to look at questions 31 to 40."
+    ],
+    [
+     "jeda",
+     30
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 31 to 40."
+    ],
+    [
+     "P",
+     "Good morning. Today I'm going to talk about one of the most remarkable partnerships in history, the relationship between humans and dogs. The dog was the first animal to be domesticated, long before sheep, goats or cattle, and long before the beginning of farming."
+    ],
+    [
+     "P",
+     "There's no longer any doubt that dogs are descended from wolves. Genetic studies show that dogs are more closely related to grey wolves than to any other species. However, they don't seem to descend from any population of wolves alive today. Their direct ancestors appear to have been a population of wolves that is now extinct."
+    ],
+    [
+     "P",
+     "When did domestication happen? This is still debated. The oldest widely accepted remains of a domestic dog come from a grave in Germany, at a site called Bonn-Oberkassel, dating from about fourteen thousand years ago. The dog was buried with two humans, which suggests a close emotional bond. Interestingly, analysis of its teeth suggests that it had been seriously ill as a puppy and must have been cared for by people to survive. Genetic evidence suggests domestication may have begun even earlier, perhaps between twenty and forty thousand years ago."
+    ],
+    [
+     "P",
+     "Where did it happen? Again, there's disagreement. Different studies have pointed to Europe, Siberia and East Asia, and some researchers believe dogs may have been domesticated more than once, in different places."
+    ],
+    [
+     "P",
+     "How did it happen? The traditional view was that humans deliberately captured wolf cubs and raised them. But many scientists now favour a different explanation, sometimes called self-domestication. According to this theory, some wolves began to scavenge around human camps, feeding on scraps of food that people had thrown away. The wolves that were least fearful of humans were most successful at this, so over many generations, natural selection favoured tameness."
+    ],
+    [
+     "P",
+     "A famous experiment in Russia supports the idea that selecting for tameness alone can produce dramatic changes. Beginning in the nineteen fifties, researchers bred foxes, choosing only the tamest animals in each generation. After about forty generations, the foxes not only behaved like dogs, wagging their tails and seeking human contact, but also began to look different. Some had floppy ears, curly tails and patches of white fur, features never seen in wild foxes."
+    ],
+    [
+     "P",
+     "Finally, dogs have evolved remarkable social skills. Studies show that dogs are better than chimpanzees at following human pointing gestures to find hidden food. And when dogs and their owners look into each other's eyes, levels of oxytocin, a hormone associated with bonding, rise in both of them, the same response seen between parents and babies."
+    ],
+    [
+     "N",
+     "That is the end of Part 4. You now have half a minute to check your answers."
+    ],
+    [
+     "jeda",
+     10
+    ]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "The domestication of dogs",
+     "konten": "# Origins\n- Dogs were domesticated before {31} began\n- Their direct ancestors were wolves that are now {32}\n# The Bonn-Oberkassel dog\n- About {33} years old\n- Buried with two humans\n- Its {34} show it was ill as a puppy\n# How it happened\n- Old view: humans captured wolf {35}\n- New view: wolves {36} for food around camps\n- Natural selection favoured {37}\n# The Russian experiment\n- Bred {38}\n- After about 40 generations, some had floppy ears\n# Social skills\n- Dogs follow human pointing better than {39}\n- Eye contact raises a {40} called oxytocin",
+     "soal": [
+      {
+       "n": 31,
+       "jawab": [
+        "farming"
+       ],
+       "alasan": "Anjing didomestikasi jauh sebelum dimulainya pertanian.",
+       "bukti": "and long before the beginning of farming."
+      },
+      {
+       "n": 32,
+       "jawab": [
+        "extinct"
+       ],
+       "alasan": "Leluhur langsung anjing adalah populasi serigala yang sudah punah.",
+       "bukti": "Their direct ancestors appear to have been a population of wolves that is now extinct."
+      },
+      {
+       "n": 33,
+       "jawab": [
+        "14,000",
+        "14000"
+       ],
+       "alasan": "Sekitar 14.000 tahun lalu.",
+       "bukti": "dating from about fourteen thousand years ago."
+      },
+      {
+       "n": 34,
+       "jawab": [
+        "teeth"
+       ],
+       "alasan": "Analisis giginya menunjukkan ia sakit parah saat anak anjing.",
+       "bukti": "analysis of its teeth suggests that it had been seriously ill as a puppy"
+      },
+      {
+       "n": 35,
+       "jawab": [
+        "cubs"
+       ],
+       "alasan": "Pandangan lama: manusia menangkap anak serigala.",
+       "bukti": "humans deliberately captured wolf cubs and raised them."
+      },
+      {
+       "n": 36,
+       "jawab": [
+        "scavenge",
+        "scavenged"
+       ],
+       "alasan": "Serigala mengais sisa makanan di sekitar perkemahan.",
+       "bukti": "some wolves began to scavenge around human camps"
+      },
+      {
+       "n": 37,
+       "jawab": [
+        "tameness"
+       ],
+       "alasan": "Seleksi alam menguntungkan sifat jinak.",
+       "bukti": "natural selection favoured tameness."
+      },
+      {
+       "n": 38,
+       "jawab": [
+        "foxes"
+       ],
+       "alasan": "Peneliti Rusia membiakkan rubah.",
+       "bukti": "researchers bred foxes, choosing only the tamest animals in each generation."
+      },
+      {
+       "n": 39,
+       "jawab": [
+        "chimpanzees"
+       ],
+       "alasan": "Anjing lebih baik daripada simpanse dalam mengikuti isyarat menunjuk.",
+       "bukti": "dogs are better than chimpanzees at following human pointing gestures"
+      },
+      {
+       "n": 40,
+       "jawab": [
+        "hormone"
+       ],
+       "alasan": "Oksitosin adalah hormon yang terkait ikatan.",
+       "bukti": "a hormone associated with bonding"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The Panama Canal",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>For centuries, ships travelling between the Atlantic and Pacific Oceans had to make a long and dangerous voyage around the southern tip of South America. The idea of cutting a canal across the narrow Isthmus of Panama, where the two oceans are separated by less than eighty kilometres of land, was discussed as early as the sixteenth century. But it was not until the late nineteenth century that the engineering skill and the money to attempt it became available.</p><p>The first serious attempt was made by the French. In 1881, a company led by Ferdinand de Lesseps, who had successfully built the Suez Canal in Egypt, began work. De Lesseps planned a canal at sea level, like Suez, which would require digging through the mountains of central Panama. This proved a disastrous decision. The terrain was far more difficult than the flat desert of Egypt, heavy rains caused constant landslides, and the Chagres River flooded regularly. Even worse were tropical diseases, particularly yellow fever and malaria, which killed an estimated twenty thousand workers. In 1889, the company went bankrupt, causing a financial scandal in France.</p><p>The United States took over the project in 1904, after supporting Panama's independence from Colombia the previous year. The American engineers learned from the French failure. Instead of a sea-level canal, the chief engineer, John Stevens, and his successor, George Goethals, built a canal with locks, enclosed sections of water that raise ships up to an artificial lake and then lower them down again on the other side. By damming the Chagres River, they created Gatun Lake, which at the time was the largest artificial lake in the world. Ships cross the lake for much of their journey, which greatly reduced the amount of digging required.</p><p>Equally important was the fight against disease. The army doctor William Gorgas, building on the recent discovery that yellow fever and malaria were spread by mosquitoes, organised a massive campaign to drain swamps, cover water containers and spray breeding sites. By 1906, yellow fever had been eliminated from the canal zone, and deaths from malaria fell sharply. Nevertheless, more than five thousand workers died during the American construction period, many of them labourers from the Caribbean, especially Barbados.</p><p>The most difficult section was the Culebra Cut, a channel through the continental divide. Thousands of men worked with steam shovels and dynamite to remove millions of tonnes of rock and earth, while landslides repeatedly filled in sections that had already been excavated. The canal finally opened on 15 August 1914, although the event received less attention than it might have done, because the First World War had begun in Europe just two weeks earlier.</p><p>The canal transformed world shipping. A voyage from New York to San Francisco was shortened by around thirteen thousand kilometres. The United States controlled the canal until 1999, when it was handed over to Panama. In 2016, a new set of larger locks opened, allowing much bigger ships to use the canal. Today, around four per cent of world maritime trade passes through it, although recent droughts, which have lowered the water level in Gatun Lake, have at times forced the authorities to limit the number of ships.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {
+       "n": 1,
+       "teks": "De Lesseps had previous experience of building a canal.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "De Lesseps pernah berhasil membangun Terusan Suez.",
+       "bukti": "who had successfully built the Suez Canal in Egypt"
+      },
+      {
+       "n": 2,
+       "teks": "The French plan required a system of locks.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Rencana Prancis adalah kanal permukaan laut, bukan dengan pintu air.",
+       "bukti": "De Lesseps planned a canal at sea level, like Suez"
+      },
+      {
+       "n": 3,
+       "teks": "The failure of the French company caused a scandal.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Kebangkrutan perusahaan memicu skandal keuangan di Prancis.",
+       "bukti": "In 1889, the company went bankrupt, causing a financial scandal in France."
+      },
+      {
+       "n": 4,
+       "teks": "John Stevens had worked on the French project.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Teks menyebut insinyur Amerika belajar dari kegagalan Prancis, tetapi tidak menyebut Stevens pernah bekerja di proyek Prancis.",
+       "bukti": "The American engineers learned from the French failure."
+      },
+      {
+       "n": 5,
+       "teks": "Gatun Lake reduced the amount of excavation needed.",
+       "jawab": [
+        "TRUE"
+       ],
+       "alasan": "Kapal melintasi danau untuk sebagian besar perjalanan sehingga penggalian jauh berkurang.",
+       "bukti": "which greatly reduced the amount of digging required."
+      },
+      {
+       "n": 6,
+       "teks": "No workers died of disease during the American construction period.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Lebih dari lima ribu pekerja tetap meninggal selama periode Amerika.",
+       "bukti": "Nevertheless, more than five thousand workers died during the American construction period"
+      },
+      {
+       "n": 7,
+       "teks": "The opening of the canal attracted great international attention.",
+       "jawab": [
+        "FALSE"
+       ],
+       "alasan": "Peresmian kurang mendapat perhatian karena Perang Dunia I baru dimulai.",
+       "bukti": "although the event received less attention than it might have done"
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "The Panama Canal",
+     "konten": "- French workers suffered from landslides, floods and diseases such as yellow fever and {8}\n- The US supported Panama's independence from {9}\n- Gorgas's campaign was based on the discovery that diseases were spread by {10}\n- Many labourers came from the Caribbean, especially {11}\n- The Culebra Cut was dug using steam shovels and {12}\n- Control of the canal passed to Panama in {13}",
+     "soal": [
+      {
+       "n": 8,
+       "jawab": [
+        "malaria"
+       ],
+       "alasan": "Penyakit tropis, khususnya demam kuning dan malaria.",
+       "bukti": "particularly yellow fever and malaria"
+      },
+      {
+       "n": 9,
+       "jawab": [
+        "Colombia"
+       ],
+       "alasan": "AS mendukung kemerdekaan Panama dari Kolombia.",
+       "bukti": "after supporting Panama's independence from Colombia the previous year."
+      },
+      {
+       "n": 10,
+       "jawab": [
+        "mosquitoes"
+       ],
+       "alasan": "Penyakit disebarkan oleh nyamuk.",
+       "bukti": "were spread by mosquitoes"
+      },
+      {
+       "n": 11,
+       "jawab": [
+        "Barbados"
+       ],
+       "alasan": "Banyak buruh dari Karibia, terutama Barbados.",
+       "bukti": "especially Barbados."
+      },
+      {
+       "n": 12,
+       "jawab": [
+        "dynamite"
+       ],
+       "alasan": "Ribuan orang bekerja dengan sekop uap dan dinamit.",
+       "bukti": "Thousands of men worked with steam shovels and dynamite"
+      },
+      {
+       "n": 13,
+       "jawab": [
+        "1999"
+       ],
+       "alasan": "AS menguasai kanal sampai 1999.",
+       "bukti": "The United States controlled the canal until 1999, when it was handed over to Panama."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "The problem with microplastics",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> In 2004, the marine biologist Richard Thompson and his colleagues published a short paper describing tiny fragments of plastic in sediments on British beaches and in the surrounding seas. They called them microplastics, a term now generally used for pieces of plastic smaller than five millimetres. Since then, microplastics have been found almost everywhere scientists have looked: in deep ocean trenches, Arctic sea ice, mountain snow, farmland soils, drinking water and the air we breathe.</p><p><b>B</b> Microplastics come from two main sources. Some are manufactured at a small size, such as the microbeads once common in face scrubs and toothpaste, which many countries have now banned. Most, however, are formed when larger pieces of plastic break down. Sunlight, waves and friction gradually break bottles, bags and fishing nets into smaller and smaller fragments. Car tyres shed tiny particles as they wear on roads, and synthetic clothes, such as those made of polyester, release fibres every time they are washed.</p><p><b>C</b> These particles are now entering living things. They have been found in the stomachs of fish, seabirds and whales, and in shellfish such as mussels and oysters, which filter large volumes of seawater. In laboratory studies, high concentrations of microplastics have been shown to reduce feeding and growth in some marine animals. However, the concentrations used in experiments are often much higher than those found in the environment, so the effects in the wild remain uncertain.</p><p><b>D</b> Humans are exposed as well. We swallow microplastics in food and drinks, including bottled water, which has been found to contain more particles than tap water in some studies, and we inhale them from the air, especially indoors. Microplastics have been detected in human blood, lungs and placentas. A study published in 2024 reported that patients with microplastics in the fatty deposits of their arteries were more likely to suffer a heart attack or stroke over the following three years, although the study could not prove that the plastics caused these events.</p><p><b>E</b> Measuring the problem accurately is difficult. Particles vary enormously in size, shape and chemical composition, and different laboratories have used different methods, making it hard to compare results. Samples can easily be contaminated by plastic particles from the air or from laboratory equipment. The smallest particles, called nanoplastics, are too tiny to be detected by many standard techniques, and some scientists believe they may pose the greatest risks, because they can pass through cell walls.</p><p><b>F</b> What can be done? Because microplastics are so widespread and so small, removing them from the environment is practically impossible. Efforts must therefore focus on preventing them from being released. Filters fitted to washing machines can capture a large proportion of clothing fibres; France has required them in new machines from 2025. Better design of tyres and road surfaces may reduce tyre particles. Most fundamentally, many scientists argue that the overall production of plastic must be reduced, and negotiations on a global treaty to address plastic pollution began under the United Nations in 2022.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [
+      [
+       "A",
+       "Paragraph A"
+      ],
+      [
+       "B",
+       "Paragraph B"
+      ],
+      [
+       "C",
+       "Paragraph C"
+      ],
+      [
+       "D",
+       "Paragraph D"
+      ],
+      [
+       "E",
+       "Paragraph E"
+      ],
+      [
+       "F",
+       "Paragraph F"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 14,
+       "teks": "the origin of the word 'microplastics'",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "A: Thompson dan rekannya menamainya microplastics pada 2004.",
+       "bukti": "They called them microplastics"
+      },
+      {
+       "n": 15,
+       "teks": "a reason why laboratory results may not reflect real conditions",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "C: konsentrasi dalam eksperimen jauh lebih tinggi daripada di lingkungan.",
+       "bukti": "the concentrations used in experiments are often much higher than those found in the environment"
+      },
+      {
+       "n": 16,
+       "teks": "a law relating to household appliances",
+       "jawab": [
+        "F"
+       ],
+       "alasan": "F: Prancis mewajibkan filter di mesin cuci baru mulai 2025.",
+       "bukti": "France has required them in new machines from 2025."
+      },
+      {
+       "n": 17,
+       "teks": "a reference to products that have been prohibited",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "B: microbead yang kini dilarang banyak negara.",
+       "bukti": "which many countries have now banned."
+      },
+      {
+       "n": 18,
+       "teks": "a possible link between microplastics and a medical condition",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "D: pasien dengan mikroplastik di arteri lebih mungkin terkena serangan jantung atau stroke.",
+       "bukti": "were more likely to suffer a heart attack or stroke over the following three years"
+      },
+      {
+       "n": 19,
+       "teks": "the risk of samples being contaminated",
+       "jawab": [
+        "E"
+       ],
+       "alasan": "E: sampel mudah terkontaminasi partikel dari udara atau peralatan lab.",
+       "bukti": "Samples can easily be contaminated by plastic particles from the air or from laboratory equipment."
+      }
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {
+       "n": 20,
+       "teks": "Microplastics are pieces of plastic smaller than {20} millimetres.",
+       "jawab": [
+        "5",
+        "five"
+       ],
+       "alasan": "Mikroplastik berukuran lebih kecil dari lima milimeter.",
+       "bukti": "pieces of plastic smaller than five millimetres."
+      },
+      {
+       "n": 21,
+       "teks": "Clothes made of materials such as {21} release fibres when washed.",
+       "jawab": [
+        "polyester"
+       ],
+       "alasan": "Pakaian sintetis seperti poliester melepas serat saat dicuci.",
+       "bukti": "synthetic clothes, such as those made of polyester, release fibres every time they are washed."
+      },
+      {
+       "n": 22,
+       "teks": "Mussels and oysters take in microplastics because they {22} large amounts of seawater.",
+       "jawab": [
+        "filter"
+       ],
+       "alasan": "Kerang menyaring volume air laut yang besar.",
+       "bukti": "which filter large volumes of seawater."
+      },
+      {
+       "n": 23,
+       "teks": "Some studies found more particles in {23} water than in tap water.",
+       "jawab": [
+        "bottled"
+       ],
+       "alasan": "Air kemasan mengandung lebih banyak partikel di beberapa studi.",
+       "bukti": "including bottled water, which has been found to contain more particles than tap water in some studies"
+      },
+      {
+       "n": 24,
+       "teks": "Nanoplastics may be especially dangerous because they can pass through cell {24}.",
+       "jawab": [
+        "walls"
+       ],
+       "alasan": "Nanoplastik bisa menembus dinding sel.",
+       "bukti": "because they can pass through cell walls."
+      }
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO ways of reducing microplastic pollution are mentioned in Paragraph F?",
+     "opsi": [
+      [
+       "A",
+       "cleaning microplastics from the oceans"
+      ],
+      [
+       "B",
+       "improving the design of tyres"
+      ],
+      [
+       "C",
+       "banning synthetic clothes"
+      ],
+      [
+       "D",
+       "reducing the amount of plastic produced"
+      ],
+      [
+       "E",
+       "recycling more plastic bottles"
+      ]
+     ],
+     "soal": [
+      {
+       "n": 25,
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Desain ban dan permukaan jalan yang lebih baik dapat mengurangi partikel ban.",
+       "bukti": "Better design of tyres and road surfaces may reduce tyre particles."
+      },
+      {
+       "n": 26,
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Produksi plastik secara keseluruhan harus dikurangi. Membersihkan laut disebut praktis mustahil.",
+       "bukti": "many scientists argue that the overall production of plastic must be reduced"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "Do we still need to learn languages?",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Not long ago, machine translation was a source of amusement. Online translation tools produced sentences that were grammatically confused and often comically wrong. Today, the situation is very different. Systems based on artificial intelligence can translate entire documents in seconds with impressive accuracy, and apps on our phones can listen to speech in one language and repeat it aloud in another almost instantly. It is hardly surprising, then, that some people have begun to ask whether learning a foreign language is still worth the effort. In some countries, the number of students studying languages at school and university has been falling for years, and the arrival of these tools may accelerate the decline.</p><p>I want to argue that this would be a serious mistake. Machine translation is undoubtedly useful, and I use it myself. But the case for learning languages was never only about the practical ability to exchange information, and even in practical terms, the tools are less capable than they appear.</p><p>Consider first their limitations. Machine translation works best with standard written language on familiar topics. It is far less reliable with regional dialects, slang, humour and the kind of informal, rapid speech that people actually use with each other. It struggles with ambiguity and with cultural references that have no equivalent in the other language. In most everyday situations, such errors are merely inconvenient. In medical, legal or diplomatic settings, they can have serious consequences, which is why professional human translators and interpreters remain in demand for important work.</p><p>More fundamentally, conversation through a device is not the same as conversation between people who share a language. Speaking through a phone introduces delays and a barrier between the speakers; it is difficult to joke, to interrupt or to build the kind of trust that comes from someone having made the effort to learn your language. Anyone who has lived in another country knows the difference that even a modest ability in the local language makes to how one is received. Language is not merely a code for transmitting information; it is bound up with identity, relationships and culture.</p><p>There are also benefits for the learner that no machine can provide. Learning a language requires us to see the world, at least partly, through different categories. Some languages, for example, require speakers to indicate how they know something, whether they saw it themselves or heard it from someone else. Others divide colours, family relationships or time differently. Encountering these differences can make us more aware of the assumptions built into our own language. There is also evidence, though it remains debated, that learning and using more than one language may have cognitive benefits, such as improved attention.</p><p>None of this means that language teaching should continue unchanged. If machines can handle routine translation, schools might place less emphasis on accuracy in written grammar exercises and more on spoken communication, cultural understanding and the enjoyment of literature and film. Translation tools can themselves be valuable learning aids, provided students use them critically rather than as a substitute for thinking.</p><p>The question, then, is not whether machines can translate, but what kind of contact we want with people who speak other languages. If we are content to exchange information, the machines may be enough. If we want to understand others, and be understood by them, there is still no substitute for learning their language.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {
+       "n": 27,
+       "teks": "What does the writer say about the number of language students in some countries?",
+       "opsi": [
+        [
+         "A",
+         "It has risen because of translation apps."
+        ],
+        [
+         "B",
+         "It has been declining for some time."
+        ],
+        [
+         "C",
+         "It has remained stable."
+        ],
+        [
+         "D",
+         "It is higher than ever before."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jumlahnya telah menurun selama bertahun-tahun.",
+       "bukti": "the number of students studying languages at school and university has been falling for years"
+      },
+      {
+       "n": 28,
+       "teks": "According to the writer, machine translation is least reliable with",
+       "opsi": [
+        [
+         "A",
+         "standard written texts."
+        ],
+        [
+         "B",
+         "familiar topics."
+        ],
+        [
+         "C",
+         "informal spoken language."
+        ],
+        [
+         "D",
+         "short documents."
+        ]
+       ],
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Kurang andal dengan dialek, slang, humor, dan ujaran informal cepat.",
+       "bukti": "It is far less reliable with regional dialects, slang, humour and the kind of informal, rapid speech that people actually use with each other."
+      },
+      {
+       "n": 29,
+       "teks": "Why are human interpreters still needed?",
+       "opsi": [
+        [
+         "A",
+         "Machines are too expensive."
+        ],
+        [
+         "B",
+         "Errors in some settings can be serious."
+        ],
+        [
+         "C",
+         "Most people distrust technology."
+        ],
+        [
+         "D",
+         "Machines cannot translate written texts."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Di bidang medis, hukum, atau diplomatik, kesalahan bisa berakibat serius.",
+       "bukti": "In medical, legal or diplomatic settings, they can have serious consequences"
+      },
+      {
+       "n": 30,
+       "teks": "The writer mentions languages that indicate how speakers know something in order to show that",
+       "opsi": [
+        [
+         "A",
+         "some languages are more difficult than others."
+        ],
+        [
+         "B",
+         "languages can reveal different ways of seeing the world."
+        ],
+        [
+         "C",
+         "machine translation cannot handle grammar."
+        ],
+        [
+         "D",
+         "people often lie about their sources."
+        ]
+       ],
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Contoh itu menunjukkan belajar bahasa membuat kita melihat dunia melalui kategori berbeda.",
+       "bukti": "Learning a language requires us to see the world, at least partly, through different categories."
+      }
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {
+       "n": 31,
+       "teks": "The writer never uses machine translation.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis mengaku menggunakannya sendiri.",
+       "bukti": "Machine translation is undoubtedly useful, and I use it myself."
+      },
+      {
+       "n": 32,
+       "teks": "Talking through a translation app makes it harder to build trust.",
+       "jawab": [
+        "YES"
+       ],
+       "alasan": "Sulit membangun kepercayaan saat berbicara lewat perangkat.",
+       "bukti": "it is difficult to joke, to interrupt or to build the kind of trust that comes from someone having made the effort to learn your language."
+      },
+      {
+       "n": 33,
+       "teks": "The cognitive benefits of speaking two languages have been proved beyond doubt.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Buktinya masih diperdebatkan.",
+       "bukti": "There is also evidence, though it remains debated"
+      },
+      {
+       "n": 34,
+       "teks": "Language teaching methods should stay the same as they are now.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Penulis menegaskan pengajaran bahasa tidak boleh tetap sama.",
+       "bukti": "None of this means that language teaching should continue unchanged."
+      },
+      {
+       "n": 35,
+       "teks": "Students should be banned from using translation tools.",
+       "jawab": [
+        "NO"
+       ],
+       "alasan": "Alat terjemahan bisa menjadi alat bantu belajar bila dipakai secara kritis.",
+       "bukti": "Translation tools can themselves be valuable learning aids"
+      },
+      {
+       "n": 36,
+       "teks": "Professional translators earn more today than in the past.",
+       "jawab": [
+        "NOT GIVEN"
+       ],
+       "alasan": "Penulis hanya bilang penerjemah profesional masih dibutuhkan; tidak membahas penghasilan."
+      }
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–F, below.",
+     "judul": "Endings",
+     "opsi": [
+      [
+       "A",
+       "is closely connected with identity and culture."
+      ],
+      [
+       "B",
+       "may be enough for simply exchanging information."
+      ],
+      [
+       "C",
+       "could focus more on speaking and culture."
+      ],
+      [
+       "D",
+       "produced many amusing mistakes."
+      ],
+      [
+       "E",
+       "always translate humour correctly."
+      ],
+      [
+       "F",
+       "makes people less interested in travel."
+      ]
+     ],
+     "soal": [
+      {
+       "n": 37,
+       "teks": "Early online translation tools",
+       "jawab": [
+        "D"
+       ],
+       "alasan": "Alat terjemahan awal menghasilkan kalimat yang sering salah secara lucu.",
+       "bukti": "Online translation tools produced sentences that were grammatically confused and often comically wrong."
+      },
+      {
+       "n": 38,
+       "teks": "According to the writer, language",
+       "jawab": [
+        "A"
+       ],
+       "alasan": "Bahasa terkait erat dengan identitas, hubungan, dan budaya.",
+       "bukti": "it is bound up with identity, relationships and culture."
+      },
+      {
+       "n": 39,
+       "teks": "In the future, language teaching in schools",
+       "jawab": [
+        "C"
+       ],
+       "alasan": "Sekolah bisa lebih menekankan komunikasi lisan dan pemahaman budaya.",
+       "bukti": "and more on spoken communication, cultural understanding and the enjoyment of literature and film."
+      },
+      {
+       "n": 40,
+       "teks": "Machine translation",
+       "jawab": [
+        "B"
+       ],
+       "alasan": "Jika hanya ingin bertukar informasi, mesin mungkin cukup.",
+       "bukti": "If we are content to exchange information, the machines may be enough."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the main reasons why people from one country travelled abroad in 2000, 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares the number of trips abroad made by residents of one country for four different purposes in 2000, 2010 and 2020, measured in millions.\n\nOverall, holidays were by far the most common reason for travelling abroad in every year shown. While trips for holidays and for visiting friends and relatives grew steadily between 2000 and 2010, all four categories fell in 2020, with business travel experiencing the steepest decline.\n\nIn 2000, residents made 18 million holiday trips abroad, compared with 6 million trips to visit friends and relatives and 5 million business trips. Study trips were the least common, at just 1 million.\n\nBy 2010, holiday travel had risen to 26 million trips, and visits to friends and relatives had increased to 9 million. Business travel grew only slightly, to 6 million, while study trips doubled to 2 million.\n\nIn 2020, however, the number of trips fell in every category. Holiday trips dropped to 12 million, lower than the figure for 2000, and visits to friends and relatives fell to 5 million. The most dramatic fall was in business travel, which declined to only 1.5 million, a quarter of its 2010 level, while study trips fell back to 1 million.",
+   "data": {
+    "grafik": {
+     "jenis": "batang",
+     "judul": "Trips abroad by purpose (millions)",
+     "x": [
+      "Holidays",
+      "Visiting friends & relatives",
+      "Business",
+      "Study"
+     ],
+     "satuan": "millions of trips",
+     "seri": [
+      {
+       "nama": "2000",
+       "y": [
+        18,
+        6,
+        5,
+        1
+       ]
+      },
+      {
+       "nama": "2010",
+       "y": [
+        26,
+        9,
+        6,
+        2
+       ]
+      },
+      {
+       "nama": "2020",
+       "y": [
+        12,
+        5,
+        1.5,
+        1
+       ]
+      }
+     ]
+    },
+    "poin": [
+     "Pendahuluan memparafrasekan (trips abroad, four purposes, three years, millions).",
+     "Overview: liburan selalu terbanyak; naik 2000–2010; semua turun 2020, bisnis paling tajam.",
+     "Satu paragraf per tahun membuat struktur jelas.",
+     "Bandingkan 2020 dengan tahun sebelumnya (lower than 2000, a quarter of its 2010 level).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": [
+     "by far the most common",
+     "grew steadily",
+     "the steepest decline",
+     "compared with",
+     "the least common",
+     "grew only slightly",
+     "doubled",
+     "fell back to",
+     "a quarter of its 2010 level"
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people think that governments should spend money on exploring outer space. Others believe this money should be spent on solving problems on Earth.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Space exploration has fascinated people for generations, and in recent years more countries and private companies have begun launching missions to the Moon, Mars and beyond. However, critics argue that, with so many urgent problems on our own planet, such spending cannot be justified. In my view, space exploration deserves continued public funding, although at a level that does not compete with essential needs on Earth.\n\nThose who oppose space spending make a powerful case. Millions of people still lack clean water, adequate healthcare and education, and climate change threatens the livelihoods of many more. Space missions can cost billions of dollars, and critics argue that this money could save far more lives if it were invested in hospitals, schools or renewable energy. From this perspective, sending astronauts to the Moon while people go hungry appears to be a question of misplaced priorities.\n\nOn the other hand, supporters of space exploration point out that it has produced enormous practical benefits. Satellites, which were developed through space programmes, are now essential for weather forecasting, disaster warnings, navigation and communications. Earth observation satellites are among the most important tools for monitoring deforestation, sea-level rise and other effects of climate change. Many technologies developed for space, from water purification systems to medical imaging, have also found everyday uses. In addition, space missions inspire young people to study science and engineering, which benefits society as a whole.\n\nIn my opinion, the choice between space and Earth is a false one. Space budgets are actually a small fraction of most governments' total spending; even in the United States, the national space agency receives well under one per cent of the federal budget. Cutting it would make little difference to problems such as poverty, which depend far more on policy than on the availability of money. Moreover, much space research directly helps us to understand and protect our own planet.\n\nIn conclusion, although problems on Earth must remain the priority, a moderate investment in space exploration is justified, because its scientific and practical benefits contribute to solving those very problems.",
+   "data": {
+    "poin": [
+     "Posisi seimbang: dukung pendanaan, tetapi dengan batas yang wajar.",
+     "Pandangan penentang diwakili secara adil (air bersih, kesehatan, iklim).",
+     "Pandangan pendukung dengan manfaat konkret (satelit cuaca, peringatan bencana).",
+     "Paragraf opini membongkar 'false choice' dengan data proporsi anggaran.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": [
+     "fascinated people for generations",
+     "make a powerful case",
+     "the livelihoods of",
+     "misplaced priorities",
+     "found everyday uses",
+     "benefits society as a whole",
+     "a false one",
+     "a small fraction of",
+     "contribute to solving those very problems"
+    ]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Animals and languages",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Let's talk about animals. Do you have a pet?",
+      "model": "Yes, I have a cat called Mimi. She was a stray that kept coming to our door, so eventually we decided to adopt her."
+     },
+     {
+      "q": "What animals are popular as pets in your country?",
+      "model": "Cats are probably the most common, especially in cities. Birds are also popular, and many people keep songbirds in cages, although that's becoming less common."
+     },
+     {
+      "q": "Have you ever been to a zoo?",
+      "model": "A few times, mostly as a child. I enjoyed seeing the animals, but now I feel a bit uncomfortable about zoos where the enclosures are very small."
+     },
+     {
+      "q": "Now let's talk about languages. How many languages can you speak?",
+      "model": "Two fluently, Indonesian and the local language of my home area, and English reasonably well. I also know a few phrases in Japanese from watching films."
+     },
+     {
+      "q": "Was it difficult for you to learn English?",
+      "model": "Speaking was the hardest part, because I didn't have many chances to practise with native speakers. Reading came much more easily."
+     },
+     {
+      "q": "Would you like to learn another language in the future?",
+      "model": "Yes, I'd love to learn Japanese properly. A lot of earthquake research is published in Japanese, so it would actually be useful for my work, too."
+     }
+    ],
+    "kosakata": [
+     "a stray",
+     "adopt",
+     "becoming less common",
+     "a bit uncomfortable",
+     "fluently",
+     "reasonably well",
+     "came much more easily",
+     "properly"
+    ],
+    "tips": [
+     "Untuk 'How many languages...', sebutkan tingkat kemampuan (fluently, reasonably well, a few phrases).",
+     "Beri alasan personal untuk rencana masa depan."
+    ]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A trip by boat",
+   "teks": "I'd like to describe a short boat trip I took last year to see dolphins near Lovina, on the north coast of Bali.\n\nI went with my sister and her husband, who were visiting Bali for the first time. We'd heard that the dolphins there are best seen early in the morning, so we had to get up at about five o'clock and walk down to the beach in the dark. There, we met a local fisherman who takes tourists out in his small wooden boat, a traditional outrigger with bamboo arms on each side.\n\nWe set off just as the sky was getting light. For the first twenty minutes or so, we didn't see anything, and I was starting to worry we'd got up early for nothing. Then, suddenly, the fisherman pointed, and a group of about ten dolphins jumped out of the water right next to us. Over the next hour, we saw several groups, sometimes swimming so close that we could hear them breathing.\n\nThe one thing that spoiled it slightly was the number of other boats. By about seven o'clock, there were dozens of them, all chasing the same dolphins, which made me wonder whether it was good for the animals.\n\nOverall, though, I really enjoyed it, mainly because of the sunrise and the excitement of seeing wild animals so close. It also made me think about responsible tourism. If I go again, I'll look for a company that limits the number of boats and keeps a respectful distance from the dolphins.",
+   "data": {
+    "kartu": {
+     "topik": "Describe a boat trip you have taken.",
+     "poin": [
+      "where you went",
+      "who you went with",
+      "what you saw during the trip"
+     ],
+     "penutup": "and explain how you felt about the trip."
+    },
+    "kosakata": [
+     "set off",
+     "just as the sky was getting light",
+     "for nothing",
+     "right next to us",
+     "spoiled it slightly",
+     "made me wonder whether",
+     "responsible tourism",
+     "keeps a respectful distance"
+    ],
+    "tips": [
+     "Sisipkan ketegangan kecil (belum melihat apa pun) sebelum momen puncak.",
+     "Pengalaman campur (senang + khawatir) menunjukkan pemikiran kritis dan menambah bahan bicara."
+    ]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Tourism and wildlife",
+   "data": {
+    "pertanyaan": [
+     {
+      "q": "Why do so many tourists want to see wild animals?",
+      "model": "I think it's a mixture of curiosity and a desire for something authentic. Most people only see wild animals on television, so seeing them in their natural habitat feels special and unpredictable. Social media also plays a part; a photo of a dolphin or an orangutan is something people want to share."
+     },
+     {
+      "q": "Can wildlife tourism help to protect animals?",
+      "model": "It can, if it's managed well. Tourism gives local communities an economic reason to protect animals and their habitats rather than hunting them or clearing forests. Entrance fees can also fund conservation work. But if there are too many visitors, the animals can be disturbed, so there need to be clear limits."
+     },
+     {
+      "q": "Should children be taught about animals and nature at school?",
+      "model": "Absolutely. Children who learn about nature early tend to care about it more as adults. And I think it's important that this isn't only in the classroom; field trips to forests, beaches or even local parks let children experience nature directly."
+     },
+     {
+      "q": "Do you think zoos will still exist in fifty years?",
+      "model": "I suspect they will, but they'll probably look quite different. There's growing pressure for animals to have much larger, more natural spaces, so zoos may keep fewer species and focus more on breeding endangered animals and educating the public. Some animals, such as elephants, may not be kept in zoos at all."
+     }
+    ],
+    "kosakata": [
+     "a mixture of",
+     "a desire for something authentic",
+     "natural habitat",
+     "plays a part",
+     "if it's managed well",
+     "an economic reason to",
+     "fund conservation work",
+     "experience nature directly",
+     "growing pressure for",
+     "endangered animals"
+    ],
+    "tips": [
+     "'It can, if it's managed well' = jawaban bersyarat yang kuat.",
+     "Untuk prediksi jangka panjang, jelaskan 'how' (bagaimana berubah), bukan hanya ya/tidak."
+    ]
+   }
+  }
+ ]
+}

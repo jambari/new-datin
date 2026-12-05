@@ -1,0 +1,458 @@
+{
+ "nomor": 4,
+ "judul": "Glass, Ice and Honeybees",
+ "tema": "Enrolling on an evening course · a food and music festival · a glacier field trip · how honeybees communicate · the story of glass · ice cores · the case for handwriting",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Evening course enrolment",
+   "konteks": "A man is phoning an adult education centre to enrol on an evening course.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Receptionist", "suara": "vctk:p228"},
+    "C": {"nama": "Daniel", "suara": "john"}
+   },
+   "naskah": [
+    ["N", "Practice Test 4. Listening. Part 1. You will hear a man phoning an adult education centre to enrol on an evening course. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Good evening, Riverside Adult Education Centre. How can I help you?"],
+    ["C", "Hello. I'd like to enrol on one of your evening courses, if there are still places."],
+    ["A", "Certainly. Which course were you interested in?"],
+    ["C", "I was hoping to do the pottery course, but I've just seen on the website that it's full."],
+    ["A", "I'm afraid it is, yes. It fills up within days every year. Is there anything else you'd consider?"],
+    ["C", "Well, my second choice would be the introduction to photography."],
+    ["A", "That still has a few places. Let me take your details. Your name, please?"],
+    ["C", "Daniel Pritchard. That's P. R. I. T. C. H. A. R. D."],
+    ["A", "Thank you. Now, the photography course has two groups. There's a Monday group and a Wednesday group, but the Monday group filled up this morning."],
+    ["C", "Wednesday suits me better anyway, because I play football on Mondays."],
+    ["A", "Wednesday, then. The course runs for ten weeks, starting on the fourth of October."],
+    ["C", "Ten weeks. Do I need any equipment?"],
+    ["A", "You'll need a camera with manual settings. A phone isn't really suitable, because you need to be able to control things like the shutter speed. If you don't have one, the centre can lend you one for the first two weeks."],
+    ["C", "I've got an old camera that belonged to my father. I think that will do."],
+    ["A", "Then there's the fee. The full price is one hundred and ten pounds, but if you're over sixty or a full-time student, it's eighty-five."],
+    ["C", "I'm neither, unfortunately."],
+    ["A", "Then it's one hundred and ten, I'm afraid."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "Where exactly are the classes held? In your main building?"],
+    ["A", "Not this one. The photography course is held in the library building, on the first floor, because that's where the darkroom is."],
+    ["C", "And is there anywhere to park?"],
+    ["A", "There's no car park at the library itself, but you can use the one behind the church on Mill Lane. It's free after six o'clock."],
+    ["C", "Great. Is there anything at the end of the course, like a certificate?"],
+    ["A", "Yes, everyone gets a certificate. And in the final week there's an exhibition of the students' work, which family and friends are welcome to come and see."],
+    ["C", "That sounds nice. How do I pay?"],
+    ["A", "You can pay online or at reception, but payment has to be made by Friday. Otherwise we have to offer your place to someone on the waiting list."],
+    ["C", "I'll do it online tonight. Thanks for your help."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Riverside Adult Education Centre – Enrolment",
+     "konten": "Name: Daniel {1}\nCourse: Introduction to {2}\nDay: {3}\nLength of course: {4} weeks\nEquipment needed: a {5} with manual settings\nFee: £{6}",
+     "soal": [
+      {"n": 1, "jawab": ["Pritchard"], "alasan": "Nama belakang dieja P-R-I-T-C-H-A-R-D. Huruf T sebelum CH sering terlewat.", "bukti": "Daniel Pritchard. That's P. R. I. T. C. H. A. R. D."},
+      {"n": 2, "jawab": ["photography"], "alasan": "Kelas tembikar (pottery) sudah penuh, jadi Daniel memilih pilihan keduanya: fotografi.", "bukti": "Well, my second choice would be the introduction to photography."},
+      {"n": 3, "jawab": ["Wednesday"], "alasan": "Kelompok Senin sudah penuh pagi itu, dan Daniel memang lebih cocok hari Rabu.", "bukti": "Wednesday suits me better anyway, because I play football on Mondays."},
+      {"n": 4, "jawab": ["10", "ten"], "alasan": "Kursus berlangsung sepuluh minggu mulai 4 Oktober.", "bukti": "The course runs for ten weeks, starting on the fourth of October."},
+      {"n": 5, "jawab": ["camera"], "alasan": "Diperlukan kamera dengan pengaturan manual; ponsel kurang cocok.", "bukti": "You'll need a camera with manual settings."},
+      {"n": 6, "jawab": ["110"], "alasan": "£85 hanya untuk usia di atas 60 atau pelajar penuh waktu; Daniel bukan keduanya, jadi membayar £110.", "bukti": "Then it's one hundred and ten, I'm afraid."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Course information",
+     "konten": "- Classes are held in the {7} building\n- Parking: behind the {8} on Mill Lane\n- Final week: an {9} of students' work\n- Payment must be made by {10}",
+     "soal": [
+      {"n": 7, "jawab": ["library"], "alasan": "Kelas fotografi tidak di gedung utama, melainkan di gedung perpustakaan karena ada kamar gelap.", "bukti": "The photography course is held in the library building"},
+      {"n": 8, "jawab": ["church"], "alasan": "Tidak ada parkir di perpustakaan; gunakan lahan parkir di belakang gereja di Mill Lane.", "bukti": "but you can use the one behind the church on Mill Lane."},
+      {"n": 9, "jawab": ["exhibition"], "alasan": "Pada minggu terakhir ada pameran karya peserta (sertifikat juga ada, tetapi tidak cocok dengan 'of students' work').", "bukti": "in the final week there's an exhibition of the students' work"},
+      {"n": 10, "jawab": ["Friday"], "alasan": "Pembayaran harus dilakukan paling lambat hari Jumat.", "bukti": "but payment has to be made by Friday."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Brockley Food and Music Festival",
+   "konteks": "A festival organiser is talking to local residents and businesses about this year's festival.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "G": {"nama": "Greg (organiser)", "suara": "vctk:p260"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a festival organiser talking to local residents and businesses about this year's festival. First, you have some time to look at questions 11 to 14."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 14."],
+    ["G", "Hello, and thanks for coming to this briefing. I'm Greg, and I'm organising this year's Brockley Food and Music Festival, which takes place over three days, from Friday the ninth to Sunday the eleventh of June. I want to tell you what's new this year and what to expect."],
+    ["G", "First of all, the festival will be in Brockley Park again. We did look at moving to the old airfield, which has more space, but in the end we decided to stay where people know us. As for tickets, we'd hoped to make entry free this year, but our costs have risen, so day tickets are still five pounds, the same as last year."],
+    ["G", "What is different is the food. Last year we had forty stalls, and the queues were far too long, so this year we've increased that to sixty, with a much wider range of cuisines. We've also listened to complaints about parking. There's no parking at the park itself, so this year we're running a free shuttle bus from the railway station every fifteen minutes."],
+    ["G", "Some people asked us to let the music go on later on the Saturday night. We did try finishing at eleven a couple of years ago, but there were complaints from residents, so the music will end at ten o'clock every night, as before."],
+    ["G", "A few words about what you can and can't bring. Dogs are very welcome, as long as they're kept on a lead. You're welcome to bring your own picnic, and folding chairs are fine too. What we don't allow is glass of any kind, so please don't bring glass bottles. With so many people walking barefoot on the grass, the risk of injury is very real. And bicycles aren't allowed inside the park, but there are plenty of racks by the main gate where you can leave them."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 15 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 15 to 20."],
+    ["G", "Now, the programme. On Friday evening, things get going with the town's brass band, who'll be playing from six o'clock. Friday is also the day for the farmers' market, where local producers sell everything from cheese to honey. In previous years the market ran all weekend, but this year it's just the one day, so don't miss it."],
+    ["G", "Saturday is our busiest day. The highlight is a cookery demonstration by the television chef Anna Lewis. She was originally going to appear on the Friday, but because of filming commitments she's moved to the Saturday afternoon. Saturday night then ends with fireworks over the lake at ten o'clock."],
+    ["G", "Sunday is our family day. There's the children's baking competition in the morning, so if your children would like to enter, they need to register by Thursday. And in the afternoon, for the brave, there's the chilli-eating contest. Last year's winner managed eleven chillies, so the record is there to be beaten."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO changes have been made to the festival this year?",
+     "opsi": [["A", "It has moved to a new site."], ["B", "Entry is now free."], ["C", "There are more food stalls."], ["D", "The music finishes later on Saturday."], ["E", "There is a free bus from the station."]],
+     "soal": [
+      {"n": 11, "jawab": ["C"], "alasan": "Kios makanan bertambah dari 40 menjadi 60. Lokasi tetap di Brockley Park (A), tiket tetap £5 (B), musik tetap selesai pukul 22.00 (D).", "bukti": "so this year we've increased that to sixty, with a much wider range of cuisines."},
+      {"n": 12, "jawab": ["E"], "alasan": "Tahun ini ada bus antar-jemput gratis dari stasiun setiap 15 menit.", "bukti": "this year we're running a free shuttle bus from the railway station every fifteen minutes."}
+     ]
+    },
+    {
+     "tipe": "pg_multi",
+     "instruksi": "Choose TWO letters, A–E.",
+     "judul": "Which TWO things are visitors NOT allowed to bring into the park?",
+     "opsi": [["A", "dogs"], ["B", "glass bottles"], ["C", "folding chairs"], ["D", "their own food"], ["E", "bicycles"]],
+     "soal": [
+      {"n": 13, "jawab": ["B"], "alasan": "Semua jenis kaca dilarang karena banyak orang bertelanjang kaki di rumput. Anjing (dengan tali), piknik, dan kursi lipat boleh.", "bukti": "What we don't allow is glass of any kind, so please don't bring glass bottles."},
+      {"n": 14, "jawab": ["E"], "alasan": "Sepeda tidak boleh masuk taman; harus diparkir di rak dekat gerbang utama.", "bukti": "And bicycles aren't allowed inside the park"}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "On which day will each of the following events take place?\nWrite the correct letter, A, B or C, next to Questions 15–20.\nNB You may use any letter more than once.",
+     "judul": "Days",
+     "opsi": [["A", "Friday"], ["B", "Saturday"], ["C", "Sunday"]],
+     "soal": [
+      {"n": 15, "teks": "the brass band", "jawab": ["A"], "alasan": "Festival dibuka Jumat malam dengan band kuningan kota mulai pukul 18.00.", "bukti": "On Friday evening, things get going with the town's brass band"},
+      {"n": 16, "teks": "the farmers' market", "jawab": ["A"], "alasan": "Tahun-tahun lalu pasar petani buka sepanjang akhir pekan, tetapi tahun ini hanya Jumat.", "bukti": "Friday is also the day for the farmers' market"},
+      {"n": 17, "teks": "the cookery demonstration", "jawab": ["B"], "alasan": "Anna Lewis awalnya dijadwalkan Jumat (pengecoh), lalu pindah ke Sabtu sore.", "bukti": "she's moved to the Saturday afternoon."},
+      {"n": 18, "teks": "the fireworks", "jawab": ["B"], "alasan": "Sabtu malam ditutup dengan kembang api di atas danau.", "bukti": "Saturday night then ends with fireworks over the lake at ten o'clock."},
+      {"n": 19, "teks": "the children's baking competition", "jawab": ["C"], "alasan": "Lomba membuat kue anak-anak diadakan Minggu pagi; Kamis hanya batas pendaftaran (pengecoh).", "bukti": "There's the children's baking competition in the morning"},
+      {"n": 20, "teks": "the chilli-eating contest", "jawab": ["C"], "alasan": "Lomba makan cabai diadakan Minggu sore.", "bukti": "And in the afternoon, for the brave, there's the chilli-eating contest."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A glacier field trip",
+   "konteks": "Two geography students, Grace and Tom, are discussing their field trip report with their tutor.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "T": {"nama": "Tutor", "suara": "norman"},
+    "G": {"nama": "Grace", "suara": "vctk:p231"},
+    "O": {"nama": "Tom", "suara": "vctk:p232"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two geography students, Grace and Tom, discussing their field trip report with their tutor. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["T", "Come in, Grace, Tom. So, you wanted to talk about your report on the glacier field trip?"],
+    ["G", "Yes. We've written up most of the data, but we wanted to check a few things with you."],
+    ["T", "Of course. Remind me, what was the main aim of the trip?"],
+    ["O", "Well, we did collect some ice samples for the chemistry group, and we took lots of photos of the landforms, but the main purpose was to measure how far the front of the glacier has retreated."],
+    ["T", "Right. And how did it go?"],
+    ["G", "The weather was actually better than forecast, and the equipment wasn't too heavy because we shared it out. The hardest part was finding the markers that earlier groups had left. Some of the ones from 2010 had been completely buried by rocks, so it took us hours."],
+    ["T", "That's common, I'm afraid. Now, I've looked at your data. It's good, but it's only one year's measurements. What would really strengthen it is comparing it with satellite images. There are free images going back to the nineteen eighties."],
+    ["O", "We hadn't thought of that. That's a great idea."],
+    ["G", "There's one thing we disagree about. Between last year's markers and ours, the glacier has retreated forty metres."],
+    ["O", "But I think that figure's misleading, because a big section of ice collapsed into the lake last spring. If you take the average over the last ten years, it's about twenty-five metres a year."],
+    ["G", "I suppose you're right. It would be better to use the ten-year average in the report and mention the collapse separately."],
+    ["T", "I agree. And one more suggestion. Your description of the site is clear, but readers who haven't been there will struggle to picture it. You really need to include a map showing the glacier and where the markers are. You've got plenty of photos already."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["T", "Now, your sources. What did you make of the government report I recommended?"],
+    ["G", "It had some useful background, but it was written in 2005, so most of the figures were out of date."],
+    ["T", "Fair enough. And the article by the Swiss team?"],
+    ["O", "Honestly, we struggled with it. It's full of equations, and it assumes you know a lot of physics. It was too technical for us."],
+    ["T", "What about the records at the local museum?"],
+    ["G", "Those were brilliant. They have photographs and sketches of the glacier going back to eighteen sixty, so we could see how far it used to reach. They were the most useful thing we found."],
+    ["T", "And I see you used a tourist guidebook."],
+    ["O", "Only for one detail. But when we checked, some of its information didn't match anything else, so we decided we couldn't trust it."],
+    ["T", "Very wise. And the textbook?"],
+    ["G", "It was fine as an introduction, but it only covers glaciers in general terms. There was nothing specific about our glacier."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "What was the main purpose of the field trip?", "opsi": [["A", "to collect ice samples"], ["B", "to measure the retreat of the glacier"], ["C", "to photograph landforms"]], "jawab": ["B"], "alasan": "Sampel es dan foto memang dilakukan (pengecoh), tetapi tujuan utamanya mengukur mundurnya ujung gletser.", "bukti": "but the main purpose was to measure how far the front of the glacier has retreated."},
+      {"n": 22, "teks": "What did the students find most difficult?", "opsi": [["A", "the weather conditions"], ["B", "carrying the equipment"], ["C", "finding old markers"]], "jawab": ["C"], "alasan": "Cuaca lebih baik dari ramalan dan peralatan dibagi bersama. Yang tersulit menemukan penanda lama yang tertimbun batu.", "bukti": "The hardest part was finding the markers that earlier groups had left."},
+      {"n": 23, "teks": "The tutor suggests that the students should", "opsi": [["A", "compare their data with satellite images."], ["B", "repeat their measurements next year."], ["C", "ask another group for their data."]], "jawab": ["A"], "alasan": "Data satu tahun saja akan lebih kuat jika dibandingkan dengan citra satelit sejak 1980-an.", "bukti": "What would really strengthen it is comparing it with satellite images."},
+      {"n": 24, "teks": "Which figure for the glacier's yearly retreat will the students use in their report?", "opsi": [["A", "15 metres"], ["B", "25 metres"], ["C", "40 metres"]], "jawab": ["B"], "alasan": "40 m menyesatkan karena ada runtuhan es musim semi lalu; mereka sepakat memakai rata-rata sepuluh tahun, sekitar 25 m per tahun.", "bukti": "It would be better to use the ten-year average in the report and mention the collapse separately."},
+      {"n": 25, "teks": "The tutor says the report needs", "opsi": [["A", "more photographs."], ["B", "a map."], ["C", "a shorter description of the site."]], "jawab": ["B"], "alasan": "Foto sudah banyak; yang dibutuhkan peta yang menunjukkan gletser dan lokasi penanda.", "bukti": "You really need to include a map showing the glacier and where the markers are."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What do the students say about each of the following sources?\nChoose FIVE answers from the box and write the correct letter, A–E, next to Questions 26–30.",
+     "judul": "Comments",
+     "opsi": [["A", "too technical"], ["B", "out of date"], ["C", "extremely useful"], ["D", "unreliable"], ["E", "too general"]],
+     "soal": [
+      {"n": 26, "teks": "the government report", "jawab": ["B"], "alasan": "Laporan pemerintah ditulis tahun 2005, sehingga sebagian besar angkanya sudah usang.", "bukti": "but it was written in 2005, so most of the figures were out of date."},
+      {"n": 27, "teks": "the article by the Swiss team", "jawab": ["A"], "alasan": "Penuh persamaan dan mengandaikan pengetahuan fisika: terlalu teknis.", "bukti": "It was too technical for us."},
+      {"n": 28, "teks": "the local museum's records", "jawab": ["C"], "alasan": "Foto dan sketsa sejak 1860 adalah temuan paling berguna.", "bukti": "They were the most useful thing we found."},
+      {"n": 29, "teks": "the tourist guidebook", "jawab": ["D"], "alasan": "Informasinya tidak cocok dengan sumber lain, jadi tidak bisa dipercaya.", "bukti": "so we decided we couldn't trust it."},
+      {"n": 30, "teks": "the textbook", "jawab": ["E"], "alasan": "Buku teks hanya membahas gletser secara umum, tidak spesifik.", "bukti": "but it only covers glaciers in general terms."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "How honeybees communicate",
+   "konteks": "A lecture about the ways in which honeybees communicate.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "alba"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about the ways in which honeybees communicate. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Today I'm going to talk about how honeybees communicate, a subject that has fascinated scientists for well over a century. Let me start with some background. A honeybee colony can contain up to fifty thousand bees, and almost all of them are female workers. There is one queen, and in summer a few hundred males, called drones. To function as a single unit, the colony depends on constant communication, which takes three main forms: movement, vibration and sound, and chemicals known as pheromones."],
+    ["P", "The most famous form of communication is the waggle dance. It was first decoded by the Austrian scientist Karl von Frisch in the nineteen forties, work for which he later shared a Nobel Prize. When a forager finds a good source of food, she returns to the hive and performs the dance on the vertical surface of the comb, usually in complete darkness. Other bees follow her movements by touch."],
+    ["P", "The dance contains remarkably precise information. The bee runs in a straight line while waggling her body, then circles back and repeats. The angle of the straight run represents the direction of the food in relation to the sun. So if she runs straight up, the food is directly towards the sun. And the length of the waggle run tells the other bees the distance to the food: the longer the run, the further away it is."],
+    ["P", "When the food is very near the hive, usually within about fifty metres, the bee performs a simpler round dance instead, which tells the others that food is close but gives no information about direction."],
+    ["P", "Bees also send negative messages. If a forager has been attacked at a food source, for example by a spider, she may return and deliver what's called a stop signal. She gives a short buzz while butting her head against a dancing bee, which makes the dancer more likely to stop advertising that location."],
+    ["P", "Chemical signals are equally important. Guard bees at the entrance to the hive check every bee that arrives, and they can recognise intruders from other colonies by their smell. The queen also produces pheromones that keep the colony together and prevent workers from raising new queens."],
+    ["P", "Understanding bee communication has practical uses. Bees are vital for the pollination of many crops, and commercial beekeepers move their hives from farm to farm to provide this service. More recently, researchers have begun to use the dances themselves as a source of data. By filming and decoding the dances in a hive, they can work out where the bees are travelling to find food, and therefore which parts of the landscape, such as hedges or wildflower meadows, are most valuable to them. This kind of information can help farmers and planners to create better habitats."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+     "judul": "Honeybee communication",
+     "konten": "# Background\n- Almost all the bees in a colony are female {31}\n- Bees communicate by movement, by vibration and sound, and by chemicals called {32}\n# The waggle dance\n- First decoded by Karl von Frisch in the 1940s\n- Performed on the vertical surface of the {33}\n- The angle of the run shows direction in relation to the {34}\n- The length of the waggle run shows the {35} to the food\n- The round dance means that food is {36} to the hive\n# Other signals\n- Stop signal: a short {37} while butting the dancer\n- Guard bees recognise intruders by their {38}\n# Practical uses\n- Hives are moved between farms to provide {39}\n- Decoding dances shows which parts of the {40} are most valuable to bees",
+     "soal": [
+      {"n": 31, "jawab": ["workers"], "alasan": "Hampir semua lebah dalam koloni adalah lebah pekerja betina.", "bukti": "almost all of them are female workers."},
+      {"n": 32, "jawab": ["pheromones"], "alasan": "Bentuk ketiga komunikasi adalah zat kimia yang disebut feromon.", "bukti": "and chemicals known as pheromones."},
+      {"n": 33, "jawab": ["comb"], "alasan": "Tarian dilakukan di permukaan vertikal sarang (comb).", "bukti": "performs the dance on the vertical surface of the comb"},
+      {"n": 34, "jawab": ["sun"], "alasan": "Sudut lari lurus menunjukkan arah makanan relatif terhadap matahari.", "bukti": "The angle of the straight run represents the direction of the food in relation to the sun."},
+      {"n": 35, "jawab": ["distance"], "alasan": "Panjang lari bergoyang menunjukkan jarak ke makanan.", "bukti": "the length of the waggle run tells the other bees the distance to the food"},
+      {"n": 36, "jawab": ["close", "near"], "alasan": "Round dance berarti makanan dekat (dalam ±50 m) tanpa informasi arah.", "bukti": "which tells the others that food is close but gives no information about direction."},
+      {"n": 37, "jawab": ["buzz"], "alasan": "Stop signal: dengungan singkat sambil menyundul lebah yang menari.", "bukti": "She gives a short buzz while butting her head against a dancing bee"},
+      {"n": 38, "jawab": ["smell", "scent"], "alasan": "Lebah penjaga mengenali penyusup dari koloni lain lewat baunya.", "bukti": "they can recognise intruders from other colonies by their smell."},
+      {"n": 39, "jawab": ["pollination"], "alasan": "Peternak lebah memindahkan sarang antar-lahan untuk jasa penyerbukan.", "bukti": "Bees are vital for the pollination of many crops"},
+      {"n": 40, "jawab": ["landscape"], "alasan": "Dari tarian, peneliti tahu bagian bentang alam mana (pagar tanaman, padang bunga) yang paling berharga bagi lebah.", "bukti": "which parts of the landscape, such as hedges or wildflower meadows, are most valuable to them."}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "The story of glass",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>Glass is so common today that it is easy to forget how remarkable it is. It is made largely from sand, one of the most abundant materials on Earth, yet when heated and cooled correctly it becomes transparent, waterproof and strong enough to hold back the weight of the sea in an aquarium. Natural glass has existed for millions of years: obsidian, a black volcanic glass, was used by early humans to make sharp cutting tools.</p><p>The first manufactured glass appeared in Mesopotamia, in what is now Iraq, around 4,500 years ago. These earliest pieces were not windows or bottles but beads, and they were probably made by accident during the production of pottery glazes. For many centuries glass remained a luxury. Vessels were made by winding threads of molten glass around a core of clay and dung, which was scraped out once the glass had cooled, a slow process that limited production.</p><p>Everything changed in the first century BCE, when craftsmen along the eastern Mediterranean coast discovered that molten glass could be inflated by blowing air into it through a hollow tube. Glassblowing made it possible to produce vessels quickly and cheaply, and the Romans spread the technique across their empire. Glass cups and bottles became common in ordinary Roman households, and by the first century CE some wealthy Romans had small, cloudy glass windows in their homes.</p><p>After the fall of the Western Roman Empire, the centre of European glassmaking gradually shifted to Venice. In 1291, the city's government ordered all glassmakers to move their furnaces to the island of Murano. The official reason was the risk of fire in a city built largely of wood, but the move also made it easier to protect the industry's secrets. Glassmakers enjoyed high social status, but they were forbidden to leave the Republic. In the fifteenth century, a Murano glassmaker named Angelo Barovier developed cristallo, a glass so clear that it resembled rock crystal.</p><p>Clear glass had consequences far beyond decoration. Spectacles, first recorded in Italy in the late thirteenth century, extended the working lives of scholars and craftsmen whose eyesight had weakened with age. Later, lenses made possible the telescope and the microscope, instruments that transformed astronomy and biology in the seventeenth century. Glass laboratory equipment, which does not react with most chemicals, was equally important to the development of modern chemistry.</p><p>Producing large, flat sheets of glass remained difficult and expensive until the twentieth century. In the 1950s, the British engineer Alastair Pilkington and his colleague Kenneth Bickerstaff developed the float glass process, in which molten glass is poured onto a bath of molten tin. The glass spreads out and floats on the surface, producing a sheet that is perfectly flat on both sides without any need for grinding or polishing. Today, almost all the world's flat glass is made this way.</p><p>Glass continues to find new uses. Optical fibres, thin strands of extremely pure glass, carry most of the world's internet traffic as pulses of light. Smartphone screens use chemically strengthened glass that is resistant to scratches. And unlike many materials, glass can be recycled repeatedly without any loss of quality, although in practice large amounts still end up in landfill.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "Early humans used a natural form of glass to make tools.", "jawab": ["TRUE"], "alasan": "Obsidian, kaca vulkanik alami, dipakai manusia purba untuk membuat alat potong.", "bukti": "obsidian, a black volcanic glass, was used by early humans to make sharp cutting tools."},
+      {"n": 2, "teks": "The first glass objects made by people were containers for liquids.", "jawab": ["FALSE"], "alasan": "Benda kaca buatan pertama adalah manik-manik, bukan jendela atau botol.", "bukti": "These earliest pieces were not windows or bottles but beads"},
+      {"n": 3, "teks": "Glassblowing was first developed in Rome.", "jawab": ["FALSE"], "alasan": "Teknik tiup ditemukan pengrajin di pesisir timur Mediterania; bangsa Romawi hanya menyebarkannya.", "bukti": "craftsmen along the eastern Mediterranean coast discovered that molten glass could be inflated"},
+      {"n": 4, "teks": "Roman glass windows were completely transparent.", "jawab": ["FALSE"], "alasan": "Jendela kaca Romawi disebut kecil dan keruh (cloudy).", "bukti": "some wealthy Romans had small, cloudy glass windows in their homes."},
+      {"n": 5, "teks": "Glassmakers on Murano were not permitted to leave the Republic of Venice.", "jawab": ["TRUE"], "alasan": "Meski berstatus sosial tinggi, mereka dilarang meninggalkan Republik.", "bukti": "but they were forbidden to leave the Republic."},
+      {"n": 6, "teks": "Angelo Barovier became very rich from selling cristallo.", "jawab": ["NOT GIVEN"], "alasan": "Teks hanya menyebut Barovier mengembangkan cristallo; tidak ada informasi tentang kekayaannya.", "bukti": "a Murano glassmaker named Angelo Barovier developed cristallo"},
+      {"n": 7, "teks": "Spectacles allowed some people to continue working for longer.", "jawab": ["TRUE"], "alasan": "Kacamata memperpanjang masa kerja cendekiawan dan pengrajin yang penglihatannya melemah.", "bukti": "extended the working lives of scholars and craftsmen whose eyesight had weakened with age."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Modern glass",
+     "konten": "In the 1950s, Pilkington and Bickerstaff invented a process in which molten glass is poured onto liquid {8}. The sheet produced is flat on both sides without any grinding or {9}. Today, optical fibres carry internet data as pulses of {10}, and smartphone screens are made from glass that resists {11}. Glass can be recycled many times without losing {12}, but large amounts are still sent to {13}.",
+     "soal": [
+      {"n": 8, "jawab": ["tin"], "alasan": "Dalam proses float glass, kaca cair dituang ke atas timah cair (molten tin).", "bukti": "in which molten glass is poured onto a bath of molten tin."},
+      {"n": 9, "jawab": ["polishing"], "alasan": "Lembaran rata di kedua sisi tanpa perlu digerinda atau dipoles.", "bukti": "without any need for grinding or polishing."},
+      {"n": 10, "jawab": ["light"], "alasan": "Serat optik membawa lalu lintas internet sebagai denyut cahaya.", "bukti": "carry most of the world's internet traffic as pulses of light."},
+      {"n": 11, "jawab": ["scratches"], "alasan": "Layar ponsel memakai kaca yang diperkuat dan tahan gores.", "bukti": "Smartphone screens use chemically strengthened glass that is resistant to scratches."},
+      {"n": 12, "jawab": ["quality"], "alasan": "Kaca bisa didaur ulang berulang kali tanpa penurunan kualitas.", "bukti": "glass can be recycled repeatedly without any loss of quality"},
+      {"n": 13, "jawab": ["landfill"], "alasan": "Dalam praktiknya banyak kaca masih berakhir di tempat pembuangan sampah (landfill).", "bukti": "although in practice large amounts still end up in landfill."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Reading the ice",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Every year, snow falls on the ice sheets of Antarctica and Greenland and, in the coldest places, never melts. Over time, the weight of new snow compresses the layers beneath into solid ice, trapping tiny bubbles of air. As a result, the ice sheets contain a continuous record of the atmosphere stretching back hundreds of thousands of years. To read it, scientists drill cores, long cylinders of ice about ten centimetres across, which are cut into sections, packed in insulated boxes and shipped to laboratories in freezers.</p><p><b>B</b> The oldest continuous ice core so far, drilled at a site called Dome C in East Antarctica in the early 2000s, extends back around 800,000 years. Its bubbles reveal that the concentration of carbon dioxide in the atmosphere rose and fell in step with temperature through eight cycles of ice ages and warmer periods, but never exceeded about 300 parts per million. Today's level, over 420 parts per million, is far outside that natural range.</p><p><b>C</b> Temperature itself is not measured directly. Instead, researchers analyse the ratio of different forms, or isotopes, of hydrogen and oxygen in the ice. Water molecules containing heavier isotopes condense more readily, so the snow that falls in colder periods contains a smaller proportion of them. By measuring this ratio, scientists can estimate the temperature at the time the snow fell.</p><p><b>D</b> Ice cores also preserve evidence of particular events. Volcanic eruptions leave layers of sulphate and sometimes tiny particles of ash, which can be matched to known eruptions and used to date the ice precisely. Greenland cores contain traces of lead pollution from Roman silver mining, which rose and fell with the fortunes of the empire, while layers of dust reveal periods when the world was drier and windier.</p><p><b>E</b> Obtaining the cores is demanding work. Drilling teams live in camps for months at temperatures that can fall below minus 40 degrees, and drilling to the bottom of an ice sheet more than three kilometres thick can take several seasons. The cores themselves are fragile. Deep ice is under enormous pressure, and when it is brought to the surface it can crack or even shatter unless it is allowed to relax slowly, sometimes for a year, before it is cut.</p><p><b>F</b> Researchers are now searching for even older ice. A European project called Beyond EPICA began drilling at a site near Dome C in 2021 and reported in early 2025 that it had reached ice estimated to be at least 1.2 million years old. Scientists hope it will help to explain a mysterious change around a million years ago, when the cycle of ice ages shifted from roughly every 41,000 years to every 100,000 years. At the same time, an international effort is collecting cores from mountain glaciers in places such as the Andes and the Alps, which are melting so quickly that their records may soon be lost forever.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nWhich paragraph contains the following information?\nNB You may use any letter more than once.",
+     "judul": "Paragraphs",
+     "opsi": [["A", "Paragraph A"], ["B", "Paragraph B"], ["C", "Paragraph C"], ["D", "Paragraph D"], ["E", "Paragraph E"], ["F", "Paragraph F"]],
+     "soal": [
+      {"n": 14, "teks": "a description of how ice samples are transported", "jawab": ["A"], "alasan": "Paragraf A: inti es dipotong, dikemas dalam kotak berinsulasi, lalu dikirim ke laboratorium dalam freezer.", "bukti": "packed in insulated boxes and shipped to laboratories in freezers."},
+      {"n": 15, "teks": "evidence of a human activity in ancient times", "jawab": ["D"], "alasan": "Paragraf D: jejak polusi timbal dari tambang perak Romawi.", "bukti": "Greenland cores contain traces of lead pollution from Roman silver mining"},
+      {"n": 16, "teks": "a comparison between past and present levels of a gas", "jawab": ["B"], "alasan": "Paragraf B: CO₂ masa lalu tidak pernah lebih dari ±300 ppm, kini lebih dari 420 ppm.", "bukti": "Today's level, over 420 parts per million, is far outside that natural range."},
+      {"n": 17, "teks": "a reason why some records are in danger of disappearing", "jawab": ["F"], "alasan": "Paragraf F: gletser pegunungan mencair sangat cepat sehingga arsipnya bisa hilang selamanya.", "bukti": "which are melting so quickly that their records may soon be lost forever."},
+      {"n": 18, "teks": "an explanation of a physical risk to ice after drilling", "jawab": ["E"], "alasan": "Paragraf E: es dalam bisa retak atau pecah bila tidak dibiarkan 'rileks' perlahan.", "bukti": "when it is brought to the surface it can crack or even shatter"}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the sentences below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "",
+     "konten": "",
+     "soal": [
+      {"n": 19, "teks": "Air from the past is trapped in the ice in the form of tiny {19}.", "jawab": ["bubbles"], "alasan": "Tekanan salju baru memadatkan lapisan di bawahnya dan menjebak gelembung udara kecil.", "bukti": "trapping tiny bubbles of air."},
+      {"n": 20, "teks": "Before modern times, carbon dioxide levels never rose above about {20} parts per million.", "jawab": ["300"], "alasan": "Inti es Dome C menunjukkan CO₂ tidak pernah melebihi sekitar 300 ppm.", "bukti": "but never exceeded about 300 parts per million."},
+      {"n": 21, "teks": "Past temperatures are estimated by measuring the ratio of different {21} of hydrogen and oxygen.", "jawab": ["isotopes"], "alasan": "Suhu tidak diukur langsung, tetapi dari rasio isotop hidrogen dan oksigen.", "bukti": "researchers analyse the ratio of different forms, or isotopes, of hydrogen and oxygen in the ice."},
+      {"n": 22, "teks": "Layers of sulphate left by volcanic {22} help scientists to date the ice precisely.", "jawab": ["eruptions"], "alasan": "Letusan gunung api meninggalkan lapisan sulfat yang dicocokkan dengan letusan yang diketahui.", "bukti": "Volcanic eruptions leave layers of sulphate and sometimes tiny particles of ash"}
+     ]
+    },
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 2?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 23, "teks": "Ice cores are approximately ten centimetres in diameter.", "jawab": ["TRUE"], "alasan": "Inti es berupa silinder dengan lebar sekitar 10 cm.", "bukti": "long cylinders of ice about ten centimetres across"},
+      {"n": 24, "teks": "Lead pollution in Greenland stayed at the same level throughout the Roman period.", "jawab": ["FALSE"], "alasan": "Polusi timbal naik dan turun mengikuti nasib kekaisaran, tidak tetap.", "bukti": "which rose and fell with the fortunes of the empire"},
+      {"n": 25, "teks": "Deep ice must be cut as soon as it reaches the surface.", "jawab": ["FALSE"], "alasan": "Justru es harus dibiarkan rileks perlahan, kadang sampai setahun, sebelum dipotong.", "bukti": "unless it is allowed to relax slowly, sometimes for a year, before it is cut."},
+      {"n": 26, "teks": "The Beyond EPICA project is funded mainly by national governments.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebutnya proyek Eropa, tetapi tidak menyebut sumber dananya.", "bukti": "A European project called Beyond EPICA began drilling at a site near Dome C in 2021"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The case for handwriting",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>When schools in many countries began to replace exercise books with laptops and tablets, few people protested. Typing is faster for most adults, digital text is easy to edit and share, and handwriting can seem like a skill from another age. Around 2010, a set of educational standards adopted by most US states dropped the requirement to teach cursive, or joined-up, writing. Yet over the past decade, a growing body of research has suggested that the decision to abandon the pen may have been made too hastily, and I believe that schools should reconsider it.</p><p>Some of the most striking evidence concerns young children learning to read. In one series of studies, psychologists at Indiana University scanned the brains of five-year-olds who had not yet learned to read. After the children had practised letters either by writing them by hand or by typing them, they were shown the letters again. Only in the children who had handwritten them did the scans show activation in brain areas associated with reading in adults. The researchers concluded that the act of forming a letter, with all its variation and imperfection, helps the brain to recognise it.</p><p>Older students may also benefit. In a widely cited experiment published in 2014, Pam Mueller and Daniel Oppenheimer asked university students to take notes on lectures, either on laptops or by hand. Students who typed took more notes, often transcribing the lecture almost word for word. But when tested on their understanding of the ideas, those who had written by hand performed better. The researchers suggested that because handwriting is slower, it forces students to process and summarise information rather than simply record it.</p><p>This finding has not gone unchallenged. A 2019 attempt to repeat the study found a much smaller advantage for handwriting, and some critics point out that typed notes are easier to search, organise and revise. It would be wrong, in my view, to claim that the evidence proves handwriting is always superior. What it does suggest is that the speed of typing, usually considered its chief advantage, can become a disadvantage when the goal is to learn rather than to record.</p><p>There are other reasons for caution about abandoning handwriting entirely. Not every examination can be taken on a computer, and in many countries national exams are still handwritten. Students who rarely write by hand may find it physically tiring to produce several pages in a three-hour exam. Handwriting is also an important part of fine motor development in young children, helping them to control small, precise movements of the fingers.</p><p>None of this is an argument against technology in the classroom. Typing is an essential skill, and children who struggle with handwriting because of conditions such as dyspraxia may find a keyboard liberating. Nor do I think schools should spend hours drilling children in elegant joined-up writing; legibility matters far more than beauty. The question is one of balance. Schools that have abandoned handwriting altogether have, I suspect, given up something valuable without fully considering the cost.</p><p>Some education systems appear to have reached the same conclusion. Several US states have reintroduced cursive into their curricula in recent years, and in 2023 Sweden, which had been a pioneer of digital classrooms, announced that it would return to a greater emphasis on printed books and handwriting. Whether these reversals are based on careful evidence or on nostalgia remains to be seen, but they suggest that the move away from the pen is not as inevitable as it once seemed.</p>",
+   "kelompok": [
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 27, "teks": "Schools should think again about abandoning handwriting.", "jawab": ["YES"], "alasan": "Penulis secara eksplisit menyatakan sekolah sebaiknya mempertimbangkan ulang keputusan itu.", "bukti": "and I believe that schools should reconsider it."},
+      {"n": 28, "teks": "Research has proved that handwriting is always better than typing.", "jawab": ["NO"], "alasan": "Penulis menyatakan keliru mengklaim bukti menunjukkan tulisan tangan selalu lebih unggul.", "bukti": "It would be wrong, in my view, to claim that the evidence proves handwriting is always superior."},
+      {"n": 29, "teks": "Some children with handwriting difficulties may benefit from using a keyboard.", "jawab": ["YES"], "alasan": "Anak dengan kondisi seperti dyspraxia mungkin merasa keyboard membebaskan.", "bukti": "may find a keyboard liberating."},
+      {"n": 30, "teks": "Children should spend a lot of time practising attractive joined-up writing.", "jawab": ["NO"], "alasan": "Penulis tidak setuju latihan berjam-jam tulisan sambung yang indah; keterbacaan lebih penting.", "bukti": "Nor do I think schools should spend hours drilling children in elegant joined-up writing"},
+      {"n": 31, "teks": "Most teachers prefer marking typed work to handwritten work.", "jawab": ["NOT GIVEN"], "alasan": "Teks sama sekali tidak membahas preferensi guru dalam menilai tugas."},
+      {"n": 32, "teks": "Typing is a skill that children need to learn.", "jawab": ["YES"], "alasan": "Penulis menyebut mengetik sebagai keterampilan esensial.", "bukti": "Typing is an essential skill"}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 33, "teks": "In the Indiana University studies, brain activity linked to reading was found in children who had", "opsi": [["A", "typed the letters."], ["B", "written the letters by hand."], ["C", "only looked at the letters."], ["D", "already learned to read."]], "jawab": ["B"], "alasan": "Hanya anak yang menulis huruf dengan tangan yang menunjukkan aktivasi area membaca. Anak-anak itu belum bisa membaca (bukan D).", "bukti": "Only in the children who had handwritten them did the scans show activation in brain areas associated with reading in adults."},
+      {"n": 34, "teks": "In Mueller and Oppenheimer's experiment, students who typed their notes", "opsi": [["A", "understood the ideas better."], ["B", "wrote fewer notes."], ["C", "copied much of the lecture word for word."], ["D", "found the lectures more interesting."]], "jawab": ["C"], "alasan": "Pengetik mencatat lebih banyak dan sering menyalin kuliah kata per kata, tetapi pemahamannya lebih rendah.", "bukti": "often transcribing the lecture almost word for word."},
+      {"n": 35, "teks": "What does the writer say about the speed of typing?", "opsi": [["A", "It is always an advantage."], ["B", "It may make learning less effective."], ["C", "It has been exaggerated."], ["D", "It matters only in examinations."]], "jawab": ["B"], "alasan": "Kecepatan mengetik bisa menjadi kerugian ketika tujuannya belajar, bukan sekadar mencatat.", "bukti": "can become a disadvantage when the goal is to learn rather than to record."},
+      {"n": 36, "teks": "Why does the writer mention Sweden?", "opsi": [["A", "as a country that never used digital classrooms"], ["B", "as an example of a country changing its approach"], ["C", "to criticise decisions based on nostalgia"], ["D", "to prove that handwriting improves exam results"]], "jawab": ["B"], "alasan": "Swedia, pelopor kelas digital, mengumumkan kembali menekankan buku cetak dan tulisan tangan: contoh perubahan arah.", "bukti": "announced that it would return to a greater emphasis on printed books and handwriting."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD ONLY from the passage for each answer.",
+     "judul": "Practical reasons for handwriting",
+     "konten": "Handwriting remains important for practical reasons. In many countries, national {37} are still done by hand, and students who rarely write may find producing several pages physically {38}. For young children, handwriting supports the development of fine {39} skills. However, when it is taught, {40} is more important than beauty.",
+     "soal": [
+      {"n": 37, "jawab": ["exams", "examinations"], "alasan": "Di banyak negara ujian nasional masih ditulis tangan.", "bukti": "in many countries national exams are still handwritten."},
+      {"n": 38, "jawab": ["tiring"], "alasan": "Siswa yang jarang menulis tangan bisa merasa lelah secara fisik.", "bukti": "may find it physically tiring to produce several pages in a three-hour exam."},
+      {"n": 39, "jawab": ["motor"], "alasan": "Tulisan tangan bagian penting perkembangan motorik halus.", "bukti": "Handwriting is also an important part of fine motor development in young children"},
+      {"n": 40, "jawab": ["legibility"], "alasan": "Keterbacaan (legibility) jauh lebih penting daripada keindahan.", "bukti": "legibility matters far more than beauty."}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The chart below shows the average number of minutes per day that teenagers in one country spent on six activities in 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The bar chart compares how many minutes a day teenagers in one country spent, on average, on six different activities in 2010 and 2020.\n\nOverall, the most striking change was the dramatic growth in time spent on social media, which replaced television as the most time-consuming activity. Gaming also became more popular, whereas time devoted to television, sport and reading fell.\n\nIn 2010, watching television was by far the dominant activity, at 140 minutes a day, more than double the figure for any other activity. Teenagers spent just over an hour (65 minutes) on homework, while sport, gaming and social media each took up between 35 and 50 minutes. Reading for pleasure was the least common activity, at half an hour.\n\nBy 2020, social media use had more than quadrupled to 150 minutes, while television viewing had dropped sharply to only 60 minutes. Time spent gaming almost doubled, rising from 45 to 80 minutes. In contrast, sport declined from 50 to 35 minutes and reading halved to just 15 minutes. Homework was the most stable activity, increasing only slightly to 70 minutes.",
+   "data": {
+    "grafik": {"jenis": "batang_h", "judul": "Average time spent by teenagers per day (minutes)", "x": ["Social media", "Watching TV", "Homework", "Sport and exercise", "Gaming", "Reading for pleasure"], "satuan": "minutes per day", "seri": [{"nama": "2010", "y": [35, 140, 65, 50, 45, 30]}, {"nama": "2020", "y": [150, 60, 70, 35, 80, 15]}]},
+    "poin": [
+     "Pendahuluan memparafrasekan: rata-rata menit per hari, enam aktivitas, 2010 dan 2020.",
+     "Overview: media sosial melonjak dan menggantikan TV sebagai aktivitas teratas; gaming naik; TV, olahraga, membaca turun.",
+     "Paragraf 1: gambaran 2010 (TV dominan 140 menit, membaca terendah 30 menit).",
+     "Paragraf 2: perubahan ke 2020 dengan angka dan kata perubahan (more than quadrupled, halved, almost doubled).",
+     "Aktivitas yang stabil (homework) disebut sebagai pembanding.",
+     "Tidak menebak sebab (mis. 'because smartphones became cheaper').",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["the most striking change", "time-consuming", "by far the dominant activity", "more than double the figure for", "took up", "more than quadrupled", "dropped sharply", "halved", "the most stable"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Some people think that the best way to reduce crime is to give longer prison sentences. Others, however, believe there are better alternative ways of reducing crime.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Crime is a concern in every society, and governments are under constant pressure to be seen to be tackling it. A common response is to call for longer prison sentences, while others argue that the money would be better spent on prevention and rehabilitation. This essay will consider both positions before explaining why I favour the second.\n\nThose who support longer sentences make two main arguments. Firstly, they claim that the threat of a long period in prison deters potential offenders, because people weigh up the risks before committing a crime. Secondly, while dangerous criminals are in prison, they cannot harm the public, so longer sentences protect society directly. For the most serious violent offenders, this second argument is persuasive, and few people would argue that such individuals should be released early.\n\nHowever, there are strong reasons to doubt that longer sentences reduce crime in general. Research in several countries suggests that what deters people is the likelihood of being caught, not the length of the punishment, since most offenders do not expect to be arrested at all. Moreover, prisons can make matters worse. Inmates often lose their jobs, homes and family connections, and they may learn new criminal skills from other prisoners, so many reoffend soon after release. Prison is also extremely expensive, and the money spent on keeping one person locked up for a year could pay for several police officers or youth workers.\n\nFor these reasons, I believe alternative approaches are more effective for most crimes. Education and training programmes in prisons give offenders a realistic chance of finding work when they leave. Community sentences for minor offences allow people to repay the harm they have caused without cutting them off from society. Above all, investment in early intervention, such as support for young people in deprived areas, addresses the causes of crime before it happens.\n\nIn conclusion, although long sentences are justified for the most dangerous offenders, I am convinced that prevention, rehabilitation and a higher chance of being caught are far more effective ways of reducing crime overall.",
+   "data": {
+    "poin": [
+     "Tugas 'Discuss both views and give your opinion': kedua pandangan dibahas, lalu opini sendiri jelas.",
+     "Pendahuluan menyatakan arah opini ('why I favour the second').",
+     "Paragraf pandangan 1: dua argumen (efek jera, melindungi publik) dijelaskan secara adil.",
+     "Paragraf pandangan 2: bantahan berbasis penalaran (kemungkinan tertangkap lebih menentukan, residivisme, biaya).",
+     "Paragraf opini: solusi alternatif yang spesifik (pendidikan di penjara, hukuman sosial, intervensi dini).",
+     "Kesimpulan bernuansa: hukuman panjang tetap layak untuk pelaku paling berbahaya.",
+     "Minimal 250 kata."
+    ],
+    "kosakata": ["be seen to be tackling", "deter potential offenders", "weigh up the risks", "the likelihood of being caught", "reoffend", "rehabilitation", "community sentences", "early intervention", "deprived areas"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Daily routine and reading",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about your daily routine. What do you usually do in the morning?", "model": "I'm an early riser, so I usually get up at around half past five. I make a cup of coffee, check the news, and then go for a short walk before it gets too hot. After that, I have breakfast and head off to work."},
+     {"q": "Is your routine at the weekend different from during the week?", "model": "Very different. At weekends I let myself sleep in a bit, and I spend more time with my family. We often go to my grandparents' house for lunch on Sundays, which is something I really look forward to."},
+     {"q": "Would you like to change anything about your daily routine?", "model": "I'd like to spend less time commuting. It takes me almost an hour each way because of the traffic, and I'd much rather use that time for exercise or reading."},
+     {"q": "Now let's talk about reading. Do you enjoy reading?", "model": "Yes, a lot, although I don't have as much time for it as I used to. I mostly read in the evenings before bed, because it helps me to switch off from work."},
+     {"q": "What kind of books do you like to read?", "model": "Mainly novels, especially crime fiction. I like trying to work out who committed the crime before the end. I also read some history books, particularly about Southeast Asia."},
+     {"q": "Do you prefer reading paper books or e-books?", "model": "Paper books, definitely. I spend all day looking at a screen, so it's nice to hold a real book. That said, e-books are very convenient when I travel, because I can carry dozens of them on one device."}
+    ],
+    "kosakata": ["I'm an early riser", "head off to work", "sleep in", "look forward to", "I'd much rather", "switch off from work", "work out", "That said,"],
+    "tips": ["Pertanyaan rutinitas = kesempatan memakai present simple dan ekspresi frekuensi (usually, often, at weekends).", "Pertanyaan preferensi: jawab tegas ('definitely'), beri alasan, lalu tambahkan sisi lain ('That said, ...')."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A festival or celebration",
+   "teks": "I'd like to describe a cultural festival that I went to a couple of years ago, the Lake Sentani Festival, which is held every year near Jayapura, in Papua.\n\nIt usually takes place in June and lasts for several days. I went with my cousins, who had been before and kept telling me that I had to see it. The festival is held on the shores of the lake and on the water itself, and it celebrates the culture of the communities who live around Sentani.\n\nThe thing that impressed me most was the opening ceremony. Dozens of long wooden canoes came across the lake, and in each one there were people in traditional dress, singing and dancing as they paddled. Some of the dancers were actually standing up in the boats, which looked incredibly difficult. On land, there were stalls selling local food, like papeda, which is a kind of sago porridge, and grilled fish, and there were craftspeople demonstrating bark painting and weaving. In the evenings there were music performances that went on until quite late.\n\nI enjoyed it so much for a few reasons. First, the atmosphere was wonderful. Everyone was friendly, and visitors were invited to join in with the dancing, which was a bit embarrassing for me, but great fun. More importantly, I learned a lot about traditions that I'd known very little about, even though they come from my own region. It made me feel proud of the cultural diversity of Papua, and I've been back every year since.",
+   "data": {
+    "kartu": {"topik": "Describe a festival or celebration that you enjoyed.", "poin": ["what the festival or celebration was", "when and where it took place", "what people did during it"], "penutup": "and explain why you enjoyed it."},
+    "kosakata": ["takes place", "kept telling me that I had to", "the thing that impressed me most", "in traditional dress", "craftspeople demonstrating", "join in with", "a bit embarrassing, but great fun", "cultural diversity", "I've been back every year since"],
+    "tips": ["Jelaskan istilah lokal secara singkat (papeda = sago porridge) agar penguji memahami.", "Gunakan detail visual dan suara untuk bagian 'what people did'.", "Bagian 'why' paling baik punya alasan bertingkat: First ... More importantly ..."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Festivals and traditions",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do you think festivals are important to communities?", "model": "Festivals bring people together in a way that ordinary life rarely does. People from different backgrounds and generations take part in the same activities, which strengthens the sense of belonging. They're also an important way of passing traditions on to young people, who might otherwise lose touch with their heritage."},
+     {"q": "Do you think traditional festivals are becoming less important to young people?", "model": "In some places, perhaps. Young people have so many other forms of entertainment now that a traditional festival may seem less exciting. But I've noticed that social media has actually made some festivals more popular, because young people share photos and videos, and that attracts others. So it's not simply a decline."},
+     {"q": "Some people say that festivals have become too commercial. Do you agree?", "model": "To some extent, yes. Some big festivals seem to be more about selling products than celebrating anything meaningful. However, money isn't always a bad thing. Ticket sales and sponsorship pay for performers and organisation, and they can provide valuable income for local businesses. The problem only arises when the commercial side completely replaces the cultural meaning."},
+     {"q": "How can governments help to preserve traditional culture?", "model": "I think funding is the obvious starting point, for example by supporting local festivals and paying traditional artists to teach their skills. Including local culture in the school curriculum would also help, because children would learn about it from an early age. And tourism can play a role, as long as it's managed carefully so that traditions aren't turned into mere performances for visitors."}
+    ],
+    "kosakata": ["bring people together", "a sense of belonging", "pass traditions on", "lose touch with their heritage", "it's not simply a decline", "to some extent", "the problem only arises when", "the obvious starting point", "mere performances"],
+    "tips": ["Part 3: pertanyaan 'Do you agree?' sebaiknya dijawab bernuansa ('To some extent, yes. However, ...').", "Akhiri jawaban panjang dengan kalimat penutup yang merangkum posisi Anda."]
+   }
+  }
+ ]
+}

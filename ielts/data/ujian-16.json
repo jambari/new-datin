@@ -1,0 +1,439 @@
+{
+ "nomor": 16,
+ "judul": "Fog, Feathers and the Olympics",
+ "tema": "Joining a tennis club · a planetarium open day · a project on coastal erosion · bird migration · the Olympic Games · harvesting water from fog · open-plan offices",
+ "penguji": "vctk:p226",
+ "listening": [
+  {
+   "nomor": 1,
+   "judul": "Joining a tennis club",
+   "konteks": "A woman is phoning a tennis club to ask about membership.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "A": {"nama": "Club secretary", "suara": "vctk:p345"},
+    "C": {"nama": "Joanna", "suara": "vctk:p233"}
+   },
+   "naskah": [
+    ["N", "Practice Test 16. Listening. Part 1. You will hear a woman phoning a tennis club to ask about membership. First, you have some time to look at questions 1 to 6."],
+    ["jeda", 20],
+    ["N", "Now listen carefully and answer questions 1 to 6."],
+    ["A", "Hello, Westfield Tennis Club."],
+    ["C", "Hi. I'm thinking of joining the club, and I wondered if you could give me some information."],
+    ["A", "Of course. Have you played before?"],
+    ["C", "Yes, at school and university, but I haven't played for about five years, so I'm quite out of practice."],
+    ["A", "No problem. We have players of all levels. Let me tell you about the membership options. Full membership is two hundred and ten pounds a year, and that lets you play at any time. Off-peak membership is cheaper, at one hundred and forty pounds, but you can only play before five on weekdays."],
+    ["C", "I work during the day, so I'd need full membership."],
+    ["A", "There's also a joining fee of thirty pounds for new members, which you only pay once."],
+    ["C", "OK. How many courts do you have?"],
+    ["A", "Eight altogether. Six are outdoors, and two are covered, so you can play in any weather. Four of the outdoor courts have floodlights for playing in the evenings."],
+    ["C", "Great. How do I book a court?"],
+    ["A", "Members book through an app. You can book up to seven days in advance, and each booking is for one hour."],
+    ["C", "And is there coaching available?"],
+    ["A", "Yes. Our head coach runs group sessions for adults on Wednesday evenings. They cost eight pounds per session. If you're getting back into the game, I'd recommend those."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."],
+    ["jeda", 20],
+    ["N", "Now listen and answer questions 7 to 10."],
+    ["C", "Are there any social events?"],
+    ["A", "Plenty. On Sunday mornings, we have a social session called mix-in, where you just turn up and get put into a game with other members. It's a great way to meet people. And every summer there's a club tournament and a barbecue."],
+    ["C", "That sounds fun. Is there a dress code?"],
+    ["A", "Nothing strict, but you must wear proper tennis shoes, because ordinary trainers damage the court surface."],
+    ["C", "Fine. What's the next step?"],
+    ["A", "You can come along for a free trial session first. We hold them on Saturday mornings at eleven. Can I take your name?"],
+    ["C", "Joanna Pryce. That's P. R. Y. C. E."],
+    ["A", "Thanks, Joanna. If you decide to join, you'll need to fill in a form and provide a photo for your membership card."],
+    ["N", "That is the end of Part 1. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Westfield Tennis Club",
+     "konten": "# Membership\n- Full membership: £{1} per year\n- Joining fee: £{2}\n# Courts\n- {3} covered courts\n- Some outdoor courts have {4} for evening play\n- Book through an {5}, up to 7 days ahead\n# Coaching\n- Group sessions for adults on {6} evenings, £8",
+     "soal": [
+      {"n": 1, "jawab": ["210"], "alasan": "Ia bekerja siang hari, jadi butuh keanggotaan penuh £210; £140 untuk off-peak.", "bukti": "Full membership is two hundred and ten pounds a year"},
+      {"n": 2, "jawab": ["30", "thirty"], "alasan": "Biaya pendaftaran £30 sekali bayar.", "bukti": "There's also a joining fee of thirty pounds for new members"},
+      {"n": 3, "jawab": ["2", "two"], "alasan": "Delapan lapangan: enam terbuka, dua beratap.", "bukti": "Six are outdoors, and two are covered"},
+      {"n": 4, "jawab": ["floodlights"], "alasan": "Empat lapangan luar punya lampu sorot.", "bukti": "Four of the outdoor courts have floodlights for playing in the evenings."},
+      {"n": 5, "jawab": ["app"], "alasan": "Anggota memesan lewat aplikasi.", "bukti": "Members book through an app."},
+      {"n": 6, "jawab": ["Wednesday"], "alasan": "Sesi kelompok dewasa Rabu malam.", "bukti": "runs group sessions for adults on Wednesday evenings."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Other information",
+     "konten": "- Sunday mix-in: a good way to {7} people\n- Must wear proper tennis {8}\n- Free trial: Saturdays at {9} a.m.\n- Name: Joanna {10}",
+     "soal": [
+      {"n": 7, "jawab": ["meet"], "alasan": "Sesi mix-in cara bagus untuk bertemu orang.", "bukti": "It's a great way to meet people."},
+      {"n": 8, "jawab": ["shoes"], "alasan": "Wajib sepatu tenis; sepatu biasa merusak lapangan.", "bukti": "but you must wear proper tennis shoes"},
+      {"n": 9, "jawab": ["11", "eleven"], "alasan": "Sesi uji coba gratis Sabtu pukul 11.", "bukti": "We hold them on Saturday mornings at eleven."},
+      {"n": 10, "jawab": ["Pryce"], "alasan": "Nama dieja P-R-Y-C-E.", "bukti": "Joanna Pryce. That's P. R. Y. C. E."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Planetarium open day",
+   "konteks": "A guide is giving information to visitors at a planetarium open day.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "R": {"nama": "Guide", "suara": "kristin"}
+   },
+   "naskah": [
+    ["N", "Part 2. You will hear a guide giving information to visitors at a planetarium open day. First, you have some time to look at questions 11 to 15."],
+    ["jeda", 25],
+    ["N", "Now listen carefully and answer questions 11 to 15."],
+    ["R", "Good morning, and welcome to the Northgate Planetarium open day. I'm going to give you a quick overview of what's happening today."],
+    ["R", "First, a bit of background. The planetarium opened forty years ago, and last year it was completely renovated. The main change was the new projector, which shows the night sky in far greater detail than the old one. The seats were also replaced, and they now recline, so you can look up at the dome comfortably."],
+    ["R", "Shows in the main dome run every hour, starting at ten. Today they're free, but you'll still need a ticket, because the dome only holds one hundred and twenty people. You can collect tickets from the desk in the foyer."],
+    ["R", "Please note that the dome is completely dark during shows, so we don't allow anyone in once a show has started. And for the same reason, we don't recommend shows for children under five, who sometimes find the darkness frightening."],
+    ["R", "If the weather stays clear, our telescopes on the roof terrace will be open this evening from eight o'clock, so you can observe the moon and Jupiter. If it's cloudy, we'll show live images from a telescope in Chile instead."],
+    ["N", "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 16 to 20."],
+    ["R", "Now, there are several other activities in the building today. Let me tell you where they are."],
+    ["R", "On the ground floor, in the exhibition hall, you'll find a real meteorite that you can touch. It's about four and a half billion years old, which makes it the oldest object most of you will ever touch."],
+    ["R", "Also on the ground floor, in the workshop room, children can build and launch their own water rockets. Sessions run every half hour, and they're very popular, so sign up early."],
+    ["R", "On the first floor, in the lecture theatre, there are talks throughout the day. The most popular is likely to be the talk at two o'clock by an engineer who worked on the James Webb Space Telescope."],
+    ["R", "Also on the first floor, in the library, you can try a virtual reality experience that takes you on a walk on the surface of Mars."],
+    ["R", "And finally, in the basement, there's the shop, where today everything is twenty per cent off, and the café, which serves hot drinks and light lunches."],
+    ["N", "That is the end of Part 2. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 11, "teks": "What was the main change during the renovation?", "opsi": [["A", "a larger dome"], ["B", "a new projector"], ["C", "more seats"]], "jawab": ["B"], "alasan": "Perubahan utama adalah proyektor baru.", "bukti": "The main change was the new projector"},
+      {"n": 12, "teks": "Why do visitors need a ticket for the shows?", "opsi": [["A", "There is a charge today."], ["B", "The number of seats is limited."], ["C", "Shows must be booked online."]], "jawab": ["B"], "alasan": "Gratis hari ini, tetapi kubah hanya muat 120 orang.", "bukti": "because the dome only holds one hundred and twenty people."},
+      {"n": 13, "teks": "What is the rule about arriving late for a show?", "opsi": [["A", "Late visitors cannot enter."], ["B", "Late visitors must sit at the back."], ["C", "Late visitors can watch the next show free."]], "jawab": ["A"], "alasan": "Tidak ada yang boleh masuk setelah pertunjukan dimulai.", "bukti": "so we don't allow anyone in once a show has started."},
+      {"n": 14, "teks": "Why are shows not recommended for very young children?", "opsi": [["A", "They are too long."], ["B", "The darkness may frighten them."], ["C", "The content is too difficult."]], "jawab": ["B"], "alasan": "Anak di bawah lima tahun kadang takut gelap.", "bukti": "who sometimes find the darkness frightening."},
+      {"n": 15, "teks": "What will happen this evening if it is cloudy?", "opsi": [["A", "The roof terrace will close early."], ["B", "Visitors will see images from another telescope."], ["C", "An extra show will be held in the dome."]], "jawab": ["B"], "alasan": "Jika berawan, ditampilkan gambar langsung dari teleskop di Chile.", "bukti": "we'll show live images from a telescope in Chile instead."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Where in the building can visitors do each of the following?\nChoose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.",
+     "judul": "Locations",
+     "opsi": [["A", "exhibition hall"], ["B", "workshop room"], ["C", "lecture theatre"], ["D", "library"], ["E", "basement"], ["F", "roof terrace"], ["G", "foyer"]],
+     "soal": [
+      {"n": 16, "teks": "touch a very old object", "jawab": ["A"], "alasan": "Meteorit yang bisa disentuh ada di aula pameran.", "bukti": "On the ground floor, in the exhibition hall, you'll find a real meteorite that you can touch."},
+      {"n": 17, "teks": "launch a rocket", "jawab": ["B"], "alasan": "Anak-anak membuat roket air di ruang workshop.", "bukti": "in the workshop room, children can build and launch their own water rockets."},
+      {"n": 18, "teks": "hear about a space telescope", "jawab": ["C"], "alasan": "Ceramah insinyur James Webb di teater kuliah.", "bukti": "On the first floor, in the lecture theatre, there are talks throughout the day."},
+      {"n": 19, "teks": "explore another planet virtually", "jawab": ["D"], "alasan": "Pengalaman VR berjalan di Mars ada di perpustakaan.", "bukti": "in the library, you can try a virtual reality experience"},
+      {"n": 20, "teks": "buy things at a discount", "jawab": ["E"], "alasan": "Toko di basement diskon 20%.", "bukti": "in the basement, there's the shop, where today everything is twenty per cent off"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "A project on coastal erosion",
+   "konteks": "Two geography students, Erin and Sam, are discussing a fieldwork project on coastal erosion with their tutor.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "T": {"nama": "Dr Rees (tutor)", "suara": "vctk:p251"},
+    "E": {"nama": "Erin", "suara": "alba"},
+    "S": {"nama": "Sam", "suara": "vctk:p374"}
+   },
+   "naskah": [
+    ["N", "Part 3. You will hear two geography students, Erin and Sam, discussing a fieldwork project on coastal erosion with their tutor. First, you have some time to look at questions 21 to 25."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 21 to 25."],
+    ["T", "So, you've chosen Hallsands Bay for your erosion project. Why there?"],
+    ["E", "Mainly because there's good historical data. The local council has measured the position of the cliff edge every year since nineteen ninety, so we can compare our measurements with theirs."],
+    ["T", "Good. And what are you measuring?"],
+    ["S", "We're measuring the distance from fixed points, like fence posts, to the cliff edge, at twenty locations along the bay. We're also recording the type of rock at each location."],
+    ["T", "What have you found so far?"],
+    ["E", "The southern part of the bay is eroding much faster than the northern part. In some places in the south, the cliff has moved back more than two metres a year."],
+    ["S", "We think it's because of the rock. The north is mostly hard sandstone, while the south is soft clay, which is easily washed away."],
+    ["T", "That's a reasonable hypothesis. But have you considered human factors?"],
+    ["E", "Yes, actually. In the nineteen eighties, a sea wall was built to protect the village in the north. Some local people believe it's made erosion worse further south, because it changes how the waves move sand along the beach."],
+    ["T", "That's a common effect of hard defences. Make sure you include it."],
+    ["S", "We also interviewed some residents. A few have had to leave their homes because the cliff got too close. One woman told us her garden had completely disappeared over ten years."],
+    ["N", "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."],
+    ["jeda", 25],
+    ["N", "Now listen and answer questions 26 to 30."],
+    ["T", "Now, in your conclusion you'll need to evaluate the different options for managing the coast. What are you considering?"],
+    ["E", "The first is building more sea walls. They're effective in protecting a particular area, but they're extremely expensive and, as we said, they can cause problems elsewhere."],
+    ["S", "Then there's beach nourishment, adding sand to the beach so that it absorbs wave energy. It looks natural and benefits tourism, but it has to be repeated every few years, because the sand gets washed away."],
+    ["E", "Another option is rock armour, large boulders placed at the base of the cliff. It's cheaper than a sea wall, but many people think it's ugly, and it makes it difficult to reach the beach."],
+    ["T", "And managed retreat?"],
+    ["S", "That means allowing the coast to erode naturally and moving people and buildings away. It's the cheapest option in the long term, and it's good for wildlife, but it's very unpopular with residents who'd lose their homes."],
+    ["T", "Which will you recommend?"],
+    ["E", "Probably a combination: rock armour to protect the village, and managed retreat for the undeveloped southern section, with compensation for the few homeowners affected."],
+    ["N", "That is the end of Part 3. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 21, "teks": "Why did the students choose Hallsands Bay?", "opsi": [["A", "It is close to the university."], ["B", "Records of erosion exist for many years."], ["C", "Their tutor had studied it before."]], "jawab": ["B"], "alasan": "Ada data historis yang baik: dewan kota mengukur tepi tebing setiap tahun sejak 1990.", "bukti": "Mainly because there's good historical data."},
+      {"n": 22, "teks": "What do the students measure?", "opsi": [["A", "the height of the cliffs"], ["B", "the distance to the cliff edge"], ["C", "the size of the waves"]], "jawab": ["B"], "alasan": "Mereka mengukur jarak dari titik tetap ke tepi tebing.", "bukti": "We're measuring the distance from fixed points, like fence posts, to the cliff edge"},
+      {"n": 23, "teks": "Why is the south of the bay eroding faster?", "opsi": [["A", "The waves are bigger there."], ["B", "The rock is softer there."], ["C", "There are more houses there."]], "jawab": ["B"], "alasan": "Selatan sebagian besar tanah liat lunak.", "bukti": "while the south is soft clay, which is easily washed away."},
+      {"n": 24, "teks": "Some local people believe the sea wall", "opsi": [["A", "has increased erosion in another area."], ["B", "was built in the wrong place."], ["C", "is no longer effective."]], "jawab": ["A"], "alasan": "Tembok laut diyakini memperburuk erosi di bagian selatan.", "bukti": "Some local people believe it's made erosion worse further south"},
+      {"n": 25, "teks": "What did one resident tell the students?", "opsi": [["A", "She had lost her garden."], ["B", "She had sold her house."], ["C", "She wanted a new sea wall."]], "jawab": ["A"], "alasan": "Kebunnya hilang sepenuhnya dalam sepuluh tahun.", "bukti": "One woman told us her garden had completely disappeared over ten years."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "What disadvantage do the students mention for each option?\nChoose FOUR answers from the box and write the correct letter, A–F, next to Questions 26–29.",
+     "judul": "Disadvantages",
+     "opsi": [["A", "It needs to be done again regularly."], ["B", "Residents strongly oppose it."], ["C", "It harms wildlife."], ["D", "It is very costly and affects other areas."], ["E", "It is unattractive and limits access."], ["F", "It takes many years to build."]],
+     "soal": [
+      {"n": 26, "teks": "sea walls", "jawab": ["D"], "alasan": "Sangat mahal dan bisa menimbulkan masalah di tempat lain.", "bukti": "but they're extremely expensive and, as we said, they can cause problems elsewhere."},
+      {"n": 27, "teks": "beach nourishment", "jawab": ["A"], "alasan": "Harus diulang setiap beberapa tahun.", "bukti": "but it has to be repeated every few years"},
+      {"n": 28, "teks": "rock armour", "jawab": ["E"], "alasan": "Dianggap jelek dan menyulitkan akses ke pantai.", "bukti": "but many people think it's ugly, and it makes it difficult to reach the beach."},
+      {"n": 29, "teks": "managed retreat", "jawab": ["B"], "alasan": "Sangat tidak populer di kalangan warga; justru baik bagi satwa liar (pengecoh C).", "bukti": "but it's very unpopular with residents who'd lose their homes."}
+     ]
+    },
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B or C.",
+     "soal": [
+      {"n": 30, "teks": "What will the students recommend for the southern section?", "opsi": [["A", "rock armour"], ["B", "managed retreat"], ["C", "beach nourishment"]], "jawab": ["B"], "alasan": "Rock armour untuk desa (utara); managed retreat untuk selatan yang belum dibangun.", "bukti": "and managed retreat for the undeveloped southern section"}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 4,
+   "judul": "Bird migration",
+   "konteks": "A lecture about how and why birds migrate.",
+   "pembicara": {
+    "N": {"nama": "Narrator", "suara": "cori", "laju": 1.05},
+    "P": {"nama": "Lecturer", "suara": "joe"}
+   },
+   "naskah": [
+    ["N", "Part 4. You will hear a lecture about how and why birds migrate. First, you have some time to look at questions 31 to 40."],
+    ["jeda", 30],
+    ["N", "Now listen carefully and answer questions 31 to 40."],
+    ["P", "Good morning. Today we're looking at one of the great wonders of the natural world: bird migration. Every year, billions of birds travel between their breeding grounds and the places where they spend the winter, sometimes covering tens of thousands of kilometres."],
+    ["P", "Why do birds migrate? The main reason is food. In the northern summer, long days and an abundance of insects provide ideal conditions for raising young. But in winter, food becomes scarce, so many birds move to warmer regions. Migration is therefore a trade-off. The journey is dangerous and uses enormous amounts of energy, but the rewards in food and breeding success are greater."],
+    ["P", "Some of the distances are astonishing. The Arctic tern breeds in the Arctic and spends the northern winter in the Antarctic, so it experiences two summers a year. Tracking studies have shown that some individuals fly more than ninety thousand kilometres in a year. Over its lifetime of around thirty years, an Arctic tern may fly the equivalent of three trips to the Moon and back."],
+    ["P", "Other birds are remarkable for their endurance. The bar-tailed godwit flies non-stop from Alaska to New Zealand, a journey of around twelve thousand kilometres, without landing, eating or drinking. Before departure, it nearly doubles its body weight with fat, and its digestive organs actually shrink to save weight."],
+    ["P", "How do birds find their way? They appear to use several methods. Many birds use the position of the sun during the day, and those that migrate at night use the stars. Experiments in planetariums have shown that young birds learn the pattern of stars around the North Star, the point in the sky that doesn't move. Birds can also detect the Earth's magnetic field, which gives them a kind of internal compass. And as they get closer to their destination, they use landmarks such as coastlines and mountains, and possibly even smell."],
+    ["P", "Migration also raises fascinating questions about timing. Birds seem to know when to leave. Changes in day length are the main trigger, which cause hormonal changes and a restlessness that scientists call Zugunruhe, a German word meaning migratory restlessness."],
+    ["P", "Unfortunately, migratory birds face growing threats. Many depend on a chain of stopover sites where they rest and feed, and the loss of a single site can be disastrous. Wetlands along the Yellow Sea in East Asia, a vital stopover for many shorebirds, have been greatly reduced by land reclamation. Collisions with buildings, especially brightly lit ones at night, also kill large numbers of birds. Some cities now encourage buildings to switch off unnecessary lights during migration seasons."],
+    ["N", "That is the end of Part 4. You now have half a minute to check your answers."],
+    ["jeda", 10]
+   ],
+   "kelompok": [
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+     "judul": "Bird migration",
+     "konten": "# Why birds migrate\n- Main reason: {31}\n- Migration is a {32}: risky but rewarding\n# Long journeys\n- Arctic tern: experiences two {33} each year\n- Some fly more than {34} km a year\n- Bar-tailed godwit: flies non-stop to New Zealand; its digestive organs {35}\n# Navigation\n- Night migrants use the {36}\n- Birds can sense the Earth's {37} field\n- Near the end: landmarks and possibly {38}\n# Threats\n- Loss of {39} sites, e.g. wetlands on the Yellow Sea\n- Collisions with buildings, especially those with bright {40}",
+     "soal": [
+      {"n": 31, "jawab": ["food"], "alasan": "Alasan utama migrasi adalah makanan.", "bukti": "The main reason is food."},
+      {"n": 32, "jawab": ["trade-off", "tradeoff"], "alasan": "Migrasi adalah kompromi untung-rugi (trade-off).", "bukti": "Migration is therefore a trade-off."},
+      {"n": 33, "jawab": ["summers"], "alasan": "Dara laut Arktik mengalami dua musim panas setahun.", "bukti": "so it experiences two summers a year."},
+      {"n": 34, "jawab": ["90,000", "90000"], "alasan": "Beberapa individu terbang lebih dari 90.000 km setahun.", "bukti": "some individuals fly more than ninety thousand kilometres in a year."},
+      {"n": 35, "jawab": ["shrink"], "alasan": "Organ pencernaannya menyusut untuk menghemat berat.", "bukti": "and its digestive organs actually shrink to save weight."},
+      {"n": 36, "jawab": ["stars"], "alasan": "Burung migrasi malam memakai bintang.", "bukti": "and those that migrate at night use the stars."},
+      {"n": 37, "jawab": ["magnetic"], "alasan": "Burung bisa mendeteksi medan magnet Bumi.", "bukti": "Birds can also detect the Earth's magnetic field"},
+      {"n": 38, "jawab": ["smell"], "alasan": "Mendekati tujuan memakai penanda alam dan mungkin penciuman.", "bukti": "and possibly even smell."},
+      {"n": 39, "jawab": ["stopover"], "alasan": "Hilangnya lokasi persinggahan bisa fatal.", "bukti": "Many depend on a chain of stopover sites where they rest and feed"},
+      {"n": 40, "jawab": ["lights"], "alasan": "Gedung yang terang di malam hari; kota menganjurkan mematikan lampu.", "bukti": "Some cities now encourage buildings to switch off unnecessary lights during migration seasons."}
+     ]
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "nomor": 1,
+   "judul": "From Olympia to the modern Games",
+   "konteks": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "teks": "<p>The Olympic Games take their name from Olympia, a religious sanctuary in the western Peloponnese in Greece, dedicated to the god Zeus. According to tradition, the first recorded Games were held there in 776 BCE, and for the first few Games the only event was a single sprint of about 192 metres, the length of the stadium. Over the following centuries, the programme expanded to include longer running races, wrestling, boxing, chariot racing and the pentathlon, which combined running, jumping, discus, javelin and wrestling.</p><p>The ancient Games were held every four years, and the period between them, an Olympiad, was used by the Greeks as a way of counting time. During the Games, a sacred truce was declared, allowing athletes and spectators to travel safely to and from Olympia, even if their cities were at war. Only free Greek men could compete, and married women were forbidden even to watch, although unmarried women may have been allowed to attend. Women had their own separate festival at Olympia, the Heraia, in honour of the goddess Hera.</p><p>Winners received a wreath of olive leaves, cut from a sacred tree near the temple of Zeus. Although this prize had no monetary value, victory brought enormous prestige, and successful athletes were often rewarded generously by their home cities with money, free meals for life and statues. The Games continued for more than a thousand years, until they were brought to an end, probably in the late fourth century CE, during the reign of the Christian Roman emperor Theodosius I, who banned many pagan festivals.</p><p>The modern Olympic movement owes its existence largely to a French aristocrat, Pierre de Coubertin. Coubertin believed that sport could improve young people's character and promote understanding between nations. In 1894, he organised a congress in Paris that founded the International Olympic Committee, and two years later the first modern Games were held in Athens. They were a modest affair compared with today's Games: around 241 athletes from 14 nations took part, all of them men. Women competed for the first time at the next Games, in Paris in 1900, in tennis, golf and a few other sports.</p><p>The modern Games have grown enormously. The Winter Games were introduced in 1924, and the Paralympic Games, for athletes with disabilities, have been held alongside the Olympics since 1960. At the 2024 Games in Paris, for the first time, equal numbers of places were allocated to male and female athletes.</p><p>Yet the Games have also faced difficulties. They have been cancelled three times because of world wars, and they have been affected by political boycotts, most notably in 1980 and 1984, when many countries refused to attend the Games in Moscow and Los Angeles respectively. Rising costs have become a serious concern, and in recent years fewer cities have been willing to bid to host them. In response, the International Olympic Committee has encouraged hosts to use existing and temporary venues rather than building new ones.</p>",
+   "kelompok": [
+    {
+     "tipe": "tfng",
+     "instruksi": "Do the following statements agree with the information given in Reading Passage 1?\nChoose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "soal": [
+      {"n": 1, "teks": "The earliest Games consisted of only one event.", "jawab": ["TRUE"], "alasan": "Beberapa Olimpiade pertama hanya ada satu lomba lari cepat.", "bukti": "for the first few Games the only event was a single sprint"},
+      {"n": 2, "teks": "Wars between Greek cities stopped athletes from travelling to the Games.", "jawab": ["FALSE"], "alasan": "Gencatan senjata suci memungkinkan perjalanan aman meski kota sedang berperang.", "bukti": "even if their cities were at war."},
+      {"n": 3, "teks": "Married women were not allowed to watch the ancient Games.", "jawab": ["TRUE"], "alasan": "Perempuan menikah dilarang menonton.", "bukti": "married women were forbidden even to watch"},
+      {"n": 4, "teks": "Winners of the ancient Games received valuable prizes at Olympia.", "jawab": ["FALSE"], "alasan": "Hadiahnya mahkota daun zaitun tanpa nilai uang; hadiah uang dari kota asal.", "bukti": "Although this prize had no monetary value"},
+      {"n": 5, "teks": "Coubertin had been a successful athlete himself.", "jawab": ["NOT GIVEN"], "alasan": "Teks menyebut ia bangsawan Prancis, tetapi tidak menyebut prestasi olahraganya."},
+      {"n": 6, "teks": "Women took part in the first modern Games in Athens.", "jawab": ["FALSE"], "alasan": "Semua peserta Athena 1896 laki-laki; perempuan pertama kali ikut 1900.", "bukti": "all of them men."},
+      {"n": 7, "teks": "The 2024 Games had the same number of places for men and women.", "jawab": ["TRUE"], "alasan": "Untuk pertama kalinya jumlah tempat setara.", "bukti": "equal numbers of places were allocated to male and female athletes."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the notes below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "The Olympic Games",
+     "konten": "- The four-year period between Games was called an {8}\n- Women's festival at Olympia: the {9}\n- Ancient Games probably ended under the emperor {10}\n- The IOC was founded at a {11} in Paris in 1894\n- About {12} athletes took part in 1896\n- The Paralympics have been held alongside the Olympics since {13}",
+     "soal": [
+      {"n": 8, "jawab": ["Olympiad"], "alasan": "Periode empat tahun disebut Olympiad.", "bukti": "the period between them, an Olympiad"},
+      {"n": 9, "jawab": ["Heraia"], "alasan": "Festival perempuan disebut Heraia.", "bukti": "the Heraia, in honour of the goddess Hera."},
+      {"n": 10, "jawab": ["Theodosius"], "alasan": "Berakhir di masa Kaisar Theodosius I.", "bukti": "during the reign of the Christian Roman emperor Theodosius I"},
+      {"n": 11, "jawab": ["congress"], "alasan": "Kongres di Paris mendirikan IOC.", "bukti": "he organised a congress in Paris that founded the International Olympic Committee"},
+      {"n": 12, "jawab": ["241"], "alasan": "Sekitar 241 atlet dari 14 negara.", "bukti": "around 241 athletes from 14 nations took part"},
+      {"n": 13, "jawab": ["1960"], "alasan": "Paralimpiade sejak 1960.", "bukti": "have been held alongside the Olympics since 1960."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 2,
+   "judul": "Catching water from the clouds",
+   "konteks": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "teks": "<p><b>A</b> Along the coast of northern Chile lies the Atacama, one of the driest deserts on Earth. Some weather stations there have recorded almost no rain for decades. Yet on many mornings, the coastal hills are wrapped in a thick, low cloud that rolls in from the Pacific Ocean. Local people call it camanchaca. This fog contains millions of tiny water droplets, too small to fall as rain, and for centuries it has supported isolated pockets of vegetation on the hillsides. In recent decades, communities in Chile and elsewhere have learned to harvest it.</p><p><b>B</b> The technology is remarkably simple. A fog collector consists of a large sheet of fine plastic mesh, often around forty square metres in area, stretched vertically between two posts and placed at right angles to the wind. As fog blows through the mesh, droplets collide with the fibres and stick to them. Gradually they merge into larger drops, which run down the mesh into a gutter at the bottom and then through pipes into a storage tank. No energy is needed, and the equipment can be built and maintained by local people.</p><p><b>C</b> The amount of water collected depends on several factors, including the frequency and density of fog, wind speed and the design of the mesh. In good locations, a collector can produce between three and ten litres of water per square metre of mesh per day, although yields vary greatly between seasons. One of the first large projects, at Chungungo in Chile in the 1990s, supplied a fishing village with water for several years. However, it eventually declined, partly because the nets were not maintained and partly because the village was later connected to a piped water supply.</p><p><b>D</b> The experience at Chungungo taught an important lesson: technical success is not enough. Projects that have lasted longest are those in which local communities are involved from the start and take responsibility for maintenance. In south-western Morocco, the organisation Dar Si Hmad developed one of the world's largest fog-collection systems on the slopes of Mount Boutmezguida, supplying drinking water to several villages in a region where women had previously spent hours each day collecting water from distant wells. Local residents were trained to maintain the nets, and households pay a small fee for their water.</p><p><b>E</b> Researchers are now working to improve efficiency. Engineers at the Massachusetts Institute of Technology have tested different mesh materials and coatings, and found that finer fibres with special surfaces can capture several times more water than the standard mesh. Other researchers have taken inspiration from nature, studying a beetle from the Namib Desert in southern Africa, which collects fog droplets on its bumpy back and drinks them.</p><p><b>F</b> Fog harvesting is not a solution for every dry region. It only works where fog is frequent, usually on coastal or mountain slopes, and it cannot supply water on the scale needed by cities or large farms. Climate change may also alter fog patterns in ways that are difficult to predict. But for small, remote communities with few alternatives, it can provide a reliable supply of clean water at very low cost, and projects now operate in more than a dozen countries, from Peru to Eritrea.</p>",
+   "kelompok": [
+    {
+     "tipe": "cocok",
+     "instruksi": "Reading Passage 2 has six paragraphs, A–F.\nChoose the correct heading for each paragraph from the list of headings below.",
+     "judul": "List of Headings",
+     "opsi": [["i", "The importance of community involvement"], ["ii", "Learning from animals and materials science"], ["iii", "Water in an almost rainless place"], ["iv", "How the collectors work"], ["v", "The cost of piped water"], ["vi", "Factors affecting how much water is collected"], ["vii", "The limits of the technology"], ["viii", "Fog and human health"]],
+     "soal": [
+      {"n": 14, "teks": "Paragraph A", "jawab": ["iii"], "alasan": "A: Atacama sangat kering, tetapi kabut membawa air.", "bukti": "one of the driest deserts on Earth"},
+      {"n": 15, "teks": "Paragraph B", "jawab": ["iv"], "alasan": "B: cara kerja jaring pengumpul kabut.", "bukti": "The technology is remarkably simple."},
+      {"n": 16, "teks": "Paragraph C", "jawab": ["vi"], "alasan": "C: jumlah air bergantung pada frekuensi kabut, angin, desain jaring.", "bukti": "The amount of water collected depends on several factors"},
+      {"n": 17, "teks": "Paragraph D", "jawab": ["i"], "alasan": "D: proyek bertahan bila komunitas dilibatkan sejak awal.", "bukti": "Projects that have lasted longest are those in which local communities are involved from the start"},
+      {"n": 18, "teks": "Paragraph E", "jawab": ["ii"], "alasan": "E: material jaring MIT dan kumbang Namib.", "bukti": "Researchers are now working to improve efficiency."},
+      {"n": 19, "teks": "Paragraph F", "jawab": ["vii"], "alasan": "F: tidak cocok untuk semua wilayah kering.", "bukti": "Fog harvesting is not a solution for every dry region."}
+     ]
+    },
+    {
+     "tipe": "isian",
+     "instruksi": "Complete the summary below.\nChoose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "judul": "How fog collectors work",
+     "konten": "A fog collector is made of plastic {20} stretched between two posts. Droplets stick to the fibres and form larger drops, which flow into a {21} and then to a storage tank. In good places, a collector produces up to {22} litres per square metre each day. The Chungungo project declined because the nets were not {23}. In Morocco, households pay a small {24} for their water. A beetle from the {25} Desert collects water on its back. Fog harvesting cannot provide enough water for cities or large {26}.",
+     "soal": [
+      {"n": 20, "jawab": ["mesh"], "alasan": "Lembaran jaring plastik halus.", "bukti": "a large sheet of fine plastic mesh"},
+      {"n": 21, "jawab": ["gutter"], "alasan": "Tetesan mengalir ke talang di bawah.", "bukti": "which run down the mesh into a gutter at the bottom"},
+      {"n": 22, "jawab": ["10", "ten"], "alasan": "Antara tiga dan sepuluh liter per meter persegi per hari.", "bukti": "between three and ten litres of water per square metre of mesh per day"},
+      {"n": 23, "jawab": ["maintained"], "alasan": "Jaring tidak dirawat.", "bukti": "partly because the nets were not maintained"},
+      {"n": 24, "jawab": ["fee"], "alasan": "Rumah tangga membayar biaya kecil.", "bukti": "and households pay a small fee for their water."},
+      {"n": 25, "jawab": ["Namib"], "alasan": "Kumbang dari Gurun Namib.", "bukti": "studying a beetle from the Namib Desert in southern Africa"},
+      {"n": 26, "jawab": ["farms"], "alasan": "Tidak cukup untuk kota atau pertanian besar.", "bukti": "it cannot supply water on the scale needed by cities or large farms."}
+     ]
+    }
+   ]
+  },
+  {
+   "nomor": 3,
+   "judul": "The trouble with open-plan offices",
+   "konteks": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "teks": "<p>Walk into almost any modern office, and you are likely to find rows of desks in a large, open space, with few walls or doors. Open-plan offices have become the norm in many industries, from technology companies to banks and government departments. Their supporters claim that removing walls encourages communication and collaboration: colleagues can easily ask each other questions, share ideas and feel part of a team. Open-plan layouts also allow organisations to fit more people into less space, which reduces costs, particularly in cities where office rents are high.</p><p>The evidence, however, suggests that the benefits are often smaller than expected, and in some respects the opposite of what was intended. In a widely cited study published in 2018, researchers at Harvard Business School tracked employees at two companies before and after they moved from traditional offices to open-plan spaces. Using electronic badges that recorded face-to-face interactions, they found that face-to-face communication fell by around 70 per cent after the move, while the use of email and instant messaging increased. Rather than talking more, employees appeared to retreat into their own worlds, wearing headphones and avoiding conversation.</p><p>One explanation is that people need privacy, and when walls are removed, they create other barriers. Knowing that their conversations can be overheard by everyone nearby, employees may feel reluctant to discuss sensitive matters or to ask questions that might reveal their ignorance. Noise is another major problem. Surveys of office workers consistently find that noise and lack of privacy are the most common complaints about open-plan offices, and research suggests that being able to hear other people's conversations is particularly disruptive to tasks that require concentration, such as writing or calculation.</p><p>There may also be effects on health. Some studies have found that employees in open-plan offices take more sick days, possibly because infections spread more easily when many people share the same space. Others have linked open-plan environments to higher levels of stress, though such findings are difficult to separate from other factors, such as workload and management style.</p><p>None of this means that we should return to a world of closed private offices for everyone. Private offices are expensive, can isolate people and often reflect hierarchy rather than need. What the research suggests instead is that different kinds of work require different kinds of space. Collaborative tasks may benefit from open areas, while tasks requiring concentration need quiet. Many organisations are therefore moving towards what is sometimes called activity-based working, in which employees do not have fixed desks but choose from a range of spaces, from open team areas to quiet rooms and small booths for phone calls.</p><p>This approach also has its critics. Without a permanent desk, some employees feel that they have nowhere to belong, and finding a suitable space each morning can be frustrating. Its success seems to depend on providing enough quiet spaces and on management actively supporting employees' choices. The lesson, perhaps, is that office design cannot by itself create a collaborative culture. Communication depends less on the absence of walls than on trust, shared goals and the way people are managed.</p>",
+   "kelompok": [
+    {
+     "tipe": "pg",
+     "instruksi": "Choose the correct letter, A, B, C or D.",
+     "soal": [
+      {"n": 27, "teks": "According to the first paragraph, one advantage of open-plan offices for organisations is that they", "opsi": [["A", "improve productivity."], ["B", "reduce the cost of space."], ["C", "attract younger employees."], ["D", "are easier to clean."]], "jawab": ["B"], "alasan": "Memuat lebih banyak orang di ruang lebih kecil sehingga biaya turun.", "bukti": "Open-plan layouts also allow organisations to fit more people into less space, which reduces costs"},
+      {"n": 28, "teks": "What did the Harvard study find after employees moved to open-plan spaces?", "opsi": [["A", "Face-to-face communication increased."], ["B", "Employees used electronic messages more."], ["C", "Employees spent more time in meetings."], ["D", "Productivity rose sharply."]], "jawab": ["B"], "alasan": "Komunikasi tatap muka turun sekitar 70%, email dan pesan instan meningkat.", "bukti": "while the use of email and instant messaging increased."},
+      {"n": 29, "teks": "According to the writer, hearing other people's conversations especially affects", "opsi": [["A", "telephone calls."], ["B", "tasks requiring concentration."], ["C", "team meetings."], ["D", "creative thinking."]], "jawab": ["B"], "alasan": "Sangat mengganggu tugas yang butuh konsentrasi seperti menulis atau menghitung.", "bukti": "is particularly disruptive to tasks that require concentration"},
+      {"n": 30, "teks": "What does the writer say about the link between open-plan offices and stress?", "opsi": [["A", "It has been clearly proved."], ["B", "It is hard to separate from other causes."], ["C", "It only affects managers."], ["D", "It disappears over time."]], "jawab": ["B"], "alasan": "Sulit dipisahkan dari faktor lain seperti beban kerja dan gaya manajemen.", "bukti": "though such findings are difficult to separate from other factors"}
+     ]
+    },
+    {
+     "tipe": "ynng",
+     "instruksi": "Do the following statements agree with the claims of the writer in Reading Passage 3?\nChoose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "soal": [
+      {"n": 31, "teks": "Open-plan offices have achieved all the benefits their supporters expected.", "jawab": ["NO"], "alasan": "Manfaatnya sering lebih kecil dari harapan, bahkan sebaliknya.", "bukti": "the benefits are often smaller than expected"},
+      {"n": 32, "teks": "Employees may avoid asking questions if others can hear them.", "jawab": ["YES"], "alasan": "Mereka enggan bertanya yang bisa menunjukkan ketidaktahuan.", "bukti": "or to ask questions that might reveal their ignorance."},
+      {"n": 33, "teks": "Everyone should have a private office.", "jawab": ["NO"], "alasan": "Penulis tidak menyarankan kembali ke kantor pribadi untuk semua.", "bukti": "None of this means that we should return to a world of closed private offices for everyone."},
+      {"n": 34, "teks": "Private offices sometimes reflect status more than need.", "jawab": ["YES"], "alasan": "Kantor pribadi sering mencerminkan hierarki, bukan kebutuhan.", "bukti": "and often reflect hierarchy rather than need."},
+      {"n": 35, "teks": "Activity-based working is cheaper than open-plan offices.", "jawab": ["NOT GIVEN"], "alasan": "Teks tidak membandingkan biaya keduanya."},
+      {"n": 36, "teks": "Good communication depends mainly on the design of the office.", "jawab": ["NO"], "alasan": "Komunikasi lebih bergantung pada kepercayaan, tujuan bersama, dan manajemen.", "bukti": "Communication depends less on the absence of walls than on trust, shared goals and the way people are managed."}
+     ]
+    },
+    {
+     "tipe": "cocok",
+     "instruksi": "Complete each sentence with the correct ending, A–F, below.",
+     "judul": "Endings",
+     "opsi": [["A", "may help infections to spread."], ["B", "often wear headphones to avoid conversation."], ["C", "lets employees choose from different kinds of space."], ["D", "may leave some employees feeling they do not belong."], ["E", "are the cheapest type of workspace."], ["F", "always improves teamwork."]],
+     "soal": [
+      {"n": 37, "teks": "In open-plan offices, many employees", "jawab": ["B"], "alasan": "Karyawan menarik diri, memakai headphone, dan menghindari percakapan.", "bukti": "wearing headphones and avoiding conversation."},
+      {"n": 38, "teks": "Sharing a large space with many people", "jawab": ["A"], "alasan": "Infeksi lebih mudah menyebar di ruang bersama.", "bukti": "possibly because infections spread more easily when many people share the same space."},
+      {"n": 39, "teks": "Activity-based working", "jawab": ["C"], "alasan": "Karyawan memilih dari berbagai jenis ruang.", "bukti": "but choose from a range of spaces"},
+      {"n": 40, "teks": "Not having a permanent desk", "jawab": ["D"], "alasan": "Tanpa meja tetap, sebagian merasa tidak punya tempat.", "bukti": "Without a permanent desk, some employees feel that they have nowhere to belong"}
+     ]
+    }
+   ]
+  }
+ ],
+ "writing": [
+  {
+   "nomor": 1,
+   "konteks": "The pie charts below show how people in one city travelled to work in 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "teks": "The two pie charts compare the methods of transport that people in one city used to travel to work in 2000 and 2020.\n\nOverall, the car remained the most common way of commuting in both years, but its share fell considerably. Meanwhile, more sustainable forms of transport, particularly cycling and the train, became significantly more popular.\n\nIn 2000, more than half of all commuters (55%) travelled to work by car. Buses accounted for 20% of journeys, followed by walking at 12%. The train and the bicycle were the least popular options, used by 8% and 5% of workers respectively.\n\nBy 2020, the proportion of people driving to work had dropped to 38%. The most dramatic change was in cycling, which more than tripled to 17%, overtaking walking. The share of commuters taking the train also doubled, to 16%. In contrast, bus use declined slightly, to 17%, while walking remained relatively stable at 12%. As a result, by the end of the period, cycling, the bus and the train each accounted for a similar share of commuters.",
+   "data": {
+    "grafik": {"jenis": "pai", "judul": "Travel to work", "pai": [{"judul": "2000", "label": ["Car", "Bus", "Walking", "Train", "Bicycle"], "nilai": [55, 20, 12, 8, 5]}, {"judul": "2020", "label": ["Car", "Bus", "Walking", "Train", "Bicycle"], "nilai": [38, 17, 12, 16, 17]}]},
+    "poin": [
+     "Pendahuluan: parafrase (methods of transport, travel to work).",
+     "Overview: mobil tetap paling umum tetapi turun; sepeda dan kereta naik signifikan.",
+     "Paragraf 2000 lalu 2020; perubahan dinyatakan dengan kelipatan.",
+     "Kalimat penutup yang membandingkan hasil akhir (similar share).",
+     "Minimal 150 kata."
+    ],
+    "kosakata": ["remained the most common", "its share fell considerably", "more sustainable forms of transport", "more than half of all commuters", "accounted for", "respectively", "more than tripled", "overtaking", "remained relatively stable", "a similar share"]
+   }
+  },
+  {
+   "nomor": 2,
+   "konteks": "Newspapers and websites often publish stories about the private lives of famous people, such as actors, sports stars and politicians.\n\nTo what extent do you think this is acceptable?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+   "teks": "Stories about the private lives of celebrities attract huge audiences, and the media devote considerable space to them. While some people regard such reporting as harmless entertainment or even a public service, others see it as an unjustified invasion of privacy. In my opinion, it is acceptable only in limited circumstances, when there is a genuine public interest.\n\nThere are situations in which reporting on a famous person's private life is justified. Politicians, in particular, hold power over citizens' lives, and voters have a right to know if their private conduct contradicts their public statements or affects their ability to do their job. For example, if a politician who campaigns on family values is found to be acting dishonestly in private, or if a minister has hidden financial interests, journalists are performing an important role by exposing this. Similarly, if a celebrity is involved in criminal behaviour, the public has a legitimate interest in knowing.\n\nHowever, much celebrity reporting has nothing to do with the public interest. Photographs of actors on holiday, rumours about relationships and speculation about health problems serve only to satisfy curiosity and sell newspapers. Such reporting can cause serious harm. Famous people and their families, including children who have chosen nothing, can suffer stress, harassment and even danger from photographers who follow them everywhere. The death of Princess Diana in 1997, in a car crash while being pursued by photographers, is a tragic reminder of how far this can go.\n\nSome argue that celebrities accept a loss of privacy as the price of fame and wealth. To some extent, this is true; public figures cannot expect to be ignored. But fame should not mean the complete loss of a private life, especially for those, such as sports stars or musicians, who became famous for their talent rather than their personal lives.\n\nIn conclusion, I believe that reporting on the private lives of famous people is acceptable when it reveals information that genuinely matters to the public, but not when it simply exploits curiosity at the expense of people's dignity and safety.",
+   "data": {
+    "poin": [
+      "Posisi 'acceptable only in limited circumstances' jelas sejak pendahuluan.",
+      "Paragraf kapan dapat diterima (politisi, kepentingan publik) dengan contoh.",
+      "Paragraf kapan tidak dapat diterima dengan contoh nyata (Putri Diana 1997).",
+      "Paragraf yang menanggapi argumen tandingan ('price of fame').",
+      "Minimal 250 kata."
+    ],
+    "kosakata": ["devote considerable space to", "an unjustified invasion of privacy", "a genuine public interest", "contradicts their public statements", "a legitimate interest", "satisfy curiosity", "harassment", "a tragic reminder", "the price of fame", "at the expense of"]
+   }
+  }
+ ],
+ "speaking": [
+  {
+   "nomor": 1,
+   "judul": "Sport and birds",
+   "data": {
+    "pertanyaan": [
+     {"q": "Let's talk about sports. Do you prefer playing sports or watching them?", "model": "Playing, definitely. I find watching sport on television a bit boring unless it's a really important match. But I enjoy playing badminton and going swimming."},
+     {"q": "Did you take part in sports competitions at school?", "model": "Only once or twice. I was in a swimming competition when I was about thirteen. I came fourth, which was disappointing at the time, but I'm quite proud of it now."},
+     {"q": "Is it important for children to do sport?", "model": "Very important. It keeps them healthy, of course, but it also teaches them teamwork and how to cope with losing, which are useful lessons for life."},
+     {"q": "Now let's talk about birds. Are there many birds where you live?", "model": "Yes, lots. Papua has an incredible variety of birds, including the famous birds of paradise. Even in the city, I often see parrots and kingfishers."},
+     {"q": "Do people in your country keep birds as pets?", "model": "Some do, especially songbirds, and there are even singing competitions for birds. But I don't really like seeing birds in cages; I prefer them in the wild."},
+     {"q": "Would you like to go birdwatching?", "model": "I'd love to, actually. There are tours in the forests near my city where you can see birds of paradise dancing early in the morning. It's something I really should do."}
+    ],
+    "kosakata": ["unless it's a really important match", "I came fourth", "proud of it now", "cope with losing", "an incredible variety of", "in the wild", "I really should do"],
+    "tips": ["Hubungkan dengan kekayaan lokal (burung cenderawasih) agar jawaban unik.", "'I'd love to, actually' terdengar alami untuk keinginan."]
+   }
+  },
+  {
+   "nomor": 2,
+   "judul": "A famous person you would like to meet",
+   "teks": "I'd like to talk about the Indonesian badminton player Susy Susanti, who won Indonesia's first ever Olympic gold medal, at the Barcelona Games in nineteen ninety-two.\n\nI wasn't born at the time, but I've heard about her all my life, because my father often talks about watching that final on television. He says the whole country stopped to watch, and when she won, people were crying in the streets. I've watched recordings of the match since then, and her calmness under pressure is remarkable.\n\nShe's famous, of course, for her achievements as a player. Apart from the Olympic gold, she won the All England Championships several times and the World Championships. But what I admire most is what she has done since retiring. She has worked for many years to develop young players and has been involved in managing the national badminton association.\n\nIf I met her, I'd like to ask her how she coped with the pressure of representing a whole nation, especially at such a young age. I'd also like to know what she thinks about how sport in Indonesia could be improved, particularly in regions like Papua, where there's a lot of talent but fewer facilities.\n\nI'd like to meet her because she represents qualities I really respect: hard work, humility and a commitment to giving something back. Many famous people today are known mainly for being famous, but her reputation is based on genuine achievement and dedication.",
+   "data": {
+    "kartu": {"topik": "Describe a famous person you would like to meet.", "poin": ["who this person is", "what this person is famous for", "what you would ask this person"], "penutup": "and explain why you would like to meet this person."},
+    "kosakata": ["first ever", "the whole country stopped to watch", "calmness under pressure", "apart from", "since retiring", "coped with the pressure", "humility", "giving something back", "known mainly for being famous"],
+    "tips": ["Gunakan conditional (If I met her, I'd...) untuk bagian pertanyaan.", "Bedakan prestasi masa lalu dan kontribusi sekarang.", "Kontras dengan 'celebrities known for being famous' memperkuat alasan."]
+   }
+  },
+  {
+   "nomor": 3,
+   "judul": "Fame and the media",
+   "data": {
+    "pertanyaan": [
+     {"q": "Why do so many young people want to be famous?", "model": "I think social media has made fame seem much more achievable. Young people see ordinary people becoming famous overnight from a single video, and it looks glamorous: money, attention, free products. What they don't see is the pressure and the criticism that come with it."},
+     {"q": "Do famous people have a responsibility to be good role models?", "model": "To some extent, yes, because young people do copy them, whether they like it or not. But I think it's unfair to expect perfection. Famous people are human and make mistakes. Parents and teachers are probably more important role models in the end."},
+     {"q": "How has the way people become famous changed?", "model": "In the past, fame usually came through traditional routes, like films, music or sport, and there were gatekeepers such as studios and record companies. Now anyone can build an audience online without anyone's permission. That's more democratic, but it also means people can become famous for very little."},
+     {"q": "Is fame more of a blessing or a curse?", "model": "It's probably both. It brings opportunities and financial security, and it allows people to support causes they care about. But it also means a loss of privacy and constant judgement from strangers. I suspect many famous people find the second part harder than they expected."}
+    ],
+    "kosakata": ["seem much more achievable", "overnight", "glamorous", "come with it", "whether they like it or not", "expect perfection", "gatekeepers", "build an audience", "more democratic", "a blessing or a curse"],
+    "tips": ["'It's probably both' lalu uraikan tiap sisi — struktur ideal untuk pertanyaan 'A or B?'.", "Kosakata abstrak (gatekeepers, democratic) menaikkan Lexical Resource."]
+   }
+  }
+ ]
+}
