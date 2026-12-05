@@ -1,0 +1,1309 @@
+{
+ "nomor": 21,
+ "judul": "Gempa Merusak: ShakeMap, Dampak, dan Kajian Pascagempa",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_madya",
+ "tema": "Metodologi ShakeMap, konversi gerakan tanah ke intensitas, laporan dirasakan, estimasi dampak (PAGER), survei makroseismik dan skala kerusakan, tipologi bangunan, produk ground failure, gempa susulan, kajian pascagempa, serta pelajaran dari gempa merusak di Indonesia",
+ "soal": [
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "ShakeMap menghasilkan peta guncangan dengan menggabungkan …",
+   "o": [
+    "data pengamatan, estimasi GMPE, dan koreksi situs berbobot ketidakpastian",
+    "hanya data akselerograf tanpa interpolasi sehingga daerah tanpa stasiun dibiarkan kosong pada peta",
+    "hanya laporan media",
+    "data satelit cuaca",
+    "data tsunami"
+   ],
+   "p": "Di dekat stasiun, nilai didominasi pengamatan; jauh dari stasiun, nilai bergantung pada GMPE yang telah dikoreksi bias, ditambah amplifikasi situs."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Koreksi bias (bias correction) GMPE dalam ShakeMap berarti …",
+   "o": [
+    "menggeser estimasi GMPE agar sesuai dengan rata-rata residual data kejadian itu",
+    "menghapus stasiun yang tidak sesuai GMPE tanpa pemeriksaan agar peta tampak halus dan konsisten",
+    "mengubah magnitudo gempa",
+    "mengganti GMPE dengan model lain",
+    "menambah konstanta tetap"
+   ],
+   "p": "Residual antar-kejadian (event term) diperkirakan dari data, sehingga peta di daerah tanpa stasiun lebih realistis."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Peta ketidakpastian ShakeMap biasanya menunjukkan ketidakpastian terbesar di …",
+   "o": [
+    "daerah jauh dari stasiun dan laporan",
+    "lokasi stasiun",
+    "pusat kota yang padat stasiun",
+    "lokasi episenter yang tepat di atas stasiun",
+    "seluruh peta sama"
+   ],
+   "p": "Pengamatan mengurangi ketidakpastian secara lokal; peta tingkat 'grade' membantu pengguna menilai keandalan."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Untuk gempa besar (M > 7), ShakeMap berbasis sumber titik cenderung salah karena …",
+   "o": [
+    "jarak ke bidang ruptur jauh lebih kecil daripada jarak ke episenter di banyak lokasi",
+    "gempa besar tidak menghasilkan guncangan",
+    "GMPE tidak berlaku untuk M > 5",
+    "stasiun selalu rusak",
+    "intensitas tidak dapat dihitung"
+   ],
+   "p": "Model patahan berhingga (finite fault) memakai jarak Rrup atau Rjb sehingga guncangan sepanjang ruptur tidak diremehkan."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Lapisan peta yang umumnya dihasilkan ShakeMap adalah …",
+   "o": [
+    "MMI, PGA, PGV, dan PSA pada beberapa periode",
+    "suhu dan kelembapan permukaan yang diukur oleh stasiun cuaca terdekat",
+    "tinggi tsunami",
+    "jumlah korban",
+    "kedalaman Moho"
+   ],
+   "p": "PSA 0,3 s, 1,0 s, dan 3,0 s mewakili respons struktur pendek, sedang, dan tinggi."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Dalam konversi gerakan tanah ke intensitas (GMICE), intensitas tinggi lebih baik diperkirakan dari …",
+   "o": [
+    "PGV",
+    "PGA periode sangat pendek",
+    "durasi rekaman",
+    "kedalaman gempa",
+    "jumlah stasiun"
+   ],
+   "p": "Worden dkk. (2012) memakai PGA untuk intensitas rendah dan PGV untuk intensitas tinggi karena kecepatan lebih berkorelasi dengan kerusakan."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Satu stasiun dengan nilai PGA 10 kali lebih tinggi daripada semua tetangganya pada ShakeMap sebaiknya …",
+   "o": [
+    "diperiksa metadata dan rekamannya sebelum dipakai",
+    "langsung dipakai karena data pengamatan selalu benar",
+    "dipakai sebagai nilai tertinggi peta",
+    "dikalikan sepersepuluh",
+    "dipakai untuk mengubah magnitudo"
+   ],
+   "p": "Kesalahan gain atau satuan menghasilkan outlier. ShakeMap juga memiliki penolakan outlier berdasarkan jumlah simpangan baku dari GMPE."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Akselerograf yang dipasang di lantai atas gedung kurang ideal untuk ShakeMap karena …",
+   "o": [
+    "rekaman dipengaruhi respons struktur gedung",
+    "akselerograf tidak berfungsi di dalam gedung karena sinyal GPS terhalang dinding beton",
+    "data selalu nol",
+    "tidak ada listrik",
+    "waktu tidak sinkron"
+   ],
+   "p": "Stasiun free-field di permukaan tanah mewakili gerakan tanah; rekaman di lantai atas diperbesar pada periode alami bangunan."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "ShakeMap diterbitkan dalam beberapa versi karena …",
+   "o": [
+    "data dan parameter sumber bertambah dan diperbaiki seiring waktu",
+    "versi pertama selalu dibuang",
+    "versi baru hanya mengubah warna",
+    "peraturan mewajibkan tiga versi",
+    "server memerlukan pembaruan"
+   ],
+   "p": "Versi awal memakai parameter otomatis dan sedikit data; versi berikutnya memakai magnitudo terevisi, model patahan, dan lebih banyak pengamatan."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Peta Vs30 dalam ShakeMap dipakai untuk …",
+   "o": [
+    "menghitung faktor amplifikasi situs",
+    "menentukan lokasi episenter dari perbedaan kecepatan gelombang di bawah stasiun",
+    "menghitung magnitudo",
+    "menentukan waktu tiba",
+    "menghitung tinggi tsunami"
+   ],
+   "p": "GMPE modern memakai Vs30 sebagai parameter situs sehingga peta Vs30 yang akurat memperbaiki pola guncangan."
+  },
+  {
+   "k": "T",
+   "t": "Laporan dirasakan",
+   "q": "Data 'Did You Feel It?' (DYFI) dalam bentuk Community Decimal Intensity (CDI) berasal dari …",
+   "o": [
+    "kuesioner masyarakat yang dikonversi menjadi intensitas",
+    "akselerograf sekolah yang dipasang secara sukarela dan terhubung ke internet",
+    "satelit",
+    "pengukuran GPS",
+    "radar cuaca"
+   ],
+   "p": "Jawaban kuesioner diolah menjadi intensitas per wilayah (kode pos atau grid), mengisi daerah tanpa stasiun."
+  },
+  {
+   "k": "T",
+   "t": "Laporan dirasakan",
+   "q": "Keterbatasan laporan dirasakan dari masyarakat adalah …",
+   "o": [
+    "sedikit laporan dari daerah sepi penduduk atau yang terputus komunikasinya",
+    "selalu lebih akurat dari stasiun",
+    "tidak pernah ada laporan dari kota",
+    "intensitas tinggi selalu terlalu banyak laporan",
+    "tidak dapat dipetakan"
+   ],
+   "p": "Daerah terdampak paling parah sering tidak mengirim laporan karena listrik dan jaringan terputus."
+  },
+  {
+   "k": "T",
+   "t": "Laporan dirasakan",
+   "q": "Intensitas dari satu laporan individu yang sangat tinggi di antara banyak laporan rendah di desa yang sama sebaiknya …",
+   "o": [
+    "dinilai bersama laporan lain dan tidak menentukan intensitas desa sendirian",
+    "menjadi intensitas desa",
+    "dihapus otomatis tanpa pemeriksaan",
+    "dikalikan jumlah penduduk",
+    "diabaikan selalu"
+   ],
+   "p": "Intensitas makroseismik menggambarkan efek umum di suatu tempat, bukan pengalaman satu orang."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Sistem PAGER (USGS) memperkirakan …",
+   "o": [
+    "peluang korban jiwa dan kerugian ekonomi dari paparan penduduk terhadap guncangan",
+    "lokasi gempa berikutnya",
+    "tinggi gelombang tsunami di pesisir terdekat dan waktu tiba gelombang pertama di setiap kota",
+    "magnitudo momen",
+    "kedalaman gempa"
+   ],
+   "p": "PAGER menggabungkan ShakeMap, sebaran penduduk, dan fungsi kerentanan empiris negara untuk menghasilkan tingkat siaga."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Tingkat siaga PAGER merah untuk korban jiwa berarti estimasi korban …",
+   "o": [
+    "1.000 jiwa atau lebih",
+    "1–99 jiwa",
+    "100–999 jiwa",
+    "tidak ada korban",
+    "tepat 10 jiwa"
+   ],
+   "p": "Hijau 0, kuning 1–99, oranye 100–999, merah ≥ 1.000 (untuk kerugian ekonomi: < 1 juta, 1–100 juta, 100 juta–1 miliar, ≥ 1 miliar USD)."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Tabel paparan penduduk (population exposure) pada laporan dampak menunjukkan …",
+   "o": [
+    "jumlah penduduk pada setiap tingkat intensitas",
+    "jumlah bangunan rusak yang sudah diverifikasi tim lapangan di setiap kecamatan",
+    "jumlah stasiun",
+    "jumlah gempa susulan",
+    "jarak ke sesar"
+   ],
+   "p": "Jumlah penduduk pada MMI ≥ VII memberi gambaran awal kebutuhan respons, sebelum laporan lapangan tersedia."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Dua gempa dengan intensitas sama dapat menimbulkan korban sangat berbeda di dua negara terutama karena …",
+   "o": [
+    "perbedaan kerentanan bangunan dan kesiapsiagaan",
+    "perbedaan warna peta",
+    "perbedaan zona waktu",
+    "perbedaan bahasa",
+    "perbedaan jumlah stasiun seismik yang dimiliki masing-masing negara"
+   ],
+   "p": "Laju fatalitas empiris per intensitas berbeda menurut negara karena tipologi bangunan dan penegakan standar."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Waktu kejadian gempa merusak pada malam hari cenderung meningkatkan korban karena …",
+   "o": [
+    "sebagian besar penduduk berada di dalam rumah yang mungkin rentan",
+    "guncangan lebih kuat pada malam hari karena tanah lebih dingin dan kaku",
+    "gelombang seismik lebih cepat",
+    "intensitas tidak dapat dihitung",
+    "stasiun berhenti merekam"
+   ],
+   "p": "Pola hunian bergantung waktu; model dampak dapat memperhitungkan distribusi penduduk siang dan malam."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Produk ground failure USGS memperkirakan …",
+   "o": [
+    "peluang dan sebaran longsor serta likuefaksi akibat gempa",
+    "kerusakan jaringan listrik dan telekomunikasi berdasarkan laporan operator",
+    "tinggi tsunami",
+    "suhu tanah",
+    "kecepatan angin"
+   ],
+   "p": "Model statistik memakai PGV/PGA dari ShakeMap, kemiringan, litologi, dan kelembapan untuk memetakan potensi longsor dan likuefaksi."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "International Charter 'Space and Major Disasters' dapat diaktifkan untuk …",
+   "o": [
+    "memperoleh citra satelit cepat bagi pemetaan dampak bencana",
+    "membeli satelit",
+    "mengirim tim SAR",
+    "membayar ganti rugi kepada korban melalui asuransi bencana internasional",
+    "memprakirakan gempa"
+   ],
+   "p": "Badan antariksa anggota menyediakan citra tanpa biaya bagi lembaga berwenang; layanan serupa tersedia dari Copernicus EMS."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Dalam skala EMS-98, derajat kerusakan bangunan (damage grade) 5 berarti …",
+   "o": [
+    "hancur (destruction), runtuh total atau hampir total",
+    "retak rambut pada plester",
+    "kerusakan sedang pada dinding",
+    "kerusakan berat tanpa runtuh",
+    "tidak ada kerusakan"
+   ],
+   "p": "Grade 1 ringan, 2 sedang, 3 cukup berat, 4 sangat berat, 5 hancur."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Kelas kerentanan EMS-98 yang paling rentan adalah kelas …",
+   "o": [
+    "A",
+    "F",
+    "D",
+    "E",
+    "C"
+   ],
+   "p": "Kelas A (misalnya batu tanpa perkuatan) paling rentan, kelas F (struktur tahan gempa dengan rancangan tinggi) paling kuat."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Penetapan intensitas di suatu desa pada survei makroseismik didasarkan pada …",
+   "o": [
+    "sebaran tingkat kerusakan pada bangunan dengan kerentanan berbeda",
+    "kerusakan satu bangunan terparah yang ditemukan tim survei di desa tersebut",
+    "laporan kepala desa saja",
+    "magnitudo gempa",
+    "jarak dari ibu kota"
+   ],
+   "p": "Skala modern seperti EMS-98 memakai proporsi (beberapa, banyak, sebagian besar) bangunan tiap kelas kerentanan yang mengalami derajat kerusakan tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Peta isoseismal adalah peta …",
+   "o": [
+    "garis-garis yang membatasi wilayah dengan intensitas sama",
+    "kedalaman gempa yang digambarkan sebagai kontur di bawah permukaan",
+    "sebaran stasiun",
+    "magnitudo",
+    "garis tsunami"
+   ],
+   "p": "Isoseismal menunjukkan pola penyebaran guncangan dan membantu menafsirkan arah ruptur serta efek situs."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Data intensitas gempa historis dari catatan lama dipakai untuk …",
+   "o": [
+    "memperkirakan lokasi dan magnitudo gempa pra-instrumental",
+    "mengkalibrasi seismometer modern dengan membandingkan rekaman lama",
+    "menentukan waktu tiba P",
+    "menghitung momen tensor",
+    "mengukur medan magnet"
+   ],
+   "p": "Metode seperti Bakun–Wentworth memakai persamaan atenuasi intensitas untuk mencari lokasi dan magnitudo yang paling sesuai."
+  },
+  {
+   "k": "T",
+   "t": "Makroseismik",
+   "q": "Persamaan prediksi intensitas (IPE) menghubungkan intensitas dengan …",
+   "o": [
+    "magnitudo dan jarak",
+    "Vs30 saja",
+    "suhu udara",
+    "jumlah penduduk",
+    "kedalaman Moho"
+   ],
+   "p": "IPE dipakai untuk estimasi cepat intensitas, gempa historis, dan validasi ShakeMap."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Tipologi bangunan rumah yang paling banyak runtuh pada gempa merusak di Indonesia adalah …",
+   "o": [
+    "pasangan bata atau batako tanpa perkuatan",
+    "rangka baja yang dirancang SNI",
+    "rumah kayu tradisional yang ringan",
+    "bangunan beton bertulang yang memenuhi standar",
+    "tenda"
+   ],
+   "p": "Dinding berat tanpa kolom praktis, balok ring, dan sambungan memadai mudah runtuh dan menimbulkan korban."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Bangunan pasangan bata terkekang (confined masonry) meningkatkan ketahanan gempa dengan …",
+   "o": [
+    "kolom praktis dan balok pengikat yang mengikat dinding",
+    "menambah tinggi dinding tanpa tulangan agar bangunan terlihat lebih kokoh dan luas",
+    "atap genteng yang lebih berat",
+    "pondasi tanpa sloof",
+    "dinding tanpa plester"
+   ],
+   "p": "Elemen pengekang mencegah dinding terlepas dan memberi daktilitas tambahan."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Kegagalan soft story pada bangunan bertingkat terjadi karena …",
+   "o": [
+    "lantai dasar jauh lebih lemah atau lentur daripada lantai atas",
+    "lantai atas terlalu lemah",
+    "atap terlalu ringan",
+    "pondasi terlalu dalam",
+    "dinding terlalu banyak di lantai dasar"
+   ],
+   "p": "Lantai dasar terbuka (toko, parkir) dengan sedikit dinding menjadi titik konsentrasi deformasi."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Efek kolom pendek (short column) berbahaya karena …",
+   "o": [
+    "kolom menjadi kaku dan menarik gaya geser besar sehingga gagal getas",
+    "kolom terlalu lentur",
+    "kolom tidak memikul beban",
+    "kolom selalu terlalu panjang",
+    "beton menjadi lebih kuat"
+   ],
+   "p": "Dinding parsial atau jendela tinggi memendekkan panjang efektif kolom sehingga terjadi keruntuhan geser."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Benturan antar-gedung yang berdekatan (pounding) dapat dicegah dengan …",
+   "o": [
+    "jarak dilatasi yang cukup antarbangunan",
+    "menyambung semua bangunan tanpa perhitungan",
+    "menambah lantai",
+    "atap yang lebih berat",
+    "menghilangkan pondasi"
+   ],
+   "p": "Bangunan dengan periode berbeda bergerak tidak sefase; dilatasi mencegah benturan yang merusak."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Periode alami bangunan beton bertulang 10 lantai dapat ditaksir secara kasar dengan T ≈ 0,1 N sebesar …",
+   "o": [
+    "1 detik",
+    "0,1 detik",
+    "10 detik",
+    "0,01 detik",
+    "100 detik"
+   ],
+   "p": "Bangunan bertingkat menengah peka terhadap guncangan periode sekitar 1 detik, misalnya di atas sedimen tebal."
+  },
+  {
+   "k": "T",
+   "t": "Bangunan",
+   "q": "Penandaan kelayakan bangunan pascagempa (rapid evaluation) dengan warna merah berarti …",
+   "o": [
+    "tidak aman dihuni",
+    "aman dihuni tanpa batasan",
+    "dihuni terbatas",
+    "belum diperiksa",
+    "akan dibongkar besok"
+   ],
+   "p": "Prosedur seperti ATC-20 memakai hijau (inspected), kuning (restricted use), merah (unsafe)."
+  },
+  {
+   "k": "T",
+   "t": "Strong motion",
+   "q": "Rekaman percepatan spektral yang melampaui spektrum desain SNI tidak selalu berarti bangunan runtuh karena …",
+   "o": [
+    "desain memperhitungkan daktilitas dan cadangan kekuatan",
+    "spektrum desain tidak berhubungan dengan gempa nyata yang terjadi di lokasi",
+    "bangunan tidak terpengaruh percepatan",
+    "rekaman selalu salah",
+    "beton tidak pernah retak"
+   ],
+   "p": "Faktor modifikasi respons (R) mengasumsikan struktur berperilaku inelastis; kerusakan tetap mungkin, tetapi keruntuhan dicegah bila detailing benar."
+  },
+  {
+   "k": "T",
+   "t": "Strong motion",
+   "q": "Intensitas Arias dihitung dari …",
+   "o": [
+    "integral kuadrat percepatan terhadap waktu",
+    "PGA saja",
+    "PGV dikali durasi",
+    "jumlah puncak percepatan yang melebihi 0,1 g selama rekaman berlangsung",
+    "frekuensi dominan"
+   ],
+   "p": "Ia = π/(2g) ∫ a(t)² dt; berkaitan dengan energi guncangan dan sering dipakai untuk analisis longsor."
+  },
+  {
+   "k": "T",
+   "t": "Strong motion",
+   "q": "Durasi signifikan D5–95 adalah selang waktu antara …",
+   "o": [
+    "5% dan 95% intensitas Arias kumulatif",
+    "gelombang P dan S",
+    "PGA dan PGV",
+    "awal dan akhir file",
+    "gempa utama dan susulan"
+   ],
+   "p": "Durasi panjang meningkatkan jumlah siklus beban dan potensi kerusakan serta likuefaksi."
+  },
+  {
+   "k": "T",
+   "t": "Strong motion",
+   "q": "Spektrum respons standar untuk rekayasa dihitung dengan redaman …",
+   "o": [
+    "5% dari redaman kritis",
+    "0%",
+    "50%",
+    "100%",
+    "redaman tidak dipakai"
+   ],
+   "p": "Nilai 5% mewakili redaman tipikal struktur beton dan baja."
+  },
+  {
+   "k": "T",
+   "t": "Gempa susulan",
+   "q": "Model Reasenberg–Jones dipakai untuk …",
+   "o": [
+    "memperkirakan peluang gempa susulan dalam periode tertentu",
+    "menentukan lokasi gempa utama dari sebaran waktu tiba gempa susulan pertama",
+    "menghitung momen tensor",
+    "mengukur Vs30",
+    "menentukan intensitas"
+   ],
+   "p": "Model menggabungkan Gutenberg–Richter dan Omori untuk menghasilkan peluang gempa susulan di atas magnitudo tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Gempa susulan",
+   "q": "Penempatan seismometer sementara di daerah gempa susulan bertujuan antara lain …",
+   "o": [
+    "memperbaiki lokasi gempa susulan untuk mengidentifikasi bidang sesar",
+    "mengukur suhu tanah",
+    "menggantikan jaringan permanen yang dianggap terlalu jauh dari sumber gempa",
+    "mencegah gempa susulan",
+    "mengukur hujan"
+   ],
+   "p": "Jaringan rapat dekat sumber memberi kekangan kedalaman dan geometri sesar yang lebih baik."
+  },
+  {
+   "k": "T",
+   "t": "Gempa susulan",
+   "q": "Pesan tentang gempa susulan kepada masyarakat sebaiknya …",
+   "o": [
+    "menyampaikan bahwa gempa susulan akan berkurang tetapi masih mungkin kuat, disertai anjuran",
+    "menyatakan tidak akan ada gempa susulan",
+    "menyebut tanggal gempa susulan terbesar",
+    "menyatakan gempa susulan selalu lebih besar",
+    "tidak perlu disampaikan"
+   ],
+   "p": "Komunikasi berbasis peluang membantu masyarakat memutuskan kapan kembali ke rumah yang aman."
+  },
+  {
+   "k": "T",
+   "t": "Kasus",
+   "q": "Gempa Cianjur 21 November 2022 (M 5,6) menimbulkan banyak korban terutama karena …",
+   "o": [
+    "sumbernya dangkal di dekat permukiman dengan bangunan rentan",
+    "magnitudonya sangat besar",
+    "tsunami besar",
+    "terjadi di laut dalam",
+    "kedalamannya lebih dari 300 km"
+   ],
+   "p": "Gempa kerak dangkal bermagnitudo sedang dapat sangat merusak bila dekat permukiman padat dan bangunan tidak tahan gempa."
+  },
+  {
+   "k": "T",
+   "t": "Kasus",
+   "q": "Rangkaian gempa Jayapura awal 2023 memberi pelajaran bahwa …",
+   "o": [
+    "gempa dangkal bermagnitudo sedang yang beruntun dapat merusak dan meresahkan kota",
+    "Jayapura tidak berisiko gempa",
+    "hanya gempa M > 8 yang merusak",
+    "gempa swarm tidak pernah merusak",
+    "Papua tidak memiliki sesar aktif"
+   ],
+   "p": "Swarm dangkal di dekat kota menimbulkan kerusakan dan kecemasan berkepanjangan sehingga komunikasi yang konsisten sangat penting."
+  },
+  {
+   "k": "T",
+   "t": "Kasus",
+   "q": "Gempa Nabire Februari 2004 penting bagi kajian bahaya Papua karena …",
+   "o": [
+    "menunjukkan potensi gempa merusak di sistem sesar daratan dan sekitar Teluk Cenderawasih",
+    "tidak menimbulkan kerusakan berarti karena seluruh rangkaian gempanya terjadi jauh di laut dalam",
+    "terjadi di Samudra Atlantik",
+    "hanya terekam satelit",
+    "merupakan gempa vulkanik"
+   ],
+   "p": "Rangkaian gempa Nabire 2004 merusak bangunan dan menimbulkan korban, menegaskan aktivitas sistem sesar di Papua bagian barat dan tengah."
+  },
+  {
+   "k": "T",
+   "t": "Kasus",
+   "q": "Pada gempa Lombok 2018, kerusakan berulang terjadi karena …",
+   "o": [
+    "rangkaian beberapa gempa kuat dalam beberapa minggu melemahkan bangunan bertahap",
+    "hanya satu gempa kecil yang kebetulan terjadi di dekat kawasan wisata padat penduduk",
+    "tsunami raksasa",
+    "letusan gunung api",
+    "longsor laut"
+   ],
+   "p": "Bangunan yang sudah rusak oleh gempa sebelumnya runtuh pada gempa berikutnya; evaluasi kelayakan bangunan harus berulang."
+  },
+  {
+   "k": "T",
+   "t": "Kajian pascagempa",
+   "q": "Laporan teknis pascagempa merusak yang disusun analis sebaiknya memuat …",
+   "o": [
+    "parameter sumber, sebaran guncangan, tektonik, dampak, dan rekomendasi",
+    "hanya peta episenter",
+    "hanya foto kerusakan",
+    "hanya daftar korban",
+    "salinan berita media"
+   ],
+   "p": "Laporan menyeluruh mendukung keputusan rehabilitasi, rekonstruksi, dan pembaruan peta bahaya."
+  },
+  {
+   "k": "T",
+   "t": "Kajian pascagempa",
+   "q": "Pemetaan retakan permukaan (surface rupture) setelah gempa bermanfaat untuk …",
+   "o": [
+    "mengidentifikasi sesar aktif dan besar pergeseran ko-seismik",
+    "menghitung curah hujan",
+    "menentukan waktu tiba gelombang P di stasiun terdekat dengan lebih teliti",
+    "mengukur medan magnet",
+    "menentukan zona waktu"
+   ],
+   "p": "Panjang ruptur dan pergeseran permukaan dipakai untuk relasi skala dan zonasi sempadan sesar."
+  },
+  {
+   "k": "T",
+   "t": "Kajian pascagempa",
+   "q": "Kerusakan yang terkonsentrasi di dataran aluvial dibanding di perbukitan batuan pada jarak yang sama menunjukkan pengaruh …",
+   "o": [
+    "amplifikasi tanah lunak",
+    "magnitudo yang berbeda",
+    "kedalaman yang berbeda",
+    "jenis gelombang tsunami",
+    "zona waktu"
+   ],
+   "p": "Survei kerusakan sering menjadi bukti pertama efek situs yang kemudian dikonfirmasi dengan pengukuran HVSR atau Vs."
+  },
+  {
+   "k": "T",
+   "t": "Kajian pascagempa",
+   "q": "Untuk membedakan kerusakan akibat guncangan dan akibat tsunami di wilayah pesisir, analis memeriksa …",
+   "o": [
+    "pola kerusakan, arah robohan, dan bekas genangan",
+    "magnitudo saja",
+    "kedalaman saja",
+    "jumlah gempa susulan",
+    "warna bangunan"
+   ],
+   "p": "Tsunami meninggalkan garis genangan, endapan, dan bangunan yang hanyut searah aliran."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Informasi BMKG tentang gempa yang dirasakan perlu disertai peta intensitas karena …",
+   "o": [
+    "masyarakat dan BPBD membutuhkan gambaran wilayah terdampak",
+    "magnitudo sudah cukup",
+    "peta hanya untuk peneliti dan tidak perlu disebarkan kepada lembaga lain",
+    "intensitas tidak berguna",
+    "peraturan melarang peta"
+   ],
+   "p": "Peta intensitas cepat membantu memprioritaskan respons sebelum laporan lapangan masuk."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Parameter yang paling menentukan estimasi awal wilayah terdampak gempa merusak adalah …",
+   "o": [
+    "magnitudo, lokasi, dan kedalaman",
+    "nama stasiun",
+    "zona waktu",
+    "warna peta",
+    "jumlah analis"
+   ],
+   "p": "Kesalahan kedalaman atau magnitudo pada solusi awal sangat memengaruhi peta guncangan dan estimasi dampak."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Bila solusi otomatis menempatkan kedalaman 10 km padahal gempa sebenarnya 100 km, ShakeMap awal akan …",
+   "o": [
+    "melebih-lebihkan guncangan di sekitar episenter",
+    "meremehkan guncangan di semua tempat karena energi gempa dangkal tersebar luas",
+    "tidak berubah",
+    "tidak dapat dibuat",
+    "menunjukkan tsunami"
+   ],
+   "p": "Jarak hiposenter yang lebih kecil menghasilkan guncangan lebih besar dalam GMPE, sehingga revisi kedalaman sangat penting."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "GMPE yang dipakai ShakeMap untuk gempa intraslab di Papua sebaiknya …",
+   "o": [
+    "sesuai dengan tipe sumber dan divalidasi dengan rekaman lokal",
+    "sama dengan GMPE gempa kerak dangkal karena semua gempa di Papua serupa",
+    "dipilih acak",
+    "tidak perlu divalidasi",
+    "hanya untuk gempa Jepang"
+   ],
+   "p": "Gempa intraslab memiliki karakter guncangan berbeda; validasi dengan rekaman akselerograf lokal meningkatkan keandalan."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Rekaman akselerograf di sekitar episenter gempa merusak sebaiknya segera …",
+   "o": [
+    "diunduh, diolah, dan diarsipkan beserta metadata",
+    "dihapus untuk menghemat memori",
+    "disimpan di alat sampai kunjungan pemeliharaan rutin tahun depan",
+    "dikirim tanpa metadata",
+    "dibiarkan"
+   ],
+   "p": "Rekaman gempa merusak sangat berharga untuk ShakeMap, validasi GMPE, dan kajian rekayasa."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Saat menyampaikan ShakeMap kepada pemerintah daerah, hal yang penting dijelaskan adalah …",
+   "o": [
+    "peta adalah estimasi dengan ketidakpastian, terutama di daerah tanpa stasiun",
+    "peta menunjukkan kerusakan pasti tiap bangunan",
+    "warna peta tidak bermakna",
+    "peta hanya berlaku untuk ibu kota",
+    "peta selalu sama dengan laporan lapangan"
+   ],
+   "p": "Pemahaman ketidakpastian mencegah keputusan yang salah, misalnya mengabaikan daerah yang tampak hijau tetapi kurang data."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Perbedaan antara skala intensitas di peta BMKG dengan magnitudo perlu dijelaskan kepada media karena …",
+   "o": [
+    "masyarakat sering menyamakan keduanya",
+    "keduanya identik",
+    "intensitas selalu sama dengan magnitudo",
+    "media tidak memerlukan penjelasan",
+    "magnitudo bergantung lokasi pengamat"
+   ],
+   "p": "Satu gempa memiliki satu magnitudo, tetapi intensitas berbeda-beda di setiap tempat."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Rekomendasi pascagempa yang paling efektif mengurangi korban gempa berikutnya adalah …",
+   "o": [
+    "membangun kembali dengan kaidah tahan gempa dan pengawasan",
+    "membangun cepat dengan cara lama agar warga segera memiliki rumah kembali",
+    "memindahkan semua penduduk",
+    "menunggu bantuan internasional",
+    "tidak membangun kembali"
+   ],
+   "p": "Prinsip build back better menekankan kualitas rekonstruksi dan peningkatan kapasitas tukang."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Pelatihan tukang bangunan lokal setelah gempa bermanfaat karena …",
+   "o": [
+    "sebagian besar rumah dibangun tanpa insinyur oleh tukang setempat",
+    "tukang tidak membangun rumah",
+    "rumah dibangun oleh pabrik",
+    "insinyur selalu tersedia di desa",
+    "tidak ada manfaat"
+   ],
+   "p": "Rumah non-engineered mendominasi; kapasitas tukang menentukan kualitas rumah."
+  },
+  {
+   "k": "T",
+   "t": "Katalog",
+   "q": "Katalog gempa merusak Indonesia berguna untuk …",
+   "o": [
+    "memahami frekuensi dan pola dampak gempa di berbagai wilayah",
+    "mengkalibrasi seismometer di stasiun yang paling sering merekam gempa merusak",
+    "menentukan zona waktu",
+    "menghitung curah hujan",
+    "mengatur jadwal piket"
+   ],
+   "p": "Katalog dampak menjadi dasar validasi model risiko dan prioritas mitigasi."
+  },
+  {
+   "k": "T",
+   "t": "ShakeMap",
+   "q": "Pada peta ShakeMap, warna yang sama pada dua wilayah berarti …",
+   "o": [
+    "perkiraan tingkat intensitas yang sama",
+    "jumlah korban yang sama di kedua wilayah",
+    "jarak yang sama dari episenter",
+    "kedalaman yang sama",
+    "jenis tanah yang sama"
+   ],
+   "p": "Warna mengikuti skala intensitas. Wilayah dengan warna sama dapat berbeda jarak karena efek situs dan geometri sumber."
+  },
+  {
+   "k": "T",
+   "t": "Strong motion",
+   "q": "PGV dinyatakan dalam satuan …",
+   "o": [
+    "cm/s",
+    "cm/s²",
+    "g",
+    "detik",
+    "Hz"
+   ],
+   "p": "PGV adalah kecepatan puncak tanah. PGA dalam cm/s² atau g."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pemda meminta ShakeMap 'diperhalus' agar wilayahnya tidak tampak merah karena khawatir investasi turun. Anda …",
+   "o": [
+    "Menjelaskan bahwa peta harus berdasar data dan menawarkan penjelasan konteks",
+    "Mengubah warna peta",
+    "Menghapus wilayah dari peta",
+    "Menunda penerbitan",
+    "Mengganti GMPE agar hasil lebih rendah tanpa alasan ilmiah"
+   ],
+   "p": "Integritas ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan peta guncangan yang sudah dirilis memakai metadata stasiun yang salah. Anda …",
+   "o": [
+    "Merevisi peta dan menjelaskan pembaruannya",
+    "Membiarkan",
+    "Menghapus peta tanpa penjelasan",
+    "Menunggu ada keluhan",
+    "Menyalahkan teknisi di depan publik sebagai penyebab kesalahan"
+   ],
+   "p": "Koreksi terbuka."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Konsultan swasta meminta data akselerograf mentah dengan imbalan pribadi. Anda …",
+   "o": [
+    "Menolak dan mengarahkan ke layanan resmi",
+    "Menerima",
+    "Memberi sebagian",
+    "Menunda",
+    "Memberi data lalu menyumbangkan imbalan ke kantor"
+   ],
+   "p": "Layanan sesuai aturan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BNPB membutuhkan estimasi wilayah terdampak dalam satu jam setelah gempa. Anda …",
+   "o": [
+    "Menyampaikan peta awal beserta ketidakpastiannya dan memutakhirkannya",
+    "Menunggu data lengkap",
+    "Menolak",
+    "Memberikan tebakan",
+    "Meminta BNPB menunggu laporan lapangan sebelum bertindak"
+   ],
+   "p": "Kerja sama cepat."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim survei dari perguruan tinggi menemukan intensitas berbeda dengan tim BMKG. Anda …",
+   "o": [
+    "Membandingkan metode dan data lapangan bersama",
+    "Mempertahankan hasil BMKG",
+    "Mengabaikan",
+    "Mengkritik",
+    "Meminta tim perguruan tinggi tidak menerbitkan hasilnya"
+   ],
+   "p": "Kolaborasi ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dinas PUPR meminta rekaman akselerograf untuk evaluasi bangunan. Anda …",
+   "o": [
+    "Menyediakan data terolah dengan penjelasan",
+    "Menolak",
+    "Mengirim data mentah",
+    "Menunda",
+    "Meminta surat dari menteri sebelum data dapat diberikan"
+   ],
+   "p": "Layanan lintas instansi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga panik karena beredar video lama gempa besar yang dikaitkan dengan gempa hari ini. Anda …",
+   "o": [
+    "Mengklarifikasi dengan cepat melalui kanal resmi",
+    "Diam",
+    "Membalas komentar satu per satu",
+    "Melaporkan akun",
+    "Menunggu media mengklarifikasi sendiri berita yang mereka sebarkan"
+   ],
+   "p": "Klarifikasi cepat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda diminta menjelaskan ShakeMap kepada wartawan dalam siaran langsung. Anda …",
+   "o": [
+    "Menjelaskan arti warna, wilayah terdampak, dan anjuran",
+    "Menjelaskan rumus GMPE",
+    "Menolak",
+    "Membaca laporan teknis",
+    "Menyatakan bahwa semua wilayah berwarna merah pasti hancur"
+   ],
+   "p": "Komunikasi sederhana."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Kepala daerah meminta kepastian kapan gempa susulan berhenti. Anda …",
+   "o": [
+    "Menjelaskan peluang yang menurun dan anjuran keselamatan",
+    "Menyebut tanggal pasti",
+    "Menolak menjawab",
+    "Menyatakan tidak akan ada lagi",
+    "Menyatakan gempa susulan pasti lebih besar"
+   ],
+   "p": "Komunikasi peluang."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Evaluasi menunjukkan peta guncangan BMKG sering terlambat. Anda …",
+   "o": [
+    "Mengidentifikasi hambatan dan mengotomasikan alur",
+    "Menerima keadaan",
+    "Menyalahkan server",
+    "Mengurangi produk",
+    "Menghentikan peta guncangan sampai sistem baru tersedia"
+   ],
+   "p": "Perbaikan proses."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Rekaman akselerograf lokal menunjukkan GMPE yang dipakai bias tinggi. Anda …",
+   "o": [
+    "Mengkaji dan mengusulkan GMPE atau koreksi yang lebih sesuai",
+    "Mengabaikan",
+    "Menghapus rekaman",
+    "Menunggu pusat",
+    "Menyesuaikan rekaman agar cocok dengan GMPE yang sudah dipakai secara nasional"
+   ],
+   "p": "Perbaikan berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Laporan survei pascagempa jarang ditindaklanjuti pemda. Anda …",
+   "o": [
+    "Menyajikan rekomendasi ringkas dan bertemu pengambil keputusan",
+    "Menulis laporan lebih panjang",
+    "Mengabaikan",
+    "Menyalahkan pemda",
+    "Berhenti menyusun laporan"
+   ],
+   "p": "Hilirisasi rekomendasi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga meminta informasi apakah rumahnya aman dihuni setelah gempa. Anda …",
+   "o": [
+    "Mengarahkan ke dinas teknis dan memberi informasi umum keselamatan",
+    "Menyatakan aman",
+    "Menyatakan tidak aman",
+    "Mengabaikan",
+    "Meminta warga memeriksa sendiri dengan melihat retakan"
+   ],
+   "p": "Layanan sesuai kewenangan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Relawan meminta peta wilayah terdampak untuk distribusi bantuan. Anda …",
+   "o": [
+    "Memberikan peta terkini dengan penjelasan",
+    "Menolak",
+    "Meminta surat resmi dulu dari organisasi relawan tersebut",
+    "Menunda",
+    "Mengirim data mentah"
+   ],
+   "p": "Layanan cepat untuk kemanusiaan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Peneliti asing meminta izin survei pascagempa bersama BMKG. Anda …",
+   "o": [
+    "Memfasilitasi sesuai prosedur izin dan kerja sama",
+    "Menolak",
+    "Mengizinkan tanpa prosedur",
+    "Meminta imbalan",
+    "Membiarkan mereka bekerja sendiri tanpa pendampingan"
+   ],
+   "p": "Kerja sama sesuai aturan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai konfigurasi ShakeMap versi terbaru. Anda …",
+   "o": [
+    "Mempelajari dokumentasi dan menguji di lingkungan uji",
+    "Menunggu pelatihan",
+    "Mengabaikan",
+    "Menyerahkan ke rekan",
+    "Mencoba langsung di sistem operasional"
+   ],
+   "p": "Belajar dengan aman."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis muda ingin ikut survei makroseismik. Anda …",
+   "o": [
+    "Mengajaknya dan membimbing metode survei",
+    "Menolak",
+    "Mengabaikan",
+    "Memberi tugas administrasi saja",
+    "Memintanya menunggu sampai ada pelatihan resmi"
+   ],
+   "p": "Pembinaan lapangan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Setelah survei pascagempa, Anda …",
+   "o": [
+    "Mendokumentasikan pelajaran dan membagikannya kepada tim",
+    "Menyimpan catatan sendiri",
+    "Langsung kembali bekerja",
+    "Menghapus data",
+    "Hanya melapor kepada atasan secara lisan karena laporan tertulis memakan waktu"
+   ],
+   "p": "Manajemen pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "BMKG beralih ke skala intensitas baru. Rekan terbiasa skala lama. Anda …",
+   "o": [
+    "Membantu sosialisasi dan menyiapkan tabel padanan",
+    "Menolak",
+    "Tetap memakai skala lama",
+    "Mengabaikan",
+    "Memakai skala lama dan baru bergantian sesuai keinginan"
+   ],
+   "p": "Mendukung perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Sistem otomatis menghasilkan peta guncangan tanpa campur tangan analis. Anda …",
+   "o": [
+    "Fokus pada validasi dan perbaikan sistem",
+    "Menolak otomatisasi",
+    "Mengabaikan",
+    "Mematikan sistem",
+    "Membuat peta manual tandingan untuk setiap gempa"
+   ],
+   "p": "Peran baru dalam sistem otomatis."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Gempa kuat terjadi, tetapi data akselerograf belum masuk. Anda …",
+   "o": [
+    "Merilis peta awal berbasis GMPE dan memutakhirkan saat data masuk",
+    "Menunggu semua data",
+    "Tidak merilis",
+    "Merilis peta gempa lain",
+    "Menebak"
+   ],
+   "p": "Keputusan cepat dengan pemutakhiran."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua solusi kedalaman berbeda jauh dan memengaruhi peta guncangan. Anda …",
+   "o": [
+    "Memilih berdasarkan data terbaik dan menyebut ketidakpastian",
+    "Memilih yang terdalam",
+    "Memilih yang terdangkal",
+    "Menunda",
+    "Merata-ratakan kedua kedalaman tanpa melihat kualitas datanya"
+   ],
+   "p": "Keputusan berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil survei lapangan Anda menunjukkan intensitas lebih rendah dari ShakeMap yang sudah dirilis atasan. Anda …",
+   "o": [
+    "Melaporkan temuan dan mengusulkan pembaruan peta",
+    "Menyesuaikan hasil survei",
+    "Menyembunyikan temuan",
+    "Menunggu atasan bertanya",
+    "Mengubah hasil survei agar sama dengan peta yang telah dirilis"
+   ],
+   "p": "Kejujuran data."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim SAR meminta perkiraan lokasi kerusakan terparah. Anda …",
+   "o": [
+    "Memberikan peta guncangan dan laporan dirasakan terbaru",
+    "Menolak karena bukan tugas",
+    "Menunggu data lengkap",
+    "Memberikan tebakan",
+    "Meminta tim SAR membaca situs web BMKG sendiri"
+   ],
+   "p": "Dukungan cepat kepada responder."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Laporan dirasakan dari satu kota tidak sesuai dengan ShakeMap berbasis GMPE. Anda …",
+   "o": [
+    "Menggunakan laporan sebagai data dan memutakhirkan peta",
+    "Mengabaikan laporan",
+    "Menghapus kota dari peta",
+    "Menunda peta",
+    "Mengganti magnitudo agar peta sesuai dengan laporan dari kota tersebut"
+   ],
+   "p": "Data pengamatan memperbaiki estimasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Bantuan pascagempa terkonsentrasi di kota, sementara kampung terpencil terabaikan. Anda …",
+   "o": [
+    "Menyampaikan data wilayah terdampak kepada koordinator bantuan",
+    "Membiarkan",
+    "Mengkritik di media",
+    "Mengabaikan",
+    "Pergi sendiri membawa bantuan tanpa koordinasi"
+   ],
+   "p": "Keadilan respons."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat survei, warga mengaitkan gempa dengan pelanggaran adat oleh kelompok lain. Anda …",
+   "o": [
+    "Menjelaskan penyebab gempa dengan santun dan menghindari menyudutkan",
+    "Membenarkan",
+    "Menertawakan",
+    "Mengabaikan",
+    "Membantah keyakinan mereka di depan umum"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim survei harus masuk ke wilayah adat yang tertutup. Anda …",
+   "o": [
+    "Meminta izin melalui tokoh adat",
+    "Masuk langsung",
+    "Meminta aparat mengawal agar survei aman",
+    "Membatalkan survei",
+    "Masuk diam-diam"
+   ],
+   "p": "Menghormati adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengungsi dari berbagai agama tinggal di satu posko. Anda …",
+   "o": [
+    "Mendukung penyediaan ruang ibadah dan kebutuhan semua",
+    "Mengabaikan",
+    "Memisahkan berdasarkan agama",
+    "Mengutamakan mayoritas",
+    "Menyerahkan pengaturan kepada kelompok terbesar"
+   ],
+   "p": "Kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Relawan dari luar daerah tidak memahami budaya setempat. Anda …",
+   "o": [
+    "Memberi pengenalan budaya sebelum turun ke lapangan",
+    "Membiarkan",
+    "Menolak relawan",
+    "Mengabaikan",
+    "Melarang relawan berbicara dengan warga agar tidak terjadi salah paham"
+   ],
+   "p": "Pengenalan budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Informasi gempa hanya disebar dalam bahasa Indonesia di daerah yang banyak warganya tidak lancar. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh lokal untuk penerjemahan",
+    "Membiarkan",
+    "Mengirim teks lebih panjang",
+    "Mengabaikan",
+    "Meminta warga belajar bahasa Indonesia agar dapat memahami informasi resmi"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebut warga terdampak 'tidak tahu diri' karena menuntut bantuan. Anda …",
+   "o": [
+    "Mengingatkan untuk berempati",
+    "Setuju",
+    "Diam",
+    "Menyebarkan",
+    "Ikut mengeluh tentang warga di grup kantor"
+   ],
+   "p": "Empati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penyandang disabilitas sulit mengakses posko informasi. Anda …",
+   "o": [
+    "Mengusulkan akses yang ramah disabilitas",
+    "Membiarkan",
+    "Mengabaikan",
+    "Menyuruh keluarga mereka datang ke posko informasi",
+    "Menunda"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga dua kampung berselisih soal pembagian bantuan. Anda …",
+   "o": [
+    "Mendorong mediasi oleh tokoh dan pemerintah",
+    "Memihak",
+    "Membiarkan",
+    "Merekam dan menyebarkan",
+    "Menghentikan pembagian bantuan ke kedua kampung"
+   ],
+   "p": "Mediasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Media nasional memberitakan Papua secara stereotip saat gempa. Anda …",
+   "o": [
+    "Memberi informasi faktual dan konteks yang adil",
+    "Diam",
+    "Membalas keras",
+    "Menyalahkan media secara terbuka di konferensi pers",
+    "Mengabaikan"
+   ],
+   "p": "Informasi adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Survei hanya mewawancarai laki-laki kepala keluarga. Anda …",
+   "o": [
+    "Melibatkan perempuan dan kelompok rentan",
+    "Membiarkan",
+    "Mengabaikan",
+    "Menunda",
+    "Menambah jumlah responden laki-laki agar data lebih banyak"
+   ],
+   "p": "Inklusi gender."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rumah ibadah rusak dan warga meminta bantuan kajian kelayakan. Anda …",
+   "o": [
+    "Membantu menghubungkan dengan dinas teknis tanpa membedakan agama",
+    "Menolak",
+    "Mengutamakan agama tertentu",
+    "Mengabaikan",
+    "Membantu hanya bila rumah ibadah itu milik agama mayoritas"
+   ],
+   "p": "Pelayanan adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga tidak percaya informasi BMKG karena dianggap 'orang pusat'. Anda …",
+   "o": [
+    "Membangun kepercayaan melalui tokoh lokal dan kehadiran langsung",
+    "Mengabaikan",
+    "Memaksa",
+    "Menyalahkan warga",
+    "Berhenti memberi informasi"
+   ],
+   "p": "Membangun kepercayaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim pascagempa berasal dari berbagai lembaga dan sering berselisih. Anda …",
+   "o": [
+    "Mendorong koordinasi dan tujuan bersama",
+    "Memihak lembaga sendiri",
+    "Mengundurkan diri",
+    "Membiarkan",
+    "Membagi wilayah kerja agar setiap lembaga bekerja sendiri-sendiri"
+   ],
+   "p": "Koordinasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anak-anak pengungsi trauma setiap ada gempa susulan. Anda …",
+   "o": [
+    "Mendukung edukasi sederhana bersama relawan psikososial",
+    "Mengabaikan",
+    "Menakut-nakuti",
+    "Menyuruh diam",
+    "Menyatakan bahwa gempa susulan tidak berbahaya sama sekali"
+   ],
+   "p": "Kepedulian."
+  }
+ ]
+}
