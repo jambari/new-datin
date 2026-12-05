@@ -1,0 +1,1309 @@
+{
+ "nomor": 18,
+ "judul": "Pengolahan Data Seismik dengan SeisComP dan ObsPy",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_muda",
+ "tema": "Alur SeisComP (messaging, binding, inventaris, locator, magnitudo), pengolahan waveform ObsPy (filter, koreksi respons, resampling, rotasi), TauP, picker otomatis dan pembelajaran mesin, kendali mutu, serta format dan layanan data",
+ "soal": [
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Pada SeisComP, modul yang bertugas sebagai perantara pesan antarmodul sekaligus menulis ke basis data adalah …",
+   "o": [
+    "scmaster",
+    "scolv yang dipakai operator untuk meninjau dan merevisi solusi",
+    "scrttv",
+    "scmv",
+    "scconfig"
+   ],
+   "p": "Modul lain berlangganan dan mengirim pesan ke grup-grup scmaster (PICK, AMPLITUDE, LOCATION, MAGNITUDE, EVENT, dan lain-lain)."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Modul SeisComP yang menghitung amplitudo (misalnya untuk ML dan mb) dari waveform setelah ada origin adalah …",
+   "o": [
+    "scamp",
+    "scevent",
+    "scmaster",
+    "slarchive yang menulis arsip SDS dari aliran SeedLink",
+    "scqc"
+   ],
+   "p": "scamp mengukur amplitudo; scmag kemudian mengubahnya menjadi magnitudo stasiun dan magnitudo jaringan."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Modul yang mengelompokkan beberapa origin dari sumber yang sama menjadi satu event dan memilih origin pilihan adalah …",
+   "o": [
+    "scevent",
+    "scamp",
+    "scautopick",
+    "seedlink",
+    "scdispatch yang mengirim objek dari berkas XML ke sistem"
+   ],
+   "p": "scevent mengasosiasikan origin berdasarkan waktu dan jarak lalu menentukan preferred origin dan magnitude sesuai prioritas."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Dalam SeisComP, binding (key file) stasiun berfungsi untuk …",
+   "o": [
+    "menghubungkan stasiun dengan parameter modul tertentu",
+    "menyimpan arsip waveform",
+    "mengatur basis data pengguna dan hak akses operator di ruang operasional",
+    "menggambar peta",
+    "mengirim email"
+   ],
+   "p": "Binding menentukan, misalnya, kanal deteksi untuk scautopick atau sumber SeedLink untuk stasiun itu. Konfigurasi modul berlaku umum, binding per stasiun."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Parameter binding global yang menentukan kanal yang dipakai untuk deteksi pada sebuah stasiun adalah …",
+   "o": [
+    "detecStream",
+    "seedlink.port",
+    "database.type",
+    "logging.level",
+    "map.zoom"
+   ],
+   "p": "detecStream (misalnya HH) dan detecLocid menentukan kanal deteksi dan penghitungan amplitudo."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Metadata StationXML dari FDSN dapat dimasukkan ke inventaris SeisComP dengan alat …",
+   "o": [
+    "fdsnxml2inv lalu scinv",
+    "scolv",
+    "scrttv",
+    "seedlink -v",
+    "slinktool -Q"
+   ],
+   "p": "fdsnxml2inv mengonversi StationXML menjadi format SeisComP XML, lalu import dan sinkronisasi ke basis data dilakukan dengan scinv atau scconfig."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Perintah 'slinktool -Q server:18000' dipakai untuk …",
+   "o": [
+    "menampilkan daftar aliran yang tersedia beserta waktu data terakhir",
+    "menghapus aliran SeedLink yang tidak lagi dipakai dari konfigurasi server pusat",
+    "mengubah laju sampel",
+    "menyalin basis data",
+    "menghitung magnitudo"
+   ],
+   "p": "Informasi waktu data terakhir per kanal membantu mendeteksi stasiun yang tertunda atau terputus."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "scxmldump dipakai untuk …",
+   "o": [
+    "mengekspor event, origin, atau inventaris dari basis data ke XML",
+    "mengirim waveform ke stasiun agar digitizer dapat memutar ulang rekaman lama",
+    "memperbaiki GPS",
+    "menghapus basis data",
+    "membuat binding"
+   ],
+   "p": "Contoh: scxmldump -E eventID -PAMf -o event.xml untuk mengekspor event lengkap dengan pick, amplitudo, dan magnitudo."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Locator bawaan SeisComP yang memakai tabel waktu tempuh 1-D dan banyak dipakai secara operasional adalah …",
+   "o": [
+    "LOCSAT",
+    "NonLinLoc yang mencari solusi probabilistik pada grid 3-D",
+    "HypoDD",
+    "Hypoinverse",
+    "VELEST"
+   ],
+   "p": "LOCSAT memakai tabel waktu tempuh model iasp91 atau tab. NonLinLoc tersedia sebagai plugin untuk model 3-D."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Magnitudo MLv di SeisComP dihitung dari amplitudo …",
+   "o": [
+    "komponen vertikal yang disimulasikan sebagai seismometer Wood-Anderson",
+    "komponen horizontal gelombang permukaan periode 20 s",
+    "gelombang P periode 1 s",
+    "fase W",
+    "durasi sinyal"
+   ],
+   "p": "MLv memakai komponen vertikal sehingga lebih praktis; ML klasik memakai rata-rata komponen horizontal."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Magnitudo yang dihitung SeisComP dari amplitudo gelombang P broadband untuk gempa sedang hingga besar adalah …",
+   "o": [
+    "mB",
+    "MLv",
+    "Md dari durasi rekaman",
+    "MLh",
+    "Mc"
+   ],
+   "p": "mB (broadband body wave) tidak sejenuh mb periode pendek dan dipakai bersama Mwp dan Mw(mB) untuk estimasi cepat."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Pada scolv, pick yang sudah ditandai tidak dipakai (weight nol) akan …",
+   "o": [
+    "tetap tersimpan tetapi tidak memengaruhi solusi lokasi",
+    "dihapus dari basis data",
+    "mengubah magnitudo menjadi nol dan menandai seluruh event sebagai palsu secara otomatis",
+    "dikirim ke stasiun",
+    "mematikan stasiun"
+   ],
+   "p": "Pick dinonaktifkan agar outlier tidak merusak solusi tanpa kehilangan jejak data."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Status evaluasi origin 'manual' dan 'confirmed' dalam SeisComP menunjukkan bahwa …",
+   "o": [
+    "solusi sudah ditinjau dan disetujui operator",
+    "solusi dibuat otomatis tanpa peninjauan dan belum boleh dirilis kepada publik",
+    "solusi dibatalkan",
+    "solusi berasal dari lembaga lain",
+    "stasiun mati"
+   ],
+   "p": "evaluationMode automatic/manual dan evaluationStatus preliminary/confirmed/reviewed/final/rejected mencatat riwayat peninjauan."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Untuk mempercepat deteksi gempa kecil di Papua tanpa memperbanyak deteksi palsu, langkah yang tepat pada scautopick adalah …",
+   "o": [
+    "menyetel filter dan ambang per stasiun sesuai karakter derau",
+    "menurunkan ambang ke nilai sangat kecil di semua stasiun agar tidak ada gempa yang terlewat",
+    "mematikan filter",
+    "menambah panjang LTA hingga satu jam",
+    "memakai satu stasiun saja"
+   ],
+   "p": "Ambang dan filter per stasiun yang disesuaikan dengan PSD derau memberi keseimbangan antara sensitivitas dan deteksi palsu."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Dalam ObsPy, objek Stream adalah …",
+   "o": [
+    "kumpulan objek Trace",
+    "satu rangkaian sampel tunggal",
+    "berkas metadata stasiun",
+    "katalog event",
+    "peta"
+   ],
+   "p": "Trace berisi data (numpy array) dan stats; Stream menampung banyak Trace dan menyediakan operasi kelompok seperti merge dan filter."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Atribut tr.stats.delta pada Trace menyatakan …",
+   "o": [
+    "selang waktu antarsampel dalam detik",
+    "jumlah sampel",
+    "waktu mulai rekaman dalam format UTCDateTime",
+    "nama stasiun",
+    "amplitudo maksimum"
+   ],
+   "p": "delta = 1 / sampling_rate. npts adalah jumlah sampel dan starttime waktu sampel pertama."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Urutan praproses yang benar sebelum memfilter waveform adalah …",
+   "o": [
+    "detrend lalu taper, kemudian filter",
+    "filter lalu detrend",
+    "taper lalu menghapus 50% data",
+    "langsung filter tanpa persiapan",
+    "resample ke 1 Hz lalu filter"
+   ],
+   "p": "Tren dan offset menimbulkan artefak filter; taper mengurangi efek tepi (ringing) pada awal dan akhir rekaman."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Opsi zerophase=True pada filter bandpass ObsPy berarti …",
+   "o": [
+    "filter diterapkan maju dan mundur sehingga tidak ada pergeseran fase",
+    "filter hanya bekerja pada frekuensi nol sehingga komponen DC dipertahankan seluruhnya",
+    "orde filter menjadi nol",
+    "data dikonversi ke frekuensi",
+    "filter tidak diterapkan"
+   ],
+   "p": "Filter kausal menggeser waktu tiba. Zero-phase menjaga waktu tiba tetapi dapat menimbulkan prekursor sebelum onset, sehingga untuk picking onset halus filter kausal kadang dipilih."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Parameter pre_filt pada remove_response dipakai untuk …",
+   "o": [
+    "membatasi pita frekuensi agar derau di luar pita sensor tidak teramplifikasi",
+    "menambah sampel",
+    "mengubah nama kanal sesuai konvensi SEED yang berlaku setelah respons instrumen dihapus dari data",
+    "menggabungkan trace",
+    "mengatur zona waktu"
+   ],
+   "p": "pre_filt berupa empat frekuensi sudut (f1, f2, f3, f4) yang menerapkan taper kosinus di domain frekuensi sebelum dekonvolusi."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Pada remove_response, output='DISP' menghasilkan data dalam satuan …",
+   "o": [
+    "meter (perpindahan)",
+    "m/s (kecepatan)",
+    "m/s² (percepatan)",
+    "counts",
+    "volt"
+   ],
+   "p": "Pilihan output: DISP, VEL, ACC, dan DEF (satuan asli respons)."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Parameter water_level pada dekonvolusi respons berfungsi untuk …",
+   "o": [
+    "mencegah pembagian oleh nilai respons yang sangat kecil",
+    "mengukur ketinggian air laut pada stasiun pesisir yang dilengkapi tide gauge",
+    "menentukan kedalaman sensor",
+    "mengatur warna grafik",
+    "menambah amplitudo sinyal"
+   ],
+   "p": "Di frekuensi dengan respons sangat kecil, pembagian langsung akan memperbesar derau. water_level (dB) membatasi penguatan maksimum."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "st.merge(method=1, fill_value='interpolate') dipakai untuk …",
+   "o": [
+    "menggabungkan trace yang terpotong dan mengisi celah dengan interpolasi",
+    "menghapus semua trace",
+    "memisahkan komponen",
+    "mengubah format ke SAC lalu menyimpan setiap trace dalam berkas terpisah sesuai kanal",
+    "menghitung PSD"
+   ],
+   "p": "Data yang tiba dalam potongan (misalnya akibat gangguan jaringan) perlu digabung sebelum analisis. Mengisi celah harus dicatat karena dapat memengaruhi hasil."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Menurunkan laju sampel dari 100 sps ke 20 sps tanpa aliasing paling aman dilakukan dengan …",
+   "o": [
+    "decimate atau resample yang menerapkan filter lolos-rendah terlebih dahulu",
+    "mengambil setiap sampel kelima tanpa filter karena data sudah terbebas dari derau frekuensi tinggi",
+    "mengubah nilai stats.sampling_rate saja",
+    "memotong data",
+    "menambah taper"
+   ],
+   "p": "Frekuensi di atas Nyquist baru (10 Hz) harus dihilangkan dulu. Mengubah stats saja tidak mengubah data dan menghasilkan waktu yang salah."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Untuk merotasi komponen N dan E menjadi radial dan transversal (ZNE → ZRT), parameter yang diperlukan adalah …",
+   "o": [
+    "back azimuth dari stasiun ke sumber",
+    "kedalaman gempa dan kecepatan gelombang S di kerak bagian atas",
+    "magnitudo",
+    "laju sampel",
+    "nama jaringan"
+   ],
+   "p": "st.rotate('NE->RT', back_azimuth=baz). Back azimuth dapat dihitung dari koordinat stasiun dan episenter dengan gps2dist_azimuth."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Klien FDSN di ObsPy (obspy.clients.fdsn.Client) memakai metode get_waveforms dengan argumen utama …",
+   "o": [
+    "network, station, location, channel, starttime, endtime",
+    "nama file dan direktori",
+    "lintang dan bujur saja",
+    "magnitudo dan kedalaman",
+    "alamat IP dan port SeedLink"
+   ],
+   "p": "get_stations mengambil metadata, get_events mengambil katalog. Argumen location dapat berupa '' atau '--' untuk lokasi kosong."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Hasil UTCDateTime('2026-01-01T00:00:00') + 3600 adalah …",
+   "o": [
+    "2026-01-01T01:00:00",
+    "2026-01-01T00:00:00 karena penambahan diabaikan",
+    "2026-02-12T00:00:00",
+    "3600",
+    "galat tipe data"
+   ],
+   "p": "Penambahan bilangan pada UTCDateTime ditafsirkan dalam detik."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Fungsi st.get_gaps() dipakai untuk …",
+   "o": [
+    "menampilkan celah dan tumpang tindih data dalam Stream",
+    "mengisi celah dengan nol secara otomatis lalu menyimpan Stream ke berkas baru",
+    "menghitung magnitudo",
+    "menghapus derau",
+    "mengubah satuan"
+   ],
+   "p": "Daftar celah membantu menilai kelengkapan data sebelum analisis atau saat kendali mutu arsip."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Fungsi obspy.signal.trigger.recursive_sta_lta dibandingkan classic_sta_lta …",
+   "o": [
+    "lebih efisien untuk data kontinu karena menghitung rata-rata secara rekursif",
+    "selalu memberi hasil identik dan lebih lambat karena harus menghitung ulang seluruh jendela setiap sampel",
+    "tidak memerlukan parameter panjang jendela",
+    "hanya untuk data percepatan",
+    "tidak dapat dipakai pada data nyata"
+   ],
+   "p": "Versi rekursif memakai pembobotan eksponensial sehingga cocok untuk pemrosesan waktu nyata."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Fungsi trigger_onset(cft, 3.5, 1.0) mengembalikan …",
+   "o": [
+    "indeks awal dan akhir saat fungsi karakteristik melewati ambang on dan off",
+    "magnitudo gempa",
+    "nilai STA saja",
+    "spektrum frekuensi dari bagian rekaman yang memicu detektor untuk analisis lanjutan",
+    "jumlah stasiun"
+   ],
+   "p": "Ambang on 3,5 memulai pemicu dan ambang off 1,0 mengakhirinya."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Modul obspy.taup dengan TauPyModel('iasp91') dipakai untuk …",
+   "o": [
+    "menghitung waktu tempuh teoretis fase seismik",
+    "menghitung momen tensor dari bentuk gelombang yang terekam di jaringan regional",
+    "membaca data SEED",
+    "mengoreksi respons",
+    "menggambar peta"
+   ],
+   "p": "model.get_travel_times(source_depth_in_km, distance_in_degree, phase_list) memberi waktu tiba P, S, pP, PcP, dan lainnya."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Kelas PPSD di ObsPy menghitung …",
+   "o": [
+    "distribusi probabilitas densitas spektral daya derau stasiun",
+    "lokasi gempa",
+    "magnitudo momen setiap gempa yang terekam oleh stasiun dalam periode pengamatan",
+    "waktu tempuh",
+    "mekanisme fokus"
+   ],
+   "p": "PPSD (McNamara & Buland) menumpuk PSD dari banyak segmen sehingga pola derau harian dan musiman terlihat, dibandingkan dengan NLNM/NHNM."
+  },
+  {
+   "k": "T",
+   "t": "ObsPy",
+   "q": "Format katalog event berbasis XML yang didukung ObsPy melalui read_events dan merupakan standar FDSN adalah …",
+   "o": [
+    "QuakeML",
+    "StationXML",
+    "miniSEED",
+    "SAC",
+    "GSE2"
+   ],
+   "p": "QuakeML menyimpan origin, magnitudo, pick, dan amplitudo; StationXML untuk metadata stasiun."
+  },
+  {
+   "k": "T",
+   "t": "Picker",
+   "q": "Picker berbasis Akaike Information Criterion (AIC) menentukan onset pada titik …",
+   "o": [
+    "minimum fungsi AIC yang memisahkan derau dan sinyal",
+    "amplitudo maksimum",
+    "nilai STA/LTA terbesar",
+    "akhir rekaman",
+    "titik tengah jendela"
+   ],
+   "p": "AIC memodelkan segmen sebelum dan sesudah sebagai dua proses berbeda; minimumnya menunjukkan perubahan statistik paling jelas, sering dipakai untuk memperhalus pick STA/LTA."
+  },
+  {
+   "k": "T",
+   "t": "Picker",
+   "q": "Mengapa pick gelombang S otomatis lebih sulit daripada P?",
+   "o": [
+    "S tiba di tengah coda P sehingga kontras sinyal-derau rendah",
+    "gelombang S selalu lebih kecil dari P sehingga sering tidak terlihat di atas derau latar",
+    "S hanya tercatat di komponen vertikal",
+    "S tiba sebelum P",
+    "S tidak ada pada gempa lokal"
+   ],
+   "p": "Komponen horizontal dan transformasi polarisasi membantu, tetapi coda P menurunkan kontras onset S."
+  },
+  {
+   "k": "T",
+   "t": "Pembelajaran mesin",
+   "q": "Keluaran model PhaseNet untuk setiap sampel waveform adalah …",
+   "o": [
+    "probabilitas P, S, dan derau",
+    "magnitudo gempa",
+    "koordinat episenter",
+    "momen tensor",
+    "nilai PGA"
+   ],
+   "p": "Puncak probabilitas di atas ambang dipilih sebagai pick, lalu dikirim ke asosiator seperti GaMMA atau REAL."
+  },
+  {
+   "k": "T",
+   "t": "Pembelajaran mesin",
+   "q": "Asosiator fase dalam alur pembelajaran mesin berfungsi untuk …",
+   "o": [
+    "mengelompokkan pick dari banyak stasiun ke event yang sama",
+    "membuat pick baru",
+    "menghapus semua pick yang tidak memiliki probabilitas di atas ambang lalu membuat pick baru",
+    "mengubah format data",
+    "menghitung derau"
+   ],
+   "p": "Tanpa asosiasi, ribuan pick tidak dapat dijadikan lokasi. Asosiator mencari kombinasi waktu tiba yang konsisten dengan satu sumber."
+  },
+  {
+   "k": "T",
+   "t": "Pembelajaran mesin",
+   "q": "Menurunkan ambang probabilitas picker pembelajaran mesin akan …",
+   "o": [
+    "menambah pick gempa kecil sekaligus menambah pick palsu",
+    "mengurangi semua pick",
+    "tidak berpengaruh",
+    "meningkatkan akurasi magnitudo karena lebih banyak stasiun yang dipakai dalam rata-rata",
+    "mempercepat server"
+   ],
+   "p": "Pilihan ambang adalah kompromi recall dan presisi; evaluasi dengan katalog manual lokal membantu memilih nilai."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi",
+   "q": "Pada solusi lokasi, waktu asal dan kedalaman sering saling tukar (trade-off) karena …",
+   "o": [
+    "keduanya sama-sama menggeser waktu tiba di semua stasiun yang jauh",
+    "kedalaman tidak memengaruhi waktu tiba di stasiun mana pun sehingga hanya waktu asal yang berubah",
+    "waktu asal selalu diketahui",
+    "stasiun tidak memiliki jam",
+    "model kecepatan tidak dipakai"
+   ],
+   "p": "Tanpa stasiun dekat atau fase kedalaman (pP, sP), menambah kedalaman dapat dikompensasi waktu asal yang lebih awal."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi",
+   "q": "Ellips kesalahan episenter yang sangat memanjang ke satu arah biasanya disebabkan …",
+   "o": [
+    "stasiun terkonsentrasi di satu sisi sehingga gap besar",
+    "jumlah stasiun sangat banyak dan merata di sekeliling episenter dengan jarak yang seragam",
+    "model kecepatan sempurna",
+    "kedalaman nol",
+    "magnitudo besar"
+   ],
+   "p": "Gempa di laut utara Papua yang hanya terekam stasiun di daratan sering memiliki ellips memanjang tegak lurus garis pantai."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi",
+   "q": "RMS residual yang kecil tetapi gap 300° menunjukkan bahwa …",
+   "o": [
+    "solusi cocok dengan data tetapi lokasinya kurang terkekang",
+    "solusi pasti akurat",
+    "data penuh kesalahan",
+    "magnitudo salah",
+    "kedalaman pasti benar"
+   ],
+   "p": "RMS kecil hanya berarti data konsisten dengan solusi. Geometri yang buruk tetap membuat ketidakpastian lokasi besar."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi",
+   "q": "Menambahkan stasiun dari jaringan tetangga (misalnya Papua Nugini) dalam lokasi gempa perbatasan akan …",
+   "o": [
+    "memperkecil gap dan memperbaiki kekangan lokasi",
+    "selalu merusak solusi",
+    "tidak berpengaruh",
+    "mengubah magnitudo menjadi nol",
+    "membuat kedalaman tetap"
+   ],
+   "p": "Pertukaran data regional penting untuk gempa di sekitar perbatasan dan lepas pantai."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo",
+   "q": "Simulasi seismometer Wood-Anderson untuk ML memakai karakteristik periode alami sekitar …",
+   "o": [
+    "0,8 detik dengan redaman sekitar 0,7",
+    "20 detik",
+    "1 jam",
+    "0,01 detik",
+    "100 detik"
+   ],
+   "p": "Standar WA: periode 0,8 s, redaman 0,7, dan pembesaran nominal 2.080 (IASPEI); nilai lama 2.800."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo",
+   "q": "Magnitudo stasiun yang sangat menyimpang dari median jaringan sebaiknya …",
+   "o": [
+    "diperiksa penyebabnya dan dikeluarkan bila outlier",
+    "dipakai sebagai nilai akhir",
+    "dirata-rata tanpa pemeriksaan",
+    "dikali dua",
+    "diabaikan selamanya tanpa memeriksa metadata"
+   ],
+   "p": "Outlier sering disebabkan respons instrumen salah, clipping, atau derau. SeisComP memakai trimmed mean atau median untuk mengurangi pengaruhnya."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo",
+   "q": "Magnitudo yang dihitung dari stasiun dengan metadata gain salah 10 kali akan menyimpang sekitar …",
+   "o": [
+    "1 satuan magnitudo",
+    "0,01 satuan",
+    "10 satuan",
+    "tidak berubah",
+    "5 satuan"
+   ],
+   "p": "Magnitudo berbasis log amplitudo, sehingga kesalahan faktor 10 menggeser magnitudo sebesar 1."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Polaritas komponen vertikal yang terbalik pada sebuah stasiun dapat dideteksi dengan …",
+   "o": [
+    "membandingkan gerakan awal P teleseismik dengan stasiun tetangga",
+    "melihat nama kanal",
+    "menghitung laju sampel yang sebenarnya dari jumlah sampel per hari di arsip",
+    "memeriksa suhu sensor",
+    "mengecek alamat IP"
+   ],
+   "p": "Gempa teleseismik besar memberi gerakan awal yang sama di stasiun berdekatan. Polaritas terbalik merusak solusi mekanisme fokus."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Kesalahan waktu stasiun beberapa detik dapat diidentifikasi dari …",
+   "o": [
+    "residual waktu tiba yang konsisten di banyak gempa",
+    "satu residual besar saja pada gempa terakhir yang dianalisis oleh operator",
+    "nilai PGA",
+    "jumlah kanal",
+    "nama stasiun"
+   ],
+   "p": "Residual sistematis searah pada semua gempa menunjukkan masalah waktu, sedangkan residual acak terkait pick atau model."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Orientasi komponen horizontal sensor yang salah dapat diperiksa dengan …",
+   "o": [
+    "analisis polarisasi gelombang Rayleigh atau P dari gempa jauh",
+    "membaca label kabel",
+    "mengukur tegangan baterai dan arus pengisian panel surya di stasiun",
+    "melihat laju sampel",
+    "menghitung RMS lokasi"
+   ],
+   "p": "Metode polarisasi membandingkan arah gerakan partikel dengan back azimuth teoretis untuk mengukur penyimpangan orientasi."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Sinyal berbentuk lonjakan satu sampel dengan amplitudo sangat besar di semua kanal secara bersamaan biasanya adalah …",
+   "o": [
+    "glitch instrumen atau gangguan elektronik",
+    "gelombang P gempa besar yang terekam serentak oleh seluruh komponen sensor",
+    "gelombang permukaan",
+    "mikroseismik",
+    "gelombang tsunami"
+   ],
+   "p": "Gempa nyata memiliki onset dan durasi fisik; glitch satu sampel serentak menunjukkan masalah digitizer atau catu daya."
+  },
+  {
+   "k": "T",
+   "t": "Format data",
+   "q": "Rekaman miniSEED disimpan dalam blok (record) yang umumnya berukuran …",
+   "o": [
+    "512 atau 4096 byte",
+    "1 byte",
+    "1 MB per sampel",
+    "100 MB",
+    "tidak memiliki ukuran tetap sama sekali"
+   ],
+   "p": "Data dikompres (biasanya Steim-1 atau Steim-2) per record dengan header waktu dan kode kanal."
+  },
+  {
+   "k": "T",
+   "t": "Format data",
+   "q": "Kompresi Steim-2 pada miniSEED efektif karena …",
+   "o": [
+    "menyimpan selisih antarsampel yang umumnya kecil",
+    "membuang sampel bernilai kecil",
+    "menurunkan laju sampel",
+    "mengubah data menjadi gambar",
+    "menghapus header"
+   ],
+   "p": "Kompresi lossless berbasis perbedaan; data derau rendah terkompres lebih baik."
+  },
+  {
+   "k": "T",
+   "t": "Format data",
+   "q": "miniSEED versi 3 (FDSN 2023) memperkenalkan perubahan antara lain …",
+   "o": [
+    "pengenal sumber (Source ID) berbasis URN dan header yang lebih fleksibel",
+    "penghapusan kompresi",
+    "batas laju sampel 1 sps",
+    "format teks",
+    "hanya untuk data meteorologi"
+   ],
+   "p": "Format baru memakai FDSN Source Identifiers (misalnya FDSN:IA_JAY__H_H_Z) dan header ekstra berbasis JSON."
+  },
+  {
+   "k": "T",
+   "t": "Layanan data",
+   "q": "Layanan FDSN web service untuk mengambil metadata stasiun adalah …",
+   "o": [
+    "fdsnws-station",
+    "fdsnws-dataselect yang mengirim waveform dalam miniSEED",
+    "fdsnws-event",
+    "SeedLink",
+    "ArcLink"
+   ],
+   "p": "fdsnws-station mengembalikan StationXML atau teks pada level network, station, channel, atau response."
+  },
+  {
+   "k": "T",
+   "t": "Layanan data",
+   "q": "Perbedaan utama SeedLink dan fdsnws-dataselect adalah …",
+   "o": [
+    "SeedLink untuk aliran waktu nyata, dataselect untuk permintaan arsip",
+    "keduanya sama",
+    "SeedLink hanya untuk metadata",
+    "dataselect hanya untuk waktu nyata",
+    "SeedLink memakai HTTP"
+   ],
+   "p": "SeedLink adalah protokol TCP untuk streaming, dataselect adalah HTTP request-response untuk rentang waktu tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Waktu tempuh",
+   "q": "Pada jarak episenter 30°, waktu tiba P teleseismik dari gempa dangkal sekitar …",
+   "o": [
+    "6 menit",
+    "30 detik",
+    "30 menit",
+    "2 jam",
+    "5 detik"
+   ],
+   "p": "Menurut iasp91, P pada 30° tiba sekitar 6 menit 10 detik setelah waktu asal."
+  },
+  {
+   "k": "T",
+   "t": "Waktu tempuh",
+   "q": "Fase PKP tidak teramati pada jarak sekitar 103°–142° karena …",
+   "o": [
+    "zona bayangan akibat pembiasan di inti luar",
+    "gelombang P tidak merambat di mantel",
+    "inti dalam menyerap seluruh energi",
+    "stasiun tidak ada di jarak tersebut",
+    "kesalahan perangkat lunak"
+   ],
+   "p": "Kecepatan P turun drastis di inti luar sehingga sinar dibelokkan dan membentuk zona bayangan P."
+  },
+  {
+   "k": "T",
+   "t": "Otomasi",
+   "q": "Skrip pengolahan yang dijalankan otomatis setiap ada event baru di SeisComP sebaiknya …",
+   "o": [
+    "mencatat log, menangani kegagalan, dan tidak memblokir modul inti",
+    "dijalankan sebagai root tanpa log agar tidak terhambat masalah izin berkas",
+    "menghapus event lama",
+    "mengubah konfigurasi scmaster",
+    "mengirim email ke semua pegawai"
+   ],
+   "p": "Skrip yang gagal tidak boleh mengganggu alur operasional; log memudahkan pelacakan."
+  },
+  {
+   "k": "T",
+   "t": "Otomasi",
+   "q": "Penyimpanan versi skrip pengolahan dengan Git bermanfaat untuk …",
+   "o": [
+    "melacak perubahan dan memulihkan versi sebelumnya",
+    "mempercepat CPU",
+    "mengompres data waveform",
+    "menggantikan cadangan data",
+    "menyinkronkan waktu"
+   ],
+   "p": "Riwayat perubahan memudahkan audit dan pemulihan bila perubahan menimbulkan masalah."
+  },
+  {
+   "k": "T",
+   "t": "Otomasi",
+   "q": "Memproses arsip SDS satu tahun dengan ObsPy secara efisien sebaiknya dilakukan dengan …",
+   "o": [
+    "membaca per hari per kanal memakai SDS Client dan memproses bertahap",
+    "membaca seluruh tahun sekaligus ke memori agar pemrosesan berlangsung dalam satu tahap",
+    "menyalin ke satu berkas besar",
+    "mengonversi ke teks",
+    "memproses manual"
+   ],
+   "p": "obspy.clients.filesystem.sds.Client membaca potongan sesuai kebutuhan sehingga memori tidak habis."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Spektrogram dipakai dalam analisis rekaman untuk …",
+   "o": [
+    "melihat perubahan kandungan frekuensi terhadap waktu",
+    "menentukan lokasi gempa dari satu stasiun memakai pola frekuensi gelombang P",
+    "menghitung momen tensor",
+    "membaca metadata",
+    "mengukur kedalaman Moho"
+   ],
+   "p": "Spektrogram membantu membedakan gempa tektonik, tremor vulkanik, derau manusia, dan gangguan instrumen."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Korelasi silang (cross-correlation) waveform gempa-gempa berdekatan bermanfaat untuk …",
+   "o": [
+    "mendeteksi gempa serupa dan memperoleh selisih waktu tiba yang presisi",
+    "menghitung magnitudo momen",
+    "menghapus respons instrumen",
+    "menentukan polaritas sensor",
+    "menyimpan data"
+   ],
+   "p": "Template matching dapat menemukan gempa kecil yang terlewat dan menghasilkan data untuk relokasi presisi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan bahwa magnitudo gempa yang sudah dirilis dihitung dengan metadata yang salah. Anda …",
+   "o": [
+    "Melaporkan dan mengusulkan pemutakhiran sesuai prosedur",
+    "Membiarkan karena sudah rilis",
+    "Mengubah diam-diam",
+    "Menyalahkan teknisi",
+    "Menunggu ada yang bertanya tentang perbedaan magnitudo tersebut"
+   ],
+   "p": "Koreksi terbuka menjaga kredibilitas."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Skrip yang Anda tulis diakui rekan sebagai karyanya dalam laporan. Anda …",
+   "o": [
+    "Membicarakan dengan rekan secara baik-baik",
+    "Mendiamkan",
+    "Memprotes di grup",
+    "Menghapus skrip",
+    "Melaporkan rekan kepada pimpinan tanpa membicarakannya terlebih dahulu"
+   ],
+   "p": "Menyelesaikan secara dewasa."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta menghapus event gempa kecil dari katalog karena 'mengganggu statistik'. Anda …",
+   "o": [
+    "Menolak dan menjelaskan pentingnya katalog lengkap",
+    "Menghapus",
+    "Memindahkan ke katalog lain",
+    "Mengubah magnitudo",
+    "Menghapus sebagian event yang paling kecil saja agar tidak terlalu terlihat"
+   ],
+   "p": "Integritas data katalog."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Teknisi melaporkan stasiun sudah normal, tetapi data Anda menunjukkan polaritas terbalik. Anda …",
+   "o": [
+    "Menyampaikan bukti dan memeriksa bersama",
+    "Mengabaikan",
+    "Menyalahkan teknisi",
+    "Membalik data diam-diam di server pusat agar analisis tetap berjalan",
+    "Mematikan stasiun"
+   ],
+   "p": "Kerjasama berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Analis shift lain memakai versi skrip berbeda sehingga hasil tidak konsisten. Anda …",
+   "o": [
+    "Mengusulkan repositori bersama dan versi baku",
+    "Memakai versi sendiri",
+    "Mengabaikan",
+    "Mengkritik",
+    "Menghapus skrip mereka"
+   ],
+   "p": "Standardisasi kerja tim."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Peneliti universitas meminta bantuan memproses data untuk penelitiannya. Anda …",
+   "o": [
+    "Membantu sesuai kebijakan dan kapasitas",
+    "Menolak",
+    "Meminta imbalan",
+    "Memberi seluruh akses server",
+    "Membantu dengan syarat nama Anda dicantumkan sebagai penulis utama"
+   ],
+   "p": "Kolaborasi sesuai aturan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Rekan bertanya mengapa magnitudo otomatis berbeda dari manual. Anda …",
+   "o": [
+    "Menjelaskan perbedaan data dan metode dengan sederhana",
+    "Menyuruh membaca manual",
+    "Mengabaikan",
+    "Menjawab singkat 'beda saja'",
+    "Menjelaskan seluruh rumus magnitudo secara lengkap tanpa melihat kebutuhan penanya"
+   ],
+   "p": "Komunikasi sesuai kebutuhan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menemukan bug pada skrip operasional yang dipakai banyak orang. Anda …",
+   "o": [
+    "Memberi tahu pengguna dan memperbaikinya segera",
+    "Memperbaiki diam-diam tanpa memberi tahu pengguna agar tidak menimbulkan kekhawatiran",
+    "Membiarkan",
+    "Menyalahkan pembuat",
+    "Menunggu"
+   ],
+   "p": "Keterbukaan terhadap pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan meminta ringkasan kinerja pemrosesan otomatis bulan ini. Anda …",
+   "o": [
+    "Menyajikan indikator utama dan grafik ringkas",
+    "Mengirim log mentah",
+    "Menulis laporan panjang",
+    "Menunda",
+    "Mengirim seluruh konfigurasi sistem beserta penjelasan setiap parameter"
+   ],
+   "p": "Informasi ringkas untuk pengambil keputusan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Banyak deteksi palsu dari satu stasiun berderau. Anda …",
+   "o": [
+    "Menganalisis derau dan menyesuaikan parameter deteksi",
+    "Mematikan stasiun",
+    "Membiarkan",
+    "Menunggu teknisi",
+    "Menaikkan ambang deteksi di seluruh jaringan agar deteksi palsu berkurang"
+   ],
+   "p": "Solusi tepat sasaran."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Pemrosesan ulang katalog setahun memakan waktu terlalu lama. Anda …",
+   "o": [
+    "Mengoptimalkan skrip dan memproses paralel",
+    "Menunggu",
+    "Mengurangi data",
+    "Menghentikan",
+    "Memproses manual"
+   ],
+   "p": "Efisiensi berbasis perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Uji coba picker pembelajaran mesin menunjukkan deteksi gempa kecil bertambah dua kali lipat. Anda …",
+   "o": [
+    "Memvalidasi dengan katalog manual sebelum mengusulkan pemakaian operasional",
+    "Langsung memakai",
+    "Mengabaikan",
+    "Menghapus hasil",
+    "Melaporkan peningkatan dua kali lipat tanpa validasi agar usulan cepat disetujui"
+   ],
+   "p": "Inovasi dengan validasi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Masyarakat meminta data gempa di sekitar desanya untuk pembangunan rumah. Anda …",
+   "o": [
+    "Memberikan informasi sesuai prosedur dengan penjelasan",
+    "Menolak",
+    "Memberikan data mentah",
+    "Meminta imbalan",
+    "Menyuruh mencari sendiri"
+   ],
+   "p": "Pelayanan informasi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Instansi lain meminta katalog gempa dalam format tertentu. Anda …",
+   "o": [
+    "Menyiapkan sesuai format bila memungkinkan dan sesuai aturan",
+    "Menolak",
+    "Mengirim format apa adanya",
+    "Menunda",
+    "Mengirim katalog apa adanya dan meminta instansi tersebut mengubah formatnya sendiri"
+   ],
+   "p": "Layanan berorientasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Mahasiswa bertanya cara mengakses data BMKG. Anda …",
+   "o": [
+    "Menjelaskan prosedur dan layanan yang tersedia",
+    "Menolak",
+    "Memberi akses pribadi",
+    "Mengabaikan",
+    "Meminta imbalan"
+   ],
+   "p": "Pelayanan informatif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda ingin mempelajari pemrograman Python lebih dalam. Anda …",
+   "o": [
+    "Belajar terstruktur dan menerapkan pada tugas nyata",
+    "Menunggu pelatihan",
+    "Menghindari",
+    "Meminta rekan membuat skrip",
+    "Belajar hanya pada akhir pekan tanpa pernah menerapkannya pada pekerjaan"
+   ],
+   "p": "Belajar dan menerapkan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Rekan senior belum terbiasa memakai ObsPy. Anda …",
+   "o": [
+    "Menawarkan sesi berbagi dengan contoh sederhana",
+    "Membiarkan",
+    "Mengejek",
+    "Mengerjakan semua tugasnya",
+    "Menunggu diminta"
+   ],
+   "p": "Berbagi pengetahuan dengan hormat."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda gagal mengikuti seleksi pelatihan internasional. Anda …",
+   "o": [
+    "Mengevaluasi kekurangan dan memperbaikinya",
+    "Menyerah",
+    "Menyalahkan panitia",
+    "Mengeluh",
+    "Tidak mendaftar lagi karena seleksi tersebut dianggap tidak adil"
+   ],
+   "p": "Belajar dari kegagalan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "SeisComP akan ditingkatkan ke versi baru. Anda …",
+   "o": [
+    "Menguji di server uji dan menyiapkan rencana rollback",
+    "Langsung memperbarui server operasional",
+    "Menolak",
+    "Menunggu",
+    "Memperbarui di jam sibuk"
+   ],
+   "p": "Perubahan terkendali."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format arsip berubah dan skrip lama tidak berfungsi. Anda …",
+   "o": [
+    "Memperbarui skrip dan mendokumentasikan perubahan",
+    "Mengeluh",
+    "Kembali ke format lama",
+    "Mengabaikan",
+    "Meminta format arsip dikembalikan ke format lama agar skrip tetap dapat dipakai"
+   ],
+   "p": "Adaptasi terhadap perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Gempa terjadi saat dua stasiun kunci mati dan solusi otomatis meragukan. Anda …",
+   "o": [
+    "Merevisi dengan stasiun yang ada dan menandai ketidakpastian",
+    "Menunda informasi",
+    "Merilis otomatis tanpa periksa",
+    "Menunggu stasiun hidup",
+    "Menebak lokasi"
+   ],
+   "p": "Keputusan dengan data yang ada."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Server pemrosesan utama bermasalah saat ada gempa. Anda …",
+   "o": [
+    "Beralih ke sistem cadangan sesuai prosedur",
+    "Memperbaiki server dulu",
+    "Menunggu",
+    "Mematikan semua sistem",
+    "Menghubungi vendor dan menunggu jawaban sebelum memproses gempa tersebut"
+   ],
+   "p": "Prosedur cadangan menjaga layanan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil relokasi Anda tidak mendukung hipotesis atasan tentang sesar tertentu. Anda …",
+   "o": [
+    "Menyampaikan hasil apa adanya beserta ketidakpastiannya",
+    "Menyesuaikan hasil",
+    "Menunda pelaporan",
+    "Membuang data yang tidak cocok",
+    "Menyampaikan hanya hasil yang mendukung hipotesis atasan agar diskusi berjalan lancar"
+   ],
+   "p": "Kejujuran ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua analis berbeda pendapat tentang kedalaman gempa yang akan dirilis. Anda sebagai penanggung jawab shift …",
+   "o": [
+    "Memutuskan berdasarkan data dan prosedur lalu mencatat alasannya",
+    "Memilih rata-rata",
+    "Menunda rilis",
+    "Mengikuti analis senior",
+    "Meminta keduanya memproses ulang sampai sepakat walaupun batas waktu rilis terlewati"
+   ],
+   "p": "Keputusan tepat waktu berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit memutuskan beralih dari skrip pribadi ke pipeline bersama yang baru. Anda …",
+   "o": [
+    "Membantu migrasi dan menguji pipeline baru",
+    "Tetap memakai skrip sendiri",
+    "Menolak",
+    "Menunggu",
+    "Memakai pipeline baru tetapi tetap menjalankan skrip lama tanpa memberi tahu tim"
+   ],
+   "p": "Mendukung perubahan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain kesulitan memahami istilah teknis berbahasa Inggris. Anda …",
+   "o": [
+    "Membantu menjelaskan dengan sabar",
+    "Mengejek",
+    "Membiarkan",
+    "Menyuruh kursus",
+    "Mengirim tautan kamus daring dan meninggalkannya"
+   ],
+   "p": "Saling membantu."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup kerja ramai dengan perdebatan politik yang memanas. Anda …",
+   "o": [
+    "Mengajak kembali fokus pada pekerjaan",
+    "Ikut berdebat untuk meluruskan pendapat yang keliru",
+    "Keluar grup",
+    "Menyebarkan",
+    "Memihak"
+   ],
+   "p": "Menjaga suasana kerja."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat suatu kampung menganggap gempa sebagai tanda kemarahan leluhur. Anda …",
+   "o": [
+    "Menghormati keyakinan sambil menjelaskan penyebab gempa",
+    "Menertawakan",
+    "Membantah keras",
+    "Mengabaikan",
+    "Menyampaikan bahwa keyakinan mereka keliru dan harus ditinggalkan"
+   ],
+   "p": "Menghormati budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda ditempatkan di Papua dan belum mengenal budaya setempat. Anda …",
+   "o": [
+    "Belajar dan menyesuaikan diri",
+    "Menutup diri",
+    "Meminta pindah",
+    "Mengeluh",
+    "Hanya bergaul dengan pegawai dari daerah asal Anda"
+   ],
+   "p": "Adaptasi budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama sedang berpuasa saat jadwal kerja padat. Anda …",
+   "o": [
+    "Menghormati dan menyesuaikan bila memungkinkan",
+    "Mengabaikan",
+    "Makan di depannya",
+    "Menyindir",
+    "Meminta ia tidak berpuasa selama jadwal kerja padat agar tetap produktif"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta penjelasan gempa dalam bahasa daerah. Anda …",
+   "o": [
+    "Meminta bantuan tokoh lokal menerjemahkan",
+    "Menolak",
+    "Memakai istilah teknis",
+    "Mengabaikan",
+    "Menjelaskan dalam bahasa Indonesia saja karena itu bahasa resmi negara"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah dianggap lambat oleh tim pusat. Anda …",
+   "o": [
+    "Melihat kinerja secara objektif dan membantu",
+    "Ikut menilai",
+    "Diam",
+    "Menyebarkan",
+    "Mengusulkan agar rekan tersebut dikembalikan ke daerah asalnya"
+   ],
+   "p": "Objektivitas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Konflik antarkampung menghambat akses ke stasiun. Anda …",
+   "o": [
+    "Berkoordinasi dengan aparat dan tokoh setempat",
+    "Memaksa masuk",
+    "Memihak",
+    "Meninggalkan stasiun",
+    "Mengabaikan"
+   ],
+   "p": "Netral dan koordinatif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan muda dari Indonesia timur memiliki ide pengolahan data yang baik. Anda …",
+   "o": [
+    "Mendukung dan membantu mengembangkannya",
+    "Mengabaikan",
+    "Mengambil alih",
+    "Meremehkan",
+    "Menyarankan ia menunggu sampai lebih senior sebelum mengajukan ide"
+   ],
+   "p": "Mendukung potensi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai dari agama minoritas tidak diberi waktu ibadah. Anda …",
+   "o": [
+    "Mengusulkan pengaturan yang adil",
+    "Membiarkan",
+    "Mengabaikan karena urusan ibadah adalah tanggung jawab pribadi pegawai",
+    "Menyindir",
+    "Pergi"
+   ],
+   "p": "Keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Video gempa hoaks yang menyudutkan suku tertentu viral. Anda …",
+   "o": [
+    "Meluruskan dengan informasi resmi dan mengajak tidak menyebar",
+    "Ikut menyebar",
+    "Diam",
+    "Menghapus akun",
+    "Membalas dengan komentar keras di media sosial"
+   ],
+   "p": "Meluruskan dan menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat menolak pemasangan alat di tempat sakral. Anda …",
+   "o": [
+    "Menghormati dan mencari lokasi alternatif",
+    "Memasang paksa",
+    "Membayar",
+    "Meminta aparat",
+    "Mengabaikan"
+   ],
+   "p": "Menghormati adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat nasional memakai contoh yang hanya relevan untuk Jawa. Anda …",
+   "o": [
+    "Mengusulkan contoh dari berbagai wilayah",
+    "Diam",
+    "Protes keras",
+    "Keluar",
+    "Menerima saja karena sebagian besar pegawai memang berada di Jawa"
+   ],
+   "p": "Keterwakilan wilayah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan sering mengucapkan kata kasar tentang daerah lain. Anda …",
+   "o": [
+    "Mengingatkannya secara santun",
+    "Ikut",
+    "Diam",
+    "Melapor",
+    "Menjauhi"
+   ],
+   "p": "Teguran santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim survei lapangan terdiri dari berbagai suku dan agama. Anda …",
+   "o": [
+    "Membangun kebersamaan dan saling menghargai",
+    "Membagi berdasarkan suku",
+    "Mengutamakan kelompok sendiri",
+    "Membiarkan",
+    "Meminta setiap kelompok menyiapkan kebutuhannya sendiri agar tidak ada perselisihan"
+   ],
+   "p": "Kebersamaan."
+  }
+ ]
+}
