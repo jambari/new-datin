@@ -1,0 +1,1309 @@
+{
+ "nomor": 27,
+ "judul": "Agroklimatologi Terapan dan Meteorologi Kualitas Udara",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_muda",
+ "tema": "Kebutuhan air tanaman (FAO-56), air tanah tersedia dan neraca air, derajat hari tumbuh, indeks vegetasi satelit, layanan iklim pertanian, stabilitas atmosfer dan dispersi polutan, tinggi pencampuran, lintasan balik, gas rumah kaca dan GAW, kebakaran gambut, serta kendali mutu data kualitas udara",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Menurut FAO-56, evapotranspirasi tanaman (ETc) dihitung dari …",
+   "o": [
+    "ETc = Kc × ETo",
+    "ETc = ETo − Kc",
+    "ETc = curah hujan × Kc",
+    "ETc = ETo / suhu udara rata-rata harian dikali koefisien tanah",
+    "ETc = Kc²"
+   ],
+   "p": "Kc koefisien tanaman yang berubah menurut fase pertumbuhan; ETo evapotranspirasi acuan rumput."
+  },
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Bila ETo = 5 mm/hari dan Kc fase pertengahan padi = 1,2, maka ETc adalah …",
+   "o": [
+    "6,0 mm/hari",
+    "4,2 mm/hari",
+    "3,8 mm/hari",
+    "6,2 mm/hari",
+    "5,0 mm/hari karena Kc tidak berpengaruh pada fase pertengahan"
+   ],
+   "p": "5 × 1,2 = 6,0 mm/hari."
+  },
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Nilai Kc umumnya paling tinggi pada fase …",
+   "o": [
+    "pertengahan (mid-season) ketika tajuk menutup penuh",
+    "awal tanam",
+    "pemasakan",
+    "pemanenan",
+    "persemaian ketika daun masih sedikit dan tanah sebagian besar terbuka"
+   ],
+   "p": "Pada fase pertengahan, luas daun maksimum sehingga transpirasi terbesar."
+  },
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Metode Hargreaves untuk ETo sering dipakai bila …",
+   "o": [
+    "data yang tersedia hanya suhu maksimum dan minimum",
+    "data angin, radiasi, dan kelembapan lengkap",
+    "tersedia lisimeter",
+    "wilayah bersalju",
+    "pengukuran fluks eddy covariance tersedia setiap jam untuk seluruh musim"
+   ],
+   "p": "Hargreaves memakai suhu dan radiasi ekstraterestrial; Penman-Monteith tetap acuan bila data lengkap."
+  },
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Curah hujan efektif bagi tanaman adalah …",
+   "o": [
+    "bagian curah hujan yang tersimpan di zona akar dan dapat dipakai tanaman",
+    "seluruh hujan yang turun",
+    "hujan yang menguap",
+    "hujan di atas 100 mm",
+    "air yang mengalir sebagai limpasan permukaan menuju sungai terdekat"
+   ],
+   "p": "Limpasan dan perkolasi dalam tidak dapat dimanfaatkan tanaman."
+  },
+  {
+   "k": "T",
+   "t": "Kebutuhan air tanaman",
+   "q": "Faktor respons hasil (Ky) dalam FAO-33 menyatakan …",
+   "o": [
+    "kepekaan penurunan hasil terhadap kekurangan air",
+    "jumlah pupuk",
+    "luas lahan",
+    "suhu optimum",
+    "harga jual hasil panen per kilogram di tingkat petani"
+   ],
+   "p": "Ky > 1 berarti hasil turun lebih besar secara relatif daripada defisit evapotranspirasi."
+  },
+  {
+   "k": "T",
+   "t": "Air tanah",
+   "q": "Kapasitas lapang (field capacity) adalah …",
+   "o": [
+    "kadar air tanah setelah air gravitasi terdrainase",
+    "tanah jenuh sepenuhnya",
+    "tanah kering oven",
+    "titik ketika tanaman layu permanen",
+    "kadar air tanah tepat setelah hujan lebat ketika pori makro masih terisi air"
+   ],
+   "p": "Biasanya dicapai 1–3 hari setelah tanah jenuh."
+  },
+  {
+   "k": "T",
+   "t": "Air tanah",
+   "q": "Total air tersedia (TAW) di zona akar dengan kapasitas lapang 0,30 m³/m³, titik layu 0,15 m³/m³, dan kedalaman akar 0,5 m adalah …",
+   "o": [
+    "75 mm",
+    "150 mm",
+    "15 mm",
+    "300 mm",
+    "7,5 mm"
+   ],
+   "p": "TAW = 1.000 × (0,30 − 0,15) × 0,5 = 75 mm."
+  },
+  {
+   "k": "T",
+   "t": "Air tanah",
+   "q": "Readily available water (RAW) dalam FAO-56 adalah …",
+   "o": [
+    "bagian TAW yang dapat diserap tanpa tanaman mengalami cekaman",
+    "seluruh air tanah",
+    "air di bawah titik layu",
+    "air hujan di permukaan",
+    "air yang tersisa setelah tanaman layu permanen dan tidak dapat pulih"
+   ],
+   "p": "RAW = p × TAW, dengan p fraksi pengurasan (sering sekitar 0,5)."
+  },
+  {
+   "k": "T",
+   "t": "Air tanah",
+   "q": "Neraca air lahan menunjukkan surplus bila …",
+   "o": [
+    "air masuk melebihi evapotranspirasi dan simpanan tanah sudah penuh",
+    "evapotranspirasi lebih besar dari hujan",
+    "tanah kering",
+    "hujan nol",
+    "suhu udara lebih tinggi dari rata-rata bulanan selama tiga bulan berturut-turut"
+   ],
+   "p": "Kelebihan air menjadi limpasan atau perkolasi."
+  },
+  {
+   "k": "T",
+   "t": "Derajat hari",
+   "q": "Derajat hari tumbuh (GDD) harian dengan Tmaks 32 °C, Tmin 22 °C, dan suhu dasar 10 °C adalah …",
+   "o": [
+    "17 °C·hari",
+    "27 °C·hari",
+    "22 °C·hari",
+    "12 °C·hari",
+    "10 °C·hari"
+   ],
+   "p": "GDD = (32 + 22)/2 − 10 = 27 − 10 = 17."
+  },
+  {
+   "k": "T",
+   "t": "Derajat hari",
+   "q": "Konsep derajat hari tumbuh dipakai untuk …",
+   "o": [
+    "memperkirakan waktu fase perkembangan tanaman",
+    "menghitung curah hujan",
+    "mengukur angin",
+    "menentukan pH tanah",
+    "menghitung jumlah petani yang memerlukan informasi iklim"
+   ],
+   "p": "Perkembangan tanaman lebih terkait dengan akumulasi panas daripada jumlah hari kalender."
+  },
+  {
+   "k": "T",
+   "t": "Derajat hari",
+   "q": "Di dataran tinggi Papua, umur panen tanaman yang sama cenderung lebih panjang dibanding di dataran rendah karena …",
+   "o": [
+    "suhu lebih rendah sehingga akumulasi panas lebih lambat",
+    "curah hujan selalu lebih rendah",
+    "radiasi Matahari tidak ada",
+    "tanah lebih subur",
+    "tekanan udara lebih tinggi sehingga tanaman tumbuh lebih cepat di pegunungan"
+   ],
+   "p": "Suhu turun sekitar 6 °C per km ketinggian sehingga derajat hari harian lebih kecil."
+  },
+  {
+   "k": "T",
+   "t": "Klasifikasi iklim",
+   "q": "Dalam klasifikasi Oldeman, bulan basah dan bulan kering didefinisikan sebagai bulan dengan curah hujan …",
+   "o": [
+    "> 200 mm dan < 100 mm",
+    "> 100 mm dan < 60 mm",
+    "> 300 mm dan < 50 mm",
+    "> 50 mm dan < 10 mm",
+    "> 150 mm dan < 150 mm"
+   ],
+   "p": "Kriteria ini berbasis kebutuhan air padi sawah dan palawija. Schmidt-Ferguson memakai > 100 mm dan < 60 mm."
+  },
+  {
+   "k": "T",
+   "t": "Dasarian",
+   "q": "Dasarian ketiga suatu bulan mencakup …",
+   "o": [
+    "tanggal 21 hingga akhir bulan sehingga panjangnya 8–11 hari",
+    "tanggal 1–10",
+    "tanggal 11–20",
+    "tepat 10 hari",
+    "minggu terakhir bulan berjalan sejak hari Senin"
+   ],
+   "p": "Dasarian III bervariasi panjangnya sesuai jumlah hari dalam bulan."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Sekolah Lapang Iklim (SLI) BMKG bertujuan …",
+   "o": [
+    "meningkatkan pemahaman petani dalam memanfaatkan informasi iklim",
+    "melatih prakirawan cuaca penerbangan",
+    "menjual alat ukur hujan",
+    "menggantikan penyuluh pertanian",
+    "mengajarkan pemrograman model iklim global kepada kelompok tani"
+   ],
+   "p": "Petani belajar membaca informasi iklim dan menerapkannya dalam keputusan budi daya."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Informasi peringatan dini kekeringan meteorologis BMKG memadukan …",
+   "o": [
+    "jumlah hari tanpa hujan dan peluang curah hujan rendah ke depan",
+    "data gempa",
+    "jumlah hotspot saja",
+    "nilai indeks K",
+    "curah hujan tahunan rata-rata seluruh provinsi tanpa prakiraan"
+   ],
+   "p": "Pemantauan kondisi saat ini digabung prakiraan agar peringatan bersifat antisipatif."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Prakiraan peluang curah hujan dasarian > 50 mm sebesar 80% sebaiknya ditafsirkan petani sebagai …",
+   "o": [
+    "peluang tinggi tetapi masih ada kemungkinan 1 dari 5 hujan tidak mencapai 50 mm",
+    "pasti hujan 80 mm",
+    "80% wilayah hujan",
+    "hujan 80% dari waktu",
+    "tidak ada artinya bagi keputusan tanam"
+   ],
+   "p": "Pemahaman peluang membantu petani menimbang risiko."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Normalized Difference Vegetation Index (NDVI) dihitung dari …",
+   "o": [
+    "(NIR − Merah) / (NIR + Merah)",
+    "(Merah − Biru) / (Merah + Biru)",
+    "NIR × Merah",
+    "suhu kecerahan inframerah termal dibagi reflektansi kanal biru",
+    "Merah / 100"
+   ],
+   "p": "Vegetasi sehat memantulkan kuat inframerah dekat dan menyerap merah."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Penurunan NDVI pada lahan pertanian di musim kemarau yang lebih besar dari biasanya dapat menunjukkan …",
+   "o": [
+    "cekaman kekeringan pada vegetasi",
+    "hujan berlebih",
+    "peningkatan hasil panen",
+    "kesalahan satelit pasti",
+    "pertumbuhan vegetasi yang lebih cepat karena radiasi Matahari meningkat"
+   ],
+   "p": "Indeks seperti VHI menggabungkan NDVI dan suhu permukaan untuk memantau kekeringan pertanian."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Keterbatasan citra optik untuk pemantauan tanaman di Papua adalah …",
+   "o": [
+    "tutupan awan yang sering",
+    "resolusi terlalu tinggi",
+    "tidak ada vegetasi",
+    "satelit tidak melintas wilayah Indonesia timur",
+    "citra hanya tersedia sekali setiap sepuluh tahun"
+   ],
+   "p": "Komposit beberapa hari atau radar SAR yang menembus awan dapat menjadi alternatif."
+  },
+  {
+   "k": "T",
+   "t": "Penyakit tanaman",
+   "q": "Kelembapan tinggi dan lamanya daun basah (leaf wetness) berkaitan dengan …",
+   "o": [
+    "meningkatnya risiko penyakit jamur seperti blas",
+    "menurunnya semua penyakit",
+    "naiknya hasil panen pasti",
+    "berkurangnya hama",
+    "berkurangnya kebutuhan air tanaman hingga separuh"
+   ],
+   "p": "Model peringatan penyakit memakai suhu, kelembapan, dan durasi daun basah."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Kelas stabilitas Pasquill pada malam cerah dengan angin lemah adalah …",
+   "o": [
+    "F (stabil)",
+    "A (sangat tidak stabil)",
+    "B",
+    "C",
+    "D (netral) karena malam hari selalu netral"
+   ],
+   "p": "Pendinginan radiatif membentuk inversi sehingga pencampuran vertikal sangat lemah."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Kelas stabilitas Pasquill A biasanya terjadi pada …",
+   "o": [
+    "siang terik dengan angin lemah",
+    "malam berawan",
+    "malam cerah dengan angin lemah",
+    "angin sangat kencang",
+    "hujan lebat"
+   ],
+   "p": "Pemanasan kuat membentuk termal sehingga pencampuran vertikal sangat kuat."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Dalam model kepulan Gauss, konsentrasi di permukaan sepanjang sumbu kepulan berbanding …",
+   "o": [
+    "lurus dengan laju emisi dan terbalik dengan kecepatan angin",
+    "lurus dengan kecepatan angin",
+    "tidak bergantung pada emisi",
+    "lurus dengan tinggi cerobong",
+    "terbalik dengan laju emisi dan lurus dengan kecepatan angin"
+   ],
+   "p": "C ∝ Q/(u σy σz) dikali faktor ketinggian. Angin lebih kencang mengencerkan polutan."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Bila kecepatan angin naik dua kali dengan parameter lain tetap, konsentrasi permukaan dari model kepulan Gauss sederhana menjadi …",
+   "o": [
+    "setengah",
+    "dua kali",
+    "empat kali",
+    "sama",
+    "seperempat"
+   ],
+   "p": "C berbanding terbalik dengan u (bila σ dianggap tetap)."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Fumigasi pada pagi hari terjadi ketika …",
+   "o": [
+    "kepulan yang terperangkap dalam lapisan stabil terbawa turun saat lapisan campuran tumbuh",
+    "polutan hilang seluruhnya",
+    "angin sangat kencang",
+    "hujan turun",
+    "kepulan naik ke stratosfer karena pemanasan permukaan yang kuat"
+   ],
+   "p": "Konsentrasi permukaan dapat melonjak singkat di pagi hari."
+  },
+  {
+   "k": "T",
+   "t": "Stabilitas dan dispersi",
+   "q": "Tinggi kepulan efektif lebih besar dari tinggi fisik cerobong karena …",
+   "o": [
+    "momentum dan daya apung gas buang",
+    "angin selalu ke bawah",
+    "gravitasi",
+    "hujan",
+    "konsentrasi polutan yang tinggi membuat gas lebih berat daripada udara"
+   ],
+   "p": "Kenaikan kepulan (plume rise) bergantung pada suhu dan kecepatan keluar gas serta angin."
+  },
+  {
+   "k": "T",
+   "t": "Tinggi pencampuran",
+   "q": "Koefisien ventilasi dengan tinggi lapisan campuran 800 m dan angin rata-rata 2 m/s adalah …",
+   "o": [
+    "1.600 m²/s",
+    "400 m²/s",
+    "802 m²/s",
+    "160 m²/s",
+    "16.000 m²/s"
+   ],
+   "p": "VC = tinggi campuran × kecepatan angin = 800 × 2 = 1.600 m²/s; nilai kecil berarti potensi pencemaran tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Tinggi pencampuran",
+   "q": "Tinggi lapisan campuran umumnya …",
+   "o": [
+    "rendah pada malam hari dan tinggi pada siang hari",
+    "konstan sepanjang hari",
+    "tinggi pada malam hari",
+    "nol pada siang hari",
+    "selalu di atas 10 km di wilayah tropis karena konveksi terjadi setiap hari"
+   ],
+   "p": "Siklus harian ini mengendalikan konsentrasi polutan dekat permukaan."
+  },
+  {
+   "k": "T",
+   "t": "Tinggi pencampuran",
+   "q": "Tinggi lapisan campuran dapat diperkirakan dari …",
+   "o": [
+    "profil radiosonde atau lidar/ceilometer",
+    "penakar hujan",
+    "termometer tanah",
+    "seismometer",
+    "pembacaan barometer di permukaan saja tanpa data vertikal"
+   ],
+   "p": "Lapisan campuran terlihat dari perubahan gradien suhu potensial atau sinyal aerosol."
+  },
+  {
+   "k": "T",
+   "t": "Transport",
+   "q": "Model lintasan balik (back trajectory) seperti HYSPLIT dipakai untuk …",
+   "o": [
+    "menelusuri asal massa udara yang tiba di lokasi pengamatan",
+    "menghitung curah hujan",
+    "meramal gempa",
+    "mengukur suhu tanah",
+    "menentukan konsentrasi polutan secara pasti tanpa data emisi"
+   ],
+   "p": "Lintasan balik membantu mengaitkan episode polusi dengan wilayah sumber seperti kebakaran lahan."
+  },
+  {
+   "k": "T",
+   "t": "Transport",
+   "q": "Ketidakpastian lintasan balik meningkat terutama bila …",
+   "o": [
+    "lintasan panjang dan medan angin dari model beresolusi kasar",
+    "lintasan sangat pendek",
+    "angin tenang dan seragam",
+    "data model resolusi tinggi",
+    "lokasi berada di dekat stasiun radiosonde yang mengamati dua kali sehari"
+   ],
+   "p": "Ansambel lintasan dari titik awal yang digeser dipakai untuk melihat sebaran ketidakpastian."
+  },
+  {
+   "k": "T",
+   "t": "Aerosol",
+   "q": "Hubungan AOD satelit dengan PM2,5 permukaan tidak selalu kuat karena …",
+   "o": [
+    "AOD mewakili seluruh kolom dan dipengaruhi kelembapan serta profil vertikal aerosol",
+    "AOD hanya mengukur gas",
+    "PM2,5 tidak ada di permukaan",
+    "satelit tidak dapat melihat aerosol sama sekali",
+    "AOD selalu nol di wilayah tropis"
+   ],
+   "p": "Lapisan asap di atas lapisan campuran dapat menaikkan AOD tanpa menaikkan PM2,5 permukaan."
+  },
+  {
+   "k": "T",
+   "t": "Aerosol",
+   "q": "Pertumbuhan higroskopis aerosol berarti …",
+   "o": [
+    "partikel menyerap air dan membesar saat kelembapan tinggi",
+    "partikel mengecil saat basah",
+    "partikel berubah menjadi gas",
+    "aerosol hanya ada di gurun",
+    "partikel terbakar pada kelembapan tinggi sehingga jumlah aerosol berkurang"
+   ],
+   "p": "Efek ini mengurangi jarak pandang dan memengaruhi pengukuran optik PM."
+  },
+  {
+   "k": "T",
+   "t": "Aerosol",
+   "q": "Karbon hitam (black carbon) diukur secara kontinu dengan …",
+   "o": [
+    "aethalometer",
+    "anemometer",
+    "higrometer",
+    "evaporimeter",
+    "barometer aneroid yang dilengkapi filter"
+   ],
+   "p": "Aethalometer mengukur penyerapan cahaya oleh partikel pada pita filter."
+  },
+  {
+   "k": "T",
+   "t": "Aerosol",
+   "q": "Jarak pandang yang turun drastis saat kabut asap terutama disebabkan oleh …",
+   "o": [
+    "hamburan dan penyerapan cahaya oleh partikel halus",
+    "turunnya tekanan udara",
+    "naiknya suhu",
+    "berkurangnya oksigen",
+    "naiknya kecepatan angin di lapisan atas yang membawa uap air ke permukaan"
+   ],
+   "p": "Partikel berukuran mendekati panjang gelombang cahaya tampak paling efektif menghamburkan cahaya."
+  },
+  {
+   "k": "T",
+   "t": "Gas rumah kaca",
+   "q": "Program WMO untuk pemantauan komposisi kimia atmosfer global adalah …",
+   "o": [
+    "Global Atmosphere Watch (GAW)",
+    "World Weather Watch",
+    "GTS",
+    "WIGOS",
+    "Global Climate Observing System yang khusus mengukur gempa"
+   ],
+   "p": "Stasiun GAW Bukit Kototabang di Sumatra Barat termasuk stasiun global GAW."
+  },
+  {
+   "k": "T",
+   "t": "Gas rumah kaca",
+   "q": "Konsentrasi CO₂ rata-rata global pada pertengahan 2020-an sekitar …",
+   "o": [
+    "420 ppm",
+    "280 ppm",
+    "350 ppm",
+    "1.000 ppm",
+    "42 ppm"
+   ],
+   "p": "Nilai pra-industri sekitar 280 ppm; kenaikan terutama dari bahan bakar fosil."
+  },
+  {
+   "k": "T",
+   "t": "Gas rumah kaca",
+   "q": "Pola naik-turun musiman pada kurva Keeling CO₂ terutama disebabkan oleh …",
+   "o": [
+    "siklus fotosintesis dan respirasi biosfer belahan bumi utara",
+    "letusan gunung api",
+    "pasang surut",
+    "aktivitas Matahari",
+    "musim hujan di Indonesia yang menyerap CO₂ ke dalam air"
+   ],
+   "p": "CO₂ turun saat musim tumbuh di belahan utara dan naik saat musim dingin."
+  },
+  {
+   "k": "T",
+   "t": "Gas rumah kaca",
+   "q": "Stasiun pengukur gas rumah kaca latar sebaiknya ditempatkan …",
+   "o": [
+    "jauh dari sumber lokal agar mewakili udara regional",
+    "di tengah kota",
+    "di samping jalan raya",
+    "di dekat pembangkit listrik",
+    "di area parkir kendaraan dinas agar mudah dijangkau petugas"
+   ],
+   "p": "Pengukuran latar menggambarkan tren regional dan global, bukan emisi lokal."
+  },
+  {
+   "k": "T",
+   "t": "Kebakaran",
+   "q": "Kebakaran gambut sulit dipadamkan karena …",
+   "o": [
+    "api membara di bawah permukaan dan menjalar di lapisan gambut kering",
+    "gambut tidak dapat terbakar",
+    "hanya terjadi saat hujan",
+    "api hanya di tajuk pohon",
+    "gambut selalu jenuh air sepanjang tahun"
+   ],
+   "p": "Smouldering menghasilkan asap pekat dengan PM dan CO tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Kebakaran",
+   "q": "Indikator lapangan penting risiko kebakaran gambut adalah …",
+   "o": [
+    "tinggi muka air tanah gambut",
+    "warna langit",
+    "jumlah petir",
+    "kecepatan arus laut",
+    "suhu permukaan laut di Pasifik tengah"
+   ],
+   "p": "Muka air tanah yang turun jauh di bawah permukaan membuat gambut kering dan mudah terbakar."
+  },
+  {
+   "k": "T",
+   "t": "Kebakaran",
+   "q": "Dalam sistem FWI Kanada yang diadaptasi FDRS, Drought Code (DC) mewakili …",
+   "o": [
+    "kekeringan lapisan organik dalam yang berubah lambat",
+    "kelembapan serasah halus permukaan",
+    "kecepatan angin",
+    "laju penjalaran api awal",
+    "jumlah titik panas yang terdeteksi satelit dalam satu hari terakhir"
+   ],
+   "p": "DC relevan untuk kebakaran gambut karena menggambarkan kekeringan jangka panjang."
+  },
+  {
+   "k": "T",
+   "t": "Kebakaran",
+   "q": "Titik panas (hotspot) dengan tingkat kepercayaan rendah sebaiknya …",
+   "o": [
+    "diverifikasi dengan data lain sebelum disimpulkan sebagai kebakaran",
+    "dianggap pasti kebakaran",
+    "dihapus",
+    "dikalikan dua",
+    "dilaporkan sebagai kebakaran besar agar segera ditangani"
+   ],
+   "p": "Permukaan panas seperti atap seng atau lahan terbuka dapat terdeteksi sebagai titik panas."
+  },
+  {
+   "k": "T",
+   "t": "Kebakaran",
+   "q": "Jumlah titik panas di Indonesia biasanya meningkat tajam pada tahun …",
+   "o": [
+    "El Niño dan IOD positif",
+    "La Niña kuat",
+    "dengan curah hujan di atas normal",
+    "ENSO netral dengan IOD negatif",
+    "dengan banyak siklon tropis di utara Papua"
+   ],
+   "p": "Kemarau panjang dan kering memudahkan pembakaran lahan meluas."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu data",
+   "q": "Data konsentrasi PM per jam yang bernilai negatif kecil pada alat BAM sebaiknya …",
+   "o": [
+    "dinilai sesuai batas deteksi alat dan prosedur validasi",
+    "langsung diubah menjadi nol tanpa catatan",
+    "dikalikan −1",
+    "dibuang beserta seluruh data hari itu",
+    "diganti dengan nilai rata-rata bulan lalu"
+   ],
+   "p": "Nilai negatif kecil dapat muncul dari derau pengukuran pada konsentrasi rendah."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu data",
+   "q": "Nilai PM yang konstan persis sama selama berjam-jam (flatline) menunjukkan …",
+   "o": [
+    "kemungkinan alat macet atau gangguan komunikasi",
+    "udara sangat stabil",
+    "data paling akurat",
+    "polutan tidak berubah karena tidak ada sumber pencemar di sekitar alat",
+    "kondisi normal di semua lokasi"
+   ],
+   "p": "Uji persistensi adalah bagian standar QC otomatis."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu data",
+   "q": "Membandingkan sensor PM berbiaya rendah dengan alat referensi bertujuan …",
+   "o": [
+    "membangun faktor koreksi dan menilai keandalannya",
+    "mengganti alat referensi",
+    "menghapus data referensi",
+    "membuktikan sensor murah selalu benar sehingga alat referensi dapat dihentikan",
+    "menentukan harga sensor"
+   ],
+   "p": "Sensor optik murah sensitif terhadap kelembapan dan jenis partikel sehingga memerlukan kalibrasi lokal."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "ISPU suatu parameter dihitung dari konsentrasi dengan cara …",
+   "o": [
+    "interpolasi linear di antara batas konsentrasi dan batas indeks kategori",
+    "mengalikan konsentrasi dengan 10",
+    "menjumlahkan seluruh polutan",
+    "mengambil konsentrasi tertinggi bulan lalu",
+    "membagi konsentrasi dengan suhu udara"
+   ],
+   "p": "ISPU harian dilaporkan berdasarkan parameter dengan nilai indeks tertinggi."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Ozon permukaan di wilayah perkotaan cenderung tinggi pada …",
+   "o": [
+    "siang hingga sore hari cerah",
+    "malam hari",
+    "saat hujan lebat",
+    "pagi buta sebelum Matahari terbit",
+    "saat tertutup awan tebal sepanjang hari"
+   ],
+   "p": "Pembentukan ozon memerlukan sinar Matahari dan prekursor NOx serta VOC."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Deposisi asam terbentuk terutama dari oksidasi …",
+   "o": [
+    "SO₂ dan NOx menjadi asam sulfat dan nitrat",
+    "O₂ menjadi O₃",
+    "N₂ menjadi NH₃",
+    "CO₂ menjadi CO",
+    "argon menjadi ion bermuatan oleh petir di lapisan atas"
+   ],
+   "p": "Pembakaran batubara dan bahan bakar fosil adalah sumber utama prekursor."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Episode pencemaran udara di lembah pada musim kemarau cenderung lebih parah karena …",
+   "o": [
+    "inversi dan aliran udara lembah malam yang menjebak polutan",
+    "angin selalu kencang di lembah",
+    "hujan sering turun",
+    "radiasi Matahari lebih kuat menguraikan polutan",
+    "lapisan campuran lebih tinggi di lembah"
+   ],
+   "p": "Topografi cekungan membatasi pertukaran udara, misalnya di Lembah Baliem."
+  },
+  {
+   "k": "T",
+   "t": "Kesehatan",
+   "q": "Kelompok paling rentan terhadap paparan PM2,5 tinggi adalah …",
+   "o": [
+    "anak-anak, lansia, ibu hamil, dan penderita penyakit jantung atau paru",
+    "atlet muda sehat saja",
+    "pekerja kantor ber-AC",
+    "tidak ada kelompok rentan",
+    "orang yang tinggal di dataran tinggi saja"
+   ],
+   "p": "Anjuran mengurangi aktivitas luar ruangan ditujukan terutama kepada kelompok ini."
+  },
+  {
+   "k": "T",
+   "t": "Iklim pertanian",
+   "q": "Saat prakiraan menunjukkan awal musim hujan mundur, rekomendasi yang tepat bagi petani tadah hujan adalah …",
+   "o": [
+    "menunda tanam atau memilih varietas berumur pendek",
+    "menanam lebih awal",
+    "menambah pupuk",
+    "membiarkan lahan selamanya",
+    "memilih varietas berumur panjang agar hasil lebih besar"
+   ],
+   "p": "Penyesuaian kalender tanam mengurangi risiko gagal panen akibat kekeringan awal."
+  },
+  {
+   "k": "T",
+   "t": "Iklim pertanian",
+   "q": "Kalender tanam terpadu (Katam) memanfaatkan informasi …",
+   "o": [
+    "prakiraan musim dan potensi sumber daya air untuk menentukan waktu tanam",
+    "data gempa",
+    "harga pupuk",
+    "data penduduk",
+    "jumlah traktor di setiap kecamatan"
+   ],
+   "p": "Katam merupakan hasil kerja sama lintas instansi termasuk informasi iklim BMKG."
+  },
+  {
+   "k": "T",
+   "t": "Iklim pertanian",
+   "q": "Pertanian sagu dan umbi-umbian di dataran rendah Papua relatif tahan terhadap variasi hujan karena …",
+   "o": [
+    "tanaman tersebut toleran terhadap genangan maupun kekeringan sedang",
+    "tidak membutuhkan air",
+    "selalu diairi irigasi teknis",
+    "tidak dipengaruhi iklim sama sekali",
+    "hanya ditanam saat musim kemarau"
+   ],
+   "p": "Meski relatif tahan, kekeringan berat tetap dapat mengganggu ketersediaan pangan."
+  },
+  {
+   "k": "T",
+   "t": "Iklim pertanian",
+   "q": "Suhu malam yang tinggi selama fase pengisian bulir padi dapat …",
+   "o": [
+    "menurunkan hasil karena respirasi meningkat",
+    "selalu meningkatkan hasil",
+    "tidak berpengaruh",
+    "menghentikan fotosintesis siang sepenuhnya sehingga tanaman mati",
+    "mempercepat pertumbuhan akar"
+   ],
+   "p": "Kenaikan suhu minimum akibat pemanasan global menjadi perhatian ketahanan pangan."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Ketika data hujan stasiun agroklimat kosong beberapa hari, pengisian data yang tepat untuk analisis adalah …",
+   "o": [
+    "metode terdokumentasi seperti rasio normal dari stasiun sekitar, ditandai sebagai data isian",
+    "nol",
+    "angka bebas",
+    "rata-rata nasional",
+    "data stasiun lain tanpa keterangan"
+   ],
+   "p": "Penandaan memungkinkan pengguna mengetahui data asli dan data estimasi."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Analisis tren curah hujan jangka panjang yang tidak berasumsi distribusi normal dapat memakai uji …",
+   "o": [
+    "Mann-Kendall",
+    "t berpasangan",
+    "Shapiro-Wilk",
+    "chi-kuadrat kontingensi",
+    "regresi logistik"
+   ],
+   "p": "Kemiringan Sen sering dipakai bersama Mann-Kendall untuk besar tren."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Perusahaan meminta laporan kualitas udara di sekitar pabriknya disusun tanpa data hari tertentu. Anda …",
+   "o": [
+    "Menolak dan melaporkan data lengkap",
+    "Menuruti",
+    "Menghapus sebagian",
+    "Menunda",
+    "Menuruti asal ada surat permintaan resmi dari perusahaan"
+   ],
+   "p": "Integritas data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda tidak sempat memverifikasi hasil analisis neraca air sebelum tenggat. Anda …",
+   "o": [
+    "Memberi catatan status sementara",
+    "Mengirim sebagai final",
+    "Tidak mengirim",
+    "Mengirim atas nama rekan",
+    "Mengirim lalu mengganti diam-diam bila ada kesalahan"
+   ],
+   "p": "Transparansi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Dinas pertanian meminta Anda menyatakan musim 'normal' demi kelancaran program, padahal prakiraan bawah normal. Anda …",
+   "o": [
+    "Menyampaikan prakiraan apa adanya beserta opsi antisipasi",
+    "Menuruti",
+    "Menolak hadir",
+    "Mengubah prakiraan sedikit",
+    "Menyampaikan normal secara lisan tetapi menulis bawah normal di laporan"
+   ],
+   "p": "Kejujuran informasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Penyuluh pertanian kesulitan menyampaikan informasi iklim kepada petani. Anda …",
+   "o": [
+    "Menyusun materi bersama dan mendampingi",
+    "Mengirim produk standar",
+    "Menyerahkan ke penyuluh sepenuhnya",
+    "Menolak",
+    "Menyarankan petani mengunduh aplikasi BMKG dan membaca informasinya sendiri"
+   ],
+   "p": "Kolaborasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dinas lingkungan hidup dan BMKG memakai data kualitas udara berbeda. Anda …",
+   "o": [
+    "Mengusulkan harmonisasi metode dan berbagi data",
+    "Mempertahankan data sendiri",
+    "Mengabaikan",
+    "Mengkritik di media",
+    "Meminta dinas mengikuti metode BMKG tanpa diskusi lebih lanjut"
+   ],
+   "p": "Koordinasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim BPBD meminta analisis lintasan asap kebakaran malam ini. Anda …",
+   "o": [
+    "Menyiapkan analisis secepatnya dan berkoordinasi",
+    "Menunda sampai besok",
+    "Menolak karena di luar jam kerja",
+    "Mengirim data mentah",
+    "Meminta surat resmi lebih dulu walau keadaan darurat"
+   ],
+   "p": "Responsif."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Petani tidak memahami istilah 'peluang 70%'. Anda …",
+   "o": [
+    "Menjelaskan dengan perumpamaan sehari-hari",
+    "Mengulang istilah",
+    "Menyerah",
+    "Mengganti dengan kepastian agar petani mudah memutuskan",
+    "Memberi rumus peluang"
+   ],
+   "p": "Komunikasi sesuai audiens."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media menanyakan penyebab kabut asap di kota. Anda …",
+   "o": [
+    "Menjelaskan berdasarkan data titik panas dan lintasan angin",
+    "Menebak sumber",
+    "Menyalahkan daerah tertentu",
+    "Menolak",
+    "Menyebut nama perusahaan yang diduga membakar lahan"
+   ],
+   "p": "Komunikasi berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menyusun buletin agroklimat bulanan. Anda …",
+   "o": [
+    "Menulis ringkas dengan rekomendasi yang jelas",
+    "Memuat semua tabel",
+    "Menyalin bulan lalu",
+    "Memakai bahasa teknis",
+    "Menunda karena data belum lengkap seluruhnya hingga bulan berikutnya"
+   ],
+   "p": "Informasi yang berguna."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Prakiraan awal musim untuk Papua sering kurang tepat. Anda …",
+   "o": [
+    "Mengevaluasi dan mengusulkan perbaikan metode",
+    "Mengabaikan",
+    "Menyalahkan data",
+    "Berhenti membuat prakiraan",
+    "Menyalin prakiraan provinsi lain yang lebih akurat"
+   ],
+   "p": "Perbaikan berkelanjutan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Data kualitas udara sering hilang karena jaringan internet. Anda …",
+   "o": [
+    "Mengusulkan penyimpanan lokal dan pengiriman ulang otomatis",
+    "Membiarkan",
+    "Mengisi data perkiraan",
+    "Mengeluh",
+    "Menyalahkan penyedia internet di setiap laporan"
+   ],
+   "p": "Solusi teknis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Produk agroklimat jarang dipakai dinas pertanian. Anda …",
+   "o": [
+    "Menggali kebutuhan pengguna dan menyesuaikan produk",
+    "Terus membuat yang sama",
+    "Menghentikan produk",
+    "Menyalahkan dinas",
+    "Menambah jumlah peta dalam produk agar terlihat lebih lengkap"
+   ],
+   "p": "Orientasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga meminta informasi kualitas udara untuk anaknya yang asma. Anda …",
+   "o": [
+    "Memberikan informasi terkini dan anjuran sesuai kategori",
+    "Menolak",
+    "Menyarankan ke dokter tanpa informasi",
+    "Memberi data mentah",
+    "Meminta warga memantau sendiri lewat aplikasi"
+   ],
+   "p": "Pelayanan peduli."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Kelompok tani di pedalaman tidak mendapat informasi iklim. Anda …",
+   "o": [
+    "Mencari saluran penyebaran seperti radio dan penyuluh",
+    "Membiarkan",
+    "Menunggu mereka datang",
+    "Mengirim surel",
+    "Mengunggah ke situs web saja karena sudah dapat diakses siapa pun"
+   ],
+   "p": "Jangkauan layanan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Perusahaan perkebunan meminta data iklim untuk perizinan. Anda …",
+   "o": [
+    "Melayani sesuai prosedur dan tarif resmi",
+    "Meminta imbalan pribadi",
+    "Menolak",
+    "Memberi data tanpa prosedur",
+    "Memprioritaskan karena perusahaan besar membayar lebih cepat"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda ingin memakai HYSPLIT tetapi belum pernah. Anda …",
+   "o": [
+    "Mempelajari panduan dan berlatih dengan kasus nyata",
+    "Menunggu pelatihan",
+    "Meminta rekan mengerjakan",
+    "Menghindari",
+    "Mengandalkan hasil yang beredar di media sosial"
+   ],
+   "p": "Belajar mandiri."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Rekan muda belum memahami FAO-56. Anda …",
+   "o": [
+    "Membimbing dengan contoh perhitungan",
+    "Membiarkan",
+    "Mengerjakan untuknya",
+    "Menegur",
+    "Memberinya dokumen FAO lengkap tanpa penjelasan"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Metode penetapan ZOM diperbarui dengan data terbaru. Anda …",
+   "o": [
+    "Mempelajari dan menyosialisasikan perubahan",
+    "Tetap memakai metode lama yang sudah dipahami seluruh tim",
+    "Menolak",
+    "Menunggu",
+    "Mengeluh"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit Anda mulai memakai sensor PM berbiaya rendah. Rekan skeptis. Anda …",
+   "o": [
+    "Mengusulkan uji banding dan prosedur QC",
+    "Menolak sensor",
+    "Memakai tanpa uji",
+    "Membiarkan",
+    "Mengganti semua alat referensi dengan sensor murah"
+   ],
+   "p": "Perubahan berbasis bukti."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Prakiraan menunjukkan kemarau panjang tetapi ketidakpastian besar. Pemda meminta rekomendasi. Anda …",
+   "o": [
+    "Menyampaikan peluang dan opsi antisipasi bertahap",
+    "Menyatakan pasti kering",
+    "Menyatakan aman",
+    "Menunggu",
+    "Menyarankan menunggu bulan depan"
+   ],
+   "p": "Keputusan berbasis risiko."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Alat PM rusak saat kabut asap memburuk. Anda …",
+   "o": [
+    "Memakai data alternatif dengan catatan keterbatasan",
+    "Menghentikan informasi",
+    "Menebak nilai",
+    "Menunggu perbaikan",
+    "Memakai data kota lain tanpa keterangan"
+   ],
+   "p": "Keputusan dalam keterbatasan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menyadari peta zona kekeringan yang sudah terbit memakai data satu kabupaten yang keliru. Anda …",
+   "o": [
+    "Segera melapor dan menerbitkan peta perbaikan",
+    "Membiarkan karena dampaknya kecil",
+    "Memperbaiki diam-diam tanpa pemberitahuan",
+    "Menunggu ada keluhan",
+    "Menyalahkan pengirim data kabupaten di depan rapat koordinasi"
+   ],
+   "p": "Tanggung jawab."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti pelatihan pemodelan dispersi polutan. Setelah kembali Anda …",
+   "o": [
+    "Melatih rekan dan menerapkan pada kasus lokal",
+    "Menyimpan materi",
+    "Menunggu ditanya",
+    "Melaporkan kehadiran saja",
+    "Mengirim sertifikat dan foto kegiatan ke grup kantor sebagai bukti kehadiran"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dinas kesehatan ingin mengaitkan data ISPA dengan data kualitas udara. Anda …",
+   "o": [
+    "Mendukung dengan berbagi data sesuai ketentuan",
+    "Menolak",
+    "Memberikan data tanpa ketentuan",
+    "Menunda",
+    "Meminta dinas kesehatan menyerahkan data pasien lengkap terlebih dahulu"
+   ],
+   "p": "Kolaborasi lintas sektor."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua model lintasan memberi arah asap berbeda saat sekolah menanyakan perlu tidaknya meliburkan siswa. Anda …",
+   "o": [
+    "Menyampaikan kedua skenario beserta data pengamatan terkini",
+    "Memilih model yang paling sering dipakai",
+    "Menyatakan aman",
+    "Menyuruh meliburkan siswa",
+    "Menunggu sampai asap benar-benar tiba lalu memberi informasi kepada sekolah"
+   ],
+   "p": "Keputusan dalam ketidakpastian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petani adat memiliki penanda alam untuk musim tanam. Anda …",
+   "o": [
+    "Menghormati dan memadukan dengan informasi iklim",
+    "Mengabaikan",
+    "Menganggap takhayul",
+    "Melarang",
+    "Menyarankan petani meninggalkannya karena tidak ilmiah"
+   ],
+   "p": "Kearifan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Bantuan benih saat kekeringan hanya diberikan ke kampung tertentu. Anda …",
+   "o": [
+    "Menyampaikan data dampak secara adil",
+    "Membiarkan",
+    "Ikut memilih kampung yang paling dekat dengan kantor",
+    "Menyebarkan",
+    "Mengabaikan"
+   ],
+   "p": "Keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga menyalahkan suku tertentu atas kebakaran lahan. Anda …",
+   "o": [
+    "Menyampaikan fakta tanpa menyudutkan kelompok",
+    "Ikut menyalahkan",
+    "Diam",
+    "Menyebarkan",
+    "Membela suku Anda sendiri"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sosialisasi iklim hanya mengundang laki-laki. Anda …",
+   "o": [
+    "Mengusulkan pelibatan petani perempuan",
+    "Membiarkan",
+    "Mengundang istri para petani laki-laki saja",
+    "Menunda",
+    "Tidak peduli"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari luar Papua belum mengenal pola tanam setempat. Anda …",
+   "o": [
+    "Memperkenalkannya pada petani dan tokoh lokal",
+    "Membiarkan",
+    "Menertawakan",
+    "Mengabaikan",
+    "Menyarankannya belajar dari internet"
+   ],
+   "p": "Saling belajar."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pertemuan petani memakai bahasa Indonesia baku yang sulit dipahami. Anda …",
+   "o": [
+    "Menggunakan bahasa sederhana dan penerjemah lokal",
+    "Membiarkan",
+    "Menambah istilah teknis",
+    "Menunda",
+    "Meminta petani belajar bahasa baku"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama perlu izin mengikuti ibadah hari raya. Anda …",
+   "o": [
+    "Menggantikan tugasnya",
+    "Menolak",
+    "Menyindir",
+    "Mengabaikan",
+    "Memintanya bekerja setengah hari"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pendatang dan warga asli berselisih tentang lahan saat kemarau. Anda …",
+   "o": [
+    "Bersikap netral dan memberi informasi iklim yang sama",
+    "Memihak",
+    "Menyebarkan rumor",
+    "Mengabaikan",
+    "Menyarankan pendatang pindah"
+   ],
+   "p": "Netralitas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup percakapan kantor menyebar lelucon tentang petani daerah. Anda …",
+   "o": [
+    "Mengingatkan dengan santun",
+    "Ikut tertawa",
+    "Menyebarkan",
+    "Diam",
+    "Membalas dengan lelucon tentang daerahnya"
+   ],
+   "p": "Saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tokoh agama ingin menyampaikan informasi kekeringan kepada jemaat. Anda …",
+   "o": [
+    "Menyiapkan materi sederhana untuk mereka",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta imbalan",
+    "Menyarankan memakai situs web saja tanpa materi tambahan"
+   ],
+   "p": "Kemitraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemuda kampung ingin menjadi pengamat hujan sukarela. Anda …",
+   "o": [
+    "Melatih dan mendukung mereka",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Menyarankan menunggu pengangkatan resmi"
+   ],
+   "p": "Partisipasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petani dari kampung terpencil merasa diabaikan dalam program iklim. Anda …",
+   "o": [
+    "Mengusulkan kunjungan dan pelibatan mereka",
+    "Membiarkan",
+    "Menyalahkan jarak",
+    "Mengabaikan",
+    "Meminta mereka datang ke kota"
+   ],
+   "p": "Pemerataan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat koordinasi kebakaran lahan tidak mengundang masyarakat adat pemilik hutan. Anda …",
+   "o": [
+    "Mengusulkan pelibatan mereka",
+    "Membiarkan",
+    "Tidak peduli",
+    "Menunda",
+    "Mengundang aparat saja untuk mewakili kepentingan kampung"
+   ],
+   "p": "Penghormatan hak adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan diragukan kemampuannya memimpin kegiatan SLI. Anda …",
+   "o": [
+    "Mendukung berdasarkan kompetensinya",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memintanya menjadi sekretaris saja dalam kegiatan tersebut"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontribusi petani pengamat sukarela tidak pernah diakui. Anda …",
+   "o": [
+    "Mengusulkan penghargaan bagi mereka",
+    "Membiarkan",
+    "Mengklaim",
+    "Diam",
+    "Menyebutkannya di grup percakapan saja"
+   ],
+   "p": "Pengakuan."
+  }
+ ]
+}
