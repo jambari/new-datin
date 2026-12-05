@@ -1,0 +1,1309 @@
+{
+ "nomor": 20,
+ "judul": "Penyeliaan Pengamatan Meteorologi dan Kendali Mutu Data",
+ "jabatan": "pranata",
+ "jenjang": "penyelia",
+ "tema": "Kendali mutu data pengamatan, perbandingan AWS dan manual, sandi SYNOP dan TEMP lanjutan, CLIMAT, SPECI dan TAF, rekapitulasi data bulanan, pemeliharaan alat, pengelolaan jadwal dan keselamatan, serta pembinaan pengamat",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Uji kendali mutu yang memeriksa apakah nilai berada di dalam batas fisik yang mungkin (misalnya suhu udara antara −80 dan 60 °C) disebut uji …",
+   "o": [
+    "rentang (range check)",
+    "konsistensi waktu yang membandingkan nilai dengan pengamatan jam sebelumnya",
+    "spasial",
+    "konsistensi internal",
+    "homogenitas"
+   ],
+   "p": "Uji rentang adalah lapis pertama QC. Uji lain mencakup laju perubahan (step), persistensi, konsistensi internal, dan spasial."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Contoh uji konsistensi internal pada data pengamatan adalah memeriksa bahwa …",
+   "o": [
+    "titik embun tidak lebih tinggi dari suhu udara",
+    "suhu hari ini sama dengan kemarin pada jam pengamatan yang sama",
+    "curah hujan selalu nol",
+    "tekanan selalu 1013 hPa",
+    "angin selalu dari barat"
+   ],
+   "p": "Besaran yang saling terkait harus konsisten, misalnya Tmin ≤ T ≤ Tmax dan hujan tercatat bila ada laporan cuaca hujan."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Nilai suhu yang tidak berubah sama sekali selama 12 jam pada AWS menunjukkan kemungkinan …",
+   "o": [
+    "sensor atau logger macet",
+    "cuaca sangat stabil sehingga suhu memang tidak berubah sepanjang hari",
+    "data sangat akurat",
+    "hujan lebat",
+    "angin kencang"
+   ],
+   "p": "Uji persistensi menandai nilai yang terlalu konstan, biasanya akibat sensor beku atau logger mengulang nilai terakhir."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Uji spasial membandingkan data stasiun dengan …",
+   "o": [
+    "stasiun-stasiun tetangga pada waktu yang sama",
+    "data stasiun yang sama pada tanggal yang sama tahun lalu",
+    "nilai rata-rata dunia",
+    "data model iklim 2100",
+    "data gempa"
+   ],
+   "p": "Perbedaan besar dibanding tetangga yang tidak dapat dijelaskan cuaca lokal menandakan kemungkinan kesalahan."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Penandaan (flag) data dalam QC lebih baik daripada menghapus data karena …",
+   "o": [
+    "informasi asli tetap tersedia untuk ditinjau ulang",
+    "data menjadi lebih banyak",
+    "menghemat ruang penyimpanan karena data salah tidak perlu dihapus satu per satu",
+    "mempercepat pengiriman",
+    "tidak perlu pemeriksaan"
+   ],
+   "p": "Flag (misalnya baik, meragukan, salah, dikoreksi) memungkinkan pengguna memilih data sesuai kebutuhan."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Tekanan udara stasiun yang tiba-tiba berbeda 5 hPa dari tetangga sejak penggantian sensor kemungkinan disebabkan …",
+   "o": [
+    "koreksi ketinggian sensor belum diperbarui",
+    "badai lokal yang hanya melintasi stasiun tersebut",
+    "hujan lebat",
+    "gempa",
+    "kabut"
+   ],
+   "p": "Perubahan ketinggian barometer atau pengaturan offset pada logger harus diperbarui dalam metadata dan konfigurasi."
+  },
+  {
+   "k": "T",
+   "t": "AWS dan manual",
+   "q": "Selisih sistematis antara suhu AWS dan termometer di sangkar yang sama sebesar 0,8 °C sebaiknya ditindaklanjuti dengan …",
+   "o": [
+    "memeriksa kalibrasi dan penempatan sensor serta mencatat temuan",
+    "mengabaikan karena selisih kecil masih dalam batas toleransi untuk semua keperluan",
+    "mengubah data manual",
+    "mengganti AWS segera",
+    "menghapus data AWS"
+   ],
+   "p": "Pengamatan paralel AWS–manual adalah alat kendali mutu penting, terutama setelah pemasangan atau penggantian sensor."
+  },
+  {
+   "k": "T",
+   "t": "AWS dan manual",
+   "q": "Curah hujan AWS tipping bucket secara konsisten lebih rendah dari penakar OBS saat hujan lebat. Penyebab yang paling mungkin adalah …",
+   "o": [
+    "kehilangan air saat bucket berjungkit pada intensitas tinggi",
+    "penguapan dari gelas ukur saat pengamat membaca penakar OBS pada pagi hari",
+    "angin tenang",
+    "suhu tinggi",
+    "sensor terlalu peka"
+   ],
+   "p": "Pada intensitas tinggi, air tetap masuk saat bucket bergerak sehingga sebagian tidak terhitung. Koreksi dinamis dapat diterapkan."
+  },
+  {
+   "k": "T",
+   "t": "AWS dan manual",
+   "q": "Masa pengamatan paralel AWS dan konvensional yang disarankan WMO sebelum alat konvensional dihentikan adalah …",
+   "o": [
+    "minimal satu tahun, sebaiknya lebih",
+    "satu hari",
+    "satu minggu",
+    "tidak perlu paralel karena AWS sudah dikalibrasi di pabrik",
+    "satu jam"
+   ],
+   "p": "Paralel panjang menangkap variasi musiman sehingga perbedaan sistematis dapat diukur untuk menjaga homogenitas seri iklim."
+  },
+  {
+   "k": "T",
+   "t": "AWS dan manual",
+   "q": "Pada AWS, suhu maksimum harian dihitung dari …",
+   "o": [
+    "nilai tertinggi rata-rata sesaat (misalnya 1 menit) dalam periode yang ditetapkan",
+    "pembacaan satu kali pukul 07.00",
+    "rata-rata harian",
+    "suhu pukul 12.00 saja",
+    "nilai suhu titik embun"
+   ],
+   "p": "Metode perhitungan berbeda dengan termometer maksimum, sehingga perlu didokumentasikan."
+  },
+  {
+   "k": "T",
+   "t": "Sandi SYNOP",
+   "q": "Pada sandi SYNOP, seksi yang diawali kelompok 333 berisi …",
+   "o": [
+    "data klimatologis dan tambahan regional seperti suhu ekstrem dan hujan",
+    "data kapal laut yang melintas di sekitar stasiun pesisir beserta posisi dan arah lajunya",
+    "data udara atas",
+    "nama pengamat",
+    "data gempa"
+   ],
+   "p": "Seksi 3 berisi antara lain 1snTxTxTx (maksimum), 2snTnTnTn (minimum), dan 6RRRtR (hujan)."
+  },
+  {
+   "k": "T",
+   "t": "Sandi SYNOP",
+   "q": "Kelompok 7wwW1W2 dalam SYNOP menyatakan …",
+   "o": [
+    "cuaca saat ini dan cuaca lampau",
+    "tekanan dan tendensi tekanan selama tiga jam terakhir",
+    "suhu dan titik embun",
+    "awan rendah",
+    "hujan"
+   ],
+   "p": "ww cuaca saat pengamatan (00–99), W1W2 cuaca lampau sejak pengamatan utama sebelumnya."
+  },
+  {
+   "k": "T",
+   "t": "Sandi SYNOP",
+   "q": "Kelompok 8NhCLCMCH dalam SYNOP berisi …",
+   "o": [
+    "jumlah awan dan jenis awan rendah, menengah, dan tinggi",
+    "suhu laut",
+    "arah angin",
+    "hujan 24 jam",
+    "jarak pandang"
+   ],
+   "p": "Nh jumlah awan rendah (atau menengah bila tidak ada awan rendah), CL, CM, CH jenis awan masing-masing tingkat."
+  },
+  {
+   "k": "T",
+   "t": "Sandi SYNOP",
+   "q": "Kelompok 5appp dalam SYNOP berisi …",
+   "o": [
+    "karakteristik dan besar tendensi tekanan 3 jam",
+    "tekanan permukaan laut dalam satuan 0,1 hPa tanpa angka ribuan",
+    "suhu maksimum",
+    "jumlah awan",
+    "hujan"
+   ],
+   "p": "a karakteristik bentuk perubahan tekanan, ppp besar perubahan dalam 0,1 hPa selama 3 jam terakhir."
+  },
+  {
+   "k": "T",
+   "t": "Sandi SYNOP",
+   "q": "Kode ww = 95 dalam SYNOP menyatakan …",
+   "o": [
+    "badai guntur ringan atau sedang dengan hujan saat pengamatan",
+    "kabut",
+    "gerimis",
+    "langit cerah tanpa awan dan tanpa fenomena cuaca yang berarti",
+    "debu"
+   ],
+   "p": "Kode 95–99 menyatakan badai guntur saat pengamatan; 17 guntur tanpa presipitasi; 91–94 kondisi setelah badai guntur dalam jam terakhir."
+  },
+  {
+   "k": "T",
+   "t": "Sandi TEMP",
+   "q": "Laporan TEMP bagian A berisi data …",
+   "o": [
+    "lapisan standar dan titik penting hingga 100 hPa",
+    "di atas 100 hPa saja",
+    "angin permukaan",
+    "data klimatologi bulanan stasiun udara atas untuk pertukaran internasional",
+    "data gempa"
+   ],
+   "p": "Bagian A dan B mencakup hingga 100 hPa (A lapisan standar, B titik penting); C dan D untuk di atas 100 hPa."
+  },
+  {
+   "k": "T",
+   "t": "Sandi TEMP",
+   "q": "Lapisan tekanan standar yang dilaporkan dalam TEMP antara lain …",
+   "o": [
+    "850, 700, 500, 400, 300, 250, 200, 150, 100 hPa",
+    "900, 800, 600, dan 450 hPa sesuai kesepakatan regional",
+    "setiap 10 hPa",
+    "hanya 500 hPa",
+    "permukaan saja"
+   ],
+   "p": "Lapisan 1000, 925, 850, 700, 500, 400, 300, 250, 200, 150, 100 hPa dan seterusnya di bagian C."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Tropopause pada data radiosonde ditentukan sebagai lapisan terendah tempat laju penurunan suhu …",
+   "o": [
+    "berkurang hingga 2 °C/km atau kurang",
+    "melebihi 10 °C/km",
+    "sama dengan adiabat kering di seluruh lapisan",
+    "selalu nol",
+    "negatif di permukaan"
+   ],
+   "p": "Definisi WMO: lapisan terendah dengan lapse rate ≤ 2 °C/km yang dipertahankan setidaknya 2 km di atasnya. Di tropis, tropopause sekitar 16–17 km."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Data radiosonde yang terputus pada ketinggian rendah karena balon pecah dini sebaiknya …",
+   "o": [
+    "dilaporkan sampai ketinggian terakhir yang valid dan dicatat penyebabnya",
+    "dibuang seluruhnya",
+    "dilengkapi dengan data model",
+    "disalin dari hari sebelumnya",
+    "tidak dilaporkan"
+   ],
+   "p": "Data parsial tetap berharga untuk asimilasi; penyebab dicatat untuk evaluasi mutu balon dan pengisian gas."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Kecepatan naik balon radiosonde standar yang diharapkan sekitar …",
+   "o": [
+    "5 m/s",
+    "0,5 m/s",
+    "50 m/s",
+    "100 m/s",
+    "1 km/s"
+   ],
+   "p": "Jumlah gas diatur untuk mencapai sekitar 5 m/s. Kecepatan yang terlalu rendah membuat balon hanyut jauh dan penerbangan lama."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Laporan CLIMAT berisi …",
+   "o": [
+    "ringkasan data iklim bulanan stasiun untuk pertukaran internasional",
+    "pengamatan setiap jam yang dikirim dalam satu berkas harian ke pusat pengumpulan data",
+    "prakiraan cuaca",
+    "data gempa",
+    "laporan penerbangan"
+   ],
+   "p": "CLIMAT dikirim setiap bulan dan dipakai dalam pemantauan iklim global serta perhitungan normal."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Hari hujan dalam rekapitulasi klimatologi BMKG adalah hari dengan curah hujan …",
+   "o": [
+    "≥ 1 mm",
+    "≥ 0,1 mm",
+    "≥ 10 mm",
+    "≥ 50 mm",
+    "berapa pun termasuk nol"
+   ],
+   "p": "Kriteria ≥ 1 mm lazim dipakai untuk hari hujan; ≥ 0,1 mm (atau 0,5 mm) kadang dipakai untuk analisis lain, sehingga kriteria perlu dicantumkan."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Rata-rata suhu harian di banyak stasiun BMKG dihitung dengan rumus (2 × T07 + T13 + T18) / 4. Bila T07 = 24, T13 = 31, T18 = 28 °C, suhu rata-rata adalah …",
+   "o": [
+    "26,75 °C",
+    "27,67 °C",
+    "26,00 °C",
+    "28,00 °C",
+    "31,00 °C"
+   ],
+   "p": "(48 + 31 + 28) / 4 = 107 / 4 = 26,75 °C."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Bila data hujan satu bulan hilang 12 hari, rekapitulasi total hujan bulanan sebaiknya …",
+   "o": [
+    "ditandai tidak lengkap dan tidak dianggap total sebenarnya",
+    "dikalikan 30/18",
+    "diisi nol",
+    "disalin dari tahun lalu",
+    "dilaporkan sebagai lengkap karena sisa hari dianggap tidak terjadi hujan"
+   ],
+   "p": "Batas kelengkapan (misalnya mengikuti aturan WMO 3/5) mencegah nilai bulanan yang menyesatkan."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Persentase penyinaran Matahari dihitung sebagai …",
+   "o": [
+    "lama penyinaran terukur dibagi panjang hari astronomis",
+    "jumlah jam siang dibagi 24",
+    "radiasi dibagi suhu",
+    "jumlah hari cerah",
+    "suhu maksimum dibagi suhu minimum pada hari yang sama di stasiun itu"
+   ],
+   "p": "Pada pias Campbell-Stokes, penyinaran dinyatakan dalam jam lalu dibandingkan panjang hari yang mungkin."
+  },
+  {
+   "k": "T",
+   "t": "Laporan klimatologis",
+   "q": "Data penguapan panci kelas A perlu dikoreksi untuk hari hujan karena …",
+   "o": [
+    "air hujan menambah volume panci",
+    "panci tidak berfungsi saat hujan",
+    "suhu air turun",
+    "angin berhenti",
+    "pengamat tidak bertugas"
+   ],
+   "p": "Penguapan = perubahan tinggi air + curah hujan (bila air tidak meluap), dengan memperhitungkan penambahan atau pengurangan air."
+  },
+  {
+   "k": "T",
+   "t": "Penerbangan",
+   "q": "SPECI harus diterbitkan bila jarak pandang berubah melewati nilai ambang …",
+   "o": [
+    "yang ditetapkan untuk operasi bandara, misalnya 800, 1.500, atau 3.000 m",
+    "setiap perubahan 10 m",
+    "hanya bila turun di bawah 100 m",
+    "tidak pernah",
+    "setiap jam"
+   ],
+   "p": "Ambang SPECI mengikuti ICAO Annex 3 dan kesepakatan dengan otoritas bandara."
+  },
+  {
+   "k": "T",
+   "t": "Penerbangan",
+   "q": "Dalam TAF, 'TEMPO 0912/0915 TSRA' berarti …",
+   "o": [
+    "badai guntur dengan hujan sementara antara tanggal 9 pukul 12 dan 15 UTC",
+    "badai guntur sepanjang hari",
+    "hujan permanen mulai pukul 09",
+    "tidak ada hujan",
+    "angin 12–15 knot"
+   ],
+   "p": "TEMPO menyatakan fluktuasi sementara kurang dari satu jam tiap kejadian dan totalnya kurang dari setengah periode."
+  },
+  {
+   "k": "T",
+   "t": "Penerbangan",
+   "q": "Kelompok 'BKN008' dalam METAR berarti …",
+   "o": [
+    "awan broken pada 800 kaki",
+    "awan sedikit pada 8.000 kaki",
+    "jarak pandang 800 m",
+    "angin 8 knot",
+    "tekanan 1008 hPa"
+   ],
+   "p": "Tinggi dasar awan dinyatakan dalam ratusan kaki, sehingga BKN008 berarti awan broken (5–7 okta) pada 800 kaki."
+  },
+  {
+   "k": "T",
+   "t": "Penerbangan",
+   "q": "QFE berbeda dengan QNH karena QFE adalah …",
+   "o": [
+    "tekanan di ketinggian landasan tanpa reduksi ke permukaan laut",
+    "tekanan yang direduksi ke permukaan laut dengan atmosfer standar",
+    "suhu landasan",
+    "arah angin landasan",
+    "jarak pandang landasan"
+   ],
+   "p": "Dengan QFE, altimeter menunjukkan nol di landasan; dengan QNH, altimeter menunjukkan elevasi bandara."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Pemeriksaan rutin harian penakar hujan OBS meliputi …",
+   "o": [
+    "memastikan corong bersih dan tidak tersumbat",
+    "mengecat ulang setiap hari agar penakar tetap berwarna terang",
+    "memindahkan lokasi",
+    "menambahkan air",
+    "membongkar seluruh bagian"
+   ],
+   "p": "Sampah, daun, dan serangga yang menyumbat corong menyebabkan curah hujan tercatat terlalu rendah."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Rumput di taman alat sebaiknya dipotong pendek sekitar …",
+   "o": [
+    "tidak lebih dari 10 cm",
+    "50 cm",
+    "1 m",
+    "tidak perlu dipotong",
+    "dibiarkan setinggi sangkar"
+   ],
+   "p": "Rumput tinggi memengaruhi suhu dekat permukaan, aliran angin, dan pengamatan suhu tanah serta minimum rumput."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Sangkar cuaca perlu dicat ulang secara berkala dengan cat putih karena …",
+   "o": [
+    "cat yang kusam menyerap panas dan membuat suhu terbaca lebih tinggi",
+    "warna putih lebih indah",
+    "cat melindungi sangkar dari petir yang sering menyambar taman alat saat badai",
+    "cat menghalangi angin",
+    "cat menambah kelembapan"
+   ],
+   "p": "Pantulan radiasi yang tinggi menjaga suhu di dalam sangkar mewakili suhu udara."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Kain muslin psikrometer yang menguning dan kaku harus …",
+   "o": [
+    "diganti karena memperlambat penguapan",
+    "dicuci dengan sabun lalu dipasang lagi",
+    "dibiarkan",
+    "dicat",
+    "dilapisi plastik"
+   ],
+   "p": "Muslin kotor atau berkapur menurunkan laju penguapan sehingga bola basah terbaca terlalu tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Jadwal pemeliharaan alat yang baik disusun berdasarkan …",
+   "o": [
+    "rekomendasi pabrik, kondisi lingkungan, dan riwayat kerusakan",
+    "keinginan pengamat",
+    "ketersediaan waktu luang pengamat pada setiap minggu dan bulan",
+    "permintaan media",
+    "cuaca hari itu"
+   ],
+   "p": "Riwayat kerusakan membantu menyesuaikan interval pemeliharaan secara realistis."
+  },
+  {
+   "k": "T",
+   "t": "Metadata",
+   "q": "WIGOS Station Identifier (WSI) adalah …",
+   "o": [
+    "pengenal unik stasiun dalam sistem pengamatan terintegrasi WMO",
+    "nomor telepon stasiun yang terdaftar di direktori WMO sebagai kontak resmi",
+    "kode pos stasiun",
+    "nomor induk pegawai",
+    "kode bandara"
+   ],
+   "p": "WSI melengkapi indeks WMO lama, misalnya 0-20000-0-97690 untuk Jayapura."
+  },
+  {
+   "k": "T",
+   "t": "Metadata",
+   "q": "Perubahan yang wajib dicatat dalam metadata stasiun antara lain …",
+   "o": [
+    "pemindahan alat, penggantian sensor, dan perubahan lingkungan sekitar",
+    "nama pengamat yang bertugas setiap hari",
+    "warna pagar",
+    "jumlah kursi",
+    "jadwal makan"
+   ],
+   "p": "Perubahan tersebut dapat menimbulkan loncatan pada seri data sehingga dibutuhkan untuk homogenisasi."
+  },
+  {
+   "k": "T",
+   "t": "Metadata",
+   "q": "Pembangunan gedung tinggi 30 m di sebelah barat taman alat terutama memengaruhi pengamatan …",
+   "o": [
+    "angin, penyinaran Matahari, dan suhu",
+    "gempa",
+    "tekanan udara saja karena gedung menghalangi aliran udara",
+    "gelombang laut",
+    "medan magnet"
+   ],
+   "p": "Halangan mengubah aliran angin dan bayangan sehingga data tidak lagi representatif. Klasifikasi lokasi WMO (SPICE/siting class) perlu dinilai ulang."
+  },
+  {
+   "k": "T",
+   "t": "Metadata",
+   "q": "Klasifikasi lokasi (siting classification) WMO untuk sensor suhu kelas 1 menunjukkan …",
+   "o": [
+    "lokasi paling representatif dengan gangguan minimal",
+    "lokasi terburuk",
+    "lokasi di atap gedung",
+    "lokasi di dekat AC",
+    "lokasi tidak diketahui"
+   ],
+   "p": "Kelas 1 hingga 5 menyatakan pengaruh lingkungan sekitar; kelas lebih tinggi berarti ketidakpastian tambahan lebih besar."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Tugas utama penyelia terhadap hasil pengamatan pengamat pelaksana adalah …",
+   "o": [
+    "memeriksa, memverifikasi, dan membina",
+    "mengambil alih seluruh pengamatan agar data pasti benar",
+    "menghapus data yang meragukan",
+    "menunggu laporan bulanan",
+    "mengirim data tanpa pemeriksaan"
+   ],
+   "p": "Penyelia menjamin mutu data dan meningkatkan kompetensi pengamat."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Bila penyelia menemukan pengamat sering terlambat mengirim SYNOP, langkah pertama yang tepat adalah …",
+   "o": [
+    "mencari penyebab bersama pengamat",
+    "langsung memberi sanksi",
+    "mengirim sendiri tanpa bicara dengan pengamat",
+    "membiarkan",
+    "melapor ke pusat"
+   ],
+   "p": "Penyebab bisa teknis, beban kerja, atau pemahaman prosedur; solusinya berbeda."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Ketepatan waktu pengiriman SYNOP dinilai berdasarkan …",
+   "o": [
+    "waktu data diterima di sistem pusat dibandingkan batas waktu",
+    "waktu pengamat selesai menyandi di buku pengamatan dan menandatanganinya",
+    "waktu stasiun dibuka",
+    "jumlah kata dalam laporan",
+    "jumlah pengamat"
+   ],
+   "p": "Data terlambat tidak dapat dipakai dalam asimilasi model pada siklus tersebut."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Jadwal dinas pengamatan 24 jam yang baik memperhatikan …",
+   "o": [
+    "kecukupan istirahat, pemerataan beban, dan kesinambungan pengamatan",
+    "keinginan pengamat senior saja",
+    "jumlah hari libur yang sama untuk semua tanpa melihat kebutuhan",
+    "hanya shift siang",
+    "pengamat tunggal setiap hari"
+   ],
+   "p": "Kelelahan menurunkan mutu pengamatan dan meningkatkan risiko kecelakaan kerja."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Serah terima dinas antarpengamat sebaiknya mencakup …",
+   "o": [
+    "kondisi alat, kejadian cuaca penting, dan tugas yang belum selesai",
+    "hanya tanda tangan pada buku serah terima dinas tanpa penjelasan lisan apa pun",
+    "cerita pribadi",
+    "daftar hadir saja",
+    "tidak diperlukan"
+   ],
+   "p": "Informasi serah terima mencegah kesalahan dan kelalaian antar shift."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Audit internal mutu pengamatan di stasiun bertujuan untuk …",
+   "o": [
+    "menemukan ketidaksesuaian dan peluang perbaikan",
+    "mencari kesalahan pribadi untuk dihukum sesuai peraturan disiplin",
+    "menambah pekerjaan",
+    "mengganti pengamat",
+    "memenuhi formalitas saja"
+   ],
+   "p": "Audit adalah alat perbaikan berkelanjutan dalam sistem manajemen mutu ISO 9001."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Siklus PDCA dalam perbaikan mutu terdiri dari …",
+   "o": [
+    "Plan, Do, Check, Act",
+    "Prepare, Deliver, Control, Archive",
+    "Plan, Design, Code, Apply",
+    "Proses, Data, Cek, Arsip",
+    "Pengamatan, Data, Catatan, Analisis"
+   ],
+   "p": "Siklus Deming dipakai untuk merencanakan perbaikan, melaksanakan, memeriksa hasil, dan menindaklanjuti."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Penyimpanan tabung hidrogen di stasiun udara atas harus …",
+   "o": [
+    "di ruang berventilasi baik, jauh dari sumber api, dan terikat tegak",
+    "di dalam kantor ber-AC",
+    "dekat genset",
+    "bertumpuk di lantai",
+    "di bawah sinar Matahari langsung"
+   ],
+   "p": "Hidrogen mudah terbakar dan tidak berwarna. Ruang generator dan tabung perlu ventilasi, larangan merokok, dan peralatan antistatis."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Alat pelindung diri wajib bagi petugas pengisian balon hidrogen adalah …",
+   "o": [
+    "pakaian katun antistatis, pelindung wajah, dan sarung tangan",
+    "pakaian berbahan sintetis",
+    "jam tangan logam",
+    "sepatu berpaku besi",
+    "tidak ada"
+   ],
+   "p": "Bahan sintetis menimbulkan listrik statis yang dapat memicu nyala."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Pelaporan kejadian nyaris celaka (near miss) di stasiun bermanfaat untuk …",
+   "o": [
+    "mencegah kecelakaan serupa sebelum terjadi",
+    "menghukum petugas",
+    "memperbanyak dokumen yang harus diisi oleh petugas setiap hari",
+    "menunda pekerjaan",
+    "tidak ada manfaat"
+   ],
+   "p": "Budaya pelaporan tanpa menyalahkan membantu mengidentifikasi bahaya sejak dini."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pengamatan yang dilakukan tidak tepat waktu, misalnya terlambat 20 menit, sebaiknya …",
+   "o": [
+    "dicatat waktu sebenarnya dan diberi keterangan",
+    "dicatat seolah tepat waktu",
+    "tidak dilakukan",
+    "disalin dari jam sebelumnya agar tidak terlihat terlambat",
+    "diisi data model"
+   ],
+   "p": "Kejujuran waktu pengamatan penting untuk penafsiran data."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pengarsipan data pengamatan digital yang baik mencakup …",
+   "o": [
+    "penyimpanan ganda, format baku, dan metadata yang terdokumentasi",
+    "satu salinan di komputer pengamat",
+    "format bebas setiap pengamat",
+    "penghapusan data lama",
+    "penyimpanan di ponsel pribadi"
+   ],
+   "p": "Data adalah aset jangka panjang untuk analisis iklim."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pengiriman data pengamatan dari stasiun ke pusat melalui sistem BMKG saat ini memakai format biner WMO …",
+   "o": [
+    "BUFR",
+    "PDF",
+    "JPEG",
+    "DOCX",
+    "MP3"
+   ],
+   "p": "WMO mendorong migrasi dari sandi alfanumerik tradisional (TAC) ke format berbasis tabel BUFR."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Keunggulan BUFR dibanding sandi alfanumerik tradisional adalah …",
+   "o": [
+    "dapat memuat metadata dan presisi lebih tinggi secara terstruktur",
+    "lebih mudah dibaca langsung oleh manusia",
+    "tidak memerlukan perangkat lunak",
+    "ukurannya selalu lebih besar",
+    "tidak dapat dikirim melalui jaringan"
+   ],
+   "p": "BUFR fleksibel dan dapat diperluas, tetapi memerlukan perangkat lunak dekoder."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Saat terjadi badai guntur di stasiun, catatan penting yang harus dibuat penyelia dalam laporan kejadian antara lain …",
+   "o": [
+    "waktu mulai dan berakhir, hembusan maksimum, dan curah hujan",
+    "warna langit saja",
+    "nama pengamat tetangga",
+    "jumlah kendaraan lewat",
+    "harga bahan bakar"
+   ],
+   "p": "Data kejadian dipakai untuk verifikasi peringatan dini dan studi kasus."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Pengamatan fenomena 'squall' (SQ) dilaporkan bila kecepatan angin …",
+   "o": [
+    "naik tiba-tiba sedikitnya 16 knot hingga 22 knot atau lebih dan bertahan sedikitnya 1 menit",
+    "berubah arah 10°",
+    "turun menjadi tenang",
+    "selalu di atas 100 knot",
+    "berhembus kurang dari 5 detik"
+   ],
+   "p": "Definisi WMO/ICAO untuk squall: kenaikan mendadak ≥ 16 kt hingga ≥ 22 kt dan bertahan ≥ 1 menit."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Fenomena embun beku (frost) di dataran tinggi Papua seperti di Lanny Jaya dapat terjadi saat …",
+   "o": [
+    "malam cerah, angin tenang, dan udara kering pada musim kemarau",
+    "hujan lebat sepanjang malam",
+    "siang hari terik",
+    "angin kencang",
+    "langit tertutup awan"
+   ],
+   "p": "Pendinginan radiasi kuat di ketinggian tinggi pada malam cerah menurunkan suhu permukaan hingga di bawah 0 °C."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Jenjang Pranata MKG Penyelia termasuk kategori jabatan fungsional …",
+   "o": [
+    "keterampilan",
+    "keahlian",
+    "struktural",
+    "pimpinan tinggi",
+    "administrator"
+   ],
+   "p": "Jenjang keterampilan: Pemula, Terampil, Mahir, Penyelia."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Menurut PermenPANRB 1/2023, koefisien angka kredit tahunan jenjang Penyelia adalah …",
+   "o": [
+    "25",
+    "5",
+    "12,5",
+    "50",
+    "37,5"
+   ],
+   "p": "Koefisien keterampilan: Pemula 3,75, Terampil 5, Mahir 12,5, Penyelia 25."
+  },
+  {
+   "k": "T",
+   "t": "Layanan",
+   "q": "Permintaan data iklim dari pihak luar ke stasiun sebaiknya dilayani …",
+   "o": [
+    "melalui prosedur layanan resmi termasuk ketentuan PNBP",
+    "langsung dari komputer pengamat",
+    "secara pribadi dengan imbalan",
+    "tanpa pencatatan",
+    "dengan data yang belum diperiksa"
+   ],
+   "p": "Layanan data mengikuti PP tentang tarif PNBP BMKG dan prosedur yang berlaku."
+  },
+  {
+   "k": "T",
+   "t": "Layanan",
+   "q": "Surat keterangan cuaca untuk klaim asuransi harus berdasarkan …",
+   "o": [
+    "data pengamatan resmi yang telah diverifikasi",
+    "perkiraan pengamat",
+    "data media sosial",
+    "permintaan pemohon",
+    "data model saja"
+   ],
+   "p": "Dokumen resmi dapat dipakai dalam proses hukum sehingga harus akurat dan dapat dipertanggungjawabkan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Data pengamatan suatu jam hilang karena pengamat tertidur. Pimpinan stasiun meminta data diisi agar laporan lengkap. Anda …",
+   "o": [
+    "Menjelaskan bahwa data harus ditandai hilang dan menawarkan pembinaan",
+    "Mengisi dengan perkiraan",
+    "Menyalin data jam sebelumnya",
+    "Mengisi data AWS tanpa keterangan",
+    "Mengisi data lalu menandainya sebagai pengamatan manual agar tidak dipertanyakan"
+   ],
+   "p": "Kejujuran data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pemohon data menawarkan uang agar surat keterangan menyatakan terjadi angin kencang pada tanggal tertentu. Anda …",
+   "o": [
+    "Menolak dan menerbitkan keterangan sesuai data",
+    "Menerima",
+    "Menyesuaikan sebagian",
+    "Menunda",
+    "Menerima uang tetapi tetap menulis sesuai data"
+   ],
+   "p": "Integritas layanan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan rekan penyelia menandatangani verifikasi tanpa memeriksa data. Anda …",
+   "o": [
+    "Mengingatkannya tentang pentingnya verifikasi",
+    "Membiarkan",
+    "Ikut melakukan",
+    "Melaporkan ke media",
+    "Memeriksa ulang semua datanya diam-diam tanpa memberitahunya"
+   ],
+   "p": "Menjaga mutu bersama."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Teknisi belum memperbaiki AWS yang rusak seminggu. Anda …",
+   "o": [
+    "Berkoordinasi dan menyiapkan pengamatan manual sementara",
+    "Menunggu",
+    "Mengeluh",
+    "Menghentikan pengamatan",
+    "Menyalahkan teknisi"
+   ],
+   "p": "Kerjasama menjaga kesinambungan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Bandara meminta penambahan pengamatan khusus saat kegiatan kenegaraan. Anda …",
+   "o": [
+    "Menyusun jadwal tambahan bersama tim",
+    "Menolak",
+    "Menambah beban satu orang",
+    "Menunda",
+    "Meminta bandara menyediakan pengamat sendiri"
+   ],
+   "p": "Responsif terhadap kebutuhan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dua pengamat berselisih tentang pembagian shift malam. Anda …",
+   "o": [
+    "Memfasilitasi kesepakatan yang adil",
+    "Memihak senior",
+    "Membiarkan",
+    "Memberi shift malam kepada yang muda",
+    "Menetapkan shift malam secara acak tanpa mendengarkan keduanya"
+   ],
+   "p": "Penyelesaian adil."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengamat baru tidak memahami cara menyandi awan dalam SYNOP. Anda …",
+   "o": [
+    "Menjelaskan dengan contoh langsung di taman alat",
+    "Menyuruh membaca buku panduan sandi WMO sampai selesai",
+    "Mengerjakan untuknya",
+    "Menegur",
+    "Mengabaikan"
+   ],
+   "p": "Pembinaan praktis."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pusat mengeluhkan mutu data stasiun Anda. Anda …",
+   "o": [
+    "Meminta rincian, menganalisis, dan menyampaikan rencana perbaikan",
+    "Membela diri",
+    "Menyalahkan pengamat",
+    "Mengabaikan",
+    "Menyatakan bahwa data stasiun sudah sesuai prosedur tanpa memeriksa keluhan"
+   ],
+   "p": "Respons konstruktif."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga datang menanyakan hujan semalam untuk klaim gagal panen. Anda …",
+   "o": [
+    "Menjelaskan prosedur permintaan data resmi",
+    "Memberi angka secara lisan",
+    "Menolak",
+    "Menyuruh pulang",
+    "Memberikan salinan buku pengamatan malam itu secara langsung"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketepatan waktu SYNOP stasiun di bawah target. Anda …",
+   "o": [
+    "Menganalisis penyebab dan memperbaiki alur kerja",
+    "Menegur semua pengamat",
+    "Menunggu evaluasi pusat",
+    "Menurunkan target",
+    "Mengirim SYNOP lebih cepat dengan mengurangi pemeriksaan data"
+   ],
+   "p": "Perbaikan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Rekapitulasi bulanan sering terlambat karena dikerjakan manual. Anda …",
+   "o": [
+    "Mengusulkan lembar kerja otomatis dan melatih tim",
+    "Tetap manual",
+    "Mengerjakan sendiri dengan lembur setiap akhir bulan",
+    "Menunda",
+    "Mengabaikan"
+   ],
+   "p": "Efisiensi."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Audit menemukan banyak catatan pemeliharaan tidak lengkap. Anda …",
+   "o": [
+    "Menyusun format baku dan memantau pengisiannya",
+    "Melengkapi catatan lama dengan perkiraan",
+    "Mengabaikan",
+    "Menyalahkan teknisi",
+    "Menunggu audit berikutnya"
+   ],
+   "p": "Perbaikan sistem."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah meminta kunjungan edukasi ke taman alat. Anda …",
+   "o": [
+    "Menjadwalkan dan menyiapkan pemandu",
+    "Menolak",
+    "Menerima tanpa persiapan",
+    "Meminta imbalan",
+    "Menerima dengan syarat kunjungan dilakukan di luar jam kerja"
+   ],
+   "p": "Edukasi publik."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna mengeluhkan surat keterangan cuaca lama terbit. Anda …",
+   "o": [
+    "Meninjau alur layanan dan mempercepat tanpa mengurangi verifikasi",
+    "Mengabaikan",
+    "Menerbitkan tanpa verifikasi",
+    "Menyalahkan pengguna",
+    "Menunda"
+   ],
+   "p": "Layanan cepat dan akurat."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemda meminta data hujan harian untuk perencanaan irigasi. Anda …",
+   "o": [
+    "Melayani sesuai prosedur dan menjelaskan keterbatasan data",
+    "Menolak",
+    "Mengirim data mentah tanpa pemeriksaan",
+    "Meminta imbalan",
+    "Mengirim data yang sudah diperiksa tetapi tanpa keterangan bulan yang tidak lengkap"
+   ],
+   "p": "Layanan transparan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum memahami format BUFR yang mulai diterapkan. Anda …",
+   "o": [
+    "Mempelajarinya dan membagikan ke tim",
+    "Menunggu pelatihan",
+    "Mengabaikan",
+    "Menyerahkan ke teknisi",
+    "Mempelajarinya hanya bila ada masalah pengiriman data"
+   ],
+   "p": "Belajar proaktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat pelaksana menunjukkan potensi baik. Anda …",
+   "o": [
+    "Memberi tanggung jawab bertahap dan bimbingan",
+    "Membiarkan",
+    "Memberi semua tugas berat",
+    "Mengabaikan",
+    "Menahan"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Hasil uji kompetensi Anda sebelumnya kurang pada kemampuan manajerial. Anda …",
+   "o": [
+    "Menyusun rencana belajar dan meminta masukan atasan",
+    "Mengabaikan",
+    "Menyalahkan soal",
+    "Menyerah",
+    "Fokus memperdalam kemampuan teknis karena lebih mudah dikuasai"
+   ],
+   "p": "Pengembangan diri."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Stasiun beralih penuh ke AWS dan pengamat khawatir tugasnya berkurang. Anda …",
+   "o": [
+    "Menjelaskan peran baru dalam pemantauan mutu dan pemeliharaan",
+    "Mengabaikan",
+    "Menolak AWS",
+    "Mengurangi pengamat",
+    "Menyampaikan bahwa sebagian pengamat memang akan dipindahkan"
+   ],
+   "p": "Mengelola perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Prosedur QC baru dari pusat menambah langkah kerja. Anda …",
+   "o": [
+    "Menerapkan dan menyesuaikan alur kerja tim",
+    "Menolak",
+    "Menerapkan sebagian",
+    "Menunggu",
+    "Mengabaikan"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Taman alat harus dipindahkan karena pembangunan. Anda …",
+   "o": [
+    "Mengusulkan pengamatan paralel dan mencatat metadata",
+    "Memindahkan langsung",
+    "Menghentikan pengamatan",
+    "Menolak pemindahan",
+    "Memindahkan alat lalu melanjutkan seri data seolah tidak ada perubahan"
+   ],
+   "p": "Menjaga homogenitas data."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Petir menyambar di dekat stasiun saat jadwal pengamatan. Anda …",
+   "o": [
+    "Menunda pengamatan luar dan mencatat alasannya",
+    "Memaksa pengamat keluar",
+    "Membatalkan seluruh pengamatan hari itu",
+    "Mengisi data perkiraan",
+    "Mengambil data AWS tanpa keterangan"
+   ],
+   "p": "Keselamatan diutamakan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua pengamat sakit pada malam yang sama. Anda …",
+   "o": [
+    "Mengatur pengganti sesuai prioritas pengamatan",
+    "Membiarkan kosong",
+    "Memaksa pengamat sakit",
+    "Menutup stasiun",
+    "Meminta satu pengamat bertugas dua shift berturut-turut tanpa istirahat"
+   ],
+   "p": "Keputusan cepat dan adil."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menyadari salah menyandi data hujan kemarin yang sudah terkirim. Anda …",
+   "o": [
+    "Mengirim koreksi sesuai prosedur dan mencatatnya",
+    "Membiarkan",
+    "Memperbaiki hanya di buku",
+    "Menunggu pusat bertanya",
+    "Memperbaiki di buku lalu meminta pengamat lain menandatangani koreksi"
+   ],
+   "p": "Kejujuran dan prosedur koreksi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hidrogen untuk radiosonde tinggal sedikit dan pengiriman terlambat. Anda …",
+   "o": [
+    "Memprioritaskan peluncuran utama dan melaporkan kebutuhan",
+    "Menghentikan semua peluncuran",
+    "Mengisi balon dengan sedikit gas",
+    "Menunggu",
+    "Meminjam gas dari bengkel las tanpa memeriksa kemurniannya"
+   ],
+   "p": "Keputusan berbasis prioritas dan keselamatan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat dari berbagai daerah memiliki kebiasaan berbeda di asrama stasiun. Anda …",
+   "o": [
+    "Mendorong kesepakatan bersama yang saling menghormati",
+    "Membiarkan",
+    "Memihak",
+    "Memisahkan",
+    "Membuat aturan sendiri tanpa berdiskusi dengan penghuni"
+   ],
+   "p": "Kesepakatan bersama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat perempuan diragukan untuk shift malam. Anda …",
+   "o": [
+    "Memberi kesempatan setara dengan memperhatikan keamanan",
+    "Setuju",
+    "Diam",
+    "Melarang",
+    "Membiarkan"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga sekitar stasiun mengadakan upacara adat yang melewati taman alat. Anda …",
+   "o": [
+    "Berkoordinasi agar upacara berjalan tanpa merusak alat",
+    "Melarang",
+    "Mengabaikan",
+    "Meminta aparat",
+    "Memagari taman alat dengan kawat tambahan tanpa berbicara kepada warga"
+   ],
+   "p": "Menghormati adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan sering bercanda menyinggung asal daerah pengamat lain. Anda …",
+   "o": [
+    "Mengingatkan secara santun",
+    "Ikut tertawa agar suasana tetap cair",
+    "Diam",
+    "Menyebarkan",
+    "Melapor"
+   ],
+   "p": "Teguran santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat yang beragama berbeda membutuhkan waktu ibadah saat shift. Anda …",
+   "o": [
+    "Mengatur jadwal agar ibadah dapat dilakukan",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta tukar agama",
+    "Memintanya beribadah setelah shift selesai"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai honorer lokal kurang dilibatkan dalam kegiatan kantor. Anda …",
+   "o": [
+    "Melibatkan mereka sesuai peran",
+    "Membiarkan",
+    "Mengabaikan",
+    "Membatasi",
+    "Mengundang mereka hanya untuk kegiatan bersih-bersih"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta stasiun membantu menyiarkan informasi cuaca dalam bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh dan radio lokal",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta imbalan dari radio lokal atas penyiaran informasi",
+    "Menunda"
+   ],
+   "p": "Komunikasi lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat muda dari daerah terpencil merasa minder. Anda …",
+   "o": [
+    "Memberi dukungan dan kesempatan berkembang",
+    "Membiarkan",
+    "Menertawakan",
+    "Memberi tugas ringan saja",
+    "Menyarankan ia lebih banyak diam agar tidak salah"
+   ],
+   "p": "Dukungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Perayaan hari besar keagamaan di kantor hanya untuk satu agama. Anda …",
+   "o": [
+    "Mengusulkan kebersamaan dalam setiap perayaan",
+    "Setuju",
+    "Diam",
+    "Tidak hadir",
+    "Membuat perayaan tandingan"
+   ],
+   "p": "Kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tanah taman alat diklaim ulayat oleh marga setempat. Anda …",
+   "o": [
+    "Berkomunikasi dengan marga dan menempuh penyelesaian sesuai aturan",
+    "Mengabaikan",
+    "Meminta aparat",
+    "Memindahkan alat",
+    "Membayar kepada salah satu anggota marga agar masalah selesai"
+   ],
+   "p": "Menghormati hak adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain kesulitan menyesuaikan makanan lokal. Anda …",
+   "o": [
+    "Membantu mengenalkan dan mencarikan alternatif",
+    "Menertawakan kebiasaannya di depan rekan-rekan lain di kantor",
+    "Membiarkan",
+    "Mengabaikan",
+    "Memaksanya"
+   ],
+   "p": "Kepedulian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup media sosial stasiun dipakai menyebar berita yang memecah belah. Anda …",
+   "o": [
+    "Mengingatkan aturan grup dan meluruskan",
+    "Membiarkan",
+    "Ikut",
+    "Keluar",
+    "Membubarkan grup tanpa penjelasan kepada anggota"
+   ],
+   "p": "Menjaga persatuan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat menganggap stasiun hanya melayani orang kota. Anda …",
+   "o": [
+    "Mengadakan kegiatan yang melibatkan warga sekitar",
+    "Mengabaikan",
+    "Membantah",
+    "Menutup diri",
+    "Menjelaskan bahwa stasiun memang tidak bertugas melayani warga"
+   ],
+   "p": "Membangun kedekatan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat senior meremehkan ide pengamat muda. Anda …",
+   "o": [
+    "Mendorong dialog yang menghargai semua pendapat",
+    "Memihak senior",
+    "Diam",
+    "Memihak muda",
+    "Membubarkan diskusi"
+   ],
+   "p": "Saling menghargai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan sosial kantor hanya diikuti kelompok tertentu. Anda …",
+   "o": [
+    "Mengajak semua pegawai terlibat",
+    "Membiarkan",
+    "Ikut kelompok",
+    "Tidak peduli",
+    "Mengusulkan kegiatan dihentikan karena tidak semua pegawai hadir"
+   ],
+   "p": "Inklusi."
+  }
+ ]
+}
