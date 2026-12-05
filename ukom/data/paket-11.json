@@ -1,0 +1,1309 @@
+{
+ "nomor": 11,
+ "judul": "Kalibrasi, Metrologi, dan Manajemen Mutu Instrumen",
+ "jabatan": "instrumentasi",
+ "jenjang": "ahli_madya",
+ "tema": "Istilah metrologi, anggaran ketidakpastian, kalibrasi sensor suhu, kelembapan, tekanan, angin, hujan, radiasi, seismometer dan akselerometer, uji profisiensi, ISO/IEC 17025 dan akreditasi, keandalan peralatan, serta manajemen program kalibrasi",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Istilah metrologi",
+   "q": "Perbedaan antara akurasi dan presisi pengukuran adalah …",
+   "o": [
+    "akurasi menyatakan kedekatan dengan nilai benar, presisi menyatakan kedekatan antarhasil ulang",
+    "akurasi dan presisi memiliki arti yang sama dalam metrologi",
+    "presisi menyatakan kedekatan dengan nilai benar",
+    "akurasi hanya berlaku untuk alat digital",
+    "presisi ditentukan oleh harga alat"
+   ],
+   "p": "Alat dapat presisi tetapi tidak akurat bila hasil ulangnya rapat tetapi bergeser dari nilai benar karena galat sistematik."
+  },
+  {
+   "k": "T",
+   "t": "Istilah metrologi",
+   "q": "Repeatability berbeda dengan reproducibility karena repeatability …",
+   "o": [
+    "diukur pada kondisi yang sama dalam waktu singkat",
+    "diukur oleh operator dan laboratorium berbeda dengan alat yang berbeda pula",
+    "hanya berlaku untuk pengukuran suhu",
+    "menyatakan galat sistematik alat",
+    "ditentukan dari sertifikat pabrik saja"
+   ],
+   "p": "Repeatability: kondisi sama (operator, alat, lokasi, waktu singkat). Reproducibility: kondisi berbeda seperti operator, alat, atau laboratorium."
+  },
+  {
+   "k": "T",
+   "t": "Istilah metrologi",
+   "q": "Histeresis pada sensor tekanan berarti …",
+   "o": [
+    "keluaran berbeda untuk nilai sama saat naik dan saat turun",
+    "keluaran berubah perlahan terhadap waktu walaupun masukan tetap",
+    "sensor tidak merespons perubahan kecil",
+    "keluaran tidak linier terhadap masukan",
+    "sensor rusak permanen"
+   ],
+   "p": "Histeresis adalah perbedaan keluaran tergantung arah perubahan masukan. Perubahan perlahan terhadap waktu disebut drift."
+  },
+  {
+   "k": "T",
+   "t": "Istilah metrologi",
+   "q": "Konstanta waktu (time constant) sensor suhu menyatakan waktu yang dibutuhkan untuk mencapai sekitar … dari perubahan suhu bertahap",
+   "o": [
+    "63,2%",
+    "50%",
+    "100%",
+    "90% sesuai definisi waktu respons pabrik",
+    "36,8%"
+   ],
+   "p": "Untuk sistem orde satu, setelah satu konstanta waktu respons mencapai 1 − e⁻¹ ≈ 63,2% perubahan. Setelah lima konstanta waktu sekitar 99,3%."
+  },
+  {
+   "k": "T",
+   "t": "Istilah metrologi",
+   "q": "Perbedaan kalibrasi dan penyetelan (adjustment) adalah …",
+   "o": [
+    "kalibrasi membandingkan dengan standar, penyetelan mengubah alat agar penunjukannya mendekati nilai acuan",
+    "kalibrasi selalu mencakup penyetelan sehingga keduanya tidak dapat dipisahkan",
+    "penyetelan dilakukan oleh laboratorium terakreditasi saja",
+    "keduanya tidak memerlukan standar acuan",
+    "penyetelan menggantikan kalibrasi"
+   ],
+   "p": "Kalibrasi menetapkan hubungan penunjukan dengan nilai standar beserta ketidakpastiannya. Bila disetel, kalibrasi ulang diperlukan untuk mendokumentasikan kondisi setelah penyetelan."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Ketidakpastian tipe A dievaluasi dengan …",
+   "o": [
+    "analisis statistik dari serangkaian pengamatan berulang",
+    "informasi dari sertifikat kalibrasi standar dan spesifikasi teknis yang diberikan pabrik",
+    "spesifikasi pabrik",
+    "pengalaman operator",
+    "resolusi alat saja"
+   ],
+   "p": "Tipe A dari statistik data berulang, misalnya simpangan baku rata-rata. Tipe B dari informasi lain seperti sertifikat, spesifikasi, dan resolusi."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Simpangan baku 10 kali pengukuran berulang adalah 0,6. Ketidakpastian baku rata-ratanya adalah sekitar …",
+   "o": [
+    "0,19",
+    "0,6",
+    "0,06",
+    "6",
+    "1,9"
+   ],
+   "p": "u = s/√n = 0,6/√10 ≈ 0,19."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Resolusi barometer digital adalah 0,1 hPa. Dengan asumsi distribusi persegi panjang, ketidakpastian baku akibat resolusi adalah …",
+   "o": [
+    "0,029 hPa",
+    "0,1 hPa",
+    "0,05 hPa",
+    "0,058 hPa",
+    "0,01 hPa"
+   ],
+   "p": "Setengah lebar a = 0,05 hPa. u = a/√3 = 0,05/1,732 ≈ 0,029 hPa."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Dua komponen ketidakpastian baku yang saling bebas bernilai 0,3 dan 0,4. Ketidakpastian baku gabungannya adalah …",
+   "o": [
+    "0,5",
+    "0,7",
+    "0,1",
+    "0,12",
+    "0,35"
+   ],
+   "p": "u_c = √(0,3² + 0,4²) = √0,25 = 0,5. Komponen saling bebas digabung dengan akar jumlah kuadrat."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Distribusi yang diasumsikan untuk komponen ketidakpastian dari sertifikat kalibrasi yang menyatakan U dengan k = 2 adalah …",
+   "o": [
+    "normal, sehingga u = U/2",
+    "persegi panjang, sehingga u = U/√3",
+    "segitiga, sehingga u = U/√6",
+    "seragam diskret",
+    "tidak dapat ditentukan"
+   ],
+   "p": "Ketidakpastian diperluas dengan k = 2 berasal dari distribusi normal sekitar 95%. Ketidakpastian bakunya U/k."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Rumus Welch–Satterthwaite dipakai untuk …",
+   "o": [
+    "menghitung derajat kebebasan efektif untuk menentukan faktor cakupan",
+    "menghitung koreksi suhu sensor",
+    "mengubah satuan tekanan",
+    "menghitung MTBF",
+    "menghitung PSD"
+   ],
+   "p": "Bila derajat kebebasan kecil, faktor cakupan diambil dari distribusi t sesuai derajat kebebasan efektif, bukan selalu 2."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Koefisien sensitivitas dalam anggaran ketidakpastian menyatakan …",
+   "o": [
+    "seberapa besar perubahan hasil ukur terhadap perubahan suatu besaran masukan",
+    "sensitivitas alat dalam volt per satuan",
+    "nilai ambang deteksi sensor",
+    "peluang hasil benar",
+    "jumlah sampel"
+   ],
+   "p": "Koefisien sensitivitas adalah turunan parsial fungsi pengukuran terhadap masing-masing masukan, dipakai untuk mengubah ketidakpastian masukan ke satuan hasil."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Panduan internasional untuk menyatakan ketidakpastian pengukuran adalah …",
+   "o": [
+    "GUM (JCGM 100)",
+    "ICAO Annex 3",
+    "SOLAS",
+    "ISO 9001 tentang sistem manajemen mutu umum",
+    "IAGA-2002"
+   ],
+   "p": "Guide to the Expression of Uncertainty in Measurement (JCGM 100:2008) menjadi acuan perhitungan ketidakpastian."
+  },
+  {
+   "k": "T",
+   "t": "Ketertelusuran",
+   "q": "Lembaga metrologi nasional Indonesia yang memelihara standar nasional satuan ukuran adalah …",
+   "o": [
+    "SNSU-BSN",
+    "KAN yang mengakreditasi laboratorium",
+    "BMKG",
+    "BRIN",
+    "Kemendag"
+   ],
+   "p": "Direktorat Standar Nasional Satuan Ukuran (SNSU) BSN memelihara standar nasional. KAN mengakreditasi laboratorium."
+  },
+  {
+   "k": "T",
+   "t": "Ketertelusuran",
+   "q": "Lembaga yang memberikan akreditasi kepada laboratorium kalibrasi di Indonesia adalah …",
+   "o": [
+    "Komite Akreditasi Nasional (KAN)",
+    "SNSU-BSN yang memelihara standar nasional",
+    "BMKG",
+    "Kementerian Perindustrian",
+    "WMO"
+   ],
+   "p": "KAN memberikan akreditasi berdasarkan SNI ISO/IEC 17025 dan diakui melalui pengaturan saling pengakuan ILAC dan APAC."
+  },
+  {
+   "k": "T",
+   "t": "Ketertelusuran",
+   "q": "Pengukuran radiasi Matahari di seluruh dunia ditelusurkan ke …",
+   "o": [
+    "World Radiometric Reference di PMOD/WRC Davos",
+    "standar suhu ITS-90",
+    "standar tekanan nasional",
+    "satelit cuaca geostasioner",
+    "pyranometer pabrikan"
+   ],
+   "p": "World Radiometric Reference dipelihara oleh kelompok pyrheliometer di Davos. Perbandingan internasional pyrheliometer diadakan setiap lima tahun."
+  },
+  {
+   "k": "T",
+   "t": "Ketertelusuran",
+   "q": "Skala suhu internasional yang dipakai saat ini adalah …",
+   "o": [
+    "ITS-90",
+    "IPTS-48",
+    "skala Fahrenheit 1724",
+    "skala Celsius 1742",
+    "ITS-2020"
+   ],
+   "p": "ITS-90 menggunakan titik tetap seperti titik tripel air (0,01 °C) dan interpolasi dengan termometer resistansi platina standar."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi suhu",
+   "q": "Kalibrasi sensor suhu udara AWS di laboratorium umumnya dilakukan dengan …",
+   "o": [
+    "membandingkan dengan termometer acuan dalam bak cairan yang diaduk",
+    "menjemur sensor di bawah Matahari",
+    "membandingkan dengan termometer rumah tangga",
+    "membaca nilai sensor sekali",
+    "mengukur tahanan kabel saja"
+   ],
+   "p": "Metode perbandingan: sensor uji dan termometer acuan ditempatkan di bak cairan homogen dan stabil pada beberapa titik suhu."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi suhu",
+   "q": "Sensor Pt100 dengan α = 0,00385 /°C memiliki tahanan sekitar … pada suhu 25 °C",
+   "o": [
+    "109,6 Ω",
+    "100 Ω",
+    "125 Ω",
+    "96,2 Ω",
+    "138,5 Ω"
+   ],
+   "p": "R ≈ R₀(1 + αt) = 100 × (1 + 0,00385 × 25) = 109,6 Ω. Persamaan Callendar–Van Dusen dipakai untuk ketelitian tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi suhu",
+   "q": "Konfigurasi 4 kawat pada sensor Pt100 dipakai untuk …",
+   "o": [
+    "menghilangkan pengaruh tahanan kabel penghubung",
+    "meningkatkan arus pemanasan sensor agar respons sensor terhadap suhu lebih cepat",
+    "menambah kecepatan respons",
+    "mengurangi harga sensor",
+    "menggandakan resolusi"
+   ],
+   "p": "Dua kawat mengalirkan arus dan dua kawat lain mengukur tegangan sehingga tahanan kabel tidak memengaruhi hasil."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi suhu",
+   "q": "Pemanasan sendiri (self-heating) sensor Pt100 dikurangi dengan …",
+   "o": [
+    "memakai arus eksitasi kecil",
+    "memakai arus eksitasi besar",
+    "memakai kabel panjang",
+    "mengecat sensor hitam",
+    "meletakkan sensor di Matahari"
+   ],
+   "p": "Daya yang dihamburkan I²R memanaskan sensor. Arus kecil (misalnya 1 mA) mengurangi efek ini."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi kelembapan",
+   "q": "Larutan garam jenuh dalam wadah tertutup dipakai untuk pemeriksaan sensor kelembapan karena …",
+   "o": [
+    "menghasilkan kelembapan relatif yang relatif stabil pada suhu tertentu",
+    "menghasilkan suhu yang sangat stabil",
+    "menyerap seluruh uap air",
+    "menghasilkan tekanan standar",
+    "menghasilkan cahaya"
+   ],
+   "p": "Misalnya NaCl jenuh sekitar 75% RH dan MgCl₂ sekitar 33% RH pada 25 °C. Metode ini sederhana tetapi ketidakpastiannya lebih besar dari generator kelembapan."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi kelembapan",
+   "q": "Instrumen acuan yang lazim dipakai di laboratorium kalibrasi kelembapan adalah …",
+   "o": [
+    "higrometer titik embun cermin dingin",
+    "psikrometer sling tanpa ventilasi",
+    "higrometer rambut",
+    "anemometer",
+    "barometer aneroid"
+   ],
+   "p": "Chilled mirror dew point hygrometer mengukur titik embun secara langsung dengan ketelitian tinggi dan menjadi acuan untuk generator kelembapan."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi tekanan",
+   "q": "Standar tekanan primer yang lazim di laboratorium untuk kalibrasi barometer adalah …",
+   "o": [
+    "piston gauge (dead weight tester)",
+    "barometer aneroid lama",
+    "manometer air terbuka",
+    "termometer",
+    "tabung pitot"
+   ],
+   "p": "Piston gauge menghasilkan tekanan dari gaya berat massa terkalibrasi pada luas efektif piston, sehingga dapat ditelusurkan ke satuan dasar."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi tekanan",
+   "q": "Sensor barometer dipasang 10 m lebih tinggi dari ketinggian acuan stasiun. Selisih tekanan yang perlu dikoreksi sekitar …",
+   "o": [
+    "1,2 hPa",
+    "0,1 hPa",
+    "10 hPa",
+    "0,01 hPa",
+    "5 hPa"
+   ],
+   "p": "Di dekat permukaan laut tekanan turun sekitar 1 hPa per 8,3 m, sehingga 10 m ≈ 1,2 hPa. Ketinggian sensor harus tercatat dalam metadata."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi tekanan",
+   "q": "Barometer travelling standard dipakai untuk …",
+   "o": [
+    "memeriksa barometer di stasiun lapangan terhadap acuan laboratorium",
+    "mengukur tekanan ban kendaraan dinas",
+    "mengganti barometer stasiun secara permanen dengan barometer yang lebih teliti dari laboratorium",
+    "mengukur tekanan di dalam awan",
+    "kalibrasi sensor angin"
+   ],
+   "p": "Barometer acuan portabel yang terkalibrasi dibawa ke stasiun untuk perbandingan, sehingga ketertelusuran terjaga tanpa membawa semua barometer ke laboratorium."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi angin",
+   "q": "Kalibrasi anemometer mangkuk dilakukan di …",
+   "o": [
+    "terowongan angin dengan acuan kecepatan terkalibrasi",
+    "ruang tertutup tanpa aliran udara",
+    "atas mobil yang bergerak tanpa acuan kecepatan dengan membandingkan terhadap speedometer kendaraan",
+    "bak air",
+    "ruang hampa"
+   ],
+   "p": "Terowongan angin menghasilkan aliran stabil yang kecepatannya diukur dengan tabung pitot atau anemometer acuan."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi angin",
+   "q": "Distance constant pada anemometer mangkuk menyatakan …",
+   "o": [
+    "panjang kolom udara yang harus lewat agar respons mencapai 63% perubahan",
+    "jarak antara mangkuk dan poros",
+    "jarak anemometer dari tanah",
+    "jarak minimum antara dua anemometer",
+    "kecepatan angin maksimum"
+   ],
+   "p": "Distance constant bebas dari kecepatan angin dan menyatakan respons dinamik anemometer. Nilai kecil berarti respons cepat."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi angin",
+   "q": "Starting threshold anemometer adalah …",
+   "o": [
+    "kecepatan angin terendah yang membuat rotor mulai berputar",
+    "kecepatan maksimum yang dapat diukur sebelum rotor mengalami kerusakan mekanis",
+    "kecepatan saat bantalan rusak",
+    "kecepatan rata-rata harian",
+    "kecepatan hembusan"
+   ],
+   "p": "Threshold yang meningkat menandakan bantalan aus atau kotor, sehingga angin lemah tercatat nol."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi hujan",
+   "q": "Kalibrasi dinamis penakar hujan tipping bucket dilakukan dengan …",
+   "o": [
+    "mengalirkan volume air diketahui pada beberapa intensitas",
+    "menuangkan air sekaligus dalam jumlah banyak lalu menghitung jumlah jungkitan yang tercatat",
+    "menghitung jungkitan tanpa air",
+    "menimbang penakar kosong",
+    "mengukur diameter corong saja"
+   ],
+   "p": "Pada intensitas tinggi tipping bucket kehilangan air saat bergerak. Kalibrasi pada beberapa intensitas menghasilkan kurva koreksi."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi radiasi",
+   "q": "Klasifikasi pyranometer menurut ISO 9060:2018 adalah …",
+   "o": [
+    "Kelas A, B, dan C",
+    "Kelas 1 sampai 10",
+    "Primer dan sekunder saja",
+    "Analog dan digital",
+    "Kering dan basah"
+   ],
+   "p": "ISO 9060:2018 mengganti istilah lama (secondary standard, first class, second class) dengan Kelas A, B, dan C."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Generator constant seismometer broadband dinyatakan dalam satuan …",
+   "o": [
+    "V/(m/s)",
+    "counts/V",
+    "m/s²",
+    "Hz",
+    "dB"
+   ],
+   "p": "Generator constant menyatakan tegangan keluaran per kecepatan tanah, misalnya sekitar 1.500 V/(m/s) untuk beberapa sensor broadband."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Sensitivitas total kanal seismik dengan generator constant 1.500 V/(m/s) dan digitizer 400.000 counts/V adalah …",
+   "o": [
+    "6 × 10⁸ counts/(m/s)",
+    "1.500 counts/(m/s)",
+    "4 × 10⁵ counts/(m/s)",
+    "1.900 counts/(m/s)",
+    "6 × 10⁵ counts/(m/s)"
+   ],
+   "p": "Sensitivitas total = 1.500 × 400.000 = 6 × 10⁸ counts per m/s pada frekuensi normalisasi."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Huddle test pada seismometer adalah …",
+   "o": [
+    "perekaman beberapa sensor yang diletakkan berdampingan untuk dibandingkan",
+    "uji jatuh sensor dari ketinggian tertentu",
+    "uji sensor dalam air",
+    "uji tegangan catu daya",
+    "uji kebisingan kipas"
+   ],
+   "p": "Sensor yang merekam sinyal sama dibandingkan untuk memeriksa respons relatif dan memperkirakan derau sendiri sensor."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Kalibrasi statik akselerometer dengan membalik sensor 180° terhadap arah gravitasi menghasilkan perubahan masukan sebesar …",
+   "o": [
+    "2 g",
+    "1 g",
+    "0 g",
+    "0,5 g",
+    "9,8 g"
+   ],
+   "p": "Dari +1 g ke −1 g perubahan masukan 2 g. Selisih keluaran dibagi 2 g memberi sensitivitas akselerometer."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Akselerometer menghasilkan +2,5 V saat sumbu mengarah ke atas dan −2,5 V saat dibalik. Sensitivitasnya adalah …",
+   "o": [
+    "2,5 V/g",
+    "5 V/g",
+    "1,25 V/g",
+    "0 V/g",
+    "10 V/g"
+   ],
+   "p": "Perubahan keluaran 5 V untuk perubahan masukan 2 g sehingga sensitivitas 2,5 V/g."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Respons instrumen seismometer dalam metadata dinyatakan dengan pole dan zero. Redaman (damping) tipikal sensor broadband adalah sekitar …",
+   "o": [
+    "0,707 dari redaman kritis",
+    "0,01 dari redaman kritis",
+    "10 kali redaman kritis",
+    "nol",
+    "tak terhingga"
+   ],
+   "p": "Redaman sekitar 0,7 (1/√2) memberi respons datar tanpa resonansi berlebihan."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi seismik",
+   "q": "Uji derau digitizer dengan masukan dihubung singkat (shorted input) bertujuan untuk …",
+   "o": [
+    "mengukur derau sendiri digitizer",
+    "mengukur sensitivitas seismometer",
+    "menguji kekuatan kabel",
+    "mengukur tahanan pentanahan",
+    "memeriksa GPS"
+   ],
+   "p": "Tanpa sinyal masukan, keluaran digitizer menunjukkan derau elektronik dan kuantisasinya. Derau ini harus jauh di bawah derau situs."
+  },
+  {
+   "k": "T",
+   "t": "Uji profisiensi",
+   "q": "Pada uji profisiensi, nilai En dihitung sebagai (x_lab − x_ref)/√(U_lab² + U_ref²). Hasil dianggap memuaskan bila …",
+   "o": [
+    "|En| ≤ 1",
+    "|En| ≥ 2",
+    "En = 0 tepat",
+    "En negatif",
+    "|En| > 3"
+   ],
+   "p": "|En| ≤ 1 menunjukkan selisih masih dalam ketidakpastian gabungan. |En| > 1 memerlukan investigasi."
+  },
+  {
+   "k": "T",
+   "t": "Uji profisiensi",
+   "q": "Laboratorium mendapat selisih 0,3 °C terhadap nilai acuan, dengan U_lab = 0,4 °C dan U_ref = 0,3 °C. Nilai En adalah …",
+   "o": [
+    "0,6",
+    "0,75",
+    "1,0",
+    "1,5",
+    "0,3"
+   ],
+   "p": "En = 0,3 / √(0,16 + 0,09) = 0,3 / 0,5 = 0,6. Hasilnya memuaskan."
+  },
+  {
+   "k": "T",
+   "t": "Uji profisiensi",
+   "q": "Uji banding antarlaboratorium (interlaboratory comparison) bermanfaat untuk …",
+   "o": [
+    "menilai kompetensi laboratorium dan validitas hasil",
+    "menentukan harga jasa kalibrasi",
+    "menggantikan akreditasi",
+    "menghapus kebutuhan perhitungan ketidakpastian karena hasil dibandingkan langsung dengan laboratorium lain",
+    "mengurangi jumlah personel"
+   ],
+   "p": "Uji banding dan uji profisiensi adalah syarat ISO/IEC 17025 untuk memantau validitas hasil."
+  },
+  {
+   "k": "T",
+   "t": "ISO/IEC 17025",
+   "q": "ISO/IEC 17025:2017 menekankan pendekatan baru dibanding versi 2005, yaitu …",
+   "o": [
+    "pemikiran berbasis risiko",
+    "penghapusan syarat ketidakpastian",
+    "penghapusan syarat ketertelusuran",
+    "larangan memakai komputer",
+    "kewajiban memakai alat satu merek"
+   ],
+   "p": "Versi 2017 memperkenalkan risk-based thinking dan menyelaraskan struktur dengan standar ISO terbaru, dengan fleksibilitas dokumentasi lebih besar."
+  },
+  {
+   "k": "T",
+   "t": "ISO/IEC 17025",
+   "q": "Persyaratan imparsialitas dalam ISO/IEC 17025 berarti laboratorium …",
+   "o": [
+    "mengidentifikasi dan mengendalikan risiko konflik kepentingan",
+    "hanya melayani pelanggan pemerintah",
+    "tidak boleh menerima pembayaran",
+    "tidak boleh memakai personel internal",
+    "harus berada di luar instansi"
+   ],
+   "p": "Laboratorium harus memastikan tekanan komersial, keuangan, atau lainnya tidak memengaruhi hasil."
+  },
+  {
+   "k": "T",
+   "t": "ISO/IEC 17025",
+   "q": "Aturan keputusan (decision rule) dalam pernyataan kesesuaian menjelaskan …",
+   "o": [
+    "bagaimana ketidakpastian diperhitungkan saat menyatakan lulus atau tidak",
+    "siapa yang menandatangani sertifikat",
+    "harga jasa kalibrasi",
+    "jadwal kalibrasi berikutnya",
+    "jumlah titik ukur"
+   ],
+   "p": "Misalnya dengan guard band: alat dinyatakan sesuai bila hasil ditambah ketidakpastian tetap di dalam batas toleransi."
+  },
+  {
+   "k": "T",
+   "t": "ISO/IEC 17025",
+   "q": "Sertifikat kalibrasi yang baik minimal memuat …",
+   "o": [
+    "hasil, ketidakpastian, metode, kondisi lingkungan, dan ketertelusuran",
+    "harga dan nama pabrik saja",
+    "foto alat",
+    "masa garansi",
+    "tanda tangan pelanggan"
+   ],
+   "p": "Sertifikat memuat identitas alat, metode, hasil dan ketidakpastian, kondisi lingkungan, tanggal, serta pernyataan ketertelusuran."
+  },
+  {
+   "k": "T",
+   "t": "ISO/IEC 17025",
+   "q": "Kondisi lingkungan laboratorium kalibrasi perlu dipantau dan dicatat karena …",
+   "o": [
+    "suhu dan kelembapan dapat memengaruhi hasil pengukuran",
+    "untuk kenyamanan tamu",
+    "syarat pembangunan gedung",
+    "agar tagihan listrik laboratorium turun karena pendingin ruangan dapat diatur lebih hemat",
+    "tidak ada pengaruhnya"
+   ],
+   "p": "Perubahan suhu memengaruhi standar dan alat uji. Rentang kondisi lingkungan ditetapkan dalam metode dan dicatat setiap kalibrasi."
+  },
+  {
+   "k": "T",
+   "t": "Program kalibrasi",
+   "q": "Interval kalibrasi suatu alat sebaiknya ditetapkan berdasarkan …",
+   "o": [
+    "riwayat drift, stabilitas, penggunaan, dan risiko",
+    "tanggal pembelian saja",
+    "anggaran tahunan",
+    "keinginan operator",
+    "jumlah alat yang tersedia"
+   ],
+   "p": "Interval dievaluasi dari data kalibrasi sebelumnya. Drift besar memperpendek interval, sedangkan stabilitas yang baik dapat memperpanjangnya."
+  },
+  {
+   "k": "T",
+   "t": "Program kalibrasi",
+   "q": "Bila kalibrasi menunjukkan alat berada di luar toleransi, tindakan yang perlu dilakukan terhadap data yang telah diukur sejak kalibrasi sebelumnya adalah …",
+   "o": [
+    "mengevaluasi dampaknya dan mengoreksi atau menandai data",
+    "membiarkan data apa adanya",
+    "menghapus semua data",
+    "mengganti dengan data stasiun lain di sekitarnya yang sensornya masih dalam toleransi",
+    "menunggu kalibrasi berikutnya"
+   ],
+   "p": "Data yang terdampak perlu dinilai dan dikoreksi atau diberi tanda kualitas sesuai besarnya penyimpangan."
+  },
+  {
+   "k": "T",
+   "t": "Program kalibrasi",
+   "q": "Pemeriksaan antara (intermediate check) pada standar kerja laboratorium bertujuan …",
+   "o": [
+    "menjaga keyakinan bahwa standar tetap stabil di antara kalibrasi",
+    "menggantikan kalibrasi standar",
+    "mempercepat kalibrasi pelanggan",
+    "mengurangi biaya listrik",
+    "mengganti standar"
+   ],
+   "p": "Pemeriksaan antara mendeteksi perubahan standar lebih awal sehingga hasil kalibrasi pelanggan tetap valid."
+  },
+  {
+   "k": "T",
+   "t": "Program kalibrasi",
+   "q": "Diagram kendali (control chart) pada laboratorium kalibrasi dipakai untuk …",
+   "o": [
+    "memantau kestabilan hasil pengukuran terhadap waktu",
+    "menyusun jadwal piket dan pembagian tugas kalibrasi setiap teknisi di laboratorium",
+    "menghitung harga",
+    "mengukur luas ruangan",
+    "menggambar denah"
+   ],
+   "p": "Hasil pengukuran berkala pada alat cek diplot terhadap batas kendali. Titik di luar batas atau tren menandakan masalah."
+  },
+  {
+   "k": "T",
+   "t": "Panduan WMO",
+   "q": "Panduan WMO yang menjadi acuan utama instrumen dan metode pengamatan meteorologi adalah …",
+   "o": [
+    "WMO-No. 8",
+    "WMO-No. 49 tentang regulasi teknis",
+    "WMO-No. 306 tentang sandi",
+    "WMO-No. 1160",
+    "ICAO Doc 8896"
+   ],
+   "p": "WMO-No. 8 (Guide to Instruments and Methods of Observation) memuat persyaratan ketelitian, penempatan, dan kalibrasi."
+  },
+  {
+   "k": "T",
+   "t": "Panduan WMO",
+   "q": "Pusat yang dibentuk WMO di tingkat regional untuk membantu kalibrasi dan pelatihan instrumen adalah …",
+   "o": [
+    "Regional Instrument Centre (RIC)",
+    "Regional Specialized Meteorological Centre",
+    "Tropical Cyclone Warning Centre",
+    "VAAC",
+    "World Data Centre"
+   ],
+   "p": "RIC memelihara standar, membantu ketertelusuran, dan melatih personel negara anggota di wilayahnya."
+  },
+  {
+   "k": "T",
+   "t": "Panduan WMO",
+   "q": "Ketidakpastian pengukuran suhu udara yang dapat dicapai (achievable uncertainty) menurut panduan WMO untuk pengamatan operasional sekitar …",
+   "o": [
+    "0,2 °C",
+    "2 °C",
+    "0,001 °C",
+    "5 °C",
+    "1 °C"
+   ],
+   "p": "WMO-No. 8 menyebut ketidakpastian yang dapat dicapai untuk suhu udara sekitar 0,2 °C, dengan persyaratan operasional sekitar 0,1–0,2 °C."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Perangkat dengan MTBF 990 jam dan MTTR 10 jam memiliki ketersediaan (availability) sekitar …",
+   "o": [
+    "99%",
+    "90%",
+    "1%",
+    "50%",
+    "100%"
+   ],
+   "p": "Availability = MTBF/(MTBF + MTTR) = 990/1000 = 0,99."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Cara paling efektif menurunkan MTTR peralatan stasiun terpencil adalah …",
+   "o": [
+    "menyiapkan suku cadang dan prosedur perbaikan yang jelas",
+    "menambah jumlah laporan bulanan",
+    "mengganti merek alat setiap tahun",
+    "mengurangi jumlah teknisi",
+    "menunda pemeliharaan"
+   ],
+   "p": "MTTR dipengaruhi waktu diagnosis, ketersediaan suku cadang, dan akses ke lokasi."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Analisis akar masalah (root cause analysis) atas kerusakan berulang di banyak stasiun bertujuan untuk …",
+   "o": [
+    "menemukan penyebab mendasar agar kerusakan tidak berulang",
+    "mencari pegawai yang bersalah agar dapat diberi sanksi sesuai ketentuan disiplin",
+    "mengganti semua alat",
+    "menambah anggaran",
+    "menghentikan stasiun"
+   ],
+   "p": "Teknik seperti 5 Why atau diagram tulang ikan membantu menemukan penyebab sistemik, misalnya desain pentanahan yang buruk."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot teknis : manajerial-sosial kultural untuk Ahli Madya pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "65 : 35",
+    "70 : 30",
+    "75 : 25",
+    "60 : 40",
+    "80 : 20"
+   ],
+   "p": "Ahli Madya dan Ahli Utama 65:35, Ahli Muda 70:30."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Undang-Undang yang mengatur metrologi legal di Indonesia adalah …",
+   "o": [
+    "UU 2/1981 tentang Metrologi Legal",
+    "UU 31/2009 tentang MKG",
+    "UU 24/2007 tentang Penanggulangan Bencana",
+    "UU 5/2014 tentang ASN",
+    "UU 20/2014 tentang Standardisasi saja"
+   ],
+   "p": "UU 2/1981 mengatur metrologi legal (alat ukur dalam perdagangan). UU 20/2014 mengatur standardisasi dan penilaian kesesuaian, termasuk SNSU."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen data",
+   "q": "Metadata instrumen yang wajib diperbarui setelah kalibrasi sensor meteorologi meliputi …",
+   "o": [
+    "koefisien kalibrasi, tanggal, dan nomor sertifikat",
+    "warna sensor",
+    "nama vendor dan nomor kontrak pengadaan sensor saja",
+    "harga alat",
+    "nama operator"
+   ],
+   "p": "Riwayat kalibrasi dalam metadata memungkinkan data dikoreksi dan kualitasnya ditelusuri."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen data",
+   "q": "Sistem metadata stasiun WMO yang menjadi bagian WIGOS adalah …",
+   "o": [
+    "OSCAR/Surface",
+    "SeisComP",
+    "INTERMAGNET",
+    "IRIS",
+    "ShakeMap"
+   ],
+   "p": "OSCAR/Surface menyimpan metadata stasiun pengamatan permukaan sesuai standar WIGOS Metadata."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pimpinan meminta sertifikat kalibrasi diterbitkan untuk alat yang belum dikalibrasi karena audit sudah dekat. Anda …",
+   "o": [
+    "Menolak dan mengusulkan jadwal kalibrasi segera",
+    "Menerbitkan dengan nilai dari kalibrasi tahun lalu",
+    "Menerbitkan sertifikat sementara tanpa pengukuran",
+    "Meminta rekan menandatangani",
+    "Menunda jawaban sampai audit selesai agar pimpinan tidak merasa ditolak secara langsung"
+   ],
+   "p": "Sertifikat tanpa pengukuran adalah pemalsuan dan melanggar integritas laboratorium."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil uji profisiensi laboratorium Anda menunjukkan |En| > 1. Anda …",
+   "o": [
+    "Melakukan investigasi dan tindakan korektif",
+    "Mengulang uji sampai hasil baik lalu melaporkan hasil terbaik",
+    "Mengubah ketidakpastian agar En di bawah 1",
+    "Tidak melaporkannya",
+    "Menyalahkan penyelenggara"
+   ],
+   "p": "Hasil yang tidak memuaskan ditangani dengan investigasi dan perbaikan, bukan manipulasi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Vendor menawarkan kalibrasi gratis alat milik pribadi Anda bila laboratorium membeli standar dari mereka. Anda …",
+   "o": [
+    "Menolak dan melaporkan sesuai ketentuan",
+    "Menerima karena alat pribadi",
+    "Menerima diam-diam",
+    "Membagi dengan rekan",
+    "Menerima asalkan proses pembelian standar tetap mengikuti prosedur pengadaan"
+   ],
+   "p": "Tawaran yang terkait jabatan adalah gratifikasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Laboratorium kalibrasi BMKG di daerah dan pusat memakai metode berbeda untuk sensor yang sama. Anda …",
+   "o": [
+    "Mengusulkan harmonisasi metode",
+    "Tetap memakai metode sendiri",
+    "Meminta pusat mengikuti metode Anda",
+    "Membiarkan",
+    "Menghentikan kalibrasi di daerah sampai pusat menetapkan metode baku untuk semua laboratorium"
+   ],
+   "p": "Harmonisasi metode menjamin keseragaman hasil."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim operasional mengeluh alat sering dibawa ke laboratorium terlalu lama. Anda …",
+   "o": [
+    "Menyusun jadwal kalibrasi bersama dan menyiapkan alat pengganti",
+    "Menyatakan kalibrasi memang butuh waktu",
+    "Mengurangi titik kalibrasi",
+    "Menolak keluhan",
+    "Meminta tim operasional berhenti mengirim alat ke laboratorium dan melakukan pemeriksaan sendiri di lapangan"
+   ],
+   "p": "Penjadwalan bersama menjaga kontinuitas operasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "SNSU-BSN menawarkan kerja sama pelatihan ketidakpastian pengukuran. Anda …",
+   "o": [
+    "Menindaklanjuti dan mengusulkan peserta yang tepat",
+    "Menolak karena tim sudah memahami ketidakpastian dari pengalaman kalibrasi selama ini",
+    "Menunggu surat resmi",
+    "Mengirim siapa saja",
+    "Mengikuti sendiri"
+   ],
+   "p": "Kerjasama dengan lembaga metrologi nasional meningkatkan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengguna data mempertanyakan mengapa koreksi barometer berubah setelah kalibrasi. Anda …",
+   "o": [
+    "Menjelaskan hasil kalibrasi dan dampaknya pada data",
+    "Menyuruh membaca sertifikat",
+    "Menolak menjawab",
+    "Mengubah koreksi kembali",
+    "Menjelaskan bahwa perubahan koreksi adalah hal biasa dan tidak perlu dipertanyakan oleh pengguna data"
+   ],
+   "p": "Penjelasan yang jelas membangun kepercayaan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menyusun laporan program kalibrasi tahunan untuk pimpinan. Anda …",
+   "o": [
+    "Menyajikan capaian, masalah utama, dan rekomendasi ringkas",
+    "Melampirkan semua sertifikat",
+    "Menyajikan tabel mentah",
+    "Menulis sangat panjang",
+    "Menyajikan istilah teknis tanpa ringkasan"
+   ],
+   "p": "Laporan untuk pimpinan menonjolkan inti dan keputusan yang diperlukan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Teknisi lapangan sering tidak mengisi formulir pemeriksaan sensor dengan lengkap. Anda …",
+   "o": [
+    "Menjelaskan manfaat data itu dan menyederhanakan formulir",
+    "Menegur keras",
+    "Membiarkan",
+    "Mengisinya sendiri",
+    "Menghapus formulir"
+   ],
+   "p": "Pemahaman manfaat dan formulir yang praktis meningkatkan kepatuhan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Cakupan kalibrasi sensor AWS nasional baru 60% dari target. Anda …",
+   "o": [
+    "Menyusun prioritas berbasis risiko dan memperluas kalibrasi lapangan",
+    "Meminta target diturunkan",
+    "Menyalahkan anggaran",
+    "Menunggu tahun depan",
+    "Mengalibrasi sensor yang paling mudah dijangkau saja agar angka cakupan cepat naik"
+   ],
+   "p": "Strategi berbasis risiko meningkatkan cakupan secara bermakna."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Laboratorium Anda belum terakreditasi untuk ruang lingkup kelembapan. Anda …",
+   "o": [
+    "Menyusun rencana akreditasi bertahap",
+    "Menunggu instruksi pusat",
+    "Menyatakan tidak perlu",
+    "Mengklaim terakreditasi",
+    "Menunda"
+   ],
+   "p": "Rencana bertahap mewujudkan peningkatan mutu."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Data menunjukkan sensor hujan merek tertentu sering gagal. Anda …",
+   "o": [
+    "Menganalisis data kerusakan dan merekomendasikan perbaikan pengadaan",
+    "Membiarkan",
+    "Mengganti semua tanpa analisis",
+    "Menyalahkan vendor di media",
+    "Menunggu semua sensor rusak sebelum melaporkan masalah tersebut kepada pimpinan"
+   ],
+   "p": "Rekomendasi berbasis data menghasilkan perbaikan yang tepat."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemerintah daerah meminta kalibrasi penakar hujan milik mereka. Anda …",
+   "o": [
+    "Melayani sesuai ketentuan layanan dan tarif yang berlaku",
+    "Menolak",
+    "Mengalibrasi gratis tanpa prosedur karena sesama instansi pemerintah harus saling membantu",
+    "Meminta imbalan pribadi",
+    "Menyarankan membeli baru"
+   ],
+   "p": "Layanan kalibrasi mengikuti ketentuan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pelanggan mengeluh sertifikat kalibrasi terlambat terbit. Anda …",
+   "o": [
+    "Memberi kepastian waktu dan memperbaiki alur kerja",
+    "Menjelaskan bahwa laboratorium sibuk",
+    "Mengabaikan",
+    "Menerbitkan tanpa pemeriksaan",
+    "Menyarankan pelanggan mencari laboratorium lain yang lebih cepat menerbitkan sertifikat"
+   ],
+   "p": "Layanan yang baik memberi kepastian dan perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Mahasiswa meminta izin penelitian di laboratorium kalibrasi. Anda …",
+   "o": [
+    "Menerima sesuai prosedur tanpa mengganggu layanan",
+    "Menolak",
+    "Menerima tanpa pengawasan",
+    "Meminta imbalan",
+    "Menunda"
+   ],
+   "p": "Dukungan pendidikan dengan tetap menjaga layanan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda ditunjuk menjadi manajer teknis laboratorium tetapi belum pernah mengikuti pelatihan ISO/IEC 17025. Anda …",
+   "o": [
+    "Mengikuti pelatihan dan mempelajari dokumen sistem mutu",
+    "Menolak penunjukan",
+    "Menyerahkan kepada rekan",
+    "Bekerja tanpa memahami standar",
+    "Menunggu auditor menjelaskan saat audit berlangsung"
+   ],
+   "p": "Pengembangan diri diperlukan untuk menjalankan peran baru."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknisi muda belum memahami cara menghitung ketidakpastian. Anda …",
+   "o": [
+    "Membimbing dengan contoh anggaran ketidakpastian nyata",
+    "Menghitungkan untuknya agar pekerjaan kalibrasi tidak tertunda",
+    "Menyuruh membaca GUM",
+    "Membiarkan",
+    "Menegurnya"
+   ],
+   "p": "Pembimbingan dengan contoh nyata membangun kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti perbandingan internasional instrumen WMO. Setelah kembali Anda …",
+   "o": [
+    "Membagikan hasil dan menerapkan pelajaran yang relevan",
+    "Menyimpan laporan",
+    "Menunggu ditanya",
+    "Menceritakan perjalanan",
+    "Mengirim laporan perjalanan tanpa penjelasan kepada pimpinan dan menganggap tugas sudah selesai"
+   ],
+   "p": "Berbagi meningkatkan kapasitas organisasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Laboratorium beralih dari pencatatan kertas ke sistem informasi laboratorium. Anda …",
+   "o": [
+    "Menyiapkan pelatihan dan masa transisi yang terencana",
+    "Langsung menghapus sistem kertas",
+    "Menolak perubahan",
+    "Membiarkan setiap orang memilih",
+    "Menyerahkan kepada vendor"
+   ],
+   "p": "Transisi terencana menjaga mutu selama perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Standar ISO/IEC 17025 direvisi dan laboratorium harus bertransisi. Anda …",
+   "o": [
+    "Melakukan analisis kesenjangan dan menyusun rencana transisi",
+    "Menunggu batas waktu",
+    "Mengabaikan",
+    "Menyalin dokumen laboratorium lain",
+    "Mengubah semua dokumen sekaligus tanpa analisis kesenjangan agar transisi cepat selesai"
+   ],
+   "p": "Analisis kesenjangan membuat transisi efektif."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Organisasi memutuskan kalibrasi sensor AWS dilakukan di lapangan, bukan di laboratorium. Anda …",
+   "o": [
+    "Merancang metode lapangan yang tetap tertelusur",
+    "Menolak",
+    "Menurunkan standar mutu",
+    "Menunggu",
+    "Menghentikan kalibrasi"
+   ],
+   "p": "Perubahan dijalankan tanpa mengorbankan ketertelusuran."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Standar suhu acuan laboratorium rusak satu minggu sebelum jadwal kalibrasi banyak sensor. Anda …",
+   "o": [
+    "Mencari standar pengganti tertelusur atau menjadwal ulang",
+    "Memakai sensor biasa sebagai acuan",
+    "Mengalibrasi tanpa standar",
+    "Membatalkan semua kalibrasi tahun ini",
+    "Memakai standar yang rusak dengan koreksi perkiraan berdasarkan pengalaman"
+   ],
+   "p": "Keputusan menjaga validitas hasil."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran hanya cukup untuk satu: akreditasi ruang lingkup baru atau pembelian standar pengganti yang hampir habis masa pakai. Anda …",
+   "o": [
+    "Memilih berdasarkan risiko terhadap layanan inti",
+    "Memilih akreditasi karena bergengsi dan akan meningkatkan nilai kinerja laboratorium",
+    "Membagi anggaran",
+    "Menunda keduanya",
+    "Mengundi"
+   ],
+   "p": "Prioritas berbasis risiko menjaga layanan inti."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hasil kalibrasi menunjukkan sensor sedikit di luar toleransi, tetapi pengguna sangat membutuhkannya segera. Anda …",
+   "o": [
+    "Melaporkan status dan memberi koreksi atau mengganti sensor",
+    "Menyatakan sesuai",
+    "Mengembalikan tanpa keterangan",
+    "Menahan tanpa kabar",
+    "Mengubah toleransi agar sensor dinyatakan sesuai dan dapat langsung dipakai pengguna"
+   ],
+   "p": "Keputusan yang jujur dan solutif."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim pengadaan meminta spesifikasi sensor baru tanpa melibatkan laboratorium kalibrasi. Anda …",
+   "o": [
+    "Menawarkan masukan tentang syarat kalibrasi dan ketertelusuran",
+    "Membiarkan karena pengadaan bukan urusan laboratorium",
+    "Menolak mengalibrasi sensor yang dibeli tanpa persetujuan laboratorium",
+    "Mengeluh kepada pimpinan",
+    "Menunggu sensor datang"
+   ],
+   "p": "Pelibatan sejak awal memastikan alat yang dibeli dapat dikalibrasi dan dirawat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peserta pelatihan kalibrasi berasal dari berbagai daerah dengan latar pendidikan beragam. Anda …",
+   "o": [
+    "Menyesuaikan metode agar semua dapat mengikuti",
+    "Mengajar untuk peserta terbaik saja",
+    "Memisahkan berdasarkan daerah",
+    "Membiarkan",
+    "Memberikan materi yang sama tanpa melihat latar belakang peserta karena standar pelatihan harus seragam"
+   ],
+   "p": "Metode yang inklusif memberi kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi dari Indonesia timur jarang mendapat kesempatan pelatihan di pusat. Anda …",
+   "o": [
+    "Mengusulkan pemerataan kesempatan",
+    "Membiarkan",
+    "Mengutamakan teknisi pusat karena mereka lebih dekat dengan lokasi pelatihan",
+    "Menolak",
+    "Menyerahkan kepada panitia"
+   ],
+   "p": "Pemerataan kesempatan adalah wujud keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menolak bekerja dengan teknisi dari agama berbeda di laboratorium. Anda …",
+   "o": [
+    "Mengajak berdialog dan menegaskan profesionalisme",
+    "Menuruti",
+    "Membiarkan",
+    "Melaporkan langsung",
+    "Memisahkan keduanya dalam ruang kerja berbeda agar tidak terjadi perselisihan di laboratorium"
+   ],
+   "p": "Dialog dan profesionalisme menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kunjungan kalibrasi lapangan ke stasiun di wilayah adat memerlukan izin tokoh adat. Anda …",
+   "o": [
+    "Meminta izin dengan hormat sesuai adat",
+    "Langsung masuk",
+    "Meminta polisi mendampingi",
+    "Membatalkan",
+    "Mengutus pegawai lokal saja"
+   ],
+   "p": "Menghormati adat menjaga hubungan baik."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penjaga stasiun lokal membantu kalibrasi lapangan tetapi tidak disebut dalam laporan. Anda …",
+   "o": [
+    "Mencantumkan kontribusinya",
+    "Membiarkan",
+    "Menyebut nama sendiri",
+    "Mengabaikan",
+    "Memberinya imbalan pribadi tanpa menyebutkan kontribusinya dalam laporan kegiatan"
+   ],
+   "p": "Mengakui kontribusi semua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam diskusi tim, rekan dari daerah tertentu sering diabaikan pendapatnya. Anda …",
+   "o": [
+    "Memberi kesempatan dan menghargai pendapatnya",
+    "Ikut mengabaikan",
+    "Membiarkan",
+    "Mengakhiri diskusi",
+    "Memintanya menulis"
+   ],
+   "p": "Setiap pendapat layak didengar."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat kalibrasi lapangan bertepatan dengan hari raya keagamaan warga setempat. Anda …",
+   "o": [
+    "Menyesuaikan jadwal agar tidak mengganggu",
+    "Tetap melaksanakan",
+    "Meminta warga menunda perayaan",
+    "Membatalkan selamanya",
+    "Melaksanakan dengan cepat di tengah perayaan agar jadwal kalibrasi tidak mundur"
+   ],
+   "p": "Menghormati perayaan keagamaan adalah sikap toleran."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga sekitar stasiun bertanya tentang alat yang dikalibrasi. Anda …",
+   "o": [
+    "Menjelaskan dengan ramah fungsi alat",
+    "Mengabaikan",
+    "Mengusir",
+    "Meminta bayaran",
+    "Menyuruh ke kantor"
+   ],
+   "p": "Keterbukaan membangun dukungan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi perempuan ingin ikut kalibrasi ke lokasi terpencil. Anda …",
+   "o": [
+    "Memberi kesempatan dengan dukungan keselamatan",
+    "Menolak",
+    "Memberi tugas kantor",
+    "Membiarkan tanpa dukungan",
+    "Menyarankannya menunggu sampai ada teknisi perempuan lain yang dapat menemaninya ke lokasi"
+   ],
+   "p": "Kesempatan setara dengan dukungan yang sesuai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup percakapan laboratorium berisi candaan yang menyinggung suku tertentu. Anda …",
+   "o": [
+    "Mengingatkan untuk menjaga saling hormat",
+    "Ikut bercanda agar suasana grup tetap akrab dan tidak kaku",
+    "Diam",
+    "Keluar",
+    "Menyebarkan"
+   ],
+   "p": "Menjaga ruang bersama tetap saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda menyusun panduan kalibrasi lapangan. Anda …",
+   "o": [
+    "Memakai bahasa sederhana dan contoh dari berbagai daerah",
+    "Memakai bahasa asing",
+    "Memakai istilah teknis saja",
+    "Memakai contoh satu daerah",
+    "Menyalin panduan luar negeri tanpa penyesuaian dengan kondisi stasiun di Indonesia"
+   ],
+   "p": "Panduan yang inklusif mudah dipakai semua teknisi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi senior merasa tersaingi oleh teknisi muda dari daerah lain. Anda …",
+   "o": [
+    "Membangun kerja sama dengan peran yang jelas",
+    "Memihak senior karena pengalamannya lebih panjang di laboratorium",
+    "Memihak junior",
+    "Membiarkan",
+    "Memisahkan"
+   ],
+   "p": "Peran yang jelas membangun kerja sama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat meminta alat yang sudah tidak dipakai dihibahkan untuk sekolah kampung. Anda …",
+   "o": [
+    "Menjelaskan prosedur penghapusan BMN dan mencari jalan sesuai aturan",
+    "Memberikan langsung",
+    "Menolak",
+    "Mengabaikan",
+    "Menjual alat tersebut kepada warga dengan harga murah agar dapat dipakai sekolah kampung"
+   ],
+   "p": "Membantu tetap sesuai aturan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peserta pelatihan dari daerah terpencil kesulitan biaya transportasi. Anda …",
+   "o": [
+    "Mengusulkan dukungan sesuai ketentuan",
+    "Membiarkan",
+    "Menolak peserta",
+    "Membayar dengan uang pribadi",
+    "Menunda pelatihan"
+   ],
+   "p": "Dukungan sesuai ketentuan menjamin kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam acara laboratorium, Anda diminta memilih pembawa acara. Anda …",
+   "o": [
+    "Memilih berdasarkan kemampuan",
+    "Memilih dari daerah Anda",
+    "Memilih dari agama mayoritas",
+    "Memilih yang paling senior",
+    "Memilih secara bergiliran dari setiap suku tanpa memperhatikan kemampuan pembawa acara"
+   ],
+   "p": "Pemilihan berdasarkan kemampuan adalah keadilan."
+  }
+ ]
+}
