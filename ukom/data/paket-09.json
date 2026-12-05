@@ -1,0 +1,1309 @@
+{
+ "nomor": 9,
+ "judul": "Tsunami: Sumber, Pemodelan, dan Sistem Peringatan Dini",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_muda",
+ "tema": "Mekanisme pembangkitan tsunami seismik dan nonseismik, tsunami earthquake, fisika penjalaran, pemodelan dan basis data skenario, pengamatan muka laut, InaTEWS dan IOTWMS, sejarah tsunami Indonesia, serta mitigasi dan evakuasi",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Sumber tsunami",
+   "q": "Selain gempa bumi, tsunami di Selat Sunda pada 22 Desember 2018 dipicu oleh …",
+   "o": [
+    "longsoran tubuh Gunung Anak Krakatau ke laut",
+    "gempa sesar naik di zona subduksi selatan Jawa",
+    "meteor yang jatuh di perairan Selat Sunda",
+    "badai tropis yang melintas di Samudra Hindia",
+    "pasang purnama yang sangat tinggi"
+   ],
+   "p": "Runtuhnya sebagian lereng Anak Krakatau memindahkan massa besar ke laut. Tanpa gempa pemicu, peringatan dini berbasis seismik tidak aktif."
+  },
+  {
+   "k": "T",
+   "t": "Sumber tsunami",
+   "q": "Tsunami Palu 2018 menarik perhatian karena dibangkitkan oleh gempa bermekanisme utama …",
+   "o": [
+    "geser mendatar, disertai longsoran bawah laut di teluk",
+    "sesar naik murni di zona subduksi Laut Sulawesi yang mengangkat seluruh dasar teluk",
+    "sesar turun di punggungan tengah samudra",
+    "letusan gunung api bawah laut di Teluk Palu",
+    "gempa dalam lebih dari 500 km"
+   ],
+   "p": "Sesar Palu-Koro bergerak geser mendatar (Mw 7,5). Longsoran bawah laut dan deformasi di teluk sempit diduga memperbesar tsunami lokal."
+  },
+  {
+   "k": "T",
+   "t": "Sumber tsunami",
+   "q": "Gempa yang paling efektif membangkitkan tsunami adalah gempa dengan …",
+   "o": [
+    "komponen gerak vertikal besar pada dasar laut",
+    "komponen gerak horizontal murni di daratan yang jauh dari garis pantai",
+    "kedalaman lebih dari 300 km di bawah laut",
+    "magnitudo kecil tetapi frekuensi tinggi",
+    "pusat di tengah benua"
+   ],
+   "p": "Tsunami seismik timbul dari perpindahan vertikal kolom air akibat naik atau turunnya dasar laut. Sesar geser murni jarang menimbulkan tsunami besar kecuali ada efek topografi atau longsoran."
+  },
+  {
+   "k": "T",
+   "t": "Sumber tsunami",
+   "q": "Model dislokasi yang lazim dipakai untuk menghitung deformasi dasar laut awal dari parameter sesar dalam pemodelan tsunami adalah …",
+   "o": [
+    "Okada (1985)",
+    "Gutenberg–Richter",
+    "Omori–Utsu",
+    "Penman–Monteith yang dipakai untuk evapotranspirasi",
+    "Peterson NLNM"
+   ],
+   "p": "Okada (1985) memberi solusi analitik deformasi permukaan akibat dislokasi persegi panjang di medium elastik setengah ruang."
+  },
+  {
+   "k": "T",
+   "t": "Sumber tsunami",
+   "q": "Parameter sesar yang dibutuhkan model Okada meliputi …",
+   "o": [
+    "panjang, lebar, slip, kedalaman, strike, dip, dan rake",
+    "magnitudo lokal dan jarak episenter saja karena geometri sesar tidak berpengaruh",
+    "suhu muka laut dan kedalaman laut",
+    "periode gelombang dan tinggi gelombang",
+    "PGA dan intensitas"
+   ],
+   "p": "Geometri (panjang, lebar, kedalaman puncak), orientasi (strike, dip), arah gerak (rake), dan besar slip menentukan pola deformasi."
+  },
+  {
+   "k": "T",
+   "t": "Tsunami earthquake",
+   "q": "Istilah 'tsunami earthquake' merujuk pada gempa yang …",
+   "o": [
+    "membangkitkan tsunami jauh lebih besar dari yang diperkirakan dari guncangannya",
+    "terjadi akibat tsunami yang menghantam pantai",
+    "selalu dirasakan sangat kuat di seluruh pulau",
+    "hanya terjadi di laut dangkal kurang dari 10 m",
+    "terjadi di daratan"
+   ],
+   "p": "Tsunami earthquake memiliki ruptur lambat di dekat palung dengan sedimen lunak, sehingga guncangan lemah tetapi tsunami besar, misalnya Pangandaran 2006 dan Mentawai 2010."
+  },
+  {
+   "k": "T",
+   "t": "Tsunami earthquake",
+   "q": "Ciri seismologis tsunami earthquake adalah …",
+   "o": [
+    "Ms atau mb jauh lebih kecil daripada Mw",
+    "mb selalu lebih besar daripada Mw",
+    "durasi ruptur sangat singkat kurang dari 1 detik",
+    "gelombang P tidak tercatat di stasiun mana pun",
+    "kedalaman lebih dari 300 km"
+   ],
+   "p": "Energi periode pendek kecil sehingga magnitudo periode pendek rendah, sedangkan momen seismik (Mw) besar. Rasio energi terhadap momen rendah."
+  },
+  {
+   "k": "T",
+   "t": "Tsunami earthquake",
+   "q": "Mengapa masyarakat sering tidak waspada saat tsunami earthquake terjadi?",
+   "o": [
+    "guncangan yang dirasakan lemah",
+    "gempa terjadi pada malam hari",
+    "tidak ada gempa sama sekali",
+    "air laut tidak pernah surut terlebih dahulu",
+    "informasi gempa tidak pernah diterbitkan"
+   ],
+   "p": "Guncangan lemah atau lama tetapi pelan membuat warga tidak menganggapnya berbahaya. Edukasi bahwa guncangan lama juga tanda bahaya perlu ditekankan."
+  },
+  {
+   "k": "T",
+   "t": "Penentuan sumber",
+   "q": "Metode W-phase dipakai dalam peringatan dini tsunami untuk …",
+   "o": [
+    "memperkirakan Mw dan mekanisme dengan cepat untuk gempa besar",
+    "mengukur tinggi tsunami di pantai dari rekaman gelombang permukaan seismik",
+    "menghitung kecepatan arus laut",
+    "mengirim pesan peringatan ke BPBD",
+    "menentukan waktu tiba gelombang P"
+   ],
+   "p": "W-phase adalah sinyal periode panjang yang tiba antara P dan S. Inversinya memberi Mw dan CMT dalam sekitar 20–30 menit tanpa saturasi."
+  },
+  {
+   "k": "T",
+   "t": "Penentuan sumber",
+   "q": "Magnitudo yang dihitung dari amplitudo gelombang P periode pendek (mb) kurang tepat untuk peringatan tsunami gempa besar karena …",
+   "o": [
+    "mengalami saturasi pada gempa besar",
+    "tidak dapat dihitung secara otomatis",
+    "hanya berlaku untuk gempa dalam",
+    "membutuhkan data tide gauge",
+    "terlalu lambat dihitung"
+   ],
+   "p": "mb mulai saturasi sekitar 6,0–6,5. Untuk gempa besar diperlukan Mw atau magnitudo berbasis periode panjang seperti Mwp."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Dengan pendekatan v = √(g·h), kecepatan tsunami pada kedalaman 100 m (g = 10 m/s²) sekitar …",
+   "o": [
+    "32 m/s atau sekitar 115 km/jam",
+    "10 m/s",
+    "200 m/s yang setara dengan kecepatan pesawat jet",
+    "1 m/s",
+    "1.000 m/s"
+   ],
+   "p": "v = √(10 × 100) = √1000 ≈ 31,6 m/s ≈ 114 km/jam. Di laut dalam 4000 m kecepatan sekitar 200 m/s."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Pendekatan gelombang air dangkal berlaku untuk tsunami di laut dalam karena …",
+   "o": [
+    "panjang gelombang jauh lebih besar dari kedalaman laut",
+    "tinggi gelombangnya lebih besar dari kedalaman laut sehingga gelombang pecah di laut lepas",
+    "periode tsunami sangat pendek",
+    "tsunami hanya merambat di permukaan",
+    "air laut tidak dapat dimampatkan"
+   ],
+   "p": "Panjang gelombang tsunami ratusan kilometer, sedangkan kedalaman sekitar 4 km. Rasio kedalaman terhadap panjang gelombang sangat kecil."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Periode tsunami yang dibangkitkan gempa umumnya berkisar …",
+   "o": [
+    "5–60 menit",
+    "1–10 detik seperti ombak angin",
+    "1–2 hari",
+    "beberapa milidetik",
+    "1 tahun"
+   ],
+   "p": "Periode tsunami seismik umumnya 10–60 menit. Ombak angin berperiode 5–20 detik."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Menurut hukum Green, saat tsunami merambat dari kedalaman 4.000 m ke 10 m, amplitudonya meningkat sekitar …",
+   "o": [
+    "4,5 kali",
+    "400 kali sesuai rasio kedalaman",
+    "20 kali",
+    "1 kali (tetap)",
+    "0,5 kali"
+   ],
+   "p": "A₂/A₁ = (h₁/h₂)^¼ = (400)^¼ ≈ 4,47. Hukum Green mengabaikan gesekan dan pemantulan."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Saat tsunami memasuki perairan dangkal, panjang gelombangnya …",
+   "o": [
+    "memendek sementara tingginya bertambah",
+    "memanjang sementara tingginya berkurang",
+    "tetap sama karena periode tetap",
+    "menjadi nol",
+    "berubah acak"
+   ],
+   "p": "Periode tetap, kecepatan turun, sehingga panjang gelombang λ = v·T memendek. Energi terkonsentrasi sehingga amplitudo naik."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Gelombang tsunami pertama yang tiba di pantai …",
+   "o": [
+    "tidak selalu merupakan gelombang terbesar",
+    "selalu merupakan gelombang terbesar",
+    "selalu didahului surutnya air laut",
+    "selalu tiba tepat 10 menit setelah gempa",
+    "tidak pernah membawa arus"
+   ],
+   "p": "Gelombang berikutnya dapat lebih besar karena resonansi, pemantulan, dan gelombang tepi. Warga tidak boleh kembali sebelum peringatan berakhir."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Surutnya air laut sebelum tsunami tiba terjadi bila …",
+   "o": [
+    "lembah gelombang tiba lebih dahulu (leading depression)",
+    "puncak gelombang tiba lebih dahulu sehingga air laut naik tanpa didahului surut",
+    "tsunami berasal dari gunung api",
+    "pasang laut sedang naik",
+    "angin bertiup ke arah laut"
+   ],
+   "p": "Pada sisi tempat dasar laut turun, gelombang pertama berupa lembah sehingga air surut. Di sisi lain gelombang pertama dapat berupa puncak tanpa surut."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Resonansi di teluk dapat memperbesar tsunami bila …",
+   "o": [
+    "periode alami teluk mendekati periode tsunami",
+    "teluk sangat dalam dan lebar",
+    "tsunami datang tegak lurus pantai terbuka",
+    "pasang sedang surut",
+    "angin bertiup ke arah laut"
+   ],
+   "p": "Bila periode tsunami mendekati periode osilasi alami teluk, amplitudo dapat meningkat dan osilasi berlangsung lama."
+  },
+  {
+   "k": "T",
+   "t": "Pengukuran di pantai",
+   "q": "Istilah 'run-up' tsunami didefinisikan sebagai …",
+   "o": [
+    "ketinggian tanah pada batas genangan di atas muka laut acuan",
+    "jarak horizontal genangan dari garis pantai hingga batas air terjauh di daratan",
+    "kedalaman air di atas tanah",
+    "kecepatan arus",
+    "jumlah gelombang"
+   ],
+   "p": "Run-up adalah elevasi maksimum yang dicapai air di daratan. Jarak horizontal disebut inundation distance, dan kedalaman air di atas tanah disebut flow depth."
+  },
+  {
+   "k": "T",
+   "t": "Pengukuran di pantai",
+   "q": "Survei pascatsunami mengukur tinggi tsunami dari bekas air di dinding bangunan. Ukuran ini disebut …",
+   "o": [
+    "flow depth",
+    "run-up",
+    "panjang gelombang",
+    "periode",
+    "inundation distance yang diukur dengan meteran dari garis pantai"
+   ],
+   "p": "Flow depth adalah tinggi air di atas tanah setempat, diukur dari bekas air. Untuk mendapat ketinggian terhadap muka laut, elevasi tanah ditambahkan dan dikoreksi pasang saat kejadian."
+  },
+  {
+   "k": "T",
+   "t": "Pemodelan",
+   "q": "Sistem pendukung keputusan InaTEWS menghasilkan perkiraan tinggi tsunami awal dalam beberapa menit dengan memanfaatkan …",
+   "o": [
+    "basis data skenario tsunami yang telah dihitung sebelumnya",
+    "pemodelan numerik penuh resolusi tinggi yang dijalankan setelah gempa",
+    "pengamatan visual di setiap pantai",
+    "data satelit altimetri",
+    "laporan warga"
+   ],
+   "p": "Simulasi untuk ribuan skenario sumber dihitung sebelumnya. Saat gempa, skenario yang paling sesuai dipilih sehingga perkiraan cepat diperoleh."
+  },
+  {
+   "k": "T",
+   "t": "Pemodelan",
+   "q": "Persamaan yang lazim diselesaikan dalam model penjalaran tsunami seperti TUNAMI atau COMCOT adalah …",
+   "o": [
+    "persamaan air dangkal (shallow water equations)",
+    "persamaan Navier–Stokes tiga dimensi penuh di semua grid",
+    "persamaan Maxwell",
+    "persamaan gelombang seismik elastik",
+    "persamaan difusi panas"
+   ],
+   "p": "Shallow water equations (linier di laut dalam, nonlinier di dekat pantai) cukup akurat dan efisien untuk penjalaran tsunami seismik."
+  },
+  {
+   "k": "T",
+   "t": "Pemodelan",
+   "q": "Data batimetri resolusi tinggi di dekat pantai penting dalam pemodelan genangan karena …",
+   "o": [
+    "bentuk dasar laut dangkal menentukan amplifikasi dan arah gelombang",
+    "kedalaman laut dalam tidak memengaruhi waktu tiba sehingga hanya data pantai yang diperlukan",
+    "model tidak membutuhkan topografi darat",
+    "resolusi tinggi hanya diperlukan untuk laut dalam",
+    "batimetri hanya memengaruhi warna peta"
+   ],
+   "p": "Refraksi, shoaling, dan resonansi bergantung pada batimetri dangkal. Grid bertingkat (nested) dipakai agar resolusi pantai tinggi tanpa biaya komputasi berlebihan."
+  },
+  {
+   "k": "T",
+   "t": "Pemodelan",
+   "q": "Peta waktu tiba tsunami (travel time map) dibuat dengan menghitung …",
+   "o": [
+    "waktu tempuh dari sumber berdasarkan kecepatan √(g·h)",
+    "tinggi gelombang di setiap titik pantai yang dihitung dari hukum Green tanpa memperhatikan jarak",
+    "jumlah korban",
+    "lokasi pengungsian",
+    "arus pasang surut"
+   ],
+   "p": "Waktu tiba dihitung dari integrasi lintasan tercepat (prinsip Huygens) pada grid kecepatan yang bergantung pada kedalaman."
+  },
+  {
+   "k": "T",
+   "t": "Pemodelan",
+   "q": "Estimasi waktu tiba tsunami dari sumber berjarak 200 km di laut dengan kedalaman rata-rata 4.000 m (v ≈ 200 m/s) sekitar …",
+   "o": [
+    "17 menit",
+    "2 menit",
+    "1 jam 40 menit",
+    "5 jam",
+    "30 detik"
+   ],
+   "p": "t = 200.000 m / 200 m/s = 1.000 s ≈ 17 menit. Di dekat pantai kecepatan turun sehingga waktu tiba sebenarnya sedikit lebih lama."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Sensor tekanan dasar laut pada buoy tsunami (tsunameter) mendeteksi tsunami dengan mengukur …",
+   "o": [
+    "perubahan tekanan akibat perubahan tinggi kolom air",
+    "kecepatan angin di atas laut yang berubah ketika gelombang tsunami melintas di bawahnya",
+    "suhu air permukaan",
+    "salinitas",
+    "arus permukaan"
+   ],
+   "p": "Bottom Pressure Recorder mencatat tekanan kolom air. Tsunami beberapa sentimeter di laut dalam terdeteksi sebagai perubahan tekanan setelah pasang surut dihilangkan."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Untuk mendeteksi sinyal tsunami pada data tide gauge, langkah pengolahan penting adalah …",
+   "o": [
+    "menghilangkan komponen pasang surut (detiding)",
+    "menambahkan pasang surut prediksi agar sinyal tsunami tampak lebih besar",
+    "menghitung rata-rata bulanan",
+    "mengabaikan data menit",
+    "mengubah satuan ke kPa"
+   ],
+   "p": "Pasang surut prediksi dikurangkan atau difilter sehingga residual menampilkan sinyal tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Sistem tsunameter berbasis kabel bawah laut yang dikembangkan di Indonesia dikenal sebagai …",
+   "o": [
+    "InaCBT",
+    "InaTEWS-RADAR",
+    "GTS",
+    "AWOS",
+    "SeisComP"
+   ],
+   "p": "Indonesia Cable-Based Tsunameter (InaCBT) menghubungkan sensor tekanan dasar laut ke stasiun darat melalui kabel optik untuk data waktu nyata."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Data tide gauge waktu nyata dari banyak negara dapat dipantau melalui …",
+   "o": [
+    "IOC Sea Level Monitoring Facility",
+    "INTERMAGNET",
+    "IRIS DMC",
+    "WMO GTS untuk data METAR",
+    "EMSC"
+   ],
+   "p": "Sea Level Station Monitoring Facility UNESCO-IOC menampilkan data muka laut dari ratusan stasiun untuk pemantauan tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Laju sampel tide gauge untuk keperluan pemantauan tsunami sebaiknya …",
+   "o": [
+    "1 menit atau lebih rapat",
+    "1 jam",
+    "1 hari",
+    "1 bulan",
+    "1 tahun"
+   ],
+   "p": "Tsunami berperiode menit, sehingga sampel 1 menit atau lebih rapat diperlukan. Data jam hanya cukup untuk pasang surut."
+  },
+  {
+   "k": "T",
+   "t": "InaTEWS",
+   "q": "Pesan pengakhiran peringatan dini tsunami diterbitkan BMKG setelah …",
+   "o": [
+    "tidak ada lagi ancaman berdasarkan pengamatan dan analisis",
+    "satu jam setelah peringatan pertama, apa pun kondisinya di pantai",
+    "warga sudah kembali ke rumah",
+    "BPBD meminta pengakhiran",
+    "gelombang pertama tiba"
+   ],
+   "p": "Pengakhiran diterbitkan setelah pengamatan muka laut dan waktu tiba menunjukkan ancaman sudah lewat."
+  },
+  {
+   "k": "T",
+   "t": "InaTEWS",
+   "q": "Dalam rantai peringatan dini, keputusan perintah evakuasi kepada masyarakat menjadi kewenangan …",
+   "o": [
+    "pemerintah daerah (BPBD)",
+    "BMKG",
+    "media massa",
+    "masyarakat masing-masing",
+    "TNI"
+   ],
+   "p": "BMKG memberikan peringatan dini. Pemerintah daerah melalui BPBD memutuskan dan memerintahkan evakuasi kepada warganya."
+  },
+  {
+   "k": "T",
+   "t": "InaTEWS",
+   "q": "Indonesia berperan dalam Indian Ocean Tsunami Warning and Mitigation System (IOTWMS) sebagai …",
+   "o": [
+    "Tsunami Service Provider untuk negara-negara Samudra Hindia",
+    "penerima informasi saja",
+    "pengelola sistem peringatan Pasifik",
+    "lembaga pendanaan",
+    "anggota pengamat tanpa peran"
+   ],
+   "p": "Indonesia (BMKG), Australia, dan India menjadi Tsunami Service Provider yang memberi produk ancaman tsunami bagi negara anggota IOTWMS."
+  },
+  {
+   "k": "T",
+   "t": "InaTEWS",
+   "q": "Pusat peringatan tsunami yang melayani kawasan Pasifik adalah …",
+   "o": [
+    "Pacific Tsunami Warning Center (PTWC)",
+    "INTERMAGNET",
+    "EMSC",
+    "IOC Sea Level",
+    "ISC"
+   ],
+   "p": "PTWC di Hawaii memberi informasi ancaman tsunami bagi kawasan Pasifik. Pusat nasional seperti BMKG dan JMA bertanggung jawab di wilayahnya."
+  },
+  {
+   "k": "T",
+   "t": "InaTEWS",
+   "q": "Program UNESCO-IOC yang mengakui kesiapan komunitas menghadapi tsunami berdasarkan indikator mitigasi, kesiapsiagaan, dan respons adalah …",
+   "o": [
+    "Tsunami Ready",
+    "Sekolah Lapang Iklim",
+    "Desa Tangguh Iklim",
+    "InaTEWS",
+    "GFCS"
+   ],
+   "p": "Tsunami Ready memiliki 12 indikator, misalnya peta bahaya, jalur evakuasi, kanal peringatan, latihan, dan edukasi. BMKG mendorong desa pesisir meraihnya."
+  },
+  {
+   "k": "T",
+   "t": "Sejarah tsunami",
+   "q": "Gempa dan tsunami Aceh 26 Desember 2004 memiliki magnitudo momen sekitar …",
+   "o": [
+    "9,1–9,3",
+    "7,0",
+    "8,0",
+    "10,5",
+    "6,5"
+   ],
+   "p": "Gempa Sumatra–Andaman 2004 sekitar Mw 9,1–9,3 dengan ruptur sekitar 1.300 km, salah satu gempa terbesar yang pernah tercatat instrumen."
+  },
+  {
+   "k": "T",
+   "t": "Sejarah tsunami",
+   "q": "Tsunami yang melanda Biak dan sekitarnya di Papua pada 17 Februari 1996 dibangkitkan oleh gempa sekitar …",
+   "o": [
+    "Mw 8,2 di utara Papua",
+    "Mw 6,0 di selatan Papua",
+    "Mw 9,5",
+    "letusan gunung api",
+    "longsoran tanpa gempa"
+   ],
+   "p": "Gempa Biak 1996 (Mw 8,2) di zona batas lempeng utara Papua menimbulkan tsunami dengan run-up hingga sekitar 7 m dan korban jiwa lebih dari seratus orang."
+  },
+  {
+   "k": "T",
+   "t": "Sejarah tsunami",
+   "q": "Gempa Mentawai 25 Oktober 2010 (Mw 7,8) menimbulkan tsunami merusak walaupun guncangan dirasakan lemah. Gempa ini tergolong …",
+   "o": [
+    "tsunami earthquake",
+    "gempa dalam",
+    "gempa vulkanik",
+    "gempa geser mendatar di darat",
+    "gempa susulan Aceh 2004"
+   ],
+   "p": "Ruptur lambat di dekat palung Sunda menghasilkan tsunami besar walaupun guncangan lemah, ciri khas tsunami earthquake."
+  },
+  {
+   "k": "T",
+   "t": "Sejarah tsunami",
+   "q": "Tsunami Flores 1992 menunjukkan bahwa tsunami juga dapat terjadi di …",
+   "o": [
+    "zona busur belakang (back-arc) di utara Nusa Tenggara",
+    "tengah Benua Australia",
+    "Laut Jawa yang tidak pernah bergempa",
+    "danau air tawar",
+    "palung Pasifik saja"
+   ],
+   "p": "Gempa Flores 1992 (Mw 7,8) terjadi pada sesar naik busur belakang Flores. Selain subduksi, busur belakang juga sumber tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Sejarah tsunami",
+   "q": "Pelajaran utama dari tsunami Pangandaran 2006 adalah …",
+   "o": [
+    "gempa dengan guncangan lemah tetap dapat membangkitkan tsunami merusak",
+    "tsunami hanya terjadi bila guncangan kuat",
+    "peringatan dini tidak diperlukan di Jawa",
+    "tsunami tidak pernah terjadi di selatan Jawa",
+    "semua tsunami didahului surut"
+   ],
+   "p": "Pangandaran 2006 (Mw 7,7) adalah tsunami earthquake dengan guncangan lemah. Pesisir perlu dididik untuk tidak hanya mengandalkan kuatnya guncangan."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya tsunami Papua",
+   "q": "Pesisir utara Papua memiliki potensi tsunami karena berada dekat …",
+   "o": [
+    "batas lempeng Pasifik–Caroline dan Palung New Guinea",
+    "zona subduksi Sunda di selatan Jawa yang memanjang hingga ke pantai utara Papua",
+    "punggungan tengah samudra Atlantik",
+    "sesar Semangko",
+    "Laut Jawa"
+   ],
+   "p": "Utara Papua dekat dengan Palung New Guinea, Palung Manokwari, dan sesar geser besar. Gempa Biak 1996 menunjukkan potensi tsunami di wilayah ini."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya tsunami Papua",
+   "q": "Mengapa tsunami lokal sangat berbahaya bagi pesisir Papua?",
+   "o": [
+    "waktu tiba sangat singkat sehingga evakuasi mandiri penting",
+    "selalu didahului peringatan berjam-jam sehingga warga dapat menunggu informasi resmi",
+    "tidak pernah terjadi di Papua",
+    "hanya mengenai pulau kecil",
+    "tidak membawa arus"
+   ],
+   "p": "Sumber yang dekat pantai membuat tsunami tiba dalam beberapa menit, sering sebelum peringatan resmi diterima."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Prinsip evakuasi mandiri '20-20-20' yang disosialisasikan BMKG berarti …",
+   "o": [
+    "guncangan ≥ 20 detik, evakuasi dalam 20 menit, ke ketinggian ≥ 20 m",
+    "evakuasi 20 km dari pantai dalam 20 jam",
+    "menunggu 20 menit sebelum evakuasi",
+    "berkumpul 20 orang",
+    "menunggu 20 kali gempa susulan"
+   ],
+   "p": "Bila merasakan guncangan lama (sekitar 20 detik) di pantai, segera evakuasi tanpa menunggu peringatan, dalam waktu kurang dari 20 menit menuju tempat setinggi minimal 20 m."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Tempat evakuasi sementara (TES) vertikal dibangun di daerah yang …",
+   "o": [
+    "jauh dari tempat tinggi alami sehingga warga tidak sempat menjangkaunya",
+    "memiliki bukit tinggi dekat pantai yang dapat dicapai dalam beberapa menit oleh seluruh warga",
+    "tidak berpenduduk",
+    "berada di daerah pegunungan",
+    "jauh dari laut lebih dari 20 km"
+   ],
+   "p": "TES vertikal (gedung tinggi tahan gempa) diperlukan di dataran rendah yang luas tanpa tempat tinggi dalam jarak tempuh waktu evakuasi."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Peta bahaya tsunami disusun dari …",
+   "o": [
+    "pemodelan skenario sumber terburuk yang mungkin dan data historis",
+    "data curah hujan tahunan dan peta banjir sungai yang dimiliki pemerintah daerah",
+    "peta jalan kota saja",
+    "data suhu muka laut",
+    "lokasi stasiun seismik"
+   ],
+   "p": "Peta bahaya menggabungkan skenario gempa maksimum yang mungkin dan catatan tsunami historis untuk memetakan zona genangan."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Mangrove dan hutan pantai dapat mengurangi dampak tsunami dengan cara …",
+   "o": [
+    "meredam energi dan kecepatan aliran",
+    "menghentikan tsunami seluruhnya",
+    "menambah tinggi gelombang",
+    "mempercepat tsunami",
+    "tidak berpengaruh sama sekali"
+   ],
+   "p": "Vegetasi pantai yang lebat mengurangi kecepatan aliran dan menahan puing, tetapi tidak menghentikan tsunami besar."
+  },
+  {
+   "k": "T",
+   "t": "Mitigasi",
+   "q": "Latihan evakuasi tsunami di sekolah sebaiknya dilakukan …",
+   "o": [
+    "secara berkala dengan skenario yang realistis",
+    "sekali seumur hidup",
+    "hanya setelah terjadi tsunami",
+    "tanpa melibatkan guru",
+    "hanya untuk siswa kelas akhir"
+   ],
+   "p": "Latihan berkala membangun kebiasaan dan menguji rencana evakuasi."
+  },
+  {
+   "k": "T",
+   "t": "Fenomena serupa",
+   "q": "Meteotsunami dibangkitkan oleh …",
+   "o": [
+    "perubahan tekanan atmosfer yang bergerak cepat",
+    "gempa bumi tektonik",
+    "letusan gunung api",
+    "longsoran bawah laut",
+    "jatuhnya meteorit"
+   ],
+   "p": "Lompatan tekanan dari sistem cuaca yang bergerak dengan kecepatan mendekati kecepatan gelombang air dapat beresonansi dan membangkitkan gelombang mirip tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Fenomena serupa",
+   "q": "Seiche adalah …",
+   "o": [
+    "osilasi berdiri di perairan tertutup atau semi tertutup",
+    "gelombang tsunami di laut lepas yang merambat bebas tanpa dipantulkan pantai",
+    "gelombang angin pendek",
+    "arus pasang surut",
+    "gelombang seismik"
+   ],
+   "p": "Seiche adalah osilasi bebas teluk, danau, atau pelabuhan. Tsunami dapat memicu seiche bila periodenya sesuai."
+  },
+  {
+   "k": "T",
+   "t": "Fenomena serupa",
+   "q": "Tsunami akibat letusan Hunga Tonga 2022 tercatat di seluruh dunia antara lain karena …",
+   "o": [
+    "gelombang tekanan atmosfer (Lamb wave) yang merambat cepat",
+    "gempa M 9 yang menyertainya di zona subduksi Tonga sehingga tsunami menjalar ke seluruh samudra",
+    "longsoran di Selat Sunda",
+    "pasang purnama",
+    "angin topan"
+   ],
+   "p": "Gelombang Lamb atmosfer membangkitkan gelombang laut yang tiba lebih cepat dari perkiraan kecepatan tsunami biasa."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan data",
+   "q": "Untuk memeriksa apakah tsunami tercatat di tide gauge setelah gempa, analis membandingkan waktu sinyal dengan …",
+   "o": [
+    "perkiraan waktu tiba dari model",
+    "waktu gempa susulan",
+    "waktu terbit Matahari",
+    "waktu pasang tertinggi bulanan",
+    "laju sampel sensor"
+   ],
+   "p": "Sinyal tsunami yang tiba sesuai perkiraan waktu tiba dan konsisten antarstasiun dapat dikonfirmasi sebagai tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan data",
+   "q": "Analisis spektral data muka laut setelah tsunami bermanfaat untuk …",
+   "o": [
+    "mengidentifikasi periode dominan dan resonansi lokal",
+    "menghitung magnitudo gempa",
+    "menentukan lokasi episenter",
+    "menghitung jumlah korban",
+    "mengukur salinitas"
+   ],
+   "p": "Spektrum menunjukkan periode sumber dan periode resonansi teluk atau pelabuhan."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan data",
+   "q": "Pustaka Python ObsPy dapat dipakai dalam analisis tsunami untuk …",
+   "o": [
+    "mengunduh dan mengolah waveform seismik sumber",
+    "menjalankan model genangan tsunami",
+    "menggambar peta evakuasi",
+    "membuat basis data skenario",
+    "mengirim peringatan"
+   ],
+   "p": "ObsPy membaca, mengunduh, dan memproses data seismik untuk analisis sumber, sedangkan pemodelan tsunami memakai perangkat khusus."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo tsunami",
+   "q": "Skala magnitudo tsunami (Mt) yang dikembangkan Abe dihitung dari …",
+   "o": [
+    "amplitudo tsunami di tide gauge dan jarak",
+    "amplitudo gelombang P",
+    "jumlah korban",
+    "lama guncangan",
+    "kecepatan angin"
+   ],
+   "p": "Mt didasarkan pada amplitudo tsunami tercatat dan jarak dari sumber. Mt yang jauh lebih besar dari Ms menandakan tsunami earthquake."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Perpres 93/2019 tentang Penguatan dan Pengembangan Sistem Informasi Gempa Bumi dan Peringatan Dini Tsunami menempatkan koordinasi pelaksanaannya pada …",
+   "o": [
+    "BMKG bersama kementerian/lembaga terkait",
+    "pemerintah desa saja",
+    "swasta",
+    "perguruan tinggi",
+    "BMKG saja tanpa lembaga lain"
+   ],
+   "p": "Perpres 93/2019 mengatur penguatan InaTEWS dari hulu ke hilir yang melibatkan BMKG, BNPB, BIG, BRIN, Kemenkominfo, dan pemerintah daerah."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Bobot teknis : manajerial-sosial kultural untuk Ahli Muda pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "70 : 30",
+    "65 : 35",
+    "75 : 25",
+    "80 : 20",
+    "60 : 40"
+   ],
+   "p": "Ahli Muda 70:30, Ahli Madya dan Utama 65:35."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi risiko",
+   "q": "Pesan peringatan dini tsunami yang efektif bagi masyarakat memuat …",
+   "o": [
+    "tingkat ancaman, wilayah, waktu tiba perkiraan, dan tindakan",
+    "nilai momen seismik dan strike-dip-rake agar masyarakat memahami sumber gempa",
+    "rumus kecepatan tsunami",
+    "nama analis",
+    "seluruh hasil model"
+   ],
+   "p": "Pesan publik harus singkat dan dapat ditindaklanjuti. Informasi teknis rinci diperuntukkan bagi instansi."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi risiko",
+   "q": "Kekhawatiran 'cry wolf' dalam peringatan dini tsunami merujuk pada …",
+   "o": [
+    "turunnya kepercayaan akibat peringatan yang tidak diikuti tsunami",
+    "kerusakan sirene",
+    "kecepatan informasi yang terlalu tinggi sehingga warga tidak sempat membaca pesan",
+    "bahasa peringatan",
+    "jumlah stasiun"
+   ],
+   "p": "Terlalu banyak peringatan tanpa kejadian berisiko menurunkan respons. Ini dikelola dengan memperbaiki akurasi dan edukasi tentang ketidakpastian."
+  },
+  {
+   "k": "T",
+   "t": "Fisika penjalaran",
+   "q": "Panjang gelombang tsunami berperiode 20 menit di laut berkedalaman 4.000 m (v ≈ 200 m/s) adalah sekitar …",
+   "o": [
+    "240 km",
+    "24 km",
+    "2.400 km, lebih panjang dari Pulau Jawa",
+    "4 km sama dengan kedalaman laut",
+    "200 m"
+   ],
+   "p": "λ = v × T = 200 m/s × 1.200 s = 240.000 m ≈ 240 km."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan muka laut",
+   "q": "Radar HF pantai (HF radar) dapat membantu deteksi tsunami dengan cara …",
+   "o": [
+    "mengukur perubahan kecepatan arus permukaan saat tsunami mendekat",
+    "mengukur tekanan dasar laut di palung",
+    "merekam gelombang seismik di dasar laut",
+    "memotret awan di atas laut",
+    "mengukur suhu air laut di kedalaman 1.000 meter"
+   ],
+   "p": "Tsunami menimbulkan arus orbital yang terdeteksi radar HF sebagai anomali kecepatan arus permukaan di landas kontinen."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil pemodelan Anda menunjukkan zona genangan lebih luas dari peta yang sudah dipakai pemda. Pemda meminta hasil tidak dipublikasikan karena mengganggu investasi. Anda …",
+   "o": [
+    "Menyampaikan hasil melalui jalur resmi beserta ketidakpastiannya",
+    "Menahan hasil sesuai permintaan pemda",
+    "Mengubah parameter model agar hasil sesuai peta lama",
+    "Membocorkan hasil ke media",
+    "Menghapus hasil agar tidak ada konflik di kemudian hari dengan pemerintah daerah setempat"
+   ],
+   "p": "Integritas ilmiah dan keselamatan publik diutamakan, dengan penyampaian melalui jalur resmi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda tergoda menyalin gambar model dari laporan peneliti lain untuk laporan kajian tanpa menyebut sumber. Anda …",
+   "o": [
+    "Menyebutkan sumber atau membuat gambar sendiri",
+    "Menyalin tanpa sumber",
+    "Mengubah warna gambar",
+    "Meminta rekan menyalinnya",
+    "Menyalin karena sama-sama untuk kepentingan publik dan peneliti tersebut tidak mungkin keberatan"
+   ],
+   "p": "Penghargaan atas karya orang lain adalah bagian integritas akademik."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Data tide gauge menunjukkan tsunami kecil 10 cm setelah peringatan diakhiri. Anda …",
+   "o": [
+    "Melaporkan temuan dan mengevaluasi kriteria pengakhiran",
+    "Diam karena tsunami sangat kecil dan tidak menimbulkan kerusakan",
+    "Menghapus data",
+    "Menyalahkan alat",
+    "Menunggu ada yang bertanya"
+   ],
+   "p": "Temuan yang tidak sesuai harus dilaporkan agar sistem diperbaiki."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BRIN, BIG, dan BMKG memiliki data batimetri dan model yang berbeda untuk wilayah yang sama. Anda …",
+   "o": [
+    "Mengusulkan forum teknis untuk menyelaraskan data",
+    "Memakai data BMKG saja",
+    "Menunggu pusat",
+    "Membandingkan hasil di media sosial",
+    "Mengkritik lembaga lain dalam rapat karena datanya dianggap kurang akurat"
+   ],
+   "p": "Kerjasama antarlembaga menghasilkan data acuan bersama."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim operasional ingin kriteria peringatan diubah, tetapi tim riset belum selesai menguji. Anda …",
+   "o": [
+    "Mempertemukan kedua tim untuk menyepakati jadwal uji",
+    "Mendukung tim operasional karena kebutuhan operasional selalu lebih mendesak",
+    "Mendukung tim riset",
+    "Membiarkan",
+    "Mengubah kriteria sendiri"
+   ],
+   "p": "Memfasilitasi kesepakatan menjembatani kebutuhan operasional dan ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BPBD meminta pendampingan menyusun rencana evakuasi desa. Anda …",
+   "o": [
+    "Mendampingi dengan data bahaya dan melibatkan warga",
+    "Menyerahkan peta tanpa penjelasan karena BPBD sudah berpengalaman menyusun rencana",
+    "Menolak",
+    "Menyusun sendiri",
+    "Meminta BPBD membayar"
+   ],
+   "p": "Kerjasama yang melibatkan warga menghasilkan rencana yang dapat dijalankan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Setelah peringatan tsunami yang tidak diikuti tsunami besar, warga mengeluh. Anda …",
+   "o": [
+    "Menjelaskan dasar peringatan dan ketidakpastiannya",
+    "Menyatakan warga salah",
+    "Mengabaikan",
+    "Meminta maaf dan berjanji tidak akan memberi peringatan lagi",
+    "Menyalahkan pemerintah daerah"
+   ],
+   "p": "Penjelasan yang jujur menjaga kepercayaan warga terhadap peringatan berikutnya."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menjelaskan peta bahaya tsunami kepada kepala desa. Anda …",
+   "o": [
+    "Menggunakan contoh lokasi yang dikenal warga",
+    "Menggunakan istilah teknis",
+    "Mengirim peta lewat surel",
+    "Membacakan laporan",
+    "Menjelaskan seluruh metode pemodelan beserta persamaan air dangkal agar kepala desa yakin hasilnya ilmiah"
+   ],
+   "p": "Komunikasi efektif memakai rujukan yang dikenal pendengar."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Isu hoaks 'tsunami 30 meter akan terjadi minggu depan' beredar. Anda …",
+   "o": [
+    "Menyebarkan klarifikasi resmi bersama pemda",
+    "Diam",
+    "Membalas dengan marah",
+    "Melaporkan penyebar ke polisi tanpa klarifikasi",
+    "Menyatakan bahwa tsunami tidak mungkin terjadi"
+   ],
+   "p": "Klarifikasi resmi dan terkoordinasi meredakan kepanikan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Basis data skenario tidak mencakup sumber di utara Papua yang baru diidentifikasi. Anda …",
+   "o": [
+    "Mengusulkan penambahan skenario beserta rencana kerjanya",
+    "Menunggu pusat",
+    "Mengabaikan",
+    "Memakai skenario terdekat",
+    "Menyampaikan kekurangan itu dalam rapat tanpa usulan perbaikan karena itu bukan tugas analis daerah"
+   ],
+   "p": "Orientasi pada hasil berarti menutup kesenjangan layanan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Hasil evaluasi menunjukkan peringatan tsunami pertama terlambat 2 menit dari target. Anda …",
+   "o": [
+    "Menganalisis tahapan yang lambat dan mengusulkan perbaikan",
+    "Meminta target dilonggarkan",
+    "Menyalahkan jaringan",
+    "Mengabaikan",
+    "Menerbitkan tanpa verifikasi"
+   ],
+   "p": "Perbaikan berbasis analisis meningkatkan kinerja."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Kegiatan sosialisasi tsunami selalu mencapai target peserta, tetapi latihan evakuasi menunjukkan warga lambat. Anda …",
+   "o": [
+    "Mengubah metode sosialisasi menjadi latihan praktis",
+    "Menambah jumlah peserta",
+    "Melaporkan target tercapai",
+    "Menyalahkan warga",
+    "Menghentikan sosialisasi"
+   ],
+   "p": "Ukuran keberhasilan adalah kesiapan warga, bukan jumlah peserta."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Investor meminta data bahaya tsunami untuk rencana hotel di pantai. Anda …",
+   "o": [
+    "Memberikan informasi sesuai prosedur dan menyarankan kajian rinci",
+    "Menolak",
+    "Memberikan peta tanpa penjelasan",
+    "Meminta imbalan",
+    "Menyarankan investor tidak membangun di pantai mana pun di Indonesia agar tidak ada risiko sama sekali"
+   ],
+   "p": "Pelayanan informasi yang benar membantu keputusan pembangunan yang aman."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga di pulau kecil tidak menerima peringatan tsunami karena tidak ada sinyal. Anda …",
+   "o": [
+    "Mengusulkan kanal alternatif seperti sirene atau radio",
+    "Menganggap itu urusan operator seluler dan mendorong mereka membangun menara baru",
+    "Mengabaikan",
+    "Menyarankan pindah",
+    "Menunggu ada korban"
+   ],
+   "p": "Pelayanan harus menjangkau semua warga yang terancam."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah di pesisir meminta materi edukasi tsunami untuk anak. Anda …",
+   "o": [
+    "Menyiapkan materi sederhana yang sesuai usia",
+    "Memberikan laporan teknis",
+    "Menolak",
+    "Menyuruh mencari di internet",
+    "Memberikan materi dewasa"
+   ],
+   "p": "Materi disesuaikan dengan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai pemodelan genangan tsunami. Anda …",
+   "o": [
+    "Mempelajarinya secara bertahap dan berlatih dengan kasus nyata",
+    "Menyerahkan semuanya kepada konsultan",
+    "Mengabaikan",
+    "Menunggu pelatihan",
+    "Meminta tugas lain yang tidak memerlukan pemodelan tsunami agar tidak terlihat kurang kompeten"
+   ],
+   "p": "Belajar dengan kasus nyata membangun kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis pertama di tim kesulitan memahami tsunami earthquake. Anda …",
+   "o": [
+    "Menjelaskan dengan contoh kasus dan data",
+    "Menyuruh membaca sendiri",
+    "Mengabaikan",
+    "Menyelesaikan tugasnya",
+    "Menertawakannya"
+   ],
+   "p": "Membimbing dengan contoh nyata mempercepat pemahaman."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda diundang mengikuti pelatihan IOTWMS di luar negeri. Setelah kembali Anda …",
+   "o": [
+    "Membagikan pengetahuan dan menerapkannya di unit",
+    "Menyimpan materi",
+    "Menceritakan perjalanan",
+    "Menunggu ditanya",
+    "Mengirim materi tanpa penjelasan kepada seluruh pegawai melalui surel dan menganggap tugas berbagi sudah selesai"
+   ],
+   "p": "Berbagi pengetahuan meningkatkan kapasitas tim."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Sistem pendukung keputusan tsunami diperbarui dengan antarmuka baru. Anda …",
+   "o": [
+    "Mempelajari dan membantu rekan beradaptasi",
+    "Tetap memakai sistem lama",
+    "Menolak",
+    "Menunggu",
+    "Mengeluh"
+   ],
+   "p": "Membantu adaptasi tim adalah bagian dari mengelola perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Kriteria tingkat ancaman tsunami direvisi berdasarkan kajian baru. Anda …",
+   "o": [
+    "Memahami alasan revisi dan menyosialisasikannya",
+    "Tetap memakai kriteria lama",
+    "Mengkritik revisi",
+    "Menunggu",
+    "Menerapkan sebagian dari kriteria baru dan sebagian dari kriteria lama sesuai pendapat pribadi"
+   ],
+   "p": "Perubahan dipahami dan dikomunikasikan dengan konsisten."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Tugas Anda dipindah dari analisis gempa ke tim tsunami. Anda …",
+   "o": [
+    "Mempelajari tugas baru dan membangun jejaring",
+    "Menolak",
+    "Meminta kembali",
+    "Bekerja seadanya",
+    "Menunggu"
+   ],
+   "p": "Adaptasi pada tugas baru dilakukan secara proaktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Gempa M 7,0 di laut, kedalaman 15 km. Skenario DSS menunjukkan Waspada, tetapi tide gauge terdekat belum menunjukkan apa-apa. Anda …",
+   "o": [
+    "Menerbitkan peringatan sesuai SOP dan terus memantau",
+    "Menunggu tide gauge",
+    "Tidak menerbitkan apa pun",
+    "Menerbitkan Awas",
+    "Menyerahkan kepada pimpinan sepenuhnya tanpa memberikan rekomendasi berdasarkan hasil DSS"
+   ],
+   "p": "Keputusan peringatan mengikuti SOP dan dimutakhirkan dengan pengamatan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dana kajian hanya cukup untuk satu wilayah: Biak atau Jayapura. Anda …",
+   "o": [
+    "Memilih berdasarkan bahaya, keterpaparan, dan kesenjangan data",
+    "Memilih yang lebih mudah dijangkau agar kajian dapat selesai tepat waktu dan hemat biaya",
+    "Membagi dana",
+    "Mengundi",
+    "Menunda"
+   ],
+   "p": "Prioritas berbasis risiko memaksimalkan manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data menunjukkan anomali muka laut kecil, tetapi Anda ragu apakah itu tsunami atau gangguan alat. Anda …",
+   "o": [
+    "Membandingkan dengan stasiun lain dan waktu tiba model",
+    "Menganggap tsunami",
+    "Menganggap gangguan alat",
+    "Mengabaikan",
+    "Menunggu laporan warga"
+   ],
+   "p": "Keputusan diambil setelah verifikasi silang data."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim Anda dan tim BPBD berbeda pendapat tentang lokasi sirene tsunami baru. Anda …",
+   "o": [
+    "Mengkaji bersama cakupan suara dan sebaran penduduk",
+    "Mengikuti pendapat BPBD karena sirene adalah aset mereka",
+    "Memaksakan lokasi pilihan tim Anda",
+    "Membiarkan masing-masing memasang sirene sendiri di lokasi yang berbeda",
+    "Menunda"
+   ],
+   "p": "Kajian bersama berbasis data menghasilkan keputusan yang diterima kedua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga pulau Simeulue mewariskan kearifan lokal 'smong' tentang tsunami. Anda …",
+   "o": [
+    "Mengangkatnya sebagai contoh dalam edukasi",
+    "Mengabaikannya",
+    "Menganggapnya mitos",
+    "Menggantinya dengan materi ilmiah",
+    "Melarangnya dalam sosialisasi karena tidak sesuai standar komunikasi resmi pemerintah"
+   ],
+   "p": "Kearifan lokal seperti smong terbukti menyelamatkan warga pada 2004."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat sosialisasi, sebagian warga bertanya dalam bahasa daerah. Anda …",
+   "o": [
+    "Meminta bantuan penerjemah lokal",
+    "Meminta memakai bahasa Indonesia",
+    "Mengabaikan pertanyaan",
+    "Menjawab sembarangan",
+    "Mempersingkat sesi"
+   ],
+   "p": "Penerjemah lokal membuat semua warga dapat berpartisipasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rute evakuasi melewati tanah gereja dan masjid. Anda …",
+   "o": [
+    "Berdialog dengan pengurus rumah ibadah",
+    "Langsung menetapkan rute",
+    "Menghindari rute",
+    "Meminta pemda memaksa",
+    "Menetapkan rute alternatif yang lebih jauh tanpa mengajak pengurus berdialog agar tidak ada masalah"
+   ],
+   "p": "Dialog dengan tokoh agama membangun dukungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga pendatang dan warga asli berebut tempat di bukit evakuasi saat latihan. Anda …",
+   "o": [
+    "Memfasilitasi kesepakatan bersama",
+    "Memihak warga asli",
+    "Memihak pendatang",
+    "Membiarkan",
+    "Membatalkan latihan"
+   ],
+   "p": "Kesepakatan bersama mencegah konflik saat kejadian nyata."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penyandang disabilitas tidak dilibatkan dalam rencana evakuasi. Anda …",
+   "o": [
+    "Mengusulkan rencana yang inklusif",
+    "Membiarkan",
+    "Menyerahkan kepada keluarga",
+    "Menyarankan mereka pindah",
+    "Menunda rencana sampai ada lembaga khusus yang menangani evakuasi penyandang disabilitas di desa itu"
+   ],
+   "p": "Evakuasi inklusif melindungi semua warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain dianggap tidak memahami kondisi lokal oleh warga. Anda …",
+   "o": [
+    "Memperkenalkan dan melibatkannya bersama tokoh lokal",
+    "Menggantinya",
+    "Membiarkan",
+    "Membela tanpa dialog",
+    "Memintanya diam"
+   ],
+   "p": "Menjembatani hubungan membantu rekan diterima."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kepala kampung meminta sosialisasi diadakan setelah ibadah Minggu. Anda …",
+   "o": [
+    "Menyesuaikan jadwal",
+    "Menolak",
+    "Mengadakan saat ibadah",
+    "Mengganti dengan brosur",
+    "Menyerahkan penjadwalan kepada BPBD karena BPBD yang bertanggung jawab atas sosialisasi di kampung tersebut"
+   ],
+   "p": "Menghormati waktu ibadah menunjukkan toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kelompok nelayan dari suku berbeda belum pernah dilibatkan dalam sosialisasi. Anda …",
+   "o": [
+    "Melibatkan mereka",
+    "Membiarkan",
+    "Mengundang hanya ketua",
+    "Menunda",
+    "Menyerahkan kepada dinas"
+   ],
+   "p": "Pelibatan merata menjangkau semua kelompok rentan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat tanggap darurat tsunami, ada isu bantuan hanya diberikan kepada kelompok tertentu. Anda …",
+   "o": [
+    "Mendorong penyaluran yang transparan berdasarkan kebutuhan",
+    "Membiarkan",
+    "Ikut menyebarkan isu",
+    "Menyalahkan kelompok lain",
+    "Menghentikan pembagian bantuan sampai isu itu reda dan semua pihak sepakat bahwa penyalurannya adil"
+   ],
+   "p": "Transparansi mencegah konflik."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peserta pelatihan dari Indonesia timur kesulitan mengakses materi daring. Anda …",
+   "o": [
+    "Menyediakan materi luring",
+    "Membiarkan",
+    "Mengurangi nilainya",
+    "Memintanya membeli kuota",
+    "Menunda pelatihan"
+   ],
+   "p": "Akses setara adalah bentuk keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam diskusi, rekan menyebut warga pesisir 'malas evakuasi'. Anda …",
+   "o": [
+    "Mengajak memahami kendala warga",
+    "Setuju",
+    "Diam",
+    "Menyebarkan pendapat itu",
+    "Memarahi rekan di depan forum agar ia tidak mengulangi pernyataan seperti itu lagi"
+   ],
+   "p": "Memahami kendala mencegah stereotip."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta papan jalur evakuasi juga ditulis dalam bahasa daerah. Anda …",
+   "o": [
+    "Mendukung dan mengusulkan kepada pemda",
+    "Menolak",
+    "Mengabaikan",
+    "Menulis sendiri",
+    "Menunda"
+   ],
+   "p": "Bahasa daerah membantu warga memahami jalur evakuasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang pemuka adat menolak latihan evakuasi karena dianggap mendatangkan bencana. Anda …",
+   "o": [
+    "Berdialog dengan hormat dan mencari bentuk yang dapat diterima",
+    "Memaksa",
+    "Membatalkan",
+    "Mengabaikan",
+    "Meminta aparat keamanan mengawal pelaksanaan latihan agar pemuka adat tidak dapat menghalangi kegiatan"
+   ],
+   "p": "Dialog yang menghormati keyakinan membuka jalan kompromi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim lapangan beranggotakan pegawai dari berbagai agama. Anda menyusun jadwal survei saat Ramadan. Anda …",
+   "o": [
+    "Menyesuaikan jadwal dengan kondisi rekan yang berpuasa",
+    "Mengabaikan",
+    "Melarang yang berpuasa ikut",
+    "Membagi tim berdasarkan agama",
+    "Membatalkan survei"
+   ],
+   "p": "Penyesuaian menghormati rekan yang beribadah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anak-anak sekolah adat tidak terjangkau program edukasi tsunami. Anda …",
+   "o": [
+    "Mengusulkan kunjungan khusus ke sekolah adat",
+    "Membiarkan",
+    "Meminta mereka datang ke kota",
+    "Mengirim brosur",
+    "Menunggu permintaan dari sekolah adat secara resmi sebelum merencanakan kegiatan"
+   ],
+   "p": "Menjangkau kelompok terpencil adalah wujud keadilan."
+  }
+ ]
+}
