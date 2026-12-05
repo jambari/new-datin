@@ -1,0 +1,1309 @@
+{
+ "nomor": 8,
+ "judul": "Operasional Stasiun Geofisika",
+ "jabatan": "pranata",
+ "jenjang": "penyelia",
+ "tema": "Operasi seismograf dan akselerograf, pembacaan fase, kanal dan format data, SeisComP, diseminasi informasi gempa dan peringatan dini tsunami, petir, tanda waktu, catu daya, pemeliharaan, dan penyeliaan pengamatan",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Gelombang yang pertama kali tercatat pada seismogram gempa lokal adalah gelombang …",
+   "o": [
+    "P (primer)",
+    "S (sekunder) yang merambat lebih cepat",
+    "Love",
+    "Rayleigh yang merambat di permukaan",
+    "T"
+   ],
+   "p": "Gelombang P adalah gelombang kompresi dengan kecepatan tertinggi, sehingga tiba paling awal. Gelombang S lebih lambat, gelombang permukaan tiba sesudahnya."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Selisih waktu tiba S dan P (S−P) sebesar 10 detik pada gempa lokal menunjukkan jarak hiposenter kira-kira …",
+   "o": [
+    "80 km",
+    "10 km",
+    "800 km karena setiap detik setara dengan 80 km",
+    "8 km",
+    "1.000 km"
+   ],
+   "p": "Aturan praktis: jarak (km) ≈ 8 × (tS − tP) untuk kerak. 10 detik × 8 km/s ≈ 80 km."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Pembacaan fase P yang tibanya tajam dan jelas diberi keterangan …",
+   "o": [
+    "impulsive (i)",
+    "emergent (e) karena muncul perlahan dari derau",
+    "clipping",
+    "aftershock",
+    "noise"
+   ],
+   "p": "Onset impulsif (i) tiba tajam, onset emergen (e) muncul perlahan. Keterangan ini menggambarkan ketelitian pembacaan."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Gerakan awal gelombang P ke atas pada komponen vertikal menunjukkan polaritas …",
+   "o": [
+    "kompresi",
+    "dilatasi",
+    "tidak dapat ditentukan tanpa komponen horizontal",
+    "tarikan yang selalu berarti gempa dalam",
+    "netral"
+   ],
+   "p": "Gerakan awal ke atas (up) berarti kompresi, ke bawah berarti dilatasi. Data polaritas dari banyak stasiun dipakai untuk mekanisme fokus."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Seismogram yang puncak-puncak gelombangnya terpotong datar disebut mengalami …",
+   "o": [
+    "clipping (saturasi)",
+    "drift",
+    "aliasing karena laju sampel terlalu tinggi",
+    "glitch",
+    "gap data yang disebabkan putusnya komunikasi"
+   ],
+   "p": "Clipping terjadi saat sinyal melebihi rentang dinamik sensor atau digitizer. Pada gempa dekat yang kuat, akselerograf dipakai karena tidak mudah saturasi."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Untuk menentukan episenter dengan cara lingkaran jarak (trilaterasi), diperlukan minimal data dari …",
+   "o": [
+    "tiga stasiun",
+    "satu stasiun",
+    "dua stasiun yang letaknya berdekatan",
+    "sepuluh stasiun di benua berbeda",
+    "satu stasiun tiga komponen saja tanpa arah"
+   ],
+   "p": "Tiga lingkaran jarak berpotongan di satu titik episenter. Satu stasiun tiga komponen dapat memberi perkiraan arah, tetapi kurang teliti."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Zona bayangan gelombang P langsung pada jarak sekitar 104°–140° disebabkan oleh …",
+   "o": [
+    "pembiasan gelombang di batas inti luar",
+    "penyerapan gelombang oleh lautan dalam",
+    "lengkungan permukaan bumi",
+    "gelombang S yang menghalangi gelombang P",
+    "atmosfer yang memantulkan gelombang"
+   ],
+   "p": "Kecepatan P turun tajam saat masuk inti luar cair sehingga gelombang dibiaskan dan tidak muncul langsung pada jarak tersebut."
+  },
+  {
+   "k": "T",
+   "t": "Seismogram",
+   "q": "Fase Pn pada seismogram gempa regional adalah gelombang P yang …",
+   "o": [
+    "merambat di bagian atas mantel tepat di bawah Moho",
+    "merambat di dalam kerak atas dari gempa dangkal",
+    "dipantulkan permukaan bumi",
+    "melewati inti bumi",
+    "merambat di sepanjang dasar laut"
+   ],
+   "p": "Pn adalah head wave di mantel atas sepanjang batas Moho. Pada jarak lebih dari sekitar 150–200 km, Pn tiba lebih dahulu daripada Pg."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo",
+   "q": "Jenis magnitudo yang paling tepat untuk gempa besar karena tidak mengalami saturasi adalah …",
+   "o": [
+    "magnitudo momen (Mw)",
+    "magnitudo lokal (ML)",
+    "magnitudo durasi (Md) yang dihitung dari lamanya getaran",
+    "mb",
+    "magnitudo gelombang permukaan (Ms) dengan periode 20 detik"
+   ],
+   "p": "Mw dihitung dari momen seismik (luas bidang patahan, pergeseran, kekakuan), sehingga tidak saturasi. ML, mb, dan Ms mulai saturasi pada gempa besar."
+  },
+  {
+   "k": "T",
+   "t": "Magnitudo",
+   "q": "Kenaikan magnitudo sebesar 1 satuan menunjukkan energi yang dilepaskan meningkat sekitar …",
+   "o": [
+    "32 kali",
+    "2 kali",
+    "10 kali, sama dengan kenaikan amplitudo pada seismogram",
+    "1.000 kali",
+    "100 kali"
+   ],
+   "p": "Energi meningkat sekitar 10^1,5 ≈ 32 kali per satuan magnitudo, sedangkan amplitudo gelombang meningkat sekitar 10 kali."
+  },
+  {
+   "k": "T",
+   "t": "Hiposenter",
+   "q": "BMKG mengelompokkan gempa dengan kedalaman 60–300 km sebagai gempa …",
+   "o": [
+    "menengah",
+    "dangkal",
+    "dalam yang berasal dari zona Benioff paling bawah",
+    "permukaan",
+    "vulkanik"
+   ],
+   "p": "Gempa dangkal < 60 km, menengah 60–300 km, dalam > 300 km."
+  },
+  {
+   "k": "T",
+   "t": "Hiposenter",
+   "q": "Lokasi gempa di permukaan bumi yang tepat berada di atas hiposenter disebut …",
+   "o": [
+    "episenter",
+    "fokus",
+    "pusat gempa di kedalaman tempat patahan pertama kali bergeser",
+    "zona rekahan",
+    "titik nadir"
+   ],
+   "p": "Hiposenter (fokus) adalah titik awal pecahnya batuan di dalam bumi, sedangkan episenter adalah proyeksinya di permukaan."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Seismometer broadband berbeda dari seismometer periode pendek karena mampu merekam …",
+   "o": [
+    "rentang frekuensi yang lebar termasuk periode panjang",
+    "hanya getaran berfrekuensi di atas 10 Hz",
+    "percepatan tanah kuat tanpa saturasi",
+    "satu komponen vertikal",
+    "getaran buatan manusia saja"
+   ],
+   "p": "Seismometer broadband (misalnya STS-2, Trillium) merekam dari sekitar 0,01 Hz (120 detik) hingga puluhan Hz, sehingga cocok untuk gempa jauh dan Mw."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Mass centering pada seismometer broadband dilakukan bila …",
+   "o": [
+    "posisi massa bergeser dari titik tengah",
+    "baterai digitizer hampir habis",
+    "sinyal GPS hilang lebih dari satu jam sehingga waktu digitizer bergeser",
+    "jaringan internet putus",
+    "terjadi gempa kecil"
+   ],
+   "p": "Perubahan suhu atau kemiringan dapat menggeser massa sehingga keluaran massa (mass position) menyimpang. Centering mengembalikan massa agar rentang kerja penuh."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Sensor seismometer di stasiun harus diorientasikan dengan komponen N tepat ke arah …",
+   "o": [
+    "utara geografis (benar)",
+    "utara magnet menurut kompas tanpa koreksi",
+    "arah jalan terdekat",
+    "arah datangnya gempa terbesar",
+    "timur"
+   ],
+   "p": "Orientasi mengacu utara geografis. Kompas memerlukan koreksi deklinasi, atau dipakai giroskop/GNSS untuk orientasi yang teliti."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Akselerograf (strong motion) dipasang terutama untuk …",
+   "o": [
+    "merekam getaran kuat tanpa saturasi",
+    "merekam gempa sangat jauh di belahan bumi lain",
+    "mengukur medan magnet bumi",
+    "merekam tekanan udara",
+    "menghitung jumlah petir di sekitar stasiun"
+   ],
+   "p": "Akselerograf merekam percepatan tanah hingga ±2 g atau lebih. Datanya dipakai untuk PGA, intensitas, dan ShakeMap."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Nilai PGA 0,2 g setara dengan kira-kira …",
+   "o": [
+    "196 gal",
+    "2 gal",
+    "20 gal",
+    "1.960 gal yang merupakan percepatan sangat ekstrem",
+    "0,2 gal"
+   ],
+   "p": "1 g ≈ 980 gal (cm/s²), sehingga 0,2 g ≈ 196 gal."
+  },
+  {
+   "k": "T",
+   "t": "Peralatan seismik",
+   "q": "Digitizer di stasiun seismik membutuhkan penerima GPS terutama untuk …",
+   "o": [
+    "memberikan waktu yang akurat pada setiap sampel data",
+    "menentukan arah utara sensor setiap hari",
+    "mengirim data melalui satelit",
+    "mengukur pergeseran tanah saat gempa",
+    "menyimpan cadangan data"
+   ],
+   "p": "Penanda waktu yang akurat (lebih teliti dari milidetik) mutlak diperlukan untuk menentukan waktu tiba fase dan lokasi gempa."
+  },
+  {
+   "k": "T",
+   "t": "Kanal data",
+   "q": "Pada penamaan kanal SEED, kanal 'HHZ' berarti …",
+   "o": [
+    "broadband laju sampel tinggi, seismometer, komponen vertikal",
+    "akselerometer laju rendah komponen utara",
+    "kanal kesehatan alat",
+    "sensor tekanan",
+    "seismometer periode pendek komponen timur dengan laju 1 sampel per detik"
+   ],
+   "p": "Huruf pertama: pita/laju (H = laju tinggi ≥ 80 sps broadband). Huruf kedua: jenis sensor (H = seismometer high gain, N = akselerometer). Huruf ketiga: orientasi (Z, N, E)."
+  },
+  {
+   "k": "T",
+   "t": "Kanal data",
+   "q": "Kanal dengan kode instrumen 'N' seperti HNZ atau HNE berasal dari sensor …",
+   "o": [
+    "akselerometer",
+    "seismometer broadband high gain",
+    "mikrobarometer",
+    "magnetometer",
+    "termometer di dalam digitizer"
+   ],
+   "p": "Kode instrumen N menandakan akselerometer. H adalah seismometer high gain, L low gain, D tekanan, F magnetometer."
+  },
+  {
+   "k": "T",
+   "t": "Kanal data",
+   "q": "Format data waveform seismik standar yang dipakai di jaringan BMKG dan pertukaran data internasional adalah …",
+   "o": [
+    "miniSEED",
+    "IAGA-2002",
+    "NetCDF CF yang khusus untuk data cuaca",
+    "CSV",
+    "METAR"
+   ],
+   "p": "miniSEED adalah bagian data dari standar SEED. Metadata respons instrumen disimpan terpisah, misalnya dalam StationXML."
+  },
+  {
+   "k": "T",
+   "t": "Kanal data",
+   "q": "Protokol yang dipakai SeisComP untuk mengalirkan data waveform waktu nyata dari stasiun ke pusat adalah …",
+   "o": [
+    "SeedLink",
+    "SMTP",
+    "FTP harian",
+    "HTTP biasa yang dikirim satu file per hari",
+    "Bluetooth"
+   ],
+   "p": "SeedLink mengalirkan paket miniSEED secara waktu nyata melalui TCP/IP dan dapat melanjutkan aliran setelah koneksi pulih."
+  },
+  {
+   "k": "T",
+   "t": "Kanal data",
+   "q": "Pada arsip SDS (SeisComP Data Structure), data disusun berdasarkan …",
+   "o": [
+    "tahun/jaringan/stasiun/kanal lalu file harian",
+    "nama operator yang mengunduh data",
+    "magnitudo gempa terbesar setiap hari",
+    "jenis sensor",
+    "abjad nama kota"
+   ],
+   "p": "Struktur SDS: TAHUN/NET/STA/CHAN.D/NET.STA.LOC.CHAN.D.TAHUN.HARI, satu file per kanal per hari."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Modul SeisComP yang mendeteksi waktu tiba fase P secara otomatis adalah …",
+   "o": [
+    "scautopick",
+    "scautoloc",
+    "scmag yang menghitung magnitudo jaringan",
+    "scolv",
+    "seedlink"
+   ],
+   "p": "scautopick memakai detektor STA/LTA dan pemilih waktu tiba. scautoloc membentuk lokasi dari pick, scolv adalah antarmuka analis untuk revisi."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Detektor STA/LTA memicu deteksi bila …",
+   "o": [
+    "rasio rata-rata jangka pendek terhadap jangka panjang melewati ambang",
+    "amplitudo mencapai nilai maksimum harian",
+    "dua stasiun merekam gempa",
+    "sinyal GPS hilang",
+    "operator menekan tombol"
+   ],
+   "p": "STA/LTA membandingkan energi sinyal jangka pendek (misalnya 1 detik) dengan jangka panjang (misalnya 30 detik). Rasio tinggi menandakan datangnya sinyal."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Antarmuka SeisComP yang dipakai operator untuk merevisi pick, lokasi, dan magnitudo secara manual adalah …",
+   "o": [
+    "scolv (Origin Locator View)",
+    "scautopick",
+    "scmaster",
+    "scrttv yang hanya menampilkan jejak gelombang waktu nyata",
+    "seedlink"
+   ],
+   "p": "scolv memungkinkan analis menambah, menghapus, atau mengoreksi pick, menghitung ulang lokasi, dan mengubah status event."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Tampilan scrttv di ruang operasional berguna untuk …",
+   "o": [
+    "memantau jejak gelombang waktu nyata dari banyak stasiun",
+    "mengirim pesan peringatan dini tsunami",
+    "menghitung PGA dari ShakeMap",
+    "mencetak laporan bulanan",
+    "mengatur jadwal piket"
+   ],
+   "p": "scrttv menampilkan aliran data waktu nyata. Operator dapat melihat stasiun mati, derau, atau sinyal gempa secara langsung."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Residual waktu tiba yang besar pada satu stasiun dalam penentuan lokasi menandakan …",
+   "o": [
+    "pick yang mungkin keliru atau masalah waktu stasiun",
+    "lokasi pasti benar",
+    "magnitudo yang terlalu kecil",
+    "stasiun berada paling dekat",
+    "gempa terjadi di laut"
+   ],
+   "p": "Residual = waktu terbaca − waktu teoretis. Residual besar menandakan salah pick, fase salah dikenali, atau galat waktu stasiun."
+  },
+  {
+   "k": "T",
+   "t": "SeisComP",
+   "q": "Kualitas geometri jaringan dalam penentuan lokasi dinilai antara lain dengan azimuthal gap. Gap yang besar menunjukkan …",
+   "o": [
+    "stasiun hanya berada di satu sisi episenter",
+    "jumlah stasiun sangat banyak sehingga solusi lokasi menjadi terlalu rapat",
+    "gempa sangat dalam",
+    "magnitudo terlalu besar",
+    "waktu GPS tidak sinkron"
+   ],
+   "p": "Gap adalah sudut terbesar tanpa stasiun di sekitar episenter. Gap > 180° membuat lokasi kurang stabil, terutama untuk gempa di laut."
+  },
+  {
+   "k": "T",
+   "t": "Derau dan kualitas",
+   "q": "Kurva NLNM dan NHNM dari Peterson pada analisis PSD stasiun menggambarkan …",
+   "o": [
+    "batas bawah dan atas derau seismik global",
+    "batas waktu tunda data",
+    "rentang suhu kerja sensor",
+    "kurva respons akselerometer",
+    "standar laju sampel"
+   ],
+   "p": "PSD stasiun dibandingkan dengan New Low Noise Model dan New High Noise Model. Stasiun yang baik memiliki PSD mendekati NLNM."
+  },
+  {
+   "k": "T",
+   "t": "Derau dan kualitas",
+   "q": "Derau seismik pada frekuensi tinggi (di atas 1 Hz) di siang hari umumnya berasal dari …",
+   "o": [
+    "aktivitas manusia seperti lalu lintas dan mesin",
+    "gelombang laut di samudra jauh yang mencapai pantai pada siang hari saja",
+    "pasang surut bumi",
+    "variasi tekanan udara musiman",
+    "gempa jauh"
+   ],
+   "p": "Derau budaya (cultural noise) meningkat pada siang hari. Derau mikroseismik 0,1–0,3 Hz berasal dari gelombang laut."
+  },
+  {
+   "k": "T",
+   "t": "Derau dan kualitas",
+   "q": "Puncak derau mikroseismik pada periode sekitar 3–8 detik terutama disebabkan oleh …",
+   "o": [
+    "interaksi gelombang laut",
+    "lalu lintas kendaraan",
+    "angin yang menggoyang menara",
+    "perubahan suhu harian",
+    "petir"
+   ],
+   "p": "Mikroseisme sekunder (sekitar 4–8 detik) terbentuk dari interaksi gelombang laut yang berlawanan arah."
+  },
+  {
+   "k": "T",
+   "t": "Derau dan kualitas",
+   "q": "Seismometer broadband sebaiknya dipasang di lubang atau vault yang terlindung dari angin dan perubahan suhu karena …",
+   "o": [
+    "derau periode panjang meningkat bila sensor terpengaruh suhu dan tekanan",
+    "sensor broadband akan rusak bila terkena cahaya Matahari",
+    "data GPS menjadi tidak akurat",
+    "laju sampel berubah",
+    "aturan pembangunan gedung"
+   ],
+   "p": "Variasi suhu dan tekanan menyebabkan kemiringan dan gaya pada massa, menambah derau pada komponen horizontal periode panjang."
+  },
+  {
+   "k": "T",
+   "t": "Derau dan kualitas",
+   "q": "Data stasiun yang tiba di pusat dengan tunda (latency) besar terutama berdampak pada …",
+   "o": [
+    "lambatnya penentuan parameter gempa otomatis",
+    "kerusakan sensor",
+    "nilai magnitudo yang selalu lebih besar daripada nilai sebenarnya",
+    "orientasi sensor",
+    "kesalahan polaritas"
+   ],
+   "p": "Sistem peringatan dini membutuhkan data cepat. Latency tinggi membuat stasiun tidak ikut dalam solusi awal."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Target waktu penyebaran informasi gempa dan peringatan dini tsunami pertama oleh BMKG adalah sekitar …",
+   "o": [
+    "5 menit setelah gempa",
+    "1 jam",
+    "30 detik",
+    "24 jam setelah gempa terverifikasi oleh seluruh stasiun",
+    "15 menit"
+   ],
+   "p": "InaTEWS menargetkan peringatan dini tsunami pertama dalam sekitar 5 menit, diikuti pemutakhiran dan pengakhiran peringatan."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Status peringatan dini tsunami 'Awas' diberikan bila perkiraan tinggi tsunami di pantai …",
+   "o": [
+    "lebih dari 3 meter",
+    "kurang dari 0,5 meter",
+    "0,5 hingga 3 meter",
+    "tepat 1 meter",
+    "tidak dapat diperkirakan sama sekali"
+   ],
+   "p": "Awas > 3 m, Siaga 0,5–3 m, Waspada < 0,5 m."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Sarana diseminasi BMKG yang menerima informasi gempa dan peringatan dini tsunami di BPBD dan instansi terkait adalah …",
+   "o": [
+    "WRS (Warning Receiver System)",
+    "AWOS",
+    "radiosonde",
+    "ceilometer yang dipasang di bandara",
+    "field mill"
+   ],
+   "p": "WRS-NewGen menerima dan menampilkan informasi gempa dan peringatan dini tsunami di instansi interface seperti BPBD, TNI/Polri, dan media."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Skala intensitas gempa yang dikembangkan BMKG dengan tingkat I sampai V berdasarkan dampak kerusakan adalah …",
+   "o": [
+    "SIG-BMKG",
+    "MMI",
+    "Richter",
+    "skala Beaufort",
+    "JMA dengan tujuh tingkat"
+   ],
+   "p": "SIG-BMKG: I tidak dirasakan, II dirasakan, III kerusakan ringan, IV kerusakan sedang, V kerusakan berat. MMI memiliki tingkat I–XII."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Pada skala MMI, getaran yang dirasakan banyak orang di dalam rumah dan membuat jendela berderik tanpa kerusakan tergolong sekitar …",
+   "o": [
+    "IV",
+    "I",
+    "VIII",
+    "II yang hanya dirasakan sedikit orang",
+    "XII"
+   ],
+   "p": "MMI IV: dirasakan banyak orang di dalam rumah, jendela dan pintu berderik. MMI I tidak dirasakan, VIII kerusakan berat pada bangunan lemah."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "ShakeMap memetakan sebaran …",
+   "o": [
+    "guncangan tanah seperti PGA, PGV, dan intensitas",
+    "lokasi semua gempa susulan",
+    "ketinggian tsunami di setiap pantai",
+    "jumlah korban jiwa",
+    "jalur pengungsian"
+   ],
+   "p": "ShakeMap menggabungkan data akselerograf, laporan dirasakan, dan persamaan prediksi guncangan untuk memetakan PGA, PGV, PSA, dan intensitas."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Gempa-gempa yang lebih kecil yang terjadi setelah gempa utama di sekitar bidang patahan yang sama disebut …",
+   "o": [
+    "gempa susulan",
+    "gempa pendahuluan",
+    "swarm vulkanik",
+    "gempa jauh (teleseismik) dari zona lain",
+    "gempa buatan"
+   ],
+   "p": "Gempa susulan (aftershock) jumlahnya menurun seiring waktu mengikuti hukum Omori."
+  },
+  {
+   "k": "T",
+   "t": "Informasi gempa",
+   "q": "Bila informasi gempa otomatis sudah disebarkan lalu hasil analisis manual berbeda signifikan, tindakan yang tepat adalah …",
+   "o": [
+    "menerbitkan pemutakhiran informasi",
+    "membiarkan informasi otomatis",
+    "menghapus informasi tanpa penjelasan",
+    "menunggu hingga keesokan hari",
+    "memberitahukan lewat akun pribadi"
+   ],
+   "p": "Informasi pemutakhiran diterbitkan melalui kanal resmi agar publik dan instansi mendapat parameter yang benar."
+  },
+  {
+   "k": "T",
+   "t": "Tsunami",
+   "q": "Gempa yang berpotensi membangkitkan tsunami umumnya memiliki ciri …",
+   "o": [
+    "di laut, dangkal, magnitudo besar, dan mekanisme naik atau turun",
+    "di darat dengan magnitudo kecil",
+    "sangat dalam lebih dari 300 km",
+    "selalu bermekanisme geser mendatar",
+    "terjadi saat air laut surut"
+   ],
+   "p": "Tsunami tektonik umumnya dibangkitkan gempa M ≥ 7 di laut, kedalaman < 100 km, dengan sesar naik atau turun yang mengangkat dasar laut."
+  },
+  {
+   "k": "T",
+   "t": "Tsunami",
+   "q": "Alat yang dipakai untuk mengonfirmasi tsunami di pantai adalah …",
+   "o": [
+    "tide gauge",
+    "seismometer broadband",
+    "radiosonde",
+    "field mill",
+    "penakar hujan"
+   ],
+   "p": "Tide gauge mencatat perubahan muka air laut. Buoy dan sensor tekanan dasar laut mendeteksi tsunami di laut lepas."
+  },
+  {
+   "k": "T",
+   "t": "Petir",
+   "q": "Sambaran petir yang mengenai tanah disebut sambaran …",
+   "o": [
+    "cloud-to-ground (CG)",
+    "intracloud (IC)",
+    "cloud-to-cloud",
+    "cloud-to-air yang berakhir di udara bebas",
+    "sprite"
+   ],
+   "p": "CG paling berbahaya bagi manusia dan infrastruktur. IC terjadi di dalam awan dan lebih sering daripada CG."
+  },
+  {
+   "k": "T",
+   "t": "Petir",
+   "q": "Detektor petir jenis Boltek yang dioperasikan dengan perangkat lunak NexStorm menentukan jarak sambaran berdasarkan …",
+   "o": [
+    "kuat sinyal elektromagnetik yang diterima",
+    "waktu tiba guntur",
+    "citra satelit",
+    "pengamatan visual kilat oleh pengamat di menara stasiun",
+    "radar cuaca"
+   ],
+   "p": "Detektor tunggal menentukan arah dari antena magnetik bersilang dan memperkirakan jarak dari kuat sinyal, sehingga akurasi jarak terbatas."
+  },
+  {
+   "k": "T",
+   "t": "Petir",
+   "q": "Peta kerapatan sambaran petir (flash density) dinyatakan dalam satuan …",
+   "o": [
+    "sambaran per km² per tahun",
+    "volt per meter",
+    "ampere per detik",
+    "kilometer per jam",
+    "jumlah awan per hari"
+   ],
+   "p": "Kerapatan sambaran (Ng) per km² per tahun dipakai dalam perancangan proteksi petir bangunan."
+  },
+  {
+   "k": "T",
+   "t": "Petir",
+   "q": "Pada sistem proteksi petir eksternal bangunan, penangkal petir harus terhubung ke …",
+   "o": [
+    "sistem pembumian dengan tahanan rendah",
+    "kabel listrik PLN terdekat",
+    "pipa air plastik",
+    "antena GPS digitizer",
+    "pagar besi di sekeliling bangunan tanpa pentanahan khusus"
+   ],
+   "p": "Arus petir dialirkan melalui konduktor turun ke elektroda pembumian bertahanan rendah agar aman."
+  },
+  {
+   "k": "T",
+   "t": "Tanda waktu",
+   "q": "Waktu Indonesia Timur (WIT) yang dipakai di Papua berselisih dari UTC sebesar …",
+   "o": [
+    "+9 jam",
+    "+7 jam",
+    "+8 jam",
+    "−9 jam",
+    "+10 jam"
+   ],
+   "p": "WIB = UTC+7, WITA = UTC+8, WIT = UTC+9. Waktu kejadian gempa dicatat dalam UTC lalu dikonversi ke waktu setempat untuk publik."
+  },
+  {
+   "k": "T",
+   "t": "Tanda waktu",
+   "q": "Server waktu komputer operasional sebaiknya disinkronkan dengan protokol …",
+   "o": [
+    "NTP",
+    "SMTP",
+    "FTP",
+    "DNS",
+    "SNMP"
+   ],
+   "p": "NTP menyinkronkan jam komputer dengan server acuan. Komputer pemrosesan dengan jam yang salah dapat menimbulkan galat waktu event."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Untuk menjaga stasiun seismik tetap beroperasi saat listrik PLN padam, diperlukan …",
+   "o": [
+    "UPS atau baterai cadangan dengan panel surya",
+    "kipas angin tambahan di ruang sensor",
+    "genset yang dinyalakan sekali sebulan",
+    "pengurangan laju sampel",
+    "pemutusan koneksi jaringan"
+   ],
+   "p": "Baterai yang diisi panel surya atau charger menjaga digitizer dan komunikasi tetap hidup. Kapasitas dihitung dari konsumsi daya dan lama otonomi yang diinginkan."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Kebutuhan baterai 12 V untuk peralatan berdaya 24 W yang harus hidup 3 hari tanpa pengisian adalah sekitar …",
+   "o": [
+    "144 Ah",
+    "6 Ah",
+    "24 Ah",
+    "720 Ah yang setara dengan sepuluh aki mobil",
+    "2 Ah"
+   ],
+   "p": "Arus = 24 W / 12 V = 2 A. Selama 72 jam = 144 Ah. Dalam praktik ditambah faktor kedalaman pengosongan baterai."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Kegiatan pemeliharaan preventif rutin di stasiun seismik meliputi …",
+   "o": [
+    "memeriksa catu daya, waktu GPS, sambungan, dan kualitas data",
+    "mengganti sensor setiap bulan",
+    "membuka sensor broadband untuk dibersihkan",
+    "mematikan stasiun saat hujan",
+    "mengubah orientasi sensor"
+   ],
+   "p": "Pemeliharaan preventif menjaga kesinambungan data dan mendeteksi masalah lebih awal tanpa mengganggu sensor."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Setiap kunjungan pemeliharaan dan perubahan peralatan di stasiun harus dicatat dalam …",
+   "o": [
+    "logbook stasiun dan metadata",
+    "catatan pribadi",
+    "grup percakapan saja",
+    "papan tulis di kantor",
+    "tidak perlu dicatat bila tidak ada kerusakan"
+   ],
+   "p": "Perubahan sensor, digitizer, atau gain mengubah respons instrumen. Tanpa metadata yang benar, data tidak dapat dipakai secara ilmiah."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Metadata respons instrumen stasiun seismik modern umumnya disimpan dalam format …",
+   "o": [
+    "StationXML",
+    "miniSEED",
+    "IAGA-2002",
+    "METAR",
+    "PNG"
+   ],
+   "p": "StationXML (FDSN) menyimpan informasi jaringan, stasiun, kanal, dan respons instrumen untuk koreksi data."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan kerja",
+   "q": "Saat cuaca berpetir, petugas yang memelihara menara antena di stasiun sebaiknya …",
+   "o": [
+    "turun dan menunda pekerjaan hingga petir berhenti",
+    "menyelesaikan pekerjaan dengan cepat sebelum awan petir mendekati menara",
+    "berlindung di bawah pohon tinggi",
+    "memegang tiang logam",
+    "memakai payung logam"
+   ],
+   "p": "Petir berbahaya di tempat tinggi dan terbuka. Pekerjaan di ketinggian ditunda sampai sekitar 30 menit setelah guntur terakhir."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Sebagai penyelia pengamatan, tugas Anda terhadap hasil pembacaan fase pengamat adalah …",
+   "o": [
+    "memeriksa konsistensi dan memberikan umpan balik",
+    "membaca ulang seluruh gempa sendiri",
+    "menerima tanpa pemeriksaan",
+    "mengganti hasil sesuai keinginan",
+    "menghapus data yang ragu"
+   ],
+   "p": "Penyelia mengendalikan mutu, membimbing pengamat, dan memastikan prosedur dijalankan."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Bobot teknis untuk uji kompetensi kenaikan jenjang ke Penyelia pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "70%",
+    "75%",
+    "65%",
+    "60%",
+    "80%"
+   ],
+   "p": "Pola SE Kepala BKN 1/2026: Mahir 75 : 25 dan Penyelia 70 : 30. Nilai minimal kelulusan 70."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Jadwal piket ruang operasional 24 jam disusun penyelia dengan memperhatikan …",
+   "o": [
+    "kecukupan petugas kompeten pada setiap shift",
+    "keinginan pegawai yang paling senior dalam memilih shift yang disukainya",
+    "jumlah gempa tahun lalu",
+    "jarak rumah pegawai saja",
+    "urutan abjad nama pegawai"
+   ],
+   "p": "Setiap shift harus memiliki petugas yang mampu mengoperasikan sistem dan mengeluarkan informasi sesuai SOP."
+  },
+  {
+   "k": "T",
+   "t": "Penyeliaan",
+   "q": "Laporan gangguan stasiun yang baik memuat …",
+   "o": [
+    "waktu mulai, gejala, dugaan penyebab, tindakan, dan status",
+    "nama pengamat yang bertugas saja",
+    "foto sensor tanpa keterangan",
+    "perkiraan biaya saja",
+    "jumlah gempa hari itu"
+   ],
+   "p": "Laporan yang lengkap memudahkan penanganan, analisis tren gangguan, dan pertanggungjawaban."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Seorang pengamat lupa membaca fase gempa kecil saat jaga malam, lalu meminta Anda membiarkan catatan seolah-olah gempa tidak terekam. Anda …",
+   "o": [
+    "Meminta pembacaan dilengkapi dan dicatat apa adanya",
+    "Membiarkan karena gempa itu kecil dan tidak dirasakan",
+    "Membaca sendiri diam-diam tanpa memberi tahu",
+    "Melaporkan pengamat kepada pimpinan tanpa membicarakannya terlebih dahulu dengan yang bersangkutan",
+    "Mengubah log agar terlihat stasiun mati"
+   ],
+   "p": "Integritas menuntut catatan pengamatan sesuai fakta dan kelalaian diperbaiki secara terbuka."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Petugas pengadaan meminta Anda menandatangani berita acara pemeliharaan yang belum dilaksanakan agar anggaran dapat dicairkan. Anda …",
+   "o": [
+    "Menolak menandatangani sebelum pekerjaan selesai",
+    "Menandatangani karena pekerjaan pasti akan dilakukan bulan depan",
+    "Menandatangani dengan catatan kecil",
+    "Meminta orang lain menandatangani",
+    "Menunda jawaban"
+   ],
+   "p": "Dokumen yang tidak sesuai fakta berpotensi menjadi pelanggaran administrasi dan hukum."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Vendor peralatan memberi Anda telepon genggam setelah instalasi digitizer selesai. Anda …",
+   "o": [
+    "Menolak dan melaporkan sesuai ketentuan gratifikasi",
+    "Menerima karena instalasi sudah selesai",
+    "Menerima dan memakai untuk kantor",
+    "Menerima lalu menjual",
+    "Mengembalikan tanpa melapor walaupun pemberian itu berkaitan langsung dengan jabatan Anda"
+   ],
+   "p": "Pemberian yang berkaitan dengan jabatan wajib ditolak atau dilaporkan sesuai ketentuan gratifikasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim teknisi dan tim pengamat saling menyalahkan setiap kali data stasiun terputus. Sebagai penyelia Anda …",
+   "o": [
+    "Menyusun alur pelaporan gangguan bersama",
+    "Membela tim pengamat",
+    "Meminta teknisi bekerja lebih keras",
+    "Membiarkan",
+    "Meminta pimpinan menunjuk siapa yang salah setiap kali terjadi gangguan agar ada efek jera"
+   ],
+   "p": "Alur kerja yang disepakati mengubah konflik menjadi kerjasama penyelesaian masalah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BPBD meminta petugas BMKG ikut simulasi evakuasi tsunami di hari libur. Anda …",
+   "o": [
+    "Mengatur petugas yang ikut tanpa mengganggu piket",
+    "Menolak karena hari libur",
+    "Mengirim semua petugas termasuk yang piket",
+    "Ikut sendiri",
+    "Meminta BPBD memindahkan jadwal ke hari kerja agar tidak ada petugas BMKG yang perlu hadir di luar jam dinas"
+   ],
+   "p": "Kerjasama dengan mitra dijalankan sambil menjaga layanan inti tetap berjalan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Stasiun tetangga meminta bantuan suku cadang yang Anda miliki karena sensornya rusak. Anda …",
+   "o": [
+    "Membantu sesuai prosedur peminjaman barang milik negara",
+    "Menolak karena barang milik stasiun Anda",
+    "Memberikan tanpa pencatatan",
+    "Menjualnya",
+    "Menunggu pusat memutuskan"
+   ],
+   "p": "Saling membantu antarunit tetap mengikuti tata kelola barang milik negara."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga datang ke stasiun dengan panik karena isu gempa besar akan terjadi besok. Anda …",
+   "o": [
+    "Menjelaskan dengan tenang bahwa gempa belum dapat diprediksi",
+    "Mengatakan isu itu benar",
+    "Meminta mereka pulang",
+    "Menyuruh mereka bertanya ke BPBD",
+    "Menunjukkan seismogram tanpa penjelasan dan membiarkan mereka menafsirkan sendiri apa yang terlihat"
+   ],
+   "p": "Komunikasi yang tenang dan berbasis ilmu meredakan kepanikan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengamat baru sering tidak menyampaikan masalah alat karena takut disalahkan. Anda …",
+   "o": [
+    "Membangun suasana yang aman untuk melapor",
+    "Memarahi bila ketahuan menyembunyikan masalah",
+    "Membiarkan",
+    "Memeriksa alat sendiri setiap hari",
+    "Memberi hukuman"
+   ],
+   "p": "Budaya pelaporan yang terbuka membantu masalah ditangani cepat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Wartawan menelepon menanyakan gempa yang baru terjadi saat parameter belum diverifikasi. Anda …",
+   "o": [
+    "Merujuk ke informasi resmi yang sudah diterbitkan",
+    "Memberikan perkiraan pribadi",
+    "Menolak berbicara",
+    "Memberikan nomor pimpinan",
+    "Menyebutkan parameter otomatis yang belum diverifikasi agar wartawan cepat mendapatkan berita"
+   ],
+   "p": "Informasi publik harus konsisten dengan kanal resmi."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketersediaan data stasiun-stasiun di wilayah Anda hanya 85% bulan ini. Anda …",
+   "o": [
+    "Menganalisis penyebab per stasiun dan menyusun tindak lanjut",
+    "Menyampaikan bahwa 85% sudah wajar",
+    "Menunggu teknisi pusat",
+    "Menyalahkan cuaca",
+    "Melaporkan angka yang lebih tinggi"
+   ],
+   "p": "Orientasi pada hasil berarti menganalisis dan memperbaiki penyebab rendahnya kinerja."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Waktu rata-rata penerbitan informasi gempa dirasakan di unit Anda lebih lambat dari target. Anda …",
+   "o": [
+    "Mengevaluasi tahapan kerja dan melatih petugas",
+    "Meminta target dilonggarkan",
+    "Menerbitkan tanpa verifikasi",
+    "Menyalahkan sistem",
+    "Membiarkan karena bukan gempa besar dan masyarakat jarang mengeluhkan keterlambatan tersebut"
+   ],
+   "p": "Perbaikan proses dan kompetensi mendekatkan kinerja pada target."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda menemukan cara mempercepat pemeriksaan kualitas data harian dengan skrip sederhana. Anda …",
+   "o": [
+    "Mengujinya lalu mengusulkan pemakaian bersama",
+    "Memakainya diam-diam",
+    "Menyimpannya",
+    "Menunggu diminta",
+    "Menyerahkan kepada pusat tanpa pengujian agar pusat yang memutuskan apakah skrip itu bermanfaat"
+   ],
+   "p": "Inovasi yang teruji dan dibagikan meningkatkan hasil unit."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Mahasiswa meminta data waveform gempa untuk tugas akhir. Anda …",
+   "o": [
+    "Melayani sesuai prosedur permintaan data",
+    "Menolak karena data rahasia",
+    "Memberikan semua arsip melalui flashdisk pribadi",
+    "Meminta imbalan",
+    "Menyuruhnya mencari di internet"
+   ],
+   "p": "Pelayanan data mengikuti prosedur yang adil dan tertib."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga melaporkan merasakan getaran, tetapi tidak ada gempa tercatat. Anda …",
+   "o": [
+    "Mencatat laporan dan memeriksa data stasiun terdekat",
+    "Menyatakan warga salah",
+    "Mengabaikan",
+    "Menerbitkan informasi gempa",
+    "Meminta warga memastikan sendiri apakah getaran itu berasal dari gempa atau dari kendaraan berat yang lewat"
+   ],
+   "p": "Laporan warga ditanggapi dan diverifikasi dengan data."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah ingin berkunjung ke stasiun geofisika. Anda …",
+   "o": [
+    "Menerima dengan program edukasi yang aman",
+    "Menolak karena mengganggu",
+    "Menerima tanpa persiapan",
+    "Meminta biaya",
+    "Menunda"
+   ],
+   "p": "Edukasi publik adalah bagian dari layanan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Stasiun Anda akan menerima akselerograf jenis baru. Anda …",
+   "o": [
+    "Mempelajari manual dan melatih pengamat",
+    "Menunggu teknisi vendor",
+    "Memasang tanpa membaca manual",
+    "Menyerahkan kepada pengamat",
+    "Menolak sampai ada pelatihan resmi dari pusat yang diselenggarakan di Jakarta"
+   ],
+   "p": "Penyelia mengembangkan kompetensi diri dan tim."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat junior sering salah membaca fase S. Anda …",
+   "o": [
+    "Mendampinginya dengan contoh dan latihan",
+    "Membaca ulang sendiri setiap kali",
+    "Menegurnya di depan rekan",
+    "Membiarkan",
+    "Memindahkannya"
+   ],
+   "p": "Pembimbingan langsung memperbaiki kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum memahami cara membaca kurva PSD. Anda …",
+   "o": [
+    "Belajar dari materi dan berdiskusi dengan analis",
+    "Mengabaikan",
+    "Meminta analis membaca selamanya",
+    "Menunggu pelatihan",
+    "Menghindari tugas pemeriksaan kualitas data yang memerlukan pemahaman kurva PSD"
+   ],
+   "p": "Inisiatif belajar menutup kesenjangan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "SOP penerbitan informasi gempa dirasakan diubah. Beberapa pengamat masih memakai cara lama. Anda …",
+   "o": [
+    "Menjelaskan perubahan dan melatih ulang",
+    "Memarahi",
+    "Membiarkan",
+    "Kembali ke SOP lama",
+    "Melaporkan pengamat"
+   ],
+   "p": "Perubahan prosedur perlu dikomunikasikan dan dilatihkan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Stasiun beralih dari pencatatan buku ke sistem log daring. Anda …",
+   "o": [
+    "Memastikan semua petugas mampu memakai sistem baru",
+    "Tetap memakai buku",
+    "Memakai keduanya tanpa batas waktu",
+    "Menunggu pusat",
+    "Menyerahkan pengisian sistem baru kepada satu orang petugas saja agar tidak terjadi kesalahan"
+   ],
+   "p": "Peralihan berhasil bila semua petugas siap."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Jaringan komunikasi stasiun diganti dari VSAT ke fiber optik. Anda …",
+   "o": [
+    "Menyiapkan uji paralel dan rencana cadangan",
+    "Langsung mematikan VSAT",
+    "Menolak perubahan",
+    "Menunggu gangguan terjadi",
+    "Menyerahkan kepada vendor"
+   ],
+   "p": "Uji paralel dan rencana cadangan mengurangi risiko kehilangan data."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Saat piket malam terjadi gempa dirasakan dan sistem otomatis memberi dua solusi berbeda. Anda …",
+   "o": [
+    "Memeriksa pick dan memilih solusi sesuai SOP",
+    "Memilih yang magnitudonya lebih kecil",
+    "Menunggu pagi",
+    "Memilih secara acak",
+    "Menerbitkan keduanya agar masyarakat dapat memilih sendiri informasi mana yang mereka percayai"
+   ],
+   "p": "Keputusan cepat berbasis data dan SOP."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hanya satu kendaraan tersedia, sedangkan dua stasiun mati bersamaan. Anda …",
+   "o": [
+    "Memprioritaskan stasiun dengan dampak jaringan terbesar",
+    "Memilih yang terdekat",
+    "Menunggu kendaraan kedua",
+    "Mengundi",
+    "Mengirim teknisi ke stasiun yang lebih nyaman"
+   ],
+   "p": "Prioritas berdasarkan dampak memaksimalkan layanan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hujan petir lebat terjadi saat jadwal pemeliharaan menara antena. Anda …",
+   "o": [
+    "Menunda pekerjaan demi keselamatan",
+    "Meneruskan agar jadwal tidak mundur",
+    "Menyerahkan keputusan kepada teknisi",
+    "Membatalkan pemeliharaan tahun ini",
+    "Meminta teknisi bekerja lebih cepat sebelum petir mendekat sehingga pekerjaan tetap selesai hari ini"
+   ],
+   "p": "Keselamatan kerja menjadi prioritas."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan bahwa jam digitizer salah 2 detik selama seminggu dan data sudah dipakai. Anda …",
+   "o": [
+    "Melaporkan dan menandai data periode itu",
+    "Diam karena hanya 2 detik",
+    "Memperbaiki jam saja",
+    "Menghapus data seminggu",
+    "Menyalahkan teknisi"
+   ],
+   "p": "Galat waktu berpengaruh pada lokasi gempa dan harus dilaporkan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Stasiun seismik baru akan dipasang di tanah adat. Anda …",
+   "o": [
+    "Bermusyawarah dengan pemilik hak ulayat",
+    "Langsung memasang karena izin dari pemda",
+    "Meminta polisi mengamankan",
+    "Membayar seseorang saja",
+    "Memindahkan stasiun ke lokasi lain tanpa membicarakannya dengan masyarakat walaupun lokasinya kurang baik"
+   ],
+   "p": "Musyawarah menghormati hak masyarakat adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penjaga stasiun dari kampung setempat sering dianggap rendah oleh pegawai lain. Anda …",
+   "o": [
+    "Menghargai perannya dan mengingatkan rekan",
+    "Membiarkan",
+    "Ikut meremehkan",
+    "Menggantinya",
+    "Memindahkan penjaga ke tugas lain yang tidak berhubungan dengan pegawai agar tidak terjadi gesekan"
+   ],
+   "p": "Setiap peran layak dihargai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam sosialisasi gempa di kampung, warga lebih percaya tetua adat. Anda …",
+   "o": [
+    "Melibatkan tetua adat dalam menyampaikan pesan",
+    "Mengabaikan tetua adat",
+    "Membantah tetua adat di depan warga",
+    "Membatalkan sosialisasi",
+    "Meminta warga hanya mendengarkan petugas BMKG karena petugas lebih memahami ilmu kegempaan"
+   ],
+   "p": "Tokoh yang dipercaya membantu pesan diterima."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat dari luar daerah mengeluh makanan dan kebiasaan setempat. Anda …",
+   "o": [
+    "Mengajaknya mengenal budaya setempat",
+    "Ikut mengeluh",
+    "Menertawakan",
+    "Memindahkannya",
+    "Membiarkan"
+   ],
+   "p": "Pengenalan budaya membantu adaptasi dan persatuan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat gempa merusak, bantuan dari stasiun hanya diberikan ke kampung tempat tinggal pegawai. Anda …",
+   "o": [
+    "Mengusulkan pembagian berdasarkan kebutuhan",
+    "Setuju",
+    "Diam",
+    "Memberikan ke kampung asal Anda",
+    "Menghentikan bantuan sama sekali sampai ada pendataan lengkap dari pemerintah daerah"
+   ],
+   "p": "Keadilan bantuan berdasarkan kebutuhan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan membuat lelucon yang merendahkan agama lain di grup kantor. Anda …",
+   "o": [
+    "Mengingatkannya secara pribadi",
+    "Ikut tertawa",
+    "Meneruskan ke grup lain",
+    "Diam",
+    "Melaporkannya ke pimpinan dan meminta agar ia segera dikeluarkan dari grup tanpa diberi kesempatan menjelaskan"
+   ],
+   "p": "Mengingatkan secara santun menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat pesisir memakai bahasa daerah. Anda menyusun materi evakuasi tsunami. Anda …",
+   "o": [
+    "Menyiapkan materi dwibahasa dengan bantuan tokoh lokal",
+    "Memakai bahasa Indonesia saja",
+    "Memakai bahasa Inggris",
+    "Hanya gambar",
+    "Menunda penyusunan materi sampai ada penerjemah resmi"
+   ],
+   "p": "Materi yang dipahami warga menyelamatkan nyawa."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat perempuan ditolak ikut tugas lapangan karena dianggap tidak mampu. Anda …",
+   "o": [
+    "Memberi kesempatan berdasarkan kompetensi",
+    "Setuju",
+    "Membiarkan",
+    "Memberi tugas kantor saja",
+    "Meminta pengamat perempuan membuktikan diri dulu di tugas berat tanpa pendampingan agar rekan percaya"
+   ],
+   "p": "Kesempatan diberikan berdasarkan kompetensi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dua pengamat berselisih karena berasal dari kelompok yang sedang berkonflik di luar kantor. Anda …",
+   "o": [
+    "Mengajak berdialog dan menegaskan profesionalisme",
+    "Memisahkan shift mereka selamanya",
+    "Membiarkan",
+    "Memihak",
+    "Melaporkan"
+   ],
+   "p": "Dialog dan profesionalisme menjaga kerja tim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan hari ulang tahun stasiun hanya menampilkan budaya satu daerah. Anda …",
+   "o": [
+    "Mengusulkan penampilan budaya dari beragam daerah",
+    "Setuju",
+    "Membatalkan acara",
+    "Tidak hadir",
+    "Mengeluh kepada panitia di media sosial kantor agar semua pegawai tahu bahwa acara itu tidak adil"
+   ],
+   "p": "Menampilkan keragaman memperkuat kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kampung yang beragama berbeda ingin ikut doa syukur stasiun. Anda …",
+   "o": [
+    "Mengundang mereka dan memakai doa bersama",
+    "Menolak",
+    "Membiarkan tanpa peran",
+    "Memisahkan",
+    "Menunda acara"
+   ],
+   "p": "Inklusivitas menguatkan hubungan dengan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petugas baru dari Papua mengalami diskriminasi saat pelatihan di kota lain. Anda …",
+   "o": [
+    "Mendampingi dan melaporkan sesuai jalur",
+    "Menyuruhnya bersabar",
+    "Membiarkan",
+    "Meminta ia pulang",
+    "Menyarankannya untuk tidak menyebutkan asal daerahnya kepada peserta lain agar tidak menjadi sasaran"
+   ],
+   "p": "Dukungan dan jalur resmi melindungi rekan dari diskriminasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam rapat koordinasi, perwakilan kampung kecil jarang diberi kesempatan bicara. Sebagai pemimpin rapat Anda …",
+   "o": [
+    "Memberi kesempatan bicara secara bergiliran",
+    "Membiarkan",
+    "Mempersingkat rapat",
+    "Meminta mereka menulis",
+    "Mengutamakan perwakilan kampung besar karena jumlah warganya lebih banyak dan dampaknya lebih luas"
+   ],
+   "p": "Kesempatan bicara yang setara adalah wujud keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemuda kampung ingin belajar tentang alat seismik. Anda …",
+   "o": [
+    "Memberi penjelasan dan mengajak mereka menjaga alat",
+    "Melarang mereka mendekat",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Menyuruh mereka datang ke kantor pusat"
+   ],
+   "p": "Pelibatan pemuda menumbuhkan rasa memiliki."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai senior menolak dipimpin penyelia yang lebih muda dari daerah lain. Anda sebagai penyelia …",
+   "o": [
+    "Membangun komunikasi dan menghargai pengalamannya",
+    "Memaksakan perintah",
+    "Melaporkan",
+    "Menghindari",
+    "Menyerahkan semua tugas penting kepadanya agar ia merasa dihormati walaupun itu melanggar pembagian tugas"
+   ],
+   "p": "Menghargai pengalaman dan berkomunikasi membangun kepercayaan."
+  }
+ ]
+}
