@@ -1,0 +1,1309 @@
+{
+ "nomor": 23,
+ "judul": "Fisika Petir, Listrik Atmosfer, dan Sistem Deteksi Petir",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_muda",
+ "tema": "Elektrifikasi awan dan struktur muatan, fisika sambaran (leader, return stroke, multiplisitas), rangkaian listrik global, medan listrik cuaca cerah, sistem deteksi petir (VLF/LF, VHF, optik satelit, NexStorm), klimatologi petir, nowcasting berbasis petir, serta kajian risiko dan proteksi petir",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Elektrifikasi",
+   "q": "Mekanisme utama pemisahan muatan dalam awan badai menurut teori non-induktif adalah …",
+   "o": [
+    "tumbukan graupel dengan kristal es di hadapan air superdingin",
+    "gesekan udara kering dengan permukaan tanah yang membawa muatan naik melalui arus konveksi",
+    "radiasi Matahari pada puncak awan",
+    "pembekuan uap air di permukaan laut",
+    "aliran angin darat"
+   ],
+   "p": "Pada tumbukan graupel–kristal es, muatan berpindah dan tandanya bergantung pada suhu dan kandungan air cair. Updraft kemudian memisahkan partikel ringan dan berat."
+  },
+  {
+   "k": "T",
+   "t": "Elektrifikasi",
+   "q": "Struktur muatan tripol klasik awan Cb terdiri dari …",
+   "o": [
+    "positif atas, negatif utama di tengah, dan positif kecil di bawah",
+    "negatif atas, positif tengah, negatif bawah sehingga medan di permukaan selalu mengarah ke atas",
+    "positif seluruhnya",
+    "negatif seluruhnya",
+    "netral di semua lapisan"
+   ],
+   "p": "Pusat muatan negatif utama biasanya pada suhu sekitar −10 hingga −25 °C; pusat positif atas dekat puncak awan."
+  },
+  {
+   "k": "T",
+   "t": "Elektrifikasi",
+   "q": "Awan konvektif umumnya mulai menghasilkan petir ketika …",
+   "o": [
+    "updraft cukup kuat membawa graupel dan es ke daerah bersuhu di bawah 0 °C dalam jumlah besar",
+    "awan masih berupa kumulus kecil di bawah titik beku",
+    "awan stratus menutupi langit",
+    "hujan gerimis ringan turun",
+    "angin permukaan tenang"
+   ],
+   "p": "Petir pertama sering muncul setelah gema radar 35–40 dBZ mencapai ketinggian isoterm −10 °C, menandakan fase campuran es aktif."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Pada sambaran awan–tanah negatif, saluran pertama terbentuk oleh …",
+   "o": [
+    "stepped leader yang turun bertahap dari awan",
+    "return stroke yang turun dari awan setelah muatan positif terkumpul di dasar awan",
+    "sprite di atas awan",
+    "aliran listrik dari ionosfer",
+    "gelombang radio dari tanah"
+   ],
+   "p": "Stepped leader turun dalam langkah-langkah puluhan meter. Saat mendekati tanah, upward connecting leader naik dari objek tinggi dan menyambung."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Return stroke adalah …",
+   "o": [
+    "arus besar yang merambat ke atas sepanjang saluran setelah leader terhubung ke tanah",
+    "leader pertama yang turun bertahap",
+    "pelepasan di dalam awan saja",
+    "cahaya di atas awan",
+    "gelombang guntur"
+   ],
+   "p": "Return stroke menghasilkan arus puncak puluhan kA dan cahaya terang yang terlihat sebagai kilat."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Dart leader berbeda dari stepped leader karena …",
+   "o": [
+    "merambat terus-menerus melalui saluran yang sudah terionisasi",
+    "selalu bermuatan positif",
+    "tidak pernah mencapai tanah",
+    "bergerak bertahap lebih lambat dengan percabangan yang jauh lebih banyak daripada stepped leader",
+    "terjadi sebelum stepped leader"
+   ],
+   "p": "Dart leader mengawali sambaran susulan (subsequent stroke) memakai saluran sambaran pertama."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Satu kilat (flash) awan–tanah negatif rata-rata terdiri dari sekitar …",
+   "o": [
+    "3–5 sambaran",
+    "1 sambaran saja",
+    "100 sambaran",
+    "50 sambaran",
+    "tidak ada sambaran"
+   ],
+   "p": "Multiplisitas rata-rata 3–5 dengan selang antarsambaran sekitar 40–60 ms, sehingga kilat tampak berkedip."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Continuing current pada sambaran petir berbahaya karena …",
+   "o": [
+    "mengalirkan arus ratusan ampere dalam waktu lama sehingga memanaskan dan membakar",
+    "arusnya sangat besar tetapi singkat",
+    "tidak membawa muatan",
+    "terjadi di dalam awan saja",
+    "menghasilkan guncangan seismik"
+   ],
+   "p": "Arus kontinu puluhan hingga ratusan milidetik membawa muatan besar dan sering menjadi penyebab kebakaran."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Sambaran awan–tanah positif (+CG) dikenal …",
+   "o": [
+    "lebih jarang tetapi sering berarus puncak dan muatan lebih besar",
+    "lebih sering daripada negatif di semua wilayah dan pada semua jenis awan konvektif",
+    "selalu lemah",
+    "tidak pernah mengenai tanah",
+    "hanya terjadi di laut"
+   ],
+   "p": "Sekitar 10% sambaran CG bersifat positif. +CG sering terjadi di daerah stratiform atau bagian landasan (anvil) badai."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Median arus puncak sambaran pertama negatif menurut data pengukuran langsung adalah sekitar …",
+   "o": [
+    "30 kA",
+    "3 A",
+    "300 A",
+    "3 MA",
+    "30 MA"
+   ],
+   "p": "Nilai ini menjadi dasar parameter standar proteksi petir. Sambaran susulan biasanya berarus lebih kecil, sekitar 10–15 kA."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Bentuk gelombang uji 10/350 µs dalam standar proteksi petir mewakili …",
+   "o": [
+    "arus sambaran petir langsung dengan muatan dan energi besar",
+    "arus induksi kecil",
+    "tegangan jaringan listrik normal yang dipakai untuk menguji peralatan rumah tangga",
+    "sinyal komunikasi",
+    "derau radio"
+   ],
+   "p": "Gelombang 8/20 µs mewakili arus induksi atau surja tidak langsung; SPD Tipe 1 diuji dengan 10/350 µs."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Guntur dihasilkan oleh …",
+   "o": [
+    "pemuaian sangat cepat udara yang dipanaskan saluran petir",
+    "tabrakan awan",
+    "angin kencang",
+    "hujan es yang jatuh menghantam atap dan tanah di sekitar saluran petir",
+    "getaran tanah"
+   ],
+   "p": "Suhu saluran mencapai sekitar 30.000 K sehingga udara memuai cepat dan membentuk gelombang kejut lalu gelombang bunyi."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Petir dalam awan (IC) dibanding petir awan–tanah (CG) secara global …",
+   "o": [
+    "lebih sering, dengan rasio IC:CG beberapa kali lipat",
+    "lebih jarang",
+    "selalu sama jumlahnya",
+    "tidak pernah terjadi",
+    "hanya terjadi di kutub karena awan es lebih tebal di wilayah lintang tinggi"
+   ],
+   "p": "Rasio IC:CG bervariasi sekitar 2–10, lebih tinggi pada badai kuat dan di daerah tropis."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Ionisasi udara di troposfer atas dan stratosfer yang menentukan konduktivitas atmosfer terutama berasal dari …",
+   "o": [
+    "sinar kosmik",
+    "radon dari tanah yang menjadi sumber dominan di seluruh ketinggian atmosfer",
+    "petir",
+    "uap air",
+    "angin"
+   ],
+   "p": "Dekat permukaan daratan, radon dan radioaktivitas tanah berperan besar; makin tinggi, sinar kosmik dominan sehingga konduktivitas meningkat terhadap ketinggian."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Rangkaian listrik global (global electric circuit) dipertahankan terutama oleh …",
+   "o": [
+    "badai guntur dan awan bermuatan di seluruh dunia",
+    "jaringan listrik PLN dan transmisi tegangan tinggi di seluruh dunia",
+    "medan magnet bumi",
+    "pasang surut laut",
+    "gempa bumi"
+   ],
+   "p": "Badai bertindak sebagai generator yang mengisi ionosfer hingga beratus kilovolt; arus cuaca cerah mengalir kembali ke permukaan."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Kurva Carnegie menunjukkan bahwa medan listrik cuaca cerah global mencapai maksimum sekitar pukul …",
+   "o": [
+    "19 UTC di seluruh dunia secara serentak",
+    "12 waktu lokal setiap tempat karena pemanasan Matahari paling kuat saat itu",
+    "00 waktu lokal",
+    "06 UTC",
+    "tidak ada variasi harian"
+   ],
+   "p": "Variasi serentak dalam UTC mencerminkan aktivitas badai global yang dominan di daratan Amerika dan Afrika sore hari."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Resonansi Schumann adalah …",
+   "o": [
+    "resonansi gelombang elektromagnetik ELF di rongga bumi–ionosfer sekitar 8 Hz",
+    "getaran tanah akibat guntur",
+    "gelombang radio FM",
+    "gempa mikro",
+    "osilasi angin"
+   ],
+   "p": "Petir global terus membangkitkan mode resonansi 7,8, 14, 20 Hz dan seterusnya yang dipakai untuk memantau aktivitas petir global."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Sprite adalah …",
+   "o": [
+    "pelepasan cahaya kemerahan di mesosfer di atas badai kuat",
+    "petir di bawah tanah",
+    "kilat bola di permukaan yang bergerak perlahan mengikuti aliran angin",
+    "kabut bercahaya",
+    "aurora di khatulistiwa"
+   ],
+   "p": "Sprite dipicu sambaran +CG bermuatan besar dan terjadi pada ketinggian 50–90 km. Fenomena lain: elve, blue jet, dan gigantic jet."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Medan listrik permukaan di bawah awan badai mendekat umumnya …",
+   "o": [
+    "berbalik polaritas dan membesar hingga beberapa kV/m",
+    "tetap 100 V/m",
+    "menjadi nol permanen",
+    "hanya berubah di malam hari ketika udara menjadi lebih dingin dan lembap",
+    "tidak terukur"
+   ],
+   "p": "Muatan negatif dasar awan membalik arah medan. Field mill memanfaatkan perubahan ini untuk peringatan dini petir lokal."
+  },
+  {
+   "k": "T",
+   "t": "Listrik atmosfer",
+   "q": "Polusi aerosol tinggi di perkotaan cenderung meningkatkan medan listrik cuaca cerah karena …",
+   "o": [
+    "ion kecil melekat pada aerosol sehingga konduktivitas udara turun",
+    "aerosol membawa muatan negatif ke bumi",
+    "aerosol menghasilkan petir kecil secara terus-menerus",
+    "aerosol menurunkan suhu udara",
+    "tidak ada hubungan antara aerosol dan medan listrik"
+   ],
+   "p": "Dengan arus konduksi cuaca cerah yang relatif tetap, E = J/σ; konduktivitas σ yang turun membuat medan E naik. Karena itu medan listrik dipakai sebagai indikator historis polusi udara."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Sinyal elektromagnetik petir yang terdeteksi pada frekuensi VLF/LF disebut …",
+   "o": [
+    "sferics",
+    "sprite",
+    "aurora",
+    "seismic phase",
+    "scintillation"
+   ],
+   "p": "Sferics dapat merambat ribuan kilometer di pandu gelombang bumi–ionosfer sehingga jaringan VLF dapat mendeteksi petir global."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Sistem Lightning Mapping Array (LMA) yang bekerja di pita VHF unggul untuk …",
+   "o": [
+    "memetakan struktur tiga dimensi saluran petir termasuk petir dalam awan",
+    "mendeteksi petir global dari satu stasiun",
+    "mengukur medan listrik cuaca cerah",
+    "mengukur arus puncak secara langsung",
+    "mengukur guntur"
+   ],
+   "p": "LMA mendeteksi ribuan sumber VHF per kilat dengan metode selisih waktu tiba, tetapi jangkauannya terbatas sekitar 100–200 km."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Geostationary Lightning Mapper (GLM) mendeteksi petir dengan …",
+   "o": [
+    "mengamati kilatan cahaya pada panjang gelombang 777,4 nm dari orbit geostasioner",
+    "radar dari satelit",
+    "antena VLF di satelit",
+    "sensor medan magnet",
+    "gelombang bunyi"
+   ],
+   "p": "GLM pada satelit GOES-R mendeteksi petir total (IC dan CG) siang dan malam. Satelit Fengyun-4 membawa LMI dengan prinsip serupa."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Detektor petir satu stasiun seperti Boltek yang diolah dengan NexStorm menaksir jarak sambaran terutama dari …",
+   "o": [
+    "amplitudo sinyal sehingga akurasi jarak terbatas",
+    "selisih waktu tiba di beberapa stasiun yang tersambung ke server",
+    "radar cuaca",
+    "pengamatan visual",
+    "GPS di setiap sambaran"
+   ],
+   "p": "Arah diperoleh dari antena loop silang, tetapi jarak ditaksir dari kekuatan sinyal yang bervariasi menurut arus puncak, sehingga kesalahan jarak bisa besar."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Kesalahan sistematis arah pada detektor petir satu stasiun sering disebabkan oleh …",
+   "o": [
+    "struktur logam dan kabel di sekitar antena yang mendistorsi medan magnet",
+    "hujan ringan",
+    "suhu udara malam",
+    "jam GPS",
+    "warna antena"
+   ],
+   "p": "Koreksi arah (site error) dapat ditentukan dengan membandingkan dengan jaringan referensi."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Detection efficiency (DE) jaringan deteksi petir adalah …",
+   "o": [
+    "persentase petir sebenarnya yang berhasil terdeteksi",
+    "akurasi lokasi dalam meter yang dicapai jaringan pada kondisi ideal",
+    "jumlah sensor",
+    "kecepatan pengiriman data",
+    "jumlah kesalahan per hari"
+   ],
+   "p": "DE dan akurasi lokasi biasanya menurun di tepi jaringan dan di luar cakupan sensor."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Jaringan global WWLLN memiliki kelemahan utama berupa …",
+   "o": [
+    "efisiensi deteksi rendah untuk sambaran lemah",
+    "tidak dapat mendeteksi petir di laut karena sinyal VLF tidak merambat di atas air",
+    "hanya bekerja siang hari",
+    "tidak memiliki sensor di Asia",
+    "hanya mendeteksi sprite"
+   ],
+   "p": "WWLLN mendeteksi terutama sambaran kuat; DE global sekitar belasan persen sehingga data perlu koreksi untuk analisis klimatologi."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Untuk membedakan sambaran CG dan IC, jaringan LF memakai …",
+   "o": [
+    "karakteristik bentuk gelombang sinyal",
+    "warna kilat",
+    "suara guntur",
+    "lokasi saja",
+    "waktu kejadian saja tanpa melihat sinyal yang direkam sensor"
+   ],
+   "p": "Bentuk gelombang CG memiliki puncak tajam dan ekor tertentu; klasifikasi tidak sempurna, terutama untuk +CG berarus kecil."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi",
+   "q": "Akurasi lokasi jaringan petir berbasis selisih waktu tiba bergantung terutama pada …",
+   "o": [
+    "ketepatan waktu GPS dan geometri sensor",
+    "warna antena",
+    "jumlah operator",
+    "curah hujan",
+    "bahasa perangkat lunak yang dipakai pusat pengolahan data jaringan"
+   ],
+   "p": "Kesalahan waktu 1 µs setara jarak sekitar 300 m. Sensor yang mengelilingi kejadian memberi akurasi terbaik."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Kerapatan petir di daratan dibanding di lautan umumnya …",
+   "o": [
+    "jauh lebih tinggi di daratan",
+    "jauh lebih tinggi di laut terbuka",
+    "sama",
+    "nol di daratan",
+    "hanya ada di laut"
+   ],
+   "p": "Pemanasan permukaan daratan menghasilkan updraft lebih kuat sehingga elektrifikasi lebih efektif."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Puncak harian aktivitas petir di daratan Indonesia umumnya terjadi pada …",
+   "o": [
+    "sore hari",
+    "pagi pukul 06",
+    "tengah malam",
+    "pukul 10 pagi",
+    "tidak ada pola"
+   ],
+   "p": "Sejalan dengan siklus diurnal konveksi; di laut sekitar pulau puncaknya bergeser ke malam dan dini hari."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Pengaruh fase MJO aktif di atas Benua Maritim terhadap petir adalah …",
+   "o": [
+    "aktivitas petir dapat meningkat bersama konveksi",
+    "petir pasti berhenti",
+    "tidak ada pengaruh sama sekali karena petir hanya dipengaruhi suhu permukaan lokal",
+    "petir hanya terjadi di laut",
+    "petir berpindah ke kutub"
+   ],
+   "p": "Hubungan petir dengan MJO lebih kompleks daripada hujan, tetapi pada umumnya konveksi aktif meningkatkan aktivitas petir di daratan."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Peta kerapatan sambaran (flash density) berguna untuk …",
+   "o": [
+    "kajian risiko petir dan perencanaan proteksi",
+    "menentukan magnitudo gempa yang dipicu oleh sambaran petir kuat di pegunungan",
+    "mengukur medan magnet",
+    "memprediksi tsunami",
+    "mengukur salinitas"
+   ],
+   "p": "Nilai Ng (sambaran per km² per tahun) dipakai dalam penilaian risiko IEC 62305-2."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Untuk menghitung kerapatan sambaran dari data jaringan dengan efisiensi deteksi 70%, jumlah sambaran terdeteksi perlu …",
+   "o": [
+    "dibagi 0,7 untuk memperkirakan jumlah sebenarnya",
+    "dikali 0,7",
+    "tidak dikoreksi karena efisiensi deteksi sudah diperhitungkan oleh produsen sensor",
+    "dibagi 7",
+    "dikali 7"
+   ],
+   "p": "Koreksi efisiensi deteksi penting agar peta risiko tidak meremehkan bahaya."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Fenomena 'lightning jump' adalah …",
+   "o": [
+    "kenaikan mendadak laju petir total yang sering mendahului cuaca buruk",
+    "petir yang melompat antar awan",
+    "petir yang menyambar dua kali",
+    "penurunan petir",
+    "petir di atas awan"
+   ],
+   "p": "Lonjakan laju petir menandakan intensifikasi updraft dan dapat mendahului angin kencang atau hujan es beberapa menit."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Peringatan dini petir lokal berbasis field mill dan detektor petir biasanya memakai kriteria …",
+   "o": [
+    "ambang medan listrik dan sambaran dalam radius tertentu",
+    "suhu maksimum harian",
+    "kelembapan rata-rata bulanan dan jumlah hari hujan dalam setahun terakhir",
+    "jumlah awan rendah",
+    "tekanan permukaan laut"
+   ],
+   "p": "Misalnya peringatan bila medan melampaui beberapa kV/m atau ada sambaran dalam radius 10–20 km."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Peringatan petir untuk kegiatan luar ruangan sebaiknya dicabut setelah …",
+   "o": [
+    "tidak ada petir dalam radius tertentu selama sekitar 30 menit",
+    "hujan berhenti",
+    "guntur terakhir terdengar 1 menit lalu dan hujan di lokasi sudah mulai reda",
+    "langit tampak terang",
+    "angin berhenti"
+   ],
+   "p": "Sambaran dapat terjadi dari bagian belakang badai yang sudah lewat."
+  },
+  {
+   "k": "T",
+   "t": "Nowcasting",
+   "q": "Ekstrapolasi pergerakan sel badai berbasis data petir memerlukan …",
+   "o": [
+    "pengelompokan sambaran menjadi sel dan penjejakan pergerakannya",
+    "data gempa",
+    "data pasang surut dan arah angin permukaan dari stasiun maritim terdekat",
+    "data magnet",
+    "data suhu tanah"
+   ],
+   "p": "Algoritma clustering dan tracking memperkirakan arah dan kecepatan sel sehingga daerah berisiko dalam 30–60 menit dapat diperkirakan."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Standar internasional untuk proteksi bangunan terhadap petir adalah …",
+   "o": [
+    "IEC 62305",
+    "ISO 9001",
+    "IEC 61850",
+    "ISO 17025",
+    "IEC 60068"
+   ],
+   "p": "IEC 62305 terdiri dari bagian umum, manajemen risiko, kerusakan fisik dan bahaya kehidupan, serta sistem listrik dan elektronik."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Metode bola bergulir (rolling sphere) dipakai untuk …",
+   "o": [
+    "menentukan bagian bangunan yang perlu dilindungi penangkap petir",
+    "mengukur tahanan tanah di sekitar bangunan dengan elektroda yang digulirkan",
+    "menghitung arus puncak",
+    "menentukan warna kabel",
+    "mengukur medan listrik"
+   ],
+   "p": "Jari-jari bola bergantung tingkat proteksi: LPL I 20 m, II 30 m, III 45 m, IV 60 m."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Tingkat proteksi petir LPL I dibanding LPL IV …",
+   "o": [
+    "memberi perlindungan lebih tinggi dengan bola bergulir lebih kecil",
+    "lebih rendah perlindungannya karena bola yang lebih besar menjangkau lebih banyak titik",
+    "sama saja",
+    "tidak memerlukan pentanahan",
+    "hanya untuk rumah tinggal"
+   ],
+   "p": "LPL I dirancang untuk menangkap sambaran berarus lebih kecil sekalipun, sehingga perlu penangkap lebih rapat."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Ikatan ekuipotensial (equipotential bonding) dalam sistem proteksi petir bertujuan …",
+   "o": [
+    "mencegah beda potensial berbahaya antarbagian logam saat arus petir mengalir",
+    "menambah arus petir",
+    "mengurangi jumlah penangkap",
+    "menggantikan pentanahan",
+    "mengukur medan listrik"
+   ],
+   "p": "Semua logam, pipa, dan pentanahan sistem dihubungkan agar tidak terjadi loncatan bunga api."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "SPD Tipe 2 pada panel listrik terutama melindungi dari …",
+   "o": [
+    "surja induksi atau surja tersalur dengan gelombang 8/20 µs",
+    "sambaran langsung penuh pada kabel masuk dari saluran udara",
+    "hubung singkat beban",
+    "arus bocor ke tanah",
+    "beban lebih"
+   ],
+   "p": "Koordinasi SPD bertingkat: Tipe 1 di titik masuk untuk arus petir parsial, Tipe 2 di panel distribusi, Tipe 3 dekat peralatan."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Penilaian risiko petir menurut IEC 62305-2 mempertimbangkan antara lain …",
+   "o": [
+    "kerapatan sambaran, ukuran bangunan, isi, dan konsekuensi kerusakan",
+    "warna bangunan",
+    "jumlah lantai saja",
+    "umur pemilik",
+    "jenis tanaman sekitar"
+   ],
+   "p": "Risiko dibandingkan dengan nilai yang dapat ditoleransi untuk menentukan kebutuhan dan tingkat proteksi."
+  },
+  {
+   "k": "T",
+   "t": "Proteksi",
+   "q": "Penangkal petir 'radioaktif' atau ESE yang diklaim memperluas daerah lindung jauh melebihi penangkal konvensional …",
+   "o": [
+    "tidak diakui dalam IEC 62305 dan klaimnya diperdebatkan",
+    "diwajibkan oleh IEC 62305",
+    "menghilangkan kebutuhan pentanahan",
+    "menarik semua petir dalam radius 1 km sehingga bangunan sekitar ikut terlindungi",
+    "tidak memerlukan pemeliharaan"
+   ],
+   "p": "Penangkal radioaktif dilarang di banyak negara; desain sebaiknya berpedoman pada metode standar."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Posisi paling aman bila terjebak di tempat terbuka saat badai petir dan tidak ada tempat berlindung adalah …",
+   "o": [
+    "menjauh dari benda tinggi dan menghindari berkumpul berdekatan",
+    "berdiri di bawah pohon tinggi agar terlindung dari hujan dan sambaran langsung",
+    "berbaring telentang",
+    "memegang payung logam",
+    "berdiri di puncak bukit"
+   ],
+   "p": "Berlindung di bangunan atau kendaraan tertutup tetap pilihan utama. Kelompok sebaiknya berpencar agar satu sambaran tidak melukai banyak orang."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Mekanisme cedera petir yang paling sering menimbulkan korban adalah …",
+   "o": [
+    "tegangan langkah dan arus tanah",
+    "sambaran langsung ke kepala korban",
+    "guntur",
+    "cahaya kilat",
+    "hujan es"
+   ],
+   "p": "Arus menyebar di tanah sehingga orang di sekitar titik sambaran terkena beda potensial antarkaki. Side flash dan upward streamer juga berperan."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Kendaraan berbadan logam tertutup cukup aman saat badai petir karena …",
+   "o": [
+    "arus mengalir melalui badan logam di luar penumpang",
+    "ban karet mengisolasi kendaraan dari tanah sehingga arus tidak dapat mengalir sama sekali",
+    "kendaraan tidak pernah tersambar",
+    "kaca menyerap petir",
+    "mesin menetralkan muatan"
+   ],
+   "p": "Efek sangkar Faraday, bukan ban karet, yang melindungi penumpang."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Data petir untuk keperluan klaim asuransi kerusakan peralatan sebaiknya memuat …",
+   "o": [
+    "waktu, lokasi, jenis sambaran, arus puncak, dan ketidakpastian lokasi",
+    "hanya jumlah sambaran harian",
+    "foto kilat",
+    "laporan warga saja",
+    "nama operator"
+   ],
+   "p": "Elips kesalahan lokasi penting untuk menilai kemungkinan sambaran mengenai objek tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Format waktu data petir harus memakai ketelitian tinggi (milidetik atau lebih) karena …",
+   "o": [
+    "sambaran dalam satu kilat berjarak puluhan milidetik",
+    "data petir dikirim sekali sehari sehingga waktu sambaran harus dicatat dengan sangat teliti",
+    "jam lokal lebih penting",
+    "petir berlangsung berjam-jam",
+    "tidak ada alasan"
+   ],
+   "p": "Pengelompokan sambaran menjadi kilat (flash grouping) memerlukan resolusi waktu tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pengelompokan sambaran menjadi satu kilat (flash) dilakukan berdasarkan …",
+   "o": [
+    "kedekatan waktu dan jarak dalam batas tertentu",
+    "warna kilat",
+    "jenis antena dan polaritas sambaran pertama dalam rekaman",
+    "ukuran awan",
+    "arah angin"
+   ],
+   "p": "Kriteria umum: selang kurang dari sekitar 0,5 s dan jarak kurang dari sekitar 10 km dari sambaran pertama, dengan durasi kilat maksimum sekitar 1 s."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Analisis tren petir jangka panjang dari jaringan yang sensornya bertambah harus memperhatikan …",
+   "o": [
+    "perubahan efisiensi deteksi akibat perubahan jaringan",
+    "warna peta",
+    "jumlah pegawai yang mengolah data petir setiap tahun di pusat",
+    "harga sensor",
+    "zona waktu"
+   ],
+   "p": "Peningkatan jumlah sambaran dapat semata akibat jaringan lebih peka, bukan perubahan iklim."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Gangguan jaringan listrik akibat petir pada saluran transmisi sering disebabkan oleh …",
+   "o": [
+    "back flashover akibat tegangan lebih pada menara",
+    "hujan ringan",
+    "suhu rendah",
+    "angin tenang",
+    "medan magnet bumi yang berubah saat badai geomagnet"
+   ],
+   "p": "Tahanan kaki menara yang tinggi memperbesar tegangan menara saat tersambar sehingga isolator mengalami lompatan api."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Petir merupakan pemicu alami kebakaran hutan terutama bila …",
+   "o": [
+    "terjadi badai kering dengan sedikit hujan dan arus kontinu",
+    "hujan lebat sepanjang hari sehingga vegetasi menjadi lebih mudah terbakar",
+    "tanah basah",
+    "petir terjadi di laut",
+    "suhu rendah"
+   ],
+   "p": "Di Indonesia, sebagian besar kebakaran lahan dipicu manusia, tetapi petir tetap berperan di beberapa wilayah."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Penerbangan sangat memperhatikan petir karena …",
+   "o": [
+    "sambaran dapat merusak avionik dan mengganggu operasi darat seperti pengisian bahan bakar",
+    "pesawat menarik semua petir di sekitarnya",
+    "petir mengubah arah angin global",
+    "petir menghentikan radar",
+    "petir menyebabkan gempa"
+   ],
+   "p": "Operasi apron biasanya dihentikan bila petir terdeteksi dalam radius tertentu dari bandara."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Informasi peringatan petir berbasis kecamatan yang efektif menyertakan …",
+   "o": [
+    "wilayah, waktu berlaku, dan anjuran keselamatan",
+    "jumlah sambaran seluruh Indonesia dalam 24 jam terakhir",
+    "rumus perhitungan",
+    "nama sensor",
+    "data mentah"
+   ],
+   "p": "Pesan singkat dan berorientasi tindakan lebih mudah diikuti masyarakat."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Perbedaan jumlah sambaran antara jaringan petir BMKG dan jaringan global untuk wilayah yang sama terutama disebabkan oleh …",
+   "o": [
+    "perbedaan efisiensi deteksi dan metode klasifikasi",
+    "perbedaan zona waktu saja antara kedua sistem pengolah data",
+    "warna peta",
+    "jumlah operator",
+    "bahasa laporan"
+   ],
+   "p": "Perbandingan antarjaringan perlu memperhitungkan DE, jenis sambaran yang dilaporkan, dan cakupan."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Antena detektor petir di stasiun sebaiknya dipasang …",
+   "o": [
+    "jauh dari sumber derau listrik dan struktur logam besar",
+    "di atas trafo listrik",
+    "di dalam ruang server",
+    "menempel pada menara radio",
+    "di bawah tanah"
+   ],
+   "p": "Derau dari peralatan elektronik dan distorsi dari logam menurunkan kualitas deteksi dan arah."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Menurut UU 31/2009, BMKG menyelenggarakan pengamatan geofisika yang di antaranya mencakup …",
+   "o": [
+    "listrik udara (petir)",
+    "minyak bumi",
+    "air tanah dalam",
+    "batuan tambang",
+    "kualitas air minum"
+   ],
+   "p": "Pengamatan petir dan listrik udara termasuk dalam lingkup pengamatan geofisika BMKG."
+  },
+  {
+   "k": "T",
+   "t": "Fisika sambaran",
+   "q": "Selang waktu antara kilat dan guntur 9 detik menunjukkan sambaran berjarak sekitar …",
+   "o": [
+    "3 km",
+    "9 km karena bunyi merambat sekitar satu kilometer setiap detik di udara",
+    "300 m",
+    "30 km",
+    "90 km"
+   ],
+   "p": "Bunyi merambat sekitar 340 m/s sehingga 9 s × 0,34 km/s ≈ 3 km."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Perusahaan meminta surat keterangan bahwa petir menyambar gudangnya untuk klaim asuransi, padahal data tidak menunjukkan sambaran di sana. Anda …",
+   "o": [
+    "Menerbitkan keterangan sesuai data yang ada",
+    "Menerbitkan sesuai permintaan",
+    "Menolak melayani",
+    "Menunda",
+    "Menulis keterangan samar agar klaim tetap dapat diajukan"
+   ],
+   "p": "Integritas layanan data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan pada peta kerapatan petir yang sudah dipakai untuk perencanaan proteksi. Anda …",
+   "o": [
+    "Memberi tahu pengguna dan menerbitkan revisi",
+    "Membiarkan",
+    "Merevisi diam-diam",
+    "Menunggu ditanya",
+    "Menyalahkan perangkat lunak pengolah data buatan vendor"
+   ],
+   "p": "Koreksi terbuka."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Vendor penangkal petir meminta Anda merekomendasikan produknya dalam sosialisasi. Anda …",
+   "o": [
+    "Menolak dan menyampaikan prinsip proteksi berbasis standar",
+    "Menerima",
+    "Menerima dengan imbalan",
+    "Menyebut produk secara halus",
+    "Menyerahkan materi sosialisasi kepada vendor"
+   ],
+   "p": "Netralitas."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "PLN meminta data petir untuk analisis gangguan transmisi. Anda …",
+   "o": [
+    "Menyediakan data sesuai prosedur dan menjelaskan keterbatasannya",
+    "Menolak",
+    "Memberikan data mentah tanpa penjelasan",
+    "Meminta imbalan",
+    "Menunda sampai ada nota kesepahaman baru yang ditandatangani pimpinan tertinggi"
+   ],
+   "p": "Kerja sama lintas sektor."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Peneliti universitas memiliki sensor petir yang bisa melengkapi jaringan BMKG. Anda …",
+   "o": [
+    "Mengkaji integrasi data dan kerja sama resmi",
+    "Mengabaikan",
+    "Memakai datanya tanpa izin",
+    "Menolak",
+    "Meminta mereka menyerahkan sensor kepada BMKG"
+   ],
+   "p": "Kolaborasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Analis cuaca dan analis geofisika berbeda pendapat tentang siapa yang menerbitkan peringatan petir. Anda …",
+   "o": [
+    "Mengusulkan pembagian peran yang jelas dalam prosedur",
+    "Menerbitkan sendiri",
+    "Membiarkan",
+    "Menyalahkan unit lain",
+    "Meminta pimpinan memutuskan sendiri tanpa usulan apa pun dari Anda"
+   ],
+   "p": "Kejelasan peran."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media memberitakan 'petir terbanyak di dunia di kota X' tanpa dasar data. Anda …",
+   "o": [
+    "Memberi klarifikasi dengan data yang tersedia",
+    "Membenarkan",
+    "Diam",
+    "Membalas keras",
+    "Menyatakan bahwa data petir tidak dapat dipercaya"
+   ],
+   "p": "Klarifikasi berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Sekolah meminta penjelasan keselamatan petir untuk siswa. Anda …",
+   "o": [
+    "Menyampaikan materi sederhana dengan peragaan",
+    "Memberi buku teknis",
+    "Menolak",
+    "Mengirim brosur saja",
+    "Menyampaikan teori fisika petir secara lengkap"
+   ],
+   "p": "Edukasi sesuai audiens."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Keluarga korban sambaran petir menanyakan apakah BMKG lalai memberi peringatan. Anda …",
+   "o": [
+    "Menjelaskan informasi yang tersedia dengan empati dan terbuka",
+    "Menghindar",
+    "Menyalahkan korban",
+    "Menyatakan petir tidak dapat dipantau",
+    "Meminta mereka bertanya kepada pemerintah daerah"
+   ],
+   "p": "Komunikasi empatik."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Data petir jarang dimanfaatkan instansi lain. Anda …",
+   "o": [
+    "Menyusun produk turunan sesuai kebutuhan pengguna",
+    "Mengabaikan",
+    "Menambah sensor",
+    "Menunggu permintaan",
+    "Mengirim data mentah kepada semua instansi setiap hari"
+   ],
+   "p": "Orientasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Detektor petir stasiun sering memberi lokasi melenceng. Anda …",
+   "o": [
+    "Membandingkan dengan jaringan referensi dan mengoreksi",
+    "Mengabaikan",
+    "Mematikan alat",
+    "Menunggu teknisi pusat",
+    "Menghapus data yang melenceng dari arsip agar peta tampak rapi"
+   ],
+   "p": "Perbaikan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target penerbitan peringatan petir tepat waktu belum tercapai. Anda …",
+   "o": [
+    "Mengotomasikan proses dan menyederhanakan prosedur",
+    "Menurunkan target",
+    "Menyalahkan sistem",
+    "Mengabaikan",
+    "Menerbitkan peringatan untuk seluruh provinsi setiap hari"
+   ],
+   "p": "Perbaikan proses."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga melaporkan kerusakan alat elektronik akibat petir dan meminta data. Anda …",
+   "o": [
+    "Menjelaskan prosedur layanan data",
+    "Menolak",
+    "Memberi data lisan",
+    "Mengabaikan",
+    "Meminta warga mencari di internet"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengelola objek wisata alam meminta saran proteksi petir. Anda …",
+   "o": [
+    "Memberi informasi risiko dan mengarahkan ke standar dan ahli proteksi",
+    "Menolak",
+    "Merekomendasikan vendor",
+    "Memberi saran tanpa dasar",
+    "Menyarankan objek wisata ditutup selamanya"
+   ],
+   "p": "Layanan sesuai kewenangan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Panitia acara luar ruangan besar meminta pemantauan petir. Anda …",
+   "o": [
+    "Menyiapkan layanan pemantauan dan jalur komunikasi peringatan",
+    "Menolak",
+    "Memberi prakiraan umum",
+    "Meminta imbalan pribadi",
+    "Menyarankan acara dibatalkan tanpa melihat prakiraan"
+   ],
+   "p": "Layanan khusus."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Data satelit pemeta petir mulai tersedia. Anda …",
+   "o": [
+    "Mempelajari dan menguji pemanfaatannya",
+    "Mengabaikan",
+    "Menunggu",
+    "Menyerahkan ke unit lain",
+    "Menolak karena sudah ada jaringan darat"
+   ],
+   "p": "Belajar teknologi baru."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat stasiun belum memahami cara membaca tampilan NexStorm. Anda …",
+   "o": [
+    "Membuat panduan singkat dan melatihnya",
+    "Membiarkan",
+    "Mengerjakan sendiri",
+    "Menegur",
+    "Mengirim manual vendor berbahasa Inggris"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda diminta menulis makalah tentang klimatologi petir Papua. Anda …",
+   "o": [
+    "Melibatkan pengamat stasiun sebagai kontributor data dan penulis",
+    "Menulis sendiri",
+    "Menolak",
+    "Menunda",
+    "Mencantumkan nama pimpinan sebagai penulis utama"
+   ],
+   "p": "Pengembangan tim."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Jaringan detektor petir diganti dengan sistem baru yang hasilnya berbeda. Anda …",
+   "o": [
+    "Melakukan perbandingan paralel dan mendokumentasikan perbedaan",
+    "Langsung memakai yang baru",
+    "Menolak",
+    "Menggabungkan tanpa kajian",
+    "Mengabaikan perbedaan"
+   ],
+   "p": "Transisi terkelola."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format peringatan petir diubah menjadi berbasis dampak. Anda …",
+   "o": [
+    "Mempelajari dan menyesuaikan kriteria",
+    "Menolak",
+    "Tetap memakai format lama",
+    "Menunggu",
+    "Menerapkan format baru tanpa mengubah kriteria lama"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Sel badai bergerak ke arah acara besar dan laju petir melonjak. Anda …",
+   "o": [
+    "Segera menyampaikan peringatan kepada panitia sesuai prosedur",
+    "Menunggu petir pertama di lokasi",
+    "Mengabaikan",
+    "Menunggu konfirmasi radar 1 jam",
+    "Menelepon teman di lokasi"
+   ],
+   "p": "Keputusan tepat waktu."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data dua sensor petir bertentangan untuk satu kejadian penting. Anda …",
+   "o": [
+    "Memeriksa kualitas masing-masing dan menyampaikan ketidakpastian",
+    "Memilih yang menguntungkan pemohon",
+    "Merata-ratakan",
+    "Menghapus keduanya",
+    "Memakai data sensor yang lebih mahal"
+   ],
+   "p": "Keputusan berbasis mutu data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan menambahkan sambaran fiktif ke data untuk memperbaiki statistik bulanan. Anda …",
+   "o": [
+    "Mengingatkan dan melaporkan sesuai prosedur",
+    "Membiarkan",
+    "Ikut menambahkan",
+    "Menghapus semua data bulan itu",
+    "Mendiamkan karena hanya untuk statistik internal"
+   ],
+   "p": "Integritas data."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Bandara meminta integrasi data petir BMKG ke sistem keselamatan apron. Anda …",
+   "o": [
+    "Menyusun mekanisme berbagi data dan uji coba bersama",
+    "Menolak",
+    "Mengirim data manual setiap hari",
+    "Menunda",
+    "Meminta bandara membeli sensor sendiri tanpa koordinasi"
+   ],
+   "p": "Kerja sama operasional."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum memahami cara menilai risiko petir menurut IEC 62305-2. Anda …",
+   "o": [
+    "Mempelajari standar dan contoh perhitungannya",
+    "Mengabaikan",
+    "Menyerahkan ke vendor",
+    "Menunggu pelatihan",
+    "Memakai tabel lama tanpa memahami dasar perhitungannya"
+   ],
+   "p": "Belajar mandiri."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat menganggap korban petir terkena kutukan. Anda …",
+   "o": [
+    "Menghormati keyakinan sambil menjelaskan fakta dan keselamatan",
+    "Menertawakan",
+    "Membantah keras",
+    "Mengabaikan",
+    "Menyampaikan bahwa keyakinan mereka harus ditinggalkan"
+   ],
+   "p": "Edukasi yang menghormati budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sosialisasi keselamatan petir hanya dilakukan di kota. Anda …",
+   "o": [
+    "Mengusulkan sosialisasi ke kampung dan petani",
+    "Setuju",
+    "Diam",
+    "Menunda",
+    "Mengirim brosur saja ke kampung melalui pos desa"
+   ],
+   "p": "Pemerataan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petani di dataran tinggi sering bekerja di lahan terbuka saat badai. Anda …",
+   "o": [
+    "Menyampaikan anjuran keselamatan melalui tokoh lokal",
+    "Membiarkan",
+    "Melarang bertani",
+    "Menyalahkan petani",
+    "Mengirim surat edaran berbahasa teknis"
+   ],
+   "p": "Komunikasi lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain diremehkan karena logatnya saat presentasi. Anda …",
+   "o": [
+    "Menghargai isi presentasi dan mengingatkan yang meremehkan",
+    "Ikut tertawa",
+    "Diam",
+    "Menyebarkan",
+    "Memintanya berbicara lebih sedikit"
+   ],
+   "p": "Saling menghargai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rumah ibadah di kampung tidak memiliki proteksi petir. Anda …",
+   "o": [
+    "Menginformasikan risiko kepada pengurus tanpa membedakan agama",
+    "Membiarkan",
+    "Hanya memberi tahu rumah ibadah tertentu",
+    "Mengabaikan",
+    "Meminta pengurus membeli produk vendor tertentu"
+   ],
+   "p": "Pelayanan adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat perempuan diragukan bertugas jaga malam saat badai. Anda …",
+   "o": [
+    "Memberi kesempatan setara dengan prosedur keselamatan yang sama",
+    "Setuju",
+    "Melarang",
+    "Diam",
+    "Menugaskan pengamat laki-laki menemaninya setiap saat"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai lokal memiliki pengetahuan tradisional tentang tanda badai. Anda …",
+   "o": [
+    "Mendengarkan dan memadukannya dalam sosialisasi",
+    "Mengabaikan",
+    "Menertawakan",
+    "Melarang",
+    "Menganggapnya tidak ilmiah dan tidak perlu didengar"
+   ],
+   "p": "Menghargai kearifan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup diskusi nasional didominasi peserta dari pusat. Anda …",
+   "o": [
+    "Mendorong peserta daerah berbagi pengalaman",
+    "Membiarkan",
+    "Keluar",
+    "Mengeluh",
+    "Mengambil alih diskusi agar waktu lebih efisien"
+   ],
+   "p": "Partisipasi setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Korban petir dari keluarga miskin kesulitan mengakses bantuan. Anda …",
+   "o": [
+    "Menghubungkan dengan instansi sosial terkait",
+    "Membiarkan",
+    "Memberi uang pribadi saja",
+    "Mengabaikan",
+    "Menyarankan keluarga mengurus sendiri ke kota"
+   ],
+   "p": "Kepedulian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama sedang beribadah saat ada alarm petir. Anda …",
+   "o": [
+    "Menangani alarm dan memberi tahu setelah ia selesai",
+    "Memaksanya berhenti",
+    "Menyindir",
+    "Mengabaikan alarm",
+    "Melapor kepada atasan bahwa ia meninggalkan tugas saat alarm"
+   ],
+   "p": "Saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga pendatang dan warga asli berselisih soal lokasi menara antena stasiun. Anda …",
+   "o": [
+    "Memfasilitasi dialog bersama tokoh kedua pihak",
+    "Memihak pendatang",
+    "Memihak warga asli",
+    "Membiarkan",
+    "Memindahkan menara tanpa musyawarah dengan kedua pihak"
+   ],
+   "p": "Netral dan dialogis."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Materi edukasi petir hanya memakai contoh dari Jawa. Anda …",
+   "o": [
+    "Menambahkan contoh dari berbagai wilayah",
+    "Membiarkan",
+    "Mengkritik",
+    "Menunda",
+    "Membuat materi tandingan khusus Papua tanpa koordinasi"
+   ],
+   "p": "Keterwakilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebar meme yang merendahkan suku tertentu. Anda …",
+   "o": [
+    "Mengingatkan secara pribadi",
+    "Tertawa",
+    "Ikut menyebar",
+    "Diam",
+    "Membalas dengan meme serupa"
+   ],
+   "p": "Teguran santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari luar Papua takut bertugas di stasiun terpencil. Anda …",
+   "o": [
+    "Mendampingi dan mengenalkan masyarakat setempat",
+    "Menertawakan",
+    "Membiarkan",
+    "Menakut-nakuti",
+    "Menyarankannya meminta pindah ke stasiun di kota besar"
+   ],
+   "p": "Dukungan adaptasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan kantor dijadwalkan bertepatan dengan upacara adat penting warga. Anda …",
+   "o": [
+    "Mengusulkan penyesuaian jadwal",
+    "Tetap melaksanakan",
+    "Mengabaikan",
+    "Meminta warga menunda upacara",
+    "Melaksanakan kegiatan dengan peserta seadanya"
+   ],
+   "p": "Menghormati adat."
+  }
+ ]
+}
