@@ -1,0 +1,1309 @@
+{
+ "nomor": 28,
+ "judul": "Manajemen Strategis Sistem Pengamatan dan Instrumentasi",
+ "jabatan": "instrumentasi",
+ "jenjang": "ahli_utama",
+ "tema": "Rekayasa keandalan (redundansi, laju kegagalan, Weibull, FMEA, RCM), manajemen aset dan kontinuitas layanan, pengadaan dan BMN, GBON, WIS 2.0, kapasitas data dan keamanan siber, manajemen proyek (nilai hasil), kontinuitas rekaman iklim, Konvensi Minamata, serta kepemimpinan pengembangan SDM teknik",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Dua unit pemancar identik masing-masing dengan ketersediaan 95% dipasang paralel (redundan, cukup satu yang bekerja). Ketersediaan sistemnya adalah …",
+   "o": [
+    "99,75%",
+    "90,25%",
+    "95%",
+    "97,5%",
+    "100% karena redundansi menghapus seluruh kemungkinan gagal"
+   ],
+   "p": "1 − (0,05 × 0,05) = 1 − 0,0025 = 0,9975."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Rantai data terdiri atas sensor (99%), logger (98%), dan komunikasi (97%) secara seri. Ketersediaan rantai sekitar …",
+   "o": [
+    "94%",
+    "98%",
+    "99%",
+    "97%",
+    "91%"
+   ],
+   "p": "0,99 × 0,98 × 0,97 ≈ 0,941. Komponen seri mengalikan ketersediaan sehingga mata rantai terlemah sangat menentukan."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Laju kegagalan konstan λ pada fase umur pakai berhubungan dengan MTBF melalui …",
+   "o": [
+    "λ = 1 / MTBF",
+    "λ = MTBF²",
+    "λ = MTBF − MTTR",
+    "λ = MTTR / MTBF yang dikalikan jumlah komponen",
+    "λ = 1 − MTBF"
+   ],
+   "p": "Dengan λ konstan, keandalan R(t) = e^(−λt)."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Perangkat dengan MTBF 8.760 jam (λ konstan) memiliki peluang bekerja tanpa gagal selama satu tahun penuh sekitar …",
+   "o": [
+    "37%",
+    "100%",
+    "50%",
+    "63%",
+    "90%"
+   ],
+   "p": "R = e^(−8.760/8.760) = e^(−1) ≈ 0,37. MTBF satu tahun tidak berarti perangkat pasti bertahan setahun."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Kurva bak mandi (bathtub curve) menggambarkan laju kegagalan yang …",
+   "o": [
+    "tinggi di awal, rendah dan stabil di masa pakai, lalu naik saat aus",
+    "selalu konstan",
+    "selalu menurun",
+    "selalu naik",
+    "tinggi di tengah masa pakai dan rendah di awal maupun akhir sehingga perangkat tua paling andal"
+   ],
+   "p": "Burn-in mengurangi kegagalan dini; penggantian terencana mencegah kegagalan aus."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Pada distribusi Weibull, parameter bentuk β > 1 menunjukkan …",
+   "o": [
+    "kegagalan akibat keausan yang meningkat dengan umur",
+    "kegagalan dini",
+    "kegagalan acak konstan",
+    "tidak ada kegagalan",
+    "kegagalan yang hanya terjadi akibat petir dan lonjakan tegangan dari jaringan listrik"
+   ],
+   "p": "β < 1 kegagalan dini, β ≈ 1 acak, β > 1 keausan; strategi pemeliharaan disesuaikan."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Penggantian terjadwal berdasarkan umur pakai paling efektif untuk komponen dengan pola kegagalan …",
+   "o": [
+    "keausan (β > 1)",
+    "acak (β ≈ 1)",
+    "dini (β < 1)",
+    "tidak diketahui",
+    "yang tidak pernah gagal"
+   ],
+   "p": "Untuk kegagalan acak, penggantian terjadwal tidak menurunkan laju kegagalan dan hanya menambah biaya."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Dalam FMEA, Risk Priority Number untuk mode kegagalan dengan keparahan 8, kejadian 4, dan deteksi 5 adalah …",
+   "o": [
+    "160",
+    "1.600",
+    "32",
+    "40",
+    "85"
+   ],
+   "p": "RPN = S × O × D = 8 × 4 × 5 = 160. Nilai keparahan tinggi tetap perlu perhatian walau RPN tidak tertinggi."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Reliability-Centered Maintenance (RCM) menentukan strategi pemeliharaan berdasarkan …",
+   "o": [
+    "fungsi, mode kegagalan, dan konsekuensinya",
+    "jadwal tetap yang sama untuk semua alat di seluruh jaringan",
+    "rekomendasi pemasok saja",
+    "anggaran yang tersisa di akhir tahun",
+    "urutan abjad nama stasiun"
+   ],
+   "p": "RCM memilih antara pemeliharaan prediktif, preventif, perbaikan saat gagal, atau desain ulang."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Pemeliharaan prediktif (condition-based) berbeda dari preventif karena …",
+   "o": [
+    "dilakukan berdasarkan kondisi terpantau seperti tegangan, suhu, atau tren derau",
+    "dilakukan menurut kalender tetap",
+    "dilakukan setelah alat rusak",
+    "tidak memerlukan data",
+    "selalu lebih mahal dan kurang efektif dibanding pemeliharaan setelah rusak"
+   ],
+   "p": "Telemetri status kesehatan stasiun memungkinkan intervensi sebelum kegagalan."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Redundansi tidak efektif bila kedua unit cadangan …",
+   "o": [
+    "memiliki penyebab kegagalan bersama (common-cause), misalnya satu catu daya",
+    "dipasang di lokasi berbeda",
+    "berasal dari pemasok berbeda",
+    "diuji berkala",
+    "dipantau secara jarak jauh dengan alarm terpisah"
+   ],
+   "p": "Petir, banjir, atau catu daya tunggal dapat melumpuhkan semua unit sekaligus."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen aset",
+   "q": "Standar internasional untuk sistem manajemen aset adalah …",
+   "o": [
+    "ISO 55001",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO/IEC 17025",
+    "ISO 26000 tentang tanggung jawab sosial"
+   ],
+   "p": "ISO 55000 memberi prinsip, ISO 55001 persyaratan sistem manajemen aset."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen aset",
+   "q": "Register aset jaringan pengamatan yang baik memuat …",
+   "o": [
+    "identitas, lokasi, kondisi, riwayat pemeliharaan, dan nilai tiap aset",
+    "nama pemasok saja",
+    "tanggal pembelian saja",
+    "foto aset",
+    "jumlah total aset tanpa rincian per stasiun agar laporan ringkas dan mudah dibaca"
+   ],
+   "p": "Data aset yang lengkap menjadi dasar perencanaan penggantian dan anggaran."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen aset",
+   "q": "Keputusan memperbaiki atau mengganti aset tua sebaiknya didasarkan pada …",
+   "o": [
+    "biaya siklus hidup tersisa, risiko kegagalan, dan kebutuhan kinerja",
+    "usia aset saja",
+    "keinginan pengguna",
+    "ketersediaan anggaran tahun berjalan saja",
+    "harga aset baru yang paling murah di pasar"
+   ],
+   "p": "Analisis ekonomi dan risiko mencegah keputusan berdasarkan intuisi."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen aset",
+   "q": "Pengelolaan Barang Milik Negara termasuk penghapusan peralatan rusak diatur dalam …",
+   "o": [
+    "PP 27/2014 sebagaimana diubah dengan PP 28/2020",
+    "UU 31/2009",
+    "Perpres 39/2019",
+    "PP 22/2021",
+    "UU 24/2007 tentang penanggulangan bencana beserta peraturan pelaksanaannya"
+   ],
+   "p": "Penghapusan BMN memerlukan prosedur dan persetujuan sesuai kewenangan."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Standar sistem manajemen kelangsungan usaha (business continuity) adalah …",
+   "o": [
+    "ISO 22301",
+    "ISO 9001",
+    "ISO 31000",
+    "ISO 55001",
+    "ISO 50001 untuk energi"
+   ],
+   "p": "Rencana kelangsungan layanan memastikan fungsi kritis tetap berjalan saat gangguan besar."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Recovery Time Objective (RTO) menyatakan …",
+   "o": [
+    "batas waktu maksimum layanan harus pulih setelah gangguan",
+    "jumlah data yang boleh hilang",
+    "umur pakai server",
+    "waktu tanggap pemasok",
+    "waktu yang diperlukan untuk membeli perangkat baru setelah perangkat lama rusak total"
+   ],
+   "p": "RPO menyatakan batas data yang boleh hilang, diukur dalam waktu sejak cadangan terakhir."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Bila RPO sistem pengolahan gempa adalah 5 menit, maka cadangan atau replikasi data harus …",
+   "o": [
+    "dilakukan setidaknya setiap 5 menit atau secara kontinu",
+    "dilakukan sekali sehari",
+    "dilakukan setiap 5 jam",
+    "tidak diperlukan",
+    "dilakukan setiap akhir minggu ke media eksternal yang disimpan di ruang server yang sama"
+   ],
+   "p": "RPO yang ketat memerlukan replikasi waktu nyata ke lokasi lain."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Pusat pengolahan cadangan (disaster recovery site) sebaiknya …",
+   "o": [
+    "berada di lokasi dengan risiko bencana berbeda dari pusat utama",
+    "berada di gedung yang sama",
+    "di lantai yang sama",
+    "memakai catu daya yang sama",
+    "berada di kota yang sama agar mudah dijangkau teknisi bila terjadi gangguan besar"
+   ],
+   "p": "Pusat cadangan di zona bahaya sama dapat lumpuh bersamaan."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Strategi pencadangan 3-2-1 berarti …",
+   "o": [
+    "tiga salinan data, di dua media berbeda, satu di luar lokasi",
+    "tiga server, dua jaringan, satu operator",
+    "tiga hari, dua minggu, satu bulan",
+    "tiga lokasi, dua pemasok, satu kontrak",
+    "pencadangan tiga kali sehari pada dua disk di dalam server yang sama dengan data asli"
+   ],
+   "p": "Salinan di luar lokasi (atau offline) melindungi dari bencana fisik dan ransomware."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas layanan",
+   "q": "Dalam ITIL, perbedaan manajemen insiden dan manajemen masalah adalah …",
+   "o": [
+    "insiden memulihkan layanan secepatnya, masalah mencari dan menghilangkan akar penyebab",
+    "keduanya sama",
+    "masalah hanya untuk perangkat keras",
+    "insiden hanya untuk pengguna eksternal",
+    "insiden ditangani pemasok dan masalah ditangani pengguna"
+   ],
+   "p": "Pemisahan ini mencegah tim terus memadamkan gejala tanpa memperbaiki penyebab."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan siber",
+   "q": "Standar sistem manajemen keamanan informasi adalah …",
+   "o": [
+    "ISO/IEC 27001",
+    "ISO 9001",
+    "ISO 55001 tentang manajemen aset",
+    "ISO 22301",
+    "ISO 14064"
+   ],
+   "p": "ISO/IEC 27001 mencakup penilaian risiko dan kontrol keamanan informasi."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan siber",
+   "q": "Segmentasi jaringan pada sistem pengamatan operasional bertujuan …",
+   "o": [
+    "membatasi penyebaran serangan antara jaringan kantor dan jaringan operasional",
+    "mempercepat internet kantor",
+    "menghemat kabel",
+    "menghapus kebutuhan kata sandi",
+    "memudahkan semua perangkat saling mengakses tanpa batas"
+   ],
+   "p": "Jaringan sensor dan sistem pengolahan kritis dipisahkan dari jaringan pengguna umum."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan siber",
+   "q": "Prinsip least privilege berarti …",
+   "o": [
+    "setiap pengguna hanya diberi hak akses minimum yang diperlukan",
+    "semua pengguna diberi hak administrator",
+    "akses dibuka bagi siapa saja",
+    "kata sandi dibagikan bersama",
+    "hak akses diberikan menurut senioritas jabatan sehingga pejabat senior memiliki akses penuh"
+   ],
+   "p": "Membatasi hak akses mengurangi dampak akun yang disusupi."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan siber",
+   "q": "Perangkat stasiun lapangan dengan kata sandi bawaan pabrik merupakan risiko karena …",
+   "o": [
+    "kata sandi bawaan mudah diketahui penyerang",
+    "memperlambat perangkat",
+    "mengurangi umur baterai",
+    "tidak ada risiko",
+    "menyebabkan data menjadi tidak akurat secara fisik"
+   ],
+   "p": "Penggantian kata sandi dan pembaruan firmware termasuk standar penerimaan instalasi."
+  },
+  {
+   "k": "T",
+   "t": "Kapasitas data",
+   "q": "100 stasiun seismik, masing-masing 3 kanal pada 100 sampel/detik dan 4 byte per sampel, menghasilkan data mentah tak terkompresi sekitar …",
+   "o": [
+    "10 GB per hari",
+    "1 MB per hari",
+    "100 MB per hari",
+    "1 TB per hari",
+    "10 TB per hari"
+   ],
+   "p": "100 × 3 × 100 × 4 = 120.000 byte/s × 86.400 ≈ 10,4 GB/hari; kompresi Steim mengecilkannya beberapa kali."
+  },
+  {
+   "k": "T",
+   "t": "Kapasitas data",
+   "q": "Perencanaan kapasitas penyimpanan arsip jangka panjang sebaiknya memperhitungkan …",
+   "o": [
+    "pertumbuhan jaringan, kompresi, replikasi, dan masa retensi",
+    "jumlah stasiun saat ini saja",
+    "harga disk termurah",
+    "kapasitas laptop pegawai",
+    "ukuran satu hari data tanpa rencana pertumbuhan"
+   ],
+   "p": "Arsip seismik dan meteorologi disimpan permanen sehingga pertumbuhan kumulatif harus direncanakan."
+  },
+  {
+   "k": "T",
+   "t": "Pertukaran data",
+   "q": "WIS 2.0 WMO memakai pendekatan …",
+   "o": [
+    "teknologi web terbuka dengan notifikasi publish-subscribe (MQTT) dan unduhan HTTP",
+    "faksimile",
+    "teleks",
+    "pita magnetik yang dikirim melalui pos",
+    "jaringan GTS khusus berbasis X.25 saja"
+   ],
+   "p": "WIS 2.0 menggantikan secara bertahap GTS tradisional dengan standar web terbuka."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan pengamatan",
+   "q": "Global Basic Observing Network (GBON) WMO mensyaratkan stasiun permukaan dengan resolusi horizontal sekitar …",
+   "o": [
+    "200 km atau lebih rapat, melaporkan setiap jam",
+    "1.000 km",
+    "10 km",
+    "500 km, melaporkan sekali sehari pada jam utama sinoptik 00 UTC",
+    "tidak ada syarat"
+   ],
+   "p": "Untuk pengamatan udara atas, GBON mensyaratkan sekitar 500 km dengan dua kali pengamatan per hari."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan pengamatan",
+   "q": "Systematic Observations Financing Facility (SOFF) dibentuk untuk …",
+   "o": [
+    "membiayai negara berkembang memenuhi pengamatan GBON",
+    "membeli satelit",
+    "membayar gaji pengamat di negara maju",
+    "mendanai riset iklim purba",
+    "menjual data pengamatan ke perusahaan swasta untuk menutup biaya operasional"
+   ],
+   "p": "SOFF menekankan keberlanjutan operasi, bukan hanya pembelian peralatan."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan pengamatan",
+   "q": "Observing System Experiment (OSE) atau data denial dipakai untuk …",
+   "o": [
+    "mengukur dampak suatu jenis pengamatan dengan menghapusnya dari asimilasi",
+    "menguji ketahanan alat di laboratorium",
+    "menghitung MTBF",
+    "memilih pemasok",
+    "menentukan warna logo stasiun"
+   ],
+   "p": "OSSE memakai pengamatan simulasi untuk menilai sistem pengamatan yang belum ada."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan pengamatan",
+   "q": "Panduan WMO tentang instrumen dan metode pengamatan (CIMO Guide) adalah …",
+   "o": [
+    "WMO-No. 8",
+    "WMO-No. 49",
+    "WMO-No. 306",
+    "WMO-No. 1160",
+    "WMO-No. 100"
+   ],
+   "p": "WMO-No. 306 Manual on Codes, WMO-No. 1160 Manual on WIGOS, WMO-No. 49 Technical Regulations."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas iklim",
+   "q": "Saat mengganti instrumen di stasiun iklim acuan, WMO menyarankan pengukuran paralel …",
+   "o": [
+    "minimal satu tahun, idealnya lebih panjang",
+    "satu hari",
+    "satu minggu",
+    "tidak perlu",
+    "satu jam saat pemasangan, cukup untuk memastikan alat baru menyala"
+   ],
+   "p": "Pengukuran paralel memungkinkan homogenisasi deret waktu iklim."
+  },
+  {
+   "k": "T",
+   "t": "Kontinuitas iklim",
+   "q": "Prinsip pemantauan iklim GCOS menekankan …",
+   "o": [
+    "dampak perubahan sistem pengamatan dinilai sebelum diterapkan",
+    "pergantian alat sesering mungkin",
+    "penghapusan data lama",
+    "pemindahan stasiun ke kota",
+    "pengurangan metadata agar efisien dan pergantian alat tanpa periode tumpang tindih"
+   ],
+   "p": "Kontinuitas, metadata, dan pengukuran tumpang tindih menjaga kualitas deret iklim."
+  },
+  {
+   "k": "T",
+   "t": "Lingkungan",
+   "q": "Penghapusan bertahap termometer dan barometer air raksa di stasiun pengamatan terkait dengan …",
+   "o": [
+    "Konvensi Minamata yang diratifikasi Indonesia melalui UU 11/2017",
+    "Protokol Kyoto",
+    "Konvensi Wina",
+    "Perjanjian Paris",
+    "Konvensi Basel tentang perdagangan satwa"
+   ],
+   "p": "Air raksa berbahaya bagi kesehatan dan lingkungan; alat pengganti elektronik perlu uji banding."
+  },
+  {
+   "k": "T",
+   "t": "Lingkungan",
+   "q": "Aki timbal-asam bekas dari stasiun harus dikelola sebagai …",
+   "o": [
+    "limbah B3 melalui pihak berizin",
+    "sampah rumah tangga",
+    "barang yang dibuang ke sungai",
+    "bahan bangunan",
+    "barang yang boleh ditimbun di belakang stasiun"
+   ],
+   "p": "Timbal dan asam sulfat mencemari tanah dan air."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Peraturan pengadaan barang/jasa pemerintah yang berlaku adalah …",
+   "o": [
+    "Perpres 16/2018 sebagaimana diubah Perpres 12/2021",
+    "UU 31/2009",
+    "PP 27/2014",
+    "Perpres 39/2019",
+    "Keppres 80/2003 yang masih berlaku penuh untuk pengadaan peralatan teknis"
+   ],
+   "p": "Perubahan 2021 antara lain memperkuat penggunaan produk dalam negeri dan usaha kecil."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Harga Perkiraan Sendiri (HPS) disusun dan ditetapkan oleh …",
+   "o": [
+    "Pejabat Pembuat Komitmen (PPK)",
+    "penyedia",
+    "pengguna akhir",
+    "auditor",
+    "pemenang tender setelah kontrak ditandatangani"
+   ],
+   "p": "HPS dipakai untuk menilai kewajaran harga penawaran."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Kementerian/lembaga wajib menggunakan produk dalam negeri bila terdapat produk dengan nilai TKDN ditambah BMP minimal …",
+   "o": [
+    "40%",
+    "10%",
+    "25%",
+    "75%",
+    "100%"
+   ],
+   "p": "Ketentuan ini mendorong industri dalam negeri; spesifikasi perlu memperhatikan ketersediaan produk lokal."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Ketergantungan pada satu pemasok (vendor lock-in) dapat dikurangi dengan …",
+   "o": [
+    "spesifikasi berbasis standar terbuka dan format data terbuka",
+    "membeli dari pemasok yang sama selamanya",
+    "menghapus dokumentasi",
+    "kontrak tanpa batas waktu",
+    "menyimpan data dalam format tertutup milik pemasok"
+   ],
+   "p": "Protokol terbuka seperti SeedLink, BUFR, dan MQTT memudahkan integrasi peralatan beragam."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Uji penerimaan lapangan (Site Acceptance Test) sebaiknya dilakukan …",
+   "o": [
+    "sebelum serah terima dan pembayaran akhir, dengan kriteria terukur",
+    "setelah garansi habis",
+    "tanpa kriteria",
+    "oleh pemasok sendiri tanpa saksi",
+    "sesudah alat dipakai operasional beberapa tahun"
+   ],
+   "p": "FAT di pabrik dan SAT di lokasi memastikan spesifikasi terpenuhi."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen proyek",
+   "q": "Dalam metode nilai hasil (earned value), EV = 400 juta dan PV = 500 juta. Indeks kinerja jadwal (SPI) adalah …",
+   "o": [
+    "0,8, proyek terlambat",
+    "1,25, proyek lebih cepat",
+    "0,8, proyek lebih cepat",
+    "100 juta, sesuai jadwal",
+    "1,0, sesuai jadwal"
+   ],
+   "p": "SPI = EV/PV = 0,8 < 1 berarti pekerjaan yang selesai lebih sedikit dari rencana."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen proyek",
+   "q": "Bila EV = 400 juta dan biaya aktual AC = 500 juta, indeks kinerja biaya (CPI) adalah …",
+   "o": [
+    "0,8, biaya melebihi anggaran untuk pekerjaan yang dicapai",
+    "1,25, hemat",
+    "0,8, hemat",
+    "100 juta, sesuai anggaran karena selisihnya masih dalam batas toleransi",
+    "1,0, sesuai anggaran"
+   ],
+   "p": "CPI = EV/AC = 0,8; setiap rupiah menghasilkan nilai pekerjaan 0,8 rupiah."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen proyek",
+   "q": "Jalur kritis (critical path) dalam jadwal proyek adalah …",
+   "o": [
+    "rangkaian kegiatan terpanjang yang menentukan durasi proyek",
+    "kegiatan termurah",
+    "kegiatan yang paling banyak orangnya",
+    "kegiatan pertama",
+    "kegiatan yang dapat ditunda tanpa memengaruhi proyek"
+   ],
+   "p": "Keterlambatan kegiatan di jalur kritis langsung menunda penyelesaian proyek."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen proyek",
+   "q": "Work Breakdown Structure (WBS) berfungsi …",
+   "o": [
+    "memecah lingkup proyek menjadi paket kerja yang terkelola",
+    "mencatat jam kerja pegawai",
+    "menghitung gaji",
+    "memilih pemasok",
+    "menggantikan jadwal dan anggaran proyek sehingga keduanya tidak perlu disusun"
+   ],
+   "p": "WBS menjadi dasar estimasi biaya, jadwal, dan penanggung jawab."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen proyek",
+   "q": "Risiko terbesar proyek modernisasi jaringan di wilayah terpencil seperti Papua biasanya terkait …",
+   "o": [
+    "logistik, akses lokasi, keamanan, dan ketersediaan teknisi setempat",
+    "warna perangkat",
+    "bahasa manual",
+    "jumlah rapat",
+    "pilihan merek komputer kantor"
+   ],
+   "p": "Rencana mitigasi risiko harus memperhitungkan cuaca, transportasi udara, dan kondisi sosial."
+  },
+  {
+   "k": "T",
+   "t": "Mutu",
+   "q": "Siklus PDCA dalam ISO 9001 terdiri atas …",
+   "o": [
+    "Plan, Do, Check, Act",
+    "Prepare, Deliver, Close, Audit",
+    "Plan, Design, Construct, Approve",
+    "Purchase, Deploy, Calibrate, Archive",
+    "Policy, Document, Control, Assess"
+   ],
+   "p": "PDCA mendorong perbaikan berkelanjutan."
+  },
+  {
+   "k": "T",
+   "t": "Mutu",
+   "q": "Audit internal sistem manajemen mutu bertujuan …",
+   "o": [
+    "menilai kesesuaian dan efektivitas sistem untuk perbaikan",
+    "mencari kesalahan individu untuk dihukum",
+    "menggantikan audit eksternal",
+    "menyusun anggaran",
+    "menilai kinerja pemasok saja"
+   ],
+   "p": "Temuan audit ditindaklanjuti dengan tindakan korektif dan pencegahan."
+  },
+  {
+   "k": "T",
+   "t": "Mutu",
+   "q": "Indikator kinerja utama jaringan pengamatan sebaiknya bersifat …",
+   "o": [
+    "spesifik, terukur, dan terkait kebutuhan pengguna",
+    "sebanyak mungkin",
+    "sulit diukur",
+    "hanya mengukur jumlah alat terpasang karena mudah dihitung setiap tahun",
+    "ditetapkan sekali tanpa evaluasi"
+   ],
+   "p": "Contoh: persentase data tepat waktu yang lolos QC, bukan sekadar jumlah stasiun."
+  },
+  {
+   "k": "T",
+   "t": "Mutu",
+   "q": "Manajemen konfigurasi pada sistem operasional berarti …",
+   "o": [
+    "mendokumentasikan dan mengendalikan setiap perubahan perangkat keras dan lunak",
+    "mengubah konfigurasi sesuka teknisi",
+    "tidak mencatat versi",
+    "menyimpan konfigurasi di kepala teknisi",
+    "mengubah konfigurasi saat ada keluhan saja"
+   ],
+   "p": "Tanpa kendali perubahan, gangguan sulit ditelusuri dan dipulihkan."
+  },
+  {
+   "k": "T",
+   "t": "Energi",
+   "q": "Pembangkit surya hibrida dengan genset di stasiun terpencil dipilih karena …",
+   "o": [
+    "mengurangi konsumsi bahan bakar sekaligus menjaga cadangan saat cuaca buruk panjang",
+    "genset tidak pernah diperlukan",
+    "panel surya bekerja di malam hari",
+    "lebih sederhana dari PLN",
+    "tidak memerlukan pemeliharaan sama sekali"
+   ],
+   "p": "Logistik bahan bakar di Papua mahal sehingga energi terbarukan menurunkan biaya operasi."
+  },
+  {
+   "k": "T",
+   "t": "Energi",
+   "q": "Otonomi baterai stasiun terpencil di wilayah berawan sering dirancang untuk …",
+   "o": [
+    "beberapa hari tanpa matahari",
+    "satu jam",
+    "satu tahun penuh",
+    "tidak perlu cadangan karena panel surya mengisi baterai setiap saat",
+    "sepuluh menit"
+   ],
+   "p": "Jumlah hari otonomi mempertimbangkan klimatologi awan dan akses perbaikan."
+  },
+  {
+   "k": "T",
+   "t": "SDM",
+   "q": "Kerangka kompetensi WMO untuk personel instrumentasi bermanfaat untuk …",
+   "o": [
+    "menyusun program pelatihan dan menilai kompetensi teknisi",
+    "menentukan gaji pegawai",
+    "memilih pemasok",
+    "menghitung MTBF",
+    "menggantikan sertifikasi kalibrasi dan akreditasi laboratorium"
+   ],
+   "p": "Kerangka kompetensi menghubungkan tugas dengan pengetahuan dan keterampilan yang diperlukan."
+  },
+  {
+   "k": "T",
+   "t": "SDM",
+   "q": "Risiko utama bila pengetahuan sistem hanya dimiliki satu teknisi senior adalah …",
+   "o": [
+    "kehilangan kemampuan operasional saat ia pindah atau pensiun",
+    "biaya pelatihan turun",
+    "sistem lebih aman",
+    "tidak ada risiko",
+    "teknisi lain menjadi lebih produktif karena tidak perlu memahami sistem"
+   ],
+   "p": "Dokumentasi, pendampingan, dan rotasi tugas mengurangi risiko ketergantungan individu."
+  },
+  {
+   "k": "T",
+   "t": "Strategi",
+   "q": "Rencana strategis jaringan pengamatan sebaiknya disusun dengan …",
+   "o": [
+    "analisis kesenjangan antara kebutuhan pengguna dan kemampuan jaringan saat ini",
+    "menyalin rencana tahun lalu",
+    "keinginan pemasok",
+    "jumlah anggaran tahun ini saja",
+    "mengikuti negara lain tanpa analisis"
+   ],
+   "p": "Analisis kesenjangan (gap analysis) memprioritaskan investasi yang paling berdampak."
+  },
+  {
+   "k": "T",
+   "t": "Strategi",
+   "q": "Keputusan membangun sendiri versus membeli sistem pengolahan data perlu menimbang …",
+   "o": [
+    "biaya total, kapasitas SDM, dukungan jangka panjang, dan kendali atas sistem",
+    "harga lisensi tahun pertama saja",
+    "preferensi pribadi",
+    "jumlah fitur yang ditawarkan saja",
+    "lama waktu rapat pengambilan keputusan"
+   ],
+   "p": "Sistem buatan sendiri memerlukan tim pemelihara yang berkelanjutan."
+  },
+  {
+   "k": "T",
+   "t": "Strategi",
+   "q": "Pemanfaatan data pengamatan pihak ketiga (misalnya jaringan swasta atau warga) dalam sistem resmi memerlukan …",
+   "o": [
+    "kebijakan mutu, metadata, dan penandaan sumber data",
+    "penerimaan tanpa syarat",
+    "penolakan total",
+    "penghapusan data resmi",
+    "pembayaran kepada setiap warga yang mengirim data agar jumlah data meningkat"
+   ],
+   "p": "WMO mendorong integrasi data pihak ketiga dengan kendali mutu yang jelas."
+  },
+  {
+   "k": "T",
+   "t": "Strategi",
+   "q": "Evaluasi pasca-implementasi proyek jaringan bertujuan …",
+   "o": [
+    "menilai pencapaian manfaat dan mengambil pelajaran untuk proyek berikutnya",
+    "mencari pihak yang disalahkan",
+    "menghentikan pemeliharaan",
+    "mengulang pengadaan",
+    "menyusun laporan keuangan saja"
+   ],
+   "p": "Pelajaran yang terdokumentasi meningkatkan kualitas perencanaan selanjutnya."
+  },
+  {
+   "k": "T",
+   "t": "Keandalan",
+   "q": "Perangkat dengan MTBF 4.000 jam dan rata-rata waktu henti 1.000 jam per kegagalan (termasuk waktu tempuh ke lokasi terpencil) memiliki ketersediaan operasional …",
+   "o": [
+    "80%",
+    "99,9%",
+    "96%",
+    "75% karena waktu tempuh tidak termasuk waktu henti",
+    "25%"
+   ],
+   "p": "A = 4.000 / (4.000 + 1.000) = 0,80. Di lokasi terpencil, waktu logistik sering mendominasi waktu pemulihan."
+  },
+  {
+   "k": "T",
+   "t": "Pengadaan",
+   "q": "Metode pengadaan melalui katalog elektronik (e-purchasing) cocok untuk …",
+   "o": [
+    "barang standar yang sudah tayang di katalog",
+    "sistem radar yang dirancang khusus untuk satu lokasi",
+    "pekerjaan konstruksi menara yang memerlukan desain struktur",
+    "jasa konsultansi riset",
+    "semua barang tanpa kecuali"
+   ],
+   "p": "Barang yang memerlukan desain atau spesifikasi khusus biasanya melalui tender."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pemasok menawarkan perjalanan ke luar negeri untuk 'kunjungan pabrik' di luar ketentuan kontrak. Anda …",
+   "o": [
+    "Menolak dan melaporkan sesuai ketentuan gratifikasi",
+    "Menerima",
+    "Menerima untuk staf",
+    "Menerima tanpa melapor",
+    "Menerima asalkan tidak memengaruhi keputusan pengadaan berikutnya"
+   ],
+   "p": "Anti-gratifikasi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Laporan ketersediaan jaringan akan dinilai pimpinan dan angkanya di bawah target. Anda …",
+   "o": [
+    "Melaporkan apa adanya dengan analisis penyebab",
+    "Mengubah cara hitung",
+    "Menghapus stasiun bermasalah dari perhitungan",
+    "Menunda laporan",
+    "Melaporkan angka target dengan catatan kecil di lampiran"
+   ],
+   "p": "Kejujuran kinerja."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Panitia pengadaan meminta spesifikasi disesuaikan agar hanya satu merek memenuhi. Anda …",
+   "o": [
+    "Menolak dan menyusun spesifikasi berbasis kinerja",
+    "Menuruti",
+    "Menyerahkan kepada panitia",
+    "Mengundurkan diri",
+    "Menuruti karena merek tersebut memang sudah dikenal"
+   ],
+   "p": "Pengadaan yang adil."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Unit TI dan unit instrumentasi berselisih tentang tanggung jawab server pengolahan. Anda …",
+   "o": [
+    "Menyusun pembagian peran yang jelas bersama",
+    "Memihak unit sendiri",
+    "Membiarkan",
+    "Melapor ke pimpinan tertinggi",
+    "Mengambil alih semua tanggung jawab agar tidak perlu berkoordinasi"
+   ],
+   "p": "Kejelasan peran."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Pemda menawarkan lahan dan listrik untuk stasiun baru. Anda …",
+   "o": [
+    "Menyusun perjanjian kerja sama yang jelas",
+    "Menerima secara lisan",
+    "Menolak",
+    "Menunda",
+    "Menerima tanpa kajian kelayakan lokasi karena tawaran gratis"
+   ],
+   "p": "Kerja sama terstruktur."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Lembaga riset ingin memasang sensor di stasiun BMKG. Anda …",
+   "o": [
+    "Mengatur kerja sama dengan syarat teknis dan berbagi data",
+    "Menolak",
+    "Mengizinkan tanpa syarat",
+    "Mengabaikan",
+    "Meminta seluruh sensor menjadi milik BMKG"
+   ],
+   "p": "Kolaborasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda harus meyakinkan pimpinan tentang anggaran pemeliharaan yang lebih besar. Anda …",
+   "o": [
+    "Menyajikan data risiko dan dampak layanan",
+    "Meminta tanpa data",
+    "Mengancam kegagalan sistem",
+    "Menyerah",
+    "Membandingkan dengan anggaran negara lain saja"
+   ],
+   "p": "Komunikasi berbasis bukti."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Gangguan besar membuat data gempa terlambat. Pengguna bertanya. Anda …",
+   "o": [
+    "Memberi informasi jujur tentang gangguan dan estimasi pemulihan",
+    "Diam sampai pulih",
+    "Menyalahkan pemasok",
+    "Menyatakan tidak ada gangguan",
+    "Menjanjikan pemulihan dalam satu jam tanpa dasar"
+   ],
+   "p": "Transparansi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Teknisi daerah merasa usulannya tidak didengar pusat. Anda …",
+   "o": [
+    "Membuat mekanisme umpan balik rutin",
+    "Membiarkan",
+    "Menegur",
+    "Menyuruh bersabar",
+    "Meminta usulan dikirim melalui surat resmi saja"
+   ],
+   "p": "Komunikasi dua arah."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketersediaan jaringan Papua jauh di bawah rata-rata nasional. Anda …",
+   "o": [
+    "Menganalisis penyebab utama dan menyusun program perbaikan prioritas",
+    "Menerima sebagai kondisi alam",
+    "Menyalahkan teknisi",
+    "Menunggu anggaran",
+    "Menurunkan target untuk Papua"
+   ],
+   "p": "Perbaikan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Proyek modernisasi terlambat tiga bulan. Anda …",
+   "o": [
+    "Menganalisis jalur kritis dan menyusun langkah percepatan",
+    "Menunggu",
+    "Menyalahkan pemasok",
+    "Mengubah target",
+    "Menambah rapat mingguan tanpa tindakan"
+   ],
+   "p": "Pengendalian proyek."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Biaya bahan bakar stasiun terpencil terus naik. Anda …",
+   "o": [
+    "Mengkaji opsi energi terbarukan dan efisiensi",
+    "Mengurangi jam operasi",
+    "Menutup stasiun",
+    "Mengeluh",
+    "Meminta tambahan anggaran setiap tahun tanpa mengubah cara operasi"
+   ],
+   "p": "Solusi berkelanjutan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna mengeluhkan data stasiun sering hilang. Anda …",
+   "o": [
+    "Menindaklanjuti dan memberi informasi perkembangan",
+    "Mengabaikan",
+    "Membela diri",
+    "Menyalahkan cuaca",
+    "Menyarankan memakai data model saja selama stasiun bermasalah"
+   ],
+   "p": "Responsif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Instansi lain membutuhkan data alat tertentu dengan format khusus. Anda …",
+   "o": [
+    "Mengkaji kebutuhan dan menyediakan format standar yang sesuai",
+    "Menolak",
+    "Memberi akses penuh ke server",
+    "Menunda",
+    "Membuat format baru untuk setiap pengguna"
+   ],
+   "p": "Pelayanan berbasis standar."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknologi pengamatan baru seperti sensor berbiaya rendah berkembang pesat. Anda …",
+   "o": [
+    "Mempelajari dan menguji kesesuaiannya",
+    "Mengabaikan",
+    "Menolak",
+    "Langsung membeli banyak",
+    "Menunggu negara lain mencoba lebih dulu selama beberapa tahun"
+   ],
+   "p": "Pembelajaran."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Banyak teknisi senior akan pensiun dalam lima tahun. Anda …",
+   "o": [
+    "Menyusun program suksesi dan alih pengetahuan",
+    "Menunggu pegawai baru",
+    "Membiarkan",
+    "Meminta mereka bekerja lebih lama",
+    "Mengandalkan pemasok untuk semua perbaikan setelah mereka pensiun"
+   ],
+   "p": "Perencanaan SDM."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknisi muda berpotensi tetapi kurang percaya diri memimpin proyek. Anda …",
+   "o": [
+    "Memberi tanggung jawab bertahap dengan pendampingan",
+    "Tidak memberi tugas",
+    "Memberi proyek besar tanpa dukungan",
+    "Mengkritik",
+    "Menunggu ia percaya diri sendiri"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Organisasi beralih dari pemeliharaan saat rusak ke pemeliharaan prediktif. Anda …",
+   "o": [
+    "Menyusun peta jalan, pelatihan, dan indikator",
+    "Menerapkan sekaligus",
+    "Menolak",
+    "Menunggu",
+    "Menyerahkan seluruh proses ke pemasok peralatan"
+   ],
+   "p": "Perubahan terencana."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Migrasi ke WIS 2.0 ditolak sebagian pegawai yang terbiasa sistem lama. Anda …",
+   "o": [
+    "Menjelaskan manfaat dan menyiapkan pelatihan bertahap",
+    "Memaksa",
+    "Menunda tanpa batas",
+    "Membiarkan",
+    "Menghentikan sistem lama tanpa persiapan agar pegawai terpaksa beradaptasi"
+   ],
+   "p": "Mengelola resistensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran hanya cukup untuk memperbaiki satu dari dua stasiun penting. Anda …",
+   "o": [
+    "Memutuskan berdasarkan dampak layanan dan risiko",
+    "Memilih yang terdekat",
+    "Membagi anggaran setengah-setengah",
+    "Menunda keduanya",
+    "Memilih stasiun yang paling sering dikunjungi pimpinan"
+   ],
+   "p": "Prioritas berbasis dampak."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Serangan siber terdeteksi di server pengolahan saat ada gempa. Anda …",
+   "o": [
+    "Mengisolasi server terdampak dan mengaktifkan sistem cadangan",
+    "Mematikan semua sistem",
+    "Membiarkan",
+    "Menunggu gempa selesai",
+    "Membayar tebusan agar data kembali"
+   ],
+   "p": "Respons insiden."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Pemasok menawarkan perpanjangan kontrak pemeliharaan dengan harga naik tajam. Anda …",
+   "o": [
+    "Mengkaji alternatif dan kinerja pemasok sebelum memutuskan",
+    "Langsung menyetujui",
+    "Langsung menolak",
+    "Menunda sampai kontrak habis",
+    "Memilih pemasok baru termurah tanpa evaluasi"
+   ],
+   "p": "Keputusan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan rekan memakai suku cadang proyek untuk keperluan pribadi. Anda …",
+   "o": [
+    "Mengingatkan dan melaporkan sesuai prosedur",
+    "Membiarkan",
+    "Ikut memakai",
+    "Menyebarkan di grup",
+    "Mengganti suku cadang itu dengan uang pribadi tanpa melapor agar rekan tidak terkena masalah"
+   ],
+   "p": "Integritas pengelolaan aset."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Pemasok radar dan pemasok jaringan saling menyalahkan atas gangguan. Anda …",
+   "o": [
+    "Memimpin pengujian bersama untuk menemukan penyebab",
+    "Memihak salah satu",
+    "Menunggu",
+    "Menghentikan kedua kontrak",
+    "Meminta kedua pemasok menyelesaikan masalah sendiri tanpa keterlibatan BMKG"
+   ],
+   "p": "Koordinasi lintas pemasok."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan meminta ringkasan kondisi jaringan untuk rapat dengan DPR. Anda …",
+   "o": [
+    "Menyajikan ringkasan singkat dengan data kunci dan kebutuhan",
+    "Menyerahkan semua laporan teknis",
+    "Menunda",
+    "Menyajikan hanya kabar baik",
+    "Menyiapkan presentasi seratus halaman lengkap dengan seluruh rincian teknis setiap stasiun"
+   ],
+   "p": "Komunikasi sesuai audiens."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pembangunan stasiun baru di tanah adat ditolak warga. Anda …",
+   "o": [
+    "Berdialog dengan tokoh adat untuk mencari kesepakatan",
+    "Meminta aparat",
+    "Membangun tanpa izin",
+    "Membatalkan tanpa dialog",
+    "Memindahkan stasiun ke kota"
+   ],
+   "p": "Menghormati hak adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekrutmen teknisi kontrak di Papua tidak memberi kesempatan putra-putri daerah. Anda …",
+   "o": [
+    "Mengusulkan kesempatan setara dengan pelatihan",
+    "Membiarkan",
+    "Setuju",
+    "Diam",
+    "Mengusulkan kuota tanpa memperhatikan kompetensi"
+   ],
+   "p": "Kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim proyek beranggotakan berbagai suku dan agama. Anda …",
+   "o": [
+    "Membangun budaya saling menghormati",
+    "Membentuk kelompok sejenis",
+    "Mengabaikan",
+    "Membeda-bedakan",
+    "Membagi tim berdasarkan agama agar tidak terjadi gesekan"
+   ],
+   "p": "Kerja tim beragam."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga sekitar stasiun ingin terlibat menjaga peralatan. Anda …",
+   "o": [
+    "Melibatkan mereka dengan pembekalan dan pengakuan",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Menyerahkan kunci tanpa pembekalan"
+   ],
+   "p": "Partisipasi masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama perlu cuti hari raya saat proyek padat. Anda …",
+   "o": [
+    "Mengatur jadwal agar ia dapat beribadah",
+    "Menolak",
+    "Menyindir",
+    "Memotong penilaiannya",
+    "Memintanya bekerja dari rumah selama hari raya"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemasok memperlakukan teknisi daerah dengan merendahkan. Anda …",
+   "o": [
+    "Menegaskan agar menghormati semua pihak",
+    "Membiarkan",
+    "Ikut merendahkan",
+    "Diam",
+    "Memindahkan teknisi daerah dari proyek agar tidak terjadi konflik"
+   ],
+   "p": "Saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pelatihan teknis hanya diadakan di Jakarta sehingga sulit dijangkau daerah timur. Anda …",
+   "o": [
+    "Mengusulkan pelatihan regional atau daring",
+    "Membiarkan",
+    "Tidak peduli",
+    "Mengeluh",
+    "Mengirim satu peserta saja dari seluruh wilayah timur"
+   ],
+   "p": "Akses setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebar hoaks bernuansa SARA di grup kerja. Anda …",
+   "o": [
+    "Mengingatkan dan meluruskan",
+    "Ikut menyebar",
+    "Diam",
+    "Keluar dari grup",
+    "Membalas dengan hoaks lain tentang kelompoknya"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat kampung meminta stasiun ikut menjaga kebersihan lingkungan. Anda …",
+   "o": [
+    "Ikut berpartisipasi dalam kegiatan kampung",
+    "Menolak",
+    "Mengabaikan",
+    "Mengirim uang saja",
+    "Menyuruh warga membersihkan sendiri karena bukan tugas stasiun"
+   ],
+   "p": "Kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi perempuan jarang ditugaskan ke lapangan. Anda …",
+   "o": [
+    "Memberi kesempatan sesuai kompetensi",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memberinya tugas kantor saja karena lebih aman"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontribusi teknisi lokal tidak disebut dalam laporan proyek. Anda …",
+   "o": [
+    "Memastikan kontribusinya dicantumkan",
+    "Membiarkan",
+    "Mengklaim",
+    "Diam",
+    "Menyebutkan nama pemasok saja sebagai pelaksana proyek"
+   ],
+   "p": "Pengakuan adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemilihan lokasi stasiun hanya mempertimbangkan kemudahan akses dari kota. Anda …",
+   "o": [
+    "Mengusulkan pertimbangan kebutuhan wilayah terpencil",
+    "Setuju",
+    "Diam",
+    "Tidak peduli",
+    "Memilih lokasi dekat rumah pejabat"
+   ],
+   "p": "Pemerataan layanan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat proyek nasional dijadwalkan pukul 07.00 WIB. Anda …",
+   "o": [
+    "Mengusulkan waktu yang adil bagi semua zona",
+    "Setuju",
+    "Tidak hadir",
+    "Mengeluh",
+    "Hadir tanpa berkomentar meski harus bangun pukul 05.00"
+   ],
+   "p": "Mempertimbangkan seluruh wilayah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kepala suku meminta penjelasan manfaat stasiun bagi kampung. Anda …",
+   "o": [
+    "Menjelaskan dengan hormat dan bahasa sederhana",
+    "Menolak",
+    "Mengirim brosur",
+    "Meminta aparat",
+    "Menjelaskan spesifikasi teknis alat"
+   ],
+   "p": "Komunikasi berbudaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari daerah lain kesulitan beradaptasi di Papua. Anda …",
+   "o": [
+    "Membantunya mengenal budaya dan lingkungan",
+    "Membiarkan",
+    "Menertawakan",
+    "Menakut-nakuti",
+    "Menyarankannya pindah ke daerah asal bila tidak betah"
+   ],
+   "p": "Kepedulian."
+  }
+ ]
+}
