@@ -1,0 +1,1309 @@
+{
+ "nomor": 10,
+ "judul": "Meteorologi Penerbangan dan Maritim",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_muda",
+ "tema": "TAF dan TREND, SIGMET dan peringatan bandara, atmosfer standar dan altimetri, turbulensi, icing, wind shear, abu vulkanik, prakiraan gelombang dan peringatan maritim, siklon tropis, rob, serta layanan informasi",
+ "soal": [
+  {
+   "k": "T",
+   "t": "TAF",
+   "q": "TAF adalah …",
+   "o": [
+    "prakiraan cuaca untuk bandara dalam periode tertentu",
+    "laporan pengamatan cuaca bandara setiap setengah jam yang dibuat oleh pengamat",
+    "peringatan cuaca berbahaya untuk ruang udara",
+    "peta cuaca signifikan",
+    "laporan pilot"
+   ],
+   "p": "Terminal Aerodrome Forecast berisi prakiraan angin, jarak pandang, cuaca, dan awan di bandara untuk periode validitas 9–30 jam."
+  },
+  {
+   "k": "T",
+   "t": "TAF",
+   "q": "Indikator perubahan 'TEMPO' pada TAF menyatakan …",
+   "o": [
+    "fluktuasi sementara yang masing-masing berlangsung kurang dari 1 jam",
+    "perubahan permanen yang terjadi secara bertahap selama periode tertentu",
+    "peluang kejadian 30%",
+    "awal periode prakiraan baru",
+    "laporan pilot"
+   ],
+   "p": "TEMPO dipakai bila fluktuasi diperkirakan berlangsung kurang dari 1 jam setiap kali dan totalnya kurang dari separuh periode yang disebut."
+  },
+  {
+   "k": "T",
+   "t": "TAF",
+   "q": "Indikator 'BECMG 0608' pada TAF berarti …",
+   "o": [
+    "kondisi berubah secara teratur antara pukul 06 dan 08 UTC",
+    "kondisi sementara antara pukul 06 dan 08 UTC yang kemudian kembali ke kondisi semula",
+    "peluang 60–80%",
+    "prakiraan berlaku tanggal 6 sampai 8",
+    "jarak pandang 600–800 m"
+   ],
+   "p": "BECMG menunjukkan perubahan permanen yang terjadi dalam selang waktu yang disebut. Setelah selang itu, kondisi baru berlaku."
+  },
+  {
+   "k": "T",
+   "t": "TAF",
+   "q": "Kelompok 'PROB30 TEMPO 1012 TSRA' pada TAF berarti …",
+   "o": [
+    "peluang 30% badai guntur dengan hujan sementara antara 10–12 UTC",
+    "badai guntur pasti terjadi selama 30 menit",
+    "jarak pandang 3.000 m",
+    "kecepatan angin 30 knot",
+    "awan pada 3.000 ft"
+   ],
+   "p": "PROB30 atau PROB40 menyatakan peluang. Peluang di bawah 30% tidak dicantumkan, dan di atas 50% dinyatakan tanpa PROB."
+  },
+  {
+   "k": "T",
+   "t": "TAF",
+   "q": "Prakiraan TREND yang dilampirkan pada METAR berlaku untuk periode …",
+   "o": [
+    "2 jam ke depan",
+    "24 jam",
+    "30 menit",
+    "6 jam sesuai jadwal TAF berikutnya",
+    "1 minggu"
+   ],
+   "p": "TREND adalah prakiraan landing jangka pendek 2 jam. NOSIG berarti tidak ada perubahan signifikan yang diperkirakan."
+  },
+  {
+   "k": "T",
+   "t": "SIGMET",
+   "q": "SIGMET diterbitkan oleh Meteorological Watch Office (MWO) untuk memperingatkan …",
+   "o": [
+    "fenomena cuaca berbahaya bagi penerbangan di FIR",
+    "perubahan cuaca di satu bandara kecil yang tidak memiliki layanan METAR rutin",
+    "jadwal penerbangan yang terlambat",
+    "cuaca untuk kapal",
+    "suhu tertinggi harian"
+   ],
+   "p": "SIGMET mencakup fenomena seperti TS, TC, SEV TURB, SEV ICE, VA, dan MTW di ruang udara Flight Information Region."
+  },
+  {
+   "k": "T",
+   "t": "SIGMET",
+   "q": "Masa berlaku SIGMET untuk badai guntur umumnya tidak lebih dari …",
+   "o": [
+    "4 jam",
+    "24 jam",
+    "30 menit",
+    "12 jam",
+    "1 minggu"
+   ],
+   "p": "SIGMET umumnya berlaku hingga 4 jam. SIGMET abu vulkanik dan siklon tropis dapat berlaku hingga 6 jam dengan prakiraan posisi."
+  },
+  {
+   "k": "T",
+   "t": "SIGMET",
+   "q": "Dua FIR yang dikelola Indonesia adalah …",
+   "o": [
+    "Jakarta dan Ujung Pandang",
+    "Jakarta dan Singapura yang digabung",
+    "Medan dan Jayapura",
+    "Surabaya dan Bali",
+    "Biak dan Merauke"
+   ],
+   "p": "Indonesia mengelola FIR Jakarta dan FIR Ujung Pandang (Makassar). MWO BMKG menerbitkan SIGMET untuk masing-masing FIR."
+  },
+  {
+   "k": "T",
+   "t": "SIGMET",
+   "q": "Singkatan 'EMBD TS' dalam SIGMET berarti …",
+   "o": [
+    "badai guntur yang tersembunyi di dalam lapisan awan",
+    "badai guntur terisolasi yang mudah dilihat dan dihindari pilot",
+    "badai guntur garis",
+    "badai guntur yang sudah melemah",
+    "petir tanpa awan"
+   ],
+   "p": "Embedded TS sulit dilihat pilot karena tertutup awan lain, sehingga sangat berbahaya. Jenis lain: OBSC, FRQ, SQL."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan bandara",
+   "q": "Peringatan cuaca bandara (aerodrome warning) diterbitkan untuk melindungi …",
+   "o": [
+    "pesawat di darat, fasilitas, dan layanan bandara",
+    "pesawat yang sedang terbang jelajah di ketinggian",
+    "kapal di pelabuhan",
+    "petani di sekitar bandara",
+    "stasiun radar"
+   ],
+   "p": "Aerodrome warning memperingatkan fenomena seperti badai guntur, angin kencang, dan hujan lebat yang dapat memengaruhi pesawat parkir dan operasi darat."
+  },
+  {
+   "k": "T",
+   "t": "Atmosfer standar",
+   "q": "Dalam ICAO Standard Atmosphere, suhu dan tekanan di permukaan laut adalah …",
+   "o": [
+    "15 °C dan 1013,25 hPa",
+    "0 °C dan 1000 hPa",
+    "25 °C dan 1010 hPa sesuai kondisi tropis rata-rata",
+    "20 °C dan 1013 hPa",
+    "30 °C dan 1020 hPa"
+   ],
+   "p": "ISA: 15 °C, 1013,25 hPa di permukaan laut, laju penurunan suhu 6,5 °C/km hingga tropopause 11 km."
+  },
+  {
+   "k": "T",
+   "t": "Atmosfer standar",
+   "q": "Laju penurunan suhu terhadap ketinggian di troposfer menurut ISA adalah …",
+   "o": [
+    "6,5 °C per km",
+    "1 °C per km",
+    "9,8 °C per km yang merupakan laju adiabatik kering",
+    "3 °C per km",
+    "15 °C per km"
+   ],
+   "p": "ISA memakai 6,5 °C/km. Laju adiabatik kering 9,8 °C/km berlaku untuk parsel udara tidak jenuh."
+  },
+  {
+   "k": "T",
+   "t": "Altimetri",
+   "q": "Bila altimeter pesawat di landasan diset QNH, altimeter akan menunjukkan …",
+   "o": [
+    "elevasi bandara di atas muka laut",
+    "nol",
+    "ketinggian tekanan standar",
+    "ketinggian awan",
+    "ketinggian densitas"
+   ],
+   "p": "QNH membuat altimeter membaca elevasi di atas muka laut. QFE membuat altimeter membaca nol di landasan. Set 1013,25 hPa memberi ketinggian tekanan (flight level)."
+  },
+  {
+   "k": "T",
+   "t": "Altimetri",
+   "q": "Saat terbang dari daerah bertekanan tinggi ke daerah bertekanan rendah tanpa mengubah setelan altimeter, pesawat akan …",
+   "o": [
+    "berada lebih rendah dari yang ditunjukkan altimeter",
+    "berada lebih tinggi dari yang ditunjukkan altimeter sehingga aman dari rintangan",
+    "tetap pada ketinggian yang benar",
+    "tidak terpengaruh",
+    "naik secara otomatis"
+   ],
+   "p": "Prinsip 'high to low, look out below': altimeter membaca terlalu tinggi sehingga ketinggian sebenarnya lebih rendah."
+  },
+  {
+   "k": "T",
+   "t": "Altimetri",
+   "q": "Ketinggian densitas (density altitude) yang tinggi di bandara panas dan tinggi berakibat …",
+   "o": [
+    "landasan pacu yang dibutuhkan untuk lepas landas lebih panjang",
+    "mesin pesawat menghasilkan daya lebih besar",
+    "pesawat lebih mudah lepas landas",
+    "kecepatan angin berkurang",
+    "jarak pandang meningkat"
+   ],
+   "p": "Udara yang kurang padat mengurangi gaya angkat dan daya mesin, sehingga dibutuhkan landasan lebih panjang. Hal ini penting di bandara pegunungan Papua."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan landasan",
+   "q": "Landasan 12 dan angin dari 150° berkecepatan 20 knot. Komponen angin samping (crosswind) sekitar …",
+   "o": [
+    "10 knot",
+    "20 knot",
+    "17 knot",
+    "0 knot",
+    "5 knot"
+   ],
+   "p": "Selisih sudut 30°. Crosswind = 20 × sin 30° = 10 knot. Headwind = 20 × cos 30° ≈ 17 knot."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan landasan",
+   "q": "Pesawat sebaiknya lepas landas dan mendarat …",
+   "o": [
+    "melawan arah angin",
+    "searah dengan arah angin",
+    "tegak lurus arah angin",
+    "kapan saja tanpa memperhatikan angin",
+    "saat angin paling kencang"
+   ],
+   "p": "Angin dari depan (headwind) menambah kecepatan udara relatif sehingga jarak lepas landas dan mendarat lebih pendek."
+  },
+  {
+   "k": "T",
+   "t": "Turbulensi",
+   "q": "Clear Air Turbulence (CAT) paling sering terjadi di sekitar …",
+   "o": [
+    "arus jet dengan geser angin vertikal yang kuat",
+    "awan stratus rendah di atas laut",
+    "kabut radiasi pada pagi hari",
+    "landasan saat angin tenang",
+    "daerah bertekanan tinggi yang tenang"
+   ],
+   "p": "CAT terjadi di udara cerah tanpa tanda visual, umumnya di sekitar jet stream dan tropopause dengan geser angin kuat."
+  },
+  {
+   "k": "T",
+   "t": "Turbulensi",
+   "q": "Turbulensi gelombang gunung (mountain wave) terjadi bila …",
+   "o": [
+    "angin kuat melintas tegak lurus pegunungan dengan udara stabil",
+    "angin lemah bertiup sejajar pegunungan pada malam hari ketika udara di lembah mendingin",
+    "udara sangat labil tanpa angin",
+    "suhu permukaan rendah di dataran",
+    "hujan lebat di lembah"
+   ],
+   "p": "Angin kuat yang tegak lurus pegunungan dan lapisan stabil di atasnya membentuk gelombang lee. Awan lentikular dan rotor dapat menjadi tanda."
+  },
+  {
+   "k": "T",
+   "t": "Turbulensi",
+   "q": "Awan yang menandakan adanya gelombang gunung dan potensi turbulensi adalah …",
+   "o": [
+    "altokumulus lentikularis",
+    "sirus berserat",
+    "stratus kabut",
+    "kumulus humilis",
+    "nimbostratus"
+   ],
+   "p": "Awan lentikular berbentuk lensa terbentuk di puncak gelombang gunung yang stabil, sedangkan awan rotor di bawahnya menandakan turbulensi kuat."
+  },
+  {
+   "k": "T",
+   "t": "Icing",
+   "q": "Pembentukan es pada pesawat (icing) paling berbahaya terjadi di dalam awan dengan …",
+   "o": [
+    "tetes air superdingin pada suhu sekitar 0 sampai −20 °C",
+    "kristal es pada suhu di bawah −40 °C yang menempel pada sayap karena gaya elektrostatik",
+    "suhu udara di atas 10 °C",
+    "udara kering tanpa awan",
+    "hujan hangat di dekat permukaan"
+   ],
+   "p": "Tetes air superdingin membeku saat menyentuh pesawat. Di bawah −40 °C awan umumnya berupa kristal es sehingga icing berkurang."
+  },
+  {
+   "k": "T",
+   "t": "Icing",
+   "q": "Jenis es yang bening, keras, dan sulit dilepaskan, terbentuk dari tetes superdingin berukuran besar adalah …",
+   "o": [
+    "clear ice (glaze)",
+    "rime ice",
+    "frost",
+    "salju",
+    "hujan es (hail)"
+   ],
+   "p": "Clear ice terbentuk saat tetes besar membeku perlahan dan menyebar. Rime ice terbentuk dari tetes kecil yang langsung membeku sehingga putih dan rapuh."
+  },
+  {
+   "k": "T",
+   "t": "Icing",
+   "q": "Ketinggian lapisan beku (freezing level) di wilayah tropis Indonesia umumnya berada sekitar …",
+   "o": [
+    "4,5–5 km",
+    "500 m",
+    "10–12 km yang sama dengan tropopause",
+    "1 km",
+    "di permukaan tanah"
+   ],
+   "p": "Suhu 0 °C di tropis umumnya berada di sekitar 4,5–5 km (sekitar FL150–FL160)."
+  },
+  {
+   "k": "T",
+   "t": "Wind shear",
+   "q": "Microburst berbahaya bagi pesawat saat mendekati landasan karena …",
+   "o": [
+    "angin haluan meningkat lalu berubah menjadi angin buritan kuat",
+    "jarak pandang meningkat tiba-tiba sehingga pilot sulit memperkirakan jarak ke landasan",
+    "suhu udara naik tajam",
+    "tekanan udara naik",
+    "awan menghilang"
+   ],
+   "p": "Saat memasuki microburst, pesawat mendapat headwind (naik), lalu downdraft dan tailwind yang membuat pesawat kehilangan ketinggian dan kecepatan."
+  },
+  {
+   "k": "T",
+   "t": "Wind shear",
+   "q": "Ukuran horizontal microburst umumnya …",
+   "o": [
+    "kurang dari 4 km",
+    "lebih dari 100 km",
+    "sekitar 50 km",
+    "sama dengan sistem monsun",
+    "tepat 10 km"
+   ],
+   "p": "Microburst adalah downburst dengan diameter kurang dari 4 km dan berlangsung singkat (sekitar 5–15 menit)."
+  },
+  {
+   "k": "T",
+   "t": "Wind shear",
+   "q": "Low Level Wind Shear Alert System (LLWAS) mendeteksi wind shear dengan …",
+   "o": [
+    "jaringan anemometer di sekitar landasan",
+    "satelit cuaca geostasioner",
+    "radiosonde yang dilepas setiap jam",
+    "laporan pilot saja",
+    "pengamatan awan manual"
+   ],
+   "p": "LLWAS membandingkan angin dari beberapa anemometer di sekitar landasan untuk mendeteksi perbedaan angin yang menandakan wind shear."
+  },
+  {
+   "k": "T",
+   "t": "Abu vulkanik",
+   "q": "Volcanic Ash Advisory Centre (VAAC) yang bertanggung jawab atas wilayah Indonesia adalah …",
+   "o": [
+    "VAAC Darwin",
+    "VAAC Tokyo",
+    "VAAC London",
+    "VAAC Washington",
+    "VAAC Toulouse"
+   ],
+   "p": "VAAC Darwin menerbitkan advisori abu vulkanik untuk Indonesia, Papua Nugini, dan sekitarnya. MWO menerbitkan SIGMET VA berdasarkan advisori."
+  },
+  {
+   "k": "T",
+   "t": "Abu vulkanik",
+   "q": "Abu vulkanik berbahaya bagi pesawat karena …",
+   "o": [
+    "dapat meleleh di mesin jet dan merusak sensor",
+    "menambah gaya angkat sayap",
+    "mendinginkan mesin terlalu cepat",
+    "hanya mengurangi jarak pandang sedikit",
+    "tidak berbahaya sama sekali"
+   ],
+   "p": "Silika abu meleleh pada suhu ruang bakar dan menempel di turbin sehingga mesin dapat mati. Abu juga mengikis kaca kokpit dan menyumbat tabung pitot."
+  },
+  {
+   "k": "T",
+   "t": "Peta penerbangan",
+   "q": "Pusat prakiraan dunia (WAFC) yang menghasilkan prakiraan angin dan suhu udara atas serta peta cuaca signifikan global adalah …",
+   "o": [
+    "London dan Washington",
+    "Jakarta dan Darwin",
+    "Tokyo dan Beijing",
+    "Paris dan Berlin",
+    "Singapura dan Kuala Lumpur"
+   ],
+   "p": "World Area Forecast System dioperasikan WAFC London dan Washington. Produk SIGWX dan angin/suhu dipakai untuk perencanaan penerbangan."
+  },
+  {
+   "k": "T",
+   "t": "Peta penerbangan",
+   "q": "Peta Significant Weather Chart (SWC) tingkat tinggi mencakup lapisan …",
+   "o": [
+    "FL250–FL630",
+    "permukaan hingga FL100",
+    "FL100–FL250 saja",
+    "di bawah 1.000 ft",
+    "FL630–FL900"
+   ],
+   "p": "SWC tingkat tinggi menampilkan jet stream, CAT, awan CB, tropopause, siklon tropis, dan gunung api aktif untuk FL250–FL630."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Runway Visual Range (RVR) adalah …",
+   "o": [
+    "jarak pandang pilot di landasan terhadap marka atau lampu landasan",
+    "jarak pandang umum di seluruh bandara yang ditaksir pengamat",
+    "tinggi dasar awan terendah",
+    "jarak landasan",
+    "panjang landasan yang tersedia"
+   ],
+   "p": "RVR diukur dengan transmissometer atau forward scatter meter sepanjang landasan dan dilaporkan bila jarak pandang atau RVR kurang dari 1.500 m."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Ceiling dalam meteorologi penerbangan adalah …",
+   "o": [
+    "tinggi dasar lapisan awan terendah BKN atau OVC di bawah 20.000 ft",
+    "tinggi puncak awan tertinggi",
+    "ketinggian jelajah pesawat",
+    "tinggi awan FEW terendah",
+    "ketinggian tropopause"
+   ],
+   "p": "Ceiling adalah tinggi dasar lapisan awan terendah dengan tutupan BKN atau OVC di bawah 20.000 ft. Ceiling rendah membatasi operasi visual."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Kabut asap kebakaran hutan yang sering mengganggu bandara di Sumatra dan Kalimantan dilaporkan dalam METAR dengan sandi …",
+   "o": [
+    "FU",
+    "FG",
+    "TS",
+    "SN",
+    "GR"
+   ],
+   "p": "FU (fumus) adalah asap. HZ untuk kekaburan kering, FG kabut, BR udara lembap kabur."
+  },
+  {
+   "k": "T",
+   "t": "Bandara Papua",
+   "q": "Operasi penerbangan di bandara pegunungan Papua seperti Wamena sangat bergantung pada informasi …",
+   "o": [
+    "awan dan jarak pandang di lembah dan celah gunung",
+    "tinggi gelombang di pelabuhan terdekat yang menjadi jalur logistik bahan bakar pesawat",
+    "indeks UV harian",
+    "kualitas udara PM2.5",
+    "kelembapan tanah"
+   ],
+   "p": "Penerbangan visual di pegunungan memerlukan celah awan yang terbuka. Awan yang cepat terbentuk siang hari membuat banyak penerbangan dijadwalkan pagi."
+  },
+  {
+   "k": "T",
+   "t": "Bandara Papua",
+   "q": "Pola cuaca harian di bandara pegunungan Papua umumnya …",
+   "o": [
+    "cerah pagi lalu awan konvektif dan hujan siang hingga sore",
+    "hujan sepanjang pagi dan cerah sore karena angin lembah menyingkirkan awan pada siang hari",
+    "sama sepanjang hari",
+    "berkabut sepanjang hari",
+    "badai guntur pada malam hari saja"
+   ],
+   "p": "Pemanasan siang dan angin lembah membentuk awan konvektif, sehingga cuaca memburuk siang hingga sore."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi penerbangan",
+   "q": "Standar internasional layanan meteorologi untuk penerbangan diatur dalam …",
+   "o": [
+    "ICAO Annex 3",
+    "SOLAS Bab V",
+    "Konvensi Wina",
+    "Protokol Kyoto",
+    "Annex 14 tentang desain bandara saja"
+   ],
+   "p": "ICAO Annex 3 (Meteorological Service for International Air Navigation) yang diselaraskan dengan WMO Technical Regulations Vol. II."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Faktor yang menentukan tinggi gelombang yang dibangkitkan angin adalah …",
+   "o": [
+    "kecepatan angin, lama bertiup, dan fetch",
+    "suhu muka laut saja",
+    "salinitas dan pasang surut",
+    "kedalaman laut dalam saja",
+    "arah arus laut"
+   ],
+   "p": "Gelombang angin tumbuh dengan kecepatan angin, durasi, dan panjang lintasan angin di atas laut (fetch)."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Swell berbeda dengan gelombang angin (wind sea) karena …",
+   "o": [
+    "telah menjalar jauh dari daerah pembangkitnya dan berperiode panjang",
+    "dibangkitkan angin lokal yang sedang bertiup di lokasi pengamatan sehingga periodenya pendek",
+    "selalu lebih kecil dari ombak",
+    "tidak membawa energi",
+    "hanya terjadi di danau"
+   ],
+   "p": "Swell adalah gelombang yang meninggalkan daerah pembangkitnya, lebih teratur dan berperiode panjang. Swell dari Samudra Hindia selatan sering mencapai pantai selatan Jawa dan Nusa Tenggara."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Tinggi gelombang maksimum yang mungkin dijumpai kapal dalam beberapa jam kira-kira …",
+   "o": [
+    "1,6–2 kali tinggi gelombang signifikan",
+    "sama dengan tinggi gelombang signifikan",
+    "setengah tinggi gelombang signifikan",
+    "sepuluh kali tinggi gelombang signifikan",
+    "selalu 1 meter lebih tinggi"
+   ],
+   "p": "Dalam distribusi Rayleigh, gelombang tertinggi dari sekitar seribu gelombang mendekati 1,86 Hs. Pengguna perlu tahu bahwa gelombang individual dapat jauh lebih tinggi dari Hs."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Menurut kategori BMKG, tinggi gelombang 2,5–4,0 m termasuk kategori …",
+   "o": [
+    "tinggi",
+    "rendah",
+    "sedang",
+    "sangat tinggi",
+    "ekstrem"
+   ],
+   "p": "Kategori: tenang 0–0,5 m, rendah 0,5–1,25 m, sedang 1,25–2,5 m, tinggi 2,5–4 m, sangat tinggi 4–6 m, ekstrem 6–9 m, sangat ekstrem > 9 m."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Peringatan dini BMKG bagi perahu nelayan diberikan bila kecepatan angin melebihi 15 knot dan tinggi gelombang melebihi …",
+   "o": [
+    "1,25 m",
+    "0,5 m",
+    "2,5 m",
+    "4 m",
+    "6 m"
+   ],
+   "p": "Ambang risiko: perahu nelayan angin > 15 kt dan gelombang > 1,25 m; kapal tongkang > 16 kt dan > 1,5 m; kapal ferry > 21 kt dan > 2,5 m; kapal besar > 27 kt dan > 4 m."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Model gelombang numerik yang banyak dipakai untuk prakiraan gelombang laut operasional adalah …",
+   "o": [
+    "WAVEWATCH III",
+    "WRF-Chem",
+    "SeisComP",
+    "RegCM",
+    "TUNAMI"
+   ],
+   "p": "WAVEWATCH III dan model sejenis (seperti SWAN untuk pesisir) menyelesaikan persamaan keseimbangan energi spektrum gelombang. BMKG memakai sistem seperti InaWaves."
+  },
+  {
+   "k": "T",
+   "t": "Gelombang laut",
+   "q": "Dalam skala Beaufort, angin 22–27 knot (skala 6) di laut ditandai dengan …",
+   "o": [
+    "gelombang besar mulai terbentuk dan buih putih meluas",
+    "laut seperti cermin",
+    "riak kecil tanpa buih",
+    "gelombang setinggi gedung",
+    "laut tertutup buih seluruhnya"
+   ],
+   "p": "Beaufort 6 (strong breeze): gelombang sekitar 3 m, puncak berbuih putih meluas, kemungkinan percikan."
+  },
+  {
+   "k": "T",
+   "t": "Pesisir",
+   "q": "Banjir rob di pesisir paling mungkin terjadi saat …",
+   "o": [
+    "pasang maksimum bulan purnama atau baru bersamaan dengan gelombang tinggi",
+    "air laut surut terendah",
+    "kemarau panjang",
+    "bulan berada di apogee dan kuartal pertama",
+    "angin bertiup dari darat ke laut"
+   ],
+   "p": "Pasang perbani (spring tide) saat bulan purnama atau baru, ditambah perigee dan gelombang tinggi atau surge, meningkatkan risiko rob. Penurunan tanah memperparah."
+  },
+  {
+   "k": "T",
+   "t": "Pesisir",
+   "q": "Rip current (arus balik) berbahaya bagi perenang karena …",
+   "o": [
+    "arus kuat mengalir dari pantai ke arah laut",
+    "arus mendorong perenang ke pantai dengan sangat cepat sehingga perenang terhempas ke karang",
+    "airnya sangat dingin",
+    "membawa ubur-ubur",
+    "selalu berwarna jernih"
+   ],
+   "p": "Rip current mengalir tegak lurus menjauhi pantai. Perenang dianjurkan berenang sejajar pantai untuk keluar dari arus."
+  },
+  {
+   "k": "T",
+   "t": "Pesisir",
+   "q": "Storm surge adalah …",
+   "o": [
+    "kenaikan muka laut akibat angin kuat dan tekanan rendah badai",
+    "gelombang tsunami akibat gempa yang terjadi bersamaan dengan musim badai",
+    "pasang harian biasa",
+    "arus laut dalam",
+    "gelombang akibat kapal"
+   ],
+   "p": "Storm surge disebabkan dorongan angin ke arah pantai dan efek tekanan rendah (sekitar 1 cm per 1 hPa). Di Indonesia biasanya lebih kecil dibanding wilayah siklon aktif."
+  },
+  {
+   "k": "T",
+   "t": "Oseanografi",
+   "q": "Upwelling di selatan Jawa dan Nusa Tenggara umumnya terjadi saat …",
+   "o": [
+    "monsun timur (Juni–September)",
+    "monsun barat (Desember–Februari)",
+    "setiap malam",
+    "hanya saat La Niña",
+    "tidak pernah terjadi"
+   ],
+   "p": "Angin tenggara saat monsun timur mendorong transport Ekman menjauhi pantai sehingga air dingin kaya nutrien naik. Daerah ini menjadi potensi perikanan."
+  },
+  {
+   "k": "T",
+   "t": "Oseanografi",
+   "q": "Tipe pasang surut yang memiliki dua kali pasang dan dua kali surut dengan tinggi hampir sama dalam sehari disebut …",
+   "o": [
+    "semidiurnal",
+    "diurnal",
+    "campuran condong harian tunggal",
+    "tidak berpasang",
+    "pasang perbani"
+   ],
+   "p": "Semidiurnal: dua pasang dan dua surut sehari. Diurnal: satu pasang satu surut. Campuran: dua pasang dengan tinggi berbeda atau berganti pola."
+  },
+  {
+   "k": "T",
+   "t": "Siklon tropis",
+   "q": "Pusat peringatan siklon tropis yang dioperasikan BMKG adalah …",
+   "o": [
+    "TCWC Jakarta",
+    "JTWC Hawaii",
+    "RSMC Tokyo",
+    "RSMC New Delhi",
+    "VAAC Darwin"
+   ],
+   "p": "Tropical Cyclone Warning Centre Jakarta bertanggung jawab memantau dan menamai siklon di wilayah 0–10°LS, 90–125°BT."
+  },
+  {
+   "k": "T",
+   "t": "Siklon tropis",
+   "q": "Siklon tropis Seroja (April 2021) yang terbentuk di wilayah tanggung jawab TCWC Jakarta berdampak besar di …",
+   "o": [
+    "Nusa Tenggara Timur",
+    "Papua bagian utara",
+    "Kalimantan Timur",
+    "Aceh",
+    "Sulawesi Utara"
+   ],
+   "p": "Seroja menyebabkan hujan sangat lebat, banjir bandang, dan angin kencang di NTT, menunjukkan bahwa siklon dekat daratan Indonesia dapat sangat merusak."
+  },
+  {
+   "k": "T",
+   "t": "Siklon tropis",
+   "q": "Bibit siklon tropis (tropical depression) ditandai dengan …",
+   "o": [
+    "sirkulasi tertutup dengan angin maksimum di bawah 34 knot",
+    "angin maksimum di atas 64 knot dengan mata badai yang terlihat jelas pada citra satelit",
+    "mata badai yang jelas",
+    "tekanan di atas 1020 hPa",
+    "tidak ada awan konvektif"
+   ],
+   "p": "Depresi tropis memiliki sirkulasi tertutup dengan angin < 34 kt. Setelah ≥ 34 kt menjadi siklon tropis dan diberi nama."
+  },
+  {
+   "k": "T",
+   "t": "Siklon tropis",
+   "q": "Di Belahan Bumi Selatan, angin di sekitar siklon tropis berputar …",
+   "o": [
+    "searah jarum jam",
+    "berlawanan arah jarum jam",
+    "tidak berputar",
+    "bergantian setiap jam",
+    "lurus menuju pusat"
+   ],
+   "p": "Gaya Coriolis di BBS membelokkan angin ke kiri sehingga siklon BBS berputar searah jarum jam."
+  },
+  {
+   "k": "T",
+   "t": "Layanan maritim",
+   "q": "Informasi cuaca maritim untuk kapal disebarkan antara lain melalui …",
+   "o": [
+    "NAVTEX dan siaran radio pantai",
+    "seismograf",
+    "AWOS bandara",
+    "NetCDF",
+    "e-mail pribadi"
+   ],
+   "p": "NAVTEX dan radio pantai dalam kerangka GMDSS menyiarkan prakiraan cuaca laut dan peringatan bagi kapal."
+  },
+  {
+   "k": "T",
+   "t": "Layanan maritim",
+   "q": "Konvensi internasional yang mewajibkan negara menyediakan informasi meteorologi untuk keselamatan pelayaran adalah …",
+   "o": [
+    "SOLAS Bab V",
+    "ICAO Annex 3",
+    "Protokol Montreal",
+    "Konvensi Ramsar",
+    "UNFCCC"
+   ],
+   "p": "SOLAS (Safety of Life at Sea) Bab V tentang keselamatan navigasi mengatur layanan meteorologi untuk kapal."
+  },
+  {
+   "k": "T",
+   "t": "Layanan maritim",
+   "q": "Informasi yang paling dibutuhkan operator penyeberangan antarpulau sebelum memberangkatkan kapal adalah …",
+   "o": [
+    "prakiraan angin dan tinggi gelombang di lintasan",
+    "data gempa harian dan peta seismisitas di sekitar lintasan penyeberangan",
+    "indeks UV",
+    "kualitas udara",
+    "prakiraan musim"
+   ],
+   "p": "Keputusan penundaan pelayaran didasarkan pada angin dan gelombang di lintasan sesuai ambang risiko jenis kapal."
+  },
+  {
+   "k": "T",
+   "t": "Radar dan satelit",
+   "q": "Citra satelit kanal inframerah (IR) dengan puncak awan sangat dingin (di bawah −70 °C) di sekitar bandara menunjukkan …",
+   "o": [
+    "awan konvektif kuat yang berpotensi badai guntur",
+    "kabut tipis",
+    "langit cerah",
+    "awan stratus rendah",
+    "asap kebakaran hutan yang terangkat tinggi sehingga suhunya sangat dingin"
+   ],
+   "p": "Puncak awan yang sangat dingin menandakan awan tinggi menjulang (Cb). Prakirawan memakainya untuk SIGMET TS dan peringatan bandara."
+  },
+  {
+   "k": "T",
+   "t": "Radar dan satelit",
+   "q": "Reflektivitas radar cuaca di atas sekitar 50 dBZ umumnya menandakan …",
+   "o": [
+    "hujan sangat lebat dan kemungkinan hujan es",
+    "gerimis ringan",
+    "awan tanpa hujan",
+    "kabut",
+    "asap"
+   ],
+   "p": "Nilai reflektivitas tinggi berkaitan dengan intensitas presipitasi tinggi. > 50 dBZ menandakan hujan sangat lebat dan potensi hujan es."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot teknis : manajerial-sosial kultural untuk Ahli Muda pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "70 : 30",
+    "65 : 35",
+    "75 : 25",
+    "60 : 40",
+    "80 : 20"
+   ],
+   "p": "Ahli Muda 70:30, Ahli Madya dan Utama 65:35, Ahli Pertama 75:25."
+  },
+  {
+   "k": "T",
+   "t": "Layanan informasi",
+   "q": "Pilot melaporkan turbulensi berat saat sedang terbang. Laporan ini disebut …",
+   "o": [
+    "AIREP atau PIREP (laporan pilot)",
+    "METAR",
+    "TAF",
+    "SYNOP",
+    "TEMP"
+   ],
+   "p": "Laporan pilot (AIREP khusus) tentang turbulensi atau icing berat dipakai MWO untuk menerbitkan atau memutakhirkan SIGMET."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Kabut adveksi di laut atau pesisir terbentuk ketika …",
+   "o": [
+    "udara hangat lembap bergerak di atas permukaan yang lebih dingin",
+    "tanah mendingin cepat pada malam cerah tanpa angin di lembah pegunungan",
+    "udara naik di lereng gunung",
+    "hujan lebat turun dari awan Cb",
+    "Matahari memanaskan permukaan laut"
+   ],
+   "p": "Kabut adveksi terbentuk saat udara lembap mendingin karena melintas di atas permukaan dingin, dapat terjadi dengan angin. Kabut radiasi terbentuk pada malam cerah tanpa angin."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Maskapai meminta prakirawan menghapus TEMPO TS dari TAF agar penerbangan tidak tertunda. Anda …",
+   "o": [
+    "Mempertahankan prakiraan sesuai analisis",
+    "Menghapus agar maskapai tidak dirugikan",
+    "Mengubah menjadi PROB30 tanpa dasar ilmiah agar tampak lebih ringan bagi maskapai",
+    "Menyerahkan keputusan kepada maskapai",
+    "Menunda penerbitan TAF hingga maskapai tidak lagi meminta perubahan tersebut"
+   ],
+   "p": "Prakiraan untuk keselamatan penerbangan harus bebas dari tekanan pihak luar."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menyadari SIGMET yang Anda terbitkan memuat koordinat keliru. Anda …",
+   "o": [
+    "Segera membatalkan dan menerbitkan SIGMET koreksi",
+    "Membiarkan karena masa berlakunya pendek",
+    "Memperbaikinya di SIGMET berikutnya tanpa pembatalan dan tanpa pemberitahuan kepada unit ATS",
+    "Meminta rekan memperbaikinya",
+    "Menunggu pilot melapor"
+   ],
+   "p": "Kesalahan informasi keselamatan diperbaiki segera melalui prosedur resmi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Operator kapal menawarkan imbalan agar informasi gelombang tinggi tidak diumumkan di pelabuhannya. Anda …",
+   "o": [
+    "Menolak dan melaporkan sesuai ketentuan",
+    "Menerima karena kapal tetap berlayar",
+    "Menolak tetapi tidak menerbitkan peringatan untuk pelabuhan tersebut",
+    "Menerima dan membaginya kepada rekan",
+    "Mengabaikan tawaran tanpa melapor dan tetap menerbitkan peringatan"
+   ],
+   "p": "Imbalan yang memengaruhi informasi keselamatan adalah pelanggaran berat."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Unit ATS meminta pembaruan cuaca lebih sering saat badai guntur mendekati bandara. Anda …",
+   "o": [
+    "Menyepakati jalur komunikasi langsung selama kejadian",
+    "Menolak karena jadwal METAR sudah ditetapkan",
+    "Meminta ATS membaca citra radar sendiri",
+    "Memberikan pembaruan hanya bila diminta secara tertulis",
+    "Mengalihkan permintaan ke kantor pusat"
+   ],
+   "p": "Kerjasama erat dengan ATS saat cuaca berbahaya meningkatkan keselamatan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Syahbandar dan BMKG berbeda pendapat tentang penundaan pelayaran. Anda …",
+   "o": [
+    "Memberikan data dan penjelasan agar keputusan berdasar informasi",
+    "Memaksa syahbandar menunda",
+    "Membiarkan",
+    "Mengkritik syahbandar di media",
+    "Mengambil alih keputusan pelayaran karena BMKG lebih memahami kondisi cuaca"
+   ],
+   "p": "BMKG memberi informasi; keputusan pelayaran adalah kewenangan syahbandar."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Rekan prakirawan di bandara lain menerbitkan TAF yang tidak konsisten dengan TAF Anda untuk wilayah berdekatan. Anda …",
+   "o": [
+    "Berkoordinasi untuk menyelaraskan analisis",
+    "Mengabaikan",
+    "Melaporkan ke pusat",
+    "Mengubah TAF Anda tanpa analisis",
+    "Meminta rekan mengubah TAF-nya agar sama dengan TAF Anda tanpa diskusi"
+   ],
+   "p": "Koordinasi menghasilkan informasi yang konsisten."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Nelayan mengeluh peringatan gelombang tinggi membuat mereka rugi karena ternyata laut tenang di dekat pantai. Anda …",
+   "o": [
+    "Menjelaskan wilayah peringatan dan memperjelas informasi lokal",
+    "Menyatakan nelayan tidak memahami informasi",
+    "Menghentikan peringatan",
+    "Mengabaikan keluhan",
+    "Meminta nelayan mengikuti peringatan apa pun kondisinya karena keselamatan lebih penting daripada pendapatan"
+   ],
+   "p": "Komunikasi dua arah memperbaiki relevansi informasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pilot muda meminta penjelasan briefing cuaca untuk penerbangan ke Wamena. Anda …",
+   "o": [
+    "Menjelaskan cuaca rute dan bandara dengan bahasa jelas",
+    "Memberikan dokumen tanpa penjelasan",
+    "Menyuruh membaca sendiri",
+    "Menyarankan membatalkan",
+    "Menjelaskan seluruh teori fisika awan yang mendasari pembentukan awan konvektif di pegunungan"
+   ],
+   "p": "Briefing yang ringkas dan jelas mendukung keputusan pilot."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media meminta wawancara tentang siklon tropis yang mendekat. Anda …",
+   "o": [
+    "Menyampaikan informasi resmi dan imbauan tindakan",
+    "Menolak",
+    "Memberikan perkiraan pribadi",
+    "Melebih-lebihkan agar warga waspada",
+    "Menjelaskan teori siklon tanpa imbauan"
+   ],
+   "p": "Komunikasi publik akurat dan berorientasi tindakan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Verifikasi menunjukkan TAF Anda sering melewatkan kabut pagi. Anda …",
+   "o": [
+    "Menganalisis kasus dan memperbaiki metode prakiraan",
+    "Menganggap kabut memang sulit diprakirakan sehingga tingkat kesalahan seperti itu wajar",
+    "Menyalahkan model",
+    "Selalu mencantumkan kabut",
+    "Menghentikan verifikasi"
+   ],
+   "p": "Perbaikan berbasis verifikasi meningkatkan mutu prakiraan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target ketepatan waktu penerbitan SIGMET belum tercapai. Anda …",
+   "o": [
+    "Menyederhanakan alur kerja dan melatih petugas",
+    "Meminta target diturunkan",
+    "Menyalahkan sistem",
+    "Menerbitkan SIGMET tanpa analisis agar cepat",
+    "Menunggu pusat memperbaiki sistem penyusunan SIGMET sebelum melakukan apa pun"
+   ],
+   "p": "Perbaikan proses dan kompetensi mendekatkan pada target."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda melihat potensi layanan prakiraan gelombang khusus untuk lintasan kapal perintis di Papua. Anda …",
+   "o": [
+    "Menyusun usulan dan uji coba bersama pengguna",
+    "Menunggu permintaan resmi",
+    "Membuat untuk teman saja",
+    "Menyimpan ide",
+    "Langsung meluncurkan layanan publik tanpa uji coba dan tanpa persetujuan pimpinan"
+   ],
+   "p": "Inisiatif dilakukan melalui uji coba dan jalur resmi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pilot pesawat kecil meminta briefing cuaca di luar jam operasi kantor. Anda …",
+   "o": [
+    "Melayani sesuai prosedur layanan di luar jam",
+    "Menolak",
+    "Menyuruh menunggu pagi",
+    "Meminta imbalan",
+    "Memberikan prakiraan lama"
+   ],
+   "p": "Layanan keselamatan penerbangan dijalankan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Nelayan tradisional tidak memahami informasi tinggi gelombang dalam meter. Anda …",
+   "o": [
+    "Menyampaikan dengan ukuran dan istilah yang mereka pahami",
+    "Meminta mereka belajar",
+    "Mengabaikan",
+    "Mengirim grafik",
+    "Menghentikan layanan kepada nelayan tradisional karena informasinya tidak dipahami"
+   ],
+   "p": "Layanan disesuaikan dengan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna meminta data angin bandara 10 tahun untuk studi landasan baru. Anda …",
+   "o": [
+    "Melayani sesuai prosedur permintaan data",
+    "Menolak",
+    "Memberikan data tanpa kendali mutu",
+    "Meminta imbalan pribadi",
+    "Memberikan data satu tahun saja"
+   ],
+   "p": "Layanan data mengikuti prosedur dan mutu."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum mahir membaca citra radar dual-polarisasi. Anda …",
+   "o": [
+    "Mempelajari dan berlatih dengan kasus nyata",
+    "Mengandalkan reflektivitas saja",
+    "Menunggu pelatihan",
+    "Meminta rekan membacanya",
+    "Menghindari tugas yang memerlukan analisis radar dual-polarisasi agar tidak salah"
+   ],
+   "p": "Pengembangan diri menutup kesenjangan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Prakirawan baru ragu menerbitkan SIGMET. Anda …",
+   "o": [
+    "Mendampingi beberapa kali dan memberi umpan balik",
+    "Menerbitkan untuknya",
+    "Membiarkan",
+    "Menegurnya",
+    "Menyuruh membaca manual"
+   ],
+   "p": "Pendampingan membangun kepercayaan diri dan kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti pelatihan meteorologi penerbangan WMO. Setelah kembali Anda …",
+   "o": [
+    "Membagikan materi dan praktik baik kepada tim",
+    "Menyimpannya",
+    "Menunggu ditanya",
+    "Menceritakan perjalanan",
+    "Mengirim materi tanpa penjelasan kepada seluruh pegawai melalui grup percakapan kantor"
+   ],
+   "p": "Berbagi pengetahuan meningkatkan kapasitas tim."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format TAF berubah sesuai amandemen ICAO terbaru. Anda …",
+   "o": [
+    "Mempelajari perubahan dan memastikan tim menerapkannya",
+    "Tetap memakai format lama",
+    "Menunggu teguran",
+    "Menerapkan sebagian",
+    "Menyerahkan kepada rekan"
+   ],
+   "p": "Perubahan standar internasional harus diterapkan konsisten."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Penyusunan METAR beralih ke sistem otomatis (AWOS). Beberapa pengamat khawatir kehilangan peran. Anda …",
+   "o": [
+    "Menjelaskan peran baru dalam pengawasan dan kendali mutu",
+    "Mengabaikan kekhawatiran",
+    "Menolak sistem otomatis",
+    "Mengurangi jumlah pengamat",
+    "Menyatakan bahwa pengamat tidak lagi dibutuhkan setelah sistem otomatis beroperasi penuh"
+   ],
+   "p": "Perubahan dikelola dengan memperjelas peran baru."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Anda dipindahkan dari prakiraan cuaca umum ke meteorologi penerbangan. Anda …",
+   "o": [
+    "Mempelajari regulasi dan produk penerbangan",
+    "Menolak",
+    "Bekerja seadanya",
+    "Menunggu pelatihan",
+    "Meminta kembali"
+   ],
+   "p": "Adaptasi proaktif pada tugas baru."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Radar menunjukkan sel badai bergerak ke bandara dalam 30 menit, tetapi METAR masih cerah. Anda …",
+   "o": [
+    "Menerbitkan peringatan bandara sesuai kriteria",
+    "Menunggu badai tiba",
+    "Menunggu laporan pilot",
+    "Mengubah METAR",
+    "Memberi tahu ATS secara lisan saja tanpa peringatan resmi"
+   ],
+   "p": "Peringatan berbasis pemantauan diterbitkan tepat waktu."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Model gelombang menunjukkan 2,6 m, tetapi pengamatan kapal melaporkan 1,5 m. Anda …",
+   "o": [
+    "Menimbang keduanya dan memutakhirkan informasi",
+    "Memakai model saja",
+    "Memakai laporan kapal saja",
+    "Mengabaikan keduanya",
+    "Menunggu"
+   ],
+   "p": "Keputusan memadukan model dan pengamatan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua permintaan briefing datang bersamaan: penerbangan medis darurat dan penerbangan wisata. Anda …",
+   "o": [
+    "Mendahulukan penerbangan medis darurat",
+    "Melayani sesuai urutan datang",
+    "Mendahulukan wisata karena lebih banyak penumpang",
+    "Menolak keduanya",
+    "Melayani yang membayar lebih"
+   ],
+   "p": "Prioritas berdasarkan urgensi keselamatan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Pengelola bandara mengusulkan pemindahan taman alat ke lokasi yang mengganggu keterwakilan pengamatan. Anda …",
+   "o": [
+    "Menjelaskan persyaratan teknis dan mencari lokasi bersama",
+    "Menyetujui karena lahan milik bandara",
+    "Menolak keras tanpa penjelasan",
+    "Melapor ke pusat agar pengelola bandara ditegur karena mengusulkan pemindahan tanpa berkoordinasi",
+    "Menunda jawaban"
+   ],
+   "p": "Kerjasama yang baik menyampaikan kebutuhan teknis dan mencari solusi bersama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Nelayan dari berbagai suku di pelabuhan sering salah paham tentang informasi cuaca. Anda …",
+   "o": [
+    "Mengadakan pertemuan bersama dengan penerjemah lokal",
+    "Membuat informasi terpisah per suku",
+    "Membiarkan",
+    "Mengirim brosur",
+    "Mengutamakan suku mayoritas karena jumlah nelayan mereka paling banyak di pelabuhan tersebut"
+   ],
+   "p": "Pertemuan bersama membangun pemahaman yang sama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pilot asing berbicara dengan nada merendahkan terhadap petugas lokal. Anda …",
+   "o": [
+    "Tetap profesional dan menegaskan rasa saling hormat",
+    "Membalas dengan kasar agar pilot tersebut tidak mengulangi sikapnya",
+    "Menolak melayani",
+    "Melapor ke media",
+    "Diam saja"
+   ],
+   "p": "Profesionalisme dan saling hormat dijaga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan di kantor meteorologi bandara berasal dari berbagai daerah dan beda kebiasaan makan. Anda menyusun acara syukuran. Anda …",
+   "o": [
+    "Menyediakan menu yang dapat dinikmati semua",
+    "Menyediakan menu daerah Anda saja",
+    "Membatalkan acara",
+    "Meminta setiap orang membawa makanan sendiri-sendiri",
+    "Menyerahkan kepada katering tanpa memperhatikan kebutuhan pantangan makanan rekan"
+   ],
+   "p": "Memperhatikan kebutuhan semua menumbuhkan kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat pesisir memiliki tanda alam tradisional untuk membaca cuaca laut. Anda …",
+   "o": [
+    "Mempelajarinya dan memadukan dengan informasi BMKG",
+    "Menganggapnya takhayul",
+    "Melarang",
+    "Mengabaikan",
+    "Menyarankan mereka hanya mengikuti informasi BMKG dan meninggalkan pengetahuan tradisional"
+   ],
+   "p": "Memadukan pengetahuan lokal memperkuat penerimaan informasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang taruna dari Papua ditertawakan karena logatnya saat magang di kantor Anda. Anda …",
+   "o": [
+    "Menegur yang menertawakan dan mendukung taruna",
+    "Ikut tertawa",
+    "Membiarkan",
+    "Menyarankan taruna mengubah logat",
+    "Memindahkan taruna ke kantor lain"
+   ],
+   "p": "Menghormati keragaman bahasa adalah sikap kebangsaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kampung nelayan beragama berbeda ingin dilibatkan dalam doa keselamatan melaut. Anda …",
+   "o": [
+    "Mengusulkan doa bersama sesuai keyakinan masing-masing",
+    "Menolak",
+    "Mengundang satu agama",
+    "Membatalkan doa",
+    "Menyerahkan kepada kepala kampung untuk menentukan siapa yang boleh hadir dalam acara"
+   ],
+   "p": "Doa bersama yang inklusif menghormati keragaman."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan sosialisasi cuaca maritim hanya dilakukan di pelabuhan besar. Anda …",
+   "o": [
+    "Mengusulkan juga ke kampung nelayan kecil",
+    "Setuju",
+    "Membatalkan",
+    "Meminta nelayan datang",
+    "Menyerahkan kepada dinas"
+   ],
+   "p": "Pemerataan layanan menjangkau kelompok terpinggirkan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menolak bertugas jaga malam bersama pegawai baru dari suku tertentu. Anda …",
+   "o": [
+    "Mengajak berdialog dan menegaskan profesionalisme",
+    "Menuruti",
+    "Membiarkan",
+    "Melaporkan",
+    "Mengatur jadwal agar keduanya tidak pernah bertugas bersama untuk menghindari keributan"
+   ],
+   "p": "Dialog mengatasi prasangka."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penumpang kapal dari pulau terpencil tidak mendapat informasi penundaan karena tidak memiliki ponsel. Anda …",
+   "o": [
+    "Mengusulkan papan informasi dan pengumuman di pelabuhan",
+    "Membiarkan",
+    "Menyarankan membeli ponsel",
+    "Menyerahkan kepada operator kapal karena pemberitahuan penumpang adalah tanggung jawab mereka",
+    "Mengabaikan"
+   ],
+   "p": "Informasi harus menjangkau semua penumpang."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam forum maritim, perwakilan nelayan perempuan tidak diberi kesempatan bicara. Anda …",
+   "o": [
+    "Mengusulkan agar mereka diberi kesempatan",
+    "Membiarkan",
+    "Mengakhiri forum",
+    "Meminta mereka menulis",
+    "Menyarankan mereka mengirim perwakilan laki-laki agar suaranya lebih didengar dalam forum"
+   ],
+   "p": "Kesempatan yang setara adalah wujud keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petugas bandara dari daerah lain belum memahami adat setempat saat ada upacara adat di sekitar bandara. Anda …",
+   "o": [
+    "Menjelaskan adat dan cara menghormatinya",
+    "Membiarkan",
+    "Menertawakan",
+    "Melarangnya keluar",
+    "Melaporkan"
+   ],
+   "p": "Membantu rekan memahami adat mencegah kesalahpahaman."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kelompok nelayan pendatang dan lokal berselisih soal wilayah tangkap saat musim gelombang tinggi. Anda …",
+   "o": [
+    "Memberikan informasi cuaca yang sama kepada semua pihak secara netral",
+    "Memihak nelayan lokal",
+    "Memihak pendatang",
+    "Menolak memberi informasi",
+    "Meminta aparat mengusir pendatang dari wilayah tangkap selama musim gelombang tinggi"
+   ],
+   "p": "Netralitas informasi menjaga kepercayaan semua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang rekan penyandang disabilitas ingin ikut tugas lapangan pengamatan pantai. Anda …",
+   "o": [
+    "Mengatur dukungan agar ia dapat ikut",
+    "Menolak",
+    "Memberi tugas kantor saja",
+    "Membiarkan tanpa dukungan",
+    "Menyarankannya mengundurkan diri dari tugas lapangan demi keselamatannya sendiri"
+   ],
+   "p": "Inklusi berarti memberi dukungan yang sesuai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup percakapan kantor dipakai untuk menyebarkan berita yang memojokkan kelompok tertentu. Anda …",
+   "o": [
+    "Mengingatkan anggota grup untuk menjaga kerukunan",
+    "Ikut menyebarkan",
+    "Diam",
+    "Keluar dari grup",
+    "Menyebarkan berita tandingan yang memojokkan kelompok lain agar seimbang"
+   ],
+   "p": "Menjaga ruang bersama tetap rukun adalah tanggung jawab bersama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anak-anak nelayan ingin belajar membaca informasi cuaca. Anda …",
+   "o": [
+    "Mengadakan kegiatan belajar sederhana di kampung",
+    "Menolak",
+    "Menyuruh ke kantor",
+    "Mengirim brosur",
+    "Menunda"
+   ],
+   "p": "Edukasi generasi muda membangun budaya keselamatan."
+  }
+ ]
+}
