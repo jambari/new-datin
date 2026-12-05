@@ -307,15 +307,15 @@
   {
    "k": "T",
    "t": "Keamanan siber",
-   "q": "Prinsip least privilege berarti …",
+   "q": "Autentikasi multi-faktor (MFA) untuk akses jarak jauh ke server pengolahan operasional bertujuan …",
    "o": [
-    "setiap pengguna hanya diberi hak akses minimum yang diperlukan",
-    "semua pengguna diberi hak administrator",
-    "akses dibuka bagi siapa saja",
-    "kata sandi dibagikan bersama",
-    "hak akses diberikan menurut senioritas jabatan sehingga pejabat senior memiliki akses penuh"
+    "mencegah akses walau kata sandi bocor",
+    "mempercepat proses masuk ke server",
+    "mengganti kebutuhan pembaruan perangkat lunak dan firewall",
+    "mengurangi jumlah pengguna",
+    "menghapus kebutuhan kata sandi sehingga teknisi cukup memakai alamat IP yang terdaftar"
    ],
-   "p": "Membatasi hak akses mengurangi dampak akun yang disusupi."
+   "p": "Faktor kedua seperti token atau aplikasi autentikator membuat kata sandi curian saja tidak cukup untuk masuk."
   },
   {
    "k": "T",

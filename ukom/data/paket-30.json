@@ -1,0 +1,1309 @@
+{
+ "nomor": 30,
+ "judul": "Observatorium Geomagnet dan Cuaca Antariksa Terapan",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_madya",
+ "tema": "Perhitungan komponen dan baseline magnet, pengukuran absolut dan kendali mutu observatorium, indeks K, Kp, ap, Ap, Dst dan SYM-H, flare dan skala NOAA, CME dan angin surya, ionosfer ekuator, TEC dan sintilasi GNSS, pulsasi geomagnet, serta layanan cuaca antariksa bagi pengguna",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Komponen magnet",
+   "q": "Pada suatu saat X = 38.000 nT dan Y = 1.000 nT. Deklinasi magnetnya sekitar …",
+   "o": [
+    "1,5° timur",
+    "1,5° barat",
+    "15° timur",
+    "0,15° timur",
+    "38° timur karena deklinasi sebanding dengan nilai X dibagi seribu"
+   ],
+   "p": "D = arctan(Y/X) = arctan(0,0263) ≈ 1,5°; Y positif berarti deklinasi timur."
+  },
+  {
+   "k": "T",
+   "t": "Komponen magnet",
+   "q": "Bila H = 38.000 nT dan Z = −10.000 nT, intensitas total F sekitar …",
+   "o": [
+    "39.300 nT",
+    "28.000 nT",
+    "48.000 nT",
+    "38.000 nT",
+    "10.000 nT karena F hanya ditentukan oleh komponen vertikal di lintang rendah"
+   ],
+   "p": "F = √(H² + Z²) = √(1,444×10⁹ + 10⁸) ≈ 39.294 nT."
+  },
+  {
+   "k": "T",
+   "t": "Komponen magnet",
+   "q": "Dengan H = 38.000 nT dan Z = −10.000 nT, inklinasi magnetnya sekitar …",
+   "o": [
+    "−14,7°",
+    "+14,7°",
+    "−75,3°",
+    "0°",
+    "+75,3° karena inklinasi diukur dari arah vertikal ke bawah"
+   ],
+   "p": "I = arctan(Z/H) = arctan(−0,263) ≈ −14,7°; negatif berarti medan mengarah ke atas, khas belahan selatan magnet."
+  },
+  {
+   "k": "T",
+   "t": "Baseline",
+   "q": "Pengukuran absolut memberi H = 38.512,4 nT, sedangkan variometer pada saat yang sama menunjukkan 312,4 nT. Baseline H adalah …",
+   "o": [
+    "38.200,0 nT",
+    "38.824,8 nT",
+    "312,4 nT",
+    "38.512,4 nT",
+    "0 nT karena variometer sudah mengukur nilai absolut"
+   ],
+   "p": "Baseline = nilai absolut − pembacaan variometer = 38.512,4 − 312,4 = 38.200,0 nT."
+  },
+  {
+   "k": "T",
+   "t": "Baseline",
+   "q": "Lompatan mendadak pada baseline variometer tanpa perubahan pada pengukuran absolut paling mungkin disebabkan oleh …",
+   "o": [
+    "gangguan pada variometer seperti pergeseran sensor atau penggantian komponen",
+    "badai geomagnet",
+    "variasi sekuler",
+    "variasi harian Sq",
+    "elektrojet ekuator yang menguat setiap siang hari"
+   ],
+   "p": "Lompatan harus dicatat dan dikoreksi dengan pengukuran absolut tambahan."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Selisih ΔF antara F dari magnetometer skalar (PPM/Overhauser) dan F yang dihitung dari komponen vektor variometer dipakai untuk …",
+   "o": [
+    "memantau kestabilan baseline dan kualitas data vektor",
+    "menghitung indeks K",
+    "menentukan deklinasi",
+    "mengukur badai",
+    "menghitung variasi sekuler tahunan secara langsung tanpa pengukuran absolut"
+   ],
+   "p": "ΔF yang stabil menunjukkan variometer dan baseline konsisten; perubahan mendadak menandakan masalah."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Pengukuran absolut DI-flux dilakukan pada empat posisi teleskop (atas/bawah, sensor menghadap timur/barat) untuk …",
+   "o": [
+    "menghilangkan pengaruh offset sensor dan galat penjajaran",
+    "mempercepat pengukuran",
+    "mengukur F",
+    "mengurangi jumlah data",
+    "menghemat baterai theodolite selama pengukuran di lapangan"
+   ],
+   "p": "Kombinasi posisi membuat galat sistematik saling meniadakan."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Arah utara geografis acuan (azimut tanda) di observatorium ditentukan dengan …",
+   "o": [
+    "pengamatan Matahari atau GNSS",
+    "kompas magnet",
+    "peta jalan",
+    "arah angin dominan",
+    "arah bangunan kantor yang dianggap sudah sejajar utara"
+   ],
+   "p": "Kompas tidak dapat dipakai karena justru deklinasi yang hendak diukur."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Koefisien suhu variometer fluxgate ditentukan agar …",
+   "o": [
+    "variasi semu akibat perubahan suhu ruang sensor dapat dikoreksi",
+    "suhu udara dapat diukur",
+    "indeks K dapat dihitung tanpa data",
+    "deklinasi tidak berubah",
+    "sensor dapat dipasang di luar ruangan tanpa pelindung"
+   ],
+   "p": "Pencatatan suhu sensor dan elektronik merupakan bagian standar observatorium."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Data detik INTERMAGNET diubah menjadi nilai menit dengan …",
+   "o": [
+    "filter digital Gauss yang berpusat pada menit",
+    "mengambil satu sampel per menit",
+    "rata-rata harian",
+    "nilai maksimum per menit",
+    "nilai minimum per menit agar spike tidak terlihat"
+   ],
+   "p": "Filter standar mencegah aliasing dari variasi frekuensi tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Kendali mutu",
+   "q": "Kendaraan yang lewat dekat ruang variometer menimbulkan …",
+   "o": [
+    "gangguan lokal singkat yang tidak terlihat di observatorium lain",
+    "badai geomagnet",
+    "pulsasi Pc5",
+    "variasi sekuler",
+    "kenaikan Kp global selama beberapa jam di seluruh dunia"
+   ],
+   "p": "Membandingkan dengan observatorium terdekat membantu membedakan gangguan lokal dan sinyal geofisika."
+  },
+  {
+   "k": "T",
+   "t": "Indeks K",
+   "q": "Skala batas indeks K berbanding lurus dengan L9. Untuk L9 = 500 nT, batas K adalah 0, 5, 10, 20, 40, 70, 120, 200, 330, 500. Bila L9 = 300 nT dan rentang gangguan terbesar dalam selang tiga jam adalah 50 nT, nilai K adalah …",
+   "o": [
+    "5",
+    "4",
+    "6",
+    "3",
+    "7"
+   ],
+   "p": "Batas dikali 0,6: 0, 3, 6, 12, 24, 42, 72, 120, 198, 300. Rentang 50 nT berada di antara 42 dan 72 sehingga K = 5."
+  },
+  {
+   "k": "T",
+   "t": "Indeks K",
+   "q": "Nilai K lokal di observatorium lintang rendah seperti Jayapura cenderung lebih kecil dari Kp pada saat yang sama karena …",
+   "o": [
+    "gangguan dari arus ionosfer lintang tinggi lebih lemah di lintang rendah",
+    "data lokal selalu salah",
+    "Kp dihitung dari satu stasiun",
+    "Jayapura tidak mengalami badai",
+    "variometer di lintang rendah tidak peka terhadap komponen H"
+   ],
+   "p": "Penetapan L9 dan perbandingan dengan indeks global harus mempertimbangkan perbedaan respons lintang."
+  },
+  {
+   "k": "T",
+   "t": "Indeks Kp",
+   "q": "Indeks Kp resmi saat ini diturunkan dari data …",
+   "o": [
+    "13 observatorium lintang subaurora",
+    "satu observatorium di ekuator",
+    "seluruh observatorium INTERMAGNET",
+    "satelit saja",
+    "empat observatorium Dst di lintang rendah"
+   ],
+   "p": "Kp diterbitkan oleh GFZ Potsdam."
+  },
+  {
+   "k": "T",
+   "t": "Indeks ap",
+   "q": "Nilai ap setara untuk Kp = 5o adalah …",
+   "o": [
+    "48",
+    "5",
+    "27",
+    "80",
+    "132"
+   ],
+   "p": "Contoh konversi: 4o = 27, 5o = 48, 6o = 80, 7o = 132."
+  },
+  {
+   "k": "T",
+   "t": "Indeks ap",
+   "q": "Indeks Ap harian dihitung sebagai …",
+   "o": [
+    "rata-rata delapan nilai ap dalam satu hari",
+    "jumlah Kp harian",
+    "nilai Kp maksimum",
+    "nilai Dst minimum",
+    "nilai ap tertinggi dalam satu hari dikalikan tiga"
+   ],
+   "p": "Ap bersifat linear sehingga dapat dirata-ratakan, sedangkan Kp kuasi-logaritmik."
+  },
+  {
+   "k": "T",
+   "t": "Indeks Dst",
+   "q": "Indeks Dst resmi dihitung dari …",
+   "o": [
+    "empat observatorium lintang rendah",
+    "satu observatorium kutub",
+    "13 observatorium subaurora",
+    "data satelit di L1",
+    "seluruh stasiun magnet di Indonesia yang dirata-ratakan"
+   ],
+   "p": "Variasi H dinormalisasi terhadap lintang magnet setelah Sq dan baseline dihilangkan."
+  },
+  {
+   "k": "T",
+   "t": "Indeks Dst",
+   "q": "Badai geomagnet dengan Dst minimum −150 nT umumnya diklasifikasikan sebagai …",
+   "o": [
+    "badai kuat (intense)",
+    "kondisi tenang",
+    "badai lemah",
+    "badai sedang",
+    "tidak dapat diklasifikasikan"
+   ],
+   "p": "Klasifikasi umum: sedang −50 sampai −100 nT, kuat di bawah −100 nT."
+  },
+  {
+   "k": "T",
+   "t": "Indeks Dst",
+   "q": "Perbedaan SYM-H dibanding Dst adalah …",
+   "o": [
+    "SYM-H beresolusi 1 menit",
+    "SYM-H dihitung harian",
+    "SYM-H hanya untuk kutub",
+    "SYM-H mengukur angin surya",
+    "SYM-H tidak memakai komponen H sama sekali"
+   ],
+   "p": "SYM-H berguna untuk melihat fase badai yang berlangsung cepat."
+  },
+  {
+   "k": "T",
+   "t": "Indeks Dst",
+   "q": "Kenaikan Dst positif singkat sebelum fase utama badai berkaitan dengan …",
+   "o": [
+    "kompresi magnetosfer oleh tekanan dinamik angin surya",
+    "arus cincin yang menguat dan menurunkan komponen H secara tajam",
+    "Sq",
+    "variasi sekuler",
+    "elektrojet aurora"
+   ],
+   "p": "Fase awal ini terlihat sebagai SSC atau SI di observatorium."
+  },
+  {
+   "k": "T",
+   "t": "Flare",
+   "q": "Flare kelas X1 berarti fluks sinar-X 1–8 Å yang diukur satelit GOES mencapai …",
+   "o": [
+    "10⁻⁴ W/m²",
+    "10⁻⁶ W/m²",
+    "10⁻⁵ W/m²",
+    "10⁻⁷ W/m²",
+    "10⁻² W/m²"
+   ],
+   "p": "Kelas C = 10⁻⁶, M = 10⁻⁵, X = 10⁻⁴ W/m²."
+  },
+  {
+   "k": "T",
+   "t": "Flare",
+   "q": "Dampak langsung flare besar pada sisi bumi yang disinari Matahari adalah …",
+   "o": [
+    "gangguan komunikasi radio HF akibat penyerapan di lapisan D",
+    "badai geomagnet dua hari kemudian",
+    "gempa",
+    "aurora di ekuator",
+    "gangguan yang hanya terasa di sisi malam bumi"
+   ],
+   "p": "Peningkatan ionisasi lapisan D terjadi dalam menit setelah flare (sudden ionospheric disturbance)."
+  },
+  {
+   "k": "T",
+   "t": "Skala NOAA",
+   "q": "Pada skala NOAA, gangguan radio R3 (kuat) berkaitan dengan flare kelas …",
+   "o": [
+    "X1",
+    "M1",
+    "M5",
+    "X10",
+    "C1"
+   ],
+   "p": "R1 = M1, R2 = M5, R3 = X1, R4 = X10, R5 = X20."
+  },
+  {
+   "k": "T",
+   "t": "Skala NOAA",
+   "q": "Badai geomagnet dengan Kp = 7 dikategorikan pada skala NOAA sebagai …",
+   "o": [
+    "G3",
+    "G1",
+    "G2",
+    "G4",
+    "G5"
+   ],
+   "p": "G1 = Kp 5, G2 = 6, G3 = 7, G4 = 8, G5 = 9."
+  },
+  {
+   "k": "T",
+   "t": "Skala NOAA",
+   "q": "Badai radiasi Matahari S1 ditetapkan saat fluks proton berenergi ≥ 10 MeV mencapai …",
+   "o": [
+    "10 pfu",
+    "1 pfu",
+    "100.000 pfu",
+    "0,1 pfu",
+    "1.000.000 pfu"
+   ],
+   "p": "Skala S meningkat per faktor 10: S2 = 100, S3 = 1.000, S4 = 10⁴, S5 = 10⁵ pfu."
+  },
+  {
+   "k": "T",
+   "t": "CME dan angin surya",
+   "q": "CME dengan kecepatan rata-rata 1.000 km/s menempuh jarak Matahari–Bumi (1,5 × 10⁸ km) dalam waktu sekitar …",
+   "o": [
+    "1,7 hari",
+    "8 menit, sama seperti cahaya",
+    "1,7 jam",
+    "17 hari",
+    "4 jam"
+   ],
+   "p": "1,5×10⁸ / 1.000 = 1,5×10⁵ s ≈ 42 jam ≈ 1,7 hari."
+  },
+  {
+   "k": "T",
+   "t": "CME dan angin surya",
+   "q": "Satelit pemantau angin surya di titik L1 (sekitar 1,5 juta km dari Bumi) memberi waktu peringatan untuk angin surya 400 km/s sekitar …",
+   "o": [
+    "1 jam",
+    "1 menit",
+    "1 hari",
+    "1 minggu",
+    "10 detik"
+   ],
+   "p": "1,5×10⁶ km / 400 km/s ≈ 3.750 s ≈ 1 jam."
+  },
+  {
+   "k": "T",
+   "t": "CME dan angin surya",
+   "q": "CME 'halo' pada citra koronagraf menunjukkan bahwa CME …",
+   "o": [
+    "mengarah ke atau menjauh dari Bumi",
+    "sangat kecil",
+    "tidak berbahaya",
+    "berada di sisi kanan Matahari",
+    "hanya terjadi saat minimum Matahari"
+   ],
+   "p": "Diperlukan data tambahan (misalnya pengamatan cakram Matahari) untuk memastikan arahnya ke Bumi."
+  },
+  {
+   "k": "T",
+   "t": "CME dan angin surya",
+   "q": "Badai geomagnet berulang sekitar 27 hari yang sering terjadi pada fase menurun siklus Matahari berkaitan dengan …",
+   "o": [
+    "aliran angin surya cepat dari lubang korona",
+    "CME tunggal",
+    "flare kelas X",
+    "gerhana Matahari yang terjadi secara berkala",
+    "variasi sekuler"
+   ],
+   "p": "Interaksi aliran cepat dan lambat membentuk CIR yang berulang seiring rotasi Matahari."
+  },
+  {
+   "k": "T",
+   "t": "CME dan angin surya",
+   "q": "Puncak siklus Matahari ke-25 terjadi sekitar …",
+   "o": [
+    "2024–2025",
+    "2008–2009",
+    "2014–2015",
+    "2030–2031",
+    "1999–2000"
+   ],
+   "p": "Pada fase puncak dan menurun, flare besar dan badai kuat lebih sering."
+  },
+  {
+   "k": "T",
+   "t": "Ionosfer",
+   "q": "Anomali ionisasi ekuator (EIA) ditandai dengan puncak kerapatan elektron pada sekitar …",
+   "o": [
+    "±15° lintang magnet",
+    "tepat di ekuator magnet",
+    "kutub magnet",
+    "±60° lintang magnet",
+    "seluruh lintang secara merata"
+   ],
+   "p": "Efek fountain akibat medan listrik timur dan medan magnet horizontal mengangkat plasma lalu menurunkannya ke kedua sisi."
+  },
+  {
+   "k": "T",
+   "t": "Ionosfer",
+   "q": "Gelembung plasma ekuator (EPB) di wilayah Indonesia paling sering terjadi …",
+   "o": [
+    "setelah Matahari terbenam pada bulan-bulan ekuinoks",
+    "pagi hari pada titik balik Matahari",
+    "siang hari",
+    "saat gerhana saja",
+    "hanya saat badai geomagnet kuat di tengah hari"
+   ],
+   "p": "EPB menyebabkan sintilasi GNSS dan gangguan komunikasi satelit pada malam hari."
+  },
+  {
+   "k": "T",
+   "t": "Ionosfer",
+   "q": "Hubungan kerapatan elektron puncak lapisan F2 dengan frekuensi kritis adalah NmF2 = 1,24 × 10¹⁰ × (foF2 dalam MHz)². Untuk foF2 = 10 MHz, NmF2 sekitar …",
+   "o": [
+    "1,24 × 10¹² elektron/m³",
+    "1,24 × 10¹⁰ elektron/m³",
+    "1,24 × 10¹¹ elektron/m³",
+    "1,24 × 10¹⁴ elektron/m³",
+    "12,4 elektron/m³"
+   ],
+   "p": "1,24×10¹⁰ × 100 = 1,24×10¹² m⁻³."
+  },
+  {
+   "k": "T",
+   "t": "Ionosfer",
+   "q": "Alat berbasis darat yang mengukur frekuensi kritis lapisan ionosfer dengan memancarkan gelombang radio vertikal adalah …",
+   "o": [
+    "ionosonda",
+    "magnetometer",
+    "seismometer",
+    "radiosonde",
+    "pyranometer"
+   ],
+   "p": "Ionogram menghasilkan foF2, hmF2, dan parameter lain."
+  },
+  {
+   "k": "T",
+   "t": "GNSS",
+   "q": "Penundaan ionosfer orde pertama pada sinyal GNSS sebesar 40,3 × TEC / f². Pada L1 (1.575,42 MHz) dengan TEC 50 TECU (1 TECU = 10¹⁶ el/m²), penundaannya sekitar …",
+   "o": [
+    "8 m",
+    "8 cm",
+    "80 m",
+    "0,8 m",
+    "800 m"
+   ],
+   "p": "40,3 × 5×10¹⁷ / (1,575×10⁹)² ≈ 8,1 m."
+  },
+  {
+   "k": "T",
+   "t": "GNSS",
+   "q": "Penerima GNSS dua frekuensi dapat menghilangkan sebagian besar galat ionosfer karena …",
+   "o": [
+    "penundaan ionosfer bergantung frekuensi",
+    "ionosfer tidak berpengaruh pada L2",
+    "kedua frekuensi tidak melewati ionosfer",
+    "satelit mengoreksi sendiri",
+    "troposfer membatalkan pengaruh ionosfer"
+   ],
+   "p": "Kombinasi bebas ionosfer (ionosphere-free) memanfaatkan sifat dispersif ionosfer."
+  },
+  {
+   "k": "T",
+   "t": "GNSS",
+   "q": "Indeks S4 mengukur …",
+   "o": [
+    "sintilasi amplitudo sinyal",
+    "sintilasi fase saja",
+    "TEC vertikal",
+    "medan magnet",
+    "kecepatan angin surya di titik L1"
+   ],
+   "p": "S4 adalah simpangan baku intensitas sinyal yang dinormalisasi; σφ untuk sintilasi fase."
+  },
+  {
+   "k": "T",
+   "t": "GNSS",
+   "q": "ROTI (Rate of TEC Index) dipakai untuk …",
+   "o": [
+    "mendeteksi ketidakteraturan ionosfer dari penerima GNSS biasa",
+    "menghitung indeks K",
+    "menentukan baseline magnet",
+    "mengukur flare",
+    "mengukur fluks proton di orbit geostasioner"
+   ],
+   "p": "ROTI dapat dihitung dari jaringan GNSS geodetik yang luas, termasuk di Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "GNSS",
+   "q": "Pengguna yang paling terdampak sintilasi ionosfer di Indonesia adalah …",
+   "o": [
+    "penentuan posisi presisi (RTK/PPP) dan komunikasi satelit",
+    "pengamat hujan manual",
+    "seismometer analog",
+    "termometer",
+    "pengguna radio FM lokal"
+   ],
+   "p": "Hilangnya penguncian sinyal (loss of lock) membuat solusi presisi tinggi gagal."
+  },
+  {
+   "k": "T",
+   "t": "Pulsasi",
+   "q": "Pulsasi geomagnet Pc3 memiliki periode sekitar …",
+   "o": [
+    "10–45 detik",
+    "0,2–5 detik",
+    "150–600 detik",
+    "1–2 jam",
+    "1 hari"
+   ],
+   "p": "Pc1 0,2–5 s, Pc3 10–45 s, Pc4 45–150 s, Pc5 150–600 s."
+  },
+  {
+   "k": "T",
+   "t": "Pulsasi",
+   "q": "Pulsasi Pi2 yang terekam di observatorium lintang rendah pada malam hari sering menandai …",
+   "o": [
+    "awal substorm magnetosfer",
+    "flare",
+    "gempa",
+    "variasi sekuler medan utama",
+    "Sq"
+   ],
+   "p": "Pi2 dipakai sebagai penanda waktu awal substorm."
+  },
+  {
+   "k": "T",
+   "t": "Pulsasi",
+   "q": "Untuk menganalisis pulsasi Pc3, laju sampel data magnet minimal yang memadai adalah …",
+   "o": [
+    "1 detik",
+    "1 menit",
+    "1 jam",
+    "1 hari",
+    "10 menit"
+   ],
+   "p": "Data menit tidak dapat merekam variasi berperiode puluhan detik."
+  },
+  {
+   "k": "T",
+   "t": "GIC",
+   "q": "Medan listrik geomagnet di permukaan yang memicu GIC bergantung pada …",
+   "o": [
+    "laju perubahan medan magnet dan konduktivitas bawah permukaan",
+    "jumlah bintik Matahari saja",
+    "suhu udara",
+    "curah hujan",
+    "nilai deklinasi"
+   ],
+   "p": "Impedansi magnetotelurik dipakai untuk menghitung medan listrik dari variasi magnet."
+  },
+  {
+   "k": "T",
+   "t": "GIC",
+   "q": "Walaupun badai di lintang rendah lebih lemah, risiko GIC di lintang rendah tetap perlu dikaji terutama saat …",
+   "o": [
+    "SSC kuat dan pengaruh elektrojet ekuator",
+    "kondisi tenang",
+    "malam tanpa badai ketika medan sangat tenang",
+    "gerhana",
+    "musim hujan"
+   ],
+   "p": "Perubahan cepat medan pada awal badai dapat menimbulkan GIC pada jaringan transmisi panjang."
+  },
+  {
+   "k": "T",
+   "t": "Satelit",
+   "q": "Misi satelit ESA yang terdiri atas tiga satelit untuk memetakan medan magnet bumi secara rinci adalah …",
+   "o": [
+    "Swarm",
+    "GRACE",
+    "Sentinel-1",
+    "Himawari",
+    "Landsat"
+   ],
+   "p": "Data Swarm membantu model medan utama, litosfer, dan arus ionosfer."
+  },
+  {
+   "k": "T",
+   "t": "Satelit",
+   "q": "Koronagraf LASCO pada wahana SOHO berfungsi untuk …",
+   "o": [
+    "mengamati CME dengan menutup cakram Matahari",
+    "mengukur medan magnet bumi dari orbit rendah di sekitar kutub",
+    "mengukur TEC",
+    "mengukur fluks sinar-X",
+    "mengukur angin surya di L1"
+   ],
+   "p": "Koronagraf meniru gerhana buatan agar korona yang redup dapat terlihat."
+  },
+  {
+   "k": "T",
+   "t": "Indeks surya",
+   "q": "Fluks radio Matahari F10.7 diukur pada panjang gelombang …",
+   "o": [
+    "10,7 cm",
+    "10,7 m",
+    "10,7 nm",
+    "10,7 µm",
+    "10,7 km"
+   ],
+   "p": "F10.7 dinyatakan dalam solar flux unit (sfu) dan dipakai sebagai masukan model ionosfer dan hambatan satelit."
+  },
+  {
+   "k": "T",
+   "t": "Layanan",
+   "q": "Sejak November 2019, ICAO mewajibkan informasi cuaca antariksa untuk penerbangan yang mencakup dampak terhadap …",
+   "o": [
+    "komunikasi HF, navigasi GNSS, dan radiasi",
+    "turbulensi",
+    "awan Cb",
+    "abu vulkanik",
+    "angin permukaan bandara dan jarak pandang landasan"
+   ],
+   "p": "Advisori diterbitkan pusat cuaca antariksa global yang ditunjuk ICAO."
+  },
+  {
+   "k": "T",
+   "t": "Layanan",
+   "q": "Pesan peringatan cuaca antariksa yang efektif bagi pengguna GNSS presisi di Indonesia sebaiknya memuat …",
+   "o": [
+    "waktu dan wilayah potensi sintilasi serta dampaknya",
+    "nilai Kp saja",
+    "jumlah bintik Matahari",
+    "rumus TEC",
+    "foto koronagraf"
+   ],
+   "p": "Informasi dampak lebih berguna bagi pengguna dibanding indeks mentah."
+  },
+  {
+   "k": "T",
+   "t": "Layanan",
+   "q": "Prakiraan badai geomagnet dari CME sulit akurat terutama karena …",
+   "o": [
+    "arah Bz medan magnet CME baru diketahui saat melewati L1",
+    "kecepatan CME tidak dapat diukur",
+    "CME tidak pernah mencapai Bumi",
+    "Kp tidak dapat dihitung",
+    "aktivitas Matahari selalu konstan"
+   ],
+   "p": "Bz selatan menentukan efektivitas rekoneksi dan kekuatan badai."
+  },
+  {
+   "k": "T",
+   "t": "Variasi sekuler",
+   "q": "Rata-rata tahunan observatorium dipakai untuk …",
+   "o": [
+    "memantau variasi sekuler dan mendeteksi geomagnetic jerk",
+    "menghitung indeks K",
+    "menentukan Sq harian di setiap hari dalam setahun tanpa memerlukan data jam",
+    "menghitung TEC",
+    "mengukur flare"
+   ],
+   "p": "Rata-rata tahunan dari data definitif menjadi masukan model medan utama seperti IGRF."
+  },
+  {
+   "k": "T",
+   "t": "Variasi sekuler",
+   "q": "Geomagnetic jerk adalah …",
+   "o": [
+    "perubahan mendadak laju percepatan variasi sekuler",
+    "badai geomagnet besar",
+    "pulsasi Pc5",
+    "flare kelas X",
+    "lompatan baseline akibat sensor"
+   ],
+   "p": "Jerk berasal dari dinamika inti luar dan terlihat sebagai perubahan kemiringan tren variasi sekuler."
+  },
+  {
+   "k": "T",
+   "t": "Survei",
+   "q": "Peta deklinasi untuk navigasi dan landasan pacu perlu diperbarui berkala karena …",
+   "o": [
+    "variasi sekuler mengubah deklinasi dari tahun ke tahun",
+    "badai geomagnet mengubahnya permanen",
+    "deklinasi tetap",
+    "landasan bergerak",
+    "satelit GNSS berpindah orbit"
+   ],
+   "p": "Nilai deklinasi di peta selalu disertai epoch dan laju perubahan tahunan."
+  },
+  {
+   "k": "T",
+   "t": "Survei",
+   "q": "Repeat station dalam survei magnet nasional adalah …",
+   "o": [
+    "titik ukur yang diukur ulang berkala untuk memantau variasi sekuler regional",
+    "stasiun seismik",
+    "stasiun hujan",
+    "stasiun GNSS kontinu",
+    "observatorium permanen"
+   ],
+   "p": "Repeat station melengkapi observatorium dalam pembuatan peta magnet nasional."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan",
+   "q": "Data definitif observatorium berbeda dari data variasi kuasi-definitif karena …",
+   "o": [
+    "baseline final telah ditetapkan dari seluruh pengukuran absolut satu tahun",
+    "data definitif tidak dikoreksi",
+    "data definitif hanya data detik",
+    "data variasi lebih akurat",
+    "data definitif tidak memuat badai"
+   ],
+   "p": "Data kuasi-definitif diterbitkan cepat dengan baseline sementara yang mendekati final."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan",
+   "q": "Bila badai geomagnet terjadi, nilai data yang berubah besar sebaiknya …",
+   "o": [
+    "dipertahankan karena merupakan sinyal alami",
+    "dihapus sebagai spike",
+    "dihaluskan",
+    "diganti nilai hari tenang agar rekaman bersih dari gangguan",
+    "dibagi dua"
+   ],
+   "p": "Membedakan sinyal alami dari gangguan lokal memerlukan perbandingan antarobservatorium."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan",
+   "q": "Untuk memastikan perubahan medan di observatorium Jayapura berasal dari badai global, analis membandingkan dengan …",
+   "o": [
+    "observatorium lain di lintang serupa dan indeks global",
+    "data hujan",
+    "data gempa",
+    "data suhu",
+    "data pasang surut"
+   ],
+   "p": "Sinyal global muncul serentak di banyak observatorium."
+  },
+  {
+   "k": "T",
+   "t": "Kerja sama",
+   "q": "Lembaga di Indonesia yang memiliki pusat layanan cuaca antariksa dan pengamatan ionosfer bersama BMKG adalah …",
+   "o": [
+    "BRIN",
+    "BMKG saja tanpa mitra",
+    "BNPB",
+    "BIG",
+    "BPPT sebagai lembaga yang masih berdiri sendiri"
+   ],
+   "p": "Kolaborasi data magnet BMKG dan data ionosfer BRIN memperkuat layanan nasional."
+  },
+  {
+   "k": "T",
+   "t": "Kerja sama",
+   "q": "Syarat observatorium magnet untuk menjadi anggota INTERMAGNET antara lain …",
+   "o": [
+    "memenuhi standar resolusi, akurasi baseline, dan pengiriman data tepat waktu",
+    "memiliki gedung besar",
+    "berada di ibu kota",
+    "memiliki satelit sendiri",
+    "hanya memakai magnetometer proton"
+   ],
+   "p": "Standar INTERMAGNET menjamin data dapat dipakai bersama untuk penelitian global."
+  },
+  {
+   "k": "T",
+   "t": "Indeks K",
+   "q": "Selang indeks K ketiga dalam satu hari UT di observatorium Jayapura (UTC+9) berlangsung pada waktu setempat …",
+   "o": [
+    "15.00–18.00 WIT",
+    "06.00–09.00 WIT",
+    "09.00–12.00 WIT",
+    "00.00–03.00 WIT",
+    "18.00–21.00 WIT karena waktu setempat sembilan jam lebih lambat dari UT"
+   ],
+   "p": "Selang ketiga adalah 06–09 UT; ditambah 9 jam menjadi 15.00–18.00 WIT."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pengukuran absolut bulan lalu terlewat karena alat rusak. Laporan meminta baseline. Anda …",
+   "o": [
+    "Mencatat kekosongan dan menandai baseline sebagai interpolasi",
+    "Mengarang nilai pengukuran",
+    "Menyalin bulan sebelumnya tanpa catatan",
+    "Menunda laporan",
+    "Mengarang nilai lalu memperbaikinya diam-diam bila ada pengukuran baru"
+   ],
+   "p": "Kejujuran data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pimpinan meminta informasi 'badai Matahari berbahaya' disebar untuk menarik perhatian media. Anda …",
+   "o": [
+    "Menyampaikan informasi sesuai tingkat ancaman",
+    "Menuruti",
+    "Menolak berbicara",
+    "Membesar-besarkan sedikit",
+    "Menyebarkan informasi dramatis agar masyarakat lebih waspada"
+   ],
+   "p": "Informasi akurat."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan baseline pada data definitif yang sudah dikirim ke INTERMAGNET. Anda …",
+   "o": [
+    "Mengirim versi perbaikan dengan catatan",
+    "Membiarkan",
+    "Menunggu ditemukan pihak lain",
+    "Menghapus data",
+    "Memperbaiki hanya data internal tanpa memberi tahu INTERMAGNET"
+   ],
+   "p": "Tanggung jawab data."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BRIN mengajak berbagi data magnet dan ionosfer untuk layanan bersama. Anda …",
+   "o": [
+    "Mendukung dengan perjanjian kerja sama yang jelas",
+    "Menolak",
+    "Memberi data tanpa perjanjian",
+    "Menunda",
+    "Meminta BRIN menyerahkan seluruh datanya lebih dulu sebelum BMKG memberi data"
+   ],
+   "p": "Kolaborasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Operator jaringan listrik ingin memahami risiko GIC. Anda …",
+   "o": [
+    "Menawarkan kajian bersama dengan data observatorium",
+    "Menolak",
+    "Mengirim data mentah",
+    "Menyatakan tidak ada risiko",
+    "Menyarankan membaca jurnal internasional tentang GIC di lintang tinggi"
+   ],
+   "p": "Kerja sama sektor."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Observatorium lain di Indonesia memakai metode baseline berbeda. Anda …",
+   "o": [
+    "Mengusulkan harmonisasi prosedur",
+    "Mempertahankan metode sendiri",
+    "Mengabaikan",
+    "Mengkritik",
+    "Meminta semua mengikuti metode Anda tanpa diskusi"
+   ],
+   "p": "Standardisasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga panik membaca berita badai Matahari akan mematikan semua listrik. Anda …",
+   "o": [
+    "Menjelaskan dampak sebenarnya dengan bahasa sederhana",
+    "Membiarkan",
+    "Menyalahkan media",
+    "Menyatakan tidak ada badai",
+    "Menyarankan warga menyiapkan genset untuk berjaga-jaga"
+   ],
+   "p": "Meluruskan informasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengguna GNSS presisi menanyakan gangguan sinyal malam hari. Anda …",
+   "o": [
+    "Menjelaskan sintilasi ionosfer dan waktu rawannya",
+    "Menyalahkan alatnya",
+    "Menolak",
+    "Mengirim makalah",
+    "Menyarankan membeli penerima GNSS yang lebih mahal"
+   ],
+   "p": "Edukasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan bertanya manfaat observatorium magnet bagi masyarakat. Anda …",
+   "o": [
+    "Menjelaskan manfaat untuk navigasi, survei, dan cuaca antariksa",
+    "Menjelaskan teori dinamo",
+    "Menyerahkan laporan teknis",
+    "Menolak",
+    "Menyatakan manfaatnya hanya untuk riset internasional"
+   ],
+   "p": "Komunikasi manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Data magnet sering terlambat dikirim ke INTERMAGNET. Anda …",
+   "o": [
+    "Mengotomatisasi pengiriman dan pemantauan",
+    "Mengirim bila sempat",
+    "Mengabaikan",
+    "Menyalahkan jaringan",
+    "Mengirim seluruh data sekaligus di akhir tahun"
+   ],
+   "p": "Perbaikan proses."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Indeks K lokal belum pernah divalidasi. Anda …",
+   "o": [
+    "Membandingkan dengan observatorium dan indeks global",
+    "Mengabaikan",
+    "Menghentikan perhitungan",
+    "Menunggu pusat",
+    "Menyalin nilai Kp sebagai K lokal"
+   ],
+   "p": "Validasi produk."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Unit Anda belum memiliki produk cuaca antariksa untuk pengguna. Anda …",
+   "o": [
+    "Merancang produk sederhana bersama pengguna",
+    "Menunggu instruksi",
+    "Menyalin produk luar negeri",
+    "Mengabaikan",
+    "Mengunggah grafik mentah ke situs web tanpa penjelasan"
+   ],
+   "p": "Inisiatif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Perusahaan survei meminta nilai deklinasi lokasi proyek. Anda …",
+   "o": [
+    "Memberikan nilai dengan epoch dan ketidakpastian",
+    "Menolak",
+    "Memberi nilai tanpa keterangan",
+    "Meminta imbalan",
+    "Menyarankan memakai aplikasi ponsel"
+   ],
+   "p": "Layanan informatif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Operator penerbangan meminta informasi cuaca antariksa saat badai kuat. Anda …",
+   "o": [
+    "Memberikan informasi dan merujuk advisori resmi ICAO",
+    "Menolak",
+    "Menebak dampaknya",
+    "Menunda",
+    "Menyarankan membatalkan semua penerbangan"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai analisis data GNSS untuk ionosfer. Anda …",
+   "o": [
+    "Belajar dan berkolaborasi dengan pakar",
+    "Menghindari",
+    "Menunggu pelatihan",
+    "Meminta rekan mengerjakan",
+    "Memakai hasil luar negeri tanpa pemahaman"
+   ],
+   "p": "Belajar mandiri."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat baru belum terampil mengukur DI-flux. Anda …",
+   "o": [
+    "Melatih langsung dengan pengukuran bersama",
+    "Membiarkan",
+    "Mengukur untuknya terus",
+    "Menegur",
+    "Memberinya manual dalam bahasa asing untuk dipelajari sendiri"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menghadiri workshop IAGA. Setelahnya Anda …",
+   "o": [
+    "Membagikan materi dan menerapkan perbaikan",
+    "Menyimpan materi",
+    "Menunggu ditanya",
+    "Mengunggah foto",
+    "Menceritakan perjalanan dan suasana workshop"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Observatorium beralih dari data menit ke data detik. Anda …",
+   "o": [
+    "Menyiapkan prosedur dan pelatihan",
+    "Menolak",
+    "Menunggu",
+    "Mengabaikan",
+    "Memakai data menit saja karena sudah terbiasa"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Variometer lama diganti model baru. Anda …",
+   "o": [
+    "Melakukan pengukuran paralel dan mencatat metadata",
+    "Langsung mengganti",
+    "Menolak",
+    "Menunggu teknisi",
+    "Membuang alat lama"
+   ],
+   "p": "Kontinuitas data."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data menunjukkan badai berlangsung tetapi beberapa stasiun mati. Anda …",
+   "o": [
+    "Memakai stasiun yang tersedia dan menjelaskan keterbatasannya",
+    "Menunda informasi",
+    "Menebak",
+    "Mengabaikan",
+    "Menunggu semua stasiun pulih"
+   ],
+   "p": "Keputusan dalam keterbatasan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Proyek konstruksi baja akan dibangun 200 m dari observatorium. Anda …",
+   "o": [
+    "Mengkaji dampaknya dan berkoordinasi dengan pemda",
+    "Membiarkan",
+    "Menolak tanpa kajian",
+    "Memindahkan observatorium ke lokasi lain yang lebih sepi",
+    "Menunggu data terganggu"
+   ],
+   "p": "Melindungi kualitas data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan mengusulkan menghapus satu hari data badai agar grafik bulanan tampak 'bersih'. Anda …",
+   "o": [
+    "Menolak dan menjelaskan pentingnya data badai",
+    "Menyetujui",
+    "Menghapus sebagian",
+    "Menyimpan dua versi",
+    "Menyetujui asalkan data asli tetap disimpan di komputer pribadi"
+   ],
+   "p": "Integritas data."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media meminta Anda memprediksi tanggal badai geomagnet besar berikutnya. Anda …",
+   "o": [
+    "Menjelaskan keterbatasan prakiraan dan cara memantau peringatan",
+    "Memberi tanggal perkiraan",
+    "Menolak wawancara",
+    "Menyatakan tidak akan ada badai",
+    "Menyebut tanggal puncak siklus Matahari sebagai tanggal badai besar berikutnya"
+   ],
+   "p": "Komunikasi jujur."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Pengukuran absolut sering tertunda karena cuaca. Anda …",
+   "o": [
+    "Menyusun jadwal fleksibel dengan cadangan waktu",
+    "Mengurangi frekuensi pengukuran",
+    "Mengabaikan",
+    "Menunggu cuaca ideal",
+    "Melakukan pengukuran di dalam kantor yang berdekatan dengan peralatan elektronik"
+   ],
+   "p": "Perencanaan kerja."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua sumber memberi nilai Kp prakiraan berbeda saat operator satelit meminta saran. Anda …",
+   "o": [
+    "Menyampaikan kedua prakiraan dan ketidakpastiannya",
+    "Memilih yang terendah",
+    "Memilih yang tertinggi",
+    "Menunda",
+    "Merata-ratakan dan menyampaikannya sebagai nilai pasti tanpa penjelasan"
+   ],
+   "p": "Keputusan dalam ketidakpastian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga sekitar observatorium ingin membangun rumah dengan rangka baja. Anda …",
+   "o": [
+    "Berdialog dan mencari solusi bersama",
+    "Melarang keras",
+    "Mengabaikan",
+    "Meminta aparat",
+    "Menyarankan warga pindah ke tempat lain"
+   ],
+   "p": "Hubungan baik dengan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat menafsirkan aurora atau fenomena langit sebagai pertanda. Anda …",
+   "o": [
+    "Menghormati dan memberi penjelasan ilmiah dengan santun",
+    "Menertawakan",
+    "Mengabaikan",
+    "Melarang",
+    "Menyebut kepercayaan itu salah"
+   ],
+   "p": "Menghormati budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim observatorium berasal dari berbagai daerah dan agama. Anda …",
+   "o": [
+    "Membangun kebersamaan dan saling menghormati",
+    "Membentuk kelompok",
+    "Mengabaikan",
+    "Membeda-bedakan",
+    "Membagi tugas berdasarkan agama agar tidak ada gesekan"
+   ],
+   "p": "Kerja tim beragam."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pelajar daerah ingin berkunjung ke observatorium. Anda …",
+   "o": [
+    "Menyambut dan memberi penjelasan menarik",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Membatasi pelajar dari kota"
+   ],
+   "p": "Edukasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama ingin cuti hari raya saat jadwal pengukuran absolut. Anda …",
+   "o": [
+    "Menggantikan jadwalnya",
+    "Menolak",
+    "Menyindir",
+    "Mengabaikan",
+    "Memotong penilaian kinerjanya"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan diragukan mampu mengukur DI-flux. Anda …",
+   "o": [
+    "Memberi kesempatan dan dukungan",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memberinya tugas kantor saja agar aman"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup kerja dipakai menyebar ujaran kebencian. Anda …",
+   "o": [
+    "Mengingatkan dan meluruskan",
+    "Ikut menyebar agar tidak dianggap berbeda",
+    "Diam",
+    "Keluar",
+    "Membalas"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontribusi teknisi lokal observatorium tidak disebut dalam publikasi. Anda …",
+   "o": [
+    "Memastikan kontribusinya diakui",
+    "Membiarkan",
+    "Mengklaim",
+    "Diam",
+    "Menyebut kontribusinya secara lisan saja"
+   ],
+   "p": "Pengakuan adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan pendatang belum terbiasa dengan kehidupan di Papua. Anda …",
+   "o": [
+    "Membantunya beradaptasi",
+    "Menakut-nakuti",
+    "Mengabaikan",
+    "Menertawakan",
+    "Menyarankannya pindah ke daerah asal"
+   ],
+   "p": "Kepedulian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sosialisasi cuaca antariksa hanya di kota besar. Anda …",
+   "o": [
+    "Mengusulkan kegiatan di daerah",
+    "Membiarkan",
+    "Tidak peduli",
+    "Mengeluh",
+    "Mengikuti saja keputusan panitia pusat"
+   ],
+   "p": "Pemerataan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemuda kampung ingin belajar tentang magnet bumi. Anda …",
+   "o": [
+    "Mengajak belajar di observatorium",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Menyuruh mereka membaca di internet sendiri"
+   ],
+   "p": "Edukasi masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tokoh adat meminta penjelasan fungsi observatorium. Anda …",
+   "o": [
+    "Menjelaskan dengan hormat",
+    "Menolak",
+    "Mengirim brosur",
+    "Meminta aparat",
+    "Menjelaskan teori dinamo inti bumi"
+   ],
+   "p": "Komunikasi berbudaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat koordinasi nasional selalu memakai jam WIB. Anda …",
+   "o": [
+    "Mengusulkan waktu adil bagi semua zona",
+    "Setuju",
+    "Tidak hadir",
+    "Mengeluh",
+    "Hadir saja"
+   ],
+   "p": "Mempertimbangkan seluruh wilayah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pendatang dan warga asli berselisih soal batas lahan observatorium. Anda …",
+   "o": [
+    "Memfasilitasi musyawarah",
+    "Memihak",
+    "Mengabaikan",
+    "Meminta aparat",
+    "Memasang pagar diam-diam"
+   ],
+   "p": "Musyawarah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai muda Papua ragu mengikuti pelatihan internasional. Anda …",
+   "o": [
+    "Mendorong dan membantu persiapan",
+    "Membiarkan",
+    "Meragukan",
+    "Mengabaikan",
+    "Menyarankan menunggu beberapa tahun lagi"
+   ],
+   "p": "Dukungan."
+  }
+ ]
+}
