@@ -1,0 +1,1309 @@
+{
+ "nomor": 12,
+ "judul": "Bahaya Gempa Probabilistik dan Mikrozonasi",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_madya",
+ "tema": "PSHA dan DSHA, model sumber dan laju kejadian, pohon logika, deagregasi, GMPE, SNI 1726:2019 dan Peta Gempa 2017, klasifikasi situs dan respons tanah, HVSR dan MASW, likuefaksi, serta risiko gempa",
+ "soal": [
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Kerangka analisis bahaya gempa probabilistik (PSHA) pertama kali dirumuskan secara formal oleh …",
+   "o": [
+    "Cornell (1968)",
+    "Richter (1935) saat memperkenalkan magnitudo lokal untuk California",
+    "Okada (1985)",
+    "Omori (1894)",
+    "Gutenberg dan Richter (1944) dalam hubungan frekuensi-magnitudo"
+   ],
+   "p": "Cornell (1968) menggabungkan sumber gempa, laju kejadian, sebaran magnitudo dan jarak, serta persamaan atenuasi dalam integral bahaya."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Unsur-unsur yang digabungkan dalam integral bahaya PSHA adalah …",
+   "o": [
+    "laju kejadian, sebaran magnitudo, sebaran jarak, dan peluang terlampaui dari GMPE",
+    "magnitudo maksimum historis dan jarak terdekat saja, karena gempa kecil tidak berpengaruh pada bahaya",
+    "jumlah korban dan nilai kerugian",
+    "kecepatan rambat gelombang P dan S",
+    "data curah hujan dan topografi"
+   ],
+   "p": "λ(IM > x) = Σ ν ∫∫ P(IM > x | m, r) f(m) f(r) dm dr. Hasilnya kurva bahaya: laju tahunan terlampauinya suatu intensitas."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Peluang terlampaui 10% dalam 50 tahun dengan asumsi Poisson setara dengan periode ulang sekitar …",
+   "o": [
+    "475 tahun",
+    "50 tahun",
+    "100 tahun",
+    "2.475 tahun yang dipakai untuk gempa maksimum",
+    "5.000 tahun"
+   ],
+   "p": "T = −t / ln(1 − p) = −50 / ln(0,9) ≈ 475 tahun."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Bila laju tahunan terlampaui suatu PGA adalah 0,01, peluang terlampaui dalam 30 tahun (Poisson) sekitar …",
+   "o": [
+    "26%",
+    "1%",
+    "30%",
+    "100%",
+    "3%"
+   ],
+   "p": "P = 1 − e^(−λt) = 1 − e^(−0,3) ≈ 0,26."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Ketidakpastian epistemik dalam PSHA umumnya ditangani dengan …",
+   "o": [
+    "pohon logika (logic tree) berbobot",
+    "menaikkan nilai sigma GMPE",
+    "menghapus sumber gempa yang belum pasti",
+    "memakai satu model terbaik saja",
+    "mengalikan hasil dengan dua"
+   ],
+   "p": "Ketidakpastian epistemik (pengetahuan) ditangani dengan cabang alternatif model berbobot. Variabilitas aleatorik ditangani dengan sigma GMPE dalam integral."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Variabilitas aleatorik dalam PSHA berasal dari …",
+   "o": [
+    "keacakan alami guncangan untuk magnitudo dan jarak yang sama",
+    "kurangnya pengetahuan tentang model sumber yang dapat dikurangi dengan riset lebih lanjut",
+    "kesalahan perangkat lunak",
+    "perbedaan pendapat ahli",
+    "kesalahan pembacaan seismogram"
+   ],
+   "p": "Aleatorik adalah keragaman yang melekat (sigma GMPE), tidak berkurang dengan menambah pengetahuan. Epistemik dapat berkurang dengan data dan riset."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Deagregasi (disaggregation) hasil PSHA berguna untuk …",
+   "o": [
+    "mengetahui kombinasi magnitudo dan jarak yang paling berkontribusi",
+    "menghitung jumlah gempa susulan",
+    "menentukan lokasi episenter gempa terakhir yang paling sering dirasakan di lokasi kajian",
+    "mengganti GMPE dengan model lain",
+    "menghapus sumber latar"
+   ],
+   "p": "Deagregasi menunjukkan skenario pengendali (M, R, ε) pada tingkat bahaya tertentu, misalnya untuk memilih rekaman gempa bagi analisis dinamik."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Uniform Hazard Spectrum (UHS) adalah spektrum yang …",
+   "o": [
+    "setiap ordinat periodenya memiliki peluang terlampaui yang sama",
+    "berasal dari satu rekaman gempa terbesar",
+    "hanya berlaku untuk periode 1 detik",
+    "dihitung dari satu skenario deterministik terbesar sehingga semua periode berasal dari satu gempa",
+    "selalu sama di seluruh Indonesia"
+   ],
+   "p": "UHS dibangun dari kurva bahaya setiap periode spektral pada peluang yang sama, sehingga tidak mewakili satu gempa tunggal."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Perangkat lunak terbuka yang banyak dipakai untuk PSHA dan analisis risiko, dikembangkan oleh Global Earthquake Model (GEM), adalah …",
+   "o": [
+    "OpenQuake",
+    "SeisComP",
+    "ShakeMap",
+    "TUNAMI",
+    "GMT"
+   ],
+   "p": "OpenQuake Engine menghitung bahaya probabilistik, skenario, dan risiko. ShakeMap memetakan guncangan pascagempa."
+  },
+  {
+   "k": "T",
+   "t": "DSHA",
+   "q": "Analisis bahaya gempa deterministik (DSHA) berbeda dari PSHA karena …",
+   "o": [
+    "memakai skenario gempa tertentu tanpa memperhitungkan laju kejadian",
+    "memperhitungkan seluruh kemungkinan gempa dan peluangnya lalu menjumlahkan semua kontribusi",
+    "tidak memerlukan GMPE",
+    "hanya dipakai untuk tsunami",
+    "tidak memerlukan data sesar"
+   ],
+   "p": "DSHA memilih skenario (biasanya gempa maksimum terdekat) dan menghitung guncangannya, sehingga mudah dipahami tetapi tidak memberi informasi peluang."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Sumber gempa latar (background) berbasis grid yang dihaluskan (smoothed seismicity) dipakai untuk …",
+   "o": [
+    "mewakili gempa yang tidak dapat dikaitkan dengan sesar yang dikenal",
+    "menggantikan semua sesar aktif yang telah dipetakan sehingga model sumber menjadi seragam",
+    "menghitung tsunami",
+    "mengoreksi GMPE",
+    "menentukan Vs30"
+   ],
+   "p": "Pendekatan seperti Frankel (1995) menyebar laju kejadian dari katalog ke grid dengan kernel penghalusan."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Laju momen seismik pada sesar dapat diperkirakan dari …",
+   "o": [
+    "modulus geser × luas bidang sesar × laju pergeseran",
+    "magnitudo terbesar dibagi umur sesar yang diperoleh dari penanggalan batuan",
+    "jumlah gempa kecil per tahun saja",
+    "panjang sesar dikali kedalaman gempa",
+    "kecepatan gelombang S"
+   ],
+   "p": "Ṁ₀ = μ A ṡ. Laju ini dibagi momen gempa karakteristik untuk memperkirakan periode ulangnya."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Sesar sepanjang 100 km dengan lebar 20 km, laju geser 10 mm/tahun, dan μ = 3×10¹⁰ Pa memiliki laju momen sekitar …",
+   "o": [
+    "6 × 10¹⁷ N·m per tahun",
+    "6 × 10¹⁰ N·m per tahun",
+    "6 × 10²⁵ N·m per tahun",
+    "2 × 10⁹ N·m per tahun",
+    "3 × 10¹⁰ N·m per tahun"
+   ],
+   "p": "Ṁ₀ = 3×10¹⁰ × (10⁵ × 2×10⁴) × 0,01 = 6×10¹⁷ N·m/tahun."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Hubungan empiris Wells dan Coppersmith (1994) dalam penyusunan model sumber dipakai untuk …",
+   "o": [
+    "memperkirakan magnitudo maksimum dari dimensi ruptur",
+    "menghitung waktu tiba gelombang P dari panjang sesar dan kecepatan rambat kerak",
+    "memperkirakan tinggi tsunami",
+    "menentukan Vs30",
+    "menghitung nilai b"
+   ],
+   "p": "Hubungan magnitudo dengan panjang ruptur permukaan, panjang bawah permukaan, luas ruptur, dan pergeseran dipakai untuk menetapkan Mmax sesar."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Model Gutenberg–Richter terpancung (truncated) dalam PSHA membatasi distribusi magnitudo pada …",
+   "o": [
+    "magnitudo minimum dan maksimum",
+    "kedalaman minimum dan maksimum",
+    "jarak minimum saja",
+    "nilai b sama dengan nol",
+    "magnitudo di atas 9 saja"
+   ],
+   "p": "Distribusi eksponensial dipotong pada Mmin (batas teknis yang relevan) dan Mmax (batas fisik sumber)."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Metode Stepp dipakai pada analisis katalog untuk …",
+   "o": [
+    "menentukan periode kelengkapan katalog per rentang magnitudo",
+    "menghapus gempa susulan dari katalog dengan jendela ruang dan waktu",
+    "menghitung nilai b",
+    "menghitung momen tensor",
+    "menentukan kedalaman"
+   ],
+   "p": "Stepp (1972) memeriksa kestabilan laju kejadian terhadap panjang periode untuk menentukan sejak kapan katalog lengkap pada setiap magnitudo."
+  },
+  {
+   "k": "T",
+   "t": "Model sumber",
+   "q": "Peta sumber dan bahaya gempa nasional yang menjadi dasar SNI 1726:2019 disusun oleh …",
+   "o": [
+    "PuSGeN (Pusat Studi Gempa Nasional) pada 2017",
+    "BMKG sendiri tanpa melibatkan lembaga lain pada tahun 2010",
+    "USGS untuk seluruh Asia",
+    "BNPB melalui InaRisk",
+    "PVMBG"
+   ],
+   "p": "Peta Sumber dan Bahaya Gempa Indonesia 2017 disusun PuSGeN dengan dukungan Kementerian PUPR dan melibatkan banyak lembaga termasuk BMKG."
+  },
+  {
+   "k": "T",
+   "t": "GMPE",
+   "q": "Untuk sumber gempa intraslab dan interface subduksi, GMPE yang sesuai berbeda dari gempa kerak dangkal karena …",
+   "o": [
+    "perbedaan jalur rambat, kedalaman, dan karakteristik sumber",
+    "gempa subduksi tidak menimbulkan guncangan berarti di permukaan karena terlalu dalam",
+    "GMPE kerak dangkal tidak memakai magnitudo",
+    "kedalaman tidak memengaruhi guncangan",
+    "semua GMPE sama"
+   ],
+   "p": "Rezim tektonik memengaruhi atenuasi dan skala guncangan, sehingga PSHA memakai GMPE yang berbeda untuk kerak dangkal, interface, dan intraslab."
+  },
+  {
+   "k": "T",
+   "t": "GMPE",
+   "q": "Metrik jarak Rjb (Joyner–Boore) adalah …",
+   "o": [
+    "jarak horizontal terdekat ke proyeksi bidang ruptur di permukaan",
+    "jarak ke hiposenter",
+    "jarak ke episenter",
+    "jarak terdekat ke bidang ruptur dalam tiga dimensi",
+    "jarak ke stasiun terdekat"
+   ],
+   "p": "Rjb diukur ke proyeksi permukaan bidang ruptur. Rrup adalah jarak terdekat ke bidang ruptur. Untuk gempa besar, jarak hiposenter kurang mewakili."
+  },
+  {
+   "k": "T",
+   "t": "GMPE",
+   "q": "Simpangan baku total GMPE dalam satuan logaritma natural umumnya berkisar …",
+   "o": [
+    "0,5–0,8",
+    "0,01–0,05",
+    "2–5",
+    "lebih dari 10",
+    "nol"
+   ],
+   "p": "Sigma GMPE umumnya 0,5–0,8 ln, artinya guncangan median dapat bervariasi sekitar faktor 2 untuk satu simpangan baku."
+  },
+  {
+   "k": "T",
+   "t": "GMPE",
+   "q": "Parameter epsilon (ε) dalam deagregasi menyatakan …",
+   "o": [
+    "jumlah simpangan baku antara guncangan target dan median GMPE",
+    "nilai b katalog",
+    "faktor amplifikasi situs",
+    "kedalaman sumber",
+    "rasio Vp/Vs"
+   ],
+   "p": "ε = (ln IM − μ ln IM)/σ. Bahaya pada periode ulang panjang sering didominasi ε positif."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "Parameter SS dan S1 pada peta SNI 1726:2019 adalah percepatan spektral MCE_R pada periode …",
+   "o": [
+    "0,2 detik dan 1,0 detik",
+    "0 detik dan 2 detik",
+    "1 detik dan 5 detik",
+    "0,1 detik dan 10 detik",
+    "0,5 detik dan 3 detik"
+   ],
+   "p": "SS (periode pendek 0,2 s) dan S1 (periode 1 s) untuk batuan dasar SB, redaman 5%."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "MCE_R pada SNI 1726:2019 adalah gempa maksimum yang ditargetkan secara risiko, yaitu dengan target …",
+   "o": [
+    "peluang keruntuhan bangunan 1% dalam 50 tahun",
+    "peluang terlampaui 50% dalam 50 tahun yang setara dengan periode ulang sekitar 72 tahun",
+    "periode ulang 100 tahun",
+    "magnitudo 9 di semua lokasi",
+    "PGA 1 g di semua lokasi"
+   ],
+   "p": "Risk-targeted MCE menggabungkan kurva bahaya dengan kurva kerapuhan generik sehingga peluang keruntuhan sekitar 1% dalam 50 tahun."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "Bila SS = 1,0 g dan koefisien situs Fa = 1,2, nilai SDS menurut SNI 1726:2019 adalah …",
+   "o": [
+    "0,8 g",
+    "1,2 g",
+    "1,0 g",
+    "0,67 g",
+    "1,8 g"
+   ],
+   "p": "SMS = Fa × SS = 1,2 g. SDS = 2/3 × SMS = 0,8 g."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "Kelas situs SD (tanah sedang) pada SNI 1726:2019 memiliki Vs30 …",
+   "o": [
+    "175–350 m/s",
+    "lebih dari 1.500 m/s",
+    "750–1.500 m/s",
+    "350–750 m/s",
+    "kurang dari 175 m/s"
+   ],
+   "p": "SA > 1.500, SB 750–1.500, SC 350–750, SD 175–350, SE < 175 m/s. SF memerlukan analisis spesifik situs."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "Kelas situs SF pada SNI 1726:2019 adalah tanah yang …",
+   "o": [
+    "memerlukan analisis respons spesifik situs, misalnya tanah berpotensi likuefaksi",
+    "paling keras sehingga tidak perlu koefisien situs",
+    "selalu memiliki Vs30 di atas 750 m/s",
+    "hanya ditemukan di pegunungan",
+    "tidak pernah terdampak gempa"
+   ],
+   "p": "SF mencakup tanah rentan likuefaksi, lempung sangat organik, lempung sangat plastis tebal, atau lempung lunak tebal."
+  },
+  {
+   "k": "T",
+   "t": "SNI 1726:2019",
+   "q": "Kategori Desain Seismik (KDS) suatu bangunan ditentukan berdasarkan …",
+   "o": [
+    "parameter percepatan desain dan kategori risiko bangunan",
+    "jumlah lantai saja tanpa memperhatikan lokasi dan fungsi bangunan",
+    "warna bangunan",
+    "luas tanah",
+    "harga bangunan"
+   ],
+   "p": "KDS (A–F) bergantung pada SDS, SD1, dan kategori risiko (fungsi bangunan), lalu menentukan sistem struktur dan detail yang diizinkan."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Amplifikasi guncangan di lapisan sedimen lunak terjadi karena …",
+   "o": [
+    "kontras impedansi dan resonansi lapisan",
+    "sedimen menyerap seluruh energi gelombang",
+    "gelombang lebih cepat di sedimen",
+    "sedimen lebih padat dari batuan",
+    "tidak ada air tanah"
+   ],
+   "p": "Gelombang memperlambat dan amplitudonya membesar saat masuk lapisan lunak. Resonansi terjadi pada frekuensi dasar lapisan."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Frekuensi dasar lapisan tanah setebal H dengan kecepatan gelombang geser Vs dapat diperkirakan dengan …",
+   "o": [
+    "f₀ = Vs / (4H)",
+    "f₀ = 4H / Vs",
+    "f₀ = Vs × H",
+    "f₀ = H / Vs",
+    "f₀ = Vs / H²"
+   ],
+   "p": "Untuk lapisan di atas batuan kaku, periode dasar T₀ = 4H/Vs sehingga f₀ = Vs/(4H)."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Pengukuran HVSR menghasilkan f₀ = 1 Hz di lokasi dengan rata-rata Vs sedimen 200 m/s. Ketebalan sedimen kira-kira …",
+   "o": [
+    "50 m",
+    "200 m",
+    "5 m",
+    "800 m",
+    "1 m"
+   ],
+   "p": "H = Vs / (4 f₀) = 200 / 4 = 50 m."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Bangunan berisiko mengalami resonansi bila …",
+   "o": [
+    "periode alaminya mendekati periode dominan tanah",
+    "jauh lebih tinggi dari bangunan sekitar",
+    "berdiri di atas batuan keras",
+    "dibangun dari kayu",
+    "periode alaminya jauh dari periode tanah"
+   ],
+   "p": "Periode bangunan dapat diperkirakan sekitar 0,1 × jumlah lantai (detik). Kesamaan dengan periode tanah meningkatkan respons."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Analisis respons situs satu dimensi metode ekuivalen linier (misalnya SHAKE) memperhitungkan nonlinieritas tanah dengan …",
+   "o": [
+    "kurva reduksi modulus dan redaman terhadap regangan",
+    "menghapus lapisan tanah lunak",
+    "memakai Vs konstan untuk semua regangan",
+    "menambah PGA secara tetap",
+    "mengabaikan redaman"
+   ],
+   "p": "Modulus geser turun dan redaman naik seiring regangan. Iterasi dilakukan sampai sifat konsisten dengan regangan efektif."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Efek cekungan (basin effect) dapat memperbesar guncangan periode panjang karena …",
+   "o": [
+    "gelombang permukaan terperangkap dan terbentuk di tepi cekungan",
+    "batuan dasar cekungan sangat keras di permukaan sehingga gelombang dipantulkan ke atmosfer",
+    "cekungan selalu kering",
+    "gempa selalu terjadi di bawah cekungan",
+    "cekungan memantulkan gelombang P"
+   ],
+   "p": "Geometri cekungan sedimen membangkitkan gelombang permukaan dan memperpanjang durasi. Kota di cekungan seperti Jakarta atau Sentani perlu memperhatikannya."
+  },
+  {
+   "k": "T",
+   "t": "Respons situs",
+   "q": "Parameter kappa (κ) dalam seismologi kekuatan menyatakan …",
+   "o": [
+    "peluruhan spektral frekuensi tinggi dekat permukaan",
+    "faktor amplifikasi periode panjang yang disebabkan oleh cekungan sedimen yang dalam",
+    "rasio Vp/Vs",
+    "konstanta Omori",
+    "momen seismik"
+   ],
+   "p": "Kappa menggambarkan redaman frekuensi tinggi di lapisan dekat permukaan dan memengaruhi PGA dan spektrum periode pendek."
+  },
+  {
+   "k": "T",
+   "t": "Survei geofisika situs",
+   "q": "Metode MASW digunakan untuk …",
+   "o": [
+    "memperoleh profil kecepatan gelombang geser dari dispersi gelombang permukaan",
+    "mengukur resistivitas tanah",
+    "mengukur medan magnet",
+    "mengukur kandungan air tanah langsung",
+    "menghitung momen seismik"
+   ],
+   "p": "Multichannel Analysis of Surface Waves memakai dispersi gelombang Rayleigh dari sumber aktif untuk inversi profil Vs."
+  },
+  {
+   "k": "T",
+   "t": "Survei geofisika situs",
+   "q": "Panduan SESAME untuk HVSR memberi kriteria keandalan antara lain bahwa …",
+   "o": [
+    "panjang jendela analisis cukup untuk frekuensi puncak yang diamati",
+    "puncak HVSR harus selalu di atas 10 agar frekuensi dasar dapat diterima sebagai hasil yang andal",
+    "pengukuran hanya boleh saat gempa",
+    "satu jendela pendek sudah cukup",
+    "HVSR langsung memberi Vs30"
+   ],
+   "p": "SESAME (2004) mensyaratkan f₀ > 10/l_w, jumlah siklus yang cukup, dan kejelasan puncak. HVSR memberi f₀, bukan Vs30 secara langsung."
+  },
+  {
+   "k": "T",
+   "t": "Survei geofisika situs",
+   "q": "Metode array mikrotremor pasif seperti SPAC memiliki keunggulan dibanding MASW aktif karena …",
+   "o": [
+    "dapat menjangkau kedalaman lebih besar dengan frekuensi rendah",
+    "selalu lebih murah dari HVSR",
+    "tidak membutuhkan sensor",
+    "langsung menghasilkan peta likuefaksi",
+    "dapat dilakukan tanpa analisis"
+   ],
+   "p": "Mikrotremor alami berisi frekuensi rendah sehingga profil Vs lebih dalam dapat diperoleh dibanding sumber aktif palu."
+  },
+  {
+   "k": "T",
+   "t": "Likuefaksi",
+   "q": "Kondisi yang paling rentan terhadap likuefaksi adalah …",
+   "o": [
+    "pasir lepas jenuh air dengan muka air tanah dangkal",
+    "batuan granit padat",
+    "lempung keras kering",
+    "pasir padat di atas muka air tanah dalam",
+    "kerikil bersemen"
+   ],
+   "p": "Getaran meningkatkan tekanan air pori pada pasir lepas jenuh sehingga tegangan efektif hilang dan tanah berperilaku seperti cairan."
+  },
+  {
+   "k": "T",
+   "t": "Likuefaksi",
+   "q": "Pada metode sederhana Seed–Idriss, tanah dianggap berpotensi likuefaksi bila …",
+   "o": [
+    "faktor keamanan CRR/CSR kurang dari 1",
+    "CRR lebih besar dari CSR",
+    "PGA kurang dari 0,05 g",
+    "Vs lebih dari 400 m/s",
+    "muka air tanah lebih dalam dari 30 m"
+   ],
+   "p": "CSR (beban siklik akibat gempa) dibandingkan CRR (ketahanan tanah dari SPT/CPT/Vs). FS < 1 menandakan likuefaksi."
+  },
+  {
+   "k": "T",
+   "t": "Likuefaksi",
+   "q": "Fenomena aliran tanah luas akibat likuefaksi pada gempa Palu 2018 terjadi di …",
+   "o": [
+    "Petobo dan Balaroa",
+    "Banda Aceh",
+    "Pangandaran",
+    "Wamena",
+    "Lombok Utara"
+   ],
+   "p": "Petobo, Balaroa, dan Jono Oge mengalami aliran likuefaksi yang memindahkan permukiman ratusan meter pada lereng landai."
+  },
+  {
+   "k": "T",
+   "t": "Likuefaksi",
+   "q": "Indeks potensi likuefaksi (LPI) Iwasaki memperhitungkan …",
+   "o": [
+    "faktor keamanan sepanjang kedalaman hingga 20 m dengan bobot kedalaman",
+    "hanya lapisan paling atas setebal satu meter karena lapisan dalam tidak pernah mencair",
+    "jumlah gempa per tahun",
+    "nilai Vs30 saja",
+    "tinggi muka laut"
+   ],
+   "p": "LPI mengintegrasikan (1 − FS) terhadap kedalaman dengan bobot yang menurun ke bawah. LPI > 15 menandakan potensi sangat tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya ikutan",
+   "q": "Amplifikasi topografi menyebabkan guncangan lebih besar di …",
+   "o": [
+    "puncak bukit dan punggungan",
+    "dasar lembah yang sempit",
+    "dataran luas yang datar",
+    "dasar laut dalam",
+    "danau"
+   ],
+   "p": "Fokus gelombang di puncak dan punggungan dapat memperbesar guncangan, seperti teramati pada banyak gempa di daerah berbukit."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya ikutan",
+   "q": "Longsoran yang dipicu gempa paling mungkin terjadi pada …",
+   "o": [
+    "lereng curam dengan material lapuk dan jenuh air",
+    "dataran rendah berbatu keras",
+    "pantai berpasir landai",
+    "lereng landai berbatuan segar",
+    "dasar sungai yang kering"
+   ],
+   "p": "Guncangan menambah gaya pendorong pada lereng yang lemah. Musim hujan meningkatkan kerentanan."
+  },
+  {
+   "k": "T",
+   "t": "Risiko gempa",
+   "q": "Risiko gempa dirumuskan sebagai gabungan dari …",
+   "o": [
+    "bahaya, keterpaparan, dan kerentanan",
+    "magnitudo dan kedalaman",
+    "Vs30 dan PGA saja",
+    "jumlah stasiun dan latensi",
+    "nilai b dan Mmax"
+   ],
+   "p": "Bahaya yang tinggi di daerah tanpa penduduk tidak berisiko besar. Risiko meningkat bila banyak aset rentan terpapar."
+  },
+  {
+   "k": "T",
+   "t": "Risiko gempa",
+   "q": "Kurva kerapuhan (fragility curve) bangunan menyatakan …",
+   "o": [
+    "peluang mencapai tingkat kerusakan tertentu pada intensitas guncangan tertentu",
+    "laju kejadian gempa per tahun di lokasi bangunan yang dihitung dari katalog regional",
+    "periode alami bangunan",
+    "harga bangunan",
+    "jumlah lantai bangunan"
+   ],
+   "p": "Kurva kerapuhan biasanya berbentuk lognormal terhadap PGA atau SA dan dipakai dalam perhitungan kerugian."
+  },
+  {
+   "k": "T",
+   "t": "Risiko gempa",
+   "q": "Platform kajian risiko bencana nasional yang dikelola BNPB adalah …",
+   "o": [
+    "InaRISK",
+    "InaTEWS",
+    "SeisComP",
+    "InaCBT",
+    "WRS"
+   ],
+   "p": "InaRISK menyajikan peta bahaya, kerentanan, dan risiko berbagai bencana untuk perencanaan."
+  },
+  {
+   "k": "T",
+   "t": "Mikrozonasi",
+   "q": "Mikrozonasi seismik kota bertujuan untuk …",
+   "o": [
+    "memetakan variasi bahaya lokal akibat kondisi tanah",
+    "menentukan magnitudo gempa berikutnya yang akan melanda kota beserta waktu kejadiannya",
+    "memprediksi waktu gempa",
+    "menghitung jumlah korban",
+    "menentukan jalur pesawat"
+   ],
+   "p": "Mikrozonasi memetakan amplifikasi, periode tanah, likuefaksi, dan longsor pada skala kota untuk tata ruang dan perencanaan bangunan."
+  },
+  {
+   "k": "T",
+   "t": "Mikrozonasi",
+   "q": "Data yang lazim dikumpulkan dalam mikrozonasi seismik kota adalah …",
+   "o": [
+    "HVSR, profil Vs, data bor, dan peta geologi",
+    "data curah hujan harian dan suhu udara yang memengaruhi kadar air tanah permukaan",
+    "data geomagnet harian",
+    "data kecepatan angin",
+    "jumlah kendaraan"
+   ],
+   "p": "Gabungan data geofisika dan geoteknik menghasilkan model bawah permukaan untuk perhitungan respons situs."
+  },
+  {
+   "k": "T",
+   "t": "Mikrozonasi",
+   "q": "Proxy Vs30 dari kemiringan topografi (Wald dan Allen) sebaiknya dipakai …",
+   "o": [
+    "hanya sebagai pendekatan awal bila data pengukuran tidak tersedia",
+    "sebagai pengganti pengukuran langsung untuk desain bangunan penting seperti rumah sakit dan sekolah",
+    "untuk menentukan Mmax",
+    "untuk menghitung nilai b",
+    "untuk lokasi tsunami"
+   ],
+   "p": "Proxy topografi memberi gambaran regional tetapi bisa keliru di cekungan, daerah karst, atau reklamasi. Pengukuran langsung tetap diperlukan."
+  },
+  {
+   "k": "T",
+   "t": "Mikrozonasi Papua",
+   "q": "Kota Jayapura dan Sentani perlu kajian respons situs rinci karena …",
+   "o": [
+    "sebagian berada di endapan danau dan pantai yang lunak dekat sumber gempa aktif",
+    "seluruhnya berdiri di atas batuan keras sehingga amplifikasi guncangan sangat kecil dan tidak perlu dikaji",
+    "tidak pernah bergempa",
+    "jauh dari sesar aktif",
+    "berada di dataran tinggi kering"
+   ],
+   "p": "Endapan Danau Sentani dan dataran pantai dapat memperbesar guncangan, sedangkan wilayah ini dekat sesar dan zona subduksi aktif utara Papua."
+  },
+  {
+   "k": "T",
+   "t": "Data dan verifikasi",
+   "q": "Untuk memvalidasi model bahaya terhadap pengamatan, analis dapat membandingkan …",
+   "o": [
+    "laju terlampaui teramati dari rekaman akselerograf dengan kurva bahaya",
+    "jumlah stasiun seismik dengan jumlah penduduk di setiap kabupaten pada wilayah kajian",
+    "nilai b dengan kedalaman",
+    "peta geologi dengan peta jalan",
+    "data hujan dengan PGA"
+   ],
+   "p": "Uji konsistensi membandingkan frekuensi terlampaui yang teramati di stasiun dengan prediksi model, dengan memperhatikan periode pengamatan yang terbatas."
+  },
+  {
+   "k": "T",
+   "t": "Data dan verifikasi",
+   "q": "Basis data rekaman akselerograf yang lengkap metadata situsnya penting untuk …",
+   "o": [
+    "mengembangkan dan menguji GMPE lokal",
+    "mengganti peta geologi",
+    "menentukan nilai b",
+    "mempercepat peringatan tsunami",
+    "mengukur medan magnet"
+   ],
+   "p": "Rekaman dengan Vs30, jarak, dan mekanisme yang terdokumentasi memungkinkan evaluasi GMPE yang paling sesuai di Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi bahaya",
+   "q": "Penyajian peta PGA 10% dalam 50 tahun kepada perencana kota sebaiknya disertai …",
+   "o": [
+    "penjelasan arti peluang dan keterbatasan peta",
+    "hanya angka tanpa penjelasan",
+    "data mentah katalog",
+    "persamaan GMPE lengkap",
+    "satu warna untuk semua wilayah"
+   ],
+   "p": "Perencana perlu memahami bahwa peta menyatakan peluang, bukan prediksi gempa, dan bahwa kondisi tanah lokal dapat mengubah guncangan."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot teknis untuk uji kompetensi ke Ahli Madya pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "65%",
+    "70%",
+    "75%",
+    "60%",
+    "80%"
+   ],
+   "p": "Ahli Madya dan Utama 65:35, Ahli Muda 70:30, Ahli Pertama 75:25."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Standar perencanaan ketahanan gempa untuk bangunan gedung dan nongedung di Indonesia yang berlaku saat ini adalah …",
+   "o": [
+    "SNI 1726:2019",
+    "SNI 1726:2002",
+    "SNI 03-1726-1989",
+    "SNI ISO/IEC 17025",
+    "SNI 2847 tentang beton saja"
+   ],
+   "p": "SNI 1726:2019 menggantikan SNI 1726:2012 dan memakai Peta Gempa 2017."
+  },
+  {
+   "k": "T",
+   "t": "Gerakan tanah",
+   "q": "Spektrum respons percepatan menggambarkan …",
+   "o": [
+    "percepatan maksimum sistem satu derajat kebebasan pada berbagai periode",
+    "frekuensi gempa per tahun yang melampaui suatu percepatan tertentu di lokasi bangunan",
+    "jarak terhadap sesar",
+    "durasi gempa",
+    "jumlah gelombang P"
+   ],
+   "p": "Spektrum respons (biasanya redaman 5%) dipakai untuk desain karena langsung berkaitan dengan respons struktur."
+  },
+  {
+   "k": "T",
+   "t": "Gerakan tanah",
+   "q": "Gerakan tanah dekat sesar (near-fault) dapat mengandung pulsa kecepatan periode panjang akibat …",
+   "o": [
+    "efek direktivitas ke depan dan fling step",
+    "atenuasi yang sangat kuat",
+    "efek cekungan saja",
+    "gelombang tsunami",
+    "redaman tanah lunak"
+   ],
+   "p": "Ruptur yang merambat ke arah situs memusatkan energi menjadi pulsa kuat yang berbahaya bagi struktur fleksibel."
+  },
+  {
+   "k": "T",
+   "t": "Gerakan tanah",
+   "q": "Durasi guncangan kuat penting dalam analisis karena …",
+   "o": [
+    "memengaruhi akumulasi kerusakan dan likuefaksi",
+    "tidak berpengaruh pada bangunan karena kerusakan hanya ditentukan oleh PGA",
+    "hanya bergantung pada jarak",
+    "selalu sama untuk semua gempa",
+    "hanya penting untuk tsunami"
+   ],
+   "p": "Durasi panjang (misalnya pada gempa subduksi besar) meningkatkan jumlah siklus beban, sehingga kerusakan dan likuefaksi lebih mungkin."
+  },
+  {
+   "k": "T",
+   "t": "Pengolahan data",
+   "q": "Koreksi baseline dan filter band-pass pada rekaman akselerograf diperlukan sebelum …",
+   "o": [
+    "mengintegrasikan percepatan menjadi kecepatan dan perpindahan",
+    "menghitung jam tiba P",
+    "membaca magnitudo lokal",
+    "mengirim data ke SeedLink",
+    "menghitung nilai b"
+   ],
+   "p": "Pergeseran baseline kecil menimbulkan galat besar setelah diintegrasi. Pemrosesan standar menghapus tren dan memfilter frekuensi rendah."
+  },
+  {
+   "k": "T",
+   "t": "PSHA",
+   "q": "Kurva bahaya (hazard curve) suatu lokasi menggambarkan …",
+   "o": [
+    "laju tahunan terlampaui terhadap tingkat guncangan",
+    "sebaran episenter gempa di sekitar lokasi selama seratus tahun terakhir",
+    "PGA maksimum historis",
+    "jumlah gempa per tahun",
+    "profil Vs terhadap kedalaman di lokasi tersebut"
+   ],
+   "p": "Kurva bahaya menyatakan laju (atau peluang) tahunan terlampauinya berbagai tingkat PGA atau SA. Peta bahaya dibuat dengan membaca kurva ini pada peluang tertentu."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pengembang kawasan meminta Anda menyatakan lokasinya tidak rawan likuefaksi, padahal data bor menunjukkan pasir lepas jenuh. Anda …",
+   "o": [
+    "Menyampaikan hasil apa adanya beserta rekomendasi teknis",
+    "Menulis tidak rawan agar investasi berjalan",
+    "Menghapus data bor dari laporan",
+    "Menolak memberi laporan apa pun",
+    "Menyerahkan kesimpulan kepada pengembang karena mereka yang membiayai kajian tersebut"
+   ],
+   "p": "Integritas ilmiah melindungi keselamatan publik."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan pada model sumber yang sudah dipakai dalam peta bahaya daerah. Anda …",
+   "o": [
+    "Melaporkan, menghitung ulang, dan menerbitkan koreksi",
+    "Diam karena peta sudah dipakai dan perubahan hanya akan membingungkan pemerintah daerah",
+    "Memperbaiki diam-diam",
+    "Menyalahkan tim lain",
+    "Menunggu ada yang menemukan"
+   ],
+   "p": "Koreksi terbuka menjaga kepercayaan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Mahasiswa bimbingan Anda menghasilkan temuan penting. Pimpinan meminta nama mahasiswa tidak dicantumkan dalam publikasi. Anda …",
+   "o": [
+    "Memastikan kontribusi mahasiswa diakui sesuai etika",
+    "Mengikuti permintaan pimpinan",
+    "Mencantumkan nama sendiri saja",
+    "Menunda publikasi",
+    "Menyerahkan keputusan kepada mahasiswa tanpa memberi pendapat tentang etika kepengarangan"
+   ],
+   "p": "Etika publikasi menuntut pengakuan kontribusi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Kajian mikrozonasi kota memerlukan data dari PUPR, pemda, perguruan tinggi, dan BMKG. Anda …",
+   "o": [
+    "Membentuk tim bersama dengan pembagian peran jelas",
+    "Mengerjakan sendiri",
+    "Menunggu data dikirim",
+    "Meminta pemda mengerjakan",
+    "Menyerahkan kepada perguruan tinggi"
+   ],
+   "p": "Kolaborasi terstruktur menghasilkan kajian yang lengkap."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Ahli geoteknik dan Anda berbeda pendapat tentang profil Vs suatu lokasi. Anda …",
+   "o": [
+    "Membandingkan data bersama dan menyepakati model terbaik",
+    "Memakai hasil Anda",
+    "Memakai hasil mereka",
+    "Merata-ratakan tanpa analisis",
+    "Melaporkan kedua hasil tanpa penjelasan dan menyerahkan pilihan kepada pengguna laporan"
+   ],
+   "p": "Diskusi berbasis data menghasilkan model yang lebih baik."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim lain meminta hasil PSHA Anda untuk kajian tsunami. Anda …",
+   "o": [
+    "Berbagi hasil beserta asumsi dan keterbatasannya",
+    "Menolak",
+    "Memberikan tanpa penjelasan karena tim lain tentu sudah memahami metode PSHA",
+    "Meminta imbalan",
+    "Menunda"
+   ],
+   "p": "Berbagi dengan konteks mencegah salah pakai."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Bupati bertanya apakah kotanya akan dilanda gempa besar dalam 10 tahun. Anda …",
+   "o": [
+    "Menjelaskan peluang dan langkah mitigasi yang dapat dilakukan",
+    "Memastikan akan terjadi",
+    "Memastikan tidak akan terjadi",
+    "Menolak menjawab",
+    "Menjelaskan integral bahaya PSHA secara rinci agar bupati memahami dasar perhitungan"
+   ],
+   "p": "Komunikasi risiko menerjemahkan peluang menjadi tindakan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Peta mikrozonasi Anda disalahartikan media sebagai 'peta lokasi gempa berikutnya'. Anda …",
+   "o": [
+    "Memberi klarifikasi tentang arti peta",
+    "Membiarkan",
+    "Menarik peta",
+    "Menyalahkan media",
+    "Menolak wawancara"
+   ],
+   "p": "Klarifikasi menjaga pemahaman publik."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda mempresentasikan hasil PSHA kepada insinyur struktur. Anda …",
+   "o": [
+    "Menyajikan parameter desain, asumsi, dan ketidakpastiannya",
+    "Menyajikan peta tanpa penjelasan",
+    "Menyajikan katalog mentah",
+    "Menyajikan teori saja",
+    "Menyajikan seluruh cabang pohon logika satu per satu tanpa ringkasan hasil"
+   ],
+   "p": "Penyajian disesuaikan dengan kebutuhan pengguna teknis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Belum ada GMPE yang diuji untuk data akselerograf Papua. Anda …",
+   "o": [
+    "Menyusun rencana evaluasi GMPE dengan data yang ada",
+    "Memakai GMPE apa saja",
+    "Menunggu data lebih banyak tanpa tindakan",
+    "Menyalin pilihan wilayah lain",
+    "Menyatakan bahwa evaluasi GMPE tidak mungkin dilakukan karena data Papua terlalu sedikit"
+   ],
+   "p": "Orientasi pada hasil berarti memanfaatkan data yang ada untuk perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Kajian mikrozonasi selesai, tetapi tidak dipakai dalam rencana tata ruang. Anda …",
+   "o": [
+    "Mendampingi pemda menerjemahkan hasil ke kebijakan",
+    "Menganggap tugas selesai",
+    "Menyalahkan pemda",
+    "Menerbitkan di jurnal saja",
+    "Mengulang kajian"
+   ],
+   "p": "Hasil yang bermanfaat adalah yang dipakai."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Tim Anda lambat menyelesaikan pengukuran HVSR karena peralatan terbatas. Anda …",
+   "o": [
+    "Mengatur jadwal bergilir dan mencari pinjaman alat",
+    "Mengurangi titik ukur secara drastis",
+    "Menunggu alat baru",
+    "Menyalahkan anggaran",
+    "Membuat data perkiraan untuk titik yang belum diukur agar laporan cepat selesai"
+   ],
+   "p": "Solusi kreatif dan jujur mempercepat hasil."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Konsultan meminta data rekaman akselerograf untuk analisis spesifik situs bangunan rumah sakit. Anda …",
+   "o": [
+    "Melayani sesuai prosedur dan menjelaskan kualitas data",
+    "Menolak",
+    "Memberikan seluruh rekaman tanpa kendali mutu agar konsultan dapat memilih sendiri",
+    "Meminta imbalan pribadi",
+    "Menunda"
+   ],
+   "p": "Layanan data untuk bangunan penting dilakukan dengan cermat."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga bertanya apakah rumahnya aman dari gempa. Anda …",
+   "o": [
+    "Menjelaskan bahaya setempat dan merujuk ke pihak yang menilai bangunan",
+    "Menjamin aman",
+    "Menyatakan pasti roboh",
+    "Mengabaikan",
+    "Menyarankan warga pindah dari kota tersebut karena bahaya gempanya tinggi"
+   ],
+   "p": "Informasi yang jelas dan rujukan yang tepat."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah meminta materi edukasi tentang tanah lunak dan gempa. Anda …",
+   "o": [
+    "Menyiapkan materi sederhana dengan peragaan",
+    "Memberikan laporan teknis",
+    "Menolak",
+    "Menyuruh mencari sendiri",
+    "Memberi tautan jurnal"
+   ],
+   "p": "Edukasi disesuaikan dengan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai OpenQuake. Anda …",
+   "o": [
+    "Mempelajari dengan kasus contoh dan data lokal",
+    "Menyerahkan kepada konsultan",
+    "Menunggu pelatihan",
+    "Memakai lembar kerja",
+    "Menghindari pekerjaan PSHA sampai ada pegawai lain yang menguasai perangkat lunak tersebut"
+   ],
+   "p": "Belajar dengan kasus nyata membangun kompetensi."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis muda di tim belum memahami deagregasi. Anda …",
+   "o": [
+    "Membimbing dengan contoh hasil nyata",
+    "Menyuruh membaca sendiri buku teks PSHA karena itu cara terbaik untuk memahami",
+    "Mengerjakan untuknya",
+    "Membiarkan",
+    "Menegurnya"
+   ],
+   "p": "Pembimbingan langsung mempercepat pemahaman."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menjadi reviewer peta bahaya nasional. Anda …",
+   "o": [
+    "Mempelajari metode terbaru dan memberi masukan konstruktif",
+    "Menyetujui tanpa membaca",
+    "Menolak semua",
+    "Mengkritik tanpa usulan",
+    "Meminta orang lain menulis tinjauan atas nama Anda karena kesibukan pekerjaan rutin"
+   ],
+   "p": "Peran reviewer menuntut kesiapan dan kontribusi konstruktif."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Peta gempa nasional diperbarui dan nilai bahaya di daerah Anda naik. Anda …",
+   "o": [
+    "Menyosialisasikan perubahan dan implikasinya kepada pemda",
+    "Mengabaikan",
+    "Tetap memakai peta lama",
+    "Menunggu pemda bertanya",
+    "Mengkritik peta baru"
+   ],
+   "p": "Perubahan acuan dikomunikasikan agar diterapkan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Metode tim beralih dari DSHA ke PSHA. Sebagian anggota ragu. Anda …",
+   "o": [
+    "Menjelaskan alasan dan mendampingi penerapan",
+    "Memaksa",
+    "Membiarkan dua metode bersaing",
+    "Kembali ke metode lama",
+    "Menyerahkan kepada pimpinan untuk memutuskan apakah anggota yang ragu tetap di tim"
+   ],
+   "p": "Pendampingan membantu tim beradaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Anda ditugaskan memimpin unit baru kajian risiko gempa. Anda …",
+   "o": [
+    "Menyusun rencana kerja dan membangun jejaring",
+    "Menolak",
+    "Menunggu instruksi",
+    "Bekerja seadanya",
+    "Meminta pindah"
+   ],
+   "p": "Adaptasi proaktif terhadap peran baru."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua GMPE menghasilkan PGA berbeda dua kali lipat untuk lokasi rumah sakit. Anda …",
+   "o": [
+    "Memakai pohon logika berbobot berdasarkan kinerja data",
+    "Memilih yang terbesar tanpa alasan",
+    "Memilih yang terkecil",
+    "Merata-ratakan tanpa analisis",
+    "Memilih GMPE yang paling sering dipakai di negara lain tanpa memeriksa kesesuaiannya"
+   ],
+   "p": "Keputusan berbasis kinerja dan terdokumentasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran mikrozonasi hanya cukup untuk satu kota: Jayapura atau Sorong. Anda …",
+   "o": [
+    "Memilih berdasarkan bahaya, keterpaparan, dan kebutuhan",
+    "Memilih yang lebih dekat dengan kantor agar biaya perjalanan survei lebih hemat",
+    "Membagi dana",
+    "Mengundi",
+    "Menunda"
+   ],
+   "p": "Prioritas berbasis risiko."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data likuefaksi menunjukkan lokasi sekolah berpotensi tinggi, tetapi pembangunan sudah berjalan. Anda …",
+   "o": [
+    "Segera menyampaikan rekomendasi kepada pemilik proyek",
+    "Menunggu proyek selesai",
+    "Diam",
+    "Menghentikan proyek sendiri",
+    "Menyampaikan kepada media agar tekanan publik memaksa proyek dihentikan"
+   ],
+   "p": "Rekomendasi segera melalui jalur yang tepat."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan mengusulkan memakai data HVSR dari lokasi lain untuk mengisi titik yang belum diukur. Anda …",
+   "o": [
+    "Menolak dan mencatat titik yang belum diukur",
+    "Setuju",
+    "Setuju dengan sedikit perubahan",
+    "Membiarkan",
+    "Menyerahkan kepada rekan"
+   ],
+   "p": "Data yang tidak diukur tidak boleh disajikan sebagai hasil ukur."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengukuran HVSR di permukiman adat memerlukan izin. Anda …",
+   "o": [
+    "Meminta izin dan menjelaskan manfaat kepada tokoh adat",
+    "Langsung mengukur",
+    "Meminta aparat mendampingi",
+    "Membatalkan",
+    "Mengukur pada malam hari agar tidak mengganggu warga dan tidak perlu meminta izin"
+   ],
+   "p": "Menghormati adat menjaga hubungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga pendatang dan lokal berbeda pendapat tentang relokasi dari zona likuefaksi. Anda …",
+   "o": [
+    "Memberi informasi yang sama secara netral kepada semua",
+    "Memihak warga lokal",
+    "Memihak pendatang",
+    "Diam",
+    "Menyerahkan kepada pemda karena relokasi sepenuhnya merupakan urusan pemerintah daerah"
+   ],
+   "p": "Netralitas informasi mencegah konflik."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim survei beranggotakan pegawai dari berbagai daerah, dan ada yang merasa dikucilkan. Anda …",
+   "o": [
+    "Membangun kebersamaan dan pembagian tugas yang adil",
+    "Membiarkan",
+    "Memindahkan",
+    "Memihak kelompok besar",
+    "Meminta pegawai itu menyesuaikan diri dengan kelompok mayoritas agar tidak merasa dikucilkan"
+   ],
+   "p": "Kebersamaan dan keadilan memperkuat tim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Hasil mikrozonasi akan disosialisasikan. Sebagian warga tidak bisa membaca. Anda …",
+   "o": [
+    "Memakai gambar dan penjelasan lisan",
+    "Membagikan laporan lengkap dan meminta keluarga yang bisa membaca untuk menjelaskannya",
+    "Melewatkan mereka",
+    "Menyuruh membaca",
+    "Memberi tautan"
+   ],
+   "p": "Penyampaian inklusif menjangkau semua."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebut warga kampung tertentu 'sulit diatur' saat survei. Anda …",
+   "o": [
+    "Mengajak memahami kekhawatiran warga",
+    "Setuju",
+    "Diam",
+    "Menyebarkan",
+    "Melaporkan warga kepada kepala kampung agar mereka mau mematuhi tim survei"
+   ],
+   "p": "Empati mencegah stereotip."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemuda kampung ingin ikut membantu pengukuran lapangan. Anda …",
+   "o": [
+    "Melibatkan dan mengajarkan cara kerja sederhana",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Melarang"
+   ],
+   "p": "Pelibatan warga menumbuhkan rasa memiliki."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Lokasi pengukuran berada di dekat tempat ibadah saat waktu ibadah. Anda …",
+   "o": [
+    "Menunda pengukuran sampai ibadah selesai",
+    "Tetap mengukur",
+    "Meminta ibadah dipindah",
+    "Membatalkan selamanya",
+    "Mengukur lebih cepat sambil menyalakan peralatan yang berbunyi keras agar selesai sebelum ibadah"
+   ],
+   "p": "Menghormati ibadah adalah wujud toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kelompok warga meminta informasi bahaya dalam bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh lokal untuk menerjemahkan",
+    "Menolak",
+    "Meminta belajar bahasa Indonesia",
+    "Mengabaikan",
+    "Menyerahkan kepada pemda"
+   ],
+   "p": "Penyesuaian bahasa memperluas jangkauan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam rapat kota, perwakilan kampung pinggiran tidak diundang. Anda …",
+   "o": [
+    "Mengusulkan agar mereka dilibatkan",
+    "Membiarkan",
+    "Mengundang sendiri tanpa koordinasi",
+    "Mengeluh",
+    "Menyampaikan bahwa kampung pinggiran tidak perlu dilibatkan karena bahayanya lebih rendah dari pusat kota"
+   ],
+   "p": "Pelibatan semua kelompok adalah keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan dianggap tidak mampu memimpin survei lapangan. Anda …",
+   "o": [
+    "Memberi kesempatan berdasarkan kompetensi",
+    "Setuju",
+    "Membiarkan",
+    "Memberi tugas kantor",
+    "Meminta rekan laki-laki mendampinginya"
+   ],
+   "p": "Penilaian berdasarkan kompetensi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta survei juga dilakukan di kampung mereka yang terpencil. Anda …",
+   "o": [
+    "Mempertimbangkan dengan adil sesuai kebutuhan",
+    "Menolak karena jauh",
+    "Mengabaikan",
+    "Meminta mereka datang",
+    "Menjanjikan survei tanpa rencana agar warga tidak kecewa walaupun belum tentu dapat dilaksanakan"
+   ],
+   "p": "Pertimbangan adil berdasarkan kebutuhan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam laporan, foto hanya menampilkan tim dari pusat. Anda …",
+   "o": [
+    "Menampilkan juga kontribusi tim daerah dan warga",
+    "Membiarkan",
+    "Menghapus semua foto",
+    "Menampilkan diri sendiri sebagai penanggung jawab kegiatan di halaman sampul",
+    "Mengeluh"
+   ],
+   "p": "Mengakui kontribusi semua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga yang direlokasi merasa tidak didengar. Anda …",
+   "o": [
+    "Memfasilitasi dialog dengan pihak berwenang",
+    "Mengabaikan",
+    "Menyalahkan warga",
+    "Membela pemda tanpa dialog",
+    "Menyarankan warga menerima keputusan relokasi karena sudah ditetapkan pemerintah"
+   ],
+   "p": "Dialog membuka jalan solusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peserta pelatihan dari luar Jawa merasa materi hanya memakai contoh kota besar di Jawa. Anda …",
+   "o": [
+    "Menambahkan contoh dari berbagai daerah",
+    "Membiarkan",
+    "Menyarankan mereka menyesuaikan",
+    "Mengganti dengan contoh luar negeri",
+    "Menghapus contoh"
+   ],
+   "p": "Contoh yang beragam membuat semua peserta merasa terwakili."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tokoh agama setempat menyatakan gempa adalah hukuman. Anda …",
+   "o": [
+    "Menghormati keyakinan sambil menyampaikan informasi ilmiah tentang kesiapsiagaan",
+    "Membantah di depan umum",
+    "Mengabaikan",
+    "Melaporkan",
+    "Menghindari seluruh kegiatan sosialisasi di wilayah tersebut agar tidak berselisih dengan tokoh agama"
+   ],
+   "p": "Menghormati keyakinan sambil membangun kesiapsiagaan."
+  }
+ ]
+}
