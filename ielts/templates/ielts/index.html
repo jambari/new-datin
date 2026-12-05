@@ -34,7 +34,7 @@
       <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › IELTS Practice</nav>
       <h1>IELTS Practice <span class="ut-gratis">Gratis</span></h1>
       <p>Simulasi IELTS Academic lengkap seperti ujian berbasis komputer: Listening dengan audio, Reading, Writing, dan Speaking. Setelah selesai, setiap soal menampilkan jawaban benar beserta alasannya, sehingga Anda tahu persis di mana harus memperbaiki diri.</p>
-      <div class="ie-stat"><span>{{ ujian|length }} ujian lengkap</span><span>{% widthratio ujian|length 1 80 %} soal berkunci</span><span>Audio 4 logat</span><span>Kunci + pembahasan</span><span>Tanpa daftar</span></div>
+      <div class="ie-stat"><span>{{ ujian|length }} ujian lengkap</span><span>{% widthratio ujian|length 1 80 %} soal berkunci</span><span>Audio 4 logat</span><span>Kunci + pembahasan</span><span>Sertifikat latihan</span></div>
     </div>
   </section>
   <div class="ie-wrap">
@@ -42,6 +42,8 @@
       {% for j, n, d, w in modul %}<div style="--c:{{ w }}"><b>{{ n }}</b><small>{{ d }}</small></div>{% endfor %}
     </div>
     <div class="ie-panel ie-rata" id="ie-rata"></div>
+    {% if request.GET.dihapus %}<div class="ie-panel" style="margin-top:18px">Data peserta, riwayat nilai, dan sertifikat Anda sudah dihapus.</div>{% endif %}
+    <div style="margin-top:18px">{% include 'ielts/_peserta.html' %}</div>
 
     <div class="ie-cari">
       <h2 class="ie-h2">Pilih ujian</h2>
@@ -89,7 +91,7 @@
     var el = document.getElementById('ie-rata');
     el.style.display = 'block';
     el.innerHTML = '<b>Progres Anda</b> · ' + semua.length + ' modul selesai, rata-rata band <b>' + (Math.round(rata * 2) / 2) +
-      '</b>. <span class="ie-catatan">Tersimpan di peramban ini saja.</span>';
+      '</b>. <span class="ie-catatan">Band terakhir di peramban ini; riwayat lengkap ada di halaman Riwayat bila Anda masuk.</span>';
   }
   var cari = document.getElementById('ie-cari');
   cari.addEventListener('input', function () {

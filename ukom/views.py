@@ -180,7 +180,8 @@ def masuk(request):
         if not isi.get('setuju'):
             raise psr.Ditolak('Centang persetujuan penyimpanan data terlebih dahulu.')
         ip = client_ip(request)
-        org = psr.kirim_kode(request, isi.get('nama'), isi.get('email'), ip=str(ip) if ip else None)
+        org = psr.kirim_kode(request, isi.get('nama'), isi.get('email'), ip=str(ip) if ip else None,
+                             layanan=isi.get('layanan') if isi.get('layanan') in psr.LAYANAN else 'ukom')
     except psr.Ditolak as e:
         return JsonResponse({'error': e.pesan}, status=e.status)
     except Exception:  # SMTP gagal
@@ -201,11 +202,17 @@ def verifikasi(request):
     return JsonResponse({'ok': True, 'disimpan': disimpan, 'peserta': _info_peserta(org, paket)})
 
 
+def _kembali(request, nama):
+    """Halaman tujuan setelah keluar/hapus: ukom (bawaan) atau ielts, bukan URL bebas."""
+    app = 'ielts' if request.POST.get('kembali') == 'ielts' else 'ukom'
+    return reverse(f'{app}:{nama}')
+
+
 @require_POST
 def keluar(request):
-    for k in (psr.SESI_PESERTA, psr.SESI_CALON, psr.SESI_TERTUNDA):
+    for k in psr.SESI_SEMUA:
         request.session.pop(k, None)
-    return redirect('ukom:index')
+    return redirect(_kembali(request, 'index'))
 
 
 @never_cache
@@ -235,14 +242,14 @@ def saya(request):
 
 @require_POST
 def hapus_data(request):
-    """Hapus peserta beserta riwayat dan sertifikatnya (hak subjek data, UU PDP)."""
+    """Hapus peserta beserta seluruh riwayat dan sertifikatnya, termasuk IELTS (hak subjek data, UU PDP)."""
     org = psr.peserta_sesi(request)
     if org and request.POST.get('konfirmasi') == org.email:
         org.delete()
-        for k in (psr.SESI_PESERTA, psr.SESI_CALON, psr.SESI_TERTUNDA):
+        for k in psr.SESI_SEMUA:
             request.session.pop(k, None)
-        return redirect(reverse('ukom:index') + '?dihapus=1')
-    return redirect(reverse('ukom:saya') + '?gagal=1')
+        return redirect(_kembali(request, 'index') + '?dihapus=1')
+    return redirect(_kembali(request, 'saya') + '?gagal=1')
 
 
 @never_cache

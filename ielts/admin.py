@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.urls import reverse
 from django.utils.html import format_html
 
-from .models import Bagian, Kelompok, Modul, Soal, Ujian
+from .models import Bagian, Kelompok, Modul, Percobaan, Sertifikat, Soal, Ujian
 
 
 class ModulInline(admin.TabularInline):
@@ -90,3 +90,38 @@ class SoalAdmin(admin.ModelAdmin):
     def buka_kelompok(self, obj):
         return format_html('<a href="{}">sunting kelompok</a>',
                            reverse('admin:ielts_kelompok_change', args=[obj.kelompok_id]))
+
+
+@admin.register(Percobaan)
+class PercobaanAdmin(admin.ModelAdmin):
+    list_display = ('peserta', 'modul', 'waktu', 'skor', 'total', 'band')
+    list_filter = ('modul__jenis', 'modul__ujian')
+    search_fields = ('peserta__nama', 'peserta__email')
+    list_select_related = ('peserta', 'modul__ujian')
+    date_hierarchy = 'waktu'
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(Sertifikat)
+class SertifikatAdmin(admin.ModelAdmin):
+    list_display = ('nomor', 'nama', 'ujian', 'band_l', 'band_r', 'diterbitkan', 'cek')
+    search_fields = ('nomor', 'nama', 'peserta__email')
+    list_select_related = ('ujian', 'listening', 'reading')
+    readonly_fields = ('nomor', 'kode', 'peserta', 'ujian', 'listening', 'reading', 'diterbitkan', 'diperbarui')
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.display(description='listening')
+    def band_l(self, obj):
+        return obj.listening.band
+
+    @admin.display(description='reading')
+    def band_r(self, obj):
+        return obj.reading.band
+
+    @admin.display(description='verifikasi')
+    def cek(self, obj):
+        return format_html('<a href="{}" target="_blank">buka ↗</a>', obj.get_absolute_url())

@@ -2,9 +2,13 @@
 
 Isi awal dimuat dari ielts/data/ujian-NN.json lewat `manage.py muat_ielts`; setelah itu bisa disunting di admin.
 Kunci jawaban dan alasan tidak pernah dikirim ke halaman ujian: hanya dikembalikan oleh endpoint penilaian.
+
+Riwayat dan sertifikat latihan memakai identitas peserta Latihan Uji Kompetensi (ukom.Peserta, verifikasi email).
+Hanya Listening dan Reading (dinilai server) yang disimpan; Writing dan Speaking dinilai sendiri.
 """
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 
 
 class Ujian(models.Model):
@@ -129,3 +133,56 @@ class Soal(models.Model):
 
     def __str__(self):
         return f'Q{self.nomor} · {self.teks[:60]}'
+
+
+class Percobaan(models.Model):
+    """Ringkasan nilai satu kali mengerjakan modul Listening/Reading (tanpa jawaban per soal)."""
+    peserta = models.ForeignKey('ukom.Peserta', on_delete=models.CASCADE, related_name='ielts_percobaan')
+    modul = models.ForeignKey(Modul, on_delete=models.CASCADE, related_name='percobaan')
+    waktu = models.DateTimeField('waktu', default=timezone.now, db_index=True)
+    skor = models.PositiveSmallIntegerField('skor')
+    total = models.PositiveSmallIntegerField('jumlah soal')
+    band = models.DecimalField('band', max_digits=2, decimal_places=1)
+
+    class Meta:
+        ordering = ['-waktu']
+        verbose_name = 'Percobaan'
+        verbose_name_plural = 'Percobaan'
+
+    def __str__(self):
+        return f'{self.peserta} · {self.modul} · band {self.band}'
+
+
+class Sertifikat(models.Model):
+    """Satu per peserta per ujian, terbit setelah Listening dan Reading ujian itu selesai; memakai band terbaik."""
+    peserta = models.ForeignKey('ukom.Peserta', on_delete=models.CASCADE, related_name='ielts_sertifikat')
+    ujian = models.ForeignKey(Ujian, on_delete=models.CASCADE, related_name='sertifikat')
+    listening = models.ForeignKey(Percobaan, on_delete=models.CASCADE, related_name='+')
+    reading = models.ForeignKey(Percobaan, on_delete=models.CASCADE, related_name='+')
+    nomor = models.CharField('nomor', max_length=24, unique=True, blank=True)
+    kode = models.CharField('kode verifikasi', max_length=16, unique=True)
+    nama = models.CharField('nama pada sertifikat', max_length=120)
+    diterbitkan = models.DateTimeField('diterbitkan', auto_now_add=True)
+    diperbarui = models.DateTimeField('diperbarui', auto_now=True)
+
+    class Meta:
+        ordering = ['-diterbitkan']
+        constraints = [models.UniqueConstraint(fields=['peserta', 'ujian'], name='ielts_sertifikat_unik')]
+        verbose_name = 'Sertifikat latihan'
+        verbose_name_plural = 'Sertifikat latihan'
+
+    def __str__(self):
+        return f'{self.nomor} · {self.nama}'
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if not self.nomor:
+            self.nomor = f'IELTS-{self.diterbitkan:%Y}-{self.pk:05d}'
+            super().save(update_fields=['nomor'])
+
+    def get_absolute_url(self):
+        return reverse('ielts:cek_sertifikat', args=[self.kode])
+
+    @property
+    def waktu(self):
+        return max(self.listening.waktu, self.reading.waktu)

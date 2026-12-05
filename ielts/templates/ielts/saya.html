@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}Riwayat IELTS Practice · BMKG Jayapura{% endblock %}
+{% block meta_description %}Riwayat band dan sertifikat latihan IELTS Practice.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% include 'ielts/_gaya.html' %}{% endblock %}
+{% block content %}
+<div class="ut ie">
+  <div class="ie-wrap">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › <a href="{% url 'ielts:index' %}">IELTS Practice</a> › Riwayat</nav>
+    <h1 class="ie-h2" style="margin-top:8px;font-size:1.5rem">Riwayat band dan sertifikat latihan</h1>
+    {% include 'ielts/_peserta.html' %}
+    {% if org %}
+    <h2 class="ie-h2">Sertifikat latihan <span class="ie-catatan">· {{ sertifikat|length }} Practice Test</span></h2>
+    {% if sertifikat %}
+    <div style="display:grid;gap:10px">
+      {% for s in sertifikat %}
+      <div class="ie-sert">
+        <div class="n"><b>Practice Test {{ s.ujian.nomor }} · {{ s.ujian.judul }}</b>
+          <small>Listening {{ s.listening.band }} · Reading {{ s.reading.band }} · {{ s.nomor }}</small></div>
+        <a class="ie-btn kecil" href="{% url 'ielts:unduh_sertifikat' s.kode %}">Unduh PDF</a>
+        <a class="ie-btn ghost kecil" href="{{ s.get_absolute_url }}" target="_blank" rel="noopener">Cek keaslian</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="ie-catatan">Belum ada. Sertifikat latihan terbit otomatis setelah Listening dan Reading satu Practice Test selesai, memakai band terbaik Anda.</p>
+    {% endif %}
+
+    <h2 class="ie-h2">Band terbaik per Practice Test <span class="ie-catatan">· {{ terbaik|length }} dari {{ n_ujian }} test</span></h2>
+    {% if terbaik %}
+    <div class="ie-panel" style="overflow-x:auto"><table class="ie-tbl">
+      <thead><tr><th>Practice Test</th><th>Listening</th><th>Reading</th></tr></thead>
+      <tbody>{% for b in terbaik %}<tr>
+        <td><a href="{{ b.u.get_absolute_url }}">{{ b.u.nomor }}. {{ b.u.judul }}</a></td>
+        <td>{% if b.listening %}<b>{{ b.listening.band }}</b> <span class="ie-catatan">{{ b.listening.skor }}/{{ b.listening.total }}</span>{% else %}–{% endif %}</td>
+        <td>{% if b.reading %}<b>{{ b.reading.band }}</b> <span class="ie-catatan">{{ b.reading.skor }}/{{ b.reading.total }}</span>{% else %}–{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="ie-catatan">Writing dan Speaking dinilai sendiri, sehingga tidak disimpan di riwayat.</p>
+    {% else %}
+    <p class="ie-catatan">Belum ada band. <a href="{% url 'ielts:index' %}">Pilih Practice Test</a> lalu kerjakan Listening atau Reading.</p>
+    {% endif %}
+
+    {% if percobaan %}
+    <details class="ie-panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Semua percobaan ({{ percobaan|length }})</summary>
+      <div style="overflow-x:auto"><table class="ie-tbl" style="margin-top:8px">
+        <thead><tr><th>Waktu (WIT)</th><th>Test</th><th>Modul</th><th>Skor</th><th>Band</th></tr></thead>
+        <tbody>{% for c in percobaan %}<tr><td>{{ c.waktu|timezone:"Asia/Jayapura"|date:"j M Y H:i" }}</td><td>{{ c.modul.ujian.nomor }}</td>
+          <td>{{ c.modul.get_jenis_display }}</td><td>{{ c.skor }}/{{ c.total }}</td><td>{{ c.band }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% endif %}
+
+    <h2 class="ie-h2">Data Anda</h2>
+    <div class="ie-panel">
+      <p style="margin-top:0">Yang kami simpan: nama, email, waktu verifikasi, dan skor/band setiap percobaan Listening dan Reading. Jawaban per soal, tulisan, dan rekaman tidak disimpan. Identitas ini juga dipakai <a href="{% url 'ukom:saya' %}">Latihan Uji Kompetensi</a>; menghapus data menghapus riwayat dan sertifikat keduanya.</p>
+      {% if request.GET.gagal %}<p class="pst-pesan err">Ketik alamat email Anda persis untuk mengonfirmasi penghapusan.</p>{% endif %}
+      <form method="post" action="{% url 'ukom:hapus_data' %}" class="pst-form" onsubmit="return confirm('Hapus semua data, riwayat, dan sertifikat? Tindakan ini tidak dapat dibatalkan.')">
+        {% csrf_token %}<input type="hidden" name="kembali" value="ielts">
+        <input type="email" name="konfirmasi" placeholder="Ketik {{ org.email }} untuk konfirmasi" required>
+        <button class="ie-btn ghost kecil" type="submit" style="color:var(--ie-no)">Hapus data saya</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

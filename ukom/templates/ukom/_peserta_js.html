@@ -1,0 +1,77 @@
+{% comment %}JS formulir nama + email -> kode verifikasi, dipakai Uji Kompetensi dan IELTS Practice (satu identitas).
+window.ukomPeserta(el, {paket, btn, layanan, selesai}); el dengan atribut data-uk-masuk dipasang otomatis (data-btn: kelas tombol).{% endcomment %}
+<style>
+  .pst-form { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  .pst-form input[type=text], .pst-form input[type=email] { flex:1 1 200px; min-width:0; border:1px solid var(--ut-border);
+     border-radius:9px; padding:8px 11px; font-size:.9rem; background:var(--ut-card); color:var(--ut-text); }
+  .pst-form input[inputmode=numeric] { flex:0 1 160px; letter-spacing:.3em; font-weight:700; text-align:center; }
+  .pst-setuju { flex-basis:100%; font-size:.8rem; color:var(--ut-muted); display:flex; gap:6px; align-items:flex-start; }
+  .pst-ke { flex-basis:100%; font-size:.84rem; color:var(--ut-muted); }
+  .pst-pesan { font-size:.84rem; margin-top:6px; }
+  .pst-pesan.err { color:#b91c1c; } .pst-pesan.ok { color:#15803d; }
+  [data-theme="dark"] .pst-pesan.err { color:#f87171; } [data-theme="dark"] .pst-pesan.ok { color:#4ade80; }
+</style>
+<script>
+(function () {
+  if (window.ukomPeserta) return;
+  var U = {masuk: '{% url "ukom:masuk" %}', verifikasi: '{% url "ukom:verifikasi" %}'};
+  function csrf() { var m = document.cookie.match(/csrftoken=([^;]+)/); return m ? m[1] : (document.querySelector('[name=csrfmiddlewaretoken]') || {}).value; }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function kirim(url, data) {
+    return fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf()},
+                       body: JSON.stringify(data)})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || 'Gagal (' + r.status + '). Coba lagi.'); return j; }); });
+  }
+  // el: wadah; opsi.paket: nomor paket (agar respons memuat sertifikat paket itu); opsi.selesai(peserta, disimpan)
+  window.ukomPeserta = function (el, opsi) {
+    opsi = opsi || {};
+    var B = opsi.btn || el.dataset.btn || 'uk-btn';
+    var simpan = {};
+    try { simpan = JSON.parse(localStorage.getItem('ukom:peserta') || '{}'); } catch (e) {}
+    var f = document.createElement('div');
+    f.innerHTML =
+      '<form class="pst-form" data-langkah="1">' +
+        '<input type="text" name="nama" placeholder="Nama lengkap" autocomplete="name" maxlength="120" required value="' + esc(simpan.nama || '') + '">' +
+        '<input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" required value="' + esc(simpan.email || '') + '">' +
+        '<button class="' + B + ' kecil" type="submit">Kirim kode</button>' +
+        '<label class="pst-setuju"><input type="checkbox" name="setuju" required> <span>Saya setuju nama dan email saya disimpan oleh Stasiun Geofisika Kelas I Jayapura untuk riwayat nilai latihan (Uji Kompetensi dan IELTS Practice) dan sertifikat. Data dapat dihapus kapan saja dari halaman Riwayat.</span></label>' +
+      '</form>' +
+      '<form class="pst-form" data-langkah="2" hidden>' +
+        '<span class="pst-ke" data-ke></span>' +
+        '<input type="text" inputmode="numeric" name="kode" placeholder="000000" maxlength="6" autocomplete="one-time-code" required>' +
+        '<button class="' + B + ' kecil" type="submit">Verifikasi</button>' +
+        '<button class="' + B + ' ghost kecil" type="button" data-ganti>Ganti email</button>' +
+      '</form>' +
+      '<div class="pst-pesan" aria-live="polite"></div>';
+    el.appendChild(f);
+    var f1 = f.querySelector('[data-langkah="1"]'), f2 = f.querySelector('[data-langkah="2"]'), pesan = f.querySelector('.pst-pesan');
+    function tulis(t, jenis) { pesan.textContent = t || ''; pesan.className = 'pst-pesan ' + (jenis || ''); }
+    f1.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f1.querySelector('button'); b.disabled = true; tulis('Mengirim kode…');
+      var data = {nama: f1.nama.value, email: f1.email.value, setuju: f1.setuju.checked,
+                  layanan: opsi.layanan || el.dataset.layanan || 'ukom'};
+      kirim(U.masuk, data).then(function (j) {
+        try { localStorage.setItem('ukom:peserta', JSON.stringify({nama: data.nama, email: data.email})); } catch (e) {}
+        f1.hidden = true; f2.hidden = false;
+        f2.querySelector('[data-ke]').innerHTML = 'Kode 6 digit dikirim ke <b>' + esc(j.email) + '</b>. Periksa juga folder spam.';
+        tulis(''); f2.kode.focus();
+      }).catch(function (err) { tulis(err.message, 'err'); }).then(function () { b.disabled = false; });
+    });
+    f2.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f2.querySelector('button[type=submit]'); b.disabled = true; tulis('Memeriksa…');
+      kirim(U.verifikasi + (opsi.paket ? '?paket=' + encodeURIComponent(opsi.paket) : ''), {kode: f2.kode.value})
+        .then(function (j) {
+          f.remove();
+          if (opsi.selesai) opsi.selesai(j.peserta, j.disimpan); else location.reload();
+          if (window.CustomEvent) document.dispatchEvent(new CustomEvent('ukom:masuk', {detail: j}));
+        })
+        .catch(function (err) { tulis(err.message, 'err'); b.disabled = false; });
+    });
+    f2.querySelector('[data-ganti]').addEventListener('click', function () { f2.hidden = true; f1.hidden = false; tulis(''); });
+  };
+  document.querySelectorAll('[data-uk-masuk]').forEach(function (el) { window.ukomPeserta(el, {}); });
+})();
+</script>

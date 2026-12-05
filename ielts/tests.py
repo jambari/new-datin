@@ -135,3 +135,102 @@ class MuatTest(TestCase):
             r = self.client.post(reverse('ielts:selesai', args=[u.nomor, 'reading']), '{}',
                                  content_type='application/json')
             self.assertEqual(r.json()['total'], 40)
+
+
+def tambah_reading(u):
+    m = Modul.objects.create(ujian=u, jenis='reading', durasi=60)
+    b = Bagian.objects.create(modul=m, nomor=1, teks='<p>Bacaan.</p>')
+    k = Kelompok.objects.create(bagian=b, urutan=1, tipe='tfng', instruksi='TFNG')
+    Soal.objects.create(kelompok=k, nomor=1, teks='P1', jawaban=['TRUE'], alasan='a')
+    Soal.objects.create(kelompok=k, nomor=2, teks='P2', jawaban=['FALSE'], alasan='b')
+    return m
+
+
+L_BENAR = {'1': 'Davenport', '2': '3', '3': 'B', '4': 'D', '5': 'NOT GIVEN'}
+
+
+@override_settings(SECURE_SSL_REDIRECT=False, EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+                   CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'ielts-uji'}})
+class PesertaTest(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.u, self.ml = buat_modul()
+        self.mr = tambah_reading(self.u)
+
+    def post(self, url, data):
+        return self.client.post(url, json.dumps(data), content_type='application/json')
+
+    def selesai(self, jenis, jawaban):
+        return self.post(reverse('ielts:selesai', args=[99, jenis]), {'jawaban': jawaban}).json()
+
+    def masuk(self):
+        import re
+        from django.core import mail
+        r = self.post(reverse('ukom:masuk'), {'nama': 'Budi Santoso', 'email': 'budi@example.com', 'setuju': True,
+                                             'layanan': 'ielts'})
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertIn('IELTS Practice', mail.outbox[-1].subject)
+        self.assertIn('/utilitas/ielts/', mail.outbox[-1].body)
+        kode = re.search(r'\b(\d{6})\b', mail.outbox[-1].body).group(1)
+        return self.post(reverse('ukom:verifikasi'), {'kode': kode}).json()
+
+    def test_tertunda_lalu_sertifikat(self):
+        from .models import Percobaan, Sertifikat
+        h = self.selesai('listening', L_BENAR)
+        self.assertIsNone(h['peserta'])
+        self.assertEqual(h['band'], 9)
+        r = self.masuk()
+        self.assertEqual(r['disimpan'], 1)
+        self.assertEqual(Percobaan.objects.count(), 1)
+        info = self.client.get(reverse('ielts:status_peserta', args=[99])).json()['peserta']
+        self.assertIsNone(info['sertifikat'])
+        self.assertEqual(info['kurang'], ['reading'])
+        h = self.selesai('reading', {'1': 'TRUE'})           # 1/2
+        s = Sertifikat.objects.get()
+        self.assertTrue(s.nomor.startswith('IELTS-'))
+        self.assertEqual(h['peserta']['sertifikat']['nomor'], s.nomor)
+        lama = h['peserta']['sertifikat']['reading']
+        h = self.selesai('reading', {'1': 'TRUE', '2': 'FALSE'})   # 2/2 -> sertifikat memakai band terbaik
+        self.assertGreater(h['peserta']['sertifikat']['reading'], lama)
+        self.selesai('reading', {})                                # lebih rendah, sertifikat tetap
+        s.refresh_from_db()
+        self.assertEqual(s.reading.skor, 2)
+        self.assertEqual(Sertifikat.objects.count(), 1)
+
+    def test_unduh_cek_riwayat_hapus(self):
+        from django.test import Client
+        from ukom.models import Peserta
+        from .models import Sertifikat
+        self.masuk()
+        self.selesai('listening', L_BENAR)
+        self.selesai('reading', {'1': 'TRUE', '2': 'FALSE'})
+        s = Sertifikat.objects.get()
+        r = self.client.get(reverse('ielts:unduh_sertifikat', args=[s.kode]))
+        self.assertEqual(r['Content-Type'], 'application/pdf')
+        self.assertTrue(r.content.startswith(b'%PDF'))
+        lain = Client()
+        self.assertEqual(lain.get(reverse('ielts:unduh_sertifikat', args=[s.kode])).status_code, 404)
+        r = lain.get(reverse('ielts:cek_sertifikat', args=[s.kode]))
+        self.assertContains(r, 'Budi Santoso')
+        self.assertNotContains(r, 'budi@example.com')
+        self.assertEqual(lain.get(reverse('ielts:cek_sertifikat', args=['xx'])).status_code, 404)
+        self.assertContains(lain.get(reverse('ielts:saya')), 'data-uk-masuk')
+        r = self.client.get(reverse('ielts:saya'))
+        self.assertContains(r, 'Unduh PDF')
+        self.assertContains(self.client.get(reverse('ielts:index')), 'Masuk sebagai')
+        self.assertContains(self.client.get(reverse('ielts:ujian', args=[99])), 'Masuk sebagai')
+        self.assertContains(self.client.get(reverse('ukom:saya')), 'Budi Santoso')     # identitas bersama
+        r = self.client.post(reverse('ukom:hapus_data'), {'konfirmasi': 'salah@x.com', 'kembali': 'ielts'})
+        self.assertRedirects(r, reverse('ielts:saya') + '?gagal=1', fetch_redirect_response=False)
+        r = self.client.post(reverse('ukom:hapus_data'), {'konfirmasi': 'budi@example.com', 'kembali': 'ielts'})
+        self.assertRedirects(r, reverse('ielts:index') + '?dihapus=1', fetch_redirect_response=False)
+        self.assertEqual((Peserta.objects.count(), Sertifikat.objects.count()), (0, 0))
+
+    def test_keluar_kembali_ke_ielts(self):
+        self.masuk()
+        r = self.client.post(reverse('ukom:keluar'), {'kembali': 'ielts'})
+        self.assertRedirects(r, reverse('ielts:index'), fetch_redirect_response=False)
+        self.assertIsNone(self.selesai('listening', L_BENAR)['peserta'])
+        r = self.client.post(reverse('ukom:keluar'), {'kembali': 'https://jahat.example/'})
+        self.assertRedirects(r, reverse('ukom:index'), fetch_redirect_response=False)

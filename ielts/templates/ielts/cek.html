@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}Verify Practice Certificate · IELTS Practice · BMKG Jayapura{% endblock %}
+{% block meta_description %}Pemeriksaan keaslian sertifikat latihan IELTS Practice.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% include 'ielts/_gaya.html' %}{% endblock %}
+{% block content %}
+<div class="ut ie">
+  <div class="ie-wrap" style="max-width:720px">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'ielts:index' %}">IELTS Practice</a> › Cek sertifikat</nav>
+    {% if s %}
+    <div class="ie-panel" style="border-top:4px solid #be123c;margin-top:10px">
+      <b style="color:var(--ie-ok)">✓ Sertifikat latihan terdaftar · registered practice certificate</b>
+      <h1 style="margin:10px 0 4px">{{ s.nama }}</h1>
+      <p style="margin:0">Practice Test {{ s.ujian.nomor }}: <b>{{ s.ujian.judul }}</b><br>
+        <span class="ie-catatan">Simulasi IELTS Academic berbasis komputer, Listening dan Reading dinilai otomatis.</span></p>
+      <table class="ie-tbl" style="margin-top:12px">
+        <tr><th>Nomor</th><td>{{ s.nomor }}</td></tr>
+        <tr><th>Tanggal</th><td>{{ tanggal }}</td></tr>
+        <tr><th>Listening</th><td><b>Band {{ s.listening.band }}</b> ({{ s.listening.skor }}/{{ s.listening.total }} benar)</td></tr>
+        <tr><th>Reading</th><td><b>Band {{ s.reading.band }}</b> ({{ s.reading.skor }}/{{ s.reading.total }} benar)</td></tr>
+      </table>
+    </div>
+    {% else %}
+    <div class="ie-panel" style="margin-top:10px"><b style="color:var(--ie-no)">Tidak ditemukan · not found</b>
+      <p>Kode sertifikat ini tidak terdaftar, atau datanya sudah dihapus pemiliknya.</p></div>
+    {% endif %}
+    <p class="ie-catatan" style="margin-top:14px">Sertifikat latihan menyatakan hasil latihan mandiri pada simulasi berformat IELTS Academic di situs Stasiun Geofisika Kelas I Jayapura. Band adalah perkiraan dari tabel konversi skor. Bukan IELTS Test Report Form dan tidak berafiliasi dengan British Council, IDP, atau Cambridge.</p>
+  </div>
+</div>
+{% endblock %}

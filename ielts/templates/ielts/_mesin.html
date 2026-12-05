@@ -1,4 +1,5 @@
 {# Mesin ujian Listening/Reading: simpan draf, navigasi nomor, timer, kirim, dan tampilkan pembahasan. #}
+{% include 'ukom/_peserta_js.html' %}
 <script>
 window.IELTS = (function () {
   var root = document.querySelector('.ie[data-jenis]');
@@ -173,8 +174,10 @@ window.IELTS = (function () {
       '<div class="rinci">' + bagian.join('') + '</div><div class="aksi">' +
       '<label class="ie-toggle"><input type="checkbox" id="ie-salah"> Tampilkan hanya yang salah</label>' +
       '<button class="ie-btn ghost kecil" id="ie-ulang" type="button">Ulangi dari awal</button>' +
-      '<a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div></div>';
+      '<a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div>' +
+      '<div id="ie-sert-box" style="margin-top:14px"></div></div>';
     ring.hidden = false;
+    sertBox(h.peserta);
     document.getElementById('ie-salah').addEventListener('change', function (e) { root.classList.toggle('hanya-salah', e.target.checked); });
     document.getElementById('ie-ulang').addEventListener('click', function () { localStorage.removeItem(KDRAF); location.reload(); });
     kirimBtn.textContent = h.skor + '/' + h.total + ' · Band ' + h.band;
@@ -188,6 +191,32 @@ window.IELTS = (function () {
       localStorage.removeItem(KDRAF);
     } catch (e) {}
     window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ---- riwayat dan sertifikat ----
+  var NAMA_J = {listening: 'Listening', reading: 'Reading'};
+  function sertBox(org) {
+    var box = document.getElementById('ie-sert-box');
+    if (!box) return;
+    if (org) {
+      var sr = org.sertifikat, kurang = (org.kurang || []).map(function (j) { return NAMA_J[j] || j; });
+      box.innerHTML = sr
+        ? '<div class="ie-sert"><div class="n"><b>Sertifikat latihan Test ' + esc(NOMOR) + ' tersedia</b><small>' + esc(sr.nomor) +
+          ' · Listening ' + sr.listening.toFixed(1) + ' · Reading ' + sr.reading.toFixed(1) + ' (band terbaik) · atas nama ' + esc(org.nama) +
+          '</small></div><a class="ie-btn kecil" href="' + esc(sr.url) + '">Unduh PDF</a><a class="ie-btn ghost kecil" href="' + esc(org.riwayat) + '">Riwayat</a></div>'
+        : '<div class="ie-sert"><div class="n"><b>Band tersimpan di riwayat ' + esc(org.nama) + '</b><small>Sertifikat latihan Test ' + esc(NOMOR) +
+          ' terbit setelah ' + esc(kurang.join(' dan ') || 'Listening dan Reading') + ' test ini selesai.</small></div>' +
+          '<a class="ie-btn ghost kecil" href="' + esc(org.riwayat) + '">Riwayat</a></div>';
+      return;
+    }
+    if (!window.ukomPeserta) return;
+    box.innerHTML = '<div class="ie-sert"><div class="n" id="ie-sert-form"><b>Simpan band ini dan dapatkan sertifikat latihan</b>' +
+      '<small>Isi nama lengkap dan email, lalu masukkan kode verifikasi. Band modul ini ikut tersimpan; sertifikat terbit setelah Listening dan Reading Test ' +
+      esc(NOMOR) + ' selesai.</small></div></div>';
+    window.ukomPeserta(document.getElementById('ie-sert-form'), {btn: 'ie-btn', layanan: 'ielts', selesai: function () {
+      fetch(root.dataset.peserta, {credentials: 'same-origin'}).then(function (r) { return r.json(); })
+        .then(function (j) { sertBox(j.peserta); }).catch(function () { location.reload(); });
+    }});
   }
 
   // ---- awal ----

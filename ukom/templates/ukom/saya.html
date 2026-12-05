@@ -55,9 +55,9 @@
 
     <h2 class="uk-h2">Data Anda</h2>
     <div class="uk-panel">
-      <p style="margin-top:0">Yang kami simpan: nama, email, waktu verifikasi, dan ringkasan nilai setiap percobaan. Jawaban per soal tidak disimpan.</p>
+      <p style="margin-top:0">Yang kami simpan: nama, email, waktu verifikasi, dan ringkasan nilai setiap percobaan. Jawaban per soal tidak disimpan. Menghapus data juga menghapus riwayat dan sertifikat <a href="{% url 'ielts:saya' %}">IELTS Practice</a>.</p>
       {% if request.GET.gagal %}<p class="uk-pesan err">Ketik alamat email Anda persis untuk mengonfirmasi penghapusan.</p>{% endif %}
-      <form method="post" action="{% url 'ukom:hapus_data' %}" class="uk-form" onsubmit="return confirm('Hapus semua data, riwayat, dan sertifikat? Tindakan ini tidak dapat dibatalkan.')">
+      <form method="post" action="{% url 'ukom:hapus_data' %}" class="pst-form" onsubmit="return confirm('Hapus semua data, riwayat, dan sertifikat? Tindakan ini tidak dapat dibatalkan.')">
         {% csrf_token %}
         <input type="email" name="konfirmasi" placeholder="Ketik {{ org.email }} untuk konfirmasi" required>
         <button class="uk-btn ghost kecil" type="submit" style="color:var(--uk-no)">Hapus data saya</button>

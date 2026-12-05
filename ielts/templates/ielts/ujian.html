@@ -39,6 +39,7 @@
       <div class="ie-band" style="--p:0"><b>–</b><small>Overall</small></div>
       <div><b>Perkiraan band keseluruhan</b><div class="ie-catatan" id="ie-total-ket">Selesaikan keempat modul untuk melihat perkiraan band keseluruhan (rata-rata empat modul, dibulatkan ke 0,5 terdekat seperti aturan IELTS).</div></div>
     </div>
+    <div style="margin-bottom:18px">{% include 'ielts/_peserta.html' %}</div>
     <div class="ie-modkart">
       {% for m, d, w in modul %}
       <article class="ie-mk" style="--c:{{ w }}" data-j="{{ m.jenis }}">

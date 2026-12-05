@@ -3,6 +3,9 @@
 Alur: peserta mengisi nama + email -> kode 6 digit dikirim ke email -> kode benar -> id peserta disimpan di sesi.
 Hasil yang dinilai sebelum verifikasi disimpan sementara di sesi (dihitung server, jadi dapat dipercaya) lalu
 dipindahkan ke riwayat saat email terverifikasi. Jawaban per soal tidak pernah disimpan.
+
+Identitas yang sama dipakai IELTS Practice: aplikasi lain memindahkan hasil tertundanya lewat sinyal
+`peserta_terverifikasi` (penerima mengembalikan jumlah hasil yang disimpan).
 """
 import hashlib
 import hmac
@@ -16,6 +19,7 @@ from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.core.validators import validate_email
 from django.db import transaction
+from django.dispatch import Signal
 from django.utils import timezone
 
 from .models import Paket, Percobaan, Peserta, Sertifikat
@@ -23,10 +27,15 @@ from .models import Paket, Percobaan, Peserta, Sertifikat
 SESI_PESERTA = 'ukom_peserta'       # id peserta terverifikasi
 SESI_CALON = 'ukom_calon'           # {'id': ..., 'nama': ...} menunggu kode
 SESI_TERTUNDA = 'ukom_tertunda'     # {nomor paket: ringkasan nilai} sebelum verifikasi
+SESI_SEMUA = (SESI_PESERTA, SESI_CALON, SESI_TERTUNDA, 'ielts_tertunda')   # dibersihkan saat keluar/hapus
 KODE_BERLAKU = timedelta(minutes=15)
 JEDA_KIRIM = timedelta(seconds=60)
 SALAH_MAKS = 5
 KIRIM_PER_JAM_IP = 10
+LAYANAN = {'ukom': ('latihan uji kompetensi JF MKG', '/utilitas/ukom/'),
+           'ielts': ('IELTS Practice', '/utilitas/ielts/')}
+
+peserta_terverifikasi = Signal()     # kwargs: request, peserta
 
 
 def _hash(peserta, kode):
@@ -50,7 +59,7 @@ class Ditolak(Exception):
         self.pesan, self.status = pesan, status
 
 
-def kirim_kode(request, nama, email, ip=None):
+def kirim_kode(request, nama, email, ip=None, layanan='ukom'):
     """Buat atau ambil peserta, kirim kode verifikasi. Nama baru baru berlaku setelah kode benar."""
     nama = ' '.join((nama or '').split())[:120]
     email = (email or '').strip().lower()[:254]
@@ -74,14 +83,14 @@ def kirim_kode(request, nama, email, ip=None):
     kode = f'{secrets.randbelow(10 ** 6):06d}'
     p.kode_hash, p.kode_berlaku, p.kode_dikirim, p.kode_salah = _hash(p, kode), kini + KODE_BERLAKU, kini, 0
     p.save(update_fields=['kode_hash', 'kode_berlaku', 'kode_dikirim', 'kode_salah'])
+    judul, jalur = LAYANAN.get(layanan, LAYANAN['ukom'])
     dari = getattr(settings, 'UKOM_EMAIL_DARI', '') or settings.EMAIL_HOST_USER or None
     send_mail(
-        f'Kode verifikasi latihan uji kompetensi: {kode}',
+        f'Kode verifikasi {judul}: {kode}',
         f'Halo {nama},\n\n'
         f'Kode verifikasi Anda: {kode}\n'
         f'Kode berlaku {int(KODE_BERLAKU.total_seconds() // 60)} menit.\n\n'
-        'Kode ini dipakai untuk menyimpan riwayat nilai dan sertifikat latihan uji kompetensi JF MKG di '
-        f'{settings.SITE_URL}/utilitas/ukom/.\n'
+        f'Kode ini dipakai untuk menyimpan riwayat nilai dan sertifikat {judul} di {settings.SITE_URL}{jalur}\n'
         'Abaikan email ini bila Anda tidak memintanya.\n\n'
         'Stasiun Geofisika Kelas I Jayapura',
         dari, [email])
@@ -117,6 +126,8 @@ def cek_kode(request, kode):
         if paket:
             simpan(p, paket, r, waktu=datetime.fromisoformat(r['waktu']) if r.get('waktu') else None)
             disimpan += 1
+    for _, n in peserta_terverifikasi.send(sender=Peserta, request=request, peserta=p):
+        disimpan += n or 0
     return p, disimpan
 
 

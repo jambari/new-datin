@@ -8,18 +8,21 @@ import re
 
 from django.conf import settings
 from django.db.models import Prefetch
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.html import escape, format_html
 from django.utils.safestring import mark_safe
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from berita.sanitize import clean_html
+from ukom import peserta as akun
+from ukom import sertifikat as srt_ukom
 from utilitas.views import _abs, _interaktif, _ld, PENYEDIA
 
-from . import penilaian
-from .models import Bagian, Kelompok, Modul, Soal, Ujian
+from . import penilaian, peserta as psr, sertifikat as srt
+from .models import Bagian, Kelompok, Modul, Percobaan, Sertifikat, Soal, Ujian
 
 SUMBER_RESMI = [
     ('IELTS.org – Sample test questions', 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions',
@@ -56,8 +59,13 @@ def faq_ielts():
          'Band Listening dan Reading dihitung dari tabel konversi skor yang umum dipakai IELTS Academic, jadi '
          'hanya perkiraan. Writing dan Speaking dinilai sendiri dengan panduan kriteria dan jawaban model.'),
         ('Apakah jawaban dan rekaman saya disimpan?',
-         'Tidak. Jawaban hanya dikirim untuk dinilai lalu dibuang; riwayat skor dan draf tulisan tersimpan di '
-         'peramban Anda sendiri. Rekaman Speaking tidak pernah meninggalkan perangkat Anda.'),
+         'Jawaban hanya dikirim untuk dinilai lalu dibuang; draf tulisan tersimpan di peramban Anda sendiri dan '
+         'rekaman Speaking tidak pernah meninggalkan perangkat Anda. Bila Anda memverifikasi nama dan email, '
+         'hanya skor dan band Listening/Reading yang disimpan sebagai riwayat. Data itu dapat dihapus kapan saja.'),
+        ('Bagaimana mendapatkan sertifikat latihan?',
+         'Isi nama lengkap dan email, lalu masukkan kode verifikasi yang dikirim ke email. Setelah Listening dan '
+         'Reading satu Practice Test selesai, sertifikat latihan PDF dengan band terbaik Anda bisa diunduh dari '
+         'halaman Riwayat. Ini sertifikat latihan, bukan Test Report Form IELTS.'),
         ('Audionya memakai suara siapa?',
          'Audio dibuat dengan mesin text-to-speech Piper (sumber terbuka) dari model suara berlisensi bebas, dengan '
          'logat Inggris, Skotlandia, Irlandia, Australia, dan Amerika seperti pada ujian asli.'),
@@ -85,7 +93,7 @@ def index(request):
     ujian = Ujian.objects.filter(terbit=True)
     faq = faq_ielts()
     return render(request, 'ielts/index.html', {
-        't': t, 'ujian': ujian, 'faq': faq, 'sumber': SUMBER_RESMI, 'warna': WARNA,
+        't': t, 'ujian': ujian, 'faq': faq, 'sumber': SUMBER_RESMI, 'warna': WARNA, 'org': akun.peserta_sesi(request),
         'modul': [(j, n, DESKRIPSI[j], WARNA[j]) for j, n in Modul.JENIS],
         'jsonld': _jsonld(request, t['judul'], reverse('ielts:index'), t['seo_desc'], faq),
     })
@@ -97,7 +105,7 @@ def ujian(request, nomor):
     desc = (f'IELTS Academic Practice Test {u.nomor} gratis: Listening dengan audio, Reading, Writing, dan Speaking, '
             f'lengkap dengan kunci jawaban dan pembahasan setiap soal.')
     return render(request, 'ielts/ujian.html', {
-        't': _t(), 'u': u, 'modul': modul, 'desc': desc,
+        't': _t(), 'u': u, 'modul': modul, 'desc': desc, 'org': akun.peserta_sesi(request),
         'sebelum': Ujian.objects.filter(terbit=True, nomor__lt=nomor).order_by('-nomor').first(),
         'sesudah': Ujian.objects.filter(terbit=True, nomor__gt=nomor).order_by('nomor').first(),
         'jsonld': _jsonld(request, f'IELTS Practice Test {u.nomor}', u.get_absolute_url(), desc),
@@ -248,7 +256,10 @@ def _naskah(b):
 
 @require_POST
 def selesai(request, nomor, jenis):
-    """Kembalikan penilaian (Listening/Reading) atau jawaban model (Writing/Speaking). Tidak menyimpan apa pun."""
+    """Kembalikan penilaian (Listening/Reading) atau jawaban model (Writing/Speaking).
+
+    Listening/Reading: ringkasan skor masuk riwayat peserta terverifikasi, atau disimpan sementara di sesi.
+    """
     if len(request.body) > 64 * 1024:
         return JsonResponse({'error': 'Data terlalu besar.'}, status=413)
     try:
@@ -260,6 +271,13 @@ def selesai(request, nomor, jenis):
     bagian = list(m.bagian.all())
     if jenis in ('listening', 'reading'):
         hasil = penilaian.nilai(m, isi.get('jawaban') if isinstance(isi, dict) else {})
+        org = akun.peserta_sesi(request)
+        if hasil['band'] is not None:
+            if org:
+                psr.simpan(org, m, psr.ringkas(hasil))
+            else:
+                psr.tunda(request, m, hasil)
+        hasil['peserta'] = psr.info(org, m.ujian) if org else None
         if jenis == 'listening':
             hasil['naskah'] = [{'nomor': b.nomor, 'konteks': b.konteks, 'baris': _naskah(b)} for b in bagian]
         return JsonResponse(hasil)
@@ -269,3 +287,60 @@ def selesai(request, nomor, jenis):
     return JsonResponse({'bagian': [{'nomor': b.nomor, 'pertanyaan': b.data.get('pertanyaan', []),
                                      'model': b.teks, 'kosakata': b.data.get('kosakata', []),
                                      'tips': b.data.get('tips', [])} for b in bagian]})
+
+
+# --- peserta: riwayat dan sertifikat latihan -------------------------------------------------------------
+
+@never_cache
+def status_peserta(request, nomor):
+    """Info peserta untuk halaman hasil (dipanggil setelah verifikasi email)."""
+    org = akun.peserta_sesi(request)
+    u = get_object_or_404(Ujian, nomor=nomor, terbit=True)
+    return JsonResponse({'peserta': psr.info(org, u) if org else None})
+
+
+@never_cache
+def saya(request):
+    org = akun.peserta_sesi(request)
+    ctx = {'t': _t(), 'org': org}
+    if org:
+        percobaan = list(Percobaan.objects.filter(peserta=org).select_related('modul__ujian'))
+        terbaik = {}
+        for c in percobaan:
+            baris = terbaik.setdefault(c.modul.ujian_id, {'u': c.modul.ujian})
+            lama = baris.get(c.modul.jenis)
+            if lama is None or (c.band, c.skor) > (lama.band, lama.skor):
+                baris[c.modul.jenis] = c
+        ctx.update({
+            'percobaan': percobaan,
+            'terbaik': sorted(terbaik.values(), key=lambda b: b['u'].nomor),
+            'sertifikat': list(Sertifikat.objects.filter(peserta=org)
+                               .select_related('ujian', 'listening', 'reading').order_by('ujian__nomor')),
+            'n_ujian': Ujian.objects.filter(terbit=True).count(),
+            'warna': WARNA,
+        })
+    resp = render(request, 'ielts/saya.html', ctx)
+    resp['X-Robots-Tag'] = 'noindex'
+    return resp
+
+
+@never_cache
+def unduh_sertifikat(request, kode):
+    org = akun.peserta_sesi(request)
+    s = Sertifikat.objects.filter(kode=kode).select_related('ujian', 'listening', 'reading').first()
+    if s is None or org is None or s.peserta_id != org.pk:
+        raise Http404
+    pdf = srt.buat(s, _abs(request, s.get_absolute_url()), warna_modul=WARNA)
+    resp = HttpResponse(pdf, content_type='application/pdf')
+    resp['Content-Disposition'] = f'attachment; filename="ielts-practice-certificate-test-{s.ujian.nomor:02d}.pdf"'
+    return resp
+
+
+def cek_sertifikat(request, kode):
+    s = Sertifikat.objects.filter(kode=kode).select_related('ujian', 'listening', 'reading').first()
+    ctx = {'t': _t(), 's': s, 'warna': WARNA}
+    if s:
+        ctx['tanggal'] = srt_ukom.tanggal(s.waktu)
+    resp = render(request, 'ielts/cek.html', ctx, status=200 if s else 404)
+    resp['X-Robots-Tag'] = 'noindex'
+    return resp

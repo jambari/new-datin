@@ -1,0 +1,19 @@
+{% comment %}
+Panel identitas peserta IELTS Practice. Identitas sama dengan Latihan Uji Kompetensi (ukom.Peserta):
+nama + email -> kode verifikasi. Sudah masuk: nama, tautan riwayat, keluar.
+{% endcomment %}
+<div class="ie-panel ie-peserta" id="ie-peserta">
+  {% csrf_token %}
+  {% if org %}
+  <div class="isi">Masuk sebagai <b>{{ org.nama }}</b> <span class="ie-catatan">· {{ org.email }}</span><br>
+    <span class="ie-catatan">Skor dan band Listening/Reading tersimpan di riwayat. Sertifikat latihan terbit setelah Listening dan Reading satu Practice Test selesai.</span></div>
+  <a class="ie-btn kecil" href="{% url 'ielts:saya' %}">Riwayat &amp; sertifikat</a>
+  <form method="post" action="{% url 'ukom:keluar' %}" style="margin:0">{% csrf_token %}<input type="hidden" name="kembali" value="ielts"><button class="ie-btn ghost kecil" type="submit">Keluar</button></form>
+  {% else %}
+  <div class="isi" data-uk-masuk data-layanan="ielts" data-btn="ie-btn">
+    <b>Simpan riwayat band dan dapatkan sertifikat latihan</b>
+    <div class="ie-catatan">Opsional. Isi nama lengkap (seperti yang akan tertulis di sertifikat) dan email, lalu masukkan kode yang kami kirim. Tanpa ini Anda tetap bisa berlatih.</div>
+  </div>
+  {% endif %}
+</div>
+{% include 'ukom/_peserta_js.html' %}

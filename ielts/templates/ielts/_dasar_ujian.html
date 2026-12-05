@@ -29,7 +29,7 @@
 {% endblock %}
 {% block content %}
 <div class="ut ie" style="--c:{{ warna }}" data-nomor="{{ u.nomor }}" data-jenis="{{ m.jenis }}" data-url="{{ url_selesai }}"
-     data-total="{{ jumlah_soal }}" data-menit="{{ m.durasi }}" data-ujian="{{ u.get_absolute_url }}">
+     data-total="{{ jumlah_soal }}" data-menit="{{ m.durasi }}" data-ujian="{{ u.get_absolute_url }}" data-peserta="{% url 'ielts:status_peserta' u.nomor %}">
   {% csrf_token %}
   {% include 'ielts/_kepala.html' %}
   <div class="ie-main">
