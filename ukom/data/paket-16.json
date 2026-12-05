@@ -1,0 +1,1309 @@
+{
+ "nomor": 16,
+ "judul": "Cuaca Ekstrem dan Peringatan Dini",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_muda",
+ "tema": "Termodinamika atmosfer dan indeks labilitas, diagram Skew-T, sistem konvektif skala meso, hujan ekstrem, angin kencang dan puting beliung, hujan es, pengaruh MJO, gelombang ekuator dan seruakan dingin, prakiraan berbasis dampak, serta peringatan dini cuaca",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Convective Available Potential Energy (CAPE) menyatakan …",
+   "o": [
+    "energi apung yang tersedia bagi parsel udara untuk naik",
+    "energi yang diperlukan untuk menghentikan konveksi di lapisan batas",
+    "jumlah uap air yang dapat dipresipitasikan",
+    "kecepatan angin maksimum di troposfer atas",
+    "suhu puncak awan"
+   ],
+   "p": "CAPE adalah integral gaya apung positif antara LFC dan EL. Nilai di atas sekitar 2.500 J/kg menunjukkan labilitas kuat."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Convective Inhibition (CIN) yang besar berarti …",
+   "o": [
+    "dibutuhkan pemicu kuat agar konveksi dapat dimulai",
+    "konveksi pasti terjadi tanpa pemicu",
+    "udara sangat lembap di lapisan atas",
+    "angin geser vertikal kuat",
+    "tidak ada uap air sama sekali di lapisan batas sehingga awan tidak dapat terbentuk"
+   ],
+   "p": "CIN adalah energi negatif di bawah LFC. CIN besar menahan konveksi, tetapi bila terlampaui dapat menghasilkan konveksi eksplosif."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Lifted Index (LI) bernilai −7 menunjukkan atmosfer …",
+   "o": [
+    "sangat labil",
+    "stabil",
+    "netral",
+    "sangat kering di lapisan bawah tanpa potensi konveksi",
+    "berinversi kuat"
+   ],
+   "p": "LI = T lingkungan 500 hPa − T parsel di 500 hPa. Nilai negatif berarti parsel lebih hangat sehingga labil. LI < −6 sangat labil."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Indeks K yang tinggi (misalnya di atas 35) menunjukkan …",
+   "o": [
+    "peluang badai guntur tinggi",
+    "udara kering dan stabil sehingga hujan tidak mungkin terjadi",
+    "angin darat kuat",
+    "kabut pagi",
+    "suhu permukaan rendah"
+   ],
+   "p": "K = (T850 − T500) + Td850 − (T700 − Td700). K memperhitungkan laju penurunan suhu dan kelembapan lapisan bawah-tengah."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Precipitable water di atmosfer tropis Indonesia umumnya berkisar …",
+   "o": [
+    "40–65 mm",
+    "1–5 mm seperti di daerah gurun",
+    "200–300 mm",
+    "kurang dari 1 mm",
+    "lebih dari 500 mm"
+   ],
+   "p": "Atmosfer tropis sangat lembap sehingga kolom uap air total sekitar 40–65 mm, mendukung hujan lebat."
+  },
+  {
+   "k": "T",
+   "t": "Skew-T",
+   "q": "Pada diagram Skew-T, Lifting Condensation Level (LCL) ditentukan dari perpotongan …",
+   "o": [
+    "adiabat kering dari suhu permukaan dan garis rasio campur dari titik embun",
+    "isoterm 0 °C dan isobar 500 hPa",
+    "kurva suhu lingkungan dan kurva titik embun",
+    "adiabat basah dan tropopause",
+    "garis angin dan isoterm"
+   ],
+   "p": "Parsel naik mengikuti adiabat kering sambil mempertahankan rasio campur hingga jenuh di LCL, yang mendekati dasar awan."
+  },
+  {
+   "k": "T",
+   "t": "Skew-T",
+   "q": "Level of Free Convection (LFC) adalah ketinggian ketika …",
+   "o": [
+    "parsel menjadi lebih hangat dari lingkungan",
+    "parsel mencapai titik beku",
+    "angin berbalik arah",
+    "tekanan sama dengan 500 hPa",
+    "kelembapan relatif lingkungan mencapai 50% pada lapisan tengah troposfer"
+   ],
+   "p": "Di atas LFC parsel naik bebas karena gaya apung positif hingga Equilibrium Level (EL)."
+  },
+  {
+   "k": "T",
+   "t": "Skew-T",
+   "q": "Equilibrium Level (EL) pada sounding konvektif kuat sering mendekati …",
+   "o": [
+    "tropopause",
+    "permukaan tanah",
+    "dasar awan",
+    "isoterm 0 °C",
+    "ketinggian 1 km"
+   ],
+   "p": "EL adalah ketinggian ketika parsel kembali sama suhunya dengan lingkungan. Pada konveksi kuat, EL dekat tropopause dan menandakan puncak awan tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Skew-T",
+   "q": "Lapisan inversi suhu pada sounding pagi di bawah 900 hPa menunjukkan …",
+   "o": [
+    "lapisan stabil yang menahan konveksi dini",
+    "lapisan sangat labil yang memicu hujan pagi",
+    "titik embun lebih tinggi dari suhu",
+    "angin kencang di permukaan",
+    "awan Cb sedang terbentuk"
+   ],
+   "p": "Inversi radiasi malam menahan pencampuran. Pemanasan siang perlu menghilangkannya sebelum konveksi berkembang."
+  },
+  {
+   "k": "T",
+   "t": "Geser angin",
+   "q": "Geser angin vertikal 0–6 km yang kuat (lebih dari sekitar 20 m/s) mendukung …",
+   "o": [
+    "badai terorganisasi yang berumur panjang",
+    "konveksi tunggal yang cepat meluruh karena downdraft memotong updraft sendiri",
+    "kabut radiasi",
+    "angin tenang",
+    "hujan gerimis merata"
+   ],
+   "p": "Geser kuat memisahkan updraft dan downdraft sehingga sel tidak mematikan dirinya sendiri, memungkinkan multisel, squall line, atau supersel."
+  },
+  {
+   "k": "T",
+   "t": "Geser angin",
+   "q": "Di wilayah tropis Indonesia, geser angin vertikal umumnya …",
+   "o": [
+    "lebih lemah dibanding lintang menengah",
+    "lebih kuat dari lintang menengah sepanjang tahun",
+    "selalu nol",
+    "hanya ada di stratosfer",
+    "tidak dapat diukur"
+   ],
+   "p": "Gradien suhu horizontal kecil di tropis menyebabkan geser lemah, sehingga konveksi sering berupa sel tunggal atau multisel, kecuali saat pengaruh sinoptik tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Sistem konvektif",
+   "q": "Mesoscale Convective Complex (MCC) menurut kriteria Maddox ditandai oleh …",
+   "o": [
+    "perisai awan dingin sangat luas dan berbentuk hampir bulat yang bertahan lebih dari 6 jam",
+    "satu sel Cb kecil yang berlangsung kurang dari satu jam",
+    "garis badai sempit",
+    "awan stratus luas",
+    "awan lentikular"
+   ],
+   "p": "Kriteria Maddox: area suhu ≤ −32 °C ≥ 100.000 km², inti ≤ −52 °C ≥ 50.000 km², durasi ≥ 6 jam, eksentrisitas ≥ 0,7."
+  },
+  {
+   "k": "T",
+   "t": "Sistem konvektif",
+   "q": "Siklus diurnal konveksi di Benua Maritim menunjukkan hujan maksimum di daratan umumnya pada …",
+   "o": [
+    "sore hingga malam hari",
+    "pagi hari pukul 06–08",
+    "tengah malam di laut saja",
+    "tidak ada pola harian",
+    "siang tepat pukul 12"
+   ],
+   "p": "Pemanasan permukaan dan konvergensi angin laut memicu konveksi sore. Di laut sekitar pulau, maksimum sering terjadi dini hari."
+  },
+  {
+   "k": "T",
+   "t": "Sistem konvektif",
+   "q": "Konveksi di perairan sekitar pulau besar seperti Papua sering mencapai maksimum pada dini hari karena …",
+   "o": [
+    "angin darat malam berkonvergensi dengan udara laut dan sistem merambat dari darat",
+    "pemanasan Matahari paling kuat dini hari",
+    "angin laut paling kuat dini hari",
+    "suhu laut paling rendah dini hari",
+    "tidak ada konveksi di laut"
+   ],
+   "p": "Angin darat dan gelombang gravitasi dari konveksi sore di daratan menjalar ke laut, memicu konveksi lepas pantai malam hingga pagi."
+  },
+  {
+   "k": "T",
+   "t": "Sistem konvektif",
+   "q": "Gust front adalah …",
+   "o": [
+    "batas depan aliran udara dingin keluar dari badai",
+    "awan tinggi di atas badai",
+    "pusat tekanan rendah badai yang menarik udara hangat dari sekelilingnya",
+    "jalur petir",
+    "awan lentikular"
+   ],
+   "p": "Aliran dingin dari downdraft menyebar di permukaan. Batasnya memicu sel baru dan menimbulkan angin kencang tiba-tiba."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Menurut kategori BMKG, curah hujan 100–150 mm/hari termasuk hujan …",
+   "o": [
+    "sangat lebat",
+    "lebat",
+    "sedang",
+    "ekstrem, karena batas hujan ekstrem dimulai dari 100 mm/hari",
+    "ringan"
+   ],
+   "p": "Ringan 0,5–20, sedang 20–50, lebat 50–100, sangat lebat 100–150, ekstrem > 150 mm/hari."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Hujan ekstrem awal 2020 di Jabodetabek yang menyebabkan banjir besar berkaitan dengan beberapa faktor, antara lain …",
+   "o": [
+    "seruakan dingin dari Asia dan gelombang ekuator",
+    "El Niño kuat yang mengeringkan Samudra Hindia",
+    "siklon tropis yang mendarat di Jakarta",
+    "letusan gunung api",
+    "pasang laut saja"
+   ],
+   "p": "Curah hujan sekitar 377 mm/hari tercatat di Halim. Seruakan dingin, aktivitas gelombang ekuator, dan kelembapan tinggi berperan."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Seruakan dingin (cold surge) yang memengaruhi Indonesia bagian barat berasal dari …",
+   "o": [
+    "penguatan tekanan tinggi Siberia",
+    "tekanan rendah di Australia yang menarik angin baratan ke Indonesia",
+    "angin pasat tenggara",
+    "siklon tropis di Pasifik",
+    "monsun India"
+   ],
+   "p": "Dorongan udara dari tekanan tinggi Siberia memperkuat angin utara di Laut Cina Selatan sehingga meningkatkan konvergensi dan hujan di Sumatra, Kalimantan, dan Jawa bagian barat."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Fase MJO yang paling meningkatkan konveksi di Benua Maritim Indonesia adalah fase …",
+   "o": [
+    "4 dan 5",
+    "1 dan 2 di Samudra Hindia barat",
+    "7 dan 8",
+    "semua fase sama",
+    "tidak ada pengaruh"
+   ],
+   "p": "Pada diagram RMM, fase 4–5 menandakan pusat konveksi MJO berada di atas Benua Maritim."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Gelombang Kelvin ekuator yang aktif dapat meningkatkan hujan di Indonesia dalam skala waktu …",
+   "o": [
+    "beberapa hari",
+    "beberapa jam saja",
+    "beberapa bulan",
+    "beberapa tahun",
+    "beberapa menit"
+   ],
+   "p": "Gelombang Kelvin konvektif merambat ke timur sekitar 10–20 m/s dan meningkatkan konveksi selama beberapa hari."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Pusaran Borneo (Borneo vortex) pada musim hujan dapat menyebabkan …",
+   "o": [
+    "hujan lebat di sekitar Kalimantan barat dan Laut Cina Selatan",
+    "kekeringan panjang di Papua",
+    "gelombang panas di Jawa",
+    "salju di pegunungan",
+    "tidak ada pengaruh"
+   ],
+   "p": "Sirkulasi siklonik di dekat Kalimantan barat laut berinteraksi dengan seruakan dingin dan memicu konveksi kuat."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Banjir bandang Sentani Maret 2019 menunjukkan bahwa hujan ekstrem di Papua dapat diperparah oleh …",
+   "o": [
+    "kondisi daerah tangkapan di lereng pegunungan",
+    "tsunami yang terjadi bersamaan akibat gempa di Pegunungan Cycloop",
+    "angin darat yang kuat",
+    "suhu udara yang sangat dingin",
+    "kabut asap"
+   ],
+   "p": "Hujan sangat lebat di lereng Pegunungan Cycloop yang curam dan kondisi daerah tangkapan memicu aliran bandang yang merusak permukiman."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Ambang intensitas–durasi hujan pemicu longsor dipakai untuk …",
+   "o": [
+    "peringatan dini tanah longsor berbasis hujan",
+    "menentukan magnitudo gempa",
+    "menghitung tinggi gelombang laut di perairan dekat lereng yang longsor",
+    "menentukan awal musim",
+    "menghitung suhu maksimum"
+   ],
+   "p": "Kurva I–D menunjukkan kombinasi intensitas dan durasi hujan yang secara historis memicu longsor di suatu wilayah."
+  },
+  {
+   "k": "T",
+   "t": "Hujan ekstrem",
+   "q": "Flash flood guidance adalah …",
+   "o": [
+    "jumlah hujan dalam durasi tertentu yang cukup untuk memicu banjir bandang",
+    "rute evakuasi banjir",
+    "tinggi muka air sungai saat ini",
+    "peta genangan banjir rob",
+    "jumlah korban banjir"
+   ],
+   "p": "Nilai ini memperhitungkan kondisi kelembapan tanah. Bila hujan prakiraan atau pengamatan melebihinya, risiko banjir bandang tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Angin kencang",
+   "q": "Puting beliung di Indonesia umumnya berbeda dengan tornado supersel lintang menengah karena …",
+   "o": [
+    "lebih kecil, singkat, dan sering berasal dari Cb tanpa mesosiklon kuat",
+    "selalu lebih kuat dan lebih lama",
+    "terjadi pada musim dingin",
+    "selalu disertai salju",
+    "berasal dari siklon tropis"
+   ],
+   "p": "Sebagian besar puting beliung di Indonesia lemah (setara EF0–EF1), berumur beberapa menit, dan terjadi pada masa peralihan."
+  },
+  {
+   "k": "T",
+   "t": "Angin kencang",
+   "q": "Skala Enhanced Fujita (EF) dipakai untuk mengklasifikasikan tornado berdasarkan …",
+   "o": [
+    "tingkat kerusakan yang ditimbulkan",
+    "ukuran awan induk dan diameter corong yang terlihat dari kejauhan",
+    "jumlah petir",
+    "jarak tempuh",
+    "suhu udara"
+   ],
+   "p": "Skala EF0–EF5 menaksir kecepatan angin dari indikator kerusakan bangunan dan pohon."
+  },
+  {
+   "k": "T",
+   "t": "Angin kencang",
+   "q": "Puting beliung di Indonesia paling sering terjadi pada …",
+   "o": [
+    "masa peralihan musim",
+    "puncak musim kemarau ketika langit cerah",
+    "malam hari pukul 02–04",
+    "saat El Niño kuat saja",
+    "musim salju"
+   ],
+   "p": "Masa peralihan ditandai labilitas tinggi dan pemanasan siang kuat sehingga Cb mudah tumbuh pada siang hingga sore."
+  },
+  {
+   "k": "T",
+   "t": "Angin kencang",
+   "q": "Waterspout di perairan Indonesia adalah …",
+   "o": [
+    "pusaran udara berbentuk corong di atas permukaan air",
+    "gelombang tsunami kecil",
+    "arus laut berputar",
+    "hujan es di laut",
+    "kabut laut"
+   ],
+   "p": "Waterspout umumnya lemah dan berhubungan dengan awan kumulus yang berkembang di atas laut hangat, tetapi berbahaya bagi perahu kecil."
+  },
+  {
+   "k": "T",
+   "t": "Angin kencang",
+   "q": "Tanda-tanda awal kemungkinan puting beliung yang dapat disosialisasikan ke masyarakat adalah …",
+   "o": [
+    "udara panas gerah di pagi hari lalu awan gelap menjulang cepat di siang hari",
+    "kabut tebal di pagi hari",
+    "langit cerah sepanjang hari",
+    "angin tenang dan dingin",
+    "pelangi di sore hari"
+   ],
+   "p": "Pemanasan kuat pagi hari dan pertumbuhan Cb yang cepat menandakan labilitas tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Hujan es",
+   "q": "Hujan es (hail) dapat mencapai permukaan di daerah tropis bila …",
+   "o": [
+    "updraft sangat kuat dan freezing level relatif rendah",
+    "udara stabil dan kering",
+    "suhu permukaan di bawah 0 °C sehingga butir es tidak sempat mencair",
+    "tidak ada awan Cb",
+    "angin tenang"
+   ],
+   "p": "Updraft kuat menahan butir es tumbuh cukup besar sehingga tidak mencair sepenuhnya saat jatuh melalui lapisan hangat."
+  },
+  {
+   "k": "T",
+   "t": "Hujan es",
+   "q": "Graupel berbeda dari hail karena …",
+   "o": [
+    "berukuran kecil dan lunak dari tetes superdingin yang membeku pada kristal es",
+    "selalu lebih besar dari 5 cm",
+    "terbentuk di permukaan tanah",
+    "hanya terjadi di kutub",
+    "berupa air cair"
+   ],
+   "p": "Graupel (< 5 mm) terbentuk dari riming kristal salju. Hail (≥ 5 mm) tumbuh berlapis dalam updraft kuat."
+  },
+  {
+   "k": "T",
+   "t": "Petir",
+   "q": "Aturan '30-30' untuk keselamatan petir menyarankan …",
+   "o": [
+    "berlindung bila selang kilat–guntur kurang dari 30 detik dan menunggu 30 menit setelah guntur terakhir",
+    "berlindung 30 km dari badai",
+    "berlari 30 meter dari pohon",
+    "menunggu 30 detik lalu keluar",
+    "memakai payung logam 30 cm"
+   ],
+   "p": "Selang < 30 detik berarti petir sekitar 10 km atau kurang. Banyak korban tersambar di awal dan akhir badai."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan",
+   "q": "Extreme Forecast Index (EFI) dari ECMWF menunjukkan …",
+   "o": [
+    "seberapa jauh distribusi ensemble menyimpang dari klimatologi model",
+    "jumlah anggota ensemble",
+    "nilai curah hujan pasti",
+    "jumlah stasiun pengamatan",
+    "skor verifikasi"
+   ],
+   "p": "EFI mendekati 1 berarti hampir seluruh anggota ensemble berada di ekor atas klimatologi model, menandakan potensi kejadian ekstrem."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan",
+   "q": "Prakiraan ensemble bermanfaat untuk cuaca ekstrem karena …",
+   "o": [
+    "memberikan peluang kejadian dan rentang ketidakpastian",
+    "selalu memberi satu nilai pasti yang lebih akurat daripada model deterministik",
+    "tidak memerlukan pengamatan",
+    "lebih murah dari model tunggal",
+    "menggantikan prakirawan"
+   ],
+   "p": "Peluang dari ensemble membantu pengambil keputusan menimbang tindakan sesuai risiko."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan",
+   "q": "Model NWP global dengan resolusi sekitar 10 km sering meremehkan hujan ekstrem lokal karena …",
+   "o": [
+    "konveksi tidak dapat diresolusi langsung dan diparameterisasi",
+    "model global tidak menghitung hujan",
+    "data awal tidak ada",
+    "model hanya untuk suhu",
+    "tidak ada uap air di model"
+   ],
+   "p": "Skema parameterisasi konveksi merata-ratakan hujan pada grid besar sehingga puncak lokal tereduksi. Model convection-permitting (≤ 4 km) membantu."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan berbasis dampak",
+   "q": "Prakiraan berbasis dampak (impact-based forecasting) menekankan …",
+   "o": [
+    "apa yang akan dilakukan cuaca, bukan hanya seperti apa cuacanya",
+    "nilai parameter cuaca dengan ketelitian tinggi",
+    "jumlah stasiun pengamatan",
+    "model yang dipakai",
+    "prakiraan jangka panjang"
+   ],
+   "p": "Pendekatan WMO ini menggabungkan bahaya dengan keterpaparan dan kerentanan untuk menentukan tingkat peringatan."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan berbasis dampak",
+   "q": "Matriks risiko dalam peringatan berbasis dampak disusun dari …",
+   "o": [
+    "kemungkinan kejadian dan tingkat dampak",
+    "suhu dan kelembapan",
+    "jumlah stasiun dan radar yang memantau wilayah tersebut selama kejadian",
+    "jarak dan waktu",
+    "magnitudo dan kedalaman"
+   ],
+   "p": "Tingkat peringatan ditentukan dari kombinasi peluang (rendah–tinggi) dan dampak (minimal–parah)."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan dini",
+   "q": "Peringatan dini cuaca BMKG berbasis kecamatan memberi waktu tunggu (lead time) umumnya …",
+   "o": [
+    "beberapa jam sebelum kejadian",
+    "beberapa minggu sebelum kejadian berdasarkan prakiraan bulanan",
+    "beberapa bulan",
+    "beberapa detik",
+    "tidak ada"
+   ],
+   "p": "Peringatan dini cuaca jangka pendek berbasis pemantauan radar, satelit, dan nowcasting memberi waktu sekitar 1–3 jam."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan dini",
+   "q": "Common Alerting Protocol (CAP) adalah …",
+   "o": [
+    "format standar pesan peringatan agar dapat disebarkan lintas kanal",
+    "jenis radar cuaca",
+    "satelit peringatan",
+    "metode prakiraan",
+    "skala angin"
+   ],
+   "p": "CAP (format XML) memungkinkan peringatan dikirim otomatis ke berbagai media seperti aplikasi, televisi, dan sirene."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan dini",
+   "q": "Pesan peringatan dini cuaca yang baik memuat …",
+   "o": [
+    "jenis bahaya, wilayah, waktu berlaku, dan tindakan yang disarankan",
+    "seluruh data model",
+    "nama prakirawan",
+    "riwayat cuaca sepuluh tahun",
+    "rumus perhitungan"
+   ],
+   "p": "Informasi yang ringkas dan dapat ditindaklanjuti meningkatkan respons."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan dini",
+   "q": "Tingkat peringatan yang terlalu sering diterbitkan tanpa kejadian dapat menimbulkan …",
+   "o": [
+    "kelelahan peringatan dan menurunnya respons masyarakat",
+    "meningkatnya kepercayaan masyarakat karena peringatan sering diterima",
+    "berkurangnya bencana",
+    "data lebih akurat",
+    "jumlah stasiun bertambah"
+   ],
+   "p": "Warning fatigue dikelola dengan memperbaiki ketepatan dan komunikasi tentang ketidakpastian."
+  },
+  {
+   "k": "T",
+   "t": "Peringatan dini",
+   "q": "Verifikasi peringatan dini cuaca memerlukan data kejadian yang dapat diperoleh dari …",
+   "o": [
+    "laporan pengamatan, data otomatis, dan laporan masyarakat atau BPBD",
+    "model saja",
+    "peringatan itu sendiri",
+    "media sosial tanpa verifikasi",
+    "satelit polar saja"
+   ],
+   "p": "Data kejadian yang lengkap dibutuhkan untuk menghitung POD, FAR, dan skor lainnya."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan ekstrem",
+   "q": "Pada La Niña, frekuensi hujan ekstrem di sebagian besar Indonesia cenderung …",
+   "o": [
+    "meningkat",
+    "menurun drastis",
+    "tetap",
+    "menjadi nol",
+    "tidak dapat ditentukan sama sekali"
+   ],
+   "p": "Suhu muka laut di sekitar Indonesia lebih hangat dan konveksi meningkat sehingga peluang hujan lebat bertambah."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan ekstrem",
+   "q": "Hubungan Clausius–Clapeyron menunjukkan bahwa setiap kenaikan suhu 1 °C meningkatkan kapasitas udara menampung uap air sekitar …",
+   "o": [
+    "7%",
+    "1%",
+    "50%",
+    "100%",
+    "0,1%"
+   ],
+   "p": "Peningkatan kapasitas uap air ini menjadi salah satu alasan hujan ekstrem meningkat dalam iklim yang menghangat."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan ekstrem",
+   "q": "Hujan lebat yang dipicu konvergensi angin laut di pantai utara Papua paling mungkin terjadi pada …",
+   "o": [
+    "siang hingga sore hari saat angin laut kuat",
+    "pagi buta saat angin darat bertiup dari pegunungan menuju laut lepas",
+    "tengah malam",
+    "saat angin tenang sepanjang hari",
+    "musim kemarau saja"
+   ],
+   "p": "Angin laut bertemu udara di daratan dan topografi pantai memperkuat pengangkatan sehingga konveksi berkembang siang hingga sore."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Data AWS dengan interval 10 menit bermanfaat dalam pemantauan cuaca ekstrem karena …",
+   "o": [
+    "mendeteksi lonjakan hujan dan angin secara cepat",
+    "lebih akurat dari semua alat lain sehingga tidak perlu dikalibrasi",
+    "tidak memerlukan pemeliharaan",
+    "menggantikan radar",
+    "mengukur awan"
+   ],
+   "p": "Data resolusi tinggi menunjukkan intensitas dan hembusan yang tidak terlihat pada data harian."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Hembusan angin (gust) dalam laporan cuaca adalah …",
+   "o": [
+    "kecepatan angin maksimum sesaat dalam periode tertentu",
+    "rata-rata angin 10 menit",
+    "arah angin dominan",
+    "angin di ketinggian 10 km yang diukur dengan radiosonde setiap pagi",
+    "angin rata-rata harian"
+   ],
+   "p": "Gust biasanya rata-rata 3 detik maksimum. Hembusan menentukan kerusakan akibat angin kencang."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Penurunan suhu mendadak beberapa derajat disertai lonjakan tekanan dan angin di AWS menandakan …",
+   "o": [
+    "lewatnya aliran keluar dari badai guntur",
+    "masuknya udara stratosfer yang turun hingga permukaan akibat lipatan tropopause",
+    "terjadinya gempa",
+    "naiknya Matahari",
+    "kabut radiasi"
+   ],
+   "p": "Kolam udara dingin dari downdraft meningkatkan tekanan (mesohigh) dan menurunkan suhu serta menimbulkan hembusan."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Sebagian besar bencana di Indonesia menurut data BNPB termasuk kategori …",
+   "o": [
+    "hidrometeorologi",
+    "geologi",
+    "biologi",
+    "teknologi dan kegagalan industri",
+    "sosial"
+   ],
+   "p": "Banjir, longsor, cuaca ekstrem, dan kekeringan mendominasi kejadian bencana setiap tahun."
+  },
+  {
+   "k": "T",
+   "t": "Dampak",
+   "q": "Kerugian akibat hujan ekstrem di perkotaan meningkat terutama karena …",
+   "o": [
+    "berkurangnya resapan dan drainase yang tidak memadai",
+    "hujan perkotaan selalu lebih kecil daripada pedesaan sehingga drainase tidak diperlukan",
+    "tidak ada sungai di kota",
+    "angin perkotaan lebih lemah",
+    "suhu kota lebih rendah"
+   ],
+   "p": "Permukaan kedap air memperbesar limpasan dan mempercepat genangan."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot teknis : manajerial-sosial kultural untuk Ahli Muda pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "70 : 30",
+    "65 : 35",
+    "75 : 25",
+    "60 : 40",
+    "80 : 20"
+   ],
+   "p": "Ahli Muda 70:30."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Menurut UU 31/2009, peringatan dini cuaca ekstrem wajib disampaikan kepada …",
+   "o": [
+    "instansi terkait dan masyarakat",
+    "BMKG saja",
+    "pihak swasta yang membayar langganan informasi cuaca khusus",
+    "lembaga internasional saja",
+    "pegawai BMKG saja"
+   ],
+   "p": "Peringatan dini disebarluaskan kepada instansi terkait, pemerintah daerah, dan masyarakat melalui berbagai media."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Analisis kasus cuaca ekstrem (case study) setelah kejadian bermanfaat untuk …",
+   "o": [
+    "memahami mekanisme dan memperbaiki prakiraan",
+    "menyalahkan prakirawan",
+    "menggantikan verifikasi rutin yang dilakukan setiap bulan oleh unit lain",
+    "menghapus data kejadian",
+    "mengurangi pengamatan"
+   ],
+   "p": "Studi kasus mengidentifikasi tanda-tanda yang terlewat dan meningkatkan kemampuan prakiraan."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Data reanalisis ERA5 dipakai dalam studi kasus cuaca ekstrem untuk …",
+   "o": [
+    "melihat kondisi sinoptik dan dinamika saat kejadian",
+    "menentukan korban",
+    "menggantikan data stasiun sepenuhnya karena reanalisis lebih akurat",
+    "memprakirakan masa depan",
+    "mengukur magnitudo"
+   ],
+   "p": "ERA5 menyediakan medan angin, kelembapan, dan tekanan per jam untuk menganalisis lingkungan kejadian."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Peta anomali OLR (Outgoing Longwave Radiation) negatif di atas Indonesia menunjukkan …",
+   "o": [
+    "peningkatan awan konvektif",
+    "langit cerah",
+    "kekeringan",
+    "suhu permukaan tinggi tanpa awan",
+    "udara stabil"
+   ],
+   "p": "Awan tinggi dingin memancarkan radiasi gelombang panjang lebih sedikit sehingga OLR rendah menandakan konveksi aktif."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Low level jet di 850 hPa yang membawa uap air ke suatu wilayah dapat …",
+   "o": [
+    "meningkatkan konvergensi kelembapan dan potensi hujan lebat",
+    "menghentikan hujan",
+    "mendinginkan permukaan laut",
+    "menimbulkan kabut",
+    "mengurangi labilitas"
+   ],
+   "p": "Transport kelembapan oleh jet tingkat rendah meningkatkan pasokan uap air untuk konveksi."
+  },
+  {
+   "k": "T",
+   "t": "Analisis",
+   "q": "Konvergensi angin di lapisan bawah dan divergensi di lapisan atas secara bersamaan menunjukkan …",
+   "o": [
+    "gerak naik yang mendukung konveksi",
+    "gerak turun yang menekan pertumbuhan awan di seluruh kolom troposfer",
+    "kondisi netral",
+    "angin tenang",
+    "inversi kuat"
+   ],
+   "p": "Kontinuitas massa mengharuskan udara yang berkumpul di bawah naik dan menyebar di atas."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Istilah 'potensi hujan lebat' dalam peringatan berarti …",
+   "o": [
+    "ada peluang yang cukup tinggi, bukan kepastian",
+    "hujan pasti terjadi",
+    "hujan tidak akan terjadi",
+    "hujan sudah terjadi",
+    "hujan terjadi seharian penuh"
+   ],
+   "p": "Masyarakat perlu memahami bahwa potensi menyatakan peluang. Penjelasan konsisten membantu respons yang tepat."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Media sosial dalam penyebaran peringatan dini cuaca perlu …",
+   "o": [
+    "konten singkat, visual jelas, dan rujukan ke sumber resmi",
+    "teks panjang dan istilah teknis agar terlihat ilmiah dan dapat dipercaya",
+    "tanpa logo resmi",
+    "hanya angka",
+    "disebar tanpa waktu berlaku"
+   ],
+   "p": "Konten yang mudah dibagikan dan menyertakan waktu berlaku mengurangi salah tafsir."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Pola 'bow echo' pada citra reflektivitas radar menandakan potensi …",
+   "o": [
+    "angin kencang merusak di permukaan",
+    "hujan es berukuran sangat besar di seluruh wilayah cakupan radar",
+    "kabut",
+    "gerimis",
+    "salju"
+   ],
+   "p": "Bow echo terbentuk ketika jet aliran belakang (rear inflow jet) mendorong bagian tengah garis badai ke depan, menghasilkan angin lurus yang merusak."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Peringatan dini yang Anda terbitkan tidak diikuti kejadian, dan pimpinan meminta arsipnya diubah seolah tidak pernah terbit. Anda …",
+   "o": [
+    "Menyampaikan bahwa arsip harus tetap utuh dan menawarkan evaluasi",
+    "Mengubah arsip sesuai permintaan",
+    "Menghapus diam-diam",
+    "Mengganti tanggal peringatan",
+    "Menyalahkan rekan yang menyusun peringatan bersama Anda di depan pimpinan"
+   ],
+   "p": "Arsip yang utuh diperlukan untuk evaluasi dan akuntabilitas."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan menyalin prakiraan dari situs swasta tanpa analisis sendiri. Anda …",
+   "o": [
+    "Mengingatkannya untuk menyusun prakiraan berdasarkan analisis",
+    "Ikut menyalin",
+    "Membiarkan",
+    "Melaporkan langsung kepada pimpinan tanpa membicarakannya lebih dahulu dengan rekan",
+    "Menyalin balik"
+   ],
+   "p": "Prakiraan resmi harus berdasar analisis yang dapat dipertanggungjawabkan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Sebuah perusahaan menawarkan imbalan agar peringatan dini untuk wilayah tambangnya ditunda. Anda …",
+   "o": [
+    "Menolak dan melaporkan",
+    "Menerima",
+    "Menunda peringatan",
+    "Menerima tanpa mengubah peringatan",
+    "Menunda jawaban sampai peringatan berakhir"
+   ],
+   "p": "Keselamatan publik tidak boleh dikompromikan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "BPBD meminta informasi lebih rinci tentang lokasi hujan lebat untuk mengatur pompa banjir. Anda …",
+   "o": [
+    "Menyediakan informasi nowcasting dan jalur komunikasi langsung",
+    "Menolak karena sudah ada peringatan",
+    "Mengirim data mentah radar",
+    "Meminta BPBD membaca situs",
+    "Menunda sampai ada perjanjian kerja sama resmi antara BMKG dan pemerintah daerah"
+   ],
+   "p": "Kerjasama operasional meningkatkan manfaat informasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Prakirawan di stasiun lain menerbitkan peringatan untuk wilayah perbatasan yang berbeda dengan analisis Anda. Anda …",
+   "o": [
+    "Berkoordinasi untuk menyelaraskan",
+    "Menerbitkan versi sendiri karena analisis Anda lebih lengkap",
+    "Mengabaikan",
+    "Melaporkan",
+    "Mengkritik"
+   ],
+   "p": "Koordinasi mencegah informasi bertentangan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim hidrologi meminta prakiraan hujan untuk model banjir. Anda …",
+   "o": [
+    "Menyediakan prakiraan beserta ketidakpastiannya",
+    "Memberikan tanpa penjelasan",
+    "Menolak",
+    "Meminta imbalan",
+    "Memberikan nilai tertinggi agar model banjir selalu menghasilkan peringatan yang aman"
+   ],
+   "p": "Berbagi dengan konteks membantu pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga menganggap peringatan hujan lebat selalu salah karena di rumahnya tidak hujan. Anda …",
+   "o": [
+    "Menjelaskan sifat hujan konvektif yang lokal dan arti peringatan wilayah",
+    "Menyalahkan warga",
+    "Menghentikan peringatan",
+    "Mengabaikan",
+    "Menyampaikan bahwa peringatan tidak ditujukan untuk wilayah rumahnya"
+   ],
+   "p": "Edukasi memperbaiki pemahaman masyarakat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda diminta menjelaskan cuaca ekstrem di siaran langsung televisi. Anda …",
+   "o": [
+    "Menyampaikan inti, wilayah, dan tindakan dengan bahasa sederhana",
+    "Memakai istilah teknis agar penjelasan terdengar ilmiah dan meyakinkan",
+    "Membaca laporan",
+    "Menolak",
+    "Menunjukkan peta model"
+   ],
+   "p": "Komunikasi publik sederhana dan berorientasi tindakan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Hoaks tentang 'badai besar' beredar menjelang tahun baru. Anda …",
+   "o": [
+    "Menyebarkan klarifikasi resmi dengan cepat",
+    "Diam",
+    "Membalas marah",
+    "Membenarkan",
+    "Menunggu hoaks berhenti beredar sendiri karena masyarakat biasanya akan lupa dalam beberapa hari"
+   ],
+   "p": "Klarifikasi cepat mencegah kepanikan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Verifikasi menunjukkan FAR peringatan hujan lebat Anda tinggi. Anda …",
+   "o": [
+    "Menganalisis penyebab dan memperbaiki kriteria",
+    "Mengurangi peringatan secara drastis agar angka FAR segera turun pada laporan",
+    "Menyalahkan model",
+    "Mengabaikan",
+    "Menghentikan verifikasi"
+   ],
+   "p": "Perbaikan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Peringatan sudah tepat waktu, tetapi masyarakat tidak bertindak. Anda …",
+   "o": [
+    "Bekerja sama dengan BPBD memperbaiki rantai respons",
+    "Menganggap tugas selesai",
+    "Menyalahkan masyarakat",
+    "Menerbitkan lebih banyak",
+    "Menyampaikan peringatan lebih awal tanpa mengubah isi pesan maupun kanal penyebarannya"
+   ],
+   "p": "Hasil sesungguhnya adalah tindakan penyelamatan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda melihat peluang memakai data AWS sekolah untuk memperkaya pemantauan. Anda …",
+   "o": [
+    "Menyusun kajian mutu data dan usulan kerja sama",
+    "Langsung memakai tanpa pemeriksaan karena data sekolah sudah tersedia daring",
+    "Menolak",
+    "Menunggu",
+    "Memakai diam-diam"
+   ],
+   "p": "Inovasi dilakukan dengan memperhatikan mutu."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Panitia acara besar di ruang terbuka meminta prakiraan khusus. Anda …",
+   "o": [
+    "Melayani sesuai prosedur dengan pemantauan selama acara",
+    "Menolak",
+    "Memberi prakiraan umum saja",
+    "Meminta imbalan pribadi",
+    "Menyarankan panitia memindahkan acara ke dalam ruangan agar tidak perlu prakiraan"
+   ],
+   "p": "Layanan khusus sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Kelompok difabel kesulitan mengakses peringatan dini. Anda …",
+   "o": [
+    "Mengusulkan format yang aksesibel",
+    "Membiarkan",
+    "Menyerahkan kepada keluarga",
+    "Menunggu permintaan resmi",
+    "Mengabaikan"
+   ],
+   "p": "Layanan inklusif menjangkau semua."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Petani meminta informasi kapan hujan lebat akan berhenti untuk panen. Anda …",
+   "o": [
+    "Memberi prakiraan beberapa hari ke depan dengan penjelasan peluangnya",
+    "Menolak",
+    "Memberi prakiraan musim",
+    "Menjanjikan cuaca cerah",
+    "Menyuruh melihat langit"
+   ],
+   "p": "Informasi sesuai kebutuhan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum memahami analisis diagram Skew-T dengan baik. Anda …",
+   "o": [
+    "Mempelajarinya dengan sounding kasus nyata",
+    "Mengabaikan",
+    "Menunggu pelatihan",
+    "Meminta rekan menganalisis",
+    "Hanya memakai indeks yang dihitung otomatis tanpa memahami diagramnya"
+   ],
+   "p": "Belajar dengan kasus nyata."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Prakirawan junior ragu menerbitkan peringatan. Anda …",
+   "o": [
+    "Mendampingi dan menjelaskan dasar keputusan",
+    "Menerbitkan untuknya agar peringatan tidak terlambat sampai ke masyarakat",
+    "Membiarkan",
+    "Menegur",
+    "Memindahkan"
+   ],
+   "p": "Pendampingan membangun kepercayaan diri."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti pelatihan prakiraan berbasis dampak. Setelah kembali Anda …",
+   "o": [
+    "Membagikan dan menerapkan di unit",
+    "Menyimpan materi",
+    "Menunggu ditanya",
+    "Menceritakan perjalanan",
+    "Mengirim materi pelatihan tanpa penjelasan kepada semua rekan"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format peringatan berubah ke berbasis kecamatan. Anda …",
+   "o": [
+    "Mempelajari dan menyesuaikan alur kerja",
+    "Tetap memakai format lama",
+    "Menolak",
+    "Menunggu",
+    "Menerapkan sebagian sesuai pendapat pribadi tanpa memperhatikan pedoman baru"
+   ],
+   "p": "Adaptasi terhadap perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Sistem penyebaran peringatan beralih ke CAP otomatis. Anda …",
+   "o": [
+    "Memastikan isi pesan tetap tepat dan diuji",
+    "Menyerahkan ke sistem tanpa pemeriksaan",
+    "Menolak",
+    "Menunggu",
+    "Mengeluh"
+   ],
+   "p": "Perubahan dijalankan dengan pengujian."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Anda dipindahkan dari klimatologi ke prakiraan cuaca ekstrem. Anda …",
+   "o": [
+    "Mempelajari tugas baru secara proaktif",
+    "Menolak",
+    "Bekerja seadanya",
+    "Menunggu",
+    "Meminta dikembalikan ke unit klimatologi karena lebih sesuai dengan latar belakang Anda"
+   ],
+   "p": "Adaptasi proaktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Radar menunjukkan sel kuat, tetapi data AWS belum menunjukkan hujan. Anda …",
+   "o": [
+    "Menerbitkan peringatan sesuai kriteria pemantauan",
+    "Menunggu AWS",
+    "Mengabaikan",
+    "Menunggu laporan",
+    "Menerbitkan peringatan untuk seluruh provinsi"
+   ],
+   "p": "Peringatan berbasis pemantauan dini."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua model memberi prakiraan berbeda untuk hujan ekstrem besok. Anda …",
+   "o": [
+    "Menimbang kinerja model dan ensemble lalu menyampaikan peluangnya",
+    "Memilih yang ekstrem",
+    "Memilih yang ringan",
+    "Merata-ratakan",
+    "Menunda prakiraan sampai kedua model memberikan hasil yang sama"
+   ],
+   "p": "Keputusan berbasis bukti."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Peringatan harus diterbitkan, tetapi sistem diseminasi otomatis rusak. Anda …",
+   "o": [
+    "Memakai kanal cadangan sesuai prosedur",
+    "Menunggu perbaikan",
+    "Membatalkan peringatan",
+    "Menyebarkan lewat akun pribadi",
+    "Menunda"
+   ],
+   "p": "Prosedur cadangan menjamin peringatan tersampaikan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan pada peta peringatan yang sudah tersebar. Anda …",
+   "o": [
+    "Segera menerbitkan koreksi",
+    "Membiarkan",
+    "Menghapus diam-diam",
+    "Menunggu ada yang mengeluh",
+    "Menyalahkan sistem"
+   ],
+   "p": "Koreksi segera menjaga kepercayaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peringatan dini hanya dalam bahasa Indonesia, padahal banyak warga pedalaman memakai bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan radio dan tokoh lokal untuk menerjemahkan",
+    "Membiarkan",
+    "Menyarankan warga belajar",
+    "Mengabaikan",
+    "Menerjemahkan sendiri semua pesan tanpa memeriksa kebenaran terjemahan"
+   ],
+   "p": "Bahasa daerah memperluas jangkauan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat banjir, bantuan informasi hanya menjangkau kompleks perumahan tertentu. Anda …",
+   "o": [
+    "Mengusulkan penyebaran merata ke semua kampung",
+    "Membiarkan",
+    "Mengutamakan perumahan karena warganya lebih mudah dihubungi melalui grup",
+    "Mengabaikan",
+    "Menyerahkan kepada RT"
+   ],
+   "p": "Keadilan informasi keselamatan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan memakai istilah merendahkan untuk warga kampung kumuh. Anda …",
+   "o": [
+    "Mengingatkan untuk menghormati semua warga",
+    "Ikut memakai",
+    "Diam",
+    "Menyebarkan",
+    "Melaporkan ke media agar rekan tersebut mendapat teguran dari publik"
+   ],
+   "p": "Menghormati martabat semua warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sosialisasi cuaca ekstrem dijadwalkan pada hari ibadah warga. Anda …",
+   "o": [
+    "Menyesuaikan jadwal",
+    "Tetap melaksanakan",
+    "Membatalkan",
+    "Meminta warga hadir",
+    "Melaksanakan dengan peserta seadanya dan mengirimkan materi kepada yang tidak hadir"
+   ],
+   "p": "Menghormati waktu ibadah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari luar Papua belum mengenal pola cuaca dan budaya lokal. Anda …",
+   "o": [
+    "Mengenalkan dan mendampingi",
+    "Membiarkan",
+    "Menertawakan",
+    "Memberi tugas berat agar cepat belajar",
+    "Mengabaikan"
+   ],
+   "p": "Pendampingan membantu adaptasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat memiliki tanda alam untuk cuaca buruk. Anda …",
+   "o": [
+    "Mempelajari dan memadukannya dengan informasi BMKG",
+    "Mengabaikan",
+    "Menganggap takhayul",
+    "Melarang",
+    "Menyarankan masyarakat hanya mengikuti informasi resmi dan meninggalkan tanda alam"
+   ],
+   "p": "Memadukan kearifan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengungsi banjir dari berbagai suku berselisih di tempat pengungsian. Anda …",
+   "o": [
+    "Mendukung mediasi oleh tokoh masyarakat dan petugas",
+    "Memihak",
+    "Membiarkan",
+    "Merekam dan menyebarkan perselisihan agar pihak berwenang segera turun tangan",
+    "Pergi"
+   ],
+   "p": "Mediasi menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup percakapan warga dipakai menyebarkan hoaks cuaca yang menyudutkan kelompok tertentu. Anda …",
+   "o": [
+    "Meluruskan dengan informasi resmi dan mengajak menjaga kerukunan",
+    "Ikut menyebarkan",
+    "Diam",
+    "Keluar grup",
+    "Membalas dengan menyudutkan kelompok lain"
+   ],
+   "p": "Informasi resmi dan ajakan rukun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan diragukan kemampuannya memimpin jaga malam. Anda …",
+   "o": [
+    "Memberi kesempatan berdasarkan kompetensi",
+    "Setuju",
+    "Membiarkan",
+    "Memberi tugas siang saja",
+    "Mengabaikan"
+   ],
+   "p": "Kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Program edukasi cuaca hanya menyasar sekolah unggulan. Anda …",
+   "o": [
+    "Mengusulkan juga menjangkau sekolah pinggiran",
+    "Setuju",
+    "Tidak peduli",
+    "Membatalkan",
+    "Meminta sekolah pinggiran datang ke sekolah unggulan untuk mengikuti kegiatan"
+   ],
+   "p": "Pemerataan edukasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat bencana, Anda melihat bantuan dibedakan berdasarkan agama. Anda …",
+   "o": [
+    "Mendorong penyaluran sesuai kebutuhan",
+    "Membiarkan",
+    "Ikut membedakan",
+    "Menyebarkan di media agar praktik tersebut diketahui banyak orang",
+    "Pergi"
+   ],
+   "p": "Bantuan berdasarkan kebutuhan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tokoh agama setempat mengatakan banjir adalah hukuman. Anda …",
+   "o": [
+    "Menghormati keyakinan sambil mengajak kesiapsiagaan",
+    "Membantah di depan umum",
+    "Mengabaikan",
+    "Melaporkan",
+    "Menghindari kegiatan di wilayah tersebut agar tidak terjadi perselisihan dengan tokoh agama"
+   ],
+   "p": "Menghormati keyakinan sambil membangun kesiapsiagaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga lanjut usia tidak memiliki ponsel untuk menerima peringatan. Anda …",
+   "o": [
+    "Mengusulkan kanal alternatif seperti pengeras suara",
+    "Membiarkan",
+    "Menyarankan membeli",
+    "Mengabaikan",
+    "Menunggu"
+   ],
+   "p": "Kanal alternatif menjangkau semua."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain dianggap tidak paham kondisi lokal oleh BPBD. Anda …",
+   "o": [
+    "Memperkenalkan dan melibatkannya bersama Anda",
+    "Menggantinya",
+    "Membiarkan",
+    "Membela tanpa dialog",
+    "Memintanya tidak ikut rapat koordinasi dengan BPBD sampai lebih memahami kondisi lokal"
+   ],
+   "p": "Menjembatani hubungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kampung nelayan tidak dilibatkan dalam simulasi cuaca ekstrem. Anda …",
+   "o": [
+    "Mengusulkan pelibatan mereka",
+    "Membiarkan",
+    "Mengundang ketua saja",
+    "Menunda",
+    "Mengabaikan"
+   ],
+   "p": "Pelibatan semua kelompok rentan."
+  }
+ ]
+}
