@@ -1,0 +1,1309 @@
+{
+ "nomor": 19,
+ "judul": "Perubahan Iklim: Sains, Kebijakan, dan Layanan Strategis",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_utama",
+ "tema": "Sains perubahan iklim (forcing, sensitivitas iklim, anggaran karbon), bahasa ketidakpastian IPCC, deteksi dan atribusi, ansambel model, kerangka UNFCCC dan Perjanjian Paris, NDC Indonesia, adaptasi dan risiko iklim, sistem pengamatan iklim global, serta kepemimpinan layanan iklim",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Menurut pendekatan Myhre, forcing radiatif CO₂ adalah ΔF = 5,35 ln(C/C₀) W/m². Bila konsentrasi CO₂ berlipat dua, forcing sekitar …",
+   "o": [
+    "3,7 W/m²",
+    "5,35 W/m² karena koefisien langsung menjadi nilai forcing",
+    "10,7 W/m²",
+    "0,69 W/m²",
+    "1,0 W/m²"
+   ],
+   "p": "ln 2 ≈ 0,693; 5,35 × 0,693 ≈ 3,7 W/m². AR6 memperbarui nilai ini menjadi sekitar 3,9 W/m²."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Sensitivitas iklim ekuilibrium (ECS) menurut IPCC AR6 memiliki estimasi terbaik …",
+   "o": [
+    "3 °C dengan rentang likely 2,5–4 °C",
+    "1 °C dengan rentang likely 0,5–1,5 °C",
+    "6 °C",
+    "10 °C",
+    "0,5 °C"
+   ],
+   "p": "AR6 mempersempit rentang ECS dengan menggabungkan bukti proses, catatan instrumen, paleoklimat, dan emergent constraint. Rentang very likely 2–5 °C."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Transient Climate Response (TCR) didefinisikan sebagai pemanasan global …",
+   "o": [
+    "saat CO₂ berlipat dua dengan kenaikan 1% per tahun",
+    "setelah sistem iklim mencapai kesetimbangan penuh ribuan tahun kemudian",
+    "akibat aerosol vulkanik",
+    "per ton CO₂",
+    "dalam satu musim"
+   ],
+   "p": "TCR lebih kecil dari ECS karena lautan belum menyerap panas sepenuhnya. TCR lebih relevan untuk proyeksi beberapa dekade."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Konsep TCRE (transient climate response to cumulative emissions) menyatakan bahwa …",
+   "o": [
+    "pemanasan global hampir sebanding linear dengan emisi CO₂ kumulatif",
+    "pemanasan hanya bergantung pada emisi tahun terakhir",
+    "metana adalah satu-satunya penentu pemanasan",
+    "pemanasan berhenti seketika bila emisi dikurangi setengah",
+    "aerosol menentukan seluruh pemanasan"
+   ],
+   "p": "Hubungan ini mendasari konsep anggaran karbon: untuk membatasi pemanasan, emisi CO₂ kumulatif harus dibatasi dan emisi bersih mencapai nol."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Aerosol antropogenik secara total memberikan forcing radiatif yang …",
+   "o": [
+    "negatif sehingga menutupi sebagian pemanasan",
+    "positif dan lebih besar dari CO₂",
+    "nol",
+    "hanya berpengaruh di stratosfer",
+    "selalu sama dengan forcing metana karena keduanya berasal dari pembakaran bahan bakar fosil"
+   ],
+   "p": "Aerosol memantulkan radiasi dan memengaruhi awan. Pengurangan polusi udara akan mengurangi efek pendinginan ini sehingga pemanasan dapat bertambah sementara."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Global Warming Potential (GWP100) metana menurut AR6 berkisar …",
+   "o": [
+    "27–30",
+    "1",
+    "300",
+    "1.000",
+    "0,5"
+   ],
+   "p": "Metana menyerap radiasi jauh lebih kuat per molekul tetapi umurnya sekitar 12 tahun, sehingga GWP20 jauh lebih tinggi daripada GWP100."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Masa acuan pra-industri yang dipakai IPCC untuk menyatakan pemanasan global adalah …",
+   "o": [
+    "1850–1900",
+    "1961–1990 yang merupakan periode normal klimatologis lama WMO",
+    "1991–2020",
+    "1900–1950",
+    "1750"
+   ],
+   "p": "1850–1900 adalah periode terawal dengan pengamatan global cukup. Periode normal WMO saat ini 1991–2020 dipakai untuk layanan operasional."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Stasiun pemantau Global Atmosphere Watch (GAW) global yang dioperasikan BMKG berada di …",
+   "o": [
+    "Bukit Kototabang, Sumatra Barat",
+    "Mauna Loa, Hawaii yang menghasilkan kurva Keeling",
+    "Cape Grim, Tasmania",
+    "Jayapura",
+    "Puncak Jaya"
+   ],
+   "p": "Stasiun GAW Bukit Kototabang mengukur gas rumah kaca dan aerosol sebagai bagian jaringan global WMO."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Pengasaman laut terjadi karena …",
+   "o": [
+    "laut menyerap CO₂ yang membentuk asam karbonat",
+    "suhu laut turun",
+    "kadar garam meningkat akibat penguapan yang lebih tinggi di lautan tropis",
+    "aerosol jatuh ke laut",
+    "lapisan ozon menipis"
+   ],
+   "p": "pH permukaan laut turun sekitar 0,1 sejak pra-industri, mengancam terumbu karang dan biota bercangkang."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Gelombang panas laut (marine heatwave) menurut definisi Hobday dkk. adalah suhu muka laut …",
+   "o": [
+    "di atas persentil ke-90 klimatologi selama sedikitnya 5 hari",
+    "di atas 30 °C selama satu jam",
+    "di bawah persentil ke-10 selama sebulan sehingga terjadi pendinginan permukaan laut",
+    "naik 0,1 °C dalam setahun",
+    "sama dengan rata-rata klimatologi"
+   ],
+   "p": "Gelombang panas laut memicu pemutihan karang dan memengaruhi perikanan di perairan Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Titik kritis (tipping point) iklim yang dikhawatirkan terkait sirkulasi laut Atlantik adalah …",
+   "o": [
+    "melemahnya AMOC",
+    "menguatnya Arlindo",
+    "hilangnya ENSO",
+    "meningkatnya monsun Australia",
+    "berhentinya pasang surut"
+   ],
+   "p": "Atlantic Meridional Overturning Circulation diproyeksikan melemah; keruntuhan mendadak berdampak global meskipun peluangnya dalam abad ini dinilai rendah oleh AR6."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Dalam bahasa terkalibrasi IPCC, istilah 'likely' berarti peluang …",
+   "o": [
+    "66–100%",
+    "90–100% yang disebut sangat mungkin",
+    "33–66%",
+    "99–100%",
+    "0–33%"
+   ],
+   "p": "Virtually certain 99–100%, very likely 90–100%, likely 66–100%, about as likely as not 33–66%, unlikely 0–33%."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "IPCC membedakan 'likelihood' dan 'confidence'. Confidence menyatakan …",
+   "o": [
+    "penilaian kualitatif berdasarkan kekuatan bukti dan tingkat kesepakatan",
+    "peluang numerik suatu kejadian yang dihitung dari jumlah model ansambel yang sepakat",
+    "jumlah model yang dipakai",
+    "jumlah penulis laporan",
+    "nilai statistik p"
+   ],
+   "p": "Confidence (low hingga very high) menilai validitas temuan, sedangkan likelihood menyatakan peluang terkuantifikasi."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Tiga sumber ketidakpastian utama dalam proyeksi iklim adalah …",
+   "o": [
+    "variabilitas internal, ketidakpastian model, dan skenario emisi",
+    "jumlah stasiun, biaya, dan waktu yang tersedia untuk menjalankan model iklim di superkomputer",
+    "lintang, bujur, dan ketinggian",
+    "suhu, hujan, dan angin",
+    "satelit, radar, dan radiosonde"
+   ],
+   "p": "Variabilitas internal dominan untuk proyeksi jangka dekat dan regional; skenario emisi dominan untuk akhir abad."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Prinsip 'model democracy' dalam ansambel CMIP berarti …",
+   "o": [
+    "setiap model diberi bobot sama tanpa memperhitungkan kinerja atau kemiripan",
+    "model dipilih melalui pemungutan suara ilmuwan",
+    "hanya model terbaik dipakai",
+    "model dari negara maju diberi bobot lebih",
+    "ansambel hanya memakai satu model"
+   ],
+   "p": "Pendekatan pembobotan (misalnya berdasarkan kinerja dan independensi) dikembangkan karena beberapa model berbagi kode dan bias."
+  },
+  {
+   "k": "T",
+   "t": "Ketidakpastian",
+   "q": "Emergent constraint dipakai untuk …",
+   "o": [
+    "mempersempit rentang proyeksi memakai hubungan antarmodel dengan besaran teramati",
+    "menambah jumlah model",
+    "menghapus model yang tidak disukai",
+    "menggantikan pengamatan",
+    "menghitung biaya adaptasi"
+   ],
+   "p": "Bila variabel masa kini yang teramati berkorelasi dengan respons masa depan di antara model, pengamatan dapat membatasi proyeksi."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi dan atribusi",
+   "q": "Perbedaan 'deteksi' dan 'atribusi' perubahan iklim adalah …",
+   "o": [
+    "deteksi menunjukkan perubahan signifikan, atribusi menilai penyebabnya",
+    "keduanya identik",
+    "atribusi dilakukan sebelum deteksi karena penyebab harus diketahui lebih dulu sebelum perubahan diukur",
+    "deteksi hanya untuk suhu",
+    "atribusi hanya untuk curah hujan"
+   ],
+   "p": "Deteksi membedakan perubahan dari variabilitas internal; atribusi mengevaluasi kontribusi relatif faktor penyebab dengan tingkat keyakinan tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi dan atribusi",
+   "q": "Atribusi kejadian ekstrem (extreme event attribution) biasanya menyatakan hasil dalam bentuk …",
+   "o": [
+    "perubahan peluang atau intensitas kejadian akibat pemanasan",
+    "kepastian bahwa kejadian disebabkan sepenuhnya oleh perubahan iklim tanpa pengaruh faktor lain",
+    "jumlah korban",
+    "biaya kerugian",
+    "nama penyebab tunggal"
+   ],
+   "p": "Contoh: kejadian menjadi X kali lebih mungkin atau Y% lebih intens dibanding iklim pra-industri."
+  },
+  {
+   "k": "T",
+   "t": "Deteksi dan atribusi",
+   "q": "Time of emergence suatu sinyal perubahan iklim adalah saat …",
+   "o": [
+    "sinyal melampaui variabilitas alami sehingga dapat dibedakan",
+    "pertama kali model dijalankan dengan skenario emisi terbaru dari laporan IPCC",
+    "laporan IPCC diterbitkan",
+    "stasiun pertama dipasang",
+    "emisi mencapai nol"
+   ],
+   "p": "Di tropis, variabilitas suhu harian dan tahunan kecil sehingga sinyal pemanasan muncul lebih awal dibanding lintang tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Statistik",
+   "q": "Autokorelasi pada deret waktu iklim mengakibatkan uji signifikansi tren …",
+   "o": [
+    "terlalu optimistis bila jumlah sampel efektif tidak dikoreksi",
+    "selalu lebih konservatif sehingga tren yang nyata cenderung dianggap tidak signifikan",
+    "tidak terpengaruh",
+    "tidak dapat dilakukan",
+    "selalu menolak tren"
+   ],
+   "p": "Sampel yang saling berkorelasi mengandung informasi lebih sedikit; ukuran sampel efektif perlu dipakai."
+  },
+  {
+   "k": "T",
+   "t": "Statistik",
+   "q": "Saat menguji tren di ribuan titik grid sekaligus, masalah yang perlu dikendalikan adalah …",
+   "o": [
+    "uji berganda yang menghasilkan banyak signifikansi palsu",
+    "kekurangan data",
+    "terlalu sedikit uji",
+    "kesalahan satuan",
+    "resolusi terlalu tinggi sehingga setiap titik grid tidak memiliki cukup data untuk dihitung"
+   ],
+   "p": "Dengan α = 0,05, sekitar 5% titik akan signifikan secara kebetulan. Metode seperti false discovery rate dipakai untuk field significance."
+  },
+  {
+   "k": "T",
+   "t": "Model",
+   "q": "CORDEX-SEA adalah …",
+   "o": [
+    "inisiatif downscaling regional terkoordinasi untuk Asia Tenggara",
+    "model global milik satu negara yang dijalankan dengan resolusi 100 km untuk seluruh Asia",
+    "satelit iklim",
+    "skenario emisi",
+    "dataset pengamatan stasiun"
+   ],
+   "p": "CORDEX menyediakan proyeksi regional resolusi lebih tinggi dengan protokol yang sama di berbagai domain dunia."
+  },
+  {
+   "k": "T",
+   "t": "Model",
+   "q": "Kelemahan umum model iklim global dalam mensimulasikan curah hujan Benua Maritim adalah …",
+   "o": [
+    "representasi siklus diurnal dan interaksi darat-laut yang kurang baik",
+    "tidak ada uap air",
+    "suhu permukaan tidak dihitung karena model hanya menyimulasikan sirkulasi atmosfer atas",
+    "tidak ada lautan",
+    "angin tidak disimulasikan"
+   ],
+   "p": "Pulau-pulau kecil dan topografi kompleks tidak teresolusi dengan baik sehingga hujan sering bias."
+  },
+  {
+   "k": "T",
+   "t": "Model",
+   "q": "Proyeksi hujan musiman di Indonesia dari berbagai model CMIP memiliki ketidakpastian lebih besar daripada proyeksi suhu karena …",
+   "o": [
+    "hujan dipengaruhi proses konveksi dan sirkulasi yang berbeda antarmodel",
+    "hujan tidak dihitung model",
+    "suhu selalu acak",
+    "pengamatan hujan tidak ada",
+    "model tidak memiliki lautan"
+   ],
+   "p": "Respons termodinamika (lebih banyak uap air) relatif sepakat, tetapi perubahan dinamika sirkulasi berbeda antarmodel."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Tujuan suhu Perjanjian Paris adalah …",
+   "o": [
+    "menahan kenaikan di bawah 2 °C dan berupaya membatasi 1,5 °C",
+    "menurunkan suhu global 1 °C",
+    "menahan kenaikan di bawah 4 °C",
+    "membatasi suhu lokal kota besar agar tidak melampaui 35 °C pada musim panas",
+    "tidak ada target suhu"
+   ],
+   "p": "Pasal 2 Perjanjian Paris (2015). Indonesia meratifikasinya melalui UU 16/2016."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Tahun 2024 tercatat sebagai tahun pertama dengan suhu global rata-rata lebih dari 1,5 °C di atas pra-industri. Pernyataan yang tepat adalah …",
+   "o": [
+    "target Paris belum terlampaui karena mengacu rata-rata jangka panjang",
+    "target Paris pasti gagal permanen",
+    "pemanasan global sudah berhenti",
+    "angka tersebut salah",
+    "target Paris mengacu suhu harian"
+   ],
+   "p": "Target Paris mengacu pada pemanasan rata-rata beberapa dekade. Satu tahun di atas 1,5 °C, sebagian dipengaruhi El Niño, merupakan peringatan dini."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Global Stocktake dalam Perjanjian Paris adalah …",
+   "o": [
+    "penilaian kolektif kemajuan global setiap 5 tahun",
+    "inventaris stok bahan bakar fosil setiap negara yang dilaporkan kepada sekretariat UNFCCC",
+    "pasar karbon",
+    "dana adaptasi",
+    "laporan IPCC"
+   ],
+   "p": "Global Stocktake pertama diselesaikan pada COP28 (2023) dan menjadi masukan bagi NDC berikutnya."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Dana Loss and Damage disepakati pembentukannya pada …",
+   "o": [
+    "COP27 di Sharm el-Sheikh",
+    "COP21 di Paris",
+    "COP3 di Kyoto",
+    "COP13 di Bali",
+    "COP15 di Kopenhagen tahun 2009"
+   ],
+   "p": "Dana disepakati pada COP27 (2022) dan dioperasionalkan pada COP28 untuk membantu negara rentan menghadapi kerugian akibat dampak iklim."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Laporan IPCC Kelompok Kerja I membahas …",
+   "o": [
+    "dasar ilmu fisika perubahan iklim",
+    "dampak, adaptasi, dan kerentanan sistem alam dan manusia",
+    "mitigasi",
+    "pasar karbon",
+    "pendanaan iklim"
+   ],
+   "p": "WG I physical science basis, WG II impacts/adaptation/vulnerability, WG III mitigation."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan global",
+   "q": "Pasal 6 Perjanjian Paris mengatur …",
+   "o": [
+    "kerja sama sukarela termasuk mekanisme pasar karbon",
+    "tujuan suhu global",
+    "transparansi pendanaan",
+    "kehilangan dan kerusakan akibat dampak iklim yang tidak dapat dihindari",
+    "pendidikan iklim"
+   ],
+   "p": "Pasal 6 mengatur transfer hasil mitigasi antarnegara (ITMO) dan mekanisme kredit karbon."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan nasional",
+   "q": "Dalam Enhanced NDC 2022, target penurunan emisi gas rumah kaca Indonesia tahun 2030 dengan upaya sendiri adalah …",
+   "o": [
+    "31,89%",
+    "29%",
+    "41%",
+    "43,20%",
+    "50%"
+   ],
+   "p": "Target 31,89% dengan upaya sendiri dan 43,20% dengan dukungan internasional, naik dari 29% dan 41% pada NDC sebelumnya."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan nasional",
+   "q": "Target Net Zero Emission Indonesia adalah tahun …",
+   "o": [
+    "2060 atau lebih cepat",
+    "2030 bersamaan dengan target NDC",
+    "2045",
+    "2100",
+    "2025"
+   ],
+   "p": "Target ini dimuat dalam dokumen Long-Term Strategy for Low Carbon and Climate Resilience 2050."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan nasional",
+   "q": "Regulasi yang mengatur penyelenggaraan nilai ekonomi karbon di Indonesia adalah …",
+   "o": [
+    "Perpres 98/2021",
+    "UU 24/2007",
+    "Perpres 93/2019",
+    "UU 31/2009",
+    "PermenPANRB 1/2023"
+   ],
+   "p": "Perpres 98/2021 mengatur perdagangan karbon, pembayaran berbasis kinerja, dan pungutan atas karbon."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan nasional",
+   "q": "Sistem Informasi Data Indeks Kerentanan (SIDIK) yang dikelola KLHK dipakai untuk …",
+   "o": [
+    "mengidentifikasi tingkat kerentanan desa terhadap perubahan iklim",
+    "memprakirakan cuaca harian di tingkat desa dengan resolusi tinggi setiap pagi",
+    "mengukur gas rumah kaca",
+    "memantau gempa",
+    "menghitung pajak karbon"
+   ],
+   "p": "SIDIK membantu prioritas adaptasi dengan indikator keterpaparan, sensitivitas, dan kapasitas adaptasi."
+  },
+  {
+   "k": "T",
+   "t": "Kebijakan nasional",
+   "q": "Program Kampung Iklim (ProKlim) bertujuan …",
+   "o": [
+    "mendorong aksi adaptasi dan mitigasi berbasis masyarakat di tingkat lokal",
+    "membangun stasiun cuaca di setiap kampung",
+    "memindahkan penduduk",
+    "mengukur suhu laut",
+    "melarang kendaraan"
+   ],
+   "p": "ProKlim memberi pengakuan kepada komunitas yang melakukan aksi iklim, sejalan dengan pendekatan dari bawah."
+  },
+  {
+   "k": "T",
+   "t": "Adaptasi",
+   "q": "Menurut kerangka IPCC AR5/AR6, risiko iklim merupakan fungsi dari …",
+   "o": [
+    "bahaya, keterpaparan, dan kerentanan",
+    "suhu, hujan, dan angin",
+    "emisi, populasi, dan PDB saja tanpa memperhatikan kondisi fisik",
+    "jumlah stasiun dan model",
+    "intensitas dan durasi"
+   ],
+   "p": "Pengurangan risiko dapat dilakukan dengan menurunkan keterpaparan atau kerentanan, bukan hanya bahaya."
+  },
+  {
+   "k": "T",
+   "t": "Adaptasi",
+   "q": "Maladaptasi adalah …",
+   "o": [
+    "tindakan adaptasi yang justru meningkatkan risiko atau kerentanan",
+    "adaptasi yang berhasil",
+    "mitigasi emisi",
+    "kegagalan model",
+    "tidak beradaptasi sama sekali karena biaya adaptasi dianggap terlalu mahal"
+   ],
+   "p": "Contoh: tanggul yang mendorong pembangunan di dataran banjir sehingga kerugian lebih besar saat tanggul jebol."
+  },
+  {
+   "k": "T",
+   "t": "Adaptasi",
+   "q": "Pendekatan pengambilan keputusan yang tepat di bawah ketidakpastian proyeksi iklim yang besar adalah …",
+   "o": [
+    "keputusan yang tangguh dan fleksibel terhadap berbagai skenario",
+    "menunggu proyeksi pasti",
+    "memakai satu model terbaik",
+    "mengabaikan proyeksi",
+    "memilih skenario paling ringan"
+   ],
+   "p": "Pendekatan seperti robust decision making dan adaptive pathways menghindari ketergantungan pada satu proyeksi."
+  },
+  {
+   "k": "T",
+   "t": "Adaptasi",
+   "q": "National Adaptation Plan (NAP) dalam UNFCCC bertujuan …",
+   "o": [
+    "mengintegrasikan adaptasi ke perencanaan pembangunan jangka menengah dan panjang",
+    "menggantikan NDC",
+    "mengatur perdagangan karbon",
+    "membangun satelit",
+    "menghitung emisi"
+   ],
+   "p": "Di Indonesia, adaptasi diintegrasikan melalui kebijakan Pembangunan Berketahanan Iklim dalam perencanaan nasional."
+  },
+  {
+   "k": "T",
+   "t": "Adaptasi",
+   "q": "Dampak kenaikan muka laut yang paling relevan bagi kota pesisir di Indonesia, selain genangan permanen, adalah …",
+   "o": [
+    "meningkatnya frekuensi banjir rob dan intrusi air laut",
+    "turunnya suhu udara",
+    "berkurangnya gempa",
+    "meningkatnya salju",
+    "hilangnya pasang surut karena laut menjadi lebih dalam di seluruh pesisir"
+   ],
+   "p": "Kenaikan muka laut ditambah penurunan tanah memperburuk banjir rob di kota-kota pantai utara Jawa."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Essential Climate Variables (ECV) ditetapkan oleh …",
+   "o": [
+    "GCOS",
+    "ICAO",
+    "FDSN",
+    "IOC saja",
+    "ISO"
+   ],
+   "p": "Global Climate Observing System menetapkan sekitar 55 ECV di atmosfer, laut, dan daratan beserta persyaratan pengamatannya."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Global Basic Observing Network (GBON) WMO menetapkan bahwa negara anggota …",
+   "o": [
+    "menyediakan data pengamatan permukaan dan udara atas minimum untuk pertukaran global",
+    "menghapus stasiun manual",
+    "membeli satelit sendiri",
+    "hanya berbagi data iklim bulanan",
+    "menggantikan GCOS"
+   ],
+   "p": "GBON (2021) didukung Systematic Observations Financing Facility (SOFF) untuk negara berkembang."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Seri data iklim jangka panjang yang paling berharga untuk analisis perubahan iklim adalah …",
+   "o": [
+    "seri homogen dengan metadata lengkap dari stasiun yang jarang berpindah",
+    "seri pendek dari banyak stasiun baru",
+    "data model saja",
+    "data satelit satu tahun",
+    "data yang belum diperiksa"
+   ],
+   "p": "WMO mendorong perlindungan stasiun jangka panjang (centennial stations) karena perubahan lokasi dan instrumen mengganggu homogenitas."
+  },
+  {
+   "k": "T",
+   "t": "Pengamatan",
+   "q": "Penyelamatan data (data rescue) iklim bertujuan …",
+   "o": [
+    "mendigitalkan dan melestarikan catatan lama yang berisiko hilang",
+    "menghapus data lama yang dianggap tidak akurat agar seri iklim lebih seragam",
+    "memperbaiki model",
+    "mengganti stasiun",
+    "memprakirakan cuaca"
+   ],
+   "p": "Catatan historis era kolonial dan awal kemerdekaan memperpanjang seri iklim untuk analisis tren."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Kerangka nasional layanan iklim (National Framework for Climate Services) dibentuk untuk …",
+   "o": [
+    "mengoordinasikan penyedia dan pengguna informasi iklim di tingkat nasional",
+    "membangun stasiun cuaca",
+    "mengatur gaji prakirawan",
+    "menggantikan BMKG",
+    "membuat satelit"
+   ],
+   "p": "Kerangka ini merupakan turunan GFCS di tingkat negara yang mempertemukan lembaga penyedia dengan sektor pengguna."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Informasi proyeksi iklim untuk perencanaan infrastruktur jangka panjang sebaiknya disajikan …",
+   "o": [
+    "dengan rentang ansambel, skenario, dan keterbatasannya",
+    "sebagai satu angka pasti",
+    "tanpa menyebut skenario",
+    "hanya dalam bentuk peta tanpa keterangan agar mudah dibaca oleh pengguna awam",
+    "dengan skenario terburuk saja"
+   ],
+   "p": "Pengguna perlu memahami rentang dan asumsi agar keputusan tidak bergantung pada satu angka."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Prinsip co-production dalam layanan iklim berarti …",
+   "o": [
+    "penyedia dan pengguna bersama-sama merumuskan informasi yang dibutuhkan",
+    "produk dibuat dua lembaga tanpa pengguna",
+    "produk diproduksi dua kali",
+    "data dijual kepada pengguna",
+    "pengguna membuat produk sendiri"
+   ],
+   "p": "Keterlibatan pengguna sejak awal memastikan informasi relevan dan dapat dipakai."
+  },
+  {
+   "k": "T",
+   "t": "Layanan iklim",
+   "q": "Indikator keberhasilan layanan iklim yang paling bermakna adalah …",
+   "o": [
+    "pemanfaatan informasi dalam keputusan pengguna dan manfaatnya",
+    "jumlah produk yang diterbitkan setiap bulan dan jumlah unduhan dari situs web",
+    "jumlah halaman laporan",
+    "jumlah rapat",
+    "jumlah model yang dipakai"
+   ],
+   "p": "Nilai layanan diukur dari keputusan yang lebih baik dan kerugian yang dihindari."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan sektor",
+   "q": "Peningkatan suhu dan kelembapan di daerah tropis meningkatkan risiko kesehatan terutama melalui …",
+   "o": [
+    "tekanan panas dan perubahan sebaran penyakit tular vektor",
+    "berkurangnya nyamuk",
+    "turunnya kasus diare",
+    "meningkatnya salju",
+    "berkurangnya radiasi UV karena tutupan awan selalu bertambah di daerah tropis"
+   ],
+   "p": "Indeks seperti heat index atau WBGT dan pemetaan kesesuaian iklim untuk vektor dengue mendukung sistem peringatan kesehatan."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan sektor",
+   "q": "Dampak perubahan iklim pada produksi padi di Indonesia terutama melalui …",
+   "o": [
+    "pergeseran musim, kekeringan dan banjir, serta tekanan panas saat pembungaan",
+    "berkurangnya CO₂",
+    "turunnya suhu malam",
+    "salju di dataran rendah",
+    "berhentinya ENSO"
+   ],
+   "p": "Suhu tinggi saat pembungaan menurunkan pembentukan gabah, sementara pergeseran musim mengganggu kalender tanam."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan sektor",
+   "q": "Untuk Papua, dampak perubahan iklim yang perlu diperhatikan antara lain …",
+   "o": [
+    "menyusutnya gletser Puncak Jaya dan perubahan pola hujan pegunungan",
+    "meningkatnya salju di dataran rendah",
+    "hilangnya musim hujan sepenuhnya",
+    "turunnya muka laut",
+    "berkurangnya suhu"
+   ],
+   "p": "Gletser tropis di Pegunungan Jayawijaya menyusut cepat dan diperkirakan segera hilang; ini salah satu indikator pemanasan yang sangat terlihat."
+  },
+  {
+   "k": "T",
+   "t": "Iklim dan sektor",
+   "q": "Kekeringan berat saat El Niño di dataran tinggi Papua seperti 1997 dan 2015 berdampak terutama pada …",
+   "o": [
+    "ketahanan pangan masyarakat yang bergantung pada ubi dan kebun",
+    "produksi salju",
+    "frekuensi gempa",
+    "tinggi tsunami",
+    "kecepatan internet dan jaringan telekomunikasi di daerah pegunungan tengah"
+   ],
+   "p": "Kekeringan dan embun beku (frost) di dataran tinggi merusak kebun sehingga menimbulkan krisis pangan."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Strategi komunikasi perubahan iklim yang efektif bagi pemerintah daerah adalah …",
+   "o": [
+    "mengaitkan dampak dengan sektor dan wilayah mereka serta pilihan tindakannya",
+    "menyajikan grafik global saja",
+    "menekankan bencana tanpa solusi",
+    "memakai istilah teknis IPCC",
+    "menyajikan data mentah model"
+   ],
+   "p": "Informasi lokal yang dikaitkan dengan keputusan nyata lebih mudah diterima dan ditindaklanjuti."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Pertanyaan 'apakah banjir ini disebabkan perubahan iklim?' paling tepat dijawab dengan …",
+   "o": [
+    "menjelaskan bahwa perubahan iklim dapat meningkatkan peluang dan intensitas, berdasarkan bukti atribusi yang ada",
+    "ya, seluruhnya disebabkan perubahan iklim",
+    "tidak ada hubungan sama sekali",
+    "menolak menjawab",
+    "menyalahkan masyarakat"
+   ],
+   "p": "Kejadian tunggal dipengaruhi banyak faktor termasuk variabilitas alami, tata guna lahan, dan drainase."
+  },
+  {
+   "k": "T",
+   "t": "Kepemimpinan",
+   "q": "Peran Ahli Utama dalam pengarusutamaan informasi iklim ke perencanaan pembangunan adalah …",
+   "o": [
+    "memberi rekomendasi berbasis bukti kepada pengambil kebijakan lintas sektor",
+    "menghasilkan produk sebanyak mungkin",
+    "menghindari forum kebijakan",
+    "berfokus pada tugas administratif",
+    "menunggu permintaan dari kementerian"
+   ],
+   "p": "Ahli Utama menjadi jembatan antara sains dan kebijakan."
+  },
+  {
+   "k": "T",
+   "t": "Kepemimpinan",
+   "q": "Agenda riset iklim nasional yang baik disusun dengan …",
+   "o": [
+    "mengidentifikasi kesenjangan pengetahuan dan kebutuhan pengguna",
+    "meniru agenda negara lain sepenuhnya",
+    "mengikuti minat pribadi peneliti saja karena kebebasan akademik harus dihormati sepenuhnya",
+    "berdasarkan ketersediaan alat saja",
+    "tanpa melibatkan lembaga lain"
+   ],
+   "p": "Prioritas riset diarahkan pada pertanyaan yang memengaruhi keputusan nasional."
+  },
+  {
+   "k": "T",
+   "t": "Kepemimpinan",
+   "q": "Kontribusi ilmuwan BMKG dalam proses IPCC dapat dilakukan melalui …",
+   "o": [
+    "nominasi sebagai penulis dan menjadi penelaah draf laporan",
+    "membeli laporan IPCC",
+    "menyusun laporan IPCC sendiri",
+    "mengikuti COP sebagai negosiator saja karena IPCC tertutup bagi ilmuwan dari lembaga pemerintah",
+    "tidak ada peluang"
+   ],
+   "p": "Penelaahan draf terbuka bagi ahli; nominasi penulis melalui focal point nasional IPCC."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Penyediaan data proyeksi iklim resolusi tinggi kepada publik sebaiknya disertai …",
+   "o": [
+    "dokumentasi metode, keterbatasan, dan panduan penggunaan",
+    "kata sandi rahasia",
+    "tanpa penjelasan",
+    "harga tinggi",
+    "hanya untuk lembaga pusat yang memiliki kemampuan teknis memadai"
+   ],
+   "p": "Tanpa panduan, pengguna dapat salah menafsirkan data tunggal sebagai prediksi pasti."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Normal iklim standar WMO yang dipakai saat ini untuk layanan operasional adalah periode …",
+   "o": [
+    "1991–2020",
+    "1961–1990",
+    "1850–1900",
+    "1981–2000",
+    "2001–2030"
+   ],
+   "p": "Normal diperbarui setiap 10 tahun; 1961–1990 tetap dipakai sebagai acuan pemantauan perubahan iklim jangka panjang."
+  },
+  {
+   "k": "T",
+   "t": "Sains iklim",
+   "q": "Gas rumah kaca berumur pendek yang pengurangannya paling cepat menekan laju pemanasan dalam beberapa dekade adalah …",
+   "o": [
+    "metana",
+    "CO₂, karena umurnya di atmosfer paling panjang dan efeknya bertahan ribuan tahun",
+    "nitrogen",
+    "argon",
+    "oksigen"
+   ],
+   "p": "Metana berumur sekitar satu dekade, sehingga pengurangannya cepat menurunkan forcing. Global Methane Pledge (COP26) menargetkan pengurangan 30% pada 2030 dibanding 2020."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pejabat meminta Anda tidak menyebut proyeksi kenaikan muka laut di kawasan proyek strategis karena dapat menghambat investasi. Anda …",
+   "o": [
+    "Tetap menyampaikan proyeksi beserta pilihan adaptasinya",
+    "Menghapus bagian tersebut",
+    "Memperkecil angka proyeksi",
+    "Menunda laporan",
+    "Memindahkan informasi ke lampiran yang tidak dibaca agar tidak menjadi perhatian"
+   ],
+   "p": "Integritas ilmiah disertai solusi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta menjadi penelaah makalah yang mengkritik hasil riset Anda sendiri. Anda …",
+   "o": [
+    "Mengungkapkan konflik kepentingan kepada editor",
+    "Menolak makalah",
+    "Menilai sangat keras",
+    "Menunda penelaahan",
+    "Menerima tanpa memberi tahu dan menilai seobjektif mungkin"
+   ],
+   "p": "Keterbukaan konflik kepentingan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Lembaga donor menawarkan dana riset dengan syarat hasil mendukung kebijakan tertentu. Anda …",
+   "o": [
+    "Merundingkan kebebasan ilmiah atau menolak",
+    "Menerima",
+    "Menerima dan menyesuaikan hasil",
+    "Menerima diam-diam",
+    "Menerima dana lalu memutuskan sendiri hasil mana yang akan dipublikasikan"
+   ],
+   "p": "Independensi ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Bappenas menyusun kebijakan pembangunan berketahanan iklim dan meminta masukan BMKG. Anda …",
+   "o": [
+    "Menyiapkan tim lintas unit dan data terbaik",
+    "Mengirim data seadanya",
+    "Menolak",
+    "Menunda",
+    "Menyerahkan kepada satu staf tanpa arahan karena jadwal Anda sedang padat"
+   ],
+   "p": "Kontribusi strategis."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Lembaga riset nasional dan perguruan tinggi menghasilkan proyeksi iklim yang berbeda dengan BMKG. Anda …",
+   "o": [
+    "Mengajak membandingkan metode dan menyusun pesan bersama",
+    "Menyatakan produk BMKG paling benar",
+    "Mengabaikan",
+    "Meminta mereka berhenti",
+    "Menyampaikan kepada media bahwa proyeksi lembaga lain tidak resmi"
+   ],
+   "p": "Kolaborasi ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Negara tetangga mengajak membangun pusat data iklim regional. Anda …",
+   "o": [
+    "Mengkaji manfaat dan menyusun usulan kerja sama",
+    "Menolak",
+    "Menerima tanpa kajian",
+    "Menunda",
+    "Mengirim seluruh data nasional segera sebagai bentuk dukungan terhadap inisiatif regional"
+   ],
+   "p": "Kerja sama terencana."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda diminta memaparkan risiko iklim di depan kepala daerah dalam 10 menit. Anda …",
+   "o": [
+    "Menyajikan tiga pesan kunci dengan contoh lokal dan rekomendasi",
+    "Menyajikan seluruh hasil model",
+    "Membaca laporan",
+    "Menyajikan grafik global",
+    "Meminta waktu tambahan satu jam agar seluruh hasil kajian dapat disampaikan"
+   ],
+   "p": "Pesan ringkas dan relevan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Media memberitakan 'Jakarta tenggelam 2030' mengutip kajian secara keliru. Anda …",
+   "o": [
+    "Memberi klarifikasi berimbang tentang isi kajian sebenarnya",
+    "Diam",
+    "Membenarkan",
+    "Menyalahkan wartawan",
+    "Menyatakan bahwa Jakarta sama sekali tidak terancam kenaikan muka laut"
+   ],
+   "p": "Klarifikasi akurat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pemuda aktivis iklim mengkritik BMKG tidak tegas menyampaikan krisis iklim. Anda …",
+   "o": [
+    "Berdialog dan menjelaskan peran serta informasi yang tersedia",
+    "Mengabaikan",
+    "Membalas di media sosial",
+    "Melaporkan",
+    "Menolak bertemu"
+   ],
+   "p": "Dialog terbuka."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Produk proyeksi iklim BMKG jarang dipakai pemerintah daerah. Anda …",
+   "o": [
+    "Mengkaji hambatan pemanfaatan dan menyederhanakan produk bersama pengguna",
+    "Menambah produk",
+    "Menyalahkan pemda",
+    "Menghentikan produk",
+    "Mengirim produk yang sama lebih sering kepada semua pemerintah daerah"
+   ],
+   "p": "Orientasi manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target publikasi internasional tim tercapai, tetapi tidak ada yang dipakai kebijakan. Anda …",
+   "o": [
+    "Menyusun policy brief dan forum diseminasi",
+    "Menambah publikasi",
+    "Mengabaikan",
+    "Menyalahkan pengambil kebijakan",
+    "Menyatakan bahwa pemakaian hasil riset bukan tanggung jawab tim peneliti"
+   ],
+   "p": "Hilirisasi hasil riset."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Program penyelamatan data iklim berjalan lambat. Anda …",
+   "o": [
+    "Menyusun prioritas dan menggandeng relawan atau mitra",
+    "Menghentikan",
+    "Menunggu anggaran tambahan pada tahun berikutnya sebelum melanjutkan program",
+    "Menyalahkan tim",
+    "Mengabaikan"
+   ],
+   "p": "Solusi kreatif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Kelompok tani meminta informasi apakah musim kemarau mendatang lebih panjang. Anda …",
+   "o": [
+    "Memberi prakiraan musim beserta peluang dan anjuran",
+    "Menolak",
+    "Menjanjikan kepastian",
+    "Memberi proyeksi 2050",
+    "Menyarankan bertanya kepada dinas pertanian"
+   ],
+   "p": "Informasi sesuai kebutuhan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Perusahaan asuransi meminta data iklim untuk produk asuransi pertanian. Anda …",
+   "o": [
+    "Melayani sesuai kebijakan data dan tarif resmi",
+    "Menolak",
+    "Memberikan gratis tanpa prosedur",
+    "Meminta imbalan pribadi",
+    "Memberikan data hanya bila perusahaan bersedia mendanai kegiatan unit Anda"
+   ],
+   "p": "Layanan sesuai aturan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemerintah desa pesisir meminta pendampingan menyusun rencana adaptasi. Anda …",
+   "o": [
+    "Mendampingi bersama mitra terkait",
+    "Menolak",
+    "Mengirim dokumen umum",
+    "Menunda",
+    "Meminta mereka menyewa konsultan"
+   ],
+   "p": "Pendampingan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Metode atribusi kejadian ekstrem berkembang pesat. Anda …",
+   "o": [
+    "Mempelajari dan membentuk kelompok kerja internal",
+    "Mengabaikan",
+    "Menunggu",
+    "Menyerahkan ke luar",
+    "Mempelajarinya sendiri tanpa membagikan kepada tim karena masih terlalu baru"
+   ],
+   "p": "Belajar dan membangun kapasitas."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis madya potensial ingin menjadi penulis IPCC. Anda …",
+   "o": [
+    "Membimbing dan merekomendasikannya",
+    "Melarang",
+    "Mengabaikan",
+    "Meragukan",
+    "Menyarankan menunggu sampai ia menjadi ahli utama"
+   ],
+   "p": "Membina generasi penerus."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menyadari keterampilan komunikasi kebijakan Anda masih kurang. Anda …",
+   "o": [
+    "Mengikuti pelatihan dan meminta umpan balik",
+    "Menghindari forum kebijakan",
+    "Menyerahkan kepada staf",
+    "Mengabaikan",
+    "Menganggap kemampuan teknis sudah cukup bagi seorang ahli utama"
+   ],
+   "p": "Pengembangan diri."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Kebijakan baru mengalihkan sebagian layanan iklim ke lembaga lain. Anda …",
+   "o": [
+    "Memastikan transisi tertib dan berbagi pengetahuan",
+    "Menolak",
+    "Menahan data",
+    "Mengabaikan",
+    "Menunda"
+   ],
+   "p": "Transisi tertib."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit memutuskan beralih dari produk statis ke layanan data daring. Staf senior keberatan. Anda …",
+   "o": [
+    "Menjelaskan alasan dan melibatkan mereka dalam perancangan",
+    "Memaksa",
+    "Membatalkan",
+    "Mengabaikan",
+    "Menyerahkan seluruh pekerjaan kepada staf muda saja"
+   ],
+   "p": "Perubahan partisipatif."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran hanya cukup untuk satu: proyeksi iklim resolusi tinggi atau penyelamatan data historis. Anda …",
+   "o": [
+    "Memutuskan berdasarkan dampak, urgensi, dan risiko kehilangan",
+    "Memilih yang lebih populer",
+    "Membagi rata",
+    "Menunda",
+    "Memilih yang lebih mudah dilaporkan"
+   ],
+   "p": "Prioritas strategis."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hasil kajian Anda belum lengkap, tetapi kementerian membutuhkan masukan untuk keputusan minggu ini. Anda …",
+   "o": [
+    "Memberi masukan terbaik saat ini dengan menjelaskan ketidakpastiannya",
+    "Menolak",
+    "Menunggu kajian selesai",
+    "Memberi kesimpulan pasti",
+    "Meminta kementerian menunda keputusan sampai kajian benar-benar selesai beberapa bulan lagi"
+   ],
+   "p": "Keputusan tepat waktu."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Tim Anda diminta mencantumkan nama pejabat sebagai penulis laporan ilmiah walaupun tidak berkontribusi. Anda …",
+   "o": [
+    "Menjelaskan etika kepengarangan dan menawarkan ucapan terima kasih",
+    "Mencantumkan",
+    "Menolak tanpa penjelasan",
+    "Mencantumkan di akhir",
+    "Mencantumkan namanya agar laporan lebih mudah disetujui dan diterbitkan"
+   ],
+   "p": "Etika kepengarangan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Hasil kajian Anda dikutip politisi secara keliru untuk kampanye. Anda …",
+   "o": [
+    "Menyampaikan klarifikasi faktual tanpa berpihak",
+    "Membiarkan",
+    "Membalas di media sosial",
+    "Mendukung",
+    "Menarik kajian dari peredaran agar tidak lagi dapat dikutip oleh pihak mana pun"
+   ],
+   "p": "Netralitas dan akurasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua skenario proyeksi memberi arah perubahan hujan berlawanan untuk sebuah provinsi. Pemda meminta satu jawaban. Anda …",
+   "o": [
+    "Menjelaskan kedua kemungkinan dan menyarankan pilihan adaptasi yang tangguh",
+    "Memilih salah satu secara acak",
+    "Memilih yang paling ekstrem",
+    "Menolak menjawab",
+    "Merata-ratakan keduanya sehingga menyatakan tidak ada perubahan hujan"
+   ],
+   "p": "Keputusan tangguh di bawah ketidakpastian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat pesisir memiliki pengetahuan tradisional tentang perubahan musim. Anda …",
+   "o": [
+    "Mendokumentasikan dan memadukannya dalam kajian dengan izin",
+    "Mengabaikan",
+    "Menganggap tidak ilmiah",
+    "Menggunakan tanpa izin",
+    "Meminta mereka mengikuti informasi BMKG saja"
+   ],
+   "p": "Menghargai pengetahuan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Program adaptasi hanya menyasar wilayah barat Indonesia. Anda …",
+   "o": [
+    "Mengusulkan pemerataan berbasis kerentanan",
+    "Setuju",
+    "Diam",
+    "Mengkritik penyusun program di media agar mendapat perhatian publik",
+    "Mundur"
+   ],
+   "p": "Keadilan iklim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim penulis laporan iklim nasional didominasi satu lembaga. Anda …",
+   "o": [
+    "Mengusulkan keterwakilan lembaga dan wilayah",
+    "Membiarkan",
+    "Mengundurkan diri",
+    "Mengkritik",
+    "Meminta lembaga lain membuat laporan tandingan"
+   ],
+   "p": "Keterwakilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kelompok perempuan petani jarang dilibatkan dalam sekolah lapang iklim. Anda …",
+   "o": [
+    "Mengusulkan pelibatan aktif mereka",
+    "Membiarkan",
+    "Mengundang suami mereka",
+    "Menunda",
+    "Menganggap peran perempuan tidak terkait cuaca"
+   ],
+   "p": "Kesetaraan gender."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam forum internasional, delegasi lain merendahkan kapasitas negara berkembang. Anda …",
+   "o": [
+    "Menanggapi dengan santun dan data capaian",
+    "Membalas",
+    "Diam",
+    "Keluar",
+    "Mengeluh di media sosial setelah forum berakhir"
+   ],
+   "p": "Profesionalisme."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Relokasi warga akibat abrasi memicu ketegangan dengan warga di lokasi baru. Anda …",
+   "o": [
+    "Mendukung dialog antarwarga dengan pemerintah dan tokoh",
+    "Membiarkan",
+    "Memihak",
+    "Menghindar",
+    "Menyarankan relokasi dibatalkan"
+   ],
+   "p": "Dialog menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Bahan sosialisasi iklim hanya berbahasa Indonesia baku. Anda …",
+   "o": [
+    "Mengusulkan adaptasi ke bahasa dan contoh lokal",
+    "Membiarkan",
+    "Menerjemahkan ke bahasa Inggris",
+    "Menunda",
+    "Meminta masyarakat belajar bahasa Indonesia baku terlebih dahulu"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan meremehkan peneliti dari perguruan tinggi daerah. Anda …",
+   "o": [
+    "Mengingatkan untuk menilai berdasarkan karya",
+    "Setuju",
+    "Diam",
+    "Menyebarkan",
+    "Mengabaikan"
+   ],
+   "p": "Menghargai semua pihak."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan nasional bertepatan dengan hari raya agama tertentu. Anda …",
+   "o": [
+    "Mengusulkan penyesuaian jadwal",
+    "Tetap melaksanakan",
+    "Mengabaikan",
+    "Meminta peserta absen",
+    "Membuat sesi terpisah khusus untuk peserta dari agama tersebut di kemudian hari"
+   ],
+   "p": "Menghormati hari raya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kepulauan kecil merasa tidak diperhatikan dalam kebijakan iklim. Anda …",
+   "o": [
+    "Mengangkat kebutuhan mereka dalam rekomendasi",
+    "Mengabaikan",
+    "Menyuruh pindah",
+    "Menunggu",
+    "Berjanji"
+   ],
+   "p": "Keadilan iklim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Isu iklim dipakai untuk menyudutkan kelompok etnis tertentu sebagai perusak hutan. Anda …",
+   "o": [
+    "Meluruskan dengan data dan menolak generalisasi",
+    "Ikut menyalahkan",
+    "Diam",
+    "Menyebarkan",
+    "Menyatakan bahwa semua kelompok sama-sama merusak hutan"
+   ],
+   "p": "Menolak stigma."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Mahasiswa dari daerah kesulitan mengakses data iklim. Anda …",
+   "o": [
+    "Membantu sesuai prosedur",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta imbalan",
+    "Mengutamakan mahasiswa dari universitas besar"
+   ],
+   "p": "Pemerataan akses."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim lintas budaya berselisih paham soal cara kerja. Anda …",
+   "o": [
+    "Memfasilitasi kesepakatan bersama",
+    "Memihak",
+    "Membiarkan",
+    "Membubarkan",
+    "Menetapkan cara kerja kelompok yang paling besar jumlah anggotanya"
+   ],
+   "p": "Kesepakatan bersama."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Komunitas adat menolak proyek adaptasi yang dirancang tanpa melibatkan mereka. Anda …",
+   "o": [
+    "Mengusulkan perancangan ulang bersama komunitas",
+    "Melanjutkan",
+    "Membatalkan",
+    "Meminta aparat",
+    "Mengabaikan"
+   ],
+   "p": "Partisipasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan muda ragu menyampaikan pendapat yang berbeda dari senior. Anda …",
+   "o": [
+    "Memberi ruang aman untuk berpendapat",
+    "Menyuruh diam",
+    "Membiarkan",
+    "Mengejek",
+    "Menyarankan ia menyampaikan pendapat melalui senior agar lebih diterima"
+   ],
+   "p": "Budaya terbuka."
+  }
+ ]
+}
