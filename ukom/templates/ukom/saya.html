@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}Riwayat Latihan Uji Kompetensi · BMKG Jayapura{% endblock %}
+{% block meta_description %}Riwayat nilai dan sertifikat latihan uji kompetensi JF MKG.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% include 'ukom/_gaya.html' %}{% endblock %}
+{% block content %}
+<div class="ut uk">
+  <div class="uk-wrap" style="padding-top:24px">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › <a href="{% url 'ukom:index' %}">Latihan Uji Kompetensi</a> › Riwayat</nav>
+    <h1 class="uk-h2" style="margin-top:8px">Riwayat latihan dan sertifikat</h1>
+    {% include 'ukom/_peserta.html' %}
+    {% if org %}
+    <h2 class="uk-h2">Sertifikat latihan <span class="uk-catatan">· {{ sertifikat|length }} paket memenuhi</span></h2>
+    {% if sertifikat %}
+    <div style="display:grid;gap:10px">
+      {% for s in sertifikat %}
+      <div class="uk-sert" style="--c:{{ s.warna }}">
+        <div class="n"><b>Paket {{ s.paket.nomor }} · {{ s.paket.judul }}</b>
+          <small>{{ s.paket.get_jabatan_display }} → {{ s.paket.get_jenjang_display }} · nilai {{ s.percobaan.nilai_akhir|floatformat:1 }} · {{ s.nomor }}</small></div>
+        <a class="uk-btn kecil" href="{% url 'ukom:unduh_sertifikat' s.kode %}">Unduh PDF</a>
+        <a class="uk-btn ghost kecil" href="{{ s.get_absolute_url }}" target="_blank" rel="noopener">Cek keaslian</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="uk-catatan">Belum ada. Sertifikat latihan terbit otomatis untuk setiap paket yang nilainya mencapai nilai minimal (70, atau 80 untuk Ahli Utama).</p>
+    {% endif %}
+
+    <h2 class="uk-h2">Nilai terbaik per paket <span class="uk-catatan">· {{ terbaik|length }} dari {{ n_paket }} paket</span></h2>
+    {% if terbaik %}
+    <div class="uk-panel" style="overflow-x:auto"><table class="uk-tbl">
+      <thead><tr><th>Paket</th><th>Jabatan → jenjang</th><th>Teknis</th><th>Manajerial</th><th>Sosial kultural</th><th>Nilai akhir</th><th></th></tr></thead>
+      <tbody>{% for c in terbaik %}<tr>
+        <td><a href="{{ c.paket.get_absolute_url }}">{{ c.paket.nomor }}. {{ c.paket.judul }}</a></td>
+        <td>{{ c.paket.get_jabatan_display }} → {{ c.paket.get_jenjang_display }}</td>
+        <td>{{ c.nilai_teknis|floatformat:1 }}</td><td>{{ c.nilai_manajerial|floatformat:1 }}</td><td>{{ c.nilai_sosial|floatformat:1 }}</td>
+        <td><b>{{ c.nilai_akhir|floatformat:1 }}</b></td>
+        <td><span class="uk-status {{ c.lulus|yesno:'lulus,gagal' }}">{{ c.lulus|yesno:'Memenuhi,Belum' }}</span></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}
+    <p class="uk-catatan">Belum ada nilai. <a href="{% url 'ukom:index' %}">Pilih paket</a> untuk mulai berlatih.</p>
+    {% endif %}
+
+    {% if percobaan %}
+    <details class="uk-panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Semua percobaan ({{ percobaan|length }})</summary>
+      <div style="overflow-x:auto"><table class="uk-tbl" style="margin-top:8px">
+        <thead><tr><th>Waktu (WIT)</th><th>Paket</th><th>Nilai akhir</th><th>Dijawab</th><th></th></tr></thead>
+        <tbody>{% for c in percobaan %}<tr><td>{{ c.waktu|timezone:"Asia/Jayapura"|date:"j M Y H:i" }}</td><td>{{ c.paket.nomor }}</td>
+          <td>{{ c.nilai_akhir|floatformat:1 }}</td><td>{{ c.dijawab }}</td><td>{{ c.lulus|yesno:'Memenuhi,Belum' }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% endif %}
+
+    <h2 class="uk-h2">Data Anda</h2>
+    <div class="uk-panel">
+      <p style="margin-top:0">Yang kami simpan: nama, email, waktu verifikasi, dan ringkasan nilai setiap percobaan. Jawaban per soal tidak disimpan.</p>
+      {% if request.GET.gagal %}<p class="uk-pesan err">Ketik alamat email Anda persis untuk mengonfirmasi penghapusan.</p>{% endif %}
+      <form method="post" action="{% url 'ukom:hapus_data' %}" class="uk-form" onsubmit="return confirm('Hapus semua data, riwayat, dan sertifikat? Tindakan ini tidak dapat dibatalkan.')">
+        {% csrf_token %}
+        <input type="email" name="konfirmasi" placeholder="Ketik {{ org.email }} untuk konfirmasi" required>
+        <button class="uk-btn ghost kecil" type="submit" style="color:var(--uk-no)">Hapus data saya</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

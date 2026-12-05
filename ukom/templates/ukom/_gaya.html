@@ -131,5 +131,17 @@
   .uk-bahas b { display:block; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ut-muted); margin-bottom:2px; }
   .hanya-salah .uk-rev .uk-soal.benar { display:none; }
   .uk-sembunyi { display:none !important; }
+  .uk-peserta { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .uk-peserta .isi { flex:1 1 320px; }
+  .uk-form { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  .uk-form input[type=text], .uk-form input[type=email], .uk-form input[inputmode=numeric] { flex:1 1 200px; min-width:0;
+     border:1px solid var(--ut-border); border-radius:9px; padding:8px 11px; font-size:.9rem; background:var(--ut-card); color:var(--ut-text); }
+  .uk-form input[inputmode=numeric] { flex:0 1 160px; letter-spacing:.3em; font-weight:700; text-align:center; }
+  .uk-form .setuju { flex-basis:100%; font-size:.8rem; color:var(--ut-muted); display:flex; gap:6px; align-items:flex-start; }
+  .uk-pesan { font-size:.84rem; margin-top:6px; }
+  .uk-pesan.err { color:var(--uk-no); } .uk-pesan.ok { color:var(--uk-ok); }
+  .uk-sert { display:flex; gap:12px; align-items:center; border:1px solid var(--ut-border); border-left:4px solid var(--c);
+     border-radius:12px; padding:10px 14px; background:var(--ut-card); }
+  .uk-sert .n { flex:1; } .uk-sert small { display:block; color:var(--ut-muted); font-size:.78rem; }
   @media print { .uk-bar, .uk-side, .uk-langkah, #site-footer { display:none !important; } }
 </style>

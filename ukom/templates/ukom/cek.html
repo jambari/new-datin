@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}Cek Sertifikat Latihan Uji Kompetensi · BMKG Jayapura{% endblock %}
+{% block meta_description %}Pemeriksaan keaslian sertifikat latihan uji kompetensi JF MKG.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% include 'ukom/_gaya.html' %}{% endblock %}
+{% block content %}
+<div class="ut uk">
+  <div class="uk-wrap" style="padding-top:24px;max-width:720px">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'ukom:index' %}">Latihan Uji Kompetensi</a> › Cek sertifikat</nav>
+    {% if s %}
+    <div class="uk-panel" style="border-top:4px solid {{ warna }};margin-top:10px">
+      <span class="uk-status lulus">Sertifikat latihan terdaftar</span>
+      <h1 style="margin:10px 0 4px">{{ s.nama }}</h1>
+      <p style="margin:0">Paket {{ s.paket.nomor }}: <b>{{ s.paket.judul }}</b><br>
+        <span class="uk-catatan">Simulasi uji kompetensi kenaikan jenjang {{ s.paket.get_jabatan_display }} ke {{ s.paket.get_jenjang_display }}</span></p>
+      <table class="uk-tbl" style="margin-top:12px">
+        <tr><th>Nomor</th><td>{{ s.nomor }}</td></tr>
+        <tr><th>Tanggal</th><td>{{ tanggal }}</td></tr>
+        <tr><th>Teknis</th><td>{{ s.percobaan.nilai_teknis|floatformat:2 }}</td></tr>
+        <tr><th>Manajerial</th><td>{{ s.percobaan.nilai_manajerial|floatformat:2 }}</td></tr>
+        <tr><th>Sosial kultural</th><td>{{ s.percobaan.nilai_sosial|floatformat:2 }}</td></tr>
+        <tr><th>Nilai akhir</th><td><b>{{ s.percobaan.nilai_akhir|floatformat:2 }}</b> (minimal {{ s.percobaan.minimal }})</td></tr>
+      </table>
+    </div>
+    {% else %}
+    <div class="uk-panel" style="margin-top:10px"><span class="uk-status gagal">Tidak ditemukan</span>
+      <p>Kode sertifikat ini tidak terdaftar, atau datanya sudah dihapus pemiliknya.</p></div>
+    {% endif %}
+    <p class="uk-catatan" style="margin-top:14px">Sertifikat latihan menyatakan hasil latihan mandiri pada simulasi uji kompetensi di situs Stasiun Geofisika Kelas I Jayapura. Bukan sertifikat uji kompetensi resmi dan bukan rekomendasi Instansi Pembina JF MKG.</p>
+  </div>
+</div>
+{% endblock %}

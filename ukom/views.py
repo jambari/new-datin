@@ -1,20 +1,23 @@
 """Halaman latihan Uji Kompetensi JF MKG: daftar paket, ujian berbasis komputer per paket, dan penilaian.
 
 Halaman ujian hanya memuat teks soal dan pilihan. Nilai pilihan, kunci, dan pembahasan baru dikirim oleh `selesai`
-(POST) setelah peserta mengakhiri ujian. Tidak ada jawaban yang disimpan di server.
+(POST) setelah peserta mengakhiri ujian. Jawaban per soal tidak disimpan; bila peserta sudah memverifikasi email,
+ringkasan nilainya masuk riwayat dan sertifikat latihan diterbitkan untuk paket yang memenuhi (lihat peserta.py).
 """
 import json
 
 from django.db.models import Count, Prefetch
-from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.http import Http404, HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
+from logbook.access import client_ip
 from utilitas.views import _abs, _interaktif, _ld, PENYEDIA
 
-from . import penilaian
-from .models import Paket, Soal
+from . import penilaian, peserta as psr, sertifikat as srt
+from .models import Paket, Percobaan, Sertifikat, Soal
 
 WARNA_JABATAN = {'analis_geofisika': '#b91c1c', 'analis_mk': '#0369a1', 'instrumentasi': '#7c3aed', 'pranata': '#0f766e'}
 NAMA_KOMP = dict(Soal.KOMPETENSI)
@@ -59,7 +62,14 @@ def faq_ukom():
          'dengan kompetensi yang diukur. Nilai akhir memakai bobot teknis 65–75% sesuai jenjang, dan dinyatakan '
          'memenuhi bila mencapai 70 (80 untuk Ahli Utama), mengikuti pola SE Kepala BKN 1/2026.'),
         ('Apakah jawaban saya disimpan?',
-         'Tidak. Jawaban hanya dikirim untuk dinilai lalu dibuang. Draf dan riwayat nilai tersimpan di peramban Anda.'),
+         'Jawaban per soal tidak disimpan: hanya dikirim untuk dinilai lalu dibuang, dan drafnya ada di peramban Anda. '
+         'Bila Anda mengisi nama dan memverifikasi email, ringkasan nilai setiap paket (nilai teknis, manajerial, sosial '
+         'kultural, dan nilai akhir) disimpan sebagai riwayat latihan. Data dapat dihapus kapan saja dari halaman Riwayat.'),
+        ('Bagaimana mendapatkan sertifikat latihan?',
+         'Isi nama lengkap dan email, lalu masukkan kode verifikasi yang dikirim ke email. Setiap paket yang nilainya '
+         'memenuhi nilai minimal mendapat sertifikat latihan PDF berisi nilai dan kode QR untuk memeriksa keasliannya. '
+         'Bila mengulang paket dengan nilai lebih tinggi, sertifikat memakai nilai tertinggi. Sertifikat ini bukti '
+         'latihan mandiri, bukan sertifikat uji kompetensi resmi.'),
         ('Siapa yang boleh mengikuti uji kompetensi kenaikan jenjang yang sebenarnya?',
          'Pejabat fungsional yang sudah memenuhi angka kredit kumulatif untuk jenjang berikutnya, memiliki predikat '
          'kinerja minimal Baik dalam 1 tahun terakhir, dan diusulkan PPK kepada instansi pembina.'),
@@ -92,6 +102,7 @@ def index(request):
     jabatan = [(k, n, WARNA_JABATAN[k], sum(1 for p in paket if p.jabatan == k)) for k, n in Paket.JABATAN]
     return render(request, 'ukom/index.html', {
         't': t, 'paket': paket, 'faq': faq, 'regulasi': REGULASI, 'jabatan': jabatan,
+        'org': psr.peserta_sesi(request),
         'bobot': [(dict(Paket.JENJANG)[j], b, 100 - b, penilaian.nilai_minimal(j)) for j, b in penilaian.BOBOT_TEKNIS.items()],
         'jsonld': _jsonld(request, t['judul'], reverse('ukom:index'), t['seo_desc'], faq),
     })
@@ -113,6 +124,7 @@ def paket(request, nomor):
         'warna': WARNA_JABATAN[p.jabatan], 'bobot': bobot, 'bobot_ms': 100 - bobot,
         'minimal': penilaian.nilai_minimal(p.jenjang), 'nama_komp': NAMA_KOMP,
         'url_selesai': reverse('ukom:selesai', args=[p.nomor]),
+        'org': psr.peserta_sesi(request),
         'sebelum': Paket.objects.filter(terbit=True, nomor__lt=nomor).order_by('-nomor').first(),
         'sesudah': Paket.objects.filter(terbit=True, nomor__gt=nomor).order_by('nomor').first(),
         'jsonld': _jsonld(request, judul, p.get_absolute_url(), desc),
@@ -129,4 +141,130 @@ def selesai(request, nomor):
     except ValueError:
         return JsonResponse({'error': 'Format tidak valid.'}, status=400)
     p = get_object_or_404(Paket.objects.prefetch_related('soal'), nomor=nomor, terbit=True)
-    return JsonResponse(penilaian.nilai(p, isi.get('jawaban') if isinstance(isi, dict) else {}))
+    hasil = penilaian.nilai(p, isi.get('jawaban') if isinstance(isi, dict) else {})
+    org = psr.peserta_sesi(request)
+    if org:
+        psr.simpan(org, p, psr.ringkas(hasil))
+        hasil['peserta'] = _info_peserta(org, p)
+    else:
+        psr.tunda(request, p, hasil)
+        hasil['peserta'] = None
+    return JsonResponse(hasil)
+
+
+def _info_peserta(org, paket=None):
+    """Data peserta untuk JS: nama, email, tautan riwayat, dan sertifikat paket ini (bila ada)."""
+    d = {'nama': org.nama, 'email': org.email, 'riwayat': reverse('ukom:saya')}
+    if paket is not None:
+        s = Sertifikat.objects.filter(peserta=org, paket=paket).select_related('percobaan').first()
+        d['sertifikat'] = ({'url': reverse('ukom:unduh_sertifikat', args=[s.kode]), 'nomor': s.nomor,
+                            'nilai': float(s.percobaan.nilai_akhir)} if s else None)
+    return d
+
+
+def _json(request):
+    if len(request.body) > 4 * 1024:
+        raise psr.Ditolak('Data terlalu besar.', 413)
+    try:
+        isi = json.loads(request.body or b'{}')
+    except ValueError:
+        raise psr.Ditolak('Format tidak valid.')
+    return isi if isinstance(isi, dict) else {}
+
+
+@require_POST
+def masuk(request):
+    """Terima nama + email + persetujuan, kirim kode verifikasi."""
+    try:
+        isi = _json(request)
+        if not isi.get('setuju'):
+            raise psr.Ditolak('Centang persetujuan penyimpanan data terlebih dahulu.')
+        ip = client_ip(request)
+        org = psr.kirim_kode(request, isi.get('nama'), isi.get('email'), ip=str(ip) if ip else None)
+    except psr.Ditolak as e:
+        return JsonResponse({'error': e.pesan}, status=e.status)
+    except Exception:  # SMTP gagal
+        import logging
+        logging.getLogger(__name__).exception('ukom: gagal mengirim kode verifikasi')
+        return JsonResponse({'error': 'Email kode verifikasi gagal dikirim. Coba lagi beberapa saat.'}, status=502)
+    return JsonResponse({'ok': True, 'email': org.email})
+
+
+@require_POST
+def verifikasi(request):
+    try:
+        org, disimpan = psr.cek_kode(request, _json(request).get('kode'))
+    except psr.Ditolak as e:
+        return JsonResponse({'error': e.pesan}, status=e.status)
+    nomor = request.GET.get('paket', '')
+    paket = Paket.objects.filter(nomor=int(nomor)).first() if nomor.isdigit() else None
+    return JsonResponse({'ok': True, 'disimpan': disimpan, 'peserta': _info_peserta(org, paket)})
+
+
+@require_POST
+def keluar(request):
+    for k in (psr.SESI_PESERTA, psr.SESI_CALON, psr.SESI_TERTUNDA):
+        request.session.pop(k, None)
+    return redirect('ukom:index')
+
+
+@never_cache
+def saya(request):
+    """Riwayat latihan dan daftar sertifikat milik peserta terverifikasi."""
+    org = psr.peserta_sesi(request)
+    ctx = {'t': _t(), 'org': org}
+    if org:
+        percobaan = list(Percobaan.objects.filter(peserta=org).select_related('paket'))
+        terbaik = {}
+        for c in percobaan:
+            if c.paket_id not in terbaik or c.nilai_akhir > terbaik[c.paket_id].nilai_akhir:
+                terbaik[c.paket_id] = c
+        sert = list(Sertifikat.objects.filter(peserta=org).select_related('paket', 'percobaan').order_by('paket__nomor'))
+        for x in sert:
+            x.warna = WARNA_JABATAN[x.paket.jabatan]
+        ctx.update({
+            'percobaan': percobaan,
+            'terbaik': sorted(terbaik.values(), key=lambda c: c.paket.nomor),
+            'sertifikat': sert,
+            'n_paket': Paket.objects.filter(terbit=True).count(),
+        })
+    resp = render(request, 'ukom/saya.html', ctx)
+    resp['X-Robots-Tag'] = 'noindex'
+    return resp
+
+
+@require_POST
+def hapus_data(request):
+    """Hapus peserta beserta riwayat dan sertifikatnya (hak subjek data, UU PDP)."""
+    org = psr.peserta_sesi(request)
+    if org and request.POST.get('konfirmasi') == org.email:
+        org.delete()
+        for k in (psr.SESI_PESERTA, psr.SESI_CALON, psr.SESI_TERTUNDA):
+            request.session.pop(k, None)
+        return redirect(reverse('ukom:index') + '?dihapus=1')
+    return redirect(reverse('ukom:saya') + '?gagal=1')
+
+
+@never_cache
+def unduh_sertifikat(request, kode):
+    """PDF hanya untuk pemiliknya (sesi terverifikasi)."""
+    org = psr.peserta_sesi(request)
+    s = Sertifikat.objects.filter(kode=kode).select_related('paket', 'percobaan', 'peserta').first()
+    if s is None or org is None or s.peserta_id != org.pk:
+        raise Http404
+    pdf = srt.buat(s, _abs(request, s.get_absolute_url()), WARNA_JABATAN[s.paket.jabatan])
+    resp = HttpResponse(pdf, content_type='application/pdf')
+    resp['Content-Disposition'] = f'attachment; filename="sertifikat-latihan-ukom-paket-{s.paket.nomor:02d}.pdf"'
+    return resp
+
+
+def cek_sertifikat(request, kode):
+    """Halaman publik pemeriksaan keaslian (tujuan kode QR)."""
+    s = Sertifikat.objects.filter(kode=kode).select_related('paket', 'percobaan').first()
+    if s is None:
+        resp = render(request, 'ukom/cek.html', {'t': _t(), 's': None}, status=404)
+    else:
+        resp = render(request, 'ukom/cek.html', {'t': _t(), 's': s, 'warna': WARNA_JABATAN[s.paket.jabatan],
+                                                 'tanggal': srt.tanggal(s.percobaan.waktu)})
+    resp['X-Robots-Tag'] = 'noindex'
+    return resp

@@ -38,6 +38,7 @@
         {% if sebelum %}<a class="uk-btn ghost kecil" href="{{ sebelum.get_absolute_url }}">← Paket {{ sebelum.nomor }}</a>{% endif %}
         {% if sesudah %}<a class="uk-btn ghost kecil" href="{{ sesudah.get_absolute_url }}">Paket {{ sesudah.nomor }} →</a>{% endif %}
       </div>
+      {% include 'ukom/_peserta.html' %}
       <p class="uk-catatan" style="margin-bottom:0">Latihan tidak resmi. Soal resmi uji kompetensi JF MKG disusun dan diselenggarakan Pusbin JF MKG.</p>
     </div>
 
@@ -237,11 +238,13 @@
       '<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">Nilai teknis per topik</summary><table class="uk-tbl" style="margin-top:8px"><thead><tr><th>Topik</th><th>Benar</th></tr></thead><tbody>' +
       topik.map(function (t) { return '<tr><td>' + esc(t.topik) + '</td><td>' + t.benar + ' / ' + t.total + '</td></tr>'; }).join('') +
       '</tbody></table></details>' +
+      '<div id="uk-sert-box" style="margin-top:14px"></div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">' +
       '<label class="uk-catatan"><input type="checkbox" id="uk-salah"> Tampilkan hanya yang belum benar / belum 5 poin</label>' +
       '<button class="uk-btn ghost kecil" id="uk-ulang" type="button">Ulangi paket ini</button>' +
       '<a class="uk-btn kecil" href="' + '{% url "ukom:index" %}' + '">Paket lain</a></div></div>';
     ring.hidden = false;
+    sertBox(h.peserta, h);
     document.getElementById('uk-salah').addEventListener('change', function (e) { root.classList.toggle('hanya-salah', e.target.checked); });
     document.getElementById('uk-ulang').addEventListener('click', function () { localStorage.removeItem(KDRAF); location.reload(); });
     kirimBtn.textContent = 'Nilai ' + h.akhir.toFixed(1);
@@ -254,6 +257,25 @@
       localStorage.removeItem(KDRAF);
     } catch (e) {}
     window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ---- riwayat dan sertifikat ----
+  function sertBox(org, h) {
+    var box = document.getElementById('uk-sert-box');
+    if (org) {
+      var sr = org.sertifikat;
+      box.innerHTML = sr
+        ? '<div class="uk-sert"><div class="n"><b>Sertifikat latihan tersedia</b><small>Nomor ' + esc(sr.nomor) + ' · nilai terbaik ' +
+          sr.nilai.toFixed(1) + ' · atas nama ' + esc(org.nama) + '</small></div><a class="uk-btn kecil" href="' + esc(sr.url) +
+          '">Unduh PDF</a><a class="uk-btn ghost kecil" href="' + esc(org.riwayat) + '">Riwayat</a></div>'
+        : '<div class="uk-sert"><div class="n"><b>Nilai tersimpan di riwayat ' + esc(org.nama) + '</b><small>Sertifikat latihan terbit setelah nilai paket ini mencapai ' +
+          h.minimal + '. Pelajari pembahasan lalu ulangi paket.</small></div><a class="uk-btn ghost kecil" href="' + esc(org.riwayat) + '">Riwayat</a></div>';
+      return;
+    }
+    box.innerHTML = '<div class="uk-sert"><div class="n" id="uk-sert-form"><b>' +
+      (h.lulus ? 'Selamat, nilai Anda memenuhi. Dapatkan sertifikat latihan' : 'Simpan nilai ini ke riwayat latihan') +
+      '</b><small>Isi nama lengkap dan email, lalu masukkan kode verifikasi. Nilai paket ini ikut tersimpan.</small></div></div>';
+    window.ukomPeserta(document.getElementById('uk-sert-form'), {paket: NOMOR, selesai: function (o) { sertBox(o, h); }});
   }
 
   // ---- pulihkan draf ----
