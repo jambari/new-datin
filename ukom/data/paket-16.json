@@ -657,16 +657,16 @@
   },
   {
    "k": "T",
-   "t": "Regulasi dan jabatan",
-   "q": "Bobot teknis : manajerial-sosial kultural untuk Ahli Muda pada pola SE Kepala BKN 1/2026 adalah …",
+   "t": "Termodinamika",
+   "q": "Indeks Total Totals (TT) dihitung dengan rumus …",
    "o": [
-    "70 : 30",
-    "65 : 35",
-    "75 : 25",
-    "60 : 40",
-    "80 : 20"
+    "T850 + Td850 − 2 × T500",
+    "T500 − T850 tanpa memperhitungkan kelembapan sama sekali",
+    "Td850 − Td500",
+    "T850 × T500",
+    "T permukaan − Td permukaan"
    ],
-   "p": "Ahli Muda 70:30."
+   "p": "TT = Vertical Totals (T850 − T500) + Cross Totals (Td850 − T500). Nilai di atas sekitar 44 menunjukkan potensi badai guntur."
   },
   {
    "k": "T",
