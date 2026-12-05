@@ -25,7 +25,7 @@ DATA = Path(__file__).resolve().parents[2] / 'data'
 HURUF = 'ABCDE'
 KOMP = {'T': Soal.TEKNIS, 'M': Soal.MANAJERIAL, 'S': Soal.SOSIAL}
 JUMLAH = {'T': 60, 'M': 25, 'S': 15}
-BATAS_TERPANJANG = 0.35
+BATAS_PANJANG = 0.35
 # Kompetensi manajerial dan sosial kultural ASN (PermenPANRB 38/2017)
 MANAJERIAL = {'Integritas', 'Kerjasama', 'Komunikasi', 'Orientasi pada Hasil', 'Pelayanan Publik',
               'Pengembangan Diri dan Orang Lain', 'Mengelola Perubahan', 'Pengambilan Keputusan'}
@@ -77,13 +77,14 @@ def periksa(p, nama):
         for h in HURUF:
             if f'pilihan {h.lower()} ' in s.get('p', '').lower() or f'opsi {h.lower()} ' in s.get('p', '').lower():
                 m.append(f'{tag}: pembahasan merujuk huruf pilihan ({h}); huruf berubah saat diacak')
-    # Jawaban benar/terbaik tidak boleh mudah ditebak sebagai pilihan terpanjang (peluang acak 20%).
+    # Jawaban benar/terbaik tidak boleh mudah ditebak sebagai pilihan terpanjang atau terpendek (peluang acak 20%).
     for k in JUMLAH:
         grup = [s['o'] for s in soal if s.get('k') == k and len(s.get('o', [])) == 5]
-        terpanjang = sum(1 for o in grup if all(len(o[0]) > len(x) for x in o[1:]))
-        if grup and terpanjang / len(grup) > BATAS_TERPANJANG:
-            m.append(f'{KOMP[k]}: jawaban terbaik adalah pilihan terpanjang pada {terpanjang}/{len(grup)} soal '
-                     f'(maks {BATAS_TERPANJANG:.0%}); samakan panjang pilihan')
+        for arah, cocok in (('terpanjang', lambda a, b: a > b), ('terpendek', lambda a, b: a < b)):
+            n = sum(1 for o in grup if all(cocok(len(o[0]), len(x)) for x in o[1:]))
+            if grup and n / len(grup) > BATAS_PANJANG:
+                m.append(f'{KOMP[k]}: jawaban terbaik adalah pilihan {arah} pada {n}/{len(grup)} soal '
+                         f'(maks {BATAS_PANJANG:.0%}); variasikan panjang pilihan')
     return [f'{nama}: {x}' for x in m]
 
 

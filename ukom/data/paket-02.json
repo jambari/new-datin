@@ -1,0 +1,1309 @@
+{
+ "nomor": 2,
+ "judul": "Dasar Meteorologi dan Prakiraan Cuaca",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_muda",
+ "tema": "Atmosfer, termodinamika, awan dan hujan, angin dan sirkulasi tropis, analisis sinoptik, prakiraan, peringatan dini cuaca, dan regulasi MKG",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Struktur atmosfer",
+   "q": "Lapisan atmosfer tempat hampir seluruh fenomena cuaca terjadi dan suhu umumnya menurun terhadap ketinggian adalah …",
+   "o": [
+    "troposfer",
+    "stratosfer",
+    "mesosfer",
+    "termosfer",
+    "eksosfer"
+   ],
+   "p": "Troposfer memuat sebagian besar massa udara dan uap air, sehingga awan dan hujan terbentuk di sana. Suhu turun rata-rata sekitar 6,5 °C per km hingga tropopause."
+  },
+  {
+   "k": "T",
+   "t": "Struktur atmosfer",
+   "q": "Ketinggian tropopause di wilayah ekuator dibandingkan di wilayah kutub adalah …",
+   "o": [
+    "lebih tinggi, sekitar 16–18 km",
+    "lebih rendah, sekitar 8 km",
+    "sama, sekitar 12 km di semua lintang",
+    "lebih rendah, sekitar 4 km",
+    "berubah hanya menurut musim, bukan lintang"
+   ],
+   "p": "Pemanasan dan konveksi kuat di tropis mengangkat tropopause hingga sekitar 16–18 km, sedangkan di kutub sekitar 8–9 km."
+  },
+  {
+   "k": "T",
+   "t": "Struktur atmosfer",
+   "q": "Gas yang paling berperan menyerap radiasi ultraviolet Matahari di stratosfer adalah …",
+   "o": [
+    "ozon (O₃)",
+    "nitrogen (N₂)",
+    "argon (Ar)",
+    "uap air (H₂O)",
+    "karbon monoksida (CO)"
+   ],
+   "p": "Ozon menyerap radiasi UV sehingga stratosfer menghangat terhadap ketinggian (inversi), berkebalikan dengan troposfer."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Laju penurunan suhu parsel udara kering yang naik secara adiabatik adalah sekitar …",
+   "o": [
+    "9,8 °C per km",
+    "6,5 °C per km",
+    "3 °C per km",
+    "15 °C per km",
+    "1 °C per km"
+   ],
+   "p": "Laju adiabatik kering (DALR) ≈ g/cp ≈ 9,8 °C/km. Nilai 6,5 °C/km adalah laju rata-rata lingkungan atmosfer standar."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Laju adiabatik jenuh lebih kecil daripada laju adiabatik kering karena …",
+   "o": [
+    "pelepasan panas laten saat uap air mengembun",
+    "udara jenuh lebih berat daripada udara kering",
+    "radiasi Matahari memanaskan awan",
+    "tekanan udara jenuh selalu lebih tinggi",
+    "udara jenuh tidak dapat memuai"
+   ],
+   "p": "Saat parsel jenuh naik, kondensasi melepaskan panas laten yang mengimbangi sebagian pendinginan adiabatik, sehingga suhunya turun lebih lambat."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Atmosfer disebut tidak stabil bersyarat (conditionally unstable) bila laju penurunan suhu lingkungan …",
+   "o": [
+    "di antara laju adiabatik jenuh dan laju adiabatik kering",
+    "lebih kecil daripada laju adiabatik jenuh",
+    "lebih besar daripada laju adiabatik kering",
+    "sama dengan nol (isotermal)",
+    "bernilai negatif (inversi)"
+   ],
+   "p": "Bila laju lingkungan di antara keduanya, parsel kering tetap stabil, tetapi parsel jenuh menjadi tidak stabil. Kondisi ini umum di tropis dan memicu konveksi setelah udara jenuh."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Indeks yang menyatakan energi yang tersedia untuk mengangkat parsel udara secara konvektif, dalam J/kg, adalah …",
+   "o": [
+    "CAPE",
+    "indeks K",
+    "indeks UV",
+    "indeks Showalter",
+    "titik embun"
+   ],
+   "p": "CAPE (Convective Available Potential Energy) adalah luas area positif antara kurva parsel dan kurva lingkungan pada diagram termodinamika. Makin besar CAPE, makin kuat potensi konveksi."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Selisih kecil antara suhu udara dan suhu titik embun menunjukkan bahwa …",
+   "o": [
+    "udara mendekati jenuh dan kelembapan relatif tinggi",
+    "udara sangat kering dan stabil",
+    "tekanan udara sedang turun cepat",
+    "angin akan bertiup kencang",
+    "suhu akan naik pada siang hari"
+   ],
+   "p": "Titik embun adalah suhu saat udara menjadi jenuh. Bila selisih (dew point depression) kecil, kelembapan relatif tinggi dan peluang kabut atau awan rendah meningkat."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Pada suhu yang sama, kelembapan relatif 100% berarti …",
+   "o": [
+    "tekanan uap sama dengan tekanan uap jenuh",
+    "udara berisi 100 g uap air per kilogram",
+    "hujan pasti sedang turun di lokasi itu",
+    "titik embun lebih tinggi daripada suhu udara",
+    "udara tidak mengandung partikel aerosol"
+   ],
+   "p": "Kelembapan relatif adalah perbandingan tekanan uap aktual dan tekanan uap jenuh pada suhu yang sama. RH 100% berarti udara jenuh; hujan belum tentu terjadi, dan titik embun sama dengan suhu udara."
+  },
+  {
+   "k": "T",
+   "t": "Termodinamika",
+   "q": "Diagram termodinamika yang lazim digunakan untuk menganalisis data radiosonde adalah …",
+   "o": [
+    "Skew-T log-P",
+    "diagram Hovmöller",
+    "mawar angin (windrose)",
+    "diagram Taylor",
+    "diagram fase ENSO"
+   ],
+   "p": "Skew-T log-P (dan tefigram) memetakan suhu, titik embun, dan angin terhadap tekanan untuk menentukan LCL, LFC, CAPE, CIN, dan indeks stabilitas."
+  },
+  {
+   "k": "T",
+   "t": "Awan dan hujan",
+   "q": "Awan yang menjulang tinggi, berpuncak landasan (anvil), dan dapat menghasilkan hujan lebat, petir, serta angin kencang adalah …",
+   "o": [
+    "kumulonimbus",
+    "sirostratus",
+    "altostratus",
+    "stratokumulus",
+    "nimbostratus"
+   ],
+   "p": "Kumulonimbus adalah awan konvektif yang puncaknya dapat mencapai tropopause. Awan ini menghasilkan hujan lebat, petir, angin kencang, dan kadang hujan es."
+  },
+  {
+   "k": "T",
+   "t": "Awan dan hujan",
+   "q": "Proses pembentukan hujan yang dominan pada awan hangat (suhu di atas 0 °C) di daerah tropis adalah …",
+   "o": [
+    "tumbukan dan penggabungan (collision–coalescence)",
+    "proses Bergeron–Findeisen",
+    "sublimasi kristal es",
+    "pembekuan tetes superdingin",
+    "deposisi uap air pada graupel"
+   ],
+   "p": "Di awan hangat, tetes besar jatuh lebih cepat, menumbuk, dan menggabung dengan tetes kecil. Proses Bergeron membutuhkan kristal es dan tetes superdingin."
+  },
+  {
+   "k": "T",
+   "t": "Awan dan hujan",
+   "q": "Awan yang dikelompokkan sebagai awan tinggi (ketinggian dasar sekitar 6 km atau lebih di tropis) adalah …",
+   "o": [
+    "sirus",
+    "altokumulus",
+    "stratus",
+    "kumulus",
+    "nimbostratus"
+   ],
+   "p": "Awan tinggi terdiri dari sirus, sirokumulus, dan sirostratus yang tersusun dari kristal es. Altokumulus termasuk awan menengah."
+  },
+  {
+   "k": "T",
+   "t": "Awan dan hujan",
+   "q": "Hujan orografis terjadi ketika …",
+   "o": [
+    "udara lembap dipaksa naik oleh pegunungan",
+    "udara dingin bertemu udara panas di front",
+    "pemanasan permukaan memicu konveksi lokal",
+    "dua massa udara bertemu di zona konvergensi",
+    "uap air membeku langsung di permukaan"
+   ],
+   "p": "Udara lembap yang menaiki lereng pegunungan mendingin hingga jenuh dan membentuk awan serta hujan di sisi angin (windward). Sisi bayangan hujan cenderung kering."
+  },
+  {
+   "k": "T",
+   "t": "Awan dan hujan",
+   "q": "Fenomena cuaca yang terbentuk ketika udara dekat permukaan mendingin hingga jenuh pada malam yang cerah dan tenang adalah …",
+   "o": [
+    "kabut radiasi",
+    "kabut adveksi laut",
+    "kabut frontal",
+    "awan orografis",
+    "hujan konvektif"
+   ],
+   "p": "Pada malam cerah dan angin lemah, permukaan kehilangan panas melalui radiasi sehingga udara di atasnya mendingin hingga titik embun dan terbentuk kabut radiasi."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Gaya yang menyebabkan angin di Belahan Bumi Selatan dibelokkan ke kiri dari arah geraknya adalah …",
+   "o": [
+    "gaya Coriolis",
+    "gaya gradien tekanan",
+    "gaya gesekan",
+    "gaya sentrifugal",
+    "gaya gravitasi"
+   ],
+   "p": "Gaya Coriolis akibat rotasi bumi membelokkan gerak ke kanan di BBU dan ke kiri di BBS. Besarnya nol di ekuator dan maksimum di kutub."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Angin geostrofik adalah angin hipotetis yang timbul dari keseimbangan antara …",
+   "o": [
+    "gaya gradien tekanan dan gaya Coriolis",
+    "gaya Coriolis dan gaya gesekan",
+    "gaya gradien tekanan dan gaya gesekan",
+    "gaya gravitasi dan gaya apung",
+    "gaya sentrifugal dan gaya gesekan"
+   ],
+   "p": "Di atas lapisan batas, angin mendekati keseimbangan geostrofik dan bertiup sejajar isobar. Pendekatan ini lemah di dekat ekuator karena Coriolis kecil."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Pada peta sinoptik, isobar yang rapat menunjukkan …",
+   "o": [
+    "gradien tekanan besar dan angin kencang",
+    "tekanan udara yang tinggi",
+    "cuaca cerah dan angin tenang",
+    "suhu udara yang rendah",
+    "kelembapan udara yang tinggi"
+   ],
+   "p": "Jarak isobar menggambarkan gradien tekanan. Isobar rapat berarti gradien besar, sehingga kecepatan angin tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Angin darat dan angin laut terjadi terutama karena …",
+   "o": [
+    "perbedaan pemanasan daratan dan lautan",
+    "gaya Coriolis di wilayah pesisir",
+    "perbedaan tekanan antarbelahan bumi",
+    "pergerakan monsun tahunan",
+    "pengaruh gelombang laut terhadap udara"
+   ],
+   "p": "Daratan lebih cepat panas dan dingin daripada laut. Siang hari udara mengalir dari laut ke darat (angin laut), malam hari sebaliknya (angin darat)."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Alat yang digunakan untuk mengukur kecepatan angin adalah …",
+   "o": [
+    "anemometer",
+    "barometer",
+    "higrometer",
+    "pluviometer",
+    "campbell-stokes"
+   ],
+   "p": "Anemometer mengukur kecepatan angin. Barometer mengukur tekanan, higrometer kelembapan, pluviometer curah hujan, dan Campbell-Stokes lama penyinaran."
+  },
+  {
+   "k": "T",
+   "t": "Angin dan tekanan",
+   "q": "Tekanan udara pada pengamatan sinoptik dilaporkan sebagai tekanan permukaan laut (QFF/MSLP) agar …",
+   "o": [
+    "dapat dibandingkan antarstasiun yang ketinggiannya berbeda",
+    "sesuai dengan tekanan di landasan pacu",
+    "tidak terpengaruh suhu udara",
+    "nilainya selalu di atas 1000 hPa",
+    "dapat langsung dipakai sebagai QNH"
+   ],
+   "p": "Tekanan stasiun direduksi ke permukaan laut agar pengaruh ketinggian hilang, sehingga pola tekanan horizontal dapat dianalisis pada peta sinoptik."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Zona pertemuan angin pasat dari kedua belahan bumi yang ditandai pita awan konvektif di sekitar ekuator adalah …",
+   "o": [
+    "ITCZ",
+    "front kutub",
+    "jet stream subtropis",
+    "sel Ferrel",
+    "zona bayangan hujan"
+   ],
+   "p": "Intertropical Convergence Zone (ITCZ) bergeser mengikuti posisi semu Matahari dan memengaruhi musim hujan di Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Monsun Asia (monsun barat) di sebagian besar Indonesia umumnya berlangsung pada bulan …",
+   "o": [
+    "Desember–Februari dan membawa musim hujan",
+    "Juni–Agustus dan membawa musim kemarau",
+    "Maret–Mei dan membawa angin timuran",
+    "September–November dan membawa udara kering",
+    "sepanjang tahun tanpa perubahan arah"
+   ],
+   "p": "Pada DJF, angin bertiup dari Asia melewati Laut Cina Selatan dan membawa uap air sehingga sebagian besar Indonesia (pola monsunal) mengalami musim hujan."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Madden-Julian Oscillation (MJO) adalah gangguan atmosfer tropis yang bergerak ke arah timur dengan periode sekitar …",
+   "o": [
+    "30–60 hari",
+    "2–7 tahun",
+    "1–3 hari",
+    "11 tahun",
+    "6 bulan tepat"
+   ],
+   "p": "MJO merambat ke timur di sepanjang ekuator dengan siklus sekitar 30–60 hari. Fase MJO di wilayah Benua Maritim (fase 4–5) cenderung meningkatkan curah hujan."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Gelombang ekuator yang merambat ke arah barat dan dapat meningkatkan pertumbuhan awan konvektif di Indonesia adalah …",
+   "o": [
+    "gelombang Rossby ekuator",
+    "gelombang Kelvin atmosfer",
+    "gelombang gravitasi internal",
+    "gelombang Love",
+    "gelombang pasang surut"
+   ],
+   "p": "Gelombang Rossby ekuator bergerak ke barat, sedangkan gelombang Kelvin bergerak ke timur. Keduanya dapat memodulasi konveksi dan hujan harian di Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Siklon tropis jarang terbentuk tepat di ekuator (lintang kurang dari sekitar 5°) karena …",
+   "o": [
+    "gaya Coriolis terlalu lemah untuk memicu rotasi",
+    "suhu muka laut di ekuator terlalu rendah",
+    "kelembapan udara di ekuator terlalu kecil",
+    "wind shear vertikal di ekuator selalu nol",
+    "tekanan udara di ekuator terlalu tinggi"
+   ],
+   "p": "Siklon tropis membutuhkan gaya Coriolis yang cukup untuk membentuk sirkulasi berputar. Gaya Coriolis nol di ekuator, sehingga siklon jarang terbentuk dekat ekuator."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Syarat suhu muka laut yang umumnya diperlukan untuk pembentukan siklon tropis adalah …",
+   "o": [
+    "sekitar 26,5 °C atau lebih",
+    "kurang dari 20 °C",
+    "tepat 22 °C",
+    "lebih dari 35 °C",
+    "tidak dipersyaratkan"
+   ],
+   "p": "Suhu muka laut ≥ 26,5 °C hingga kedalaman sekitar 50 m menyediakan panas dan uap air yang cukup bagi siklon tropis, ditambah wind shear lemah dan gangguan awal."
+  },
+  {
+   "k": "T",
+   "t": "Sirkulasi tropis",
+   "q": "Siklon tropis di selatan Indonesia dapat berdampak tidak langsung bagi wilayah Indonesia, antara lain berupa …",
+   "o": [
+    "angin kencang, gelombang tinggi, dan pola hujan berubah",
+    "gempa bumi tektonik di zona subduksi",
+    "badai geomagnet di lintang rendah",
+    "penurunan muka air laut secara permanen",
+    "kabut asap akibat kebakaran hutan"
+   ],
+   "p": "Siklon tropis dapat menarik massa udara, menimbulkan daerah konvergensi atau belokan angin, angin kencang, dan gelombang tinggi di perairan Indonesia walaupun pusatnya jauh."
+  },
+  {
+   "k": "T",
+   "t": "Analisis sinoptik",
+   "q": "Garis pada peta yang menghubungkan titik-titik dengan tekanan udara yang sama disebut …",
+   "o": [
+    "isobar",
+    "isoterm",
+    "isohyet",
+    "isotach",
+    "isopleth kelembapan"
+   ],
+   "p": "Isobar menghubungkan tekanan sama, isoterm suhu sama, isohyet curah hujan sama, dan isotach kecepatan angin sama."
+  },
+  {
+   "k": "T",
+   "t": "Analisis sinoptik",
+   "q": "Analisis streamline pada lapisan 850 hPa atau 3000 ft lazim dipakai prakirawan di Indonesia untuk …",
+   "o": [
+    "mengidentifikasi konvergensi, belokan, dan pusaran angin",
+    "menghitung curah hujan secara langsung",
+    "menentukan suhu titik embun di permukaan",
+    "memperkirakan tinggi gelombang di laut lepas",
+    "mengukur ketebalan lapisan ozon"
+   ],
+   "p": "Di tropis, gradien tekanan kecil sehingga analisis angin (streamline) lebih informatif. Daerah konvergensi dan belokan angin berpotensi menjadi tempat tumbuhnya awan."
+  },
+  {
+   "k": "T",
+   "t": "Analisis sinoptik",
+   "q": "Sandi pengamatan cuaca permukaan berbasis tabel yang kini menggantikan format SYNOP alfanumerik untuk pertukaran internasional adalah …",
+   "o": [
+    "BUFR",
+    "METAR",
+    "TAF",
+    "SIGMET",
+    "CLIMAT TEMP"
+   ],
+   "p": "WMO memigrasikan pertukaran data dari kode alfanumerik tradisional (SYNOP, TEMP) ke BUFR yang berbasis tabel. METAR dan TAF adalah kode penerbangan."
+  },
+  {
+   "k": "T",
+   "t": "Analisis sinoptik",
+   "q": "Waktu utama pengamatan sinoptik internasional dilakukan pada jam …",
+   "o": [
+    "00, 06, 12, dan 18 UTC",
+    "00, 08, dan 16 WIB",
+    "setiap jam bulat waktu setempat",
+    "07, 13, dan 18 waktu setempat",
+    "hanya pukul 00 UTC"
+   ],
+   "p": "Jam sinoptik utama adalah 00, 06, 12, dan 18 UTC, dengan jam antara (03, 09, 15, 21 UTC). Pengamatan serentak memungkinkan analisis peta sinoptik global."
+  },
+  {
+   "k": "T",
+   "t": "Analisis sinoptik",
+   "q": "Pengamatan udara atas yang mengukur profil suhu, kelembapan, tekanan, dan angin dengan balon disebut …",
+   "o": [
+    "radiosonde",
+    "pilot balon tanpa sensor",
+    "ceilometer",
+    "radar cuaca Doppler",
+    "wind profiler"
+   ],
+   "p": "Radiosonde membawa sensor suhu, kelembapan, dan tekanan serta GPS untuk angin. Pengamatan pilot balon hanya mengukur angin dengan pelacakan theodolite."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Prakiraan cuaca jangka sangat pendek (0–2 jam) yang memanfaatkan ekstrapolasi data radar dan satelit disebut …",
+   "o": [
+    "nowcasting",
+    "prakiraan musim",
+    "prakiraan subseasonal",
+    "proyeksi iklim",
+    "analisis ulang (reanalysis)"
+   ],
+   "p": "Nowcasting memanfaatkan pengamatan terbaru (radar, satelit, petir) untuk prakiraan beberapa jam ke depan. Teknik ini menjadi dasar peringatan dini cuaca ekstrem."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Prakiraan ansambel (ensemble) dijalankan dengan banyak anggota model terutama untuk …",
+   "o": [
+    "mengukur ketidakpastian prakiraan",
+    "mempercepat waktu komputasi",
+    "mengurangi kebutuhan data pengamatan",
+    "menghasilkan resolusi spasial lebih tinggi",
+    "menghapus galat sistematis model"
+   ],
+   "p": "Setiap anggota memakai kondisi awal atau fisika yang sedikit berbeda. Sebaran hasilnya menggambarkan ketidakpastian dan memungkinkan prakiraan probabilistik."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Proses menggabungkan data pengamatan dengan keluaran model untuk menyusun kondisi awal yang terbaik disebut …",
+   "o": [
+    "asimilasi data",
+    "downscaling statistik",
+    "verifikasi prakiraan",
+    "interpolasi kriging",
+    "koreksi bias"
+   ],
+   "p": "Asimilasi data (misalnya 3D-Var, 4D-Var, EnKF) memadukan pengamatan dan prakiraan latar sehingga diperoleh analisis kondisi awal yang konsisten bagi model."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Model cuaca numerik regional yang banyak digunakan dan dikembangkan oleh komunitas penelitian adalah …",
+   "o": [
+    "WRF",
+    "SeisComP",
+    "HYSPLIT",
+    "QGIS",
+    "GMT"
+   ],
+   "p": "WRF (Weather Research and Forecasting) adalah model mesoskala yang banyak dipakai untuk prakiraan dan penelitian. HYSPLIT adalah model trajektori dan dispersi."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Dalam verifikasi prakiraan hujan dengan tabel kontingensi, nilai Probability of Detection (POD) menyatakan …",
+   "o": [
+    "fraksi kejadian hujan yang berhasil diprakirakan",
+    "fraksi prakiraan hujan yang ternyata tidak terjadi",
+    "rata-rata selisih prakiraan dan pengamatan",
+    "korelasi antara prakiraan dan pengamatan",
+    "jumlah total prakiraan yang dibuat"
+   ],
+   "p": "POD = hits/(hits + misses). False Alarm Ratio (FAR) = false alarms/(hits + false alarms). Keduanya dipakai bersama agar evaluasi seimbang."
+  },
+  {
+   "k": "T",
+   "t": "Prakiraan cuaca",
+   "q": "Galat sistematis model yang selalu memprakirakan suhu lebih tinggi daripada pengamatan disebut …",
+   "o": [
+    "bias positif",
+    "galat acak",
+    "korelasi negatif",
+    "skor Brier",
+    "dispersi ansambel"
+   ],
+   "p": "Bias adalah rata-rata selisih prakiraan dikurangi pengamatan. Bias positif berarti model rata-rata terlalu tinggi; koreksi bias atau MOS dapat mengurangi galat ini."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca ekstrem",
+   "q": "Kriteria hujan sangat lebat menurut kategori intensitas hujan harian BMKG adalah …",
+   "o": [
+    "100–150 mm per hari",
+    "5–20 mm per hari",
+    "20–50 mm per hari",
+    "50–100 mm per hari",
+    "lebih dari 300 mm per jam"
+   ],
+   "p": "Kategori BMKG: ringan 5–20, sedang 20–50, lebat 50–100, sangat lebat 100–150, dan ekstrem > 150 mm/hari."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca ekstrem",
+   "q": "Angin puting beliung umumnya terbentuk dari …",
+   "o": [
+    "awan kumulonimbus dengan arus udara kuat",
+    "awan sirus tipis di lapisan atas",
+    "kabut tebal pada malam hari",
+    "awan stratus yang menutupi langit",
+    "inversi suhu pada pagi hari"
+   ],
+   "p": "Puting beliung terkait arus naik dan turun kuat di awan kumulonimbus. Kejadiannya singkat dan lokal, biasanya pada masa peralihan musim."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca ekstrem",
+   "q": "Peringatan dini cuaca BMKG berbasis dampak (impact-based forecast) berbeda dari prakiraan biasa karena menekankan …",
+   "o": [
+    "apa dampak cuaca dan tindakan yang perlu diambil",
+    "nilai parameter cuaca dengan ketelitian tinggi",
+    "prakiraan hanya untuk wilayah perkotaan",
+    "penggunaan model numerik resolusi tinggi",
+    "informasi untuk kalangan peneliti saja"
+   ],
+   "p": "Impact-based forecasting menggabungkan bahaya, kerentanan, dan paparan untuk menyampaikan dampak yang mungkin terjadi serta tindakan yang disarankan."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca ekstrem",
+   "q": "Downburst adalah …",
+   "o": [
+    "arus udara turun kuat dari awan konvektif",
+    "pusaran angin yang naik ke dasar awan",
+    "angin lembah yang berembus pada malam",
+    "angin pasat yang menguat di musim kemarau",
+    "aliran jet di lapisan tropopause"
+   ],
+   "p": "Downburst adalah aliran turun yang kuat dari kumulonimbus dan menyebar di permukaan. Fenomena ini berbahaya bagi pesawat saat lepas landas dan mendarat."
+  },
+  {
+   "k": "T",
+   "t": "Iklim",
+   "q": "Fenomena El Niño umumnya berdampak terhadap sebagian besar wilayah Indonesia berupa …",
+   "o": [
+    "berkurangnya curah hujan",
+    "meningkatnya curah hujan",
+    "naiknya frekuensi siklon di Laut Jawa",
+    "turunnya suhu udara secara drastis",
+    "meningkatnya badai geomagnet"
+   ],
+   "p": "Saat El Niño, suhu muka laut di Pasifik tengah-timur menghangat dan konveksi bergeser ke timur, sehingga sebagian besar Indonesia cenderung lebih kering."
+  },
+  {
+   "k": "T",
+   "t": "Iklim",
+   "q": "Indian Ocean Dipole (IOD) positif ditandai oleh …",
+   "o": [
+    "laut barat Sumatra lebih dingin dari Samudra Hindia barat",
+    "laut barat Sumatra lebih hangat dari Samudra Hindia barat",
+    "suhu muka laut Pasifik timur yang lebih hangat",
+    "tekanan udara Darwin lebih rendah dari Tahiti",
+    "angin baratan yang menguat di Samudra Hindia"
+   ],
+   "p": "IOD positif: anomali dingin di Samudra Hindia timur (barat Sumatra) dan hangat di barat. Dampaknya mengurangi hujan di Indonesia bagian barat."
+  },
+  {
+   "k": "T",
+   "t": "Iklim",
+   "q": "Normal iklim menurut standar WMO dihitung dari rata-rata data selama …",
+   "o": [
+    "30 tahun",
+    "5 tahun",
+    "10 tahun",
+    "50 tahun",
+    "100 tahun"
+   ],
+   "p": "WMO menetapkan normal iklim sebagai rata-rata 30 tahun (periode acuan terbaru 1991–2020)."
+  },
+  {
+   "k": "T",
+   "t": "Instrumen meteorologi",
+   "q": "Termometer di taman alat meteorologi ditempatkan di dalam sangkar cuaca (Stevenson screen) agar …",
+   "o": [
+    "terlindung dari radiasi langsung dan hujan",
+    "tidak terkena angin sama sekali",
+    "selalu berada di tempat yang lembap",
+    "dekat dengan permukaan tanah",
+    "mudah dibaca dari jauh"
+   ],
+   "p": "Sangkar cuaca berventilasi melindungi sensor dari radiasi langsung dan presipitasi, sehingga yang terukur adalah suhu udara, bukan suhu sensor yang dipanaskan Matahari."
+  },
+  {
+   "k": "T",
+   "t": "Instrumen meteorologi",
+   "q": "Ketinggian standar sensor suhu dan kelembapan udara di atas permukaan tanah menurut WMO adalah sekitar …",
+   "o": [
+    "1,25–2 meter",
+    "0,5 meter",
+    "5 meter",
+    "10 meter",
+    "tepat di permukaan tanah"
+   ],
+   "p": "WMO merekomendasikan suhu dan kelembapan udara diukur pada ketinggian 1,25–2 m. Angin permukaan diukur standar pada ketinggian 10 m."
+  },
+  {
+   "k": "T",
+   "t": "Instrumen meteorologi",
+   "q": "Penakar hujan tipe tipping bucket bekerja dengan prinsip …",
+   "o": [
+    "jungkitan wadah kecil yang tiap jungkitnya setara volume tertentu",
+    "berat air yang ditimbang secara kontinu",
+    "pantulan gelombang radar dari tetes hujan",
+    "perubahan tahanan listrik akibat basah",
+    "pembacaan ketinggian air oleh pengamat"
+   ],
+   "p": "Setiap jungkitan (misalnya 0,2 mm atau 0,5 mm) menghasilkan pulsa yang dicacah logger. Pada hujan sangat lebat, alat ini dapat mencatat lebih rendah dari sebenarnya."
+  },
+  {
+   "k": "T",
+   "t": "Instrumen meteorologi",
+   "q": "Automatic Weather Station (AWS) berbeda dengan stasiun konvensional terutama karena …",
+   "o": [
+    "merekam dan mengirim data otomatis secara kontinu",
+    "hanya mengukur curah hujan dan suhu",
+    "tidak memerlukan perawatan berkala",
+    "selalu lebih akurat daripada alat manual",
+    "tidak perlu dikalibrasi sama sekali"
+   ],
+   "p": "AWS merekam data secara otomatis dengan resolusi waktu tinggi dan mengirimkannya ke pusat data. Sensornya tetap perlu dirawat dan dikalibrasi."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Kanal satelit cuaca yang dapat digunakan siang dan malam untuk mengetahui suhu puncak awan adalah kanal …",
+   "o": [
+    "inframerah (IR)",
+    "visible (tampak)",
+    "ultraviolet",
+    "near-infrared siang hari",
+    "true color"
+   ],
+   "p": "Kanal IR mengukur radiasi termal sehingga tersedia siang dan malam. Puncak awan yang sangat dingin menandakan awan konvektif tinggi seperti kumulonimbus."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Satelit cuaca geostasioner yang datanya dimanfaatkan BMKG untuk wilayah Indonesia adalah …",
+   "o": [
+    "Himawari",
+    "Landsat",
+    "Sentinel-1",
+    "GRACE",
+    "ICESat"
+   ],
+   "p": "Himawari (Jepang) adalah satelit geostasioner yang memantau Asia-Pasifik setiap 10 menit. Landsat dan Sentinel-1 berorbit polar untuk pemantauan permukaan."
+  },
+  {
+   "k": "T",
+   "t": "Penginderaan jauh",
+   "q": "Produk radar cuaca yang menunjukkan intensitas pantulan presipitasi dalam satuan dBZ adalah …",
+   "o": [
+    "reflektivitas (CMAX/PPI)",
+    "kecepatan radial Doppler",
+    "lebar spektrum",
+    "differential phase",
+    "correlation coefficient"
+   ],
+   "p": "Reflektivitas (dBZ) menggambarkan intensitas presipitasi. Kecepatan radial (Doppler) menunjukkan gerak menjauh atau mendekati radar."
+  },
+  {
+   "k": "T",
+   "t": "Penerbangan",
+   "q": "Laporan cuaca rutin untuk bandara yang diterbitkan setiap jam atau setengah jam adalah …",
+   "o": [
+    "METAR",
+    "TAF",
+    "SIGMET",
+    "AIRMET",
+    "SYNOP"
+   ],
+   "p": "METAR melaporkan pengamatan aktual bandara secara rutin. TAF adalah prakiraan bandara, SIGMET memperingatkan fenomena berbahaya di ruang udara."
+  },
+  {
+   "k": "T",
+   "t": "Maritim",
+   "q": "Tinggi gelombang signifikan (Hs) didefinisikan sebagai …",
+   "o": [
+    "rata-rata sepertiga gelombang tertinggi",
+    "tinggi gelombang tertinggi yang terukur",
+    "rata-rata seluruh gelombang yang terukur",
+    "tinggi gelombang pada saat pasang",
+    "selisih pasang tertinggi dan surut terendah"
+   ],
+   "p": "Hs adalah rata-rata 1/3 gelombang tertinggi dan mendekati tinggi gelombang yang dilaporkan pengamat. Gelombang maksimum dapat hampir dua kali Hs."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Menurut UU 31/2009, informasi meteorologi publik yang wajib disebarluaskan BMKG meliputi antara lain …",
+   "o": [
+    "prakiraan cuaca dan peringatan dini cuaca ekstrem",
+    "data kepegawaian dan anggaran instansi",
+    "rencana tata ruang wilayah kabupaten",
+    "laporan harga bahan pokok harian",
+    "data kependudukan dan catatan sipil"
+   ],
+   "p": "UU 31/2009 mengatur layanan informasi publik MKG, termasuk prakiraan cuaca dan peringatan dini cuaca ekstrem yang wajib disebarluaskan."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Tugas Analis Meteorologi dan Klimatologi menurut PermenPANRB 23/2023 berfokus pada …",
+   "o": [
+    "analisis dan layanan informasi meteorologi dan klimatologi",
+    "pemeliharaan instrumen geofisika di lapangan",
+    "pengolahan data gempa bumi dan tsunami",
+    "pengelolaan keuangan dan anggaran unit",
+    "pengawasan kepegawaian di lingkungan BMKG"
+   ],
+   "p": "PermenPANRB 23/2023 memisahkan JF PMG menjadi beberapa JF. Analis Meteorologi dan Klimatologi menangani analisis, prakiraan, dan layanan informasi meteorologi dan klimatologi."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi MKG",
+   "q": "Pejabat fungsional yang akan naik jenjang wajib memenuhi angka kredit kumulatif sebelum …",
+   "o": [
+    "mengikuti uji kompetensi",
+    "mengajukan cuti tahunan",
+    "menerima tunjangan kinerja",
+    "menjadi anggota tim kerja",
+    "mengikuti pelatihan dasar"
+   ],
+   "p": "PermenPANRB 1/2023 dan PermenPANRB 23/2023 Pasal 16(5): angka kredit kumulatif harus terpenuhi terlebih dahulu sebelum pejabat fungsional mengikuti uji kompetensi kenaikan jenjang."
+  },
+  {
+   "k": "T",
+   "t": "Layanan informasi",
+   "q": "Prakiraan cuaca berbasis kecamatan yang dirilis BMKG secara digital umumnya menyajikan informasi …",
+   "o": [
+    "kondisi cuaca, suhu, kelembapan, dan angin per beberapa jam",
+    "data mentah radar untuk keperluan penelitian",
+    "peta geologi dan jenis tanah setiap kecamatan",
+    "hasil pengamatan seismik setiap kecamatan",
+    "proyeksi iklim hingga tahun 2100"
+   ],
+   "p": "Prakiraan berbasis lokasi menyajikan kondisi cuaca, suhu, kelembapan, arah dan kecepatan angin per beberapa jam agar mudah dipakai masyarakat."
+  },
+  {
+   "k": "T",
+   "t": "Layanan informasi",
+   "q": "Informasi yang paling tepat disampaikan kepada nelayan sebelum melaut adalah …",
+   "o": [
+    "prakiraan tinggi gelombang dan kecepatan angin",
+    "data kelembapan relatif di bandara terdekat",
+    "indeks kualitas udara di perkotaan",
+    "lama penyinaran Matahari di daratan",
+    "prakiraan suhu maksimum di pegunungan"
+   ],
+   "p": "Keselamatan pelayaran kecil sangat ditentukan oleh angin dan gelombang, sehingga layanan maritim menekankan prakiraan tinggi gelombang, angin, dan peringatan dini maritim."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Data AWS di stasiun Anda kosong selama dua hari karena kerusakan. Atasan meminta laporan bulanan tetap tampak lengkap. Anda …",
+   "o": [
+    "Menandai data kosong sebagai hilang dan menjelaskan penyebab serta upaya perbaikan alat dalam laporan bulanan",
+    "Mengisi kekosongan dengan interpolasi tanpa catatan agar laporan rapi dan lengkap",
+    "Menyalin data stasiun terdekat karena kondisi cuacanya hampir sama dengan stasiun Anda",
+    "Menunda laporan diam-diam sampai alat diperbaiki dan data pengganti tersedia",
+    "Mengisi kekosongan dengan nilai normal bulanan supaya grafik, statistik, dan rekap tahunan tetap terlihat wajar dan lengkap"
+   ],
+   "p": "Integritas data berarti tidak memalsukan atau menyamarkan data hilang. Kekosongan dicatat apa adanya dengan keterangan, dan metode pengisian bila ada harus diungkapkan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Seorang kenalan meminta surat keterangan cuaca dengan tanggal kejadian yang diubah untuk klaim asuransi. Anda …",
+   "o": [
+    "Menolak dan menerbitkan keterangan sesuai data asli",
+    "Menerbitkan surat sesuai permintaan karena hanya sekali dan untuk membantu kenalan",
+    "Mengubah tanggalnya tetapi menambahkan catatan kecil di bagian bawah surat",
+    "Menyerahkan permintaan itu kepada rekan lain agar Anda tidak ikut terlibat",
+    "Menyarankan kenalan mengurusnya ke stasiun lain yang pemeriksaannya lebih longgar"
+   ],
+   "p": "Integritas mewajibkan pegawai menolak pemalsuan dokumen dalam bentuk apa pun dan hanya menerbitkan informasi sesuai data resmi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan rekan memakai kendaraan dinas untuk keperluan pribadi secara rutin. Anda …",
+   "o": [
+    "Menegur rekan secara langsung, lalu melapor lewat saluran pengaduan resmi bila perilaku itu tetap berlanjut",
+    "Membiarkan karena tidak merugikan Anda dan rekan lain pun melakukannya",
+    "Ikut memakai kendaraan dinas karena sudah menjadi kebiasaan di kantor",
+    "Membicarakannya dengan rekan lain tanpa menegur yang bersangkutan langsung",
+    "Mengunggahnya ke media sosial agar segera mendapat perhatian pimpinan"
+   ],
+   "p": "Integritas mencakup keberanian menegur pelanggaran dan memakai saluran pengaduan resmi, bukan membiarkan, ikut melanggar, atau mempermalukan di ruang publik."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pada rekapitulasi lembur, Anda tercatat bertugas pada malam ketika Anda sebenarnya izin pulang lebih awal. Anda …",
+   "o": [
+    "Melapor kepada atasan agar catatan lembur dan honornya dikoreksi",
+    "Membiarkannya karena kesalahan dari bagian administrasi, bukan dari Anda",
+    "Membiarkannya karena Anda sering bekerja melebihi jam tanpa dicatat",
+    "Mengembalikan honornya diam-diam tanpa meminta catatannya dikoreksi",
+    "Menunggu sampai ada pemeriksaan, lalu menjelaskan bila ditanya"
+   ],
+   "p": "Integritas berarti jujur atas hak yang tidak semestinya diterima, sekalipun kesalahan bukan berasal dari diri sendiri. Koreksi catatan menjaga akuntabilitas keuangan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Prakirawan shift sebelumnya meninggalkan analisis yang belum selesai karena dipanggil rapat. Anda …",
+   "o": [
+    "Melanjutkan analisis yang ada, memeriksa ulang bagian yang meragukan, dan berkoordinasi agar produk tetap konsisten",
+    "Memulai analisis baru dari awal tanpa melihat hasil kerja shift sebelumnya",
+    "Menunggu prakirawan itu kembali karena analisis tersebut tanggung jawabnya",
+    "Melaporkan kepada atasan bahwa serah terima shift tidak dilakukan dengan tuntas",
+    "Mengirim produk dengan analisis seadanya supaya jadwal rilis tidak terlambat, lalu memperbaikinya pada rilis berikutnya bila sempat"
+   ],
+   "p": "Kerjasama dalam layanan operasional berarti menjaga kesinambungan pekerjaan tim, bukan menunggu atau mengulang tanpa koordinasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim lintas unit menyusun buletin iklim bulanan, tetapi satu unit selalu terlambat mengirim bahan. Sebagai koordinator Anda …",
+   "o": [
+    "Membahas kendala bersama unit itu dan menyepakati jadwal baru",
+    "Menyusun buletin tanpa bahan dari unit tersebut supaya terbit tepat waktu setiap bulan",
+    "Melaporkan keterlambatan tersebut kepada pimpinan unit itu secara tertulis",
+    "Mengambil alih penyusunan bahan unit itu tanpa berdiskusi lebih dulu dengan mereka",
+    "Membiarkan buletin terlambat terbit karena keterlambatan itu bukan kesalahan Anda"
+   ],
+   "p": "Kerjasama efektif dibangun dengan memahami kendala mitra dan menyepakati pembagian kerja serta jadwal yang realistis."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Rekan Anda memiliki pendapat berbeda tentang kemungkinan hujan lebat besok dalam diskusi prakiraan. Anda …",
+   "o": [
+    "Membandingkan dasar analisis masing-masing secara terbuka, lalu menyepakati satu prakiraan berbasis data",
+    "Mempertahankan pendapat Anda karena pengalaman Anda sebagai prakirawan lebih lama",
+    "Mengikuti pendapat rekan agar diskusi cepat selesai dan produk segera dirilis",
+    "Menyerahkan keputusan kepada keluaran model numerik karena lebih objektif",
+    "Mengeluarkan kedua prakiraan ke publik agar masyarakat dapat memilih sendiri"
+   ],
+   "p": "Diskusi prakiraan yang baik menggabungkan sudut pandang berbeda melalui argumen berbasis data, sehingga produk akhir satu dan konsisten."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pemerintah daerah bertanya apakah kegiatan festival besar lusa aman dari hujan. Prakiraan menunjukkan peluang hujan 60%. Anda menyampaikan …",
+   "o": [
+    "Peluang hujan, artinya, dan saran antisipasi bagi panitia",
+    "Bahwa hujan pasti turun sehingga acara sebaiknya dibatalkan demi keselamatan",
+    "Bahwa acara aman karena peluang hujan masih jauh di bawah seratus persen",
+    "Hanya angka 60 persen tanpa penjelasan karena maknanya sudah cukup jelas",
+    "Bahwa BMKG tidak dapat memberikan jaminan apa pun tentang cuaca lusa"
+   ],
+   "p": "Komunikasi ketidakpastian yang baik menjelaskan makna peluang dan menerjemahkannya menjadi saran tindakan yang dapat diambil pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Peringatan dini hujan lebat yang Anda terbitkan ternyata tidak terjadi di sebagian wilayah, dan warga mengeluh. Anda …",
+   "o": [
+    "Menjelaskan secara terbuka dasar peringatan dan sifat prakiraan wilayah, sambil mengevaluasi produk tersebut",
+    "Membalas setiap keluhan dengan menegaskan bahwa prakiraan sudah benar menurut prosedur dan warga yang keliru memahaminya",
+    "Menghapus keluhan warga dari kanal media sosial resmi agar tidak meluas",
+    "Mengurangi peringatan berikutnya agar masyarakat tidak lagi mengeluhkannya",
+    "Tidak menanggapi karena masyarakat semestinya paham prakiraan tidak selalu tepat"
+   ],
+   "p": "Komunikasi yang terbuka menjaga kepercayaan publik tanpa mengurangi kewaspadaan terhadap peringatan berikutnya."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda harus menyampaikan informasi musim kemarau kepada kelompok petani. Cara terbaik …",
+   "o": [
+    "Memakai bahasa sederhana, kalender tanam, dan contoh lokal",
+    "Membacakan isi laporan teknis secara lengkap agar tidak ada informasi yang terlewat",
+    "Membagikan tautan situs web BMKG tanpa penjelasan lisan karena isinya sudah lengkap",
+    "Memakai istilah klimatologi yang baku agar penjelasan terlihat kredibel dan resmi",
+    "Mengirim surat kepada dinas pertanian"
+   ],
+   "p": "Komunikasi efektif menyesuaikan bahasa dan format dengan kebutuhan pengguna sehingga informasi dapat diterapkan dalam keputusan tanam."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Skor verifikasi prakiraan hujan di unit Anda menurun dua bulan berturut-turut. Anda …",
+   "o": [
+    "Menelusuri kasus-kasus gagal prakiraan bersama tim, lalu mengusulkan perbaikan metode analisis yang terukur",
+    "Menunggu skor bulan berikutnya karena penurunan dua bulan mungkin hanya kebetulan",
+    "Mengubah cara verifikasi agar skor kembali terlihat baik dalam laporan kinerja",
+    "Menyalahkan model numerik yang dipakai sebagai penyebab utama penurunan skor",
+    "Melaporkan skor apa adanya tanpa analisis karena memang begitulah hasilnya"
+   ],
+   "p": "Orientasi pada hasil berarti menggunakan data kinerja untuk perbaikan nyata, bukan menunggu atau mengubah metrik agar tampak baik."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target penerbitan prakiraan berbasis dampak untuk seluruh kabupaten belum tercapai karena data kerentanan belum lengkap. Anda …",
+   "o": [
+    "Menyusun rencana pengumpulan data bertahap bersama BPBD",
+    "Menerbitkan prakiraan berbasis dampak walaupun belum ada data kerentanan wilayah",
+    "Menunda target sampai kantor pusat menyediakan data kerentanan seluruh kabupaten",
+    "Melaporkan kepada pimpinan bahwa target memang tidak dapat dicapai tahun ini",
+    "Menyederhanakan definisi target agar capaian tahun ini dapat dianggap terpenuhi"
+   ],
+   "p": "Orientasi pada hasil menuntut langkah konkret dan bertahap untuk mengatasi hambatan pencapaian target bersama mitra terkait."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda ditugasi meningkatkan jumlah pengguna layanan prakiraan maritim di pelabuhan perikanan. Langkah pertama …",
+   "o": [
+    "Mengidentifikasi kebutuhan informasi nelayan dan kanal komunikasi yang sehari-hari mereka gunakan",
+    "Memperbanyak brosur prakiraan dan membagikannya di seluruh pelabuhan perikanan",
+    "Mengirim surat edaran kepada dinas kelautan dan perikanan di setiap kabupaten",
+    "Membuat aplikasi baru tanpa survei kebutuhan karena aplikasi lebih modern",
+    "Menunggu nelayan datang ke kantor karena informasi sudah tersedia di sana"
+   ],
+   "p": "Hasil yang efektif dimulai dari memahami kebutuhan pengguna dan cara mereka menerima informasi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Seorang mahasiswa meminta data curah hujan harian 20 tahun untuk skripsi. Anda …",
+   "o": [
+    "Melayani sesuai ketentuan layanan data dan menjelaskan prosedurnya",
+    "Mengirimkan semua data lewat surel pribadi agar mahasiswa cepat mendapatkannya",
+    "Menolak karena data klimatologi hanya untuk kepentingan internal instansi",
+    "Memintanya mencari sendiri data dari situs internasional yang gratis",
+    "Menunda tanpa kepastian karena permintaan data sedang sangat banyak"
+   ],
+   "p": "Pelayanan publik berarti melayani sesuai standar dan ketentuan yang berlaku, termasuk tarif PNBP atau pembebasan bagi pendidikan bila diatur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Banyak warga menelepon kantor menanyakan cuaca saat banjir melanda kota, sementara petugas terbatas. Anda …",
+   "o": [
+    "Menyiapkan informasi ringkas yang terus diperbarui di kanal resmi, sambil tetap menerima pertanyaan penting",
+    "Menjawab telepon warga satu per satu sampai semuanya terlayani, walaupun analisis dan pemutakhiran prakiraan menjadi tertunda",
+    "Mematikan telepon kantor agar petugas dapat fokus sepenuhnya pada analisis cuaca",
+    "Meminta warga memantau siaran berita televisi untuk informasi terbaru",
+    "Menyerahkan seluruh pertanyaan warga kepada BPBD sebagai penanggung jawab bencana"
+   ],
+   "p": "Pelayanan yang baik dalam situasi darurat memanfaatkan kanal resmi agar informasi cepat dan merata, sambil tetap melayani pertanyaan penting."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengelola bandara perintis meminta prakiraan khusus untuk penerbangan pagi. Unit Anda belum punya produk seperti itu. Anda …",
+   "o": [
+    "Mempelajari kebutuhannya dan mengusulkan layanan sesuai ketentuan",
+    "Menolak dengan sopan karena produk seperti itu belum tersedia di unit Anda",
+    "Memberikan prakiraan kota terdekat sebagai pengganti produk yang diminta",
+    "Memintanya menghubungi kantor pusat secara langsung",
+    "Menjanjikan produk baru minggu depan tanpa berkoordinasi lebih dulu dengan tim"
+   ],
+   "p": "Orientasi layanan berarti merespons kebutuhan pengguna secara proaktif melalui mekanisme yang sah."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "BMKG mulai menggunakan produk prakiraan probabilistik, tetapi Anda belum memahaminya. Anda …",
+   "o": [
+    "Mempelajari konsep prakiraan probabilistik dan berlatih membaca produknya bersama rekan dalam pekerjaan",
+    "Tetap memakai prakiraan deterministik yang sudah dikuasai karena hasilnya terbukti",
+    "Menunggu pelatihan resmi dari pusat sebelum mulai mempelajari produk tersebut",
+    "Meminta rekan yang sudah paham untuk mengerjakan bagian probabilistik itu",
+    "Membaca ringkasannya sekali saja tanpa mempraktikkannya dalam pekerjaan"
+   ],
+   "p": "Pengembangan diri berarti aktif menutup kesenjangan kompetensi dan mempraktikkannya dalam pekerjaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pegawai baru belum terbiasa menyusun analisis streamline. Sebagai pembimbing Anda …",
+   "o": [
+    "Mencontohkan langkah analisis lalu mendampinginya berlatih",
+    "Memberinya buku panduan dan memintanya belajar sendiri sampai benar-benar paham",
+    "Mengerjakan analisisnya sendiri agar produk prakiraan tidak terlambat dirilis",
+    "Meminta atasan menunjuk pembimbing lain yang waktunya lebih longgar",
+    "Mengoreksi hasil kerjanya secara terbuka di depan tim agar ia cepat belajar"
+   ],
+   "p": "Mengembangkan orang lain dilakukan dengan contoh, pendampingan, dan umpan balik konstruktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda terpilih mengikuti pelatihan internasional tentang prakiraan berbasis dampak. Sepulangnya Anda …",
+   "o": [
+    "Menyusun bahan berbagi pengetahuan dan melatih rekan di unit kerja agar hasil pelatihan dapat diterapkan",
+    "Menyimpan sertifikat dan materi pelatihan sebagai bukti pengembangan diri",
+    "Menceritakan pengalaman pelatihan secara singkat saat rapat bulanan",
+    "Menunggu ditanya rekan terlebih dahulu sebelum berbagi isi pelatihan",
+    "Mengirim berkas materi pelatihan ke grup kantor tanpa penjelasan tambahan"
+   ],
+   "p": "Pengetahuan baru paling bermanfaat bila dibagikan secara terstruktur sehingga meningkatkan kapasitas unit."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit Anda beralih dari peta sinoptik manual ke sistem analisis digital. Sebagian prakirawan senior enggan berubah. Anda …",
+   "o": [
+    "Membantu mereka berlatih dan menunjukkan manfaat sistem baru",
+    "Membiarkan mereka tetap memakai peta manual karena hasil analisisnya sudah baik",
+    "Melaporkan keengganan prakirawan senior itu kepada pimpinan unit",
+    "Menyelesaikan seluruh pekerjaan analisis digital sendirian agar tidak tertunda",
+    "Menyarankan agar peralihan sistem ditunda sampai semua pegawai merasa siap"
+   ],
+   "p": "Mengelola perubahan termasuk membantu orang lain beradaptasi dengan perubahan melalui dukungan dan bukti manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Jadwal rilis prakiraan diubah dari dua kali menjadi empat kali sehari. Anda …",
+   "o": [
+    "Menyesuaikan pola kerja dengan jadwal baru dan mengusulkan pembagian tugas yang efektif kepada pimpinan",
+    "Menjalankan sesuai perintah sambil terus mengeluhkan beban kerja kepada rekan",
+    "Tetap merilis dua kali sehari sampai ada tambahan pegawai di unit Anda",
+    "Meminta pengecualian bagi diri Anda sendiri karena beban tugas lain sudah berat",
+    "Menunggu rekan lain menyesuaikan diri lebih dahulu, baru kemudian mengikuti"
+   ],
+   "p": "Respons terbaik terhadap perubahan adalah menyesuaikan diri secara aktif dan memberi masukan konstruktif tentang cara kerja."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Pusat memperkenalkan format peringatan dini baru yang berbeda dari kebiasaan pengguna di daerah Anda. Anda …",
+   "o": [
+    "Menyosialisasikan format baru dan menampung masukan pengguna",
+    "Tetap memakai format lama karena pengguna di daerah sudah terbiasa dengannya",
+    "Menerapkan format baru tanpa memberi tahu pengguna karena isinya tetap sama",
+    "Menunggu pengguna bertanya lebih dulu tentang perubahan format peringatan",
+    "Meminta kantor pusat membatalkan format baru karena tidak sesuai kebiasaan daerah"
+   ],
+   "p": "Mengelola perubahan meliputi menjembatani perubahan kepada pemangku kepentingan agar perubahan diterima dan berjalan efektif."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Radar menunjukkan sel konvektif kuat bergerak ke kota dalam 45 menit, tetapi model tidak memprakirakan hujan lebat. Anda …",
+   "o": [
+    "Menerbitkan peringatan dini singkat berdasarkan radar dan terus memantau perkembangan sel konvektif tersebut",
+    "Menunggu keluaran model berikutnya agar keputusan didukung data yang lebih lengkap dan peringatan tidak menjadi alarm palsu",
+    "Mengikuti keluaran model karena lebih objektif daripada analisis subjektif Anda",
+    "Menelepon atasan terlebih dahulu dan menunggu keputusannya sebelum bertindak",
+    "Mencatat kejadian itu untuk dievaluasi bersama tim setelah hujan selesai"
+   ],
+   "p": "Untuk prakiraan sangat pendek, pengamatan terbaru seperti radar lebih andal daripada model. Keputusan tepat waktu lebih penting daripada menunggu kepastian."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua prakirawan memberikan rekomendasi berbeda tentang status peringatan dini, dan Anda sebagai penanggung jawab harus memutuskan. Anda …",
+   "o": [
+    "Menimbang bukti keduanya dan memutuskan sesuai prosedur",
+    "Memilih rekomendasi prakirawan yang lebih senior karena pengalamannya lebih banyak",
+    "Menunda keputusan",
+    "Memilih status peringatan yang paling ringan agar tidak terkesan berlebihan",
+    "Menerbitkan kedua rekomendasi itu sekaligus agar adil bagi kedua prakirawan"
+   ],
+   "p": "Pengambilan keputusan yang baik berbasis bukti dan prosedur, bukan senioritas, penundaan, atau kompromi yang membingungkan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran sosialisasi terbatas, sementara ada tiga kabupaten yang meminta sekolah lapang iklim. Anda …",
+   "o": [
+    "Memprioritaskan kabupaten dengan risiko iklim dan kebutuhan tertinggi berdasarkan kriteria yang jelas",
+    "Membagi anggaran secara rata sehingga setiap kabupaten mendapat bagian kecil",
+    "Memilih kabupaten yang paling dekat dengan kantor agar biaya perjalanan hemat",
+    "Memilih kabupaten yang pertama kali mengajukan permintaan sekolah lapang",
+    "Menunda semua kegiatan sampai anggaran tahun depan bertambah"
+   ],
+   "p": "Keputusan alokasi sumber daya sebaiknya didasarkan pada kriteria dampak dan kebutuhan yang jelas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam tim prakiraan, ada rekan dari berbagai daerah dengan kebiasaan kerja berbeda. Terjadi gesekan karena perbedaan gaya bicara. Anda …",
+   "o": [
+    "Mengajak tim menyepakati cara kerja bersama dan saling memahami perbedaan gaya bicara masing-masing",
+    "Meminta rekan pendatang menyesuaikan diri dengan budaya kerja setempat",
+    "Membiarkan gesekan selesai dengan sendirinya karena itu hal yang wajar",
+    "Mengatur pembagian shift berdasarkan daerah asal agar tidak terjadi gesekan",
+    "Melaporkan rekan yang gaya bicaranya keras kepada atasan untuk ditegur"
+   ],
+   "p": "Perekat Bangsa ditunjukkan dengan membangun kesepahaman lintas budaya, bukan memaksakan satu pihak menyesuaikan atau memisahkan kelompok."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat sekolah lapang iklim di kampung, sebagian petani memakai penanda musim tradisional. Anda …",
+   "o": [
+    "Menghargai pengetahuan lokal dan mengaitkannya dengan informasi iklim",
+    "Menjelaskan bahwa penanda musim tradisional tidak memiliki dasar ilmiah",
+    "Mengabaikan pengetahuan lokal agar materi sekolah lapang tetap fokus",
+    "Meminta petani meninggalkan cara lama dan beralih ke informasi BMKG",
+    "Mencatat penanda tradisional itu tetapi tidak membahasnya dalam kegiatan"
+   ],
+   "p": "Menghargai kearifan lokal dan memadukannya dengan informasi ilmiah membuat layanan iklim lebih diterima dan bermanfaat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan Anda yang beragama lain sedang menjalankan ibadah puasa, dan rapat kantor dijadwalkan dengan makan siang. Anda …",
+   "o": [
+    "Mengusulkan penyesuaian jadwal atau konsumsi rapat agar rekan yang berpuasa tetap nyaman berpartisipasi",
+    "Tetap menyelenggarakan makan siang seperti biasa karena sudah dianggarkan dan rekan yang berpuasa dapat menunggu di luar ruangan",
+    "Menyarankan rekan tersebut tidak ikut rapat agar ia tidak merasa terganggu",
+    "Membatalkan rapat tanpa penjelasan supaya tidak ada yang merasa tersinggung",
+    "Membiarkan rekan mengatur dirinya sendiri karena itu urusan pribadinya"
+   ],
+   "p": "Sikap inklusif memastikan semua pegawai dapat berpartisipasi tanpa mengorbankan keyakinannya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Informasi peringatan dini perlu disebarkan di daerah yang mayoritas warganya memakai bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh dan media lokal",
+    "Menyebarkan peringatan dalam bahasa Indonesia baku saja agar seragam secara nasional",
+    "Mengandalkan media nasional karena jangkauannya paling luas di seluruh negeri",
+    "Menunggu warga mencari informasi sendiri melalui kanal resmi BMKG",
+    "Menyerahkan penyebaran kepada aparat desa tanpa koordinasi lebih lanjut"
+   ],
+   "p": "Melibatkan tokoh dan media lokal menjembatani perbedaan bahasa dan budaya sehingga informasi keselamatan sampai ke semua warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang pengguna layanan bersikap kasar dan menyinggung asal daerah Anda. Anda …",
+   "o": [
+    "Tetap melayani dengan sopan dan profesional tanpa membalas ucapan yang menyinggung tersebut",
+    "Membalas dengan menyinggung asal daerahnya agar ia merasakan hal yang sama",
+    "Menolak melayani pengguna tersebut sampai ia meminta maaf atas ucapannya",
+    "Melayani seadanya sebagai bentuk protes atas perkataannya yang menyinggung",
+    "Meminta rekan dari daerah lain melayaninya agar suasana tidak memanas"
+   ],
+   "p": "Profesionalisme dan sikap tidak membalas dengan sentimen identitas mencerminkan kompetensi sosial kultural."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kantor menyelenggarakan peringatan hari kemerdekaan. Panitia ingin menampilkan budaya satu daerah saja. Anda mengusulkan …",
+   "o": [
+    "Menampilkan keragaman budaya daerah asal seluruh pegawai",
+    "Menampilkan budaya daerah tempat kantor berada saja sebagai bentuk penghormatan",
+    "Menghapus acara budaya sama sekali agar tidak ada pihak yang tersinggung",
+    "Menyerahkan keputusan sepenuhnya kepada panitia karena itu wewenang mereka",
+    "Menampilkan budaya daerah asal pimpinan kantor"
+   ],
+   "p": "Merayakan keberagaman memperkuat rasa kebangsaan dan kebersamaan di lingkungan kerja."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam diskusi daring tentang penyebab banjir, warganet menyalahkan kelompok pendatang. Sebagai pegawai BMKG Anda …",
+   "o": [
+    "Memberi penjelasan ilmiah tentang penyebab banjir tanpa menyudutkan atau membela kelompok mana pun",
+    "Ikut menyalahkan kelompok pendatang sesuai pendapat mayoritas warganet",
+    "Membalas dengan menunjukkan bahwa kelompok lain juga ikut menyebabkan banjir",
+    "Tidak ikut berkomentar sama sekali agar tidak terseret dalam perdebatan",
+    "Menyebarkan tangkapan layar komentar itu untuk mempermalukan penulisnya"
+   ],
+   "p": "Pegawai MKG dapat meredakan konflik dengan informasi ilmiah yang netral dan tidak menyudutkan kelompok mana pun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda menjadi narasumber di sekolah di daerah terpencil yang fasilitasnya sangat terbatas. Anda …",
+   "o": [
+    "Menyesuaikan materi dan memakai alat peraga sederhana",
+    "Membatalkan kegiatan karena sekolah tidak memiliki proyektor dan listrik stabil",
+    "Menyampaikan materi yang sama persis dengan materi untuk sekolah di kota",
+    "Meminta sekolah menyiapkan fasilitas terlebih dahulu sebelum kegiatan dijadwalkan",
+    "Hanya membagikan brosur kepada siswa"
+   ],
+   "p": "Kepekaan terhadap kondisi masyarakat dan kesediaan menyesuaikan diri menunjukkan sikap inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dua kelompok nelayan berselisih soal pemanfaatan informasi cuaca maritim dari kanal grup percakapan. Anda …",
+   "o": [
+    "Memastikan informasi resmi cuaca maritim diterima secara merata dan bersamaan oleh kedua kelompok nelayan",
+    "Hanya mengirim informasi kepada kelompok nelayan yang lebih aktif bertanya",
+    "Menghentikan pengiriman informasi ke kedua grup sampai perselisihan selesai",
+    "Membiarkan kedua kelompok mengatur sendiri pembagian informasi tersebut",
+    "Memihak kelompok nelayan yang selama ini paling mendukung kegiatan kantor agar kerja sama dengan mereka tetap terjaga baik"
+   ],
+   "p": "Layanan yang adil dan merata mencegah konflik dan menjaga kepercayaan semua kelompok masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda ditempatkan bersama rekan yang berbeda agama dalam satu rumah dinas. Anda …",
+   "o": [
+    "Menyepakati aturan bersama yang menghormati ibadah masing-masing",
+    "Meminta pindah rumah dinas karena khawatir perbedaan kebiasaan menimbulkan masalah",
+    "Menghindari percakapan dengan rekan",
+    "Menjalankan kebiasaan sendiri tanpa memperhatikan kebutuhan rekan serumah",
+    "Meminta rekan menyesuaikan diri dengan kebiasaan Anda karena Anda datang lebih dulu"
+   ],
+   "p": "Saling menghormati dan menyepakati aturan bersama adalah wujud nyata toleransi dalam kehidupan sehari-hari."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sebuah komunitas adat menolak pemasangan alat penakar hujan di tanah ulayat. Anda …",
+   "o": [
+    "Berdialog dengan tetua adat untuk menjelaskan manfaat alat dan mencari kesepakatan bersama",
+    "Memasang alat tanpa izin karena pemasangannya untuk kepentingan umum",
+    "Meminta aparat keamanan mendampingi pemasangan agar tidak ada gangguan",
+    "Membatalkan rencana pemasangan tanpa berdialog dengan masyarakat adat",
+    "Memindahkan alat ke lokasi lain tanpa memberi tahu masyarakat adat"
+   ],
+   "p": "Menghormati hak masyarakat adat melalui dialog dan kesepakatan adalah inti sikap perekat bangsa."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan muda dari daerah terpencil enggan bertanya karena merasa kemampuannya kurang dibanding rekan dari kota. Anda …",
+   "o": [
+    "Mendorongnya bertanya dan memberi kesempatan setara",
+    "Membiarkannya karena lama-kelamaan ia akan terbiasa dengan sendirinya",
+    "Memberinya tugas-tugas yang lebih ringan saja agar ia tidak merasa terbebani",
+    "Membandingkannya dengan rekan dari kota agar ia lebih termotivasi belajar",
+    "Meminta atasan memindahkannya ke unit lain yang pekerjaannya lebih sederhana"
+   ],
+   "p": "Memberi kesempatan setara dan menciptakan lingkungan yang aman untuk belajar mencerminkan kompetensi sosial kultural."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda diminta memilih lokasi sosialisasi peringatan dini. Satu desa sulit dijangkau tetapi rawan banjir bandang. Anda …",
+   "o": [
+    "Tetap menjadwalkan desa rawan banjir bandang itu dengan perencanaan logistik yang matang",
+    "Memilih desa-desa yang mudah dijangkau saja agar anggaran dan waktu efisien serta lebih banyak warga dapat dijangkau sekaligus",
+    "Mengirim materi sosialisasi lewat pos ke kepala desa tersebut",
+    "Menunggu sampai akses jalan menuju desa itu diperbaiki pemerintah daerah",
+    "Meminta perwakilan warga desa datang ke kota untuk mengikuti sosialisasi"
+   ],
+   "p": "Keadilan layanan berarti menjangkau kelompok rentan, bukan hanya yang mudah dijangkau."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pada apel pagi, seorang pegawai menyampaikan candaan bernada SARA. Sebagai pimpinan apel Anda …",
+   "o": [
+    "Menegur dengan santun dan mengingatkan nilai saling menghormati",
+    "Tertawa kecil agar suasana apel tidak tegang lalu melanjutkan acara",
+    "Mengabaikan candaan itu dan melanjutkan apel seperti biasa",
+    "Menegur pegawai itu secara pribadi beberapa minggu kemudian",
+    "Meminta pegawai lain yang tersinggung untuk menegurnya sendiri"
+   ],
+   "p": "Pimpinan berperan menjaga norma saling menghormati dengan menegur secara tepat waktu dan santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat di sekitar stasiun mengadakan kerja bakti kampung. Sebagai pegawai stasiun Anda …",
+   "o": [
+    "Ikut serta dalam kerja bakti untuk membangun hubungan baik dengan warga sekitar stasiun",
+    "Tidak ikut karena kerja bakti kampung bukan kegiatan resmi kantor",
+    "Menyumbang uang untuk konsumsi kerja bakti tanpa perlu hadir",
+    "Ikut hanya bila ada undangan resmi dari ketua RT kepada kantor",
+    "Mengirim petugas kebersihan kantor sebagai wakil stasiun"
+   ],
+   "p": "Keterlibatan dalam kegiatan masyarakat memperkuat hubungan baik dan rasa kebersamaan."
+  }
+ ]
+}
