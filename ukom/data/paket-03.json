@@ -1,0 +1,1309 @@
+{
+ "nomor": 3,
+ "judul": "Instrumentasi Seismik, AWS, dan Sistem Pendukung",
+ "jabatan": "instrumentasi",
+ "jenjang": "ahli_muda",
+ "tema": "Sensor seismik dan akselerograf, digitizer, AWS dan sensor meteorologi, kalibrasi, catu daya, grounding, komunikasi data, dan pemeliharaan",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Seismometer elektromagnetik (geophone) menghasilkan tegangan yang sebanding dengan …",
+   "o": [
+    "kecepatan gerak relatif massa terhadap kumparan",
+    "perpindahan absolut tanah terhadap pusat bumi pada semua frekuensi",
+    "percepatan gravitasi di lokasi stasiun",
+    "suhu di dalam rumah sensor",
+    "tekanan udara di sekitar sensor"
+   ],
+   "p": "Pada sensor elektromagnetik, kumparan bergerak relatif terhadap magnet dan menghasilkan GGL induksi yang sebanding dengan kecepatan relatif, sehingga keluarannya proporsional terhadap kecepatan tanah di atas frekuensi alami."
+  },
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Frekuensi alami (natural frequency) sebuah seismometer periode pendek umumnya sekitar …",
+   "o": [
+    "1 Hz",
+    "0,008 Hz",
+    "50 Hz",
+    "1000 Hz",
+    "0,0001 Hz"
+   ],
+   "p": "Seismometer periode pendek memiliki frekuensi alami sekitar 1 Hz (periode 1 detik). Sensor broadband dengan umpan balik dapat memiliki sudut periode 120 detik (≈0,008 Hz)."
+  },
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Seismometer broadband modern mencapai respons periode panjang yang lebar dengan menggunakan …",
+   "o": [
+    "sistem umpan balik gaya (force feedback)",
+    "massa sangat berat hingga ratusan kilogram",
+    "pegas yang sangat kaku tanpa peredaman",
+    "kumparan yang dililit tanpa magnet",
+    "penguat tegangan tanpa filter sama sekali"
+   ],
+   "p": "Force-balance feedback menahan massa agar hampir diam dan mengukur gaya yang diperlukan, sehingga respons datar dapat diperluas ke periode panjang dengan rentang dinamis besar."
+  },
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Sebelum seismometer broadband dioperasikan setelah dipasang atau dipindahkan, langkah yang perlu dilakukan adalah …",
+   "o": [
+    "meratakan sensor dan melakukan centering massa",
+    "mengatur penguatan digitizer ke nilai maksimum",
+    "mengganti kabel sensor dengan kabel yang lebih panjang",
+    "mematikan GPS agar tidak mengganggu sinyal",
+    "mengisi rumah sensor dengan air agar suhunya stabil"
+   ],
+   "p": "Massa sensor broadband harus berada di posisi tengah (mass centering) dan sensor harus datar. Bila massa bergeser, sinyal terpotong dan respons tidak linier."
+  },
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Rekaman komponen horizontal sensor broadband yang sangat dipengaruhi variasi suhu dan tekanan udara, terutama pada periode panjang, menunjukkan bahwa …",
+   "o": [
+    "isolasi termal dan pelindung sensor kurang baik",
+    "sensor sudah rusak total dan perlu diganti",
+    "digitizer memakai laju sampel terlalu rendah untuk merekam periode panjang",
+    "kabel GPS terlalu panjang dari spesifikasi",
+    "gempa jauh sedang terjadi berturut-turut"
+   ],
+   "p": "Komponen horizontal peka terhadap kemiringan akibat deformasi termal dan tekanan. Insulasi, penutup kedap udara, dan vault yang stabil mengurangi derau periode panjang ini."
+  },
+  {
+   "k": "T",
+   "t": "Sensor seismik",
+   "q": "Arah komponen N pada seismometer harus diorientasikan ke utara geografis. Kesalahan orientasi akan berpengaruh terutama pada …",
+   "o": [
+    "analisis yang memakai komponen horizontal, seperti rotasi dan polarisasi",
+    "pembacaan waktu tiba gelombang P pada komponen vertikal di semua stasiun jaringan",
+    "perhitungan durasi coda untuk magnitudo durasi",
+    "laju sampel data yang tercatat di digitizer",
+    "jumlah data yang terkirim ke server pusat"
+   ],
+   "p": "Kesalahan azimut membuat rotasi ke komponen radial dan transversal keliru, sehingga memengaruhi analisis receiver function, SKS splitting, dan inversi momen tensor."
+  },
+  {
+   "k": "T",
+   "t": "Akselerograf",
+   "q": "Satuan keluaran akselerograf strong-motion setelah dikoreksi respons instrumennya adalah …",
+   "o": [
+    "percepatan, misalnya cm/s² atau gal",
+    "kecepatan, dalam nm/s",
+    "perpindahan, dalam meter",
+    "tegangan, dalam volt",
+    "frekuensi, dalam hertz"
+   ],
+   "p": "Akselerograf (misalnya sensor MEMS atau force-balance) mengukur percepatan tanah, dinyatakan dalam cm/s² (gal) atau fraksi g."
+  },
+  {
+   "k": "T",
+   "t": "Akselerograf",
+   "q": "Rentang ukur (full scale) akselerograf strong-motion umumnya dipilih sekitar ±2 g atau lebih agar …",
+   "o": [
+    "guncangan kuat di dekat sumber tidak terpotong",
+    "sensor cukup peka untuk merekam mikroseismik dari gelombang laut yang jauh",
+    "data tidak memerlukan sinkronisasi waktu",
+    "konsumsi daya sensor menjadi sangat kecil",
+    "sensor tidak perlu dipasang pada pondasi"
+   ],
+   "p": "Percepatan puncak di dekat sumber gempa besar dapat melebihi 1 g, sehingga rentang ±2 g hingga ±4 g mencegah clipping."
+  },
+  {
+   "k": "T",
+   "t": "Akselerograf",
+   "q": "Akselerograf sebaiknya dipasang pada pondasi beton yang menyatu dengan tanah karena …",
+   "o": [
+    "sensor harus merekam gerak tanah tanpa resonansi struktur",
+    "beton dapat melindungi sensor dari petir",
+    "pondasi beton memperkuat sinyal GPS",
+    "sensor membutuhkan permukaan yang hangat",
+    "agar sensor mudah dipindahkan bila diperlukan"
+   ],
+   "p": "Tujuan akselerograf free-field adalah merekam gerak tanah. Pemasangan di lantai bangunan bertingkat atau struktur lemah akan menambahkan respons struktur."
+  },
+  {
+   "k": "T",
+   "t": "Digitizer",
+   "q": "Resolusi digitizer 24 bit berarti jumlah tingkat (level) kuantisasi yang dapat dibedakan adalah …",
+   "o": [
+    "2²⁴, sekitar 16,7 juta",
+    "24 tingkat",
+    "2⁴, yaitu 16",
+    "10²⁴ tingkat",
+    "24.000 tingkat"
+   ],
+   "p": "N bit memberi 2^N tingkat. 2²⁴ ≈ 16.777.216, sehingga rentang dinamis teoretis sekitar 144 dB."
+  },
+  {
+   "k": "T",
+   "t": "Digitizer",
+   "q": "Menurut teorema Nyquist, bila laju sampel digitizer 100 sampel per detik, frekuensi tertinggi yang dapat direpresentasikan tanpa aliasing adalah …",
+   "o": [
+    "50 Hz",
+    "100 Hz",
+    "200 Hz",
+    "25 Hz",
+    "10 Hz"
+   ],
+   "p": "Frekuensi Nyquist = setengah laju sampel. Filter anti-aliasing digital pada digitizer biasanya memotong sedikit di bawah frekuensi ini (sekitar 40 Hz untuk 100 sps)."
+  },
+  {
+   "k": "T",
+   "t": "Digitizer",
+   "q": "Filter anti-aliasing pada digitizer berfungsi untuk …",
+   "o": [
+    "meredam frekuensi di atas Nyquist sebelum pencuplikan",
+    "menghapus derau listrik 50 Hz dari jala-jala PLN",
+    "memperkuat sinyal gempa kecil agar mudah dibaca",
+    "menyamakan waktu digitizer dengan waktu GPS",
+    "mengompresi data sebelum dikirim melalui jaringan agar bandwidth lebih hemat"
+   ],
+   "p": "Tanpa anti-aliasing, energi di atas frekuensi Nyquist akan terlipat (alias) ke frekuensi rendah dan merusak sinyal."
+  },
+  {
+   "k": "T",
+   "t": "Digitizer",
+   "q": "Penamaan kanal SEED 'HHZ' menunjukkan data …",
+   "o": [
+    "laju sampel tinggi, sensor velocity berpenguatan tinggi, komponen vertikal",
+    "periode panjang, sensor akselerometer, komponen utara",
+    "laju sampel rendah, sensor tekanan, komponen timur",
+    "data kesehatan stasiun, komponen vertikal",
+    "data akselerograf berlaju sampel 1 sps"
+   ],
+   "p": "Huruf pertama menyatakan band (H: high broadband, 80–250 sps), huruf kedua instrumen (H: high-gain seismometer), huruf ketiga orientasi (Z: vertikal). Akselerometer memakai N, misalnya HNZ."
+  },
+  {
+   "k": "T",
+   "t": "Digitizer",
+   "q": "Parameter yang mengubah nilai counts menjadi satuan fisis dalam metadata stasiun pada frekuensi acuan adalah …",
+   "o": [
+    "sensitivitas total (overall sensitivity)",
+    "kode lokasi stasiun",
+    "laju sampel kanal",
+    "nama jaringan stasiun",
+    "nilai azimuth sensor"
+   ],
+   "p": "Sensitivitas total (counts per m/s atau counts per m/s²) adalah perkalian sensitivitas sensor dan gain digitizer pada frekuensi acuan, disimpan di StationXML atau dataless SEED."
+  },
+  {
+   "k": "T",
+   "t": "Waktu dan GNSS",
+   "q": "Bila penerima GPS di stasiun seismik kehilangan sinyal dalam waktu lama, dampak utamanya adalah …",
+   "o": [
+    "jam digitizer menyimpang sehingga waktu tiba fase tidak akurat",
+    "data gelombang otomatis berubah dari satuan kecepatan menjadi satuan percepatan",
+    "frekuensi alami seismometer menjadi lebih tinggi",
+    "stasiun tidak dapat menerima catu daya PLN",
+    "data otomatis berubah menjadi format CSV"
+   ],
+   "p": "Tanpa referensi GPS, osilator digitizer berjalan bebas (free-running) dan menyimpang. Kesalahan waktu langsung menyebabkan galat penentuan lokasi dan waktu asal gempa."
+  },
+  {
+   "k": "T",
+   "t": "Waktu dan GNSS",
+   "q": "Parameter kualitas waktu yang perlu dipantau pada data stasiun seismik antara lain adalah …",
+   "o": [
+    "status kunci GPS dan nilai timing quality",
+    "jumlah komponen dan arah sensor",
+    "tegangan baterai dan suhu ruang",
+    "jumlah kanal dan nama stasiun",
+    "kecepatan angin di sekitar stasiun dan arah datang angin dominan"
+   ],
+   "p": "Status GPS lock, timing quality (0–100%), dan selisih waktu (phase error) menunjukkan keandalan penandaan waktu. Banyak digitizer mencatatnya sebagai kanal SOH."
+  },
+  {
+   "k": "T",
+   "t": "Waktu dan GNSS",
+   "q": "Protokol jaringan yang digunakan untuk menyinkronkan jam komputer server pengolahan dengan sumber waktu acuan adalah …",
+   "o": [
+    "NTP",
+    "FTP",
+    "SMTP",
+    "SNMP",
+    "HTTP"
+   ],
+   "p": "NTP (Network Time Protocol) menyinkronkan jam server. Server pemrosesan juga harus akurat waktunya agar penandaan dan pengolahan konsisten."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Sensor kelembapan udara yang lazim dipakai pada AWS modern bekerja berdasarkan perubahan …",
+   "o": [
+    "kapasitansi bahan polimer",
+    "panjang rambut manusia",
+    "berat garam higroskopis",
+    "tahanan kawat platina",
+    "tekanan uap pada pipa kapiler"
+   ],
+   "p": "Sensor kelembapan kapasitif memakai polimer tipis yang konstanta dielektriknya berubah terhadap uap air. Higrometer rambut adalah alat lama yang mekanis."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Sensor suhu udara Pt100 pada AWS bekerja berdasarkan prinsip …",
+   "o": [
+    "perubahan tahanan platina terhadap suhu",
+    "pemuaian raksa di dalam tabung kaca",
+    "perbedaan tegangan dua logam berbeda",
+    "pantulan radiasi inframerah dari molekul udara di sekitar sensor",
+    "perubahan frekuensi kristal kuarsa"
+   ],
+   "p": "Pt100 adalah RTD platina dengan tahanan 100 Ω pada 0 °C yang naik sekitar 0,385 Ω/°C. Termokopel memakai efek Seebeck dua logam."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Sensor angin ultrasonik memiliki keunggulan dibandingkan anemometer mangkuk karena …",
+   "o": [
+    "tidak memiliki bagian bergerak",
+    "tidak memerlukan catu daya",
+    "tidak terpengaruh hujan es sama sekali",
+    "selalu lebih murah dan mudah diganti",
+    "tidak perlu dipasang setinggi 10 meter"
+   ],
+   "p": "Sensor ultrasonik mengukur waktu tempuh gelombang suara antartransduser sehingga tanpa bagian bergerak, perawatan bantalan lebih sedikit, dan respons cepat."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Ketinggian standar pemasangan sensor angin permukaan menurut WMO adalah …",
+   "o": [
+    "10 meter di atas tanah terbuka",
+    "2 meter di atas tanah",
+    "1,25 meter di dalam sangkar cuaca",
+    "di atap gedung tertinggi terdekat",
+    "30 meter pada menara telekomunikasi"
+   ],
+   "p": "WMO menetapkan angin permukaan diukur 10 m di atas tanah terbuka, dengan jarak dari penghalang sekurang-kurangnya sepuluh kali tinggi penghalang."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Sensor tekanan udara pada AWS sebaiknya ditempatkan …",
+   "o": [
+    "di dalam kotak logger yang terlindung dan berventilasi",
+    "langsung terkena radiasi Matahari",
+    "di dalam sangkar cuaca bersama termometer bola kering dan bola basah",
+    "di ujung tiang angin setinggi 10 meter",
+    "di dalam tanah agar suhunya stabil"
+   ],
+   "p": "Barometer dilindungi dari radiasi dan perubahan suhu cepat serta dihubungkan ke udara luar melalui port statis untuk menghindari efek angin."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Penakar hujan tipping bucket cenderung mencatat curah hujan lebih kecil dari sebenarnya ketika …",
+   "o": [
+    "intensitas hujan sangat tinggi",
+    "hujan turun sangat ringan",
+    "suhu udara sangat rendah",
+    "angin bertiup sangat lemah",
+    "tekanan udara sedang tinggi"
+   ],
+   "p": "Pada intensitas tinggi, air tetap masuk saat bucket sedang berjungkit sehingga sebagian tidak terhitung. Koreksi dinamis atau penakar timbang dapat mengurangi galat ini."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Sensor radiasi Matahari global yang mengukur radiasi langsung dan difus pada bidang horizontal adalah …",
+   "o": [
+    "piranometer",
+    "pirheliometer",
+    "ceilometer",
+    "barograf",
+    "evaporimeter"
+   ],
+   "p": "Piranometer mengukur radiasi global (W/m²) dari seluruh langit. Pirheliometer mengukur radiasi langsung dari piringan Matahari dengan pelacak."
+  },
+  {
+   "k": "T",
+   "t": "AWS",
+   "q": "Data logger AWS mencatat kecepatan angin rata-rata 10 menit. Nilai hembusan (gust) maksimum menurut praktik WMO dihitung dari rata-rata bergerak selama …",
+   "o": [
+    "3 detik",
+    "1 menit",
+    "10 menit",
+    "1 jam",
+    "24 jam"
+   ],
+   "p": "WMO merekomendasikan gust sebagai maksimum rata-rata bergerak 3 detik, sedangkan kecepatan angin dilaporkan sebagai rata-rata 10 menit."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Kalibrasi instrumen pada dasarnya adalah kegiatan …",
+   "o": [
+    "membandingkan pembacaan alat dengan standar acuan yang tertelusur",
+    "mengganti alat lama dengan alat baru dari pabrik setiap tahun anggaran",
+    "membersihkan alat dari debu dan kotoran",
+    "mengatur jadwal pengamatan sesuai standar WMO",
+    "memperbaiki kerusakan mekanik pada alat"
+   ],
+   "p": "Kalibrasi menetapkan hubungan pembacaan alat dengan nilai standar yang tertelusur ke satuan SI, termasuk ketidakpastiannya. Penyetelan (adjustment) adalah langkah terpisah."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Ketertelusuran (traceability) hasil kalibrasi berarti …",
+   "o": [
+    "hasil dapat dihubungkan ke standar nasional atau internasional melalui rantai kalibrasi",
+    "alat dapat dilacak lokasinya dengan GPS",
+    "nomor seri alat tercatat dalam basis data aset",
+    "hasil kalibrasi disimpan di dua lokasi berbeda",
+    "kalibrasi dilakukan oleh pabrik pembuat alat"
+   ],
+   "p": "Ketertelusuran metrologis adalah rantai perbandingan yang tidak terputus, masing-masing dengan ketidakpastian terdokumentasi, menuju standar nasional atau SI."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Standar internasional untuk kompetensi laboratorium pengujian dan kalibrasi adalah …",
+   "o": [
+    "ISO/IEC 17025",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO 27001",
+    "ISO 45001"
+   ],
+   "p": "ISO/IEC 17025 mengatur persyaratan kompetensi laboratorium pengujian dan kalibrasi. ISO 9001 untuk manajemen mutu, 14001 lingkungan, 27001 keamanan informasi, 45001 K3."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Kalibrasi lapangan seismometer dengan menyuntikkan sinyal ke kumparan kalibrasi bertujuan untuk …",
+   "o": [
+    "memeriksa respons frekuensi dan sensitivitas sensor",
+    "mengubah sensor periode pendek menjadi sensor broadband secara permanen",
+    "meningkatkan resolusi digitizer menjadi 32 bit",
+    "menghilangkan kebutuhan centering massa",
+    "memperbaiki galat waktu dari GPS"
+   ],
+   "p": "Sinyal kalibrasi (step, sinus, atau acak) yang disuntikkan ke coil kalibrasi memungkinkan respons sensor diestimasi dan dibandingkan dengan nilai nominal."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Hasil kalibrasi barometer menunjukkan koreksi +0,4 hPa. Bila alat membaca 1008,2 hPa, nilai terkoreksinya adalah …",
+   "o": [
+    "1008,6 hPa",
+    "1007,8 hPa",
+    "1008,2 hPa",
+    "1012,2 hPa",
+    "1004,2 hPa"
+   ],
+   "p": "Nilai terkoreksi = pembacaan + koreksi = 1008,2 + 0,4 = 1008,6 hPa. Koreksi adalah lawan tanda dari kesalahan (error)."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Ketidakpastian pengukuran yang diperluas (expanded uncertainty) dengan faktor cakupan k = 2 menyatakan tingkat kepercayaan sekitar …",
+   "o": [
+    "95%",
+    "50%",
+    "68%",
+    "99,99%",
+    "100%"
+   ],
+   "p": "Untuk distribusi normal, k = 1 ≈ 68%, k = 2 ≈ 95%, k = 3 ≈ 99,7%. Sertifikat kalibrasi umumnya memakai k = 2."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Sistem catu daya stasiun terpencil yang memakai panel surya membutuhkan solar charge controller untuk …",
+   "o": [
+    "mengatur pengisian baterai agar tidak berlebih atau terlalu habis",
+    "mengubah arus searah dari panel menjadi arus bolak-balik 220 V untuk beban",
+    "menaikkan tegangan panel surya menjadi 1000 V",
+    "menyimpan energi listrik pada malam hari",
+    "menyinkronkan waktu stasiun dengan GPS"
+   ],
+   "p": "Charge controller (PWM atau MPPT) mengatur tegangan dan arus pengisian serta mencegah overcharge dan deep discharge, sehingga umur baterai lebih panjang."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Sebuah stasiun mengonsumsi daya rata-rata 12 W. Dengan baterai 12 V 100 Ah dan batas pengosongan 50%, otonomi stasiun tanpa pengisian kira-kira …",
+   "o": [
+    "50 jam",
+    "100 jam",
+    "12 jam",
+    "200 jam",
+    "8 jam"
+   ],
+   "p": "Energi terpakai = 12 V × 100 Ah × 50% = 600 Wh. Otonomi = 600 Wh / 12 W = 50 jam."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "UPS pada server pengolahan data di kantor berfungsi terutama untuk …",
+   "o": [
+    "menjaga catu daya saat PLN padam hingga genset menyala atau sistem dimatikan aman",
+    "meningkatkan kecepatan prosesor server saat beban tinggi",
+    "menggantikan genset secara permanen selama berhari-hari",
+    "mengurangi tagihan listrik bulanan kantor",
+    "melindungi server dari serangan siber"
+   ],
+   "p": "UPS menyediakan daya cadangan jangka pendek dan meredam gangguan listrik, memberi waktu genset menyala atau shutdown terkendali."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Tegangan baterai 12 V yang terus menurun di bawah sekitar 11,5 V pada pagi hari, walaupun panel surya berfungsi, paling mungkin menandakan …",
+   "o": [
+    "kapasitas baterai menurun atau daya panel tidak mencukupi beban",
+    "sensor seismik terlalu peka terhadap getaran sehingga menarik arus lebih besar",
+    "GPS kehilangan sinyal satelit",
+    "kabel data terlalu panjang",
+    "laju sampel digitizer terlalu tinggi"
+   ],
+   "p": "Penurunan tegangan pagi hari menandakan energi malam tidak cukup diisi kembali, misalnya karena baterai menua (sulfasi), panel kotor atau ternaungi, atau beban melebihi rancangan."
+  },
+  {
+   "k": "T",
+   "t": "Grounding dan proteksi",
+   "q": "Nilai tahanan pentanahan (grounding) yang umumnya disarankan untuk peralatan elektronik di stasiun adalah …",
+   "o": [
+    "di bawah 5 ohm",
+    "di atas 100 ohm",
+    "tepat 50 ohm",
+    "di atas 1 megaohm",
+    "tidak perlu diukur"
+   ],
+   "p": "Tahanan pentanahan rendah (umumnya < 5 Ω, sebagian standar < 1 Ω untuk sistem sensitif) memastikan arus surja dan gangguan mengalir ke tanah dengan aman."
+  },
+  {
+   "k": "T",
+   "t": "Grounding dan proteksi",
+   "q": "Alat yang dipasang pada saluran listrik dan saluran data untuk melindungi peralatan dari tegangan lebih akibat sambaran petir tidak langsung adalah …",
+   "o": [
+    "surge protective device (arrester)",
+    "stabilizer tegangan",
+    "trafo step-up",
+    "relai waktu",
+    "pemutus arus bocor"
+   ],
+   "p": "SPD/arrester mengalirkan tegangan surja ke pentanahan. Stabilizer mengatur variasi tegangan lambat, bukan surja cepat."
+  },
+  {
+   "k": "T",
+   "t": "Grounding dan proteksi",
+   "q": "Alat ukur yang digunakan untuk mengukur tahanan pentanahan adalah …",
+   "o": [
+    "earth tester",
+    "osiloskop",
+    "luxmeter",
+    "multimeter pada mode frekuensi",
+    "termometer inframerah"
+   ],
+   "p": "Earth tester (misalnya metode tiga titik) mengukur tahanan elektroda pentanahan terhadap tanah sekitarnya."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Protokol yang umum digunakan untuk mengalirkan data seismik waktu nyata dari stasiun ke pusat pengolahan adalah …",
+   "o": [
+    "SeedLink",
+    "SMTP",
+    "Telnet",
+    "Modbus RTU",
+    "Bluetooth"
+   ],
+   "p": "SeedLink adalah protokol TCP untuk streaming paket miniSEED secara waktu nyata dan dipakai luas dengan SeisComP."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Keunggulan komunikasi VSAT untuk stasiun di daerah terpencil adalah …",
+   "o": [
+    "tidak bergantung pada infrastruktur jaringan darat",
+    "latensi lebih rendah daripada serat optik karena sinyal merambat di ruang hampa",
+    "tidak terpengaruh hujan lebat sama sekali",
+    "tidak memerlukan catu daya di stasiun",
+    "biaya operasional selalu paling murah"
+   ],
+   "p": "VSAT menjangkau lokasi tanpa jaringan darat. Kelemahannya latensi tinggi (satelit geostasioner) dan rain fade pada frekuensi tinggi seperti Ku-band."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Perintah jaringan yang paling sederhana untuk memeriksa apakah perangkat di stasiun dapat dijangkau dari pusat adalah …",
+   "o": [
+    "ping",
+    "chmod",
+    "tar",
+    "grep",
+    "crontab"
+   ],
+   "p": "ping mengirim paket ICMP echo untuk memeriksa konektivitas dan latensi. traceroute dapat dipakai untuk menelusuri jalur jaringan."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Mekanisme pada digitizer yang mencegah data hilang ketika jaringan putus sementara adalah …",
+   "o": [
+    "penyimpanan lokal dan pengiriman ulang data tertunda",
+    "penurunan laju sampel menjadi 1 sps",
+    "pengiriman data melalui SMS secara otomatis ke nomor petugas yang terdaftar",
+    "penghentian akuisisi sampai jaringan pulih",
+    "kompresi data dengan format JPEG"
+   ],
+   "p": "Digitizer menyimpan data di memori lokal (ring buffer atau kartu memori) dan mengirim data tertunda (backfill) setelah koneksi pulih."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Pada pengalamatan IPv4, subnet mask 255.255.255.0 menyediakan jumlah alamat host yang dapat dipakai sebanyak …",
+   "o": [
+    "254",
+    "256",
+    "255",
+    "128",
+    "65.534"
+   ],
+   "p": "Subnet /24 memiliki 256 alamat, dikurangi alamat jaringan dan broadcast sehingga 254 alamat host."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi data",
+   "q": "Untuk mengamankan akses jarak jauh ke digitizer di stasiun, praktik yang tepat adalah …",
+   "o": [
+    "memakai VPN atau SSH dan mengganti kata sandi bawaan",
+    "membuka semua port ke internet agar mudah diakses",
+    "memakai kata sandi bawaan pabrik agar mudah diingat",
+    "menonaktifkan firewall agar data lancar",
+    "membagikan kata sandi di grup percakapan tim"
+   ],
+   "p": "Akses melalui VPN/SSH, kata sandi kuat, dan pembatasan port mengurangi risiko perangkat stasiun diambil alih pihak tidak berwenang."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas data",
+   "q": "Kurva PSD (power spectral density) rekaman stasiun dibandingkan dengan model NLNM dan NHNM untuk …",
+   "o": [
+    "menilai tingkat derau stasiun relatif terhadap batas derau global",
+    "menentukan magnitudo gempa yang terekam",
+    "menghitung lokasi episenter gempa lokal",
+    "mengukur ketinggian stasiun di atas permukaan laut dari amplitudo derau",
+    "menentukan arah utara sensor"
+   ],
+   "p": "New Low/High Noise Model (Peterson, 1993) adalah batas bawah dan atas derau seismik global. PSD/PDF stasiun yang jauh di atas NHNM menandakan masalah lokasi atau instrumen."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas data",
+   "q": "Puncak derau yang muncul pada periode sekitar 4–8 detik di rekaman stasiun dekat pantai umumnya disebabkan oleh …",
+   "o": [
+    "mikroseismik sekunder dari gelombang laut",
+    "derau listrik jala-jala 50 Hz",
+    "aktivitas lalu lintas kendaraan",
+    "variasi suhu harian",
+    "gangguan sinyal GPS"
+   ],
+   "p": "Mikroseismik sekunder (double-frequency) berasal dari interaksi gelombang laut dan berada di sekitar 0,1–0,3 Hz. Derau kendaraan dan manusia berada di frekuensi tinggi (> 1 Hz)."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas data",
+   "q": "Pola derau yang meningkat pada siang hari dan menurun pada malam hari di frekuensi tinggi (lebih dari 1 Hz) menunjukkan sumber derau …",
+   "o": [
+    "aktivitas manusia (cultural noise)",
+    "mikroseismik primer",
+    "pasang surut bumi",
+    "osilasi bebas bumi",
+    "gelombang Rayleigh teleseismik"
+   ],
+   "p": "Derau budaya dari lalu lintas, mesin, dan aktivitas manusia bersiklus harian dan dominan pada frekuensi tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas data",
+   "q": "Data seismik yang tampak terpotong datar pada nilai maksimum saat gempa kuat disebut …",
+   "o": [
+    "clipping (saturasi)",
+    "aliasing",
+    "spike tunggal",
+    "gap data",
+    "drift waktu"
+   ],
+   "p": "Clipping terjadi saat sinyal melebihi rentang ukur sensor atau digitizer. Pada kondisi itu akselerograf dipakai untuk melengkapi data."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas data",
+   "q": "Indikator availability data stasiun dihitung sebagai …",
+   "o": [
+    "persentase data yang diterima terhadap data yang seharusnya",
+    "jumlah gempa yang terekam dalam sebulan dibagi jumlah gempa di katalog nasional",
+    "jumlah kanal yang terpasang di stasiun",
+    "waktu tempuh petugas ke stasiun",
+    "rata-rata amplitudo derau harian"
+   ],
+   "p": "Availability = data diterima / data seharusnya × 100%. Indikator ini menjadi ukuran kinerja jaringan dan dasar prioritas pemeliharaan."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Pemeliharaan yang dilakukan secara terjadwal untuk mencegah kerusakan, misalnya pembersihan panel surya dan pemeriksaan baterai, disebut pemeliharaan …",
+   "o": [
+    "preventif",
+    "korektif",
+    "darurat",
+    "reaktif",
+    "overhaul"
+   ],
+   "p": "Pemeliharaan preventif mencegah kegagalan sebelum terjadi. Pemeliharaan korektif dilakukan setelah ada kerusakan."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Dokumen yang paling penting diperbarui setelah petugas mengganti sensor di stasiun adalah …",
+   "o": [
+    "metadata stasiun (respons, nomor seri, tanggal berlaku)",
+    "jadwal piket kantor",
+    "laporan keuangan bulanan",
+    "inventaris alat tulis kantor",
+    "daftar hadir pegawai"
+   ],
+   "p": "Metadata yang tidak diperbarui menyebabkan konversi satuan dan analisis keliru. Epoch baru dengan respons dan nomor seri sensor pengganti harus dibuat."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Prinsip utama sebelum membuka panel listrik di stasiun untuk perbaikan adalah …",
+   "o": [
+    "memutus sumber listrik dan memastikan tidak bertegangan",
+    "memakai sarung tangan kain biasa",
+    "memastikan cuaca sedang hujan agar tanah lembap dan pentanahan lebih baik",
+    "meminta operator menyalakan semua beban",
+    "membuka panel dengan cepat agar tidak lama"
+   ],
+   "p": "Keselamatan kerja listrik: isolasi sumber (lock-out/tag-out), verifikasi bebas tegangan dengan alat ukur, dan memakai APD yang sesuai."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Lokasi yang paling baik untuk vault seismometer adalah …",
+   "o": [
+    "batuan dasar yang jauh dari jalan raya dan mesin",
+    "atap gedung kantor yang tinggi",
+    "dekat genset agar kabel listrik pendek",
+    "tepi pantai yang terkena ombak langsung agar mikroseismik terekam jelas",
+    "lantai dua bangunan bertingkat"
+   ],
+   "p": "Lokasi di atas batuan keras, jauh dari sumber derau budaya, angin, dan ombak menghasilkan derau rendah dan kualitas data terbaik."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Perangkat lunak yang lazim dipakai untuk memeriksa respons instrumen dan membuat plot PSD dari data miniSEED dengan bahasa Python adalah …",
+   "o": [
+    "ObsPy",
+    "Microsoft Excel",
+    "AutoCAD",
+    "Photoshop",
+    "WordPress"
+   ],
+   "p": "ObsPy menyediakan pembacaan miniSEED dan StationXML, koreksi respons, serta modul PPSD untuk analisis derau stasiun."
+  },
+  {
+   "k": "T",
+   "t": "Radar dan sensor lain",
+   "q": "Tide gauge yang dipakai dalam pemantauan tsunami mengukur …",
+   "o": [
+    "perubahan tinggi muka air laut",
+    "kecepatan arus permukaan",
+    "suhu muka laut",
+    "salinitas air laut",
+    "tekanan udara di atas laut"
+   ],
+   "p": "Tide gauge (radar, tekanan, atau pelampung) mengukur muka air laut. Data dengan resolusi waktu tinggi dipakai untuk konfirmasi tsunami."
+  },
+  {
+   "k": "T",
+   "t": "Radar dan sensor lain",
+   "q": "Sensor petir yang dipasang di stasiun geofisika umumnya mendeteksi …",
+   "o": [
+    "gelombang elektromagnetik dari pelepasan muatan petir",
+    "suara guntur dengan mikrofon",
+    "cahaya kilat dengan kamera biasa",
+    "perubahan suhu udara akibat petir",
+    "getaran tanah akibat sambaran"
+   ],
+   "p": "Sensor petir (VLF/LF) mendeteksi sinyal elektromagnetik (sferics) dari sambaran. Beberapa sensor digabung untuk lokasi dengan metode TOA atau arah datang."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan manajemen",
+   "q": "Menurut PermenPANRB 23/2023, Pengelola Instrumentasi MKG termasuk jabatan fungsional kategori …",
+   "o": [
+    "keahlian",
+    "keterampilan",
+    "pelaksana umum",
+    "struktural",
+    "pimpinan tinggi"
+   ],
+   "p": "PermenPANRB 23/2023 menetapkan Pengelola Instrumentasi MKG sebagai JF kategori keahlian (Ahli Pertama hingga Ahli Madya/Utama sesuai ketentuan), sedangkan Pranata MKG kategori keterampilan."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan manajemen",
+   "q": "Barang milik negara berupa peralatan stasiun yang rusak berat dan tidak ekonomis diperbaiki harus …",
+   "o": [
+    "diusulkan penghapusan sesuai prosedur pengelolaan BMN",
+    "dibuang langsung ke tempat sampah",
+    "dibawa pulang petugas untuk dimanfaatkan sebagai suku cadang pribadi",
+    "dijual sendiri oleh pegawai stasiun",
+    "disimpan tanpa dicatat di gudang"
+   ],
+   "p": "Pengelolaan BMN mengatur penghapusan melalui usulan dan persetujuan pejabat berwenang. Pegawai tidak boleh membuang atau memiliki BMN secara pribadi."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan manajemen",
+   "q": "Sebelum menerima peralatan baru dari penyedia, panitia penerima harus melakukan …",
+   "o": [
+    "uji fungsi dan pemeriksaan kesesuaian spesifikasi kontrak",
+    "pemasangan langsung tanpa pemeriksaan",
+    "pembayaran penuh sebelum barang tiba",
+    "penyimpanan alat di gudang tanpa dibuka agar segel garansi tetap utuh",
+    "pemindahan alat ke stasiun lain"
+   ],
+   "p": "Pemeriksaan dan uji fungsi (acceptance test) memastikan barang sesuai spesifikasi kontrak sebelum berita acara serah terima ditandatangani."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan manajemen",
+   "q": "Rasio Mean Time Between Failures (MTBF) yang tinggi pada sebuah perangkat menunjukkan bahwa perangkat tersebut …",
+   "o": [
+    "jarang mengalami kegagalan",
+    "sering mengalami kegagalan",
+    "membutuhkan waktu perbaikan yang lama",
+    "memiliki harga yang mahal",
+    "mengonsumsi daya yang besar"
+   ],
+   "p": "MTBF adalah rata-rata waktu operasi di antara kegagalan. MTTR (Mean Time To Repair) menyatakan rata-rata waktu perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Penyedia barang menawarkan bonus perangkat tambahan untuk Anda pribadi bila Anda menandatangani berita acara serah terima walaupun satu sensor belum lulus uji fungsi. Anda …",
+   "o": [
+    "Menolak tawaran dan menunda tanda tangan sampai sensor lulus uji",
+    "Menandatangani karena sensor itu dapat diganti belakangan oleh penyedia",
+    "Menerima bonus untuk inventaris kantor dan menandatangani berita acara",
+    "Menolak bonus, tetapi tetap menandatangani agar pengadaan tidak terlambat",
+    "Menyerahkan keputusan kepada anggota panitia lain agar Anda tidak terlibat"
+   ],
+   "p": "Integritas dalam pengadaan berarti menolak pemberian dan memastikan serah terima hanya dilakukan bila barang sesuai kontrak."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Laporan perjalanan dinas pemeliharaan Anda mencantumkan tiga hari, padahal pekerjaan selesai dalam dua hari dan Anda pulang lebih cepat. Anda …",
+   "o": [
+    "Melaporkan durasi yang sebenarnya dan menyesuaikan biayanya",
+    "Tetap melaporkan tiga hari karena sudah disetujui dalam surat tugas",
+    "Melaporkan tiga hari karena hari ketiga dipakai untuk menyusun laporan",
+    "Melaporkan dua hari tetapi tetap mengklaim seluruh uang harian",
+    "Bertanya kepada rekan bagaimana biasanya hal seperti ini dilaporkan"
+   ],
+   "p": "Pertanggungjawaban perjalanan dinas harus sesuai fakta. Kelebihan biaya dikembalikan atau disesuaikan sesuai ketentuan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda tidak sengaja merusak konektor digitizer saat pemeliharaan sehingga stasiun mati satu hari. Anda …",
+   "o": [
+    "Melaporkan kejadian apa adanya dan mengusulkan perbaikan segera",
+    "Menyebutkan dalam laporan bahwa kerusakan terjadi karena petir",
+    "Memperbaiki diam-diam dan tidak mencantumkan kejadian dalam laporan",
+    "Menunggu ada yang menanyakan sebelum menjelaskan kejadiannya",
+    "Menyalahkan kualitas konektor dari penyedia dalam laporan pemeliharaan"
+   ],
+   "p": "Mengakui kesalahan secara jujur memungkinkan analisis penyebab dan perbaikan prosedur, serta menjaga kepercayaan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim operasional mengeluh data stasiun sering terlambat, sementara tim jaringan menyalahkan peralatan stasiun. Sebagai pengelola instrumentasi Anda …",
+   "o": [
+    "Mengajak kedua tim menelusuri bersama log jaringan dan log perangkat",
+    "Menyatakan bahwa peralatan stasiun baik sehingga masalah ada di jaringan",
+    "Menunggu salah satu tim membuktikan penyebabnya terlebih dahulu",
+    "Mengganti semua digitizer agar tidak lagi disalahkan oleh tim jaringan",
+    "Melaporkan perselisihan kedua tim kepada pimpinan untuk diputuskan"
+   ],
+   "p": "Kerjasama lintas tim dalam pemecahan masalah dilakukan dengan analisis bersama berbasis data, bukan saling menyalahkan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Rekan teknisi dari stasiun lain meminta bantuan konfigurasi digitizer melalui telepon ketika Anda sedang menyusun laporan. Anda …",
+   "o": [
+    "Membantu sejauh bisa lalu menyepakati waktu lanjutan bila perlu",
+    "Menolak karena laporan Anda harus selesai hari ini",
+    "Memintanya membaca manual sendiri karena semua jawabannya ada di sana",
+    "Menyuruhnya menghubungi penyedia alat karena itu tanggung jawab mereka",
+    "Membantu sambil menyampaikan bahwa sebenarnya Anda sangat sibuk"
+   ],
+   "p": "Kerjasama tetap memperhatikan prioritas kerja sendiri tetapi tidak menutup diri dari kebutuhan rekan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dalam tim pemasangan stasiun baru, seorang anggota selalu mengerjakan bagian termudah. Sebagai ketua tim Anda …",
+   "o": [
+    "Membagi tugas secara jelas dan bergilir sesuai kompetensi anggota",
+    "Membiarkan karena yang penting stasiun selesai dipasang",
+    "Mengerjakan sendiri bagian sulit agar pekerjaan cepat beres",
+    "Menegurnya di depan anggota tim lain agar menjadi pelajaran",
+    "Melaporkannya kepada atasan tanpa membicarakannya terlebih dahulu"
+   ],
+   "p": "Ketua tim menjaga keadilan beban kerja dengan pembagian tugas yang jelas dan pengembangan kompetensi anggota."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan meminta penjelasan mengapa 8 dari 40 stasiun mati selama musim hujan. Anda menyampaikan …",
+   "o": [
+    "Ringkasan penyebab per stasiun, dampak, dan rencana perbaikan bertarget",
+    "Daftar teknis lengkap semua log perangkat tanpa ringkasan",
+    "Penjelasan bahwa cuaca buruk adalah penyebab yang tidak bisa dihindari setiap musim hujan",
+    "Penjelasan lisan singkat tanpa dokumen pendukung",
+    "Usulan penggantian semua stasiun tanpa analisis penyebab"
+   ],
+   "p": "Komunikasi kepada pimpinan efektif bila ringkas, berbasis data, dan menyertakan rencana tindak lanjut."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Penjaga lahan stasiun yang bukan pegawai BMKG sering mematikan panel listrik karena khawatir korsleting. Anda …",
+   "o": [
+    "Menjelaskan fungsi peralatan dengan bahasa sederhana dan memberi kontak darurat",
+    "Melarangnya memasuki area stasiun tanpa penjelasan",
+    "Memasang gembok pada panel tanpa memberi tahu penjaga",
+    "Meminta pemilik lahan mengganti penjaga tersebut",
+    "Membiarkan karena stasiun dapat menyala kembali sendiri"
+   ],
+   "p": "Membangun pemahaman pihak lokal melalui komunikasi yang jelas mencegah gangguan berulang dan menjaga hubungan baik."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menulis laporan gangguan stasiun untuk tim pusat. Isi laporan yang paling berguna adalah …",
+   "o": [
+    "Waktu kejadian, gejala, langkah yang sudah dicoba, dan hasilnya",
+    "Kesimpulan bahwa stasiun rusak total tanpa rincian pemeriksaan yang sudah dilakukan",
+    "Cerita perjalanan ke stasiun beserta foto pemandangan",
+    "Daftar keluhan terhadap kualitas peralatan dari penyedia",
+    "Permintaan alat baru tanpa uraian gangguan yang terjadi"
+   ],
+   "p": "Laporan teknis yang baik memudahkan penelusuran dengan memuat kronologi, gejala, tindakan, dan hasilnya."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target availability jaringan stasiun tahun ini 95%, sedangkan capaian semester pertama 88%. Anda …",
+   "o": [
+    "Menganalisis penyebab utama gangguan dan menyusun prioritas perbaikan",
+    "Menunggu semester kedua karena musim kemarau biasanya membuat availability lebih baik",
+    "Mengusulkan penurunan target menjadi 90% agar realistis",
+    "Menghapus stasiun bermasalah dari perhitungan availability",
+    "Meminta tambahan anggaran tanpa analisis penyebab"
+   ],
+   "p": "Orientasi pada hasil berarti menutup kesenjangan target dengan analisis penyebab dan tindakan prioritas, bukan mengubah target atau metrik."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Stasiun yang sama mati berulang kali karena baterai cepat habis. Perbaikan sementara selalu berhasil satu minggu. Anda …",
+   "o": [
+    "Menelusuri akar masalah dan merancang ulang sistem catu dayanya",
+    "Terus mengganti baterai setiap kali stasiun mati",
+    "Menambahkan stasiun itu ke daftar kunjungan rutin mingguan agar baterai selalu diganti",
+    "Menunggu anggaran penggantian stasiun secara keseluruhan",
+    "Memindahkan stasiun ke lokasi lain tanpa analisis"
+   ],
+   "p": "Hasil yang berkelanjutan dicapai dengan menangani akar masalah, misalnya kapasitas panel dan baterai yang tidak sesuai beban."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda menemukan cara konfigurasi yang mengurangi konsumsi daya digitizer 20% tanpa menurunkan kualitas data. Anda …",
+   "o": [
+    "Menguji di beberapa stasiun, mendokumentasikan, lalu mengusulkan penerapan luas",
+    "Menerapkan langsung di seluruh stasiun tanpa pengujian",
+    "Menyimpan cara itu untuk stasiun yang Anda kelola saja",
+    "Menunggu penyedia alat mengeluarkan pembaruan resmi",
+    "Menceritakannya kepada rekan tanpa dokumentasi"
+   ],
+   "p": "Inovasi yang berorientasi hasil diuji, didokumentasikan, dan diterapkan secara terkendali agar manfaatnya meluas."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemerintah daerah meminta stasiun AWS di kantor bupati yang rusak segera diperbaiki menjelang musim hujan. Suku cadang belum tersedia. Anda …",
+   "o": [
+    "Menjelaskan kondisi dan jadwal perbaikan serta menyediakan data alternatif",
+    "Menjanjikan perbaikan dalam dua hari walaupun suku cadang belum ada agar pemda tenang",
+    "Menyatakan bahwa perbaikan bukan prioritas kantor saat ini",
+    "Meminta pemerintah daerah membeli suku cadang sendiri",
+    "Tidak merespons sampai suku cadang tersedia"
+   ],
+   "p": "Pelayanan yang baik terbuka tentang kendala, memberi kepastian jadwal, dan menyediakan solusi sementara."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Perguruan tinggi ingin memasang sensor riset di lokasi stasiun BMKG. Anda …",
+   "o": [
+    "Memfasilitasi sesuai prosedur kerja sama dengan memastikan tidak mengganggu operasional",
+    "Menolak karena lokasi stasiun hanya untuk peralatan BMKG",
+    "Mengizinkan secara lisan tanpa perjanjian",
+    "Meminta imbalan pribadi untuk izin pemasangan",
+    "Menunda tanpa kepastian sampai ada surat dari pusat"
+   ],
+   "p": "Layanan kepada mitra difasilitasi melalui mekanisme resmi dengan memperhatikan keamanan operasional."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Warga melapor bahwa sirene peringatan dini di desanya berbunyi tanpa ada kejadian. Anda …",
+   "o": [
+    "Mencatat laporan, memeriksa log sistem, dan menginformasikan hasilnya kepada warga",
+    "Menganggap laporan itu tidak penting karena tidak ada korban",
+    "Mematikan sirene secara permanen agar tidak berbunyi lagi",
+    "Meminta warga melaporkan ke BPBD saja",
+    "Menyalahkan warga yang mungkin menekan tombol uji"
+   ],
+   "p": "Respons cepat dan transparan terhadap laporan gangguan menjaga kepercayaan masyarakat terhadap sistem peringatan dini."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Unit Anda akan menerima jenis digitizer baru yang belum pernah Anda tangani. Anda …",
+   "o": [
+    "Mempelajari manual, mengikuti pelatihan, dan mencoba di lingkungan uji",
+    "Menunggu teknisi penyedia datang memasang semuanya",
+    "Mengandalkan pengalaman dengan digitizer lama",
+    "Meminta rekan lain yang menangani alat baru tersebut karena ia lebih cepat memahami teknologi",
+    "Mempelajarinya setelah ada kerusakan di lapangan"
+   ],
+   "p": "Pengembangan diri yang proaktif menyiapkan kompetensi sebelum dibutuhkan di lapangan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknisi muda belum percaya diri melakukan perbaikan catu daya sendiri. Anda …",
+   "o": [
+    "Membimbingnya langsung di lapangan lalu bertahap memberi tanggung jawab",
+    "Selalu mengerjakan perbaikan sendiri agar hasilnya terjamin dan stasiun cepat menyala kembali",
+    "Memintanya membaca manual dan belajar sendiri",
+    "Menugaskannya mengerjakan sendiri tanpa pendampingan",
+    "Menyarankannya pindah ke bagian administrasi"
+   ],
+   "p": "Pengembangan orang lain dilakukan dengan pendampingan dan pemberian tanggung jawab bertahap."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda berhasil menyelesaikan masalah timing GPS yang sulit di stasiun terpencil. Langkah berikutnya …",
+   "o": [
+    "Mendokumentasikan langkah penyelesaian dalam basis pengetahuan tim",
+    "Menyimpan catatan di laptop pribadi untuk dipakai lagi",
+    "Menceritakan secara lisan di grup percakapan",
+    "Tidak perlu dicatat karena masalah sudah selesai",
+    "Melaporkan keberhasilan kepada atasan saja"
+   ],
+   "p": "Berbagi pengetahuan secara terdokumentasi memungkinkan rekan lain menyelesaikan masalah serupa dengan cepat."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Pusat memutuskan migrasi seluruh jaringan dari komunikasi VSAT ke jaringan seluler dan serat optik. Anda …",
+   "o": [
+    "Mendukung perubahan dengan memetakan stasiun yang siap dan yang berisiko",
+    "Menolak karena VSAT sudah terbukti andal selama ini",
+    "Menjalankan migrasi sesuai jadwal pusat tanpa mempertimbangkan cakupan sinyal di tiap lokasi",
+    "Menunggu stasiun lain bermigrasi terlebih dahulu",
+    "Mengeluhkan beban kerja tambahan kepada rekan"
+   ],
+   "p": "Mengelola perubahan berarti mendukung arah organisasi sambil mengidentifikasi risiko pelaksanaan dan menyampaikannya secara konstruktif."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Prosedur pemeliharaan baru mewajibkan setiap kunjungan stasiun didokumentasikan secara digital. Beberapa teknisi senior menolak. Anda …",
+   "o": [
+    "Mendemonstrasikan kemudahannya dan membantu mereka mencoba",
+    "Membiarkan teknisi senior memakai cara lama",
+    "Melaporkan nama teknisi yang menolak kepada pimpinan",
+    "Mengisi dokumentasi untuk mereka agar target tercapai",
+    "Mengusulkan agar prosedur baru dibatalkan"
+   ],
+   "p": "Membantu rekan beradaptasi melalui contoh dan dukungan langsung adalah inti mengelola perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Standar format metadata berubah dari dataless SEED ke StationXML. Anda …",
+   "o": [
+    "Mempelajari format baru dan mengonversi metadata dengan pemeriksaan ulang",
+    "Tetap memakai format lama sampai sistem lama dimatikan karena konversi berisiko merusak metadata",
+    "Meminta pusat mengonversi metadata stasiun Anda",
+    "Mengonversi otomatis tanpa memeriksa hasilnya",
+    "Menunggu pelatihan khusus sebelum melakukan apa pun"
+   ],
+   "p": "Adaptasi terhadap perubahan standar dilakukan dengan mempelajari dan menerapkannya secara cermat."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua stasiun mati bersamaan: satu stasiun dekat zona subduksi aktif yang penting untuk peringatan tsunami, dan satu stasiun yang lebih dekat dari kantor. Anda …",
+   "o": [
+    "Memprioritaskan stasiun yang paling penting bagi peringatan dini",
+    "Memperbaiki stasiun yang dekat terlebih dahulu karena cepat selesai",
+    "Menunggu kedua stasiun dapat dikunjungi dalam satu perjalanan",
+    "Memperbaiki stasiun yang paling lama mati",
+    "Meminta pimpinan memilih tanpa memberi rekomendasi"
+   ],
+   "p": "Keputusan prioritas didasarkan pada dampak terhadap layanan utama, yaitu peringatan dini gempa dan tsunami."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Saat di lapangan, Anda mendapati kabel sensor digigit hewan. Suku cadang resmi tidak tersedia, tetapi ada kabel umum yang spesifikasinya mendekati. Anda …",
+   "o": [
+    "Memasang sambungan sementara yang aman, mencatatnya, dan menjadwalkan penggantian resmi",
+    "Kembali ke kantor dan membiarkan stasiun mati sampai suku cadang datang",
+    "Memasang kabel umum secara permanen tanpa mencatatnya",
+    "Menyambung kabel dengan isolasi seadanya tanpa pengujian",
+    "Meminta penjaga lahan mencari kabel di toko terdekat"
+   ],
+   "p": "Keputusan lapangan menimbang pemulihan layanan secepatnya dengan keamanan dan dokumentasi yang memadai."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Penyedia menawarkan dua sensor: A lebih murah tetapi derau lebih tinggi, B lebih mahal dengan derau rendah. Lokasi stasiun berderau tinggi karena dekat jalan. Anda merekomendasikan …",
+   "o": [
+    "Mempertimbangkan kebutuhan lokasi, biaya, dan manfaat secara terukur",
+    "Selalu memilih sensor termahal karena kualitasnya pasti terbaik dan umur pakainya lebih panjang",
+    "Memilih sensor termurah karena anggaran selalu terbatas",
+    "Memilih sensor yang paling banyak dipakai stasiun lain",
+    "Menyerahkan pilihan kepada penyedia"
+   ],
+   "p": "Keputusan teknis yang baik membandingkan manfaat dan biaya sesuai kondisi; di lokasi berderau tinggi, keunggulan sensor derau rendah tidak termanfaatkan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Teknisi penyedia alat hanya dapat dihubungi melalui surel berbahasa Inggris, sedangkan masalah stasiun perlu segera dijelaskan. Anda …",
+   "o": [
+    "Menulis uraian singkat dan jelas dengan log serta foto pendukung",
+    "Menunggu rekan yang lebih fasih berbahasa Inggris kembali dari cuti",
+    "Menelepon kantor penyedia di Indonesia dan meminta mereka menebak masalahnya",
+    "Mengirim seluruh berkas log mentah tanpa penjelasan agar mereka menganalisis sendiri",
+    "Mengirim surel sangat singkat bahwa alat rusak dan meminta penggantian"
+   ],
+   "p": "Komunikasi teknis yang efektif menyampaikan informasi penting secara ringkas dan didukung bukti, walaupun dalam bahasa asing, sehingga masalah cepat dipahami."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Stasiun baru akan dibangun di tanah milik masyarakat adat. Anda …",
+   "o": [
+    "Melibatkan tokoh adat dalam musyawarah sejak tahap perencanaan",
+    "Membangun dulu lalu meminta izin setelah stasiun selesai",
+    "Meminta pemerintah daerah memutuskan lokasi tanpa melibatkan warga agar proses lebih cepat",
+    "Memilih lokasi lain tanpa berdialog dengan masyarakat",
+    "Memberikan uang kepada warga agar tidak keberatan"
+   ],
+   "p": "Menghormati hak dan peran masyarakat adat melalui musyawarah membangun kepercayaan dan keberlanjutan stasiun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim pemeliharaan Anda terdiri dari pegawai berbagai agama. Jadwal kunjungan lapangan bertepatan dengan hari ibadah salah satu anggota. Anda …",
+   "o": [
+    "Menyusun jadwal yang memberi kesempatan anggota menjalankan ibadahnya",
+    "Tetap berangkat sesuai jadwal karena pekerjaan mendesak dan ibadah dapat dilakukan di lokasi",
+    "Meminta anggota itu tidak ikut kunjungan lapangan",
+    "Membiarkan anggota itu mengatur sendiri tanpa dukungan",
+    "Mengganti anggota itu secara permanen dari tim"
+   ],
+   "p": "Pengaturan kerja yang menghormati kebebasan beribadah memperkuat kebersamaan tim."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Di lokasi stasiun terpencil, warga meminta bantuan mengisi daya telepon dari panel surya stasiun. Daya stasiun terbatas. Anda …",
+   "o": [
+    "Menjelaskan keterbatasan dengan ramah dan mencari solusi yang tidak mengganggu stasiun",
+    "Mengizinkan semua warga mengisi daya kapan saja",
+    "Menolak dengan tegas tanpa penjelasan",
+    "Mengunci area stasiun agar warga tidak mendekat",
+    "Meminta warga membayar biaya listrik"
+   ],
+   "p": "Hubungan baik dengan warga dijaga melalui penjelasan yang ramah dan solusi yang seimbang."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi lokal yang Anda latih menggunakan bahasa daerah saat bekerja bersama warga. Anda …",
+   "o": [
+    "Menghargainya karena memperlancar komunikasi dengan warga",
+    "Melarangnya karena bahasa kerja harus bahasa Indonesia agar semua anggota tim memahami",
+    "Memintanya menerjemahkan setiap kalimat kepada Anda",
+    "Mengabaikan karena bukan urusan Anda",
+    "Menegurnya di depan warga"
+   ],
+   "p": "Bahasa daerah adalah kekayaan budaya yang dapat memperkuat hubungan dengan masyarakat setempat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam rapat teknis, peserta dari kantor pusat meremehkan masukan teknisi daerah. Sebagai moderator Anda …",
+   "o": [
+    "Memastikan semua masukan dibahas berdasarkan substansinya",
+    "Mengikuti pendapat peserta pusat karena lebih senior dan lebih memahami kebijakan nasional",
+    "Meminta teknisi daerah tidak berbicara lagi",
+    "Mengakhiri rapat lebih cepat",
+    "Membiarkan rapat berjalan apa adanya"
+   ],
+   "p": "Perlakuan setara terhadap semua peserta tanpa memandang asal unit adalah wujud sikap perekat bangsa."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Perlengkapan stasiun hilang dan beberapa pegawai langsung menuduh warga suku tertentu. Anda …",
+   "o": [
+    "Mengingatkan agar tidak menuduh tanpa bukti dan melapor sesuai prosedur",
+    "Ikut menduga suku tersebut karena kejadian serupa pernah terjadi di stasiun ini sebelumnya",
+    "Menyebarkan tuduhan tersebut di grup percakapan",
+    "Melarang warga suku tersebut mendekati stasiun",
+    "Diam saja agar tidak berselisih dengan rekan"
+   ],
+   "p": "Menolak prasangka berbasis identitas dan mengikuti prosedur hukum menjaga kerukunan dan keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat bertugas di daerah lain, Anda diundang ke acara adat oleh kepala kampung. Anda …",
+   "o": [
+    "Menghadiri dengan sopan dan mengikuti tata krama setempat",
+    "Menolak karena bukan bagian dari tugas",
+    "Hadir sebentar lalu pergi tanpa pamit",
+    "Hadir tetapi tidak mau mengikuti tata cara adat",
+    "Mengirim rekan untuk mewakili tanpa pemberitahuan"
+   ],
+   "p": "Menghormati undangan dan adat setempat membangun hubungan baik yang mendukung keberlangsungan stasiun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang rekan sering mengeluhkan makanan dan kebiasaan di daerah penugasan di depan warga. Anda …",
+   "o": [
+    "Mengingatkannya secara santun agar menghargai budaya setempat",
+    "Ikut mengeluh agar rekan merasa didukung",
+    "Membiarkannya karena itu pendapat pribadi",
+    "Melaporkannya kepada pimpinan tanpa menegur agar pimpinan yang memberi peringatan resmi",
+    "Menertawakan keluhannya bersama rekan lain"
+   ],
+   "p": "Menjaga sikap menghargai budaya setempat penting untuk hubungan baik instansi dengan masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Lowongan tenaga penjaga stasiun dibuka. Beberapa pegawai ingin merekrut kerabat mereka. Anda mengusulkan …",
+   "o": [
+    "Seleksi terbuka berdasarkan kriteria yang jelas, termasuk melibatkan warga sekitar",
+    "Merekrut kerabat pegawai karena lebih dapat dipercaya",
+    "Merekrut dari suku yang sama dengan mayoritas pegawai",
+    "Menunjuk langsung tanpa seleksi agar cepat",
+    "Membiarkan kepala stasiun memilih sesuai selera"
+   ],
+   "p": "Rekrutmen yang adil dan terbuka mencegah diskriminasi serta memperkuat penerimaan masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat pelatihan pemeliharaan, peserta dari daerah tertinggal kesulitan karena keterbatasan perangkat. Anda …",
+   "o": [
+    "Menyediakan pendampingan dan sarana tambahan agar semua dapat mengikuti",
+    "Melanjutkan sesuai jadwal karena semua peserta mendapat materi yang sama",
+    "Meminta peserta itu mengikuti pelatihan berikutnya",
+    "Memberikan materi tertulis saja kepada mereka",
+    "Mengurangi nilai peserta yang tertinggal"
+   ],
+   "p": "Memberi kesempatan setara dengan dukungan tambahan bagi yang membutuhkan adalah wujud keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang warga meminta Anda memihak kelompoknya dalam sengketa tanah di sekitar stasiun. Anda …",
+   "o": [
+    "Menjelaskan posisi netral BMKG dan menyarankan penyelesaian melalui jalur resmi",
+    "Memihak kelompok yang paling sering membantu stasiun agar hubungan baik dengan mereka terjaga",
+    "Memihak kelompok yang jumlahnya lebih besar",
+    "Memberi dukungan diam-diam kepada kedua kelompok",
+    "Menghentikan semua komunikasi dengan warga"
+   ],
+   "p": "Netralitas dan dorongan penyelesaian melalui jalur resmi menjaga posisi instansi dan kerukunan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penjaga stasiun dari kampung setempat belum pernah diajak dalam acara syukuran kantor. Anda …",
+   "o": [
+    "Mengundangnya sebagai bagian dari keluarga besar kantor",
+    "Tidak mengundang karena ia bukan pegawai",
+    "Mengirimkan makanan tanpa mengundangnya",
+    "Mengundangnya hanya bila ada kursi tersisa",
+    "Menyerahkan keputusan kepada panitia"
+   ],
+   "p": "Menghargai dan melibatkan semua pihak yang berkontribusi mempererat hubungan dan rasa kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Video kegiatan stasiun yang akan diunggah ke media sosial memuat ritual adat warga. Anda …",
+   "o": [
+    "Meminta izin tokoh adat sebelum mengunggah dan menampilkannya dengan hormat",
+    "Langsung mengunggah karena kegiatan terjadi di tempat umum dan dapat disaksikan siapa saja",
+    "Memotong bagian ritual tanpa memberi tahu warga",
+    "Menambahkan komentar lucu agar video menarik",
+    "Tidak mengunggah apa pun selamanya"
+   ],
+   "p": "Menghormati budaya mencakup meminta izin dan menampilkan kegiatan adat secara pantas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim gabungan pemasangan sirene tsunami terdiri dari pegawai BMKG, BPBD, dan relawan dari berbagai organisasi keagamaan. Anda …",
+   "o": [
+    "Membangun kerja sama atas dasar tujuan bersama keselamatan warga",
+    "Membagi tugas berdasarkan latar belakang organisasi keagamaan agar setiap kelompok mendapat peran",
+    "Mengutamakan relawan dari organisasi yang dikenal",
+    "Membatasi peran relawan agar tidak terjadi perbedaan pendapat",
+    "Bekerja hanya dengan sesama pegawai BMKG"
+   ],
+   "p": "Kerja sama lintas latar belakang atas dasar tujuan bersama adalah wujud nyata perekat bangsa."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang teknisi baru dari luar Papua ragu bekerja di lokasi terpencil karena stereotip negatif yang ia dengar. Anda …",
+   "o": [
+    "Mengenalkannya kepada warga dan berbagi pengalaman positif bekerja di sana",
+    "Menugaskannya di kantor saja tanpa kunjungan lapangan sampai ia benar-benar merasa siap bertugas",
+    "Menugaskannya di kantor saja tanpa kunjungan lapangan",
+    "Membiarkannya membentuk pendapat sendiri",
+    "Mengejek keraguannya di depan rekan"
+   ],
+   "p": "Meluruskan stereotip melalui pengalaman langsung membangun saling pengertian antarbudaya."
+  }
+ ]
+}
