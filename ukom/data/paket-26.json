@@ -1,0 +1,1309 @@
+{
+ "nomor": 26,
+ "judul": "Seismotektonik Papua dan Analisis Kegempaan",
+ "jabatan": "analis_geofisika",
+ "jenjang": "ahli_muda",
+ "tema": "Tatanan lempeng dan sesar aktif Papua, mekanisme fokus dan tensor momen, statistik kegempaan (Gutenberg-Richter, Omori, Båth), momen seismik dan dimensi sumber, GNSS dan defisit slip, transfer tegangan Coulomb, katalog dan magnitudo kelengkapan, serta dasar bahaya gempa probabilistik",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Tatanan tektonik",
+   "q": "Kecepatan relatif Lempeng Pasifik terhadap Lempeng Australia di sekitar Pulau Papua adalah sekitar …",
+   "o": [
+    "10–11 cm/tahun",
+    "1 mm/tahun",
+    "1–2 cm/tahun yang hampir seluruhnya diserap oleh satu sesar di Pegunungan Tengah",
+    "50 cm/tahun",
+    "100 m/tahun"
+   ],
+   "p": "Gerak miring yang cepat ini dibagi ke penunjaman di utara, sesar geser, dan pemendekan di daratan Papua."
+  },
+  {
+   "k": "T",
+   "t": "Tatanan tektonik",
+   "q": "Gerak miring (oblique) antara dua lempeng sering terbagi menjadi komponen tegak lurus dan sejajar batas. Konsep ini disebut …",
+   "o": [
+    "partisi regangan (strain partitioning)",
+    "isostasi",
+    "pelapukan",
+    "pemekaran dasar samudra murni yang terjadi di tengah benua",
+    "subsidensi termal"
+   ],
+   "p": "Di Papua, komponen tegak lurus diserap oleh penunjaman dan sesar naik, sedangkan komponen sejajar oleh sesar geser besar."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Sesar Sorong yang melintas di bagian utara Kepala Burung hingga ke arah Kepulauan Sula merupakan sesar …",
+   "o": [
+    "geser mengiri (sinistral)",
+    "normal murni",
+    "naik berkemiringan landai yang membentuk palung laut dalam di selatan Kepala Burung",
+    "geser menganan yang terbentuk akibat pemekaran Laut Arafura",
+    "tidak aktif sejak Paleozoikum"
+   ],
+   "p": "Sesar Sorong mengakomodasi sebagian komponen geser gerak Pasifik–Australia ke arah barat."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Sesar Tarera-Aiduna di sekitar leher Kepala Burung bagian selatan (wilayah Kaimana) adalah sesar …",
+   "o": [
+    "geser mengiri",
+    "normal yang membentuk lembah Baliem",
+    "naik yang menunjamkan Lempeng Pasifik",
+    "transform samudra di Laut Banda bagian dalam yang tidak berhubungan dengan daratan",
+    "fosil yang tidak lagi bergerak"
+   ],
+   "p": "Sesar ini menjadi batas selatan blok Kepala Burung dan menghubungkan deformasi Papua dengan busur Banda."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Jalur lipatan dan sesar naik di leher Kepala Burung yang terbentuk akibat pemendekan kerak disebut …",
+   "o": [
+    "Jalur Lipatan Lengguru",
+    "Palung Jawa",
+    "Sesar Palu-Koro",
+    "Sesar Semangko yang memanjang hingga Teluk Cenderawasih",
+    "Busur Sunda"
+   ],
+   "p": "Lengguru merupakan sabuk lipatan-sesar naik di antara Teluk Bintuni dan Teluk Cenderawasih."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Struktur penunjaman di barat daya Kepala Burung yang merupakan bagian dari busur Banda bagian timur adalah …",
+   "o": [
+    "Palung Seram",
+    "Palung Mariana",
+    "Palung Jawa yang memanjang ke utara melewati Halmahera hingga Filipina",
+    "Palung Tonga",
+    "Sesar San Andreas"
+   ],
+   "p": "Palung Seram melengkung mengikuti busur Banda dan aktif secara seismik."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Wilayah dataran rendah Papua bagian selatan seperti Merauke umumnya memiliki kegempaan …",
+   "o": [
+    "rendah karena berada di kraton Australia yang relatif stabil",
+    "sangat tinggi akibat penunjaman di bawahnya",
+    "tertinggi di Indonesia karena dekat Palung Seram dan Sesar Sorong sekaligus",
+    "tidak dapat ditentukan",
+    "vulkanik dominan"
+   ],
+   "p": "Kegempaan terkonsentrasi di utara dan di Pegunungan Tengah; selatan merupakan tepian benua yang stabil."
+  },
+  {
+   "k": "T",
+   "t": "Sesar aktif",
+   "q": "Jalur lipatan Mamberamo di Papua bagian utara terbentuk akibat …",
+   "o": [
+    "kompresi antara blok di utara dan daratan Papua",
+    "pemekaran dasar samudra",
+    "aktivitas gunung api",
+    "erosi sungai yang mengendapkan sedimen tebal sehingga lapisan batuan terlipat oleh beratnya sendiri",
+    "pasang surut"
+   ],
+   "p": "Kompresi lanjutan menghasilkan lipatan dan sesar naik aktif di cekungan Mamberamo."
+  },
+  {
+   "k": "T",
+   "t": "Kedalaman",
+   "q": "Menurut klasifikasi umum, gempa dengan kedalaman 70–300 km disebut gempa …",
+   "o": [
+    "menengah",
+    "dangkal",
+    "dalam",
+    "permukaan",
+    "sangat dalam yang hanya terjadi di bawah kraton stabil"
+   ],
+   "p": "Dangkal < 70 km, menengah 70–300 km, dalam > 300 km."
+  },
+  {
+   "k": "T",
+   "t": "Kedalaman",
+   "q": "Zona kegempaan miring yang mengikuti lempeng yang menunjam disebut …",
+   "o": [
+    "zona Wadati-Benioff",
+    "zona Moho",
+    "zona bayangan",
+    "zona transisi mantel yang terletak tepat di bawah kerak samudra yang baru terbentuk",
+    "zona Fresnel"
+   ],
+   "p": "Sebaran hiposenter terhadap jarak dari palung menunjukkan geometri slab."
+  },
+  {
+   "k": "T",
+   "t": "Kedalaman",
+   "q": "Kedalaman gempa jauh dapat diperbaiki dengan memanfaatkan fase …",
+   "o": [
+    "pP dan sP",
+    "PKIKP",
+    "Lg",
+    "gelombang Love yang hanya terekam di stasiun lokal dekat episenter",
+    "T-phase"
+   ],
+   "p": "Selisih waktu pP − P bergantung pada kedalaman dan sedikit terpengaruh galat episenter."
+  },
+  {
+   "k": "T",
+   "t": "Kedalaman",
+   "q": "Diagram Wadati memplot S−P terhadap waktu tiba P. Bila Vp/Vs = 1,73, kemiringan garisnya adalah …",
+   "o": [
+    "0,73",
+    "1,73",
+    "0,58",
+    "2,73",
+    "1,00"
+   ],
+   "p": "S − P = (Vp/Vs − 1)(tP − t0), sehingga kemiringan 0,73. Titik potong dengan sumbu waktu memberi waktu asal."
+  },
+  {
+   "k": "T",
+   "t": "Mekanisme fokus",
+   "q": "Pada diagram beachball, sumbu P (tekanan) terletak di …",
+   "o": [
+    "tengah kuadran putih (dilatasi)",
+    "tengah kuadran gelap (kompresi)",
+    "di atas bidang nodal",
+    "di luar lingkaran proyeksi",
+    "selalu tepat di pusat lingkaran"
+   ],
+   "p": "Sumbu T berada di tengah kuadran kompresi (gelap), sumbu P di tengah kuadran dilatasi (putih)."
+  },
+  {
+   "k": "T",
+   "t": "Mekanisme fokus",
+   "q": "Menurut konvensi Aki-Richards, rake 90° menyatakan mekanisme …",
+   "o": [
+    "sesar naik",
+    "sesar normal",
+    "geser mengiri",
+    "geser menganan",
+    "ledakan"
+   ],
+   "p": "Rake 0° geser mengiri, 180° geser menganan, 90° naik, −90° normal."
+  },
+  {
+   "k": "T",
+   "t": "Mekanisme fokus",
+   "q": "Beachball dengan kuadran gelap di bagian tengah lingkaran proyeksi menunjukkan …",
+   "o": [
+    "sesar naik",
+    "sesar normal",
+    "sesar geser murni dengan bidang nodal vertikal",
+    "ledakan",
+    "implosi"
+   ],
+   "p": "Pada sesar naik, sumbu T mendekati vertikal sehingga pusat proyeksi berwarna gelap."
+  },
+  {
+   "k": "T",
+   "t": "Mekanisme fokus",
+   "q": "Untuk menentukan mana dari dua bidang nodal yang merupakan bidang sesar sebenarnya, dapat dipakai …",
+   "o": [
+    "sebaran gempa susulan dan peta sesar aktif",
+    "warna beachball",
+    "magnitudo lokal",
+    "nama stasiun terdekat",
+    "waktu asal gempa yang dihitung dari stasiun terjauh"
+   ],
+   "p": "InSAR, rupture directivity, dan geologi permukaan juga membantu mengatasi ambiguitas bidang nodal."
+  },
+  {
+   "k": "T",
+   "t": "Mekanisme fokus",
+   "q": "Gempa pada Sesar Sorong diharapkan memiliki mekanisme fokus …",
+   "o": [
+    "geser dengan bidang nodal hampir vertikal",
+    "normal",
+    "naik landai",
+    "ledakan isotropik yang khas untuk sesar geser besar di darat",
+    "CLVD murni"
+   ],
+   "p": "Mekanisme geser menunjukkan dua bidang nodal tegak yang saling tegak lurus."
+  },
+  {
+   "k": "T",
+   "t": "Tensor momen",
+   "q": "Komponen non-double-couple yang besar pada tensor momen gempa tektonik biasa sering menunjukkan …",
+   "o": [
+    "masalah inversi atau sumber yang kompleks",
+    "gempa sangat kecil",
+    "lokasi sempurna",
+    "kualitas data terbaik yang pernah diperoleh dari jaringan",
+    "kedalaman nol"
+   ],
+   "p": "Model kecepatan yang salah, sebaran stasiun buruk, atau rupture beberapa segmen dapat menghasilkan komponen CLVD."
+  },
+  {
+   "k": "T",
+   "t": "Tensor momen",
+   "q": "Perbedaan antara hiposenter dan sentroid adalah …",
+   "o": [
+    "hiposenter titik awal rupture, sentroid pusat pelepasan momen",
+    "keduanya selalu sama",
+    "sentroid titik awal rupture",
+    "hiposenter hanya untuk gempa dalam sedangkan sentroid hanya untuk gempa dangkal di kerak",
+    "tidak ada perbedaan"
+   ],
+   "p": "Untuk gempa besar, sentroid dapat berjarak puluhan kilometer dari hiposenter."
+  },
+  {
+   "k": "T",
+   "t": "Momen seismik",
+   "q": "Momen seismik skalar didefinisikan sebagai …",
+   "o": [
+    "M₀ = μ A D",
+    "M₀ = A / D",
+    "M₀ = log A",
+    "M₀ = μ / A yang dikalikan kecepatan gelombang P",
+    "M₀ = D²"
+   ],
+   "p": "μ modulus geser, A luas bidang rupture, D pergeseran rata-rata."
+  },
+  {
+   "k": "T",
+   "t": "Momen seismik",
+   "q": "Gempa dengan M₀ = 3 × 10¹⁹ N·m memiliki magnitudo momen sekitar …",
+   "o": [
+    "Mw 6,9",
+    "Mw 5,0",
+    "Mw 8,5",
+    "Mw 9,9",
+    "Mw 3,0"
+   ],
+   "p": "Mw = (2/3)(log₁₀ M₀ − 9,1) = (2/3)(19,48 − 9,1) ≈ 6,9."
+  },
+  {
+   "k": "T",
+   "t": "Momen seismik",
+   "q": "Bidang rupture 100 km × 20 km dengan slip rata-rata 2 m dan μ = 3 × 10¹⁰ Pa menghasilkan magnitudo sekitar …",
+   "o": [
+    "Mw 7,3",
+    "Mw 6,0",
+    "Mw 8,8",
+    "Mw 5,2",
+    "Mw 9,5"
+   ],
+   "p": "M₀ = 3×10¹⁰ × 2×10⁹ × 2 = 1,2×10²⁰ N·m, Mw = (2/3)(20,08 − 9,1) ≈ 7,3."
+  },
+  {
+   "k": "T",
+   "t": "Momen seismik",
+   "q": "Kenaikan magnitudo momen sebesar 2 satuan berarti energi seismik naik sekitar …",
+   "o": [
+    "1.000 kali",
+    "2 kali",
+    "20 kali",
+    "100 kali",
+    "1.000.000 kali"
+   ],
+   "p": "Setiap satu satuan magnitudo sekitar 32 kali energi, sehingga dua satuan ≈ 32² ≈ 1.000 kali."
+  },
+  {
+   "k": "T",
+   "t": "Momen seismik",
+   "q": "Magnitudo lokal (ML) kurang tepat untuk gempa besar karena …",
+   "o": [
+    "mengalami saturasi",
+    "selalu terlalu besar",
+    "tidak memakai amplitudo",
+    "hanya dihitung dari gelombang permukaan periode sangat panjang yang tidak terekam akselerometer",
+    "tidak bergantung jarak"
+   ],
+   "p": "ML diukur pada periode pendek sehingga tidak mewakili ukuran sumber gempa besar; Mw tidak saturasi."
+  },
+  {
+   "k": "T",
+   "t": "Dimensi sumber",
+   "q": "Menurut hubungan empiris (misalnya Wells dan Coppersmith), panjang rupture permukaan untuk gempa geser Mw 7 sekitar …",
+   "o": [
+    "puluhan kilometer (orde 50 km)",
+    "kurang dari 1 km",
+    "ribuan kilometer",
+    "selalu tepat 500 km",
+    "tidak dapat diperkirakan dari magnitudo"
+   ],
+   "p": "Hubungan skala dipakai untuk memperkirakan magnitudo maksimum dari panjang segmen sesar."
+  },
+  {
+   "k": "T",
+   "t": "Dimensi sumber",
+   "q": "Magnitudo maksimum segmen sesar dalam kajian bahaya biasanya diperkirakan dari …",
+   "o": [
+    "panjang dan lebar segmen melalui hubungan skala empiris",
+    "jumlah stasiun",
+    "warna peta geologi",
+    "nama sesar",
+    "kedalaman laut terdekat yang diukur kapal survei"
+   ],
+   "p": "Segmentasi sesar dan kemungkinan rupture multi-segmen perlu dipertimbangkan."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Hukum Gutenberg-Richter dinyatakan sebagai …",
+   "o": [
+    "log N = a − bM",
+    "N = a × M",
+    "M = a log N",
+    "log M = a − bN yang berlaku hanya untuk gempa dalam",
+    "N = konstan"
+   ],
+   "p": "N jumlah gempa ≥ M; nilai b di banyak wilayah sekitar 1."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Bila b = 1 dan dalam setahun terjadi 100 gempa M ≥ 4, jumlah gempa M ≥ 6 yang diharapkan per tahun adalah …",
+   "o": [
+    "1",
+    "10",
+    "50",
+    "100",
+    "0,01"
+   ],
+   "p": "Dua satuan magnitudo dengan b = 1 berarti jumlah turun 10² = 100 kali."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Nilai b yang rendah secara anomali di suatu segmen sering ditafsirkan sebagai …",
+   "o": [
+    "tingkat tegangan yang relatif tinggi",
+    "tegangan sangat rendah",
+    "tidak ada gempa",
+    "kesalahan selalu pada katalog sehingga harus dihapus tanpa analisis lebih lanjut",
+    "aktivitas gunung api pasti"
+   ],
+   "p": "Interpretasi harus hati-hati karena b juga dipengaruhi kelengkapan katalog dan metode perhitungan."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Magnitudo kelengkapan (Mc) katalog adalah …",
+   "o": [
+    "magnitudo terkecil yang hampir seluruh kejadiannya terekam",
+    "magnitudo gempa terbesar",
+    "magnitudo rata-rata",
+    "magnitudo yang selalu sama di seluruh wilayah dan sepanjang waktu tanpa bergantung jaringan",
+    "magnitudo gempa pertama"
+   ],
+   "p": "Mc bervariasi menurut ruang dan waktu; di Papua lebih tinggi karena jaringan lebih jarang."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Metode yang umum untuk memperkirakan Mc dari distribusi frekuensi-magnitudo adalah …",
+   "o": [
+    "kelengkungan maksimum (maximum curvature)",
+    "rata-rata waktu asal",
+    "jumlah stasiun",
+    "metode warna",
+    "kedalaman rata-rata"
+   ],
+   "p": "Metode ini mudah tetapi cenderung mengestimasi Mc sedikit terlalu rendah; koreksi kecil sering ditambahkan."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Hukum Omori menyatakan bahwa laju gempa susulan …",
+   "o": [
+    "menurun kira-kira berbanding terbalik dengan waktu sejak gempa utama",
+    "meningkat linear terhadap waktu",
+    "konstan",
+    "menurun eksponensial dalam satu jam lalu berhenti sepenuhnya",
+    "tidak berhubungan dengan waktu"
+   ],
+   "p": "Bentuk modifikasi: n(t) = K/(t + c)^p dengan p sekitar 1."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Hukum Båth menyatakan bahwa gempa susulan terbesar biasanya …",
+   "o": [
+    "sekitar 1,2 satuan magnitudo lebih kecil dari gempa utama",
+    "sama besar dengan gempa utama",
+    "lebih besar dari gempa utama",
+    "selalu 3 satuan lebih kecil",
+    "terjadi tepat sebulan setelah gempa utama"
+   ],
+   "p": "Ini rata-rata statistik; ada urutan gempa yang menyimpang."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Rangkaian gempa tanpa gempa utama yang jelas dan magnitudonya berdekatan disebut …",
+   "o": [
+    "gempa swarm",
+    "gempa susulan",
+    "foreshock",
+    "doublet yang selalu terdiri atas dua gempa tepat sama besar",
+    "gempa dalam"
+   ],
+   "p": "Swarm sering berkaitan dengan fluida, aktivitas vulkanik, atau slow slip."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Declustering katalog sebelum analisis bahaya probabilistik bertujuan …",
+   "o": [
+    "memisahkan gempa utama dari gempa pendahulu dan susulan",
+    "menghapus gempa besar",
+    "menambah gempa kecil",
+    "mengubah magnitudo semua gempa menjadi Mw agar seragam",
+    "menghapus gempa dalam"
+   ],
+   "p": "Model Poisson PSHA mengasumsikan kejadian independen; metode umum antara lain Gardner-Knopoff dan Reasenberg."
+  },
+  {
+   "k": "T",
+   "t": "Statistik kegempaan",
+   "q": "Penyeragaman magnitudo (homogenisasi) katalog diperlukan karena …",
+   "o": [
+    "katalog memuat berbagai jenis magnitudo dari sumber berbeda",
+    "magnitudo selalu sama",
+    "Mw tidak pernah dipakai",
+    "jumlah gempa terlalu sedikit sehingga perlu ditambah dengan gempa sintetis dari model",
+    "katalog tidak memiliki waktu"
+   ],
+   "p": "Relasi konversi mb, Ms, ML ke Mw dipakai agar statistik konsisten."
+  },
+  {
+   "k": "T",
+   "t": "Transfer tegangan",
+   "q": "Perubahan tegangan Coulomb (ΔCFS) positif pada suatu sesar setelah gempa berarti …",
+   "o": [
+    "sesar tersebut dibawa lebih dekat ke kegagalan",
+    "sesar menjadi lebih stabil",
+    "tidak ada pengaruh",
+    "sesar pasti akan pecah dalam satu hari dengan magnitudo yang sama dengan gempa utama",
+    "tegangan normal nol"
+   ],
+   "p": "Peningkatan sekitar 0,1 bar (0,01 MPa) atau lebih sering dikaitkan dengan peningkatan gempa susulan."
+  },
+  {
+   "k": "T",
+   "t": "Transfer tegangan",
+   "q": "Gempa ganda (doublet) dengan magnitudo serupa yang terjadi dalam waktu berdekatan di lokasi berdekatan dapat dijelaskan oleh …",
+   "o": [
+    "transfer tegangan dari gempa pertama ke segmen di dekatnya",
+    "kesalahan penentuan waktu",
+    "dua jaringan yang berbeda",
+    "pasang surut yang selalu menjadi penyebab utama gempa besar di kerak",
+    "aktivitas Matahari"
+   ],
+   "p": "Gempa pertama meningkatkan tegangan pada segmen tetangga yang sudah mendekati kegagalan."
+  },
+  {
+   "k": "T",
+   "t": "Geodesi",
+   "q": "Pengukuran GNSS kontinu di sekitar sesar aktif berguna untuk …",
+   "o": [
+    "mengukur akumulasi regangan dan laju geser sesar",
+    "mengukur curah hujan",
+    "menentukan magnitudo lokal",
+    "menggantikan seismometer sepenuhnya dalam deteksi gempa kecil di seluruh jaringan",
+    "mengukur suhu tanah"
+   ],
+   "p": "Profil kecepatan melintang sesar memberi laju geser jangka panjang dan kedalaman penguncian."
+  },
+  {
+   "k": "T",
+   "t": "Geodesi",
+   "q": "Sesar dengan laju geser 4 cm/tahun yang terkunci penuh selama 100 tahun mengakumulasi defisit slip sekitar …",
+   "o": [
+    "4 m",
+    "40 cm",
+    "40 m",
+    "4 cm",
+    "400 m"
+   ],
+   "p": "4 cm × 100 tahun = 400 cm = 4 m."
+  },
+  {
+   "k": "T",
+   "t": "Geodesi",
+   "q": "InSAR bermanfaat dalam analisis gempa karena …",
+   "o": [
+    "memetakan deformasi permukaan secara luas dan rinci",
+    "mengukur waktu tiba gelombang P",
+    "mengukur magnitudo lokal secara langsung",
+    "hanya bekerja di malam hari",
+    "menggantikan katalog gempa"
+   ],
+   "p": "Interferogram co-seismic membantu menentukan bidang sesar dan distribusi slip."
+  },
+  {
+   "k": "T",
+   "t": "Geodesi",
+   "q": "Slow slip event pada zona subduksi adalah …",
+   "o": [
+    "pergeseran lambat selama hari hingga bulan tanpa gelombang seismik kuat",
+    "gempa sangat besar yang terjadi dalam detik",
+    "longsoran bawah laut",
+    "tsunami lambat",
+    "letusan gunung api bawah laut yang berlangsung berbulan-bulan"
+   ],
+   "p": "Slow slip terdeteksi dengan GNSS dan sering disertai tremor tektonik."
+  },
+  {
+   "k": "T",
+   "t": "Paleoseismologi",
+   "q": "Paritan (trenching) melintang sesar aktif dilakukan untuk …",
+   "o": [
+    "mengetahui umur dan jumlah gempa purba",
+    "memasang seismometer",
+    "mengukur hujan",
+    "menurunkan air tanah",
+    "membuat jalan"
+   ],
+   "p": "Pentarikhan lapisan yang terpotong sesar memberi perkiraan periode ulang gempa."
+  },
+  {
+   "k": "T",
+   "t": "Paleoseismologi",
+   "q": "Teras pantai yang terangkat bertingkat di pesisir utara Papua dapat menunjukkan …",
+   "o": [
+    "pengangkatan tektonik berulang",
+    "penurunan muka laut global saja",
+    "erosi sungai",
+    "aktivitas manusia",
+    "bekas tsunami yang menimbun pantai dengan pasir"
+   ],
+   "p": "Pentarikhan karang terangkat memberi laju pengangkatan dan kejadian gempa masa lalu."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Celah seismik (seismic gap) adalah …",
+   "o": [
+    "segmen batas lempeng aktif yang lama tidak mengalami gempa besar",
+    "wilayah tanpa stasiun",
+    "daerah tanpa sesar",
+    "jarak antara dua stasiun",
+    "zona yang tidak mungkin mengalami gempa karena tegangannya sudah habis dilepaskan"
+   ],
+   "p": "Celah seismik dianggap berpotensi tinggi, tetapi konsep ini tidak dapat meramal waktu gempa."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Probabilitas terlampaui 10% dalam 50 tahun setara dengan periode ulang sekitar …",
+   "o": [
+    "475 tahun",
+    "50 tahun",
+    "2.475 tahun",
+    "10 tahun",
+    "5.000 tahun"
+   ],
+   "p": "T = −50 / ln(1 − 0,10) ≈ 475 tahun. Probabilitas 2% dalam 50 tahun ≈ 2.475 tahun."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Peta gempa SNI 1726:2019 untuk desain bangunan memakai gempa risiko-tertarget (MCER) yang berbasis bahaya dengan probabilitas …",
+   "o": [
+    "2% dalam 50 tahun",
+    "50% dalam 50 tahun",
+    "10% dalam 1 tahun",
+    "90% dalam 50 tahun",
+    "100% dalam 10 tahun"
+   ],
+   "p": "Peta Pusgen 2017 menjadi dasar peta SNI 1726:2019."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Analisis bahaya gempa probabilistik (PSHA) menggabungkan …",
+   "o": [
+    "model sumber, laju kejadian, dan GMPE beserta ketidakpastiannya",
+    "satu gempa terbesar saja",
+    "data hujan dan angin",
+    "jumlah penduduk dan nilai bangunan tanpa menghitung guncangan",
+    "hanya gempa yang pernah dirasakan"
+   ],
+   "p": "Pohon logika (logic tree) dipakai untuk memasukkan ketidakpastian epistemik."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Analisis deaggregasi dalam PSHA berguna untuk …",
+   "o": [
+    "mengetahui kombinasi magnitudo dan jarak yang paling berkontribusi",
+    "menghapus gempa kecil",
+    "membuat katalog",
+    "menentukan lokasi stasiun",
+    "menghitung waktu tiba tsunami yang paling cepat"
+   ],
+   "p": "Hasilnya dipakai untuk memilih gempa skenario dan rekaman untuk analisis struktur."
+  },
+  {
+   "k": "T",
+   "t": "Bahaya gempa",
+   "q": "Sumber gempa latar (background/areal) dalam PSHA dipakai untuk …",
+   "o": [
+    "gempa yang tidak dapat dikaitkan dengan sesar yang dipetakan",
+    "gempa di sesar yang sudah dipetakan dengan baik",
+    "gempa vulkanik saja",
+    "gempa di laut dalam yang tidak pernah dirasakan oleh penduduk mana pun",
+    "gempa buatan"
+   ],
+   "p": "Di Papua, sumber latar penting karena banyak sesar belum dipetakan rinci."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi gempa",
+   "q": "Lokasi gempa relatif dengan metode double-difference (misalnya hypoDD) memperbaiki …",
+   "o": [
+    "posisi relatif antar-gempa dalam kluster",
+    "magnitudo semua gempa",
+    "waktu asal absolut saja",
+    "mekanisme fokus",
+    "jumlah gempa yang tercatat dalam katalog nasional dan regional"
+   ],
+   "p": "Galat struktur kecepatan di sepanjang lintasan yang sama saling meniadakan sehingga struktur sesar tampak lebih tajam."
+  },
+  {
+   "k": "T",
+   "t": "Lokasi gempa",
+   "q": "Kedalaman gempa yang ditetapkan tetap (misalnya 10 km) dalam katalog biasanya berarti …",
+   "o": [
+    "kedalaman tidak dapat dikekang dengan baik oleh data",
+    "gempa pasti di 10 km",
+    "gempa terjadi di permukaan",
+    "kedalaman diukur langsung dengan bor",
+    "stasiun terdekat berada pada jarak tepat 10 km dari episenter"
+   ],
+   "p": "Tanpa stasiun dekat atau fase kedalaman, kedalaman sering ditetapkan sebagai nilai baku."
+  },
+  {
+   "k": "T",
+   "t": "Struktur kerak",
+   "q": "Ketebalan kerak di bawah Pegunungan Tengah Papua yang lebih besar dibanding dataran rendah sesuai dengan prinsip …",
+   "o": [
+    "isostasi",
+    "Omori",
+    "Gutenberg-Richter",
+    "Snell yang hanya berlaku untuk gelombang permukaan",
+    "Doppler"
+   ],
+   "p": "Pegunungan tinggi ditopang oleh akar kerak yang tebal."
+  },
+  {
+   "k": "T",
+   "t": "Struktur kerak",
+   "q": "Fungsi penerima (receiver function) dari rekaman telesismik di satu stasiun dipakai untuk …",
+   "o": [
+    "memperkirakan kedalaman Moho dan struktur di bawah stasiun",
+    "menghitung magnitudo lokal",
+    "menentukan waktu asal",
+    "mengukur hujan",
+    "menghitung panjang rupture gempa yang terjadi di sekitar stasiun"
+   ],
+   "p": "Konversi gelombang P ke S di batas lapisan menghasilkan fase Ps yang waktunya bergantung pada kedalaman batas."
+  },
+  {
+   "k": "T",
+   "t": "Analisis kejadian",
+   "q": "Langkah pertama yang tepat dalam laporan seismotektonik cepat setelah gempa merusak di Papua adalah …",
+   "o": [
+    "menghubungkan lokasi, kedalaman, dan mekanisme fokus dengan struktur tektonik setempat",
+    "menunggu laporan media",
+    "menyimpulkan sesar penyebab dari nama kota terdekat",
+    "memperkirakan waktu gempa berikutnya",
+    "menyalin laporan gempa lain"
+   ],
+   "p": "Interpretasi awal harus berbasis data dan dinyatakan sebagai hasil sementara."
+  },
+  {
+   "k": "T",
+   "t": "Analisis kejadian",
+   "q": "Gempa menengah (kedalaman 100 km) di bawah daratan Papua biasanya menimbulkan …",
+   "o": [
+    "guncangan yang dirasakan luas tetapi intensitas maksimum lebih rendah dibanding gempa dangkal bermagnitudo sama",
+    "tsunami besar",
+    "rupture permukaan panjang",
+    "kerusakan terkonsentrasi hanya di dekat episenter dengan intensitas maksimum yang lebih tinggi daripada gempa dangkal",
+    "tidak dirasakan sama sekali"
+   ],
+   "p": "Jarak hiposentral besar mengurangi guncangan maksimum, tetapi wilayah dirasakan menjadi luas."
+  },
+  {
+   "k": "T",
+   "t": "Analisis kejadian",
+   "q": "Menyatakan kepada publik bahwa gempa susulan 'tidak akan lebih besar' dari gempa utama adalah …",
+   "o": [
+    "tidak tepat karena gempa yang lebih besar tetap mungkin terjadi",
+    "selalu benar",
+    "sesuai hukum Båth secara pasti",
+    "kebijakan resmi",
+    "benar bila magnitudo gempa utama lebih dari 6"
+   ],
+   "p": "Komunikasi sebaiknya menyampaikan peluang dan anjuran keselamatan, bukan kepastian."
+  },
+  {
+   "k": "T",
+   "t": "Analisis kejadian",
+   "q": "Prakiraan gempa susulan operasional (OAF) seperti model Reasenberg-Jones memberikan …",
+   "o": [
+    "peluang gempa susulan dalam rentang magnitudo dan waktu tertentu",
+    "waktu pasti gempa berikutnya",
+    "lokasi pasti gempa susulan",
+    "jaminan tidak ada gempa besar",
+    "magnitudo pasti gempa susulan terbesar"
+   ],
+   "p": "Model menggabungkan hukum Gutenberg-Richter dan Omori dengan parameter yang diperbarui dari urutan berjalan."
+  },
+  {
+   "k": "T",
+   "t": "Analisis kejadian",
+   "q": "Bila mekanisme fokus gempa di Teluk Cenderawasih menunjukkan sesar geser, hal ini menunjukkan wilayah tersebut didominasi …",
+   "o": [
+    "komponen gerak sejajar batas lempeng",
+    "pemekaran murni",
+    "penunjaman tegak lurus",
+    "aktivitas gunung api",
+    "pengangkatan isostatik murni tanpa deformasi horizontal"
+   ],
+   "p": "Sesar geser mengakomodasi komponen gerak miring Pasifik–Australia yang sejajar batas."
+  },
+  {
+   "k": "T",
+   "t": "Tatanan tektonik",
+   "q": "Blok Kepala Burung Papua secara tektonik dibatasi di utara dan selatan oleh …",
+   "o": [
+    "Sesar Sorong dan Sesar Tarera-Aiduna",
+    "Palung Jawa dan Sesar Semangko",
+    "Sesar Palu-Koro dan Sesar Matano",
+    "Palung Mariana dan Palung Tonga yang berada di Pasifik barat",
+    "Sesar Lembang dan Sesar Cimandiri"
+   ],
+   "p": "Kedua sesar geser mengiri tersebut memisahkan Kepala Burung dari wilayah sekitarnya dan mengakomodasi gerak ke barat."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Wartawan mendesak Anda menyebutkan nama sesar penyebab gempa sebelum analisis selesai. Anda …",
+   "o": [
+    "Menyampaikan informasi yang sudah pasti dan menjanjikan pembaruan",
+    "Menyebut sesar terdekat agar berita cepat terbit",
+    "Menolak berbicara",
+    "Menebak",
+    "Meminta wartawan mencari sendiri"
+   ],
+   "p": "Informasi berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan kesalahan pada laporan seismotektonik yang sudah terbit. Anda …",
+   "o": [
+    "Melapor dan menerbitkan koreksi",
+    "Diam",
+    "Menunggu ditanya",
+    "Menghapus laporan dari situs tanpa penjelasan",
+    "Menyalahkan rekan yang menyusun"
+   ],
+   "p": "Tanggung jawab."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan menyalin gambar dari makalah tanpa menyebut sumber dalam laporan resmi. Anda …",
+   "o": [
+    "Mengingatkan untuk mencantumkan sumber",
+    "Membiarkan",
+    "Ikut menyalin",
+    "Melapor ke media",
+    "Menghapus gambar tanpa memberitahunya agar laporan aman dari tuduhan plagiat"
+   ],
+   "p": "Etika ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Badan Geologi dan BMKG memiliki interpretasi berbeda tentang sesar penyebab gempa. Anda …",
+   "o": [
+    "Mengusulkan diskusi bersama berbasis data",
+    "Mempertahankan interpretasi BMKG tanpa diskusi",
+    "Mengabaikan",
+    "Menyampaikan perbedaan ke media",
+    "Menunggu salah satu pihak mengalah"
+   ],
+   "p": "Kolaborasi antarinstansi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Universitas lokal meminta data gempa untuk penelitian sesar. Anda …",
+   "o": [
+    "Mendukung sesuai prosedur dan menawarkan kerja sama",
+    "Menolak",
+    "Memberikan data tanpa prosedur",
+    "Meminta imbalan",
+    "Menunda sampai penelitian internal selesai bertahun-tahun"
+   ],
+   "p": "Kerja sama riset."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim lapangan dan tim analisis tidak berbagi informasi saat survei pascagempa. Anda …",
+   "o": [
+    "Mengatur pertemuan harian singkat",
+    "Membiarkan",
+    "Melapor ke pimpinan",
+    "Bekerja sendiri",
+    "Meminta tim lapangan menyerahkan semua data setelah survei selesai"
+   ],
+   "p": "Koordinasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga bertanya apakah gempa besar akan terjadi minggu depan. Anda …",
+   "o": [
+    "Menjelaskan bahwa gempa belum dapat diramal dan memberi anjuran kesiapsiagaan",
+    "Memberi perkiraan tanggal",
+    "Menyatakan tidak akan ada gempa",
+    "Menolak menjawab",
+    "Menyarankan warga mengungsi sementara ke luar kota"
+   ],
+   "p": "Komunikasi jujur."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda diminta menjelaskan peta bahaya gempa kepada pemda. Anda …",
+   "o": [
+    "Menjelaskan arti peta dan penggunaannya untuk tata ruang",
+    "Menyerahkan peta tanpa penjelasan",
+    "Menjelaskan rumus PSHA",
+    "Menunda",
+    "Mengirim makalah ilmiah tentang metode pembuatan peta beserta seluruh lampiran perhitungannya"
+   ],
+   "p": "Komunikasi sesuai audiens."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Hoaks beredar bahwa gempa disebabkan aktivitas tambang. Anda …",
+   "o": [
+    "Memberi penjelasan ilmiah sederhana melalui kanal resmi",
+    "Mengabaikan",
+    "Membalas dengan emosi",
+    "Menyalahkan penyebar",
+    "Menyatakan pendapat pribadi di media sosial tanpa data"
+   ],
+   "p": "Meluruskan informasi."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Katalog gempa wilayah kerja Anda belum dihomogenkan. Anda …",
+   "o": [
+    "Menyusun rencana homogenisasi bertahap",
+    "Menunggu pusat",
+    "Mengabaikan",
+    "Memakai seadanya",
+    "Menyerahkan pekerjaan ke peneliti luar tanpa koordinasi"
+   ],
+   "p": "Inisiatif."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Laporan seismotektonik sering terlambat terbit. Anda …",
+   "o": [
+    "Menyiapkan templat dan peta dasar siap pakai",
+    "Bekerja lembur saja",
+    "Mengurangi isi laporan",
+    "Menyalahkan data",
+    "Meminta tenggat waktu diperpanjang setiap kali"
+   ],
+   "p": "Efisiensi."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Mekanisme fokus gempa kecil di wilayah Anda jarang dihitung. Anda …",
+   "o": [
+    "Mengembangkan prosedur inversi rutin dengan data lokal",
+    "Mengandalkan katalog global saja",
+    "Mengabaikan",
+    "Menunggu gempa besar",
+    "Menghitung hanya bila diminta pimpinan karena katalog global sudah memadai"
+   ],
+   "p": "Peningkatan layanan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Konsultan bangunan meminta informasi sesar aktif dekat lokasi proyek. Anda …",
+   "o": [
+    "Memberikan informasi resmi yang tersedia sesuai prosedur",
+    "Menolak",
+    "Memberi data pribadi",
+    "Meminta imbalan",
+    "Menyarankan mencari di internet karena informasi sesar sudah banyak tersedia"
+   ],
+   "p": "Layanan informasi."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah di dekat sesar aktif meminta sosialisasi. Anda …",
+   "o": [
+    "Menyusun sosialisasi dan latihan evakuasi bersama",
+    "Menolak",
+    "Mengirim brosur",
+    "Menunda",
+    "Menyampaikan materi teknis seismologi untuk guru"
+   ],
+   "p": "Edukasi kebencanaan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Banyak pertanyaan warga setelah gempa tidak terjawab. Anda …",
+   "o": [
+    "Mengusulkan daftar tanya jawab dan petugas khusus",
+    "Mengabaikan",
+    "Menjawab sesekali",
+    "Menutup kanal",
+    "Meminta warga membaca situs web saja karena semua informasi sudah diunggah"
+   ],
+   "p": "Pelayanan responsif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai analisis tensor momen. Anda …",
+   "o": [
+    "Belajar dari tutorial dan rekan berpengalaman",
+    "Menghindari tugas tersebut",
+    "Menunggu pelatihan formal",
+    "Memakai hasil global tanpa pemahaman",
+    "Meminta rekan mengerjakan selamanya"
+   ],
+   "p": "Belajar mandiri."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis baru kesulitan membaca beachball. Anda …",
+   "o": [
+    "Menjelaskan dengan contoh gempa lokal",
+    "Membiarkan",
+    "Menegur",
+    "Mengerjakan untuknya",
+    "Memberinya buku teks tebal dan memintanya membaca sendiri sampai paham"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mempresentasikan hasil penelitian di seminar nasional. Setelahnya Anda …",
+   "o": [
+    "Membagikan masukan dan materi kepada tim",
+    "Menyimpan sendiri",
+    "Tidak menindaklanjuti",
+    "Mengunggah foto saja",
+    "Menceritakan pengalaman perjalanan dan suasana kota tempat seminar berlangsung"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Peta sumber gempa nasional diperbarui dan berbeda dari yang biasa dipakai. Anda …",
+   "o": [
+    "Mempelajari perubahan dan menerapkannya",
+    "Tetap memakai peta lama",
+    "Menolak",
+    "Menunggu",
+    "Mengkritik peta baru tanpa membacanya karena peta lama sudah terbukti cukup"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Unit Anda beralih ke perangkat lunak inversi baru. Rekan enggan. Anda …",
+   "o": [
+    "Membantu pelatihan dan uji banding",
+    "Memaksa",
+    "Membiarkan",
+    "Mengeluh",
+    "Memakai perangkat lunak lama diam-diam"
+   ],
+   "p": "Mendukung perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Data mekanisme fokus dari dua lembaga berbeda signifikan. Anda …",
+   "o": [
+    "Memeriksa kualitas data dan menyampaikan ketidakpastian",
+    "Memilih yang paling cepat terbit",
+    "Merata-ratakan",
+    "Mengabaikan keduanya",
+    "Memilih hasil lembaga asing karena lebih terkenal"
+   ],
+   "p": "Keputusan berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Gempa swarm meningkat di dekat kota. Pimpinan meminta rekomendasi. Anda …",
+   "o": [
+    "Menyampaikan analisis, ketidakpastian, dan opsi tindakan",
+    "Menyatakan aman",
+    "Menyarankan evakuasi total",
+    "Menunggu",
+    "Menyarankan menunggu laporan media"
+   ],
+   "p": "Rekomendasi berbasis bukti."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta mencantumkan nama pimpinan sebagai penulis utama makalah yang tidak ia kerjakan. Anda …",
+   "o": [
+    "Menjelaskan etika kepengarangan dan menawarkan ucapan terima kasih",
+    "Menuruti",
+    "Menolak dengan keras",
+    "Mencantumkan diam-diam",
+    "Mencantumkan nama pimpinan karena hal itu sudah menjadi kebiasaan di banyak instansi"
+   ],
+   "p": "Etika kepengarangan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Jaringan seismik Papua Nugini menawarkan berbagi data waktu nyata. Anda …",
+   "o": [
+    "Mengusulkan kerja sama resmi melalui pimpinan",
+    "Menolak",
+    "Menerima secara pribadi",
+    "Mengabaikan",
+    "Menerima dan langsung memasukkan data ke sistem operasional tanpa uji maupun perjanjian"
+   ],
+   "p": "Kerja sama resmi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hasil analisis Anda menunjukkan gempa kemungkinan terjadi di sesar yang belum dipetakan. Anda …",
+   "o": [
+    "Melaporkan temuan dengan tingkat keyakinan yang jelas",
+    "Menunda sampai pasti",
+    "Mengaitkan dengan sesar terdekat yang sudah dipetakan",
+    "Menyimpannya",
+    "Langsung mengumumkan sesar baru ke media agar masyarakat segera waspada"
+   ],
+   "p": "Keputusan berbasis bukti."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat memiliki cerita lisan tentang gempa dan tsunami masa lalu. Anda …",
+   "o": [
+    "Mendokumentasikannya dengan hormat sebagai sumber informasi",
+    "Menganggap mitos",
+    "Mengabaikan",
+    "Menertawakan",
+    "Menyarankan cerita itu tidak lagi diceritakan"
+   ],
+   "p": "Menghargai pengetahuan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim survei pascagempa beranggotakan pegawai dari berbagai daerah. Anda …",
+   "o": [
+    "Membangun kerja sama dan saling menghormati",
+    "Membentuk kelompok sendiri",
+    "Mengabaikan",
+    "Membeda-bedakan",
+    "Membagi tugas berdasarkan asal daerah agar setiap kelompok bekerja dengan rekan sedaerah"
+   ],
+   "p": "Kerja tim beragam."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Bantuan pascagempa hanya diberikan ke kelompok tertentu. Anda …",
+   "o": [
+    "Melaporkan ke pihak berwenang",
+    "Membiarkan",
+    "Ikut",
+    "Menyebarkan",
+    "Mengurusi bantuan sendiri untuk kelompok lain"
+   ],
+   "p": "Keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kampung meminta penjelasan gempa dalam bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh setempat sebagai penerjemah",
+    "Menolak",
+    "Memakai istilah teknis",
+    "Mengabaikan",
+    "Meminta warga datang ke kantor kota"
+   ],
+   "p": "Komunikasi lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan mengejek kepercayaan lokal tentang gempa. Anda …",
+   "o": [
+    "Mengingatkan agar menghormati",
+    "Ikut mengejek",
+    "Diam",
+    "Menyebarkan",
+    "Menjelaskan bahwa kepercayaan itu salah di depan warga"
+   ],
+   "p": "Menghormati budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Survei pascagempa melewati tanah ulayat. Anda …",
+   "o": [
+    "Meminta izin kepada pemilik adat",
+    "Masuk tanpa izin",
+    "Membatalkan",
+    "Meminta aparat mengawal",
+    "Masuk diam-diam sebelum fajar agar tidak mengganggu warga"
+   ],
+   "p": "Menghormati hak adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama sedang berpuasa saat survei lapangan. Anda …",
+   "o": [
+    "Menyesuaikan jadwal kerja dan istirahat",
+    "Mengabaikan",
+    "Menyindir",
+    "Memintanya tidak ikut survei",
+    "Makan di depannya dengan sengaja untuk menguji kesabarannya"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengungsi dari berbagai suku tinggal di satu tenda pascagempa dan terjadi gesekan. Anda …",
+   "o": [
+    "Mendukung mediasi oleh tokoh masyarakat",
+    "Memihak",
+    "Mengabaikan",
+    "Memisahkan secara paksa",
+    "Menyarankan pengungsi pulang ke rumah yang rusak"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan tidak diikutsertakan dalam survei lapangan. Anda …",
+   "o": [
+    "Mengusulkan penugasan berdasarkan kompetensi",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memberinya tugas mengetik laporan"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Informasi gempa hanya disebarkan di kota besar. Anda …",
+   "o": [
+    "Mengusulkan penyebaran ke kampung melalui radio lokal",
+    "Membiarkan",
+    "Tidak peduli",
+    "Mengeluh",
+    "Menyarankan warga kampung membeli ponsel pintar"
+   ],
+   "p": "Pemerataan informasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup kantor dipakai menyebar ujaran kebencian pascagempa. Anda …",
+   "o": [
+    "Mengingatkan dan meluruskan",
+    "Ikut menyebar",
+    "Diam",
+    "Keluar",
+    "Membalas dengan ujaran serupa"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemuda kampung ingin membantu pemasangan sensor gempa. Anda …",
+   "o": [
+    "Melibatkan dan melatih mereka",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta bayaran",
+    "Memberi tugas mengangkat barang saja"
+   ],
+   "p": "Partisipasi masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan pendatang belum memahami kondisi sosial Papua saat survei. Anda …",
+   "o": [
+    "Memberi pengarahan budaya sebelum berangkat",
+    "Membiarkan",
+    "Menakut-nakuti",
+    "Mengabaikan",
+    "Menyarankannya tidak berbicara dengan warga"
+   ],
+   "p": "Kepekaan budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sosialisasi gempa tidak melibatkan gereja dan masjid setempat. Anda …",
+   "o": [
+    "Mengusulkan pelibatan tokoh agama",
+    "Membiarkan",
+    "Tidak peduli",
+    "Menunda",
+    "Mengundang satu agama saja yang paling banyak pemeluknya"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontribusi pengamat daerah tidak disebut dalam laporan nasional. Anda …",
+   "o": [
+    "Memastikan kontribusi mereka diakui",
+    "Membiarkan",
+    "Mengklaim",
+    "Diam",
+    "Menyebutkannya secara lisan saja dalam rapat internal"
+   ],
+   "p": "Pengakuan adil."
+  }
+ ]
+}
