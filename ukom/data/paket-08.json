@@ -8,28 +8,28 @@
   {
    "k": "T",
    "t": "Seismogram",
-   "q": "Gelombang yang pertama kali tercatat pada seismogram gempa lokal adalah gelombang …",
+   "q": "Gelombang permukaan yang menggerakkan partikel tanah secara elips pada bidang vertikal searah rambatan adalah gelombang …",
    "o": [
-    "P (primer)",
-    "S (sekunder) yang merambat lebih cepat",
-    "Love",
-    "Rayleigh yang merambat di permukaan",
-    "T"
+    "Rayleigh",
+    "Love yang menggerakkan partikel secara horizontal",
+    "P",
+    "S yang merupakan gelombang badan",
+    "Pn yang merambat di bawah Moho"
    ],
-   "p": "Gelombang P adalah gelombang kompresi dengan kecepatan tertinggi, sehingga tiba paling awal. Gelombang S lebih lambat, gelombang permukaan tiba sesudahnya."
+   "p": "Gelombang Rayleigh menggerakkan partikel secara elips retrograd pada bidang vertikal, sehingga terekam pada komponen vertikal dan radial. Gelombang Love bergerak horizontal tegak lurus arah rambat."
   },
   {
    "k": "T",
    "t": "Seismogram",
-   "q": "Selisih waktu tiba S dan P (S−P) sebesar 10 detik pada gempa lokal menunjukkan jarak hiposenter kira-kira …",
+   "q": "Selisih waktu tiba S dan P (S−P) sebesar 5 detik pada gempa lokal menunjukkan jarak hiposenter kira-kira …",
    "o": [
-    "80 km",
-    "10 km",
-    "800 km karena setiap detik setara dengan 80 km",
+    "40 km",
+    "5 km",
+    "400 km karena setiap detik setara dengan 80 km",
     "8 km",
-    "1.000 km"
+    "100 km"
    ],
-   "p": "Aturan praktis: jarak (km) ≈ 8 × (tS − tP) untuk kerak. 10 detik × 8 km/s ≈ 80 km."
+   "p": "Aturan praktis: jarak (km) ≈ 8 × (tS − tP) untuk kerak. 5 detik × 8 km/s ≈ 40 km."
   },
   {
    "k": "T",
