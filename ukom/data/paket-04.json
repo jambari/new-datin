@@ -1,0 +1,1309 @@
+{
+ "nomor": 4,
+ "judul": "Pengamatan Meteorologi Permukaan dan Udara Atas",
+ "jabatan": "pranata",
+ "jenjang": "mahir",
+ "tema": "Taman alat, pembacaan suhu, kelembapan, tekanan, angin, hujan, awan dan jarak pandang, sandi sinoptik dan METAR, pengamatan udara atas, serta pencatatan data",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Taman alat",
+   "q": "Taman alat meteorologi sebaiknya ditempatkan pada lahan …",
+   "o": [
+    "datar, terbuka, berumput pendek, jauh dari bangunan dan pohon",
+    "beraspal agar alat mudah dipasang dan tidak becek",
+    "di atap gedung agar terhindar dari gangguan orang",
+    "di bawah pohon rindang agar alat tidak cepat panas",
+    "di tepi sungai agar kelembapan selalu terukur tinggi dan mewakili kondisi basah"
+   ],
+   "p": "Lahan datar, terbuka, dan berumput pendek mewakili kondisi sekitar. Aspal dan bangunan mengubah suhu dan aliran angin sehingga data tidak representatif."
+  },
+  {
+   "k": "T",
+   "t": "Taman alat",
+   "q": "Pintu sangkar cuaca (Stevenson screen) di belahan bumi selatan dan dekat ekuator sebaiknya menghadap ke arah …",
+   "o": [
+    "selatan agar Matahari tidak masuk saat pintu dibuka",
+    "barat agar mudah dibuka pada sore hari",
+    "timur agar sensor cepat hangat pada pagi hari",
+    "utara agar cahaya masuk dan pembacaan jelas",
+    "arah mana saja karena tidak berpengaruh"
+   ],
+   "p": "Aturan umumnya pintu menghadap kutub (selatan untuk BBS). Di dekat ekuator Matahari dapat berada di utara atau selatan, sehingga pembukaan pintu harus singkat agar sensor tidak terkena radiasi langsung."
+  },
+  {
+   "k": "T",
+   "t": "Suhu",
+   "q": "Termometer maksimum menggunakan raksa dengan penyempitan pipa kapiler agar …",
+   "o": [
+    "kolom raksa tidak turun kembali setelah suhu menurun",
+    "raksa cepat bergerak ke bawah saat suhu turun",
+    "skala termometer dapat dibaca lebih besar",
+    "termometer tidak pecah saat suhu sangat tinggi pada siang hari yang terik",
+    "raksa tidak menguap di dalam pipa kapiler"
+   ],
+   "p": "Penyempitan (konstriksi) menahan kolom raksa sehingga menunjukkan suhu tertinggi. Setelah dibaca, termometer dikibaskan untuk mengembalikan raksa."
+  },
+  {
+   "k": "T",
+   "t": "Suhu",
+   "q": "Termometer minimum berisi alkohol dengan indeks kaca kecil di dalamnya. Nilai suhu minimum dibaca pada …",
+   "o": [
+    "ujung indeks yang terjauh dari reservoir",
+    "ujung kolom alkohol saat pembacaan",
+    "ujung indeks yang terdekat dengan reservoir",
+    "titik tengah indeks",
+    "pangkal reservoir alkohol"
+   ],
+   "p": "Saat suhu turun, meniskus alkohol menarik indeks ke arah reservoir; saat naik, indeks tertinggal. Suhu minimum dibaca pada ujung indeks yang terjauh dari reservoir."
+  },
+  {
+   "k": "T",
+   "t": "Suhu",
+   "q": "Termometer maksimum dan minimum disetel ulang (reset) pada …",
+   "o": [
+    "setiap jam pengamatan yang ditentukan setelah dibaca",
+    "setiap jam sekali tanpa membaca nilainya agar nilai ekstrem selalu terbaru",
+    "seminggu sekali saat pemeliharaan alat",
+    "hanya bila nilai terlihat tidak wajar",
+    "setiap ada hujan lebat"
+   ],
+   "p": "Setelah dibaca pada jam pengamatan yang ditetapkan, kedua termometer disetel ulang agar nilai ekstrem periode berikutnya tercatat dengan benar."
+  },
+  {
+   "k": "T",
+   "t": "Kelembapan",
+   "q": "Pada psikrometer (termometer bola kering dan bola basah), suhu bola basah lebih rendah daripada bola kering karena …",
+   "o": [
+    "penguapan air dari kain basah menyerap panas",
+    "air pada kain lebih dingin dari udara sejak awal",
+    "bola basah terlindung dari radiasi Matahari",
+    "kain pada bola basah memantulkan panas",
+    "raksa bola basah lebih sedikit"
+   ],
+   "p": "Penguapan menyerap panas laten sehingga bola basah mendingin. Makin kering udara, makin besar penguapan dan selisih kedua termometer."
+  },
+  {
+   "k": "T",
+   "t": "Kelembapan",
+   "q": "Bila suhu bola kering sama dengan suhu bola basah, kelembapan relatif udara adalah …",
+   "o": [
+    "100%",
+    "0%",
+    "50%",
+    "tergantung tekanan udara saja",
+    "tidak dapat ditentukan"
+   ],
+   "p": "Bila tidak ada selisih, tidak terjadi penguapan bersih karena udara sudah jenuh, sehingga kelembapan relatif 100%."
+  },
+  {
+   "k": "T",
+   "t": "Kelembapan",
+   "q": "Kain muslin pada termometer bola basah harus …",
+   "o": [
+    "bersih dan dibasahi air suling",
+    "dibasahi air laut agar cepat menguap",
+    "diganti setahun sekali saja",
+    "dibiarkan kering pada musim hujan",
+    "dicuci memakai sabun setiap pagi"
+   ],
+   "p": "Kain kotor atau berkerak garam mengganggu penguapan sehingga pembacaan bola basah keliru. Kain dijaga bersih dan dibasahi air suling."
+  },
+  {
+   "k": "T",
+   "t": "Kelembapan",
+   "q": "Alat yang digunakan untuk menentukan kelembapan relatif dari pembacaan bola kering dan bola basah adalah …",
+   "o": [
+    "tabel psikrometrik",
+    "tabel pasang surut",
+    "tabel konversi tekanan",
+    "skala Beaufort",
+    "tabel MMI"
+   ],
+   "p": "Tabel psikrometrik (atau rumus psikrometer) memberi kelembapan relatif dan titik embun dari suhu bola kering, selisih bola basah, dan tekanan."
+  },
+  {
+   "k": "T",
+   "t": "Tekanan udara",
+   "q": "Pembacaan barometer raksa harus dikoreksi terhadap …",
+   "o": [
+    "suhu, gravitasi, dan koreksi indeks alat",
+    "arah angin dan kecepatan angin pada saat pembacaan dilakukan di ruangan",
+    "curah hujan dan kelembapan",
+    "lama penyinaran Matahari",
+    "jarak pandang horizontal"
+   ],
+   "p": "Panjang kolom raksa dipengaruhi suhu dan gravitasi setempat, sehingga pembacaan dikoreksi suhu, gravitasi (lintang dan ketinggian), dan koreksi indeks dari sertifikat."
+  },
+  {
+   "k": "T",
+   "t": "Tekanan udara",
+   "q": "Tendensi tekanan (pressure tendency) dalam pengamatan sinoptik adalah …",
+   "o": [
+    "perubahan tekanan dalam 3 jam terakhir",
+    "selisih tekanan pagi dan sore hari",
+    "tekanan tertinggi dalam satu hari",
+    "tekanan rata-rata dalam satu bulan",
+    "selisih tekanan dua stasiun berdekatan"
+   ],
+   "p": "Tendensi tekanan menyatakan besar dan karakteristik perubahan tekanan selama 3 jam sebelum jam pengamatan, disandikan dalam kelompok 5appp."
+  },
+  {
+   "k": "T",
+   "t": "Tekanan udara",
+   "q": "Di daerah tropis, pola variasi tekanan harian yang menunjukkan dua puncak dan dua lembah dalam sehari disebut …",
+   "o": [
+    "pasang surut atmosfer (atmospheric tide)",
+    "osilasi Madden-Julian",
+    "gelombang Kelvin",
+    "monsun harian",
+    "efek Coriolis"
+   ],
+   "p": "Pasang surut atmosfer semidiurnal menghasilkan maksimum sekitar pukul 10 dan 22 serta minimum sekitar pukul 04 dan 16 waktu setempat, dengan amplitudo terbesar di tropis."
+  },
+  {
+   "k": "T",
+   "t": "Tekanan udara",
+   "q": "Barograf digunakan untuk …",
+   "o": [
+    "merekam variasi tekanan udara secara kontinu",
+    "mengukur tekanan uap air di udara yang dipakai untuk menghitung kelembapan",
+    "menghitung ketinggian awan",
+    "mengukur kecepatan angin",
+    "merekam curah hujan harian"
+   ],
+   "p": "Barograf mencatat tekanan pada pias sepanjang waktu, sehingga kecenderungan tekanan dapat dibaca dengan mudah."
+  },
+  {
+   "k": "T",
+   "t": "Angin",
+   "q": "Arah angin dalam pengamatan meteorologi dinyatakan sebagai arah …",
+   "o": [
+    "dari mana angin bertiup",
+    "ke mana angin bertiup",
+    "tegak lurus arah angin",
+    "berlawanan dengan isobar",
+    "pergerakan awan rendah"
+   ],
+   "p": "Angin barat berarti bertiup dari barat. Arah dinyatakan dalam derajat dari utara geografis (misalnya 270° untuk angin barat)."
+  },
+  {
+   "k": "T",
+   "t": "Angin",
+   "q": "Dalam sandi pengamatan, keadaan angin tenang (calm) dilaporkan dengan …",
+   "o": [
+    "arah 00 dan kecepatan 00",
+    "arah 99 dan kecepatan 00",
+    "arah 360 dan kecepatan 01",
+    "arah variabel VRB",
+    "tidak dilaporkan sama sekali"
+   ],
+   "p": "Angin tenang dilaporkan dengan arah dan kecepatan nol (00000 pada METAR). Arah 99 atau VRB dipakai untuk arah berubah-ubah."
+  },
+  {
+   "k": "T",
+   "t": "Angin",
+   "q": "Satuan kecepatan angin yang lazim dipakai dalam laporan penerbangan dan maritim adalah …",
+   "o": [
+    "knot",
+    "meter per menit",
+    "kilometer per detik",
+    "mil per hari",
+    "kaki per detik"
+   ],
+   "p": "1 knot = 1 mil laut per jam ≈ 0,514 m/s ≈ 1,852 km/jam. Laporan penerbangan dan maritim memakai knot."
+  },
+  {
+   "k": "T",
+   "t": "Angin",
+   "q": "Kecepatan angin 10 m/s setara dengan sekitar …",
+   "o": [
+    "19 knot",
+    "10 knot",
+    "5 knot",
+    "36 knot",
+    "52 knot"
+   ],
+   "p": "1 m/s ≈ 1,944 knot, sehingga 10 m/s ≈ 19,4 knot ≈ 36 km/jam."
+  },
+  {
+   "k": "T",
+   "t": "Angin",
+   "q": "Skala yang digunakan untuk menaksir kecepatan angin berdasarkan pengamatan dampaknya terhadap lingkungan atau laut adalah …",
+   "o": [
+    "skala Beaufort",
+    "skala Richter",
+    "skala MMI",
+    "skala Celsius",
+    "skala Mohs"
+   ],
+   "p": "Skala Beaufort (0–12) menghubungkan kecepatan angin dengan dampak yang tampak, seperti gerak daun, asap, atau keadaan laut."
+  },
+  {
+   "k": "T",
+   "t": "Hujan",
+   "q": "Penakar hujan tipe observatorium (OBS) dibaca dengan gelas ukur. Curah hujan 1 mm berarti …",
+   "o": [
+    "air setinggi 1 mm pada bidang datar tanpa meresap atau menguap",
+    "1 liter air hujan per meter persegi per jam",
+    "air yang tertampung setinggi 1 mm di dalam corong penakar sebelum dituang ke gelas",
+    "tetes hujan berdiameter 1 mm",
+    "1 kilogram air per meter persegi per hari"
+   ],
+   "p": "Curah hujan 1 mm setara dengan 1 liter air per meter persegi, yaitu lapisan air setebal 1 mm pada bidang datar. Satuannya tidak menyatakan per jam."
+  },
+  {
+   "k": "T",
+   "t": "Hujan",
+   "q": "Pengamatan curah hujan harian di Indonesia lazim dibaca pada pagi hari pukul …",
+   "o": [
+    "07.00 waktu setempat",
+    "12.00 waktu setempat",
+    "18.00 waktu setempat",
+    "00.00 UTC saja",
+    "kapan saja hujan berhenti"
+   ],
+   "p": "Curah hujan harian umumnya dibaca pukul 07.00 waktu setempat (00 UTC untuk WIB) dan dicatat sebagai hujan tanggal hari sebelumnya."
+  },
+  {
+   "k": "T",
+   "t": "Hujan",
+   "q": "Hujan kurang dari 0,1 mm (tidak terukur) dicatat dalam buku pengamatan sebagai …",
+   "o": [
+    "hujan tidak terukur (trace)",
+    "0 mm dan tidak ada hujan",
+    "hujan ringan 1 mm",
+    "data hilang",
+    "tidak perlu dicatat"
+   ],
+   "p": "Hujan yang turun tetapi kurang dari batas ukur dicatat sebagai tidak terukur (trace), berbeda dengan tidak ada hujan sama sekali."
+  },
+  {
+   "k": "T",
+   "t": "Hujan",
+   "q": "Hal yang dapat menyebabkan penakar hujan mencatat terlalu sedikit adalah …",
+   "o": [
+    "corong tersumbat daun atau kotoran",
+    "penakar dibersihkan secara rutin",
+    "penakar dipasang tegak lurus",
+    "lokasi penakar terbuka",
+    "gelas ukur dibaca sejajar mata"
+   ],
+   "p": "Corong tersumbat, kebocoran, penguapan, dan angin kencang membuat tangkapan berkurang. Penakar harus tegak, bersih, dan berada di lokasi terbuka."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan dan penyinaran",
+   "q": "Alat untuk mengukur penguapan dengan panci berisi air terbuka adalah …",
+   "o": [
+    "panci penguapan kelas A",
+    "piche evaporimeter",
+    "lysimeter timbang",
+    "pluviograf",
+    "aktinograf"
+   ],
+   "p": "Panci kelas A (diameter 121 cm) diisi air dan diukur penurunan muka airnya setiap hari, dikoreksi dengan curah hujan."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan dan penyinaran",
+   "q": "Alat Campbell-Stokes mengukur lama penyinaran Matahari dengan cara …",
+   "o": [
+    "bola kaca memfokuskan sinar sehingga membakar pias",
+    "sel surya mengubah cahaya menjadi listrik yang dicatat oleh logger setiap menit",
+    "termometer mengukur kenaikan suhu udara",
+    "kamera merekam posisi Matahari",
+    "piringan berputar mencatat bayangan"
+   ],
+   "p": "Bola kaca bertindak sebagai lensa yang membakar pias saat sinar Matahari cukup kuat. Panjang jejak bakar menyatakan lama penyinaran."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan dan penyinaran",
+   "q": "Pias Campbell-Stokes yang digunakan harus disesuaikan dengan …",
+   "o": [
+    "musim atau posisi semu Matahari",
+    "jenis awan pada hari itu",
+    "arah angin dominan",
+    "curah hujan bulan sebelumnya",
+    "jam pengamatan sinoptik"
+   ],
+   "p": "Terdapat pias lengkung panjang, pendek, dan lurus untuk periode tertentu sesuai deklinasi Matahari, agar jejak bakar terekam tepat."
+  },
+  {
+   "k": "T",
+   "t": "Awan",
+   "q": "Jumlah tutupan awan di langit dalam pengamatan sinoptik dinyatakan dalam satuan …",
+   "o": [
+    "okta (perdelapan bagian langit)",
+    "persen tutupan per jam",
+    "meter persegi",
+    "derajat sudut",
+    "skala 1 sampai 12"
+   ],
+   "p": "Tutupan awan dinyatakan dalam okta: 0 okta cerah dan 8 okta tertutup penuh. Kode 9 dipakai bila langit tidak dapat diamati."
+  },
+  {
+   "k": "T",
+   "t": "Awan",
+   "q": "Awan yang berbentuk lapisan seragam rendah berwarna abu-abu dan dapat menghasilkan gerimis adalah …",
+   "o": [
+    "stratus",
+    "sirus",
+    "kumulus",
+    "altokumulus",
+    "sirokumulus"
+   ],
+   "p": "Stratus adalah lapisan awan rendah yang seragam. Gerimis halus dapat turun dari stratus tebal."
+  },
+  {
+   "k": "T",
+   "t": "Awan",
+   "q": "Awan kumulus dengan bentuk seperti kembang kol yang tumbuh tinggi sebelum menjadi kumulonimbus disebut …",
+   "o": [
+    "kumulus kongestus (towering cumulus)",
+    "kumulus humilis",
+    "stratokumulus",
+    "altostratus",
+    "sirostratus"
+   ],
+   "p": "Kumulus kongestus (TCU) adalah kumulus yang tumbuh vertikal kuat dan dapat berkembang menjadi kumulonimbus. Dalam METAR ditulis TCU."
+  },
+  {
+   "k": "T",
+   "t": "Awan",
+   "q": "Alat yang digunakan untuk mengukur ketinggian dasar awan secara otomatis dengan sinar laser adalah …",
+   "o": [
+    "ceilometer",
+    "anemometer",
+    "transmissometer",
+    "heliograf",
+    "evaporimeter"
+   ],
+   "p": "Ceilometer memancarkan pulsa laser ke atas dan mengukur waktu pantulan dari dasar awan. Transmissometer mengukur jarak pandang."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Jarak pandang mendatar (visibility) secara manual ditaksir dengan …",
+   "o": [
+    "mengamati objek penanda yang jaraknya sudah diketahui",
+    "mengukur kelembapan udara",
+    "menghitung jumlah awan rendah",
+    "melihat arah dan ketebalan asap dari cerobong pabrik di sekitar stasiun",
+    "membaca nilai tekanan udara"
+   ],
+   "p": "Pengamat menggunakan objek penanda (visibility markers) dengan jarak yang sudah diketahui di berbagai arah untuk menaksir jarak pandang."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Kabut (fog, FG) dalam pengamatan dilaporkan bila jarak pandang …",
+   "o": [
+    "kurang dari 1000 meter",
+    "kurang dari 5000 meter",
+    "kurang dari 10 km",
+    "lebih dari 1000 meter",
+    "tepat 2000 meter"
+   ],
+   "p": "Kabut dilaporkan bila visibility < 1000 m akibat butir air. Pada 1000–5000 m dengan kelembapan tinggi disebut kabut tipis atau udara berkabut (mist, BR)."
+  },
+  {
+   "k": "T",
+   "t": "Jarak pandang",
+   "q": "Udara kabur karena partikel kering seperti asap atau debu dilaporkan dengan sandi …",
+   "o": [
+    "HZ (haze)",
+    "BR (mist)",
+    "FG (fog)",
+    "RA (rain)",
+    "TS (thunderstorm)"
+   ],
+   "p": "Haze (HZ) disebabkan partikel kering dengan kelembapan relatif rendah. Mist (BR) disebabkan butir air kecil dengan kelembapan tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Dalam sandi METAR, 'TSRA' berarti …",
+   "o": [
+    "badai guntur disertai hujan",
+    "hujan ringan tanpa guntur",
+    "gerimis disertai kabut",
+    "hujan es disertai angin",
+    "badai pasir"
+   ],
+   "p": "TS = thunderstorm, RA = rain. Intensitas ditandai dengan awalan '-' (ringan), tanpa tanda (sedang), atau '+' (lebat)."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Pengamat mendengar guntur tetapi tidak ada hujan di stasiun. Cuaca yang dilaporkan dalam METAR adalah …",
+   "o": [
+    "TS",
+    "RA",
+    "-RA",
+    "VCSH",
+    "NSW"
+   ],
+   "p": "Bila guntur terdengar tanpa presipitasi di stasiun, dilaporkan TS. Guntur menandakan badai guntur di sekitar stasiun."
+  },
+  {
+   "k": "T",
+   "t": "Cuaca",
+   "q": "Petir terlihat tetapi guntur tidak terdengar, biasanya menandakan badai guntur berada …",
+   "o": [
+    "jauh dari stasiun, di luar jangkauan suara guntur",
+    "tepat di atas stasiun",
+    "di dalam taman alat",
+    "di belakang pengamat",
+    "di lapisan stratosfer"
+   ],
+   "p": "Suara guntur umumnya terdengar hingga sekitar 10–15 km. Kilat yang terlihat tanpa guntur menandakan badai yang lebih jauh."
+  },
+  {
+   "k": "T",
+   "t": "Sandi sinoptik",
+   "q": "Dalam sandi SYNOP, kelompok yang diawali angka 1 pada seksi 1 (1sTTT) berisi …",
+   "o": [
+    "suhu udara",
+    "titik embun",
+    "tekanan stasiun",
+    "curah hujan",
+    "tutupan awan"
+   ],
+   "p": "Kelompok 1sTTT berisi tanda dan suhu udara dalam persepuluh derajat. Kelompok 2sTdTdTd berisi titik embun, 3PPPP tekanan stasiun, 4PPPP tekanan permukaan laut."
+  },
+  {
+   "k": "T",
+   "t": "Sandi sinoptik",
+   "q": "Pada sandi SYNOP, nilai suhu −2,5 °C ditulis dalam kelompok suhu sebagai …",
+   "o": [
+    "11025",
+    "10025",
+    "1-025",
+    "12500",
+    "10250"
+   ],
+   "p": "Format 1sTTT: s = 0 untuk positif dan 1 untuk negatif, TTT dalam persepuluh derajat. −2,5 °C menjadi 1 1 025 → 11025."
+  },
+  {
+   "k": "T",
+   "t": "Sandi sinoptik",
+   "q": "Kelompok 4PPPP dalam SYNOP berisi tekanan permukaan laut 1009,4 hPa ditulis sebagai …",
+   "o": [
+    "40094",
+    "41009",
+    "41094",
+    "40940",
+    "49410"
+   ],
+   "p": "PPPP ditulis dalam persepuluh hPa tanpa angka ribuan: 1009,4 hPa → 0094. Jadi kelompoknya 40094."
+  },
+  {
+   "k": "T",
+   "t": "Sandi sinoptik",
+   "q": "Indeks stasiun WMO terdiri atas …",
+   "o": [
+    "nomor blok dan nomor stasiun, total lima angka",
+    "kode negara dan nama kota",
+    "lintang dan bujur stasiun",
+    "nomor telepon stasiun",
+    "kode bandara empat huruf"
+   ],
+   "p": "Indeks WMO lima angka: dua angka nomor blok wilayah dan tiga angka nomor stasiun, misalnya 97xxx untuk sebagian wilayah Indonesia."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Dalam METAR, kelompok '27015G25KT' berarti …",
+   "o": [
+    "angin dari 270° berkecepatan 15 knot, hembusan 25 knot",
+    "angin dari 150° berkecepatan 27 knot",
+    "angin ke arah 270° berkecepatan 25 knot",
+    "jarak pandang 2701 m dan angin 5 knot",
+    "angin dari 270° berkecepatan 25 knot, hembusan 15 knot"
+   ],
+   "p": "dddffGfmfmKT: 270 = arah dari barat, 15 = kecepatan rata-rata, G25 = hembusan maksimum 25 knot."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Kelompok 'SCT020' pada METAR berarti …",
+   "o": [
+    "awan tersebar 3–4 okta dengan dasar 2000 kaki",
+    "awan sedikit 1–2 okta pada 200 kaki",
+    "langit tertutup penuh pada 2000 meter",
+    "awan pecah 5–7 okta pada 20.000 kaki",
+    "jarak pandang 2000 meter"
+   ],
+   "p": "FEW = 1–2 okta, SCT = 3–4 okta, BKN = 5–7 okta, OVC = 8 okta. Tinggi dasar awan dalam ratusan kaki: 020 = 2000 kaki."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Kelompok '28/24' pada METAR menyatakan …",
+   "o": [
+    "suhu udara 28 °C dan titik embun 24 °C",
+    "kecepatan angin 28 knot dan hembusan 24 knot",
+    "tekanan 1028 hPa dan 1024 hPa",
+    "jarak pandang 28 km dan 24 km",
+    "suhu maksimum 28 °C dan minimum 24 °C"
+   ],
+   "p": "Kelompok T'T'/T'dT'd berisi suhu udara dan titik embun dalam derajat Celsius bulat."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Kelompok 'Q1010' pada METAR berisi …",
+   "o": [
+    "QNH 1010 hPa",
+    "QFE 1010 hPa",
+    "suhu 10,10 °C",
+    "jarak pandang 1010 m",
+    "ketinggian awan 1010 kaki"
+   ],
+   "p": "Q diikuti QNH dalam hPa, yaitu tekanan yang dipakai untuk menyetel altimeter agar menunjukkan elevasi bandara saat di landasan."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Singkatan CAVOK dalam METAR dapat digunakan bila antara lain …",
+   "o": [
+    "jarak pandang ≥ 10 km dan tidak ada awan di bawah 5000 kaki",
+    "tidak ada angin sama sekali",
+    "hujan ringan dan jarak pandang 5 km dengan awan tinggi tersebar di atas bandara",
+    "langit tertutup awan tinggi saja",
+    "terdapat CB di sekitar bandara"
+   ],
+   "p": "CAVOK: visibility ≥ 10 km, tidak ada awan di bawah 5000 kaki atau di bawah ketinggian sektor minimum tertinggi, tidak ada CB/TCU, dan tidak ada cuaca signifikan."
+  },
+  {
+   "k": "T",
+   "t": "METAR",
+   "q": "Laporan khusus yang diterbitkan di luar jadwal METAR ketika terjadi perubahan cuaca signifikan disebut …",
+   "o": [
+    "SPECI",
+    "TAF",
+    "SIGMET",
+    "SYNOP",
+    "AIREP"
+   ],
+   "p": "SPECI adalah laporan khusus untuk perubahan signifikan, misalnya jarak pandang atau awan melewati batas kriteria, atau badai guntur mulai terjadi."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Pengamatan pilot balon untuk mengetahui arah dan kecepatan angin lapisan atas menggunakan alat …",
+   "o": [
+    "theodolite",
+    "barometer aneroid",
+    "psikrometer",
+    "heliograf",
+    "anemometer mangkuk"
+   ],
+   "p": "Balon pilot dilacak dengan theodolite untuk mendapatkan sudut elevasi dan azimut setiap menit. Dengan laju naik yang diketahui, angin per lapisan dapat dihitung."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Gas yang umum digunakan untuk mengisi balon radiosonde adalah …",
+   "o": [
+    "hidrogen atau helium",
+    "oksigen",
+    "karbon dioksida",
+    "nitrogen",
+    "uap air"
+   ],
+   "p": "Hidrogen dan helium lebih ringan dari udara sehingga memberi gaya angkat. Hidrogen mudah terbakar sehingga pengisian harus mengikuti prosedur keselamatan ketat."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Prosedur keselamatan utama saat mengisi balon dengan gas hidrogen adalah …",
+   "o": [
+    "menjauhkan sumber api dan listrik statis serta memakai APD",
+    "mengisi balon di dalam ruang tertutup tanpa ventilasi agar gas tidak terbawa angin",
+    "merokok di luar ruangan pengisian saja",
+    "mengisi balon sambil menyalakan peralatan listrik",
+    "mempercepat pengisian dengan tekanan maksimum"
+   ],
+   "p": "Hidrogen mudah terbakar dan meledak. Pengisian dilakukan di ruang berventilasi, bebas api dan percikan listrik, dengan pembumian dan APD."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Sebelum radiosonde diterbangkan, sensor perlu diperiksa di ground check atau baseline check agar …",
+   "o": [
+    "pembacaan awal sensor sesuai dengan kondisi permukaan",
+    "balon dapat naik lebih cepat",
+    "radiosonde tidak hilang setelah diterbangkan",
+    "baterai radiosonde terisi penuh",
+    "sinyal radio tidak terganggu hujan"
+   ],
+   "p": "Pemeriksaan dasar membandingkan sensor radiosonde dengan acuan permukaan sehingga kesalahan sensor dapat dikoreksi sebelum peluncuran."
+  },
+  {
+   "k": "T",
+   "t": "Udara atas",
+   "q": "Jam peluncuran radiosonde standar internasional adalah sekitar …",
+   "o": [
+    "00 dan 12 UTC",
+    "06 dan 18 waktu setempat",
+    "setiap 3 jam",
+    "sekali seminggu",
+    "hanya saat cuaca buruk"
+   ],
+   "p": "Pengamatan radiosonde utama dilakukan pada 00 dan 12 UTC agar data serentak secara global untuk analisis dan model."
+  },
+  {
+   "k": "T",
+   "t": "Pencatatan data",
+   "q": "Data pengamatan yang terlihat tidak wajar, misalnya suhu 45 °C di stasiun dataran rendah tropis, sebaiknya …",
+   "o": [
+    "diperiksa ulang alat dan pembacaannya sebelum dikirim",
+    "langsung dikirim karena sesuai pembacaan alat",
+    "dihapus dan diganti dengan nilai rata-rata",
+    "diganti dengan nilai jam sebelumnya",
+    "dibiarkan kosong tanpa keterangan"
+   ],
+   "p": "Kendali mutu dasar memeriksa batas wajar (range check) dan konsistensi. Data meragukan diperiksa ulang dan diberi keterangan bila perlu."
+  },
+  {
+   "k": "T",
+   "t": "Pencatatan data",
+   "q": "Buku catatan pengamatan meteorologi (ME-48 atau sejenisnya) harus diisi dengan …",
+   "o": [
+    "tinta dan coretan yang tetap terbaca bila ada koreksi",
+    "pensil agar mudah dihapus jika salah",
+    "cairan penghapus bila terjadi kesalahan",
+    "data yang sudah dibulatkan ke angka genap",
+    "hasil prakiraan bila alat rusak"
+   ],
+   "p": "Catatan resmi ditulis permanen. Koreksi dilakukan dengan coretan satu garis dan paraf, sehingga data awal tetap terlacak."
+  },
+  {
+   "k": "T",
+   "t": "Pencatatan data",
+   "q": "Waktu yang digunakan dalam penyandian SYNOP dan METAR adalah …",
+   "o": [
+    "UTC",
+    "WIB",
+    "WIT",
+    "waktu setempat stasiun",
+    "waktu server kantor"
+   ],
+   "p": "Pertukaran data internasional memakai UTC agar seragam. WIT = UTC+9, sehingga pukul 09.00 WIT sama dengan 00 UTC."
+  },
+  {
+   "k": "T",
+   "t": "Pencatatan data",
+   "q": "Pengamatan pukul 06.00 UTC di stasiun yang memakai WIT dilakukan pada pukul … waktu setempat.",
+   "o": [
+    "15.00",
+    "13.00",
+    "06.00",
+    "09.00",
+    "21.00"
+   ],
+   "p": "WIT = UTC+9. 06.00 UTC + 9 jam = 15.00 WIT."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan kerja",
+   "q": "Saat terjadi badai guntur, pengamat yang harus membaca alat di taman alat sebaiknya …",
+   "o": [
+    "menunda ke luar sampai risiko petir menurun bila memungkinkan",
+    "segera ke luar memakai payung logam",
+    "berlindung di bawah pohon tinggi di dekat taman alat",
+    "memegang tiang anemometer agar tidak terpeleset",
+    "berdiri di tempat paling tinggi agar pandangan luas"
+   ],
+   "p": "Keselamatan pengamat utama. Hindari ruang terbuka, benda logam tinggi, dan pohon saat petir. Data dapat diambil dari sensor otomatis atau ditunda dengan keterangan."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan kerja",
+   "q": "Termometer raksa yang pecah di taman alat harus ditangani dengan …",
+   "o": [
+    "mengumpulkan raksa dengan alat khusus dan membuangnya sebagai limbah B3",
+    "menyapunya dengan sapu biasa ke tempat sampah lalu mencuci lantai dengan sabun dan air",
+    "menyiramnya dengan air sampai bersih",
+    "membiarkannya menguap di udara terbuka",
+    "memegangnya dengan tangan kosong"
+   ],
+   "p": "Raksa beracun. Raksa dikumpulkan dengan alat khusus tanpa disentuh langsung dan dikelola sebagai limbah bahan berbahaya dan beracun."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Menurut PermenPANRB 23/2023, Pranata MKG termasuk jabatan fungsional kategori …",
+   "o": [
+    "keterampilan",
+    "keahlian",
+    "struktural",
+    "pimpinan tinggi",
+    "pelaksana umum"
+   ],
+   "p": "Pranata MKG adalah JF keterampilan dengan jenjang Terampil, Mahir, dan Penyelia, yang melaksanakan kegiatan teknis operasional MKG."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Bobot kompetensi teknis untuk uji kompetensi kenaikan jenjang ke Mahir pada pola SE Kepala BKN 1/2026 adalah …",
+   "o": [
+    "75%",
+    "65%",
+    "70%",
+    "50%",
+    "90%"
+   ],
+   "p": "Pola SE Kepala BKN 1/2026: Terampil/Mahir 75:25, Penyelia 70:30, Ahli Pertama 75:25, Ahli Muda 70:30, Ahli Madya/Utama 65:35 untuk teknis berbanding manajerial-sosial kultural."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi dan jabatan",
+   "q": "Data pengamatan meteorologi dari stasiun BMKG disebarluaskan secara internasional melalui sistem WMO yang disebut …",
+   "o": [
+    "WIS/GTS",
+    "InaTEWS",
+    "SeedLink",
+    "SIGMET",
+    "SIPD"
+   ],
+   "p": "WMO Information System (WIS) dan Global Telecommunication System (GTS) menghubungkan pusat meteorologi dunia untuk pertukaran data pengamatan."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan alat",
+   "q": "Pemeriksaan harian yang perlu dilakukan pada sangkar cuaca adalah …",
+   "o": [
+    "kebersihan, keutuhan kisi-kisi, dan kondisi alat di dalamnya",
+    "pengecatan ulang setiap hari",
+    "pemindahan sangkar sesuai arah Matahari",
+    "pembongkaran seluruh termometer",
+    "pengukuran tinggi sangkar"
+   ],
+   "p": "Sangkar harus bersih, kisi tidak rusak, dan alat di dalamnya dalam posisi benar. Pengecatan putih dilakukan berkala, bukan harian."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda terlambat datang sehingga pengamatan pukul 06.00 UTC terlewat 30 menit. Anda …",
+   "o": [
+    "Mencatat waktu pengamatan sebenarnya dan memberi keterangan keterlambatan",
+    "Mencatat pukul 06.00 UTC karena selisih 30 menit tidak berarti",
+    "Menyalin data pengamatan jam sebelumnya sebagai pengganti",
+    "Mengosongkan pengamatan tanpa keterangan agar tidak ditanya",
+    "Meminta rekan menandatangani buku seolah-olah ia yang mengamati karena ia datang tepat waktu"
+   ],
+   "p": "Pencatatan yang jujur termasuk waktu sebenarnya, sehingga pengguna data dapat menilai kualitas datanya."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Seorang petani meminta Anda menuliskan curah hujan lebih tinggi pada surat keterangan untuk klaim asuransi gagal panen. Anda …",
+   "o": [
+    "Menolak dan memberikan data resmi sesuai catatan",
+    "Menuliskan sedikit lebih tinggi karena ingin membantu petani",
+    "Menuliskan sesuai permintaan karena hanya untuk satu orang",
+    "Menyarankan petani meminta ke stasiun lain",
+    "Meminta imbalan untuk menuliskan sesuai permintaan"
+   ],
+   "p": "Integritas data adalah dasar layanan publik. Keterangan harus sesuai catatan resmi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan pengamat meminta Anda mengisi buku pengamatan malam untuknya karena ia tertidur dan tidak mengamati. Anda …",
+   "o": [
+    "Menolak dan menyarankan ia melapor serta mencatat data hilang",
+    "Mengisi dengan perkiraan dari data AWS tanpa keterangan karena nilainya biasanya mendekati",
+    "Mengisi data yang mirip dengan malam sebelumnya",
+    "Mengisi kali ini saja agar rekan tidak ditegur",
+    "Membiarkan rekan mengisi sendiri dengan data perkiraan"
+   ],
+   "p": "Data yang tidak diamati tidak boleh diisi seolah-olah diamati. Kejujuran menjaga kepercayaan pada seluruh catatan pengamatan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Saat pergantian dinas jaga, Anda menemukan termometer maksimum belum disetel ulang oleh petugas sebelumnya. Anda …",
+   "o": [
+    "Mencatat kejadian, menyetel ulang, dan memberi tahu petugas sebelumnya",
+    "Menyetel ulang tanpa memberi tahu siapa pun",
+    "Melaporkan langsung kepada pimpinan agar petugas sebelumnya ditegur dan tidak mengulanginya",
+    "Membiarkan karena itu tanggung jawab petugas sebelumnya",
+    "Menyebarkan kesalahan itu di grup kantor"
+   ],
+   "p": "Kerjasama dalam tim jaga berarti memperbaiki dan mengomunikasikan masalah agar tidak terulang, tanpa saling menyalahkan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Rekan jaga Anda sedang sakit tetapi tetap masuk karena tidak ada pengganti. Anda …",
+   "o": [
+    "Membagi ulang tugas agar ia dapat beristirahat dan melaporkan kepada koordinator",
+    "Membiarkannya bekerja seperti biasa karena ia sendiri memilih masuk",
+    "Mengerjakan semua tugas tanpa melapor kepada koordinator",
+    "Memintanya pulang tanpa memikirkan pengganti",
+    "Menyarankannya meminum obat dan tetap bekerja penuh"
+   ],
+   "p": "Kerjasama mencakup kepedulian terhadap rekan dan koordinasi agar layanan tetap berjalan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim pengamat udara atas kekurangan orang pada peluncuran radiosonde pagi, sedangkan Anda bertugas di pengamatan permukaan. Anda …",
+   "o": [
+    "Membantu sejauh tugas pengamatan permukaan tetap terlaksana",
+    "Menolak karena bukan bagian tugas Anda",
+    "Meninggalkan pengamatan permukaan untuk membantu sepenuhnya",
+    "Menyarankan peluncuran ditunda sampai personel lengkap",
+    "Membantu tetapi mengeluhkan kekurangan personel"
+   ],
+   "p": "Membantu tim lain dengan tetap menjaga tanggung jawab utama adalah wujud kerjasama yang bertanggung jawab."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pilot menanyakan melalui menara apakah hujan di bandara akan reda. Anda sebagai pengamat …",
+   "o": [
+    "Menyampaikan kondisi pengamatan terkini dan merujuk prakiraan resmi",
+    "Menebak bahwa hujan akan reda dalam 10 menit",
+    "Menyatakan tidak tahu tanpa memberi informasi lain",
+    "Meminta pilot melihat langit sendiri",
+    "Memberikan prakiraan pribadi berdasarkan pengalaman bertahun-tahun mengamati cuaca bandara"
+   ],
+   "p": "Pengamat menyampaikan informasi faktual dan merujuk produk prakiraan resmi, bukan dugaan pribadi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menemukan sensor AWS memberikan nilai yang menyimpang dari alat manual. Anda melaporkan kepada teknisi dengan …",
+   "o": [
+    "Data pembanding, waktu, dan besar penyimpangan yang teramati",
+    "Pesan singkat bahwa AWS rusak",
+    "Keluhan bahwa AWS selalu bermasalah sejak dipasang dan sebaiknya diganti dengan merek lain",
+    "Permintaan agar AWS dimatikan saja",
+    "Laporan lisan tanpa data"
+   ],
+   "p": "Laporan yang disertai data spesifik memudahkan teknisi menelusuri penyebab dan memperbaikinya."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pegawai baru bertanya mengapa pengamatan dilakukan tepat pada jam sinoptik. Anda …",
+   "o": [
+    "Menjelaskan pentingnya pengamatan serentak untuk analisis global",
+    "Menjawab bahwa itu memang aturannya",
+    "Memintanya membaca buku pedoman sendiri",
+    "Menyuruhnya bertanya kepada atasan",
+    "Mengatakan bahwa waktunya tidak terlalu penting"
+   ],
+   "p": "Komunikasi yang menjelaskan alasan membantu rekan memahami makna pekerjaan dan menjalankannya dengan benar."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketepatan waktu pengiriman SYNOP di stasiun Anda hanya 85% bulan ini. Anda …",
+   "o": [
+    "Mencari penyebab keterlambatan dan menyepakati perbaikan dengan tim jaga",
+    "Menunggu teguran dari pusat sebelum memperbaiki",
+    "Mengirim data lebih awal walaupun pengamatan belum selesai agar tidak pernah terlambat lagi",
+    "Melaporkan bahwa jaringan internet penyebab tunggal",
+    "Menganggap 85% sudah cukup baik"
+   ],
+   "p": "Orientasi pada hasil berarti menganalisis penyebab dan melakukan perbaikan bersama untuk mencapai target."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda melihat banyak kesalahan sandi kecil dalam SYNOP yang dikirim tim. Anda …",
+   "o": [
+    "Membuat daftar periksa sederhana dan membagikannya kepada tim",
+    "Memperbaiki sendiri setiap kesalahan tanpa memberi tahu tim agar data yang terkirim selalu benar",
+    "Melaporkan nama pengamat yang sering salah",
+    "Membiarkan karena pusat akan memperbaikinya",
+    "Menulis ulang semua sandi sebelum dikirim"
+   ],
+   "p": "Perbaikan sistematis seperti daftar periksa meningkatkan mutu hasil kerja seluruh tim."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target kelengkapan data hujan pos kerja sama di kabupaten Anda belum tercapai karena pengamat sukarela sering tidak mengirim data. Anda …",
+   "o": [
+    "Menghubungi pengamat, memahami kendalanya, dan mempermudah cara pengiriman",
+    "Menghapus pos yang tidak mengirim data",
+    "Mengisi data kosong dengan data pos terdekat",
+    "Menunggu pengamat mengirim data sendiri",
+    "Melaporkan bahwa target tidak mungkin tercapai"
+   ],
+   "p": "Orientasi pada hasil berfokus pada solusi yang memudahkan pihak terkait agar target tercapai."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Seorang wartawan datang meminta data suhu tertinggi hari ini untuk berita. Anda …",
+   "o": [
+    "Memberikan data resmi yang sudah diperiksa sesuai ketentuan layanan informasi",
+    "Memberikan perkiraan dari ingatan Anda",
+    "Menolak karena wartawan harus bersurat dulu sesuai tata naskah dinas yang berlaku di kantor",
+    "Memberikan data mentah yang belum diperiksa",
+    "Memintanya mengutip dari media sosial"
+   ],
+   "p": "Layanan informasi publik memberikan data resmi yang benar sesuai ketentuan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sekolah setempat meminta siswa diizinkan melihat taman alat. Anda …",
+   "o": [
+    "Mengatur kunjungan yang aman dan menjelaskan fungsi alat dengan sederhana",
+    "Menolak karena taman alat bukan tempat umum",
+    "Mengizinkan masuk tanpa pendampingan",
+    "Meminta sekolah menonton video saja",
+    "Menunda tanpa kepastian"
+   ],
+   "p": "Edukasi publik yang aman meningkatkan pemahaman dan kepercayaan masyarakat terhadap layanan MKG."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Nelayan menelepon malam hari menanyakan apakah besok aman melaut. Anda bertugas jaga pengamatan. Anda …",
+   "o": [
+    "Menyampaikan informasi prakiraan maritim resmi terbaru dan kanal resminya",
+    "Menyatakan aman karena malam ini cerah dan angin di stasiun tenang sejak sore tadi",
+    "Menolak karena Anda bukan prakirawan",
+    "Memintanya menelepon besok pagi",
+    "Memberikan nomor pribadi prakirawan"
+   ],
+   "p": "Pelayanan yang baik mengarahkan pengguna ke informasi resmi yang tepat tanpa memberikan penilaian di luar kewenangan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum mahir menyandikan METAR untuk kondisi cuaca kompleks. Anda …",
+   "o": [
+    "Berlatih dengan contoh kasus dan meminta umpan balik dari pengamat senior",
+    "Menghindari jaga di bandara",
+    "Menyalin sandi dari laporan sebelumnya",
+    "Menunggu ada pelatihan resmi",
+    "Meminta rekan selalu menyandikan bagian sulit"
+   ],
+   "p": "Pengembangan diri dilakukan dengan latihan terarah dan umpan balik."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat magang sering salah menaksir tutupan awan. Anda …",
+   "o": [
+    "Mengajaknya mengamati bersama dan membandingkan taksiran secara rutin",
+    "Mengoreksi catatannya tanpa penjelasan agar data yang terkirim selalu sesuai standar",
+    "Melarangnya mengamati awan",
+    "Memintanya membaca atlas awan sendiri",
+    "Menegurnya di depan pengamat lain"
+   ],
+   "p": "Pembelajaran langsung di lapangan dengan umpan balik membantu orang lain berkembang."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda mengikuti pelatihan sandi BUFR. Setelah kembali Anda …",
+   "o": [
+    "Berbagi materi dan membantu rekan menerapkannya",
+    "Menyimpan materi untuk diri sendiri",
+    "Menunggu rekan bertanya",
+    "Mengirim materi tanpa penjelasan",
+    "Menyerahkan sertifikat ke kepegawaian saja untuk keperluan angka kredit"
+   ],
+   "p": "Membagikan hasil pelatihan meningkatkan kompetensi seluruh tim."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Pengamatan manual di stasiun Anda akan dikurangi karena AWS sudah operasional. Anda …",
+   "o": [
+    "Mempelajari peran baru dalam pengendalian mutu data otomatis",
+    "Menolak karena pengamatan manual lebih akurat",
+    "Khawatir kehilangan pekerjaan dan tidak melakukan apa-apa",
+    "Meminta tetap mengamati manual seperti biasa",
+    "Mengeluhkan perubahan kepada rekan"
+   ],
+   "p": "Mengelola perubahan berarti beradaptasi dan mengambil peran baru yang dibutuhkan organisasi."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format buku pengamatan berubah menjadi aplikasi digital. Rekan senior kesulitan memakainya. Anda …",
+   "o": [
+    "Mendampingi rekan sampai terbiasa memakai aplikasi",
+    "Mengisi aplikasi untuk rekan tersebut setiap hari sampai ia pensiun beberapa tahun lagi",
+    "Menyarankan rekan tetap memakai buku kertas",
+    "Melaporkan kesulitannya kepada pimpinan",
+    "Membiarkan rekan belajar sendiri"
+   ],
+   "p": "Membantu rekan beradaptasi adalah bagian penting dari pengelolaan perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Jadwal jaga berubah dari tiga regu menjadi empat regu. Anda …",
+   "o": [
+    "Menyesuaikan diri dan memberi masukan bila ada kendala pelaksanaan",
+    "Menolak karena jadwal lama sudah nyaman dan pembagian regu sudah lama berjalan baik",
+    "Bertukar jadwal sesuka hati tanpa izin",
+    "Menunggu teman lain menyesuaikan diri",
+    "Mengeluhkan perubahan di media sosial"
+   ],
+   "p": "Respons positif terhadap perubahan disertai masukan konstruktif adalah perilaku yang diharapkan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Saat jaga malam sendirian, listrik padam dan genset tidak menyala, sementara jam pengamatan tiba. Anda …",
+   "o": [
+    "Melakukan pengamatan manual, mengirim data lewat jalur cadangan, dan melapor",
+    "Menunggu listrik menyala kembali sebelum mengamati karena alat bacaan malam memerlukan lampu",
+    "Pulang karena tidak ada listrik",
+    "Melewatkan pengamatan tanpa keterangan",
+    "Menelepon semua rekan untuk datang"
+   ],
+   "p": "Keputusan yang tepat menjaga kesinambungan pengamatan dengan sumber daya yang tersedia dan prosedur darurat."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anda ragu apakah fenomena yang terlihat adalah kabut (FG) atau kabut tipis (BR) karena jarak pandang sekitar 1000 m. Anda …",
+   "o": [
+    "Memeriksa penanda jarak pandang dan kelembapan, lalu memutuskan sesuai kriteria",
+    "Melaporkan FG agar lebih aman",
+    "Tidak melaporkan fenomena apa pun",
+    "Bertanya kepada pilot yang baru mendarat",
+    "Menunggu fenomena hilang"
+   ],
+   "p": "Keputusan pengamatan harus berdasarkan kriteria resmi dan bukti pengamatan, bukan dugaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Balon radiosonde pecah sesaat setelah diluncurkan. Masih tersedia satu balon cadangan. Anda …",
+   "o": [
+    "Melakukan peluncuran ulang sesuai prosedur dan mencatat kejadiannya",
+    "Tidak meluncurkan lagi karena sudah mencoba",
+    "Meluncurkan balon cadangan secepatnya tanpa pemeriksaan agar jam peluncuran tidak terlewat",
+    "Melaporkan data kosong tanpa keterangan",
+    "Menunggu jadwal berikutnya untuk mencoba"
+   ],
+   "p": "Prosedur peluncuran ulang menjaga ketersediaan data. Kejadian dicatat untuk evaluasi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Penakar hujan pos kerja sama di dekat rumah Anda sering diisi air oleh anak-anak sebagai permainan. Data bulan ini tampak janggal. Anda …",
+   "o": [
+    "Menandai data meragukan, menjelaskan sebabnya, dan mengamankan penakar",
+    "Membiarkan data apa adanya karena sudah tercatat di buku pengamat",
+    "Menghapus seluruh data bulan ini tanpa keterangan",
+    "Mengganti data janggal dengan data pos terdekat tanpa catatan apa pun di laporan",
+    "Menegur orang tua anak-anak itu tetapi tetap mengirim data tanpa catatan"
+   ],
+   "p": "Integritas data menuntut data meragukan diberi tanda dan keterangan, bukan dibiarkan, dihapus, atau diganti diam-diam, serta penyebabnya dicegah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pos hujan kerja sama dikelola oleh pengurus gereja dan masjid di kampung yang berbeda. Saat pembinaan Anda …",
+   "o": [
+    "Memperlakukan semua pengelola secara setara dan adil",
+    "Lebih sering membina pos yang pengelolanya seagama dengan Anda",
+    "Menyerahkan pembinaan kepada tokoh agama",
+    "Membina pos yang paling dekat saja",
+    "Tidak membina karena pos sukarela"
+   ],
+   "p": "Perlakuan setara kepada semua mitra tanpa memandang agama adalah wujud perekat bangsa."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan pengamat dari daerah lain belum memahami bahasa dan kebiasaan masyarakat sekitar stasiun. Anda …",
+   "o": [
+    "Membantu memperkenalkannya kepada warga dan kebiasaan setempat",
+    "Membiarkan ia belajar sendiri",
+    "Menertawakan kesalahannya",
+    "Menyarankan ia tidak bergaul dengan warga agar tidak terjadi salah paham karena perbedaan bahasa",
+    "Menyarankan ia pindah tugas"
+   ],
+   "p": "Membantu rekan beradaptasi dengan budaya setempat memperkuat kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga kampung meminta stasiun ikut serta dalam perayaan hari besar keagamaan yang bukan agama Anda. Anda …",
+   "o": [
+    "Ikut berpartisipasi sesuai batas yang pantas sebagai bentuk penghormatan",
+    "Menolak dengan sopan karena perayaan itu bukan perayaan agama yang Anda anut",
+    "Mengirimkan bantuan tanpa hadir",
+    "Melarang pegawai lain ikut",
+    "Mengabaikan undangan tersebut"
+   ],
+   "p": "Menghormati perayaan keagamaan warga mempererat hubungan antara instansi dan masyarakat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Seorang pengamat sering memakai istilah merendahkan untuk menyebut warga suku tertentu. Anda …",
+   "o": [
+    "Menegurnya dan mengingatkan pentingnya saling menghormati",
+    "Tertawa agar suasana tidak canggung",
+    "Mengabaikan karena hanya bercanda",
+    "Menceritakannya kepada warga suku tersebut agar mereka sendiri yang menegur pengamat itu",
+    "Ikut memakai istilah itu"
+   ],
+   "p": "Menegur ujaran merendahkan berbasis suku menjaga suasana kerja yang saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penjaga taman alat dari warga setempat meminta izin tidak masuk saat upacara adat. Anda …",
+   "o": [
+    "Mengizinkan dan mengatur pengganti sementara",
+    "Menolak karena pekerjaan menjaga taman alat lebih penting daripada upacara",
+    "Mengizinkan tetapi memotong upahnya",
+    "Memintanya mencari pengganti sendiri",
+    "Mengganti penjaga dengan orang lain"
+   ],
+   "p": "Menghormati kewajiban adat dengan pengaturan kerja yang fleksibel menunjukkan kepekaan sosial budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam rapat kantor, pendapat pegawai perempuan sering dipotong. Sebagai pimpinan rapat Anda …",
+   "o": [
+    "Memastikan setiap peserta mendapat kesempatan bicara yang sama",
+    "Membiarkan karena dinamika rapat",
+    "Meminta pegawai perempuan menuliskan pendapatnya agar tidak terpotong oleh peserta lain",
+    "Mengakhiri rapat lebih cepat",
+    "Mengutamakan pendapat pegawai senior"
+   ],
+   "p": "Kesetaraan kesempatan berpendapat adalah bagian dari sikap menghargai keberagaman."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kampung tempat stasiun berada mengadakan musyawarah tentang penggunaan lahan. Stasiun diundang. Anda …",
+   "o": [
+    "Hadir, mendengarkan, dan menyampaikan kebutuhan stasiun secara santun",
+    "Tidak hadir karena bukan urusan kantor",
+    "Hadir dan memaksakan kepentingan stasiun",
+    "Mengirim surat menolak hasil musyawarah",
+    "Meminta aparat hadir mewakili stasiun"
+   ],
+   "p": "Partisipasi yang santun dalam musyawarah warga menunjukkan penghormatan terhadap mekanisme lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda mendapat kabar bohong bahwa stasiun cuaca menyebabkan hujan berkurang di kampung. Anda …",
+   "o": [
+    "Menjelaskan fungsi stasiun kepada warga dengan bahasa sederhana",
+    "Mengabaikan kabar tersebut",
+    "Membalas dengan marah kepada penyebar kabar agar ia jera dan tidak menyebarkan hal serupa",
+    "Melaporkan warga ke polisi",
+    "Menutup stasiun untuk sementara"
+   ],
+   "p": "Penjelasan yang sabar meluruskan kesalahpahaman dan menjaga hubungan baik dengan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teman sejawat dari agama lain meminta bertukar jadwal jaga pada hari raya. Anda …",
+   "o": [
+    "Menyetujui bila memungkinkan dan mengatur pertukaran sesuai prosedur",
+    "Menolak karena itu hari libur Anda",
+    "Menyetujui langsung tanpa memberi tahu koordinator karena pertukaran hanya antara Anda berdua",
+    "Meminta imbalan uang",
+    "Menyarankannya cuti saja"
+   ],
+   "p": "Saling membantu dalam menjalankan ibadah adalah wujud toleransi di tempat kerja."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat pengamatan bersama siswa sekolah, seorang siswa dari keluarga kurang mampu tidak memiliki alat tulis. Anda …",
+   "o": [
+    "Memberikan alat tulis tanpa membuatnya merasa berbeda",
+    "Memintanya meminjam dari teman",
+    "Membiarkannya mencatat di kepala saja",
+    "Mengumumkan bahwa ia tidak membawa alat tulis",
+    "Memintanya pulang mengambil alat tulis"
+   ],
+   "p": "Kepedulian yang menjaga martabat orang lain adalah bagian dari kompetensi sosial kultural."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kantor menerima pegawai baru penyandang disabilitas. Anda …",
+   "o": [
+    "Membantu menyesuaikan lingkungan kerja agar ia dapat bekerja optimal",
+    "Memberinya pekerjaan paling ringan saja agar ia tidak kelelahan dan tidak membuat kesalahan",
+    "Mengasihaninya secara berlebihan",
+    "Menganggapnya tidak mampu mengamati",
+    "Membiarkannya menyesuaikan diri sendiri"
+   ],
+   "p": "Inklusi berarti memberi kesempatan setara dengan penyesuaian yang wajar."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Ketika mengisi daftar hadir kegiatan warga, panitia hanya mencatat warga asli kampung. Pendatang yang ikut tidak dicatat. Anda …",
+   "o": [
+    "Menyarankan agar semua peserta dicatat tanpa membedakan asal",
+    "Membiarkan karena pencatatan peserta merupakan keputusan panitia kampung sepenuhnya",
+    "Hanya mencatat nama Anda sendiri",
+    "Menolak ikut kegiatan",
+    "Mencatat pendatang di daftar terpisah"
+   ],
+   "p": "Perlakuan yang sama kepada semua warga tanpa membedakan asal mencegah perpecahan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat bencana banjir, posko kantor menerima warga dari berbagai kampung yang pernah berselisih. Anda …",
+   "o": [
+    "Melayani semua warga secara adil dan menjaga suasana tetap tenang",
+    "Memisahkan warga berdasarkan kampung asal",
+    "Mendahulukan warga kampung sekitar kantor karena mereka paling dekat dan sudah lama dikenal",
+    "Menolak warga dari kampung yang berselisih",
+    "Menyerahkan pengaturan sepenuhnya kepada warga"
+   ],
+   "p": "Keadilan dalam situasi darurat mencegah konflik dan menunjukkan peran instansi sebagai pemersatu."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Dalam lomba kebersihan antarunit kantor, satu unit beranggotakan pegawai dari satu daerah saja dan sering mendapat perlakuan istimewa. Anda …",
+   "o": [
+    "Mengusulkan penilaian yang transparan dan sama bagi semua unit",
+    "Membiarkan karena hanya lomba",
+    "Ikut memberi perlakuan istimewa",
+    "Memboikot lomba",
+    "Menyebarkan keluhan kepada pegawai lain"
+   ],
+   "p": "Keadilan dan transparansi mencegah rasa diskriminasi di lingkungan kerja."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda diminta menjadi pembawa acara peringatan hari kemerdekaan bersama warga. Anda …",
+   "o": [
+    "Mengemas acara yang melibatkan keragaman warga dan menumbuhkan rasa kebangsaan",
+    "Menolak karena tidak terbiasa tampil",
+    "Menyusun acara yang hanya menampilkan budaya mayoritas",
+    "Menyerahkan semua susunan acara kepada aparat desa",
+    "Membuat acara secepat mungkin agar cepat selesai"
+   ],
+   "p": "Peringatan kebangsaan yang inklusif memperkuat persatuan."
+  }
+ ]
+}
