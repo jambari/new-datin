@@ -1,0 +1,1309 @@
+{
+ "nomor": 24,
+ "judul": "Prediksi Cuaca Numerik: Model, Asimilasi, dan Verifikasi",
+ "jabatan": "analis_mk",
+ "jenjang": "ahli_madya",
+ "tema": "Persamaan dan dinamika model, diskretisasi dan stabilitas numerik, parameterisasi fisika, model regional dan syarat batas, asimilasi data (3D-Var, 4D-Var, EnKF), ansambel dan perturbasi, verifikasi deterministik, probabilistik dan spasial, serta pascaproses keluaran model",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Dinamika model",
+   "q": "Model non-hidrostatik berbeda dari model hidrostatik karena …",
+   "o": [
+    "menghitung percepatan vertikal secara eksplisit",
+    "mengabaikan gerak vertikal sepenuhnya sehingga awan konvektif tidak dapat terbentuk di dalam model",
+    "tidak memiliki persamaan kontinuitas",
+    "hanya dipakai untuk iklim",
+    "tidak memerlukan syarat batas"
+   ],
+   "p": "Pada resolusi beberapa kilometer, konveksi dan gelombang gravitasi kecil memerlukan percepatan vertikal yang dihitung langsung."
+  },
+  {
+   "k": "T",
+   "t": "Dinamika model",
+   "q": "Pendekatan hidrostatik masih memadai untuk model dengan resolusi horizontal sekitar …",
+   "o": [
+    "lebih kasar dari 10 km",
+    "lebih halus dari 1 km pada semua kondisi cuaca",
+    "100 m",
+    "10 m",
+    "1 m"
+   ],
+   "p": "Pada skala besar, percepatan vertikal kecil dibanding gaya tekanan dan gravitasi."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Syarat stabilitas CFL pada skema eksplisit menyatakan bahwa …",
+   "o": [
+    "langkah waktu harus cukup kecil sehingga informasi tidak melompati lebih dari satu sel grid",
+    "resolusi grid harus lebih kasar dari 100 km",
+    "model hanya boleh dijalankan sekali sehari",
+    "jumlah lapisan vertikal harus genap",
+    "syarat batas harus nol"
+   ],
+   "p": "Δt ≤ Δx / c, dengan c kecepatan gelombang tercepat. Memperhalus grid memaksa langkah waktu lebih kecil."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Grid 3 km dengan kecepatan gelombang tercepat 300 m/s pada skema eksplisit sederhana membutuhkan langkah waktu maksimum sekitar …",
+   "o": [
+    "10 detik",
+    "1 detik",
+    "100 detik",
+    "1.000 detik",
+    "0,1 detik"
+   ],
+   "p": "Δt ≤ 3.000 m / 300 m/s = 10 s. Skema semi-implisit atau split-explicit memperlonggar batas ini."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Skema semi-Lagrangian banyak dipakai model global karena …",
+   "o": [
+    "memungkinkan langkah waktu lebih panjang tanpa melanggar stabilitas adveksi",
+    "tidak memerlukan interpolasi",
+    "hanya untuk model regional",
+    "selalu menghasilkan massa yang kekal sempurna",
+    "tidak memerlukan grid"
+   ],
+   "p": "Lintasan partikel dilacak mundur ke titik keberangkatan sehingga batas CFL adveksi tidak berlaku ketat."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Grid Arakawa C menempatkan variabel kecepatan …",
+   "o": [
+    "di sisi sel, sedangkan variabel skalar di pusat sel",
+    "dan skalar pada titik yang sama di pusat sel agar interpolasi tidak diperlukan",
+    "hanya di sudut sel",
+    "di luar domain",
+    "secara acak"
+   ],
+   "p": "Penataan ini memperbaiki representasi gelombang gravitasi dan dipakai banyak model seperti WRF."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Resolusi efektif model biasanya lebih kasar dari jarak grid, sekitar …",
+   "o": [
+    "5–7 kali jarak grid",
+    "sama persis dengan jarak grid",
+    "setengah jarak grid",
+    "100 kali jarak grid",
+    "tidak dapat ditentukan"
+   ],
+   "p": "Difusi numerik meredam fitur terkecil; spektrum energi model menunjukkan di mana energi mulai berkurang tidak realistis."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Parameterisasi diperlukan dalam model karena …",
+   "o": [
+    "proses lebih kecil dari grid tetap memengaruhi skala yang diresolusi",
+    "model tidak memiliki persamaan",
+    "pengamatan tidak tersedia",
+    "komputer tidak cukup cepat menulis data",
+    "semua proses dapat diresolusi"
+   ],
+   "p": "Konveksi, turbulensi, mikrofisika, dan radiasi dihitung secara statistik dari variabel skala grid."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Grey zone konveksi adalah resolusi sekitar …",
+   "o": [
+    "1–10 km ketika konveksi sebagian diresolusi dan sebagian diparameterisasi",
+    "lebih dari 100 km",
+    "kurang dari 10 m",
+    "tepat 25 km",
+    "hanya pada model iklim"
+   ],
+   "p": "Di zona ini asumsi skema konveksi klasik (banyak awan dalam satu grid) tidak lagi berlaku, sehingga diperlukan skema scale-aware."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Skema mikrofisika double-moment berbeda dari single-moment karena …",
+   "o": [
+    "memprognosis rasio campuran dan konsentrasi jumlah partikel",
+    "hanya menghitung suhu",
+    "tidak menghitung es",
+    "hanya untuk awan hangat",
+    "tidak memerlukan parameter apa pun karena semua proses mikrofisika diselesaikan secara eksplisit"
+   ],
+   "p": "Konsentrasi jumlah memungkinkan distribusi ukuran partikel berubah sehingga presipitasi dan sifat radiasi awan lebih realistis."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Skema lapisan batas (PBL) dalam model mengatur …",
+   "o": [
+    "pencampuran turbulen panas, uap air, dan momentum dekat permukaan",
+    "radiasi Matahari di puncak atmosfer yang diterima lapisan stratosfer bagian atas",
+    "pembentukan es di stratosfer",
+    "gerak gelombang Rossby",
+    "syarat batas lateral"
+   ],
+   "p": "Pilihan skema PBL memengaruhi suhu permukaan, kabut, angin dekat permukaan, dan pemicu konveksi."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Model permukaan tanah (land surface model) penting untuk prakiraan cuaca tropis karena …",
+   "o": [
+    "mengatur fluks panas dan uap air dari permukaan yang memicu konveksi",
+    "hanya menghitung salju",
+    "menentukan orbit Bumi",
+    "menghitung pasang surut",
+    "tidak berpengaruh"
+   ],
+   "p": "Kelembapan tanah dan vegetasi menentukan pembagian fluks sensibel dan laten, yang memengaruhi suhu dan hujan."
+  },
+  {
+   "k": "T",
+   "t": "Parameterisasi",
+   "q": "Bias model yang terlalu awal memulai hujan konvektif di daratan tropis sering dikaitkan dengan …",
+   "o": [
+    "pemicu konveksi pada skema parameterisasi yang terlalu mudah aktif",
+    "data awal yang terlalu banyak",
+    "resolusi vertikal yang terlalu halus",
+    "syarat batas lateral",
+    "jam komputer"
+   ],
+   "p": "Puncak hujan diurnal sering terlalu awal (siang) dibanding pengamatan (sore) pada model yang memakai parameterisasi konveksi."
+  },
+  {
+   "k": "T",
+   "t": "Model regional",
+   "q": "Syarat batas lateral model regional biasanya diambil dari …",
+   "o": [
+    "keluaran model global",
+    "pengamatan stasiun saja",
+    "nilai klimatologi tetap",
+    "model regional itu sendiri",
+    "data satelit mentah"
+   ],
+   "p": "Kualitas dan frekuensi pembaruan syarat batas menentukan kualitas prakiraan regional, terutama untuk domain kecil."
+  },
+  {
+   "k": "T",
+   "t": "Model regional",
+   "q": "Nesting dua arah (two-way) berbeda dari satu arah karena …",
+   "o": [
+    "domain dalam mengirim informasi balik ke domain induk",
+    "domain induk tidak dipakai",
+    "hanya satu domain",
+    "domain dalam lebih kasar",
+    "tidak memerlukan syarat batas karena domain dalam selalu lebih luas daripada domain induk"
+   ],
+   "p": "Pada one-way, informasi hanya mengalir dari induk ke anak."
+  },
+  {
+   "k": "T",
+   "t": "Model regional",
+   "q": "Rasio resolusi antar-domain bersarang yang lazim pada WRF adalah …",
+   "o": [
+    "3:1",
+    "100:1",
+    "1:1",
+    "50:1",
+    "1:3"
+   ],
+   "p": "Rasio ganjil seperti 3 atau 5 dipakai; rasio terlalu besar menimbulkan masalah di batas domain."
+  },
+  {
+   "k": "T",
+   "t": "Model regional",
+   "q": "Spin-up model adalah …",
+   "o": [
+    "periode awal ketika model menyesuaikan diri dari kondisi awal hingga keseimbangan proses fisika",
+    "waktu kompilasi model",
+    "proses mengunduh data",
+    "akhir prakiraan",
+    "pemutakhiran perangkat lunak"
+   ],
+   "p": "Hujan dan awan beberapa jam pertama sering tidak realistis karena kondisi awal tidak mengandung hidrometeor yang seimbang."
+  },
+  {
+   "k": "T",
+   "t": "Model regional",
+   "q": "Domain model regional untuk Papua sebaiknya …",
+   "o": [
+    "cukup luas agar sistem skala besar berkembang dan batas jauh dari wilayah penting",
+    "sekecil mungkin agar cepat",
+    "hanya mencakup kota Jayapura",
+    "dimulai tepat di garis pantai",
+    "dibatasi pegunungan"
+   ],
+   "p": "Batas lateral terlalu dekat memaksakan solusi model induk dan menimbulkan artefak di wilayah penting."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Dalam asimilasi variasional, matriks B menyatakan …",
+   "o": [
+    "kovarians galat latar (background)",
+    "galat pengamatan",
+    "operator pengamatan yang memetakan model ke lokasi stasiun",
+    "jumlah stasiun",
+    "model fisika"
+   ],
+   "p": "B menentukan seberapa jauh dan ke variabel apa informasi pengamatan disebarkan; R adalah kovarians galat pengamatan."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Operator pengamatan H dalam asimilasi berfungsi untuk …",
+   "o": [
+    "memetakan keadaan model ke ruang pengamatan",
+    "mengubah pengamatan menjadi keluaran model pada setiap titik grid secara langsung",
+    "menghitung kovarians",
+    "menghapus pengamatan buruk",
+    "menjalankan model ke depan"
+   ],
+   "p": "Contoh: menginterpolasi suhu model ke lokasi stasiun atau menghitung radiansi satelit dengan model transfer radiatif."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Innovation (O−B) dalam asimilasi adalah …",
+   "o": [
+    "selisih pengamatan dengan latar model di lokasi pengamatan",
+    "selisih analisis dengan latar setelah seluruh pengamatan diasimilasi",
+    "galat model",
+    "jumlah pengamatan",
+    "kenaikan analisis"
+   ],
+   "p": "Statistik O−B dipakai untuk kendali mutu pengamatan dan menala galat latar maupun pengamatan."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Keunggulan 4D-Var dibanding 3D-Var adalah …",
+   "o": [
+    "memakai pengamatan pada waktu sebenarnya dalam jendela asimilasi dengan dinamika model",
+    "tidak memerlukan model",
+    "tidak memerlukan matriks B",
+    "lebih murah secara komputasi",
+    "hanya memakai satu pengamatan"
+   ],
+   "p": "4D-Var memerlukan model tangen linear dan adjoin sehingga mahal, tetapi analisis konsisten secara dinamis."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Ensemble Kalman Filter (EnKF) memperkirakan kovarians galat latar dari …",
+   "o": [
+    "sebaran anggota ansambel",
+    "nilai klimatologi tetap",
+    "satu prakiraan deterministik",
+    "pengamatan saja",
+    "matriks identitas"
+   ],
+   "p": "Kovarians bergantung aliran (flow-dependent); lokalisasi dan inflasi diperlukan karena jumlah anggota terbatas."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Lokalisasi kovarians pada EnKF diperlukan untuk …",
+   "o": [
+    "menekan korelasi palsu jarak jauh akibat ukuran ansambel kecil",
+    "memperbesar semua korelasi agar pengamatan berpengaruh ke seluruh domain model secara merata",
+    "menghapus pengamatan",
+    "mempercepat model",
+    "menghitung curah hujan"
+   ],
+   "p": "Dengan puluhan anggota, korelasi antara titik berjauhan dapat muncul secara acak dan merusak analisis."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Koreksi bias variasional (VarBC) dalam asimilasi radiansi satelit bertujuan …",
+   "o": [
+    "memperkirakan dan mengoreksi bias sistematis radiansi selama asimilasi",
+    "menghapus semua data satelit",
+    "mengubah orbit satelit",
+    "mengoreksi bias stasiun permukaan saja",
+    "menambah derau"
+   ],
+   "p": "Radiansi memiliki bias instrumen dan bias model transfer radiatif yang harus dikoreksi agar tidak merusak analisis."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Pengamatan yang paling berdampak terhadap kualitas analisis global modern menurut studi dampak (FSOI) adalah …",
+   "o": [
+    "radiansi gelombang mikro dan inframerah dari satelit",
+    "laporan kapal saja",
+    "pengamatan visual awan oleh pengamat sinoptik di seluruh dunia setiap tiga jam",
+    "data hujan harian",
+    "pengamatan penguapan"
+   ],
+   "p": "Satelit memberi cakupan global; radiosonde, pesawat, dan GNSS-RO juga sangat berdampak per pengamatan."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Asimilasi data radar ke model resolusi tinggi bertujuan …",
+   "o": [
+    "memperbaiki kondisi awal konveksi untuk prakiraan jangka sangat pendek",
+    "menggantikan model global",
+    "memperpanjang prakiraan musiman",
+    "menghitung suhu laut",
+    "menghapus spin-up sepenuhnya tanpa usaha lain"
+   ],
+   "p": "Reflektivitas dan kecepatan radial membantu model memulai sel konvektif di lokasi yang benar."
+  },
+  {
+   "k": "T",
+   "t": "Asimilasi data",
+   "q": "Waktu cut-off asimilasi operasional menyatakan …",
+   "o": [
+    "batas waktu penerimaan pengamatan sebelum analisis dijalankan",
+    "akhir masa jabatan prakirawan yang bertugas pada shift tersebut di ruang operasional",
+    "panjang prakiraan",
+    "waktu server mati",
+    "jam kerja kantor"
+   ],
+   "p": "Data yang terlambat tidak dipakai, sehingga ketepatan waktu pengiriman data stasiun penting."
+  },
+  {
+   "k": "T",
+   "t": "Ansambel",
+   "q": "Perturbasi stokastik fisika (misalnya SPPT) dalam ansambel bertujuan …",
+   "o": [
+    "mewakili ketidakpastian model akibat parameterisasi",
+    "memperbaiki data awal",
+    "mengurangi jumlah anggota yang diperlukan untuk mencapai sebaran yang andal",
+    "menghapus bias",
+    "mempercepat komputasi"
+   ],
+   "p": "Perturbasi kondisi awal saja biasanya menghasilkan sebaran terlalu kecil (underdispersive)."
+  },
+  {
+   "k": "T",
+   "t": "Ansambel",
+   "q": "Ansambel yang underdispersive berarti …",
+   "o": [
+    "sebaran anggota terlalu sempit dibanding galat sebenarnya",
+    "sebaran terlalu lebar",
+    "semua anggota sempurna dan sama dengan pengamatan pada setiap waktu prakiraan",
+    "rata-rata selalu benar",
+    "tidak ada bias"
+   ],
+   "p": "Diagram rank (Talagrand) berbentuk U menunjukkan pengamatan sering berada di luar rentang anggota."
+  },
+  {
+   "k": "T",
+   "t": "Ansambel",
+   "q": "Hubungan spread–skill yang baik dalam ansambel berarti …",
+   "o": [
+    "sebaran ansambel sebanding dengan galat rata-rata ansambel",
+    "sebaran selalu nol",
+    "galat selalu nol",
+    "jumlah anggota sama dengan skor",
+    "sebaran tidak berhubungan dengan galat"
+   ],
+   "p": "Bila spread mencerminkan galat, pengguna dapat memakai spread sebagai ukuran keyakinan prakiraan."
+  },
+  {
+   "k": "T",
+   "t": "Ansambel",
+   "q": "Rata-rata ansambel cenderung memiliki RMSE lebih kecil daripada anggota individual karena …",
+   "o": [
+    "fitur yang tidak dapat diprediksi saling meredam",
+    "rata-rata selalu sama dengan pengamatan sehingga galat setiap anggota saling meniadakan",
+    "anggota tidak memiliki galat",
+    "jumlah anggota kecil",
+    "model resolusi tinggi"
+   ],
+   "p": "Namun rata-rata ansambel menghaluskan ekstrem sehingga kurang cocok untuk menilai intensitas kejadian ekstrem."
+  },
+  {
+   "k": "T",
+   "t": "Ansambel",
+   "q": "Prakiraan peluang hujan > 50 mm dari ansambel 20 anggota yang 6 anggotanya melampaui ambang adalah …",
+   "o": [
+    "30%",
+    "6%",
+    "50%",
+    "60%",
+    "20%"
+   ],
+   "p": "6 / 20 = 0,30. Kalibrasi diperlukan bila ansambel tidak andal."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Equitable Threat Score (ETS) memperbaiki CSI dengan …",
+   "o": [
+    "mengurangi jumlah hit yang diharapkan secara kebetulan",
+    "menambahkan false alarm ke pembilang agar skor lebih ketat terhadap prakiraan berlebih",
+    "menghapus miss",
+    "mengalikan dengan POD",
+    "menghitung RMSE"
+   ],
+   "p": "ETS = (H − Hr)/(H + M + F − Hr), dengan Hr hit acak; adil untuk membandingkan kejadian dengan frekuensi berbeda."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Bias score (frequency bias) bernilai 1,5 berarti model …",
+   "o": [
+    "memprakirakan kejadian 1,5 kali lebih sering daripada teramati",
+    "tepat sempurna",
+    "melewatkan separuh kejadian",
+    "tidak pernah salah",
+    "memprakirakan lebih jarang"
+   ],
+   "p": "Bias = (H + F)/(H + M). Nilai > 1 overforecast, < 1 underforecast."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Masalah 'double penalty' pada verifikasi titik demi titik prakiraan hujan resolusi tinggi adalah …",
+   "o": [
+    "sel hujan yang sedikit bergeser dihukum sebagai miss dan false alarm sekaligus",
+    "model diberi nilai dua kali",
+    "pengamatan dihitung dua kali",
+    "skor selalu sempurna",
+    "hanya terjadi pada suhu"
+   ],
+   "p": "Model resolusi tinggi yang realistis bisa tampak lebih buruk dari model halus. Verifikasi spasial seperti FSS mengatasi hal ini."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Fractions Skill Score (FSS) mengukur kemampuan model dengan membandingkan …",
+   "o": [
+    "fraksi area melampaui ambang di dalam jendela tetangga",
+    "nilai di satu titik saja yang dibandingkan dengan stasiun terdekat",
+    "rata-rata seluruh domain",
+    "jumlah stasiun",
+    "waktu tiba hujan"
+   ],
+   "p": "Skala ketika FSS mencapai nilai berguna menunjukkan resolusi spasial yang dapat dipercaya."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Brier Score dipakai untuk menilai …",
+   "o": [
+    "prakiraan probabilistik kejadian biner",
+    "prakiraan suhu deterministik pada setiap jam selama sepuluh hari",
+    "lokasi gempa",
+    "kecepatan model",
+    "jumlah anggota"
+   ],
+   "p": "BS = rata-rata (p − o)², 0 sempurna. Brier Skill Score membandingkannya terhadap klimatologi."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Kurva ROC pada prakiraan probabilistik menggambarkan …",
+   "o": [
+    "POD terhadap probability of false detection pada berbagai ambang peluang",
+    "suhu terhadap waktu",
+    "spread terhadap skill",
+    "hujan terhadap angin",
+    "jumlah anggota terhadap waktu prakiraan untuk setiap ambang curah hujan yang dipilih"
+   ],
+   "p": "Luas di bawah kurva (AUC) mengukur kemampuan membedakan kejadian dan bukan kejadian, tidak sensitif terhadap kalibrasi."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Continuous Ranked Probability Score (CRPS) adalah …",
+   "o": [
+    "generalisasi MAE untuk prakiraan probabilistik kontinu",
+    "jumlah hit dibagi miss",
+    "korelasi spasial",
+    "bias rata-rata",
+    "skor untuk lokasi gempa yang dihitung dari jarak antara episenter prakiraan dan pengamatan"
+   ],
+   "p": "Untuk prakiraan deterministik, CRPS sama dengan MAE sehingga keduanya dapat dibandingkan."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Anomaly Correlation Coefficient (ACC) geopotensial 500 hPa di bawah sekitar 0,6 umumnya dianggap …",
+   "o": [
+    "batas prakiraan yang masih berguna untuk pola sinoptik",
+    "prakiraan sempurna",
+    "tidak berhubungan dengan skill",
+    "nilai minimum yang mungkin",
+    "selalu terjadi pada hari pertama prakiraan karena kondisi awal belum seimbang"
+   ],
+   "p": "Batas ACC 0,6 lazim dipakai untuk menyatakan jangkauan prakiraan berguna model global."
+  },
+  {
+   "k": "T",
+   "t": "Verifikasi",
+   "q": "Verifikasi prakiraan hujan di Papua dengan jaringan stasiun yang jarang sebaiknya …",
+   "o": [
+    "dilengkapi data satelit dan radar dengan memperhatikan ketidakpastiannya",
+    "hanya memakai satu stasiun",
+    "tidak dilakukan",
+    "memakai data model lain sebagai kebenaran",
+    "memakai data rata-rata nasional"
+   ],
+   "p": "Estimasi satelit seperti GSMaP memiliki bias sendiri sehingga perlu dikalibrasi atau dibandingkan dengan hati-hati."
+  },
+  {
+   "k": "T",
+   "t": "Pascaproses",
+   "q": "Model Output Statistics (MOS) adalah …",
+   "o": [
+    "regresi statistik antara keluaran model dan pengamatan untuk mengoreksi bias lokal",
+    "model dinamis baru yang dijalankan dengan resolusi lebih tinggi di atas keluaran model global untuk setiap stasiun",
+    "metode asimilasi",
+    "format data",
+    "jenis radar"
+   ],
+   "p": "MOS bergantung pada versi model; perubahan model memerlukan pelatihan ulang."
+  },
+  {
+   "k": "T",
+   "t": "Pascaproses",
+   "q": "Kelemahan MOS klasik dibandingkan pendekatan adaptif seperti Kalman filter adalah …",
+   "o": [
+    "memerlukan seri data panjang dari model yang tidak berubah",
+    "tidak memakai pengamatan",
+    "tidak memperbaiki bias",
+    "hanya untuk ansambel",
+    "tidak memerlukan komputer sehingga sulit diterapkan di pusat prakiraan modern"
+   ],
+   "p": "Filter adaptif memperbarui koreksi setiap hari sehingga cepat menyesuaikan perubahan model."
+  },
+  {
+   "k": "T",
+   "t": "Pascaproses",
+   "q": "Metode Ensemble Model Output Statistics (EMOS) bertujuan …",
+   "o": [
+    "mengkalibrasi rata-rata dan sebaran ansambel menjadi distribusi prakiraan yang andal",
+    "menambah anggota ansambel",
+    "menghapus anggota buruk",
+    "mengubah resolusi model",
+    "mengganti asimilasi"
+   ],
+   "p": "EMOS menyesuaikan parameter distribusi (misalnya Gaussian untuk suhu) dengan meminimalkan CRPS."
+  },
+  {
+   "k": "T",
+   "t": "Pascaproses",
+   "q": "Downscaling suhu dari grid model 10 km ke stasiun di lembah pegunungan perlu memperhatikan …",
+   "o": [
+    "perbedaan ketinggian antara grid model dan stasiun",
+    "warna peta",
+    "jam server",
+    "jumlah anggota ansambel yang dipakai untuk menghitung rata-rata suhu",
+    "zona waktu"
+   ],
+   "p": "Koreksi laju penurunan suhu terhadap ketinggian (lapse rate) mengurangi bias, terutama di Pegunungan Tengah Papua."
+  },
+  {
+   "k": "T",
+   "t": "Data model",
+   "q": "Format data biner WMO yang lazim untuk keluaran model grid adalah …",
+   "o": [
+    "GRIB2",
+    "BUFR yang lebih lazim untuk pengamatan titik",
+    "CSV",
+    "PDF",
+    "MP4"
+   ],
+   "p": "GRIB2 menyimpan medan grid secara efisien; NetCDF juga sering dipakai untuk riset."
+  },
+  {
+   "k": "T",
+   "t": "Data model",
+   "q": "Pustaka Python yang memudahkan membaca GRIB2 menjadi struktur xarray adalah …",
+   "o": [
+    "cfgrib",
+    "ObsPy",
+    "Django",
+    "Leaflet",
+    "pandas-gbq"
+   ],
+   "p": "cfgrib memakai ecCodes; dataset xarray kemudian dapat dianalisis dan divisualisasikan."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Model global yang dioperasikan ECMWF disebut …",
+   "o": [
+    "IFS",
+    "GFS",
+    "ICON",
+    "WRF",
+    "GSM"
+   ],
+   "p": "GFS milik NCEP (AS), ICON milik DWD (Jerman), GSM milik JMA, WRF adalah model komunitas."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Resolusi horizontal model global IFS ECMWF untuk prakiraan deterministik dan ansambel saat ini sekitar …",
+   "o": [
+    "9 km",
+    "100 km",
+    "1 km",
+    "50 km",
+    "200 km"
+   ],
+   "p": "Sejak 2023, ansambel ECMWF dijalankan pada resolusi yang sama dengan deterministik, sekitar 9 km."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Prakiraan subseasonal (2–6 minggu) memiliki keterampilan yang berasal antara lain dari …",
+   "o": [
+    "MJO, kondisi permukaan laut, dan kelembapan tanah",
+    "kondisi awal atmosfer saja yang diperbarui setiap enam jam",
+    "jumlah stasiun",
+    "zona waktu",
+    "kalender"
+   ],
+   "p": "Di luar dua minggu, sinyal atmosfer awal hilang; sumber prediktabilitas berasal dari komponen lambat."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Batas prediktabilitas cuaca deterministik skala sinoptik secara teoretis sekitar …",
+   "o": [
+    "2 minggu",
+    "2 jam",
+    "2 tahun",
+    "2 hari",
+    "tidak terbatas"
+   ],
+   "p": "Sifat kaotik atmosfer (Lorenz) membatasi prediktabilitas; skala kecil seperti konveksi kehilangan prediktabilitas dalam jam."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Prakirawan yang menghadapi perbedaan besar antarmodel sebaiknya …",
+   "o": [
+    "menilai fisika masing-masing, kinerja historis, dan ansambel sebelum memutuskan",
+    "selalu memilih model dengan resolusi tertinggi",
+    "selalu memilih rata-rata",
+    "mengabaikan model",
+    "memilih model yang paling ekstrem"
+   ],
+   "p": "Pendekatan berbasis bukti dan pemahaman situasi meningkatkan kualitas prakiraan."
+  },
+  {
+   "k": "T",
+   "t": "Operasional",
+   "q": "Prakiraan hujan dari model convection-permitting sebaiknya disampaikan sebagai …",
+   "o": [
+    "potensi wilayah dan peluang, bukan lokasi titik yang pasti",
+    "lokasi hujan tepat per desa",
+    "angka pasti per jam",
+    "satu nilai untuk seluruh provinsi",
+    "tidak perlu disampaikan"
+   ],
+   "p": "Lokasi sel konvektif sulit diprediksi tepat; pendekatan tetangga dan ansambel memberi informasi lebih andal."
+  },
+  {
+   "k": "T",
+   "t": "Komputasi",
+   "q": "Menggandakan resolusi horizontal model 3-D dengan langkah waktu yang ikut diperkecil meningkatkan biaya komputasi sekitar …",
+   "o": [
+    "8 kali",
+    "2 kali",
+    "4 kali",
+    "16 kali",
+    "tidak berubah"
+   ],
+   "p": "Jumlah titik horizontal naik 4 kali dan langkah waktu 2 kali lebih banyak, sehingga sekitar 8 kali (tanpa menambah lapisan vertikal)."
+  },
+  {
+   "k": "T",
+   "t": "Komputasi",
+   "q": "Paralelisasi model cuaca pada superkomputer umumnya memakai …",
+   "o": [
+    "dekomposisi domain dengan MPI",
+    "satu inti prosesor",
+    "spreadsheet",
+    "pemrosesan manual",
+    "kartu grafis saja tanpa CPU dan tanpa jaringan"
+   ],
+   "p": "Domain dibagi ke banyak proses; komunikasi di batas sub-domain menjadi faktor pembatas skalabilitas."
+  },
+  {
+   "k": "T",
+   "t": "Komputasi",
+   "q": "Kendala utama skalabilitas model pada ribuan inti adalah …",
+   "o": [
+    "biaya komunikasi antarproses dan input/output",
+    "kurangnya warna grafis pada tampilan hasil prakiraan",
+    "jumlah prakirawan",
+    "jenis bahasa laporan",
+    "suhu ruang kantor"
+   ],
+   "p": "I/O paralel dan pengurangan komunikasi global menjadi fokus pengembangan model modern."
+  },
+  {
+   "k": "T",
+   "t": "Pengembangan",
+   "q": "Pembaruan versi model operasional sebaiknya didahului dengan …",
+   "o": [
+    "uji paralel yang cukup panjang dan verifikasi dibanding versi lama",
+    "pengumuman di media sosial",
+    "penghapusan versi lama langsung",
+    "pemilihan oleh pimpinan tanpa uji",
+    "uji satu hari saja"
+   ],
+   "p": "Uji paralel mencakup musim berbeda agar peningkatan atau penurunan kinerja terlihat jelas."
+  },
+  {
+   "k": "T",
+   "t": "Pengembangan",
+   "q": "Studi kasus dengan memvariasikan skema parameterisasi (sensitivity experiment) bermanfaat untuk …",
+   "o": [
+    "memahami pengaruh proses fisika terhadap prakiraan kejadian tertentu",
+    "memastikan model selalu benar",
+    "mengganti verifikasi statistik",
+    "menghemat komputasi",
+    "menghapus bias otomatis"
+   ],
+   "p": "Hasil satu kasus tidak dapat digeneralisasi; uji pada banyak kasus diperlukan sebelum perubahan operasional."
+  },
+  {
+   "k": "T",
+   "t": "Numerik",
+   "q": "Difusi numerik horizontal ditambahkan dalam model terutama untuk …",
+   "o": [
+    "meredam derau skala grid yang tidak realistis",
+    "menambah energi pada skala terkecil agar konveksi lebih aktif dan hujan lebih banyak",
+    "menggantikan parameterisasi",
+    "mempercepat model",
+    "menambah resolusi"
+   ],
+   "p": "Difusi atau filter meredam gelombang 2Δx yang tidak dapat direpresentasikan dengan baik, tetapi difusi berlebihan menghaluskan fitur penting."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil verifikasi menunjukkan model kebanggaan unit Anda kalah dari model global. Pimpinan meminta hanya hasil yang baik ditampilkan. Anda …",
+   "o": [
+    "Menyajikan hasil lengkap beserta rencana perbaikan",
+    "Menampilkan hasil baik saja",
+    "Mengubah metrik",
+    "Menunda laporan",
+    "Menghapus hasil model global dari laporan agar perbandingan tidak terlihat oleh pimpinan"
+   ],
+   "p": "Kejujuran ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan memakai kode sumber model dari lembaga lain tanpa mematuhi lisensinya. Anda …",
+   "o": [
+    "Mengingatkan dan membantu memenuhi ketentuan lisensi",
+    "Membiarkan",
+    "Ikut memakai",
+    "Melaporkan ke media",
+    "Menghapus kode tanpa memberi tahu rekan agar unit tidak terkena masalah hukum"
+   ],
+   "p": "Kepatuhan lisensi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta menuliskan bahwa model baru 'pasti lebih akurat' dalam siaran pers. Anda …",
+   "o": [
+    "Mengusulkan pernyataan sesuai hasil verifikasi",
+    "Menulis sesuai permintaan",
+    "Menolak menulis",
+    "Menunda",
+    "Menulis lalu menambahkan catatan kecil di bagian akhir"
+   ],
+   "p": "Pernyataan sesuai bukti."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim TI dan tim model saling menyalahkan saat prakiraan terlambat. Anda …",
+   "o": [
+    "Memfasilitasi analisis bersama alur kerja dan titik hambatan",
+    "Memihak tim model",
+    "Membiarkan",
+    "Melapor ke pimpinan",
+    "Menyatakan masalah adalah tanggung jawab TI sepenuhnya karena server bukan urusan tim model"
+   ],
+   "p": "Kolaborasi lintas tim."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Lembaga riset menawarkan kerja sama pengembangan model resolusi tinggi. Anda …",
+   "o": [
+    "Menyusun rencana kerja sama yang jelas manfaat dan tanggung jawabnya",
+    "Menolak",
+    "Menerima tanpa perjanjian",
+    "Menunda",
+    "Menerima dan menyerahkan semua pekerjaan kepada lembaga riset"
+   ],
+   "p": "Kerja sama terstruktur."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Prakirawan daerah meminta produk model yang lebih mudah dipakai. Anda …",
+   "o": [
+    "Menggali kebutuhan dan mengembangkan produk bersama",
+    "Menolak",
+    "Mengirim data mentah",
+    "Menunda",
+    "Meminta mereka belajar membaca GRIB2 sendiri agar dapat membuat produk sesuai kebutuhan"
+   ],
+   "p": "Orientasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan nonteknis bertanya mengapa model perlu superkomputer baru. Anda …",
+   "o": [
+    "Menjelaskan manfaat resolusi dan ketepatan dengan contoh kasus",
+    "Menjelaskan arsitektur prosesor",
+    "Memberi tabel spesifikasi",
+    "Menolak",
+    "Menyatakan semua negara maju sudah punya"
+   ],
+   "p": "Komunikasi berorientasi manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengguna mengeluh peta hujan model berbeda dengan kejadian. Anda …",
+   "o": [
+    "Menjelaskan sifat ketidakpastian dan cara membaca produk",
+    "Menyalahkan pengguna",
+    "Mengabaikan",
+    "Menghapus produk",
+    "Menyatakan model selalu benar dan kejadian di lapangan yang menyimpang"
+   ],
+   "p": "Edukasi pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Anda menulis dokumentasi konfigurasi model operasional. Anda …",
+   "o": [
+    "Menulis jelas dan memperbaruinya setiap perubahan",
+    "Menulis sekali saja",
+    "Menyimpan di komputer pribadi",
+    "Tidak menulis",
+    "Menulis dalam singkatan pribadi agar dokumen ringkas dan cepat selesai"
+   ],
+   "p": "Dokumentasi yang terpelihara."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Verifikasi menunjukkan bias hujan model besar di Papua. Anda …",
+   "o": [
+    "Menganalisis penyebab dan menguji koreksi atau konfigurasi",
+    "Mengabaikan",
+    "Menghentikan produk Papua",
+    "Menyalahkan data",
+    "Mengurangi hujan model secara manual setiap hari sebelum produk dikirim"
+   ],
+   "p": "Perbaikan berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Prakiraan model sering terlambat tersedia bagi prakirawan. Anda …",
+   "o": [
+    "Mengoptimalkan alur dan memprioritaskan produk kunci",
+    "Menunggu server baru",
+    "Mengurangi resolusi tanpa kajian",
+    "Mengabaikan",
+    "Menyalahkan prakirawan"
+   ],
+   "p": "Efisiensi."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Unit Anda belum memiliki sistem verifikasi rutin. Anda …",
+   "o": [
+    "Merancang sistem verifikasi otomatis dengan metrik baku",
+    "Menunggu instruksi",
+    "Verifikasi saat ada kejadian besar saja",
+    "Mengabaikan",
+    "Meminta prakirawan menilai sendiri secara subjektif setiap akhir bulan"
+   ],
+   "p": "Inisiatif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Sektor energi meminta prakiraan angin model untuk pembangkit. Anda …",
+   "o": [
+    "Melayani sesuai prosedur dan menjelaskan ketidakpastian",
+    "Menolak",
+    "Memberikan data mentah",
+    "Meminta imbalan pribadi",
+    "Memberikan prakiraan tanpa informasi ketidakpastian agar mudah dipahami"
+   ],
+   "p": "Layanan sesuai kebutuhan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Peneliti meminta data keluaran model historis. Anda …",
+   "o": [
+    "Memberikan sesuai kebijakan data",
+    "Menolak",
+    "Memberikan akses server langsung agar peneliti mengambil data sendiri",
+    "Meminta imbalan",
+    "Menunda"
+   ],
+   "p": "Layanan data."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemda meminta prakiraan hujan per desa untuk 10 hari. Anda …",
+   "o": [
+    "Menjelaskan keterbatasan dan menawarkan produk peluang yang sesuai",
+    "Menjanjikan prakiraan per desa",
+    "Menolak",
+    "Memberikan keluaran model mentah",
+    "Memberi prakiraan untuk kota saja"
+   ],
+   "p": "Layanan jujur dan sesuai kemampuan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Metode asimilasi berbasis ansambel mulai dipakai pusat-pusat dunia. Anda …",
+   "o": [
+    "Mempelajari dan menyusun uji coba skala kecil",
+    "Mengabaikan",
+    "Menunggu",
+    "Menyerahkan ke luar negeri",
+    "Membaca ringkasan tanpa mencoba menerapkannya di unit Anda"
+   ],
+   "p": "Belajar dan menerapkan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Analis muda kesulitan menjalankan WRF. Anda …",
+   "o": [
+    "Membimbing langkah demi langkah dan menyiapkan panduan",
+    "Menjalankan untuknya",
+    "Membiarkan",
+    "Menegur",
+    "Menyarankan memakai produk model luar negeri saja"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menghadiri lokakarya NWP internasional. Setelah kembali Anda …",
+   "o": [
+    "Membagikan materi dan rencana tindak lanjut kepada tim",
+    "Menyimpan materi",
+    "Menceritakan perjalanan",
+    "Tidak berbuat apa-apa",
+    "Mengirim foto kegiatan ke grup kantor sebagai laporan perjalanan dinas"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Superkomputer lama diganti dan model harus dipindahkan. Anda …",
+   "o": [
+    "Menyusun rencana migrasi, uji paralel, dan rencana cadangan",
+    "Memindahkan sekaligus",
+    "Menolak",
+    "Menunggu vendor",
+    "Mematikan sistem lama sebelum sistem baru diuji"
+   ],
+   "p": "Migrasi terkelola."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Prakirawan senior enggan memakai produk ansambel. Anda …",
+   "o": [
+    "Menunjukkan manfaat dengan kasus nyata dan pelatihan",
+    "Memaksa",
+    "Membiarkan",
+    "Menghapus produk deterministik",
+    "Menyatakan prakirawan senior tertinggal zaman di depan rekan-rekannya"
+   ],
+   "p": "Mendorong perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Model menunjukkan potensi hujan ekstrem, tetapi ansambel menyebar luas. Anda …",
+   "o": [
+    "Menyampaikan peluang dan skenario kepada prakirawan",
+    "Mengabaikan",
+    "Menerbitkan peringatan pasti",
+    "Menunggu model berikutnya",
+    "Memilih anggota ansambel paling ekstrem agar peringatan tidak terlewat"
+   ],
+   "p": "Keputusan berbasis peluang."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Run model gagal dan prakiraan pagi harus terbit. Anda …",
+   "o": [
+    "Memakai run sebelumnya atau model lain sesuai prosedur cadangan",
+    "Menunda prakiraan",
+    "Tidak menerbitkan",
+    "Menebak",
+    "Menunggu run berikutnya enam jam lagi"
+   ],
+   "p": "Prosedur cadangan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran komputasi hanya cukup untuk menaikkan resolusi atau menambah anggota ansambel. Anda …",
+   "o": [
+    "Memutuskan berdasarkan kebutuhan pengguna dan bukti uji",
+    "Memilih resolusi karena lebih bergengsi",
+    "Memilih ansambel tanpa uji",
+    "Membagi rata",
+    "Menunda keputusan"
+   ],
+   "p": "Keputusan berbasis bukti."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil uji menunjukkan konfigurasi usulan Anda sendiri tidak lebih baik dari konfigurasi lama. Anda …",
+   "o": [
+    "Melaporkan apa adanya dan mempertahankan konfigurasi lama",
+    "Memilih kasus yang mendukung",
+    "Menunda laporan",
+    "Mengubah metrik verifikasi",
+    "Tetap menerapkan konfigurasi baru karena sudah lama dikembangkan dan tim telah berinvestasi banyak waktu"
+   ],
+   "p": "Kejujuran ilmiah."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Prakirawan daerah tidak tahu ada perubahan versi model yang memengaruhi bias hujan. Anda …",
+   "o": [
+    "Mengumumkan perubahan dan dampaknya kepada pengguna",
+    "Membiarkan",
+    "Memberi tahu bila ditanya",
+    "Menunggu evaluasi tahunan",
+    "Mencantumkan catatan perubahan di folder server yang jarang dibuka pengguna"
+   ],
+   "p": "Komunikasi perubahan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Produk model hanya divalidasi untuk wilayah Jawa. Anda …",
+   "o": [
+    "Mengusulkan validasi untuk seluruh wilayah termasuk Indonesia timur",
+    "Setuju",
+    "Diam",
+    "Mengeluh",
+    "Menyatakan produk tidak berlaku di luar Jawa"
+   ],
+   "p": "Pemerataan layanan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah dianggap kurang mampu memahami model. Anda …",
+   "o": [
+    "Memberi kesempatan belajar dan berkontribusi",
+    "Setuju",
+    "Diam",
+    "Menyebarkan",
+    "Memberinya tugas yang tidak berkaitan dengan model"
+   ],
+   "p": "Kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tim pengembang model terdiri dari berbagai latar belakang dan sering berbeda pendapat. Anda …",
+   "o": [
+    "Mendorong diskusi berbasis data dan saling menghargai",
+    "Memihak",
+    "Membiarkan",
+    "Membubarkan",
+    "Memutuskan sendiri tanpa diskusi"
+   ],
+   "p": "Kerja tim beragam."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pelatihan NWP hanya diikuti pegawai pusat. Anda …",
+   "o": [
+    "Mengusulkan pelatihan daring untuk daerah",
+    "Setuju",
+    "Tidak peduli",
+    "Mengeluh",
+    "Meminta pegawai daerah belajar dari video saja"
+   ],
+   "p": "Akses setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama membutuhkan waktu ibadah saat jadwal run model kritis. Anda …",
+   "o": [
+    "Mengatur jadwal pengawasan bergantian",
+    "Menolak",
+    "Mengabaikan",
+    "Menyindir",
+    "Memintanya beribadah setelah run selesai"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petani di daerah tidak memahami prakiraan peluang. Anda …",
+   "o": [
+    "Mendukung edukasi bersama penyuluh dengan bahasa lokal",
+    "Membiarkan",
+    "Mengganti prakiraan pasti",
+    "Menyalahkan petani",
+    "Mengirim grafik ansambel"
+   ],
+   "p": "Komunikasi lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Diskusi daring nasional sering memotong pembicaraan peserta daerah. Anda …",
+   "o": [
+    "Mengusulkan aturan giliran berbicara yang adil",
+    "Membiarkan",
+    "Keluar",
+    "Mengeluh",
+    "Ikut memotong pembicaraan agar rapat cepat selesai"
+   ],
+   "p": "Kesetaraan suara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan jarang diberi tugas teknis model. Anda …",
+   "o": [
+    "Mengusulkan pembagian tugas berdasarkan kompetensi",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memberinya tugas administrasi karena lebih teliti"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Sistem informasi hanya berbahasa Indonesia baku, sulit dipahami nelayan. Anda …",
+   "o": [
+    "Mengusulkan penyederhanaan bahasa dan ikon",
+    "Membiarkan",
+    "Menambah istilah teknis agar informasi terlihat resmi",
+    "Menunda",
+    "Meminta nelayan belajar"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebar lelucon tentang daerah lain di grup kerja. Anda …",
+   "o": [
+    "Mengingatkan secara santun",
+    "Ikut tertawa",
+    "Menyebarkan",
+    "Diam",
+    "Membalas dengan lelucon tentang daerahnya"
+   ],
+   "p": "Saling menghormati."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontribusi pegawai daerah dalam pengembangan produk tidak disebut. Anda …",
+   "o": [
+    "Memastikan kontribusi mereka diakui",
+    "Membiarkan",
+    "Mengklaim sendiri",
+    "Diam",
+    "Menyebutkan kontribusi hanya secara lisan"
+   ],
+   "p": "Pengakuan adil."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat adat meminta informasi cuaca untuk upacara adat. Anda …",
+   "o": [
+    "Melayani dengan hormat sesuai prosedur",
+    "Menolak",
+    "Mengabaikan",
+    "Meminta imbalan",
+    "Menyarankan upacara dipindahkan ke dalam ruangan"
+   ],
+   "p": "Pelayanan menghormati budaya."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari luar daerah merasa terasing di kantor. Anda …",
+   "o": [
+    "Mengajaknya bergabung dalam kegiatan tim",
+    "Membiarkan",
+    "Menertawakan",
+    "Mengabaikan",
+    "Menyarankannya bergaul dengan sesama pendatang"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat koordinasi nasional selalu memakai zona waktu WIB. Anda …",
+   "o": [
+    "Mengusulkan jadwal yang juga mempertimbangkan WIT",
+    "Setuju",
+    "Tidak hadir",
+    "Mengeluh",
+    "Mengikuti rapat dari rumah pukul 05.00"
+   ],
+   "p": "Mempertimbangkan seluruh wilayah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Peneliti muda Papua ingin magang di tim model pusat. Anda …",
+   "o": [
+    "Mendukung dan membantu prosesnya",
+    "Menolak",
+    "Menunda",
+    "Mengabaikan",
+    "Menyarankannya magang di daerah saja"
+   ],
+   "p": "Pengembangan SDM daerah."
+  }
+ ]
+}
