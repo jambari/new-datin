@@ -815,6 +815,38 @@ def poster_datin(request):
     return render(request, 'poster_datin.html')
 
 
+PRAKIRAAN_ADM4 = '91.71.01.1002'      # kelurahan untuk widget cuaca halaman depan (Kota Jayapura)
+
+
+def public_prakiraan_cuaca_data(request):
+    """Proksi prakiraan cuaca BMKG untuk widget halaman depan.
+
+    api.bmkg.go.id tidak mengirim header CORS, jadi peramban tidak bisa mengambilnya langsung. Server mengambil
+    dan menyimpan di cache 30 menit; bila BMKG gagal, salinan terakhir (hingga 24 jam) tetap dipakai.
+    """
+    import requests as http_req
+    from django.http import JsonResponse
+    from django.core.cache import cache
+
+    kunci, kunci_lama = f'prakiraan_cuaca_{PRAKIRAAN_ADM4}', f'prakiraan_cuaca_{PRAKIRAAN_ADM4}_lama'
+    cuaca = cache.get(kunci)
+    if cuaca is None:
+        try:
+            resp = http_req.get('https://api.bmkg.go.id/publik/prakiraan-cuaca', params={'adm4': PRAKIRAAN_ADM4},
+                                timeout=8, headers={'Accept': 'application/json'})
+            resp.raise_for_status()
+            cuaca = ((resp.json().get('data') or [{}])[0]).get('cuaca') or []
+            cache.set(kunci, cuaca, 1800)
+            cache.set(kunci_lama, cuaca, 86400)
+        except Exception:
+            cuaca = cache.get(kunci_lama)
+            if cuaca is None:
+                return JsonResponse({'cuaca': [], 'error': 'Prakiraan cuaca BMKG tidak tersedia.'}, status=503)
+    resp = JsonResponse({'cuaca': cuaca})
+    resp['Cache-Control'] = 'public, max-age=600'
+    return resp
+
+
 def public_peringatan_dini_data(request):
     import requests as http_req
     from xml.etree import ElementTree as ET

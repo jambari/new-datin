@@ -1032,11 +1032,11 @@
     render();
   }
 
-  // Fetch from BMKG directly in the browser (bypasses server-side Cloudflare block)
-  fetch('https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=91.71.01.1002')
-    .then(function(r) { return r.json(); })
+  // Lewat proksi server (api.bmkg.go.id tidak mengirim header CORS untuk peramban)
+  fetch('{% url "public_prakiraan_cuaca_data" %}')
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(raw) {
-      const nested = (raw.data || [{}])[0].cuaca || [];
+      const nested = raw.cuaca || [];
       const periods = [];
       for (const day of nested) {
         for (const p of day) {

@@ -339,3 +339,35 @@ class CariDashboardTest(TestCase):
         resp = self.client.get(reverse('dashboard'))
         self.assertContains(resp, 'id="tb-cari-in"')
         self.assertContains(resp, reverse('dashboard_cari'))
+
+
+class PrakiraanCuacaProxyTest(TestCase):
+    """Widget cuaca halaman depan memakai proksi server (api.bmkg.go.id tanpa header CORS)."""
+
+    def setUp(self):
+        cache.clear()
+
+    def _resp(self, data):
+        r = mock.Mock()
+        r.json.return_value = data
+        r.raise_for_status.return_value = None
+        return r
+
+    def test_ambil_cache_dan_cadangan(self):
+        cuaca = [[{'datetime': '2026-12-05T12:00:00Z', 't': 29, 'weather': 1}]]
+        url = reverse('public_prakiraan_cuaca_data')
+        with mock.patch('requests.get', return_value=self._resp({'data': [{'cuaca': cuaca}]})) as get:
+            self.assertEqual(self.client.get(url).json(), {'cuaca': cuaca})
+            self.client.get(url)
+            self.assertEqual(get.call_count, 1)                       # kedua dari cache
+        cache.delete('prakiraan_cuaca_91.71.01.1002')
+        with mock.patch('requests.get', side_effect=OSError('putus')):
+            self.assertEqual(self.client.get(url).json(), {'cuaca': cuaca})   # salinan terakhir
+            cache.clear()
+            self.assertEqual(self.client.get(url).status_code, 503)
+
+    def test_landing_memakai_proksi(self):
+        with mock.patch('requests.get', side_effect=OSError('x')):
+            resp = self.client.get(reverse('landing'))
+        self.assertNotContains(resp, 'api.bmkg.go.id/publik/prakiraan-cuaca')
+        self.assertContains(resp, reverse('public_prakiraan_cuaca_data'))

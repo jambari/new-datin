@@ -29,6 +29,7 @@ urlpatterns = [
     path('tentang/', views.public_about, name='public_about'),
     path('glosarium/', views.public_glosarium, name='public_glosarium'),
     path('peringatan-dini/', views.public_peringatan_dini_data, name='public_peringatan_dini_data'),
+    path('prakiraan-cuaca/', views.public_prakiraan_cuaca_data, name='public_prakiraan_cuaca_data'),
     path('poster/', views.poster_datin, name='poster_datin'),
     # Private (jambari-only) YOLO training progress dashboard
     path('yolo-progress/', yolo_progress_view, name='yolo_progress'),
