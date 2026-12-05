@@ -462,7 +462,8 @@ class SeoTest(TempRootMixin, TestCase):
         self.assertIn("/utilitas/pdf-ke-word/", xml)
         self.assertIn("/utilitas/</loc>", xml)
         html = self.client.get("/").content.decode()
-        self.assertIn('id="pdf-panel"', html)
+        self.assertIn('id="ut-dock"', html)
+        self.assertNotIn('id="pdf-panel"', html)          # kotak Utilitas diganti dock
         self.assertIn("pn-fly-menu", html)
 
 
@@ -537,7 +538,12 @@ class CekGempaTest(TestCase):
         r = self.client.get("/")
         self.assertContains(r, 'id="ut-dock"')
         for a in semua_alat():
-            self.assertContains(r, f'class="dock-item{" off" if not a["tersedia"] else ""}" href="{a["url"]}"')
+            self.assertContains(r, f'class="fan-item{" off" if not a["tersedia"] else ""}" href="{a["url"]}"')
+        from .views import grup_alat
+        grup = [nama for nama, daftar in grup_alat() if daftar]
+        self.assertContains(r, 'class="dock-grp"', count=len(grup))
+        for nama in grup:
+            self.assertContains(r, f'role="group" aria-label="{nama}"')
         self.assertContains(r, 'aria-label="Semua Utilitas"')
 
     def test_halaman_dan_menu(self):

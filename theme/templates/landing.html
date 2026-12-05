@@ -373,41 +373,6 @@
   }
   .wx-dot.active { background: #fbbf24; }
 
-  /* ── PDF Utilities panel (menu melebar saat hover/fokus) ── */
-  #pdf-panel {
-    background: rgba(10, 20, 40, 0.88);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 10px;
-    padding: 0.65rem 0.9rem 0.7rem;
-    color: #e2e8f0;
-    font-size: 0.7rem;
-    flex-shrink: 0;
-    transition: border-color .15s;
-  }
-  #pdf-panel:hover, #pdf-panel:focus-within { border-color: rgba(165,180,252,0.6); }
-  .pdf-head { display: flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; }
-  .pdf-ico {
-    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(225,29,72,0.18); color: #fb7185;
-  }
-  .pdf-title { font-size: 0.72rem; font-weight: 700; color: #f1f5f9; display: block; }
-  .pdf-desc { font-size: 0.6rem; color: #94a3b8; display: block; }
-  .pdf-free { font-size: 0.5rem; font-weight: 800; letter-spacing: .06em; background: #22c55e; color: #052e16;
-              padding: 1px 5px; border-radius: 999px; margin-right: 3px; vertical-align: 1px; }
-  .pdf-caret { margin-left: auto; color: #64748b; font-size: 0.65rem; transition: transform .15s; }
-  #pdf-panel:hover .pdf-caret, #pdf-panel:focus-within .pdf-caret { transform: rotate(180deg); }
-  .pdf-menu { display: none; margin-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.35rem; }
-  #pdf-panel:hover .pdf-menu, #pdf-panel:focus-within .pdf-menu { display: block; }
-  .pdf-menu a {
-    display: block; padding: 0.3rem 0.45rem; border-radius: 5px;
-    font-size: 0.68rem; color: #cbd5e1; text-decoration: none;
-  }
-  .pdf-menu a:hover, .pdf-menu a:focus { background: rgba(99,102,241,0.25); color: #fff; }
-  .pdf-grp { display: block; padding: 0.35rem 0.45rem 0.1rem; font-size: 0.55rem; font-weight: 700;
-             letter-spacing: .08em; text-transform: uppercase; color: #fb923c; }
-
   /* ── Peringatan Dini panel ──────────────────────────────── */
   #wd-panel {
     background: rgba(10, 20, 40, 0.88);
@@ -501,35 +466,47 @@
   @media (max-width: 768px) {
     #info-panel { max-width: calc(100vw - 20px); }
   }
-  /* ── Dock Utilitas (gaya Dock macOS), melayang di atas footer ─────────── */
+  /* ── Dock Utilitas (gaya Dock macOS): satu folder per grup, kipas ikon bulat saat hover/ketuk ── */
+  /* Latar kaca di #ut-dock (bukan .dock-bar): backdrop-filter membuat containing block, dan .dock-bar
+     ber-overflow di ponsel; kipas harus mengacu ke #ut-dock agar tidak terpotong. */
   #ut-dock {
     --b: 44px;                                   /* ukuran dasar ikon; dikecilkan JS agar semua muat */
     position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%);
     z-index: 950; max-width: calc(100vw - 20px);
-  }
-  #ut-dock .dock-bar {
-    display: flex; align-items: flex-end; gap: calc(var(--b) * 0.14);
-    height: calc(var(--b) + 14px); padding: 0 9px 7px; box-sizing: border-box;
     background: rgba(15, 23, 42, 0.55);
     backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   }
+  #ut-dock .dock-bar {
+    display: flex; align-items: flex-end; gap: calc(var(--b) * 0.2);
+    height: calc(var(--b) + 14px); padding: 0 9px 7px; box-sizing: border-box;
+  }
+  #ut-dock .dock-grp { position: relative; flex: none; display: flex; align-items: flex-end; }
   #ut-dock .dock-item {
     --s: 1;
-    position: relative; flex: none; display: block;
+    position: relative; flex: none; display: block; padding: 0; border: 0; background: none; cursor: pointer;
     width: calc(var(--b) * var(--s)); height: calc(var(--b) * var(--s));
     transition: width .14s ease-out, height .14s ease-out;
     text-decoration: none; outline: none;
   }
-  #ut-dock .dock-item .ut-ikon {
+  #ut-dock .ut-ikon {
     display: flex; align-items: center; justify-content: center;
     width: 100%; height: 100%; border-radius: 23%;
     box-shadow: 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
   }
   #ut-dock .dock-item svg { width: 58%; height: 58%; }
-  #ut-dock .dock-item.off .ut-ikon { filter: grayscale(.6); opacity: .55; }
   #ut-dock .dock-item.semua .ut-ikon { background: linear-gradient(135deg, #475569, #1e293b); }
+  /* Folder grup: kisi 2×2 ikon mini fitur di dalamnya (seperti folder iOS) */
+  #ut-dock .dock-folder {
+    display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 9%; padding: 13%;
+    width: 100%; height: 100%; box-sizing: border-box; border-radius: 23%;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+  #ut-dock .dock-folder .ut-ikon { border-radius: 28%; box-shadow: none; }
+  #ut-dock .dock-folder svg { width: 74%; height: 74%; stroke-width: 2.4; }
+  #ut-dock .dock-item:focus-visible > .ut-ikon, #ut-dock .dock-item:focus-visible > .dock-folder { outline: 2px solid #fbbf24; outline-offset: 2px; }
   #ut-dock .dock-tip {
     position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
     white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s;
@@ -537,17 +514,75 @@
     padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
   }
   #ut-dock .dock-item:hover .dock-tip, #ut-dock .dock-item:focus-visible .dock-tip { opacity: 1; }
-  #ut-dock .dock-item:focus-visible .ut-ikon { outline: 2px solid #fbbf24; outline-offset: 2px; }
   #ut-dock .dock-sep { flex: none; width: 1px; height: calc(var(--b) * 0.86); margin: 0 3px 3px; background: rgba(255,255,255,0.22); }
+
+  /* Kipas: ikon bulat bertumpuk melengkung ke atas, nama di sampingnya (seperti Stack "Fan" macOS) */
+  #ut-dock .dock-fan {
+    position: absolute; left: 50%; bottom: 100%; width: 46px; margin-left: -23px;
+    padding-bottom: 14px;                        /* jembatan hover antara ikon grup dan kipas */
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    visibility: hidden; pointer-events: none;
+  }
+  #ut-dock .fan-judul {
+    order: -1; white-space: nowrap; font-size: 0.6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: #fb923c; opacity: 0; transition: opacity .15s;
+    background: rgba(15,23,42,0.92); padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+  }
+  #ut-dock .fan-item {
+    position: relative; display: block; width: 46px; height: 46px; flex: none; text-decoration: none; outline: none;
+    opacity: 0; transform: translate(0, 18px) scale(.4);
+    transition: opacity .16s ease-out, transform .2s cubic-bezier(.3,1.4,.6,1);
+    transition-delay: calc(var(--j) * 25ms);
+  }
+  #ut-dock .fan-item .ut-ikon { border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+  #ut-dock .fan-item svg { width: 54%; height: 54%; }
+  #ut-dock .fan-item.off .ut-ikon { filter: grayscale(.6); opacity: .55; }
+  #ut-dock .fan-item:hover .ut-ikon, #ut-dock .fan-item:focus-visible .ut-ikon { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  #ut-dock .fan-label {
+    position: absolute; top: 50%; right: calc(100% + 10px); transform: translateY(-50%);
+    white-space: nowrap; pointer-events: none;
+    background: rgba(15,23,42,0.92); color: #f1f5f9; font-size: 0.68rem; font-weight: 600;
+    padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
+  }
+  #ut-dock .dock-grp.kanan .fan-label { right: auto; left: calc(100% + 10px); }
+  #ut-dock .dock-grp.buka .dock-fan { visibility: visible; pointer-events: auto; }
+  #ut-dock .dock-grp.buka .fan-judul { opacity: 1; }
+  /* melengkung: makin jauh dari dock (j besar) makin bergeser ke samping */
+  #ut-dock .dock-grp.buka .fan-item { opacity: 1; transform: translate(calc(var(--j) * var(--j) * 1.6px), 0) scale(1); }
+  #ut-dock .dock-grp.kanan.buka .fan-item { transform: translate(calc(var(--j) * var(--j) * -1.6px), 0) scale(1); }
+  @media (hover: hover) and (pointer: fine) {
+    #ut-dock .dock-grp:hover .dock-fan, #ut-dock .dock-grp:focus-within .dock-fan { visibility: visible; pointer-events: auto; }
+    #ut-dock .dock-grp:hover .fan-judul, #ut-dock .dock-grp:focus-within .fan-judul { opacity: 1; }
+    #ut-dock .dock-grp:hover .fan-item, #ut-dock .dock-grp:focus-within .fan-item { opacity: 1; transform: translate(calc(var(--j) * var(--j) * 1.6px), 0) scale(1); }
+    #ut-dock .dock-grp.kanan:hover .fan-item, #ut-dock .dock-grp.kanan:focus-within .fan-item { transform: translate(calc(var(--j) * var(--j) * -1.6px), 0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { #ut-dock .fan-item { transition: opacity .1s; transition-delay: 0s; } }
   @media (max-width: 1100px) {
     #legend { bottom: 112px; }
     #map .leaflet-bottom { bottom: 66px; }       /* kontrol lapisan & atribusi di atas dock */
   }
+  /* Ponsel/layar sentuh: dock geser horizontal; kipas jadi panel kisi di atas dock (ketuk grup untuk buka/tutup) */
   @media (max-width: 768px), (hover: none) {
     #ut-dock .dock-bar { overflow-x: auto; scrollbar-width: none; height: 52px; padding-bottom: 6px; align-items: center; padding-top: 6px; }
     #ut-dock .dock-bar::-webkit-scrollbar { display: none; }
     #ut-dock .dock-item { width: 38px; height: 38px; }
     #ut-dock .dock-tip { display: none; }
+    #ut-dock .dock-grp { position: static; }     /* kipas memakai #ut-dock sebagai acuan, tidak terpotong overflow */
+    #ut-dock .dock-fan {
+      left: 50%; bottom: calc(100% + 8px); margin-left: 0; transform: translateX(-50%);
+      width: min(92vw, 340px); box-sizing: border-box; padding: 10px 8px 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 4px; justify-items: center;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    #ut-dock .fan-judul { grid-column: 1 / -1; background: none; border: 0; padding: 0; }
+    #ut-dock .fan-item { width: 76px; height: auto; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    #ut-dock .fan-item .ut-ikon { width: 46px; height: 46px; }
+    #ut-dock .fan-label {
+      position: static; transform: none; white-space: normal; text-align: center; line-height: 1.2;
+      background: none; border: 0; padding: 0; font-size: 0.6rem; color: #cbd5e1;
+    }
+    #ut-dock .dock-grp.buka .fan-item, #ut-dock .dock-grp.kanan.buka .fan-item { transform: none; }
   }
   @media print { #ut-dock { display: none; } }
 </style>
@@ -684,35 +719,29 @@
     </div>
   </div>
 
-  <!-- Utilitas gratis (PDF, Office, foto) -->
-  <div id="pdf-panel" tabindex="0" aria-haspopup="true">
-    <a class="pdf-head" href="{% url 'utilitas:index' %}">
-      <span class="pdf-ico"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5h1.2a1.3 1.3 0 000-2.6H8.5V16m4.5-5.1V16h.8a2 2 0 002-2v-1.1a2 2 0 00-2-2H13z"/></svg></span>
-      <span><span class="pdf-title">Utilitas</span><span class="pdf-desc"><span class="pdf-free">GRATIS</span> PDF, foto, gempa &amp; bulan</span></span>
-      <span class="pdf-caret">&#9662;</span>
-    </a>
-    <div class="pdf-menu" role="menu">
-      {% for nama, daftar in menu_utilitas %}
-      <span class="pdf-grp">{{ nama }}</span>
-      {% for a in daftar %}<a href="{{ a.url }}">{{ a.judul }}</a>
-      {% endfor %}{% endfor %}
-    </div>
-  </div>
 
 </div>
 
-<!-- ── Dock Utilitas: ikon tiap fitur, melayang tepat di atas footer ───── -->
+<!-- ── Dock Utilitas: satu ikon per grup; hover/ketuk → kipas ikon bulat tiap fitur ── -->
 {% if dock %}
 <nav id="ut-dock" aria-label="Utilitas gratis">
   <div class="dock-bar">
     {% for nama, daftar in dock %}
-    {% if not forloop.first %}<span class="dock-sep" aria-hidden="true"></span>{% endif %}
-    {% for a in daftar %}
-    <a class="dock-item{% if not a.tersedia %} off{% endif %}" href="{{ a.url }}" aria-label="{{ a.judul }}{% if not a.tersedia %} (segera tersedia){% endif %}">
-      {% include 'utilitas/_ikon.html' %}
-      <span class="dock-tip">{{ a.judul }}{% if not a.tersedia %} · segera{% endif %}</span>
-    </a>
-    {% endfor %}
+    <div class="dock-grp">
+      <button type="button" class="dock-item" aria-expanded="false" aria-controls="dock-fan-{{ forloop.counter }}" aria-label="{{ nama }} ({{ daftar|length }} alat)">
+        {% if daftar|length > 1 %}<span class="dock-folder">{% for a in daftar|slice:":4" %}{% include 'utilitas/_ikon.html' %}{% endfor %}</span>
+        {% else %}{% with a=daftar.0 %}{% include 'utilitas/_ikon.html' %}{% endwith %}{% endif %}
+      </button>
+      <div class="dock-fan" id="dock-fan-{{ forloop.counter }}" role="group" aria-label="{{ nama }}">
+        <span class="fan-judul">{{ nama }}</span>
+        {% for a in daftar %}
+        <a class="fan-item{% if not a.tersedia %} off{% endif %}" href="{{ a.url }}" style="--j:{{ forloop.revcounter0 }}">
+          {% include 'utilitas/_ikon.html' %}
+          <span class="fan-label">{{ a.judul }}{% if not a.tersedia %} · segera{% endif %}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
     {% endfor %}
     <span class="dock-sep" aria-hidden="true"></span>
     <a class="dock-item semua" href="{% url 'utilitas:index' %}" aria-label="Semua Utilitas">
@@ -747,6 +776,38 @@
 
 {% block extra_scripts %}
 <script>
+// Dock Utilitas: grup membuka kipas ikon fitur (hover di desktop; ketuk di layar sentuh; Esc menutup).
+(function () {
+  const dock = document.getElementById('ut-dock');
+  if (!dock) return;
+  const grps = Array.from(dock.querySelectorAll('.dock-grp'));
+  function tutup(kecuali) {
+    grps.forEach(g => { if (g !== kecuali) { g.classList.remove('buka'); g.querySelector('button').setAttribute('aria-expanded', 'false'); } });
+  }
+  function arah(g) {                               // nama di kiri ikon, kecuali grup dekat tepi kiri layar
+    g.classList.toggle('kanan', g.getBoundingClientRect().left < 220);
+  }
+  grps.forEach(g => {
+    const btn = g.querySelector('button');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      arah(g);
+      const buka = !g.classList.contains('buka');
+      tutup(g);
+      g.classList.toggle('buka', buka);
+      btn.setAttribute('aria-expanded', String(buka));
+    });
+    g.addEventListener('mouseenter', () => { arah(g); tutup(g); });
+    g.addEventListener('focusin', () => arah(g));
+  });
+  document.addEventListener('click', e => { if (!dock.contains(e.target)) tutup(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const g = grps.find(x => x.contains(document.activeElement) || x.classList.contains('buka'));
+    tutup();
+    if (g && g.contains(document.activeElement)) document.activeElement.blur();
+  });
+})();
 // Dock Utilitas: pembesaran ikon mengikuti kursor seperti Dock macOS (hanya mouse, hormati reduced-motion).
 (function () {
   const bar = document.querySelector('#ut-dock .dock-bar');
