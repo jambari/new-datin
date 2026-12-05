@@ -133,9 +133,12 @@ class ViewTest(TestCase):
 
     def test_index(self):
         buat_paket()
+        buat_paket(nomor=7)
+        buat_paket(nomor=3)
         r = self.client.get(reverse('ukom:index'))
         self.assertContains(r, reverse('ukom:paket', args=[99]))
         self.assertContains(r, 'bukan soal resmi')
+        self.assertEqual([p.nomor for p in r.context['paket']], [3, 7, 99])
 
     def test_selesai(self):
         buat_paket()

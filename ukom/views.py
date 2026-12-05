@@ -84,7 +84,8 @@ def _jsonld(request, judul, url, desc, faq=None):
 
 def index(request):
     t = _t()
-    paket = list(Paket.objects.filter(terbit=True).annotate(n_soal=Count('soal')))
+    # order_by eksplisit: Meta.ordering tidak berlaku pada kueri ber-GROUP BY (annotate Count)
+    paket = list(Paket.objects.filter(terbit=True).annotate(n_soal=Count('soal')).order_by('nomor'))
     for p in paket:
         p.warna = WARNA_JABATAN[p.jabatan]
     faq = faq_ukom()
