@@ -2,7 +2,8 @@
 gempa merusak, ujian IELTS, paket uji kompetensi).
 
 Menu dan submenu dicari di peramban dari sidebar yang sudah tampil (sudah tersaring sesuai hak akses), jadi
-endpoint ini hanya mengembalikan konten. Setiap kata kunci harus cocok (AND), tiap grup dibatasi beberapa hasil.
+endpoint ini mengembalikan konten dan tab di dalam halaman dashboard (TAB). Tautan tab berakhiran #tab=<label>;
+skrip topbar di halaman tujuan mengklik tombol tab berlabel sama. Setiap kata kunci harus cocok (AND), tiap grup dibatasi beberapa hasil.
 """
 import operator
 from functools import reduce
@@ -41,6 +42,20 @@ HALAMAN = [
     ('Utilitas', 'utilitas:index', 'alat tools'),
 ]
 
+# (judul halaman, jalur menu, nama URL, [label tab persis seperti di halaman, tanpa ikon])
+TAB = [
+    ('Gempa', 'Lapbul dan Infografis', 'event_browser',
+     ['Peta Seismisitas', 'Peta Seismisitas (GMT)', 'Peta Dirasakan', 'Statistik & Rekap', 'Monitoring Seiscomp']),
+    ('Ketersediaan Data Seismo', 'Direktorat Gempa Tsunami', 'seismo_availability_query', ['SLA', 'OLA']),
+    ('Ketersediaan Data Accelero', 'Direktorat Gempa Tsunami', 'accelero_availability_query', ['SLA', 'OLA']),
+    ('Ketersediaan Sirine', 'Operasional', 'logbook:sirine_availability', ['SLA', 'OLA', 'Log ON/OFF']),
+    ('Query NexStorm', 'Lapbul dan Infografis › Petir', 'lightning:nexstorm_query_page', ['Statistik', 'Peta Sambaran']),
+    ('Grid Kerapatan Petir', 'Lapbul dan Infografis › Petir', 'lightning:lightning-grid-view',
+     ['Matriks Total Kerapatan', 'Layout Peta Kota Jayapura']),
+    ('Perjalanan Dinas', 'Operasional', 'perjadin:index_perjadin',
+     ['Rekapitulasi Kalender', 'Ranking Lumsum', 'Daftar Perjalanan']),
+]
+
 
 def _kata(q):
     return [k for k in q.lower().split() if k][:6]
@@ -71,6 +86,19 @@ def _halaman(kata):
         if url and _cocok_teks(f'{judul} {kunci}', kata):
             hasil.append({'judul': judul, 'url': url})
     return hasil[:PER_GRUP]
+
+
+def _tab(kata):
+    from urllib.parse import quote
+    hasil = []
+    for halaman, jalur, nama, tab in TAB:
+        url = _url(nama)
+        if not url:
+            continue
+        for t in tab:
+            if _cocok_teks(f'{t} {halaman} {jalur}', kata):
+                hasil.append({'judul': t, 'url': f'{url}#tab={quote(t)}', 'ket': f'{jalur} › {halaman}'})
+    return hasil[:PER_GRUP + 2]
 
 
 def _utilitas(kata):
@@ -121,7 +149,7 @@ def _ukom(kata):
 
 
 SUMBER = [
-    ('Halaman', _halaman), ('Utilitas', _utilitas), ('Berita', _berita), ('Siaran Pers', _siaran),
+    ('Tab halaman', _tab), ('Halaman', _halaman), ('Utilitas', _utilitas), ('Berita', _berita), ('Siaran Pers', _siaran),
     ('Buletin', _buletin), ('Gempa Merusak', _gempa_merusak), ('IELTS Practice', _ielts),
     ('Uji Kompetensi', _ukom),
 ]

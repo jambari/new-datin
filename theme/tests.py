@@ -326,6 +326,14 @@ class CariDashboardTest(TestCase):
         self.assertIn('Utilitas', {g['nama'] for g in j['grup']})
         self.assertEqual(self.client.get(reverse('dashboard_cari'), {'q': 'a'}).json(), {'grup': []})
 
+    def test_tab_halaman(self):
+        self.client.force_login(self.user)
+        j = self.client.get(reverse('dashboard_cari'), {'q': 'monitoring seiscomp'}).json()
+        tab = {g['nama']: g['item'] for g in j['grup']}['Tab halaman']
+        self.assertEqual(tab[0]['judul'], 'Monitoring Seiscomp')
+        self.assertEqual(tab[0]['url'], reverse('event_browser') + '#tab=Monitoring%20Seiscomp')
+        self.assertIn('Lapbul dan Infografis', tab[0]['ket'])
+
     def test_topbar_memuat_pencarian(self):
         self.client.force_login(self.user)
         resp = self.client.get(reverse('dashboard'))

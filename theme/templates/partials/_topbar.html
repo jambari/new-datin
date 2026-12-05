@@ -183,5 +183,24 @@
     else if (e.key === '/' && !ketik) { e.preventDefault(); inp.focus(); }
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) box.querySelector('.tb-cari-kbd').textContent = '⌘K';
+
+  // ---- buka tab di halaman tujuan: URL berakhiran #tab=<label> (dari hasil "Tab halaman") ----
+  function labelTab(el) { return norm(bersih((el.textContent || '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, ''))); }
+  function bukaTab() {
+    var m = /^#tab=(.+)$/.exec(location.hash);
+    if (!m) return;
+    var mau = norm(bersih(decodeURIComponent(m[1])));
+    var calon = document.querySelectorAll('[data-bs-toggle="tab"], [data-bs-toggle="pill"], [role="tab"], button[onclick*="Tab("], a[onclick*="Tab("]');
+    for (var i = 0; i < calon.length; i++) {
+      if (labelTab(calon[i]) === mau) {
+        calon[i].click();
+        calon[i].scrollIntoView({block: 'nearest'});
+        history.replaceState(null, '', location.pathname + location.search);
+        return;
+      }
+    }
+  }
+  if (document.readyState === 'complete') bukaTab(); else window.addEventListener('load', bukaTab);
+  window.addEventListener('hashchange', bukaTab);
 })();
 </script>
