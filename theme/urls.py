@@ -1,9 +1,11 @@
 from django.urls import path
 from . import views
 from repository.views import yolo_progress_view, yolo_download_view
+from .cari import cari
 
 urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
+    path('dashboard/cari/', cari, name='dashboard_cari'),
     path('accounts/login/', views.custom_login, name='login'),
     path('accounts/otp-verify/', views.otp_verify, name='otp_verify'),
     path('', views.landing, name='landing'),

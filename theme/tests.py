@@ -294,3 +294,40 @@ class LandingNewsIslandTest(TestCase):
 
     def test_no_island_without_news(self):
         self.assertNotContains(self.client.get(reverse('landing')), 'id="news-island"')
+
+
+class CariDashboardTest(TestCase):
+    """Pencarian cepat di topbar dashboard (menu dari sidebar di peramban, konten dari dashboard/cari/)."""
+
+    def setUp(self):
+        self.user = User.objects.create_user('pencari', password='rahasia12345')
+
+    def test_butuh_login(self):
+        resp = self.client.get(reverse('dashboard_cari'), {'q': 'gempa'})
+        self.assertEqual(resp.status_code, 302)
+
+    def test_hasil_konten(self):
+        from berita.models import Berita
+        from repository.models import SiaranPress
+        Berita.objects.create(title='Sosialisasi Gempabumi di Sentani', status=Berita.STATUS_PUBLISHED)
+        Berita.objects.create(title='Draf Gempabumi Rahasia', status='draft')
+        SiaranPress.objects.create(title='Siaran pers gempabumi Jayapura')
+        self.client.force_login(self.user)
+        j = self.client.get(reverse('dashboard_cari'), {'q': 'gempabumi sentani'}).json()
+        grup = {g['nama']: g['item'] for g in j['grup']}
+        self.assertEqual([b['judul'] for b in grup['Berita']], ['Sosialisasi Gempabumi di Sentani'])
+        self.assertNotIn('Siaran Pers', grup)                       # semua kata harus cocok
+        j = self.client.get(reverse('dashboard_cari'), {'q': 'gempabumi'}).json()
+        grup = {g['nama']: g['item'] for g in j['grup']}
+        self.assertNotIn('Draf Gempabumi Rahasia', [b['judul'] for b in grup['Berita']])
+        self.assertIn('Siaran Pers', grup)
+        self.assertIn('Halaman', grup)                              # Daftar Gempa, Gempa Merusak
+        j = self.client.get(reverse('dashboard_cari'), {'q': 'ielts'}).json()
+        self.assertIn('Utilitas', {g['nama'] for g in j['grup']})
+        self.assertEqual(self.client.get(reverse('dashboard_cari'), {'q': 'a'}).json(), {'grup': []})
+
+    def test_topbar_memuat_pencarian(self):
+        self.client.force_login(self.user)
+        resp = self.client.get(reverse('dashboard'))
+        self.assertContains(resp, 'id="tb-cari-in"')
+        self.assertContains(resp, reverse('dashboard_cari'))
