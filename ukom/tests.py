@@ -53,7 +53,7 @@ class NilaiTest(TestCase):
             self.assertEqual((h['akhir'], h['dijawab']), (0.0, 0))
 
 
-SOAL_JSON = {'k': 'T', 't': 'Topik', 'q': 'Soal {}', 'o': ['benar', 'salah satu', 'salah dua', 'salah tiga', 'salah empat'],
+SOAL_JSON = {'k': 'T', 't': 'Topik', 'q': 'Soal {}', 'o': ['benar', 'salah', 'tidak', 'bukan', 'galat'],
              'p': 'Pembahasan.'}
 
 
