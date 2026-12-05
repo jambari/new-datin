@@ -1,0 +1,1309 @@
+{
+ "nomor": 22,
+ "judul": "Rekayasa Radar Cuaca dan Sistem Pengamatan Terpadu",
+ "jabatan": "instrumentasi",
+ "jenjang": "ahli_madya",
+ "tema": "Perangkat keras radar cuaca (pemancar, pandu gelombang, antena, penerima), kalibrasi dan pemeliharaan radar, sistem pengamatan lain (AWOS, ceilometer, wind profiler, LLWAS, radiosonde, buoy), WIGOS dan OSCAR, serta manajemen siklus hidup, pengadaan, dan kinerja jaringan",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Keunggulan pemancar klystron dibanding magnetron pada radar cuaca adalah …",
+   "o": [
+    "koherensi fase tinggi sehingga pengukuran Doppler lebih stabil",
+    "harga yang jauh lebih murah dan ukuran yang lebih kecil untuk daya yang sama",
+    "tidak memerlukan tegangan tinggi",
+    "tidak memerlukan pendingin",
+    "tidak memerlukan pandu gelombang"
+   ],
+   "p": "Klystron adalah penguat yang memperkuat sinyal acuan stabil sehingga fasenya koheren. Magnetron adalah osilator dengan fase acak tiap pulsa dan memerlukan koherensi saat terima (coherent-on-receive)."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Radar cuaca berpemancar solid-state umumnya memakai daya puncak rendah sehingga memerlukan …",
+   "o": [
+    "kompresi pulsa untuk mempertahankan sensitivitas dan resolusi jarak",
+    "antena yang lebih kecil",
+    "pulsa lebih pendek tanpa modulasi",
+    "frekuensi lebih rendah dari 100 MHz agar redaman hujan dapat diabaikan sepenuhnya oleh radar",
+    "tidak ada pemrosesan sinyal"
+   ],
+   "p": "Pulsa panjang termodulasi (chirp) memberi energi besar; kompresi pulsa di penerima mengembalikan resolusi jarak. Efek samping yang perlu ditangani adalah sidelobe jarak dan zona buta dekat radar."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Resolusi jarak radar dengan lebar pulsa 1 µs adalah sekitar …",
+   "o": [
+    "150 m",
+    "300 m",
+    "1 km",
+    "15 m",
+    "3 km"
+   ],
+   "p": "Resolusi jarak = c·τ/2 = (3 × 10⁸ × 1 × 10⁻⁶)/2 = 150 m."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Fungsi duplexer atau sirkulator pada radar adalah …",
+   "o": [
+    "memisahkan jalur kirim dan terima pada antena yang sama",
+    "mengubah frekuensi",
+    "mendinginkan pemancar dengan mengalirkan udara kering melalui pandu gelombang",
+    "memutar antena",
+    "menyimpan data"
+   ],
+   "p": "Duplexer mengarahkan daya pemancar ke antena dan sinyal balik ke penerima, sambil melindungi penerima dari daya tinggi melalui TR limiter."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "TR limiter yang rusak pada penerima radar dapat menyebabkan …",
+   "o": [
+    "penerima rusak oleh kebocoran daya pemancar",
+    "antena berhenti berputar",
+    "radome bocor",
+    "data hujan terlalu kecil karena hujan lebat",
+    "jam radar tidak sinkron"
+   ],
+   "p": "Limiter melindungi LNA penerima. Penurunan sensitivitas mendadak setelah gangguan pemancar perlu dicurigai sebagai kerusakan limiter atau LNA."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Pandu gelombang (waveguide) radar biasanya diberi tekanan udara kering karena …",
+   "o": [
+    "mencegah kelembapan masuk dan mengurangi risiko busur listrik",
+    "mendinginkan antena yang terpapar sinar Matahari langsung pada siang hari",
+    "memutar antena",
+    "mengubah polarisasi",
+    "mengurangi berat"
+   ],
+   "p": "Dehidrator menjaga udara kering bertekanan sedikit di atas atmosfer. Kelembapan menimbulkan korosi, rugi daya, dan arcing."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Rotary joint pada radar berfungsi untuk …",
+   "o": [
+    "menyalurkan gelombang mikro melalui sambungan yang berputar",
+    "mengatur kecepatan rotasi antena sesuai strategi pemindaian yang dipilih operator",
+    "mengukur suhu pemancar",
+    "mengubah elevasi",
+    "menyimpan konfigurasi"
+   ],
+   "p": "Rotary joint memungkinkan antena berputar terus. Keausan menimbulkan variasi daya terhadap azimut, terlihat sebagai pola sektor pada data."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Antena parabola radar berdiameter 8,5 m pada pita S menghasilkan lebar berkas sekitar 1°. Bila diameter dikurangi setengahnya pada frekuensi sama, lebar berkas menjadi sekitar …",
+   "o": [
+    "2°",
+    "0,5°",
+    "1°",
+    "4°",
+    "0,25°"
+   ],
+   "p": "Lebar berkas ≈ 70λ/D derajat, sehingga berbanding terbalik dengan diameter."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Sidelobe antena yang tinggi dapat menimbulkan …",
+   "o": [
+    "gema palsu dari target kuat di luar berkas utama",
+    "jangkauan maksimum bertambah karena energi tersebar ke lebih banyak arah sekaligus",
+    "resolusi meningkat",
+    "kecepatan Nyquist bertambah",
+    "daya pemancar meningkat"
+   ],
+   "p": "Target kuat seperti gunung atau sel badai dapat muncul pada arah yang salah. Spesifikasi radar biasanya mensyaratkan sidelobe pertama di bawah −25 dB."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Radome yang basah atau kotor menyebabkan …",
+   "o": [
+    "redaman sinyal sehingga reflektivitas terbaca lebih rendah",
+    "reflektivitas lebih tinggi",
+    "kecepatan radial berubah tanda karena gelombang dipantulkan dua kali oleh lapisan air",
+    "antena lebih cepat",
+    "tidak ada pengaruh"
+   ],
+   "p": "Lapisan air di radome, terutama pada pita C dan X, dapat meredam beberapa dB. Lapisan hidrofobik dan pembersihan berkala mengurangi efek ini."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Minimum detectable signal (MDS) penerima menyatakan …",
+   "o": [
+    "daya sinyal terkecil yang dapat dibedakan dari derau",
+    "daya maksimum pemancar",
+    "jumlah sampel per detik yang dapat diproses oleh prosesor sinyal radar",
+    "kecepatan rotasi antena",
+    "panjang pandu gelombang"
+   ],
+   "p": "MDS bersama konstanta radar menentukan reflektivitas minimum yang terdeteksi pada jarak tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Konstanta radar dalam persamaan radar cuaca mencakup antara lain …",
+   "o": [
+    "daya pemancar, gain antena, lebar berkas, lebar pulsa, dan panjang gelombang",
+    "suhu udara dan kelembapan",
+    "jumlah petugas",
+    "jarak ke kantor",
+    "laju hujan"
+   ],
+   "p": "Kesalahan pada parameter ini (misalnya gain atau rugi pandu gelombang) langsung menjadi bias reflektivitas."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Kesalahan 1 dB pada daya pemancar menyebabkan bias reflektivitas sekitar …",
+   "o": [
+    "1 dB",
+    "0,1 dB",
+    "10 dB",
+    "3 dB",
+    "tidak ada bias"
+   ],
+   "p": "Reflektivitas terukur sebanding dengan daya terima dibagi daya pancar, sehingga bias dB berpindah langsung."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Bias reflektivitas 3 dB pada radar menyebabkan estimasi curah hujan dengan Z = 200R^1,6 menyimpang sekitar …",
+   "o": [
+    "54%",
+    "3%",
+    "10%",
+    "200%",
+    "tidak berubah"
+   ],
+   "p": "3 dB = faktor 2 pada Z; R ∝ Z^(1/1,6), sehingga 2^0,625 ≈ 1,54 atau 54%."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Kalibrasi ZDR dengan pemindaian vertikal (birdbath) dalam hujan ringan didasarkan pada asumsi bahwa …",
+   "o": [
+    "tetes hujan tampak bulat bila dilihat dari bawah sehingga ZDR seharusnya 0 dB",
+    "hujan selalu memberi ZDR 5 dB",
+    "radar tidak bergerak",
+    "suhu selalu 0 °C",
+    "tidak ada derau"
+   ],
+   "p": "Rata-rata ZDR dari pemindaian vertikal menunjukkan bias sistem yang kemudian dikoreksi."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Pengecekan penerima radar dengan sinyal uji dari generator sinyal eksternal bertujuan …",
+   "o": [
+    "memverifikasi kurva respons dan linearitas penerima",
+    "memutar antena",
+    "membersihkan radome dari debu dan air hujan yang menempel pada permukaan luar",
+    "mengubah PRF",
+    "mengisi dehidrator"
+   ],
+   "p": "Sinyal uji pada beberapa tingkat daya menghasilkan kurva kalibrasi yang dibandingkan dengan nilai acuan."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Perbandingan reflektivitas antara dua radar bertetangga di daerah tumpang tindih bermanfaat untuk …",
+   "o": [
+    "mendeteksi bias kalibrasi relatif",
+    "mengukur kecepatan angin permukaan",
+    "mengukur suhu",
+    "menentukan zona waktu",
+    "mengganti kalibrasi absolut"
+   ],
+   "p": "Pada volume dan waktu sama, perbedaan sistematis menunjukkan salah satu radar memiliki bias."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Alat yang dipakai untuk mengukur daya puncak pemancar radar di lapangan adalah …",
+   "o": [
+    "power meter dengan sensor dan atenuator yang sesuai",
+    "multimeter biasa yang ditempelkan langsung pada keluaran pandu gelombang",
+    "termometer",
+    "osiloskop audio",
+    "barometer"
+   ],
+   "p": "Directional coupler dan atenuator menurunkan daya ke tingkat aman bagi sensor; faktor kopling harus terkalibrasi."
+  },
+  {
+   "k": "T",
+   "t": "Kalibrasi",
+   "q": "Pengukuran Voltage Standing Wave Ratio (VSWR) yang tinggi pada jalur pandu gelombang menunjukkan …",
+   "o": [
+    "ketidaksesuaian impedansi sehingga daya terpantul",
+    "daya ideal tanpa rugi",
+    "antena berputar terlalu cepat sehingga daya tidak sempat terpancar seluruhnya",
+    "suhu terlalu rendah",
+    "data berlebih"
+   ],
+   "p": "VSWR tinggi dapat disebabkan sambungan longgar, kelembapan, atau kerusakan; daya terpantul dapat merusak pemancar."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Pemeliharaan pencegahan pada pedestal antena radar meliputi …",
+   "o": [
+    "pelumasan roda gigi dan bantalan serta pemeriksaan slip ring",
+    "pengecatan layar komputer",
+    "mengganti radome setiap bulan",
+    "mengubah frekuensi",
+    "menghapus data"
+   ],
+   "p": "Keausan mekanis menyebabkan kesalahan sudut, getaran, dan kegagalan rotasi."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Umur pakai magnetron atau tabung pemancar biasanya dipantau berdasarkan …",
+   "o": [
+    "jam operasi pemancar dan tren daya keluaran",
+    "jumlah hari hujan",
+    "jumlah operator",
+    "umur gedung",
+    "suhu luar ruangan saja karena tabung pemancar hanya rusak akibat panas lingkungan"
+   ],
+   "p": "Penurunan daya dan ketidakstabilan frekuensi menandakan tabung menua; penggantian dijadwalkan sebelum gagal."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Bahaya utama bagi teknisi saat bekerja dekat antena radar yang memancar adalah …",
+   "o": [
+    "paparan radiasi gelombang mikro berdaya tinggi",
+    "kebisingan rendah dari kipas pendingin pemancar",
+    "suhu ruang ber-AC",
+    "debu ringan",
+    "cahaya monitor"
+   ],
+   "p": "Prosedur keselamatan mewajibkan pemancar dimatikan dan dikunci (lockout-tagout) sebelum bekerja di dekat antena atau membuka pandu gelombang."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Pemancar radar bertegangan tinggi yang baru dimatikan masih berbahaya karena …",
+   "o": [
+    "kapasitor dapat menyimpan muatan tinggi",
+    "antena masih berputar karena inersia piringan yang besar",
+    "data masih disimpan",
+    "radome masih basah",
+    "UPS masih menyala"
+   ],
+   "p": "Kapasitor modulator harus dikosongkan dengan batang pentanahan (grounding stick) sebelum disentuh."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Ceilometer mengukur tinggi dasar awan dengan …",
+   "o": [
+    "pulsa laser dan waktu tempuh hamburan balik",
+    "balon yang dilepas dan diamati sampai masuk ke dasar awan",
+    "pengamatan visual",
+    "radar pita S",
+    "sensor tekanan"
+   ],
+   "p": "Lidar ceilometer juga dapat menunjukkan lapisan aerosol dan ketinggian lapisan batas."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Wind profiler radar mengukur profil angin vertikal dengan memanfaatkan …",
+   "o": [
+    "hamburan balik dari fluktuasi indeks bias udara",
+    "balon radiosonde",
+    "pantulan dari pesawat yang melintas di atas lokasi wind profiler",
+    "satelit geostasioner",
+    "tekanan permukaan"
+   ],
+   "p": "Pergeseran Doppler dari beberapa arah berkas memberi komponen angin pada berbagai ketinggian secara kontinu."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Low Level Windshear Alert System (LLWAS) di bandara bekerja dengan …",
+   "o": [
+    "membandingkan angin dari banyak anemometer di sekitar landasan",
+    "satu anemometer di menara",
+    "radar cuaca jauh",
+    "radiosonde harian",
+    "laporan pilot saja"
+   ],
+   "p": "Perbedaan angin antarsensor menunjukkan divergensi atau konvergensi yang menandakan microburst atau windshear."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Sensor visibilitas forward scatter pada AWOS mengukur …",
+   "o": [
+    "hamburan cahaya oleh partikel di volume sampel kecil",
+    "jarak ke gunung",
+    "jumlah awan",
+    "intensitas Matahari yang diterima lensa sensor pada siang hari",
+    "tekanan udara"
+   ],
+   "p": "Koefisien pemadaman dikonversi menjadi MOR. Sensor perlu dibersihkan karena lensa kotor menurunkan nilai visibilitas."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Runway Visual Range (RVR) dihitung dari …",
+   "o": [
+    "visibilitas sensor, intensitas lampu landasan, dan luminans latar",
+    "suhu dan kelembapan",
+    "angin silang saja",
+    "tinggi awan saja",
+    "tekanan QNH"
+   ],
+   "p": "RVR menyatakan jarak pilot dapat melihat marka atau lampu landasan, penting untuk operasi visibilitas rendah."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Stasiun penerima radiosonde modern menentukan angin dari …",
+   "o": [
+    "posisi GNSS radiosonde terhadap waktu",
+    "teodolit optik",
+    "radar cuaca",
+    "laporan pilot",
+    "kecepatan balon yang diasumsikan tetap dan arah yang dibaca operator"
+   ],
+   "p": "Pergerakan horizontal posisi GNSS menghasilkan kecepatan dan arah angin pada setiap ketinggian."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Frekuensi radio yang lazim dipakai radiosonde untuk mengirim data ke stasiun bumi adalah sekitar …",
+   "o": [
+    "400–406 MHz",
+    "2,4 GHz",
+    "88–108 MHz pada pita siaran FM",
+    "10 GHz",
+    "50 Hz"
+   ],
+   "p": "Pita 400,15–406 MHz dialokasikan untuk alat bantu meteorologi; koordinasi frekuensi perlu bila dua stasiun berdekatan."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Buoy meteorologi-oseanografi rentan kehilangan data terutama karena …",
+   "o": [
+    "vandalisme, korosi, dan biofouling",
+    "terlalu dekat dengan stasiun pantai",
+    "tidak memakai baterai",
+    "tidak memiliki antena",
+    "terlalu sedikit sensor"
+   ],
+   "p": "Lingkungan laut keras dan aktivitas nelayan menuntut desain kokoh serta kunjungan pemeliharaan terjadwal."
+  },
+  {
+   "k": "T",
+   "t": "Sistem pengamatan",
+   "q": "Jaringan deteksi petir berbasis frekuensi VLF/LF menentukan lokasi sambaran dengan …",
+   "o": [
+    "selisih waktu tiba dan arah dari banyak sensor",
+    "satu sensor saja",
+    "radar cuaca",
+    "pengamatan visual oleh petugas di setiap lokasi sensor",
+    "satelit polar"
+   ],
+   "p": "Metode time of arrival (TOA) dan magnetic direction finding (MDF) digabungkan untuk akurasi lokasi."
+  },
+  {
+   "k": "T",
+   "t": "WIGOS",
+   "q": "OSCAR/Surface adalah …",
+   "o": [
+    "basis data metadata stasiun pengamatan permukaan WMO",
+    "perangkat lunak radar yang dipakai untuk menampilkan citra volumetrik",
+    "satelit cuaca",
+    "model NWP",
+    "format data"
+   ],
+   "p": "Negara anggota wajib memperbarui metadata stasiun dalam OSCAR/Surface sesuai standar WIGOS (WMDS)."
+  },
+  {
+   "k": "T",
+   "t": "WIGOS",
+   "q": "Proses Rolling Review of Requirements (RRR) WMO bertujuan …",
+   "o": [
+    "membandingkan kebutuhan pengguna dengan kemampuan sistem pengamatan",
+    "mengganti alat setiap tahun",
+    "menyusun jadwal piket",
+    "menghitung gaji",
+    "mengukur hujan"
+   ],
+   "p": "RRR mengidentifikasi kesenjangan pengamatan untuk berbagai bidang aplikasi seperti NWP, nowcasting, dan iklim."
+  },
+  {
+   "k": "T",
+   "t": "WIGOS",
+   "q": "WIGOS Data Quality Monitoring System (WDQMS) memantau …",
+   "o": [
+    "ketersediaan dan mutu data stasiun yang diterima pusat NWP global",
+    "keuangan stasiun",
+    "jumlah pegawai",
+    "harga alat",
+    "cuaca harian saja"
+   ],
+   "p": "WDQMS membandingkan data yang diterima dengan latar model dan jadwal yang diharapkan sehingga stasiun bermasalah terlihat."
+  },
+  {
+   "k": "T",
+   "t": "WIGOS",
+   "q": "Indikator yang dipakai WDQMS untuk menilai mutu pengamatan tekanan permukaan adalah …",
+   "o": [
+    "selisih terhadap latar model (observation minus background)",
+    "jumlah petugas",
+    "warna sangkar",
+    "umur gedung",
+    "jumlah kunjungan"
+   ],
+   "p": "Bias O−B yang besar dan konsisten menunjukkan masalah sensor, ketinggian, atau penyandian."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Biaya siklus hidup (life cycle cost) peralatan pengamatan mencakup …",
+   "o": [
+    "pengadaan, operasi, pemeliharaan, suku cadang, dan penghapusan",
+    "harga beli saja",
+    "biaya pengiriman saja dari pabrik ke lokasi pemasangan peralatan",
+    "gaji teknisi saja",
+    "biaya pelatihan saja"
+   ],
+   "p": "Peralatan murah dapat menjadi mahal bila biaya operasi dan suku cadangnya tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Risiko obsolescence (keusangan) pada sistem radar terutama terkait …",
+   "o": [
+    "suku cadang elektronik dan perangkat lunak yang tidak lagi didukung",
+    "antena yang terlalu besar",
+    "radome berwarna putih",
+    "frekuensi pita S",
+    "jumlah operator"
+   ],
+   "p": "Rencana pembaruan teknologi dan kontrak dukungan jangka panjang mengurangi risiko sistem tidak dapat diperbaiki."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Uji penerimaan di pabrik (FAT) dan di lokasi (SAT) dilakukan untuk …",
+   "o": [
+    "memastikan peralatan memenuhi spesifikasi kontrak sebelum diterima",
+    "melatih pengguna akhir",
+    "mengganti peralatan lama yang masih berfungsi dengan peralatan baru secara bersamaan",
+    "menghitung pajak",
+    "memilih vendor"
+   ],
+   "p": "Prosedur uji, kriteria lulus, dan dokumentasi harus disepakati dalam kontrak."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Spesifikasi teknis pengadaan radar yang baik menyatakan …",
+   "o": [
+    "persyaratan kinerja terukur tanpa mengarah ke merek tertentu",
+    "nama merek dan tipe tertentu",
+    "warna dan bentuk saja",
+    "harga perkiraan saja",
+    "nama vendor yang disukai"
+   ],
+   "p": "Spesifikasi berbasis kinerja mendorong persaingan sehat dan sesuai aturan pengadaan pemerintah."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Service Level Agreement (SLA) dalam kontrak pemeliharaan sebaiknya memuat …",
+   "o": [
+    "waktu respons, waktu pemulihan, dan target ketersediaan",
+    "warna seragam teknisi dan logo perusahaan pada kendaraan operasional",
+    "jumlah rapat",
+    "jumlah foto",
+    "nama direktur vendor"
+   ],
+   "p": "Indikator terukur memungkinkan pemantauan dan penerapan sanksi bila kinerja tidak tercapai."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen siklus hidup",
+   "q": "Strategi stok suku cadang kritis untuk radar di wilayah terpencil sebaiknya …",
+   "o": [
+    "menyimpan komponen dengan risiko kegagalan tinggi dan waktu pengadaan lama",
+    "tidak menyimpan apa pun",
+    "menyimpan semua komponen",
+    "membeli saat rusak saja",
+    "meminjam dari radar lain tanpa catatan"
+   ],
+   "p": "Analisis kekritisan dan waktu tunggu (lead time) menentukan komponen yang perlu tersedia di lokasi."
+  },
+  {
+   "k": "T",
+   "t": "Kinerja jaringan",
+   "q": "Ketersediaan radar 98% dalam setahun berarti radar tidak beroperasi sekitar …",
+   "o": [
+    "7 hari",
+    "2 hari",
+    "20 hari",
+    "1 hari",
+    "30 hari"
+   ],
+   "p": "2% × 365 ≈ 7,3 hari."
+  },
+  {
+   "k": "T",
+   "t": "Kinerja jaringan",
+   "q": "Indikator kinerja jaringan observasi yang paling bermakna bagi pengguna adalah …",
+   "o": [
+    "ketersediaan data tepat waktu dengan mutu yang memenuhi syarat",
+    "jumlah alat terpasang di seluruh wilayah tanpa memperhatikan datanya",
+    "nilai kontrak",
+    "jumlah kunjungan",
+    "jumlah laporan"
+   ],
+   "p": "Alat yang terpasang tetapi datanya tidak sampai atau buruk tidak memberi manfaat."
+  },
+  {
+   "k": "T",
+   "t": "Kinerja jaringan",
+   "q": "Analisis Pareto atas penyebab gangguan jaringan pengamatan bermanfaat untuk …",
+   "o": [
+    "memusatkan perbaikan pada sedikit penyebab yang menimbulkan sebagian besar gangguan",
+    "menghitung biaya total",
+    "membagi tugas rata",
+    "menghapus data gangguan",
+    "memilih warna laporan"
+   ],
+   "p": "Prinsip 80/20 membantu menentukan prioritas, misalnya catu daya dan komunikasi."
+  },
+  {
+   "k": "T",
+   "t": "Kinerja jaringan",
+   "q": "Pemantauan jarak jauh (remote monitoring) kondisi radar memungkinkan …",
+   "o": [
+    "mendeteksi gejala kerusakan sebelum radar berhenti",
+    "menghilangkan kebutuhan teknisi sepenuhnya dalam pemeliharaan radar",
+    "menaikkan daya pemancar",
+    "mengubah frekuensi otomatis",
+    "mengurangi data"
+   ],
+   "p": "Parameter seperti daya, VSWR, suhu, arus, dan tekanan pandu gelombang dipantau untuk pemeliharaan prediktif."
+  },
+  {
+   "k": "T",
+   "t": "Infrastruktur",
+   "q": "Menara radar di wilayah rawan gempa dan angin kencang perlu dirancang dengan memperhatikan …",
+   "o": [
+    "beban gempa dan angin serta defleksi yang memengaruhi ketepatan sudut",
+    "warna cat saja",
+    "tinggi pagar",
+    "jumlah jendela",
+    "jenis lantai"
+   ],
+   "p": "Defleksi menara menimbulkan kesalahan elevasi dan azimut berkas."
+  },
+  {
+   "k": "T",
+   "t": "Infrastruktur",
+   "q": "Sistem proteksi petir untuk radar di puncak bukit perlu mencakup …",
+   "o": [
+    "penangkal, konduktor turun, pentanahan rendah, dan SPD pada semua jalur",
+    "penangkal saja",
+    "pentanahan saja",
+    "SPD saja pada listrik",
+    "tidak perlu proteksi"
+   ],
+   "p": "Lokasi tinggi dan terbuka sangat rawan; proteksi menyeluruh mencakup jalur daya, data, dan sinyal."
+  },
+  {
+   "k": "T",
+   "t": "Infrastruktur",
+   "q": "Suhu ruang pemancar radar perlu dijaga karena …",
+   "o": [
+    "panas berlebih memperpendek umur komponen dan memicu proteksi",
+    "suhu rendah merusak data",
+    "panas meningkatkan sensitivitas penerima sehingga gema lemah lebih mudah terdeteksi",
+    "tidak berpengaruh",
+    "suhu menentukan frekuensi"
+   ],
+   "p": "Pendingin redundan dan alarm suhu mencegah kerusakan mahal."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pengiriman data radar volumetrik dari lokasi terpencil memerlukan bandwidth besar karena …",
+   "o": [
+    "volume pemindaian banyak elevasi dan variabel dual-pol setiap beberapa menit",
+    "data radar berupa teks",
+    "radar hanya mengirim satu angka",
+    "data radar dikirim sekali sehari",
+    "tidak ada kompresi"
+   ],
+   "p": "Kompresi dan prioritas data (misalnya mengirim produk inti dahulu) membantu bila bandwidth terbatas."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Penyimpanan lokal data radar di lokasi tetap diperlukan walaupun data dikirim ke pusat karena …",
+   "o": [
+    "mencegah kehilangan data saat jaringan terputus",
+    "memperlambat pengiriman",
+    "menambah biaya saja",
+    "tidak ada manfaat",
+    "pusat tidak menyimpan data radar yang diterima dari lokasi terpencil"
+   ],
+   "p": "Buffer lokal memungkinkan pengiriman ulang setelah gangguan komunikasi."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Penandaan waktu data radar harus memakai …",
+   "o": [
+    "UTC yang disinkronkan dengan sumber waktu akurat",
+    "waktu lokal komputer tanpa sinkronisasi agar sesuai jam operator",
+    "WIB untuk semua wilayah",
+    "waktu operator",
+    "waktu server email"
+   ],
+   "p": "Kesalahan waktu mengganggu mosaik, nowcasting, dan perbandingan dengan data lain."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Izin penggunaan frekuensi radio untuk radar dan radiosonde di Indonesia diatur oleh kementerian yang membidangi …",
+   "o": [
+    "komunikasi dan digital",
+    "perhubungan laut dan pelayaran",
+    "pekerjaan umum",
+    "energi",
+    "pertanian"
+   ],
+   "p": "Izin stasiun radio dan koordinasi spektrum diperlukan agar tidak terjadi interferensi dengan layanan lain."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Barang milik negara berupa radar yang tidak lagi dapat diperbaiki diproses melalui …",
+   "o": [
+    "penghapusan sesuai ketentuan pengelolaan BMN",
+    "dibuang langsung",
+    "dijual oleh teknisi",
+    "disimpan selamanya tanpa catatan di gudang stasiun terdekat",
+    "dibongkar untuk pribadi"
+   ],
+   "p": "Penghapusan BMN memerlukan penilaian, persetujuan, dan dokumentasi sesuai peraturan."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Strategi pemindaian volume (VCP) dengan lebih banyak sudut elevasi memberi keuntungan berupa …",
+   "o": [
+    "cakupan vertikal lebih rapat tetapi waktu satu volume lebih lama",
+    "waktu volume lebih singkat tanpa kompromi apa pun terhadap resolusi atau jumlah sampel",
+    "jangkauan horizontal tanpa batas",
+    "kecepatan Nyquist yang lebih tinggi",
+    "tidak ada pengaruh"
+   ],
+   "p": "Pemilihan VCP menyeimbangkan resolusi vertikal, akurasi estimasi (jumlah sampel), dan waktu pembaruan."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "Sistem kendali radar yang terhubung jaringan perlu dilindungi dengan …",
+   "o": [
+    "segmentasi jaringan, akses terbatas, dan pembaruan keamanan teruji",
+    "akses publik tanpa kata sandi",
+    "kata sandi bawaan",
+    "mematikan log",
+    "membuka semua port"
+   ],
+   "p": "Sistem kendali industri rentan serangan; perubahan harus diuji agar tidak mengganggu operasi."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen",
+   "q": "Analisis akar masalah atas kegagalan berulang pada radar sebaiknya memakai …",
+   "o": [
+    "data riwayat kerusakan dan metode seperti 5 Why atau diagram tulang ikan",
+    "tebakan teknisi senior saja",
+    "mengganti semua komponen",
+    "menyalahkan vendor",
+    "menunggu kerusakan berikutnya"
+   ],
+   "p": "Pendekatan sistematis mencegah perbaikan yang hanya menyentuh gejala."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen",
+   "q": "Dokumentasi konfigurasi radar (parameter pemindaian, kalibrasi, versi perangkat lunak) perlu dikendalikan karena …",
+   "o": [
+    "perubahan tanpa catatan menyulitkan penelusuran masalah dan menimbulkan inkonsistensi data",
+    "dokumen menambah berat alat",
+    "vendor melarang",
+    "tidak berguna",
+    "data akan hilang"
+   ],
+   "p": "Manajemen konfigurasi memastikan setiap perubahan diketahui, disetujui, dan dapat dikembalikan."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen",
+   "q": "Pelatihan teknisi lokal untuk radar baru sebaiknya dimasukkan ke dalam …",
+   "o": [
+    "kontrak pengadaan sebagai alih pengetahuan",
+    "kegiatan sukarela vendor",
+    "anggaran tahun berikutnya saja setelah radar selesai dipasang",
+    "tidak perlu",
+    "pelatihan daring umum"
+   ],
+   "p": "Alih pengetahuan sejak awal mengurangi ketergantungan pada vendor."
+  },
+  {
+   "k": "T",
+   "t": "Radar",
+   "q": "Polarisasi ganda simultan (STAR mode) pada radar memancarkan …",
+   "o": [
+    "pulsa horizontal dan vertikal bersamaan",
+    "hanya polarisasi horizontal secara bergantian dengan pulsa kosong untuk mengukur derau latar",
+    "polarisasi melingkar saja",
+    "gelombang suara",
+    "sinar laser"
+   ],
+   "p": "Mode simultaneous transmit and receive membagi daya ke kedua kanal sehingga ZDR, ρHV, dan ΦDP dapat dihitung dari setiap pulsa."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Vendor menawarkan perjalanan gratis ke pabrik untuk Anda dan keluarga menjelang evaluasi tender. Anda …",
+   "o": [
+    "Menolak dan melaporkan sesuai aturan gratifikasi",
+    "Menerima",
+    "Menerima untuk diri sendiri",
+    "Menunda jawaban",
+    "Menerima setelah tender selesai karena tidak lagi memengaruhi penilaian"
+   ],
+   "p": "Integritas pengadaan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Hasil SAT radar baru tidak memenuhi spesifikasi, tetapi pimpinan ingin serah terima tepat waktu. Anda …",
+   "o": [
+    "Melaporkan hasil uji dan merekomendasikan perbaikan sebelum diterima",
+    "Menandatangani",
+    "Mengubah hasil uji",
+    "Menunda tanpa laporan",
+    "Menerima dengan catatan lisan kepada vendor"
+   ],
+   "p": "Kepatuhan kontrak."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda menemukan suku cadang radar dipakai untuk keperluan pribadi rekan. Anda …",
+   "o": [
+    "Mengingatkan dan melaporkan sesuai prosedur",
+    "Membiarkan",
+    "Ikut memakai",
+    "Menutupi",
+    "Menyebarkan temuan di media sosial agar menjadi pelajaran"
+   ],
+   "p": "Menjaga aset negara."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Analis mengeluhkan data radar sering bias rendah. Anda …",
+   "o": [
+    "Bekerja sama memeriksa kalibrasi dan radome",
+    "Menyatakan radar normal",
+    "Menyalahkan analis",
+    "Menunggu",
+    "Meminta analis menambah koreksi sendiri pada setiap produk"
+   ],
+   "p": "Kerja sama teknis."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Bandara ingin memasang radar sendiri di dekat radar BMKG. Anda …",
+   "o": [
+    "Berkoordinasi untuk mencegah interferensi dan berbagi data",
+    "Menolak",
+    "Mengabaikan",
+    "Melapor ke media",
+    "Meminta bandara memindahkan rencana tanpa kajian"
+   ],
+   "p": "Koordinasi antarinstansi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Vendor lambat merespons gangguan sesuai SLA. Anda …",
+   "o": [
+    "Mengingatkan secara resmi dan menerapkan ketentuan kontrak",
+    "Menunggu",
+    "Memperbaiki sendiri tanpa izin vendor walaupun radar masih dalam garansi",
+    "Mengeluh",
+    "Mengganti vendor seketika"
+   ],
+   "p": "Pengelolaan kontrak."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan bertanya mengapa radar mati tiga hari. Anda …",
+   "o": [
+    "Menjelaskan penyebab, tindakan, dan pencegahan secara ringkas",
+    "Menyalahkan vendor",
+    "Memberi laporan teknis 50 halaman",
+    "Diam",
+    "Menyatakan kerusakan tidak dapat dijelaskan"
+   ],
+   "p": "Laporan ringkas dan jelas."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga khawatir radiasi radar membahayakan kesehatan. Anda …",
+   "o": [
+    "Menjelaskan dengan data paparan dan standar keselamatan",
+    "Mengabaikan",
+    "Menyatakan radar tidak memancar apa pun sehingga tidak perlu dikhawatirkan",
+    "Menolak berbicara",
+    "Meminta warga pindah"
+   ],
+   "p": "Komunikasi berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pengguna tidak tahu bahwa radar akan dimatikan untuk pemeliharaan. Anda …",
+   "o": [
+    "Mengumumkan jadwal dan alternatif data sebelumnya",
+    "Langsung mematikan",
+    "Memberi tahu setelah selesai",
+    "Tidak memberi tahu",
+    "Memberi tahu hanya unit teknik yang terkait langsung"
+   ],
+   "p": "Pemberitahuan pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketersediaan radar wilayah timur jauh di bawah target. Anda …",
+   "o": [
+    "Menganalisis penyebab utama dan menyusun rencana perbaikan terukur",
+    "Menurunkan target",
+    "Menyalahkan cuaca",
+    "Mengabaikan",
+    "Meminta tambahan radar tanpa memperbaiki yang ada"
+   ],
+   "p": "Perbaikan berbasis data."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Biaya pemeliharaan radar meningkat setiap tahun. Anda …",
+   "o": [
+    "Mengkaji biaya siklus hidup dan opsi pembaruan",
+    "Mengurangi pemeliharaan",
+    "Mengabaikan",
+    "Menunda",
+    "Menghentikan radar yang paling mahal tanpa kajian"
+   ],
+   "p": "Keputusan berbasis analisis biaya."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda melihat peluang memakai pemantauan jarak jauh untuk mengurangi kunjungan lapangan. Anda …",
+   "o": [
+    "Menyusun uji coba dan mengukur manfaatnya",
+    "Langsung menerapkan di semua lokasi",
+    "Mengabaikan",
+    "Menunggu instruksi",
+    "Menghentikan kunjungan lapangan seluruhnya"
+   ],
+   "p": "Inovasi terukur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Universitas meminta data radar mentah untuk penelitian. Anda …",
+   "o": [
+    "Melayani sesuai kebijakan data",
+    "Menolak",
+    "Memberi akses ke sistem kendali",
+    "Meminta imbalan",
+    "Mengirim data tanpa metadata kalibrasi"
+   ],
+   "p": "Layanan sesuai kebijakan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pemda meminta pemasangan AWS di wilayahnya. Anda …",
+   "o": [
+    "Mengkaji kebutuhan dan menyampaikan mekanisme kerja sama",
+    "Menolak",
+    "Menjanjikan segera",
+    "Mengabaikan",
+    "Meminta pemda membeli alat apa pun yang tersedia di pasar"
+   ],
+   "p": "Layanan berbasis kajian."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Pengguna melaporkan citra radar di situs web tidak diperbarui. Anda …",
+   "o": [
+    "Memeriksa alur data dan memberi informasi status",
+    "Mengabaikan",
+    "Menyalahkan pengguna",
+    "Menutup situs",
+    "Menunggu laporan berikutnya untuk memastikan masalahnya benar-benar ada"
+   ],
+   "p": "Responsif terhadap pengguna."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Radar solid-state baru memakai teknologi yang belum Anda kuasai. Anda …",
+   "o": [
+    "Mempelajari dokumentasi dan mengikuti pelatihan vendor",
+    "Mengandalkan vendor sepenuhnya",
+    "Menolak",
+    "Menunggu",
+    "Mempelajarinya hanya bila terjadi kerusakan"
+   ],
+   "p": "Belajar proaktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknisi muda takut bekerja di pemancar bertegangan tinggi. Anda …",
+   "o": [
+    "Melatih prosedur keselamatan dan mendampingi",
+    "Memaksa",
+    "Membiarkan",
+    "Mengerjakan sendiri selalu",
+    "Memindahkannya ke tugas administrasi di kantor"
+   ],
+   "p": "Pembinaan aman."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menyusun prosedur pemeliharaan radar yang efektif. Anda …",
+   "o": [
+    "Membakukan dan membagikannya ke seluruh lokasi",
+    "Menyimpan sendiri",
+    "Menjual",
+    "Mengabaikan",
+    "Membagikan hanya kepada teknisi yang dekat dengan Anda"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Organisasi beralih dari radar magnetron ke solid-state. Teknisi senior skeptis. Anda …",
+   "o": [
+    "Melibatkan mereka dalam uji coba dan pelatihan",
+    "Mengabaikan",
+    "Memaksa",
+    "Membatalkan",
+    "Mengganti teknisi senior dengan teknisi baru"
+   ],
+   "p": "Perubahan partisipatif."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Standar metadata WIGOS mewajibkan pembaruan data stasiun. Anda …",
+   "o": [
+    "Menyusun rencana pemutakhiran bertahap",
+    "Menunggu",
+    "Menolak",
+    "Mengisi asal-asalan",
+    "Mengisi hanya kolom wajib dengan nilai bawaan"
+   ],
+   "p": "Kepatuhan standar."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Radar mengalami kerusakan saat musim badai, dan suku cadang baru tiba dua minggu lagi. Anda …",
+   "o": [
+    "Menyiapkan data pengganti dan memprioritaskan perbaikan sementara yang aman",
+    "Menunggu",
+    "Mengambil komponen radar lain tanpa izin",
+    "Menghentikan semua layanan",
+    "Memaksa radar beroperasi dengan komponen rusak"
+   ],
+   "p": "Keputusan berbasis risiko."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran cukup untuk satu: radar baru atau perbaikan lima AWS. Anda …",
+   "o": [
+    "Membandingkan manfaat bagi layanan dan risikonya",
+    "Memilih radar karena lebih bergengsi dan menarik perhatian pimpinan",
+    "Memilih AWS karena lebih murah",
+    "Membagi rata",
+    "Menunda"
+   ],
+   "p": "Keputusan berbasis manfaat."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Laporan pemeliharaan bulanan belum dikerjakan, dan rekan menyarankan mengisi data seolah kunjungan sudah dilakukan. Anda …",
+   "o": [
+    "Menolak dan melaporkan kondisi sebenarnya",
+    "Mengisi sesuai saran",
+    "Mengisi sebagian",
+    "Menunda tanpa keterangan",
+    "Mengisi laporan lalu melakukan kunjungan minggu depan agar sesuai"
+   ],
+   "p": "Kejujuran laporan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Vendor asing tidak memahami kebutuhan teknis lokal dalam rapat. Anda …",
+   "o": [
+    "Menjelaskan kebutuhan dengan contoh kondisi lapangan",
+    "Mengikuti usulan vendor",
+    "Membatalkan rapat",
+    "Mengeluh kepada pimpinan",
+    "Menyerahkan pembahasan sepenuhnya kepada penerjemah"
+   ],
+   "p": "Komunikasi efektif."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Otoritas bandara meminta data angin LLWAS saat insiden pesawat. Anda …",
+   "o": [
+    "Menyediakan data resmi sesuai prosedur investigasi",
+    "Menolak",
+    "Memberikan data tanpa verifikasi",
+    "Menunda",
+    "Memberikan hanya ringkasan lisan kepada petugas yang datang"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga menolak radar karena dikira alat militer. Anda …",
+   "o": [
+    "Menjelaskan fungsi radar bersama tokoh masyarakat",
+    "Memasang paksa",
+    "Meminta aparat",
+    "Membatalkan",
+    "Mengabaikan penolakan warga"
+   ],
+   "p": "Dialog."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tenaga keamanan radar dari warga lokal tidak dilibatkan dalam kegiatan kantor. Anda …",
+   "o": [
+    "Mengajak mereka terlibat",
+    "Membiarkan",
+    "Mengabaikan",
+    "Membatasi",
+    "Melibatkan mereka hanya untuk kerja bakti"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi dari berbagai daerah berselisih karena perbedaan gaya kerja. Anda …",
+   "o": [
+    "Memfasilitasi kesepakatan cara kerja bersama",
+    "Memihak",
+    "Membiarkan",
+    "Memisahkan",
+    "Menetapkan gaya kerja daerah Anda sendiri sebagai acuan"
+   ],
+   "p": "Kesepakatan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Lokasi radar dekat tempat keramat masyarakat adat. Anda …",
+   "o": [
+    "Berdialog dan menghormati batas yang disepakati",
+    "Mengabaikan",
+    "Memasang pagar tinggi",
+    "Meminta aparat",
+    "Memindahkan tempat keramat"
+   ],
+   "p": "Menghormati adat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan dianggap tidak cocok memanjat menara. Anda …",
+   "o": [
+    "Memberi kesempatan berdasarkan kompetensi dan pelatihan keselamatan",
+    "Setuju",
+    "Melarang",
+    "Diam",
+    "Menugaskannya hanya di ruang kendali tanpa menanyakan pilihannya"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rapat teknis memakai banyak istilah asing yang tidak dipahami teknisi daerah. Anda …",
+   "o": [
+    "Menjelaskan istilah dengan bahasa sederhana",
+    "Membiarkan",
+    "Mengejek",
+    "Melanjutkan",
+    "Meminta teknisi daerah belajar sendiri setelah rapat"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat sekitar meminta pekerjaan saat pembangunan menara radar. Anda …",
+   "o": [
+    "Mengusulkan pelibatan tenaga lokal sesuai ketentuan",
+    "Menolak",
+    "Menjanjikan semua",
+    "Mengabaikan",
+    "Meminta mereka mendaftar ke kota"
+   ],
+   "p": "Pelibatan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama tidak diberi waktu ibadah saat kunjungan lapangan panjang. Anda …",
+   "o": [
+    "Mengatur jadwal yang menghormati ibadah semua anggota",
+    "Membiarkan",
+    "Mengabaikan",
+    "Menyindir",
+    "Memintanya mengganti ibadah setelah pulang"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kontraktor luar memperlakukan pekerja lokal secara tidak adil. Anda …",
+   "o": [
+    "Menyampaikan kepada pengawas kontrak",
+    "Membiarkan",
+    "Ikut",
+    "Menyebarkan di media sosial",
+    "Menegur kontraktor di depan para pekerja"
+   ],
+   "p": "Keadilan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup kerja nasional sering mengabaikan masukan dari teknisi Indonesia timur. Anda …",
+   "o": [
+    "Mendorong agar setiap masukan dipertimbangkan",
+    "Membiarkan",
+    "Keluar grup",
+    "Mengeluh",
+    "Menyampaikan masukan mereka atas nama Anda sendiri"
+   ],
+   "p": "Kesetaraan suara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kepala kampung meminta penjelasan manfaat radar bagi warganya. Anda …",
+   "o": [
+    "Menjelaskan manfaat peringatan cuaca bagi kampung",
+    "Menolak",
+    "Menjelaskan secara teknis",
+    "Mengabaikan",
+    "Memberi brosur teknis berbahasa Inggris dari vendor radar"
+   ],
+   "p": "Komunikasi manfaat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebar lelucon tentang suku tertentu di grup kantor. Anda …",
+   "o": [
+    "Mengingatkannya secara pribadi",
+    "Tertawa",
+    "Ikut menyebar",
+    "Diam",
+    "Membalas dengan lelucon tentang suku rekan tersebut"
+   ],
+   "p": "Teguran santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pelatihan teknis hanya diadakan di Jakarta. Anda …",
+   "o": [
+    "Mengusulkan pelatihan regional dan daring",
+    "Setuju",
+    "Tidak peduli",
+    "Mengeluh",
+    "Meminta teknisi daerah membiayai perjalanan sendiri"
+   ],
+   "p": "Pemerataan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi lokal yang berpengalaman tidak pernah diusulkan naik jenjang. Anda …",
+   "o": [
+    "Membantu menyiapkan usulan sesuai ketentuan",
+    "Membiarkan",
+    "Mengabaikan",
+    "Menahan",
+    "Menyarankannya menunggu sampai ada teknisi pusat yang naik lebih dulu"
+   ],
+   "p": "Keadilan karier."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai baru dari luar daerah kesulitan beradaptasi di lokasi radar terpencil. Anda …",
+   "o": [
+    "Mendampingi dan mengenalkan lingkungan",
+    "Membiarkan",
+    "Menertawakan",
+    "Mengabaikan",
+    "Menyarankan pindah ke kantor di kota besar"
+   ],
+   "p": "Membantu adaptasi."
+  }
+ ]
+}
