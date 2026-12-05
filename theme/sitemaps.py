@@ -140,3 +140,37 @@ class UtilitasSitemap(_Base):
         if item in INTERAKTIF:
             return reverse(INTERAKTIF[item]['url_name'])
         return reverse('utilitas:alat', args=[item])
+
+
+class IeltsSitemap(_Base):
+    """30 Practice Test IELTS beserta halaman modulnya (Listening, Reading, Writing, Speaking)."""
+    changefreq = 'monthly'
+    priority = 0.5
+
+    def items(self):
+        from ielts.models import Modul, Ujian
+        ujian = list(Ujian.objects.filter(terbit=True).order_by('nomor'))
+        modul = list(Modul.objects.filter(ujian__terbit=True).select_related('ujian').order_by('ujian__nomor', 'id'))
+        return ujian + modul
+
+    def location(self, obj):
+        return obj.get_absolute_url()
+
+    def lastmod(self, obj):
+        return getattr(obj, 'diperbarui', None) or obj.ujian.diperbarui
+
+
+class UkomSitemap(_Base):
+    """30 paket latihan uji kompetensi JF MKG."""
+    changefreq = 'monthly'
+    priority = 0.5
+
+    def items(self):
+        from ukom.models import Paket
+        return Paket.objects.filter(terbit=True).order_by('nomor')
+
+    def location(self, obj):
+        return obj.get_absolute_url()
+
+    def lastmod(self, obj):
+        return obj.diperbarui

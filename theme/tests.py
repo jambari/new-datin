@@ -201,6 +201,21 @@ class SeoTest(TestCase):
             self.assertIn(path + '</loc>', body)
         self.assertEqual(self.client.get(f'/shakemap/{fe.pk}/').status_code, 200)
 
+    @_ovr(SITE_URL=SITE)
+    def test_sitemap_latihan(self):
+        from ielts.models import Modul, Ujian
+        from ukom.models import Paket
+        u = Ujian.objects.create(nomor=98, judul='Uji')
+        Modul.objects.create(ujian=u, jenis='reading', durasi=60)
+        Ujian.objects.create(nomor=97, judul='Draf', terbit=False)
+        p = Paket.objects.create(nomor=98, judul='Uji', jabatan=Paket.JABATAN[0][0], jenjang=Paket.JENJANG[0][0])
+        body = self.client.get('/sitemap.xml').content.decode()
+        for path in (u.get_absolute_url(), '/utilitas/ielts/98/reading/', p.get_absolute_url()):
+            self.assertIn(path + '</loc>', body)
+        self.assertNotIn('/utilitas/ielts/97/', body)
+        robots = self.client.get('/robots.txt').content.decode()
+        self.assertIn('Disallow: /utilitas/ukom/saya/', robots)
+
 
 class GempaPublicCsvTest(TestCase):
     """Tombol Export CSV di /gempa/ mengunduh gempa pada rentang tanggal yang sama dengan tabel."""

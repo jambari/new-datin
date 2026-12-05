@@ -9,6 +9,12 @@ Disallow: /api/
 Disallow: /logbook/
 Disallow: /jadwal/
 Disallow: /utilitas/hasil/
+Disallow: /utilitas/ukom/saya/
+Disallow: /utilitas/ukom/peserta/
+Disallow: /utilitas/ukom/sertifikat/
+Disallow: /utilitas/ielts/saya/
+Disallow: /utilitas/ielts/sertifikat/
+Disallow: /utilitas/ielts/*/peserta/
 Disallow: /maintenance/
 Disallow: /perjadin/
 Disallow: /wrsng/
