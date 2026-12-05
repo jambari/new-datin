@@ -1,0 +1,1309 @@
+{
+ "nomor": 25,
+ "judul": "Pengamatan Klimatologi, Agroklimat, dan Kualitas Udara",
+ "jabatan": "pranata",
+ "jenjang": "mahir",
+ "tema": "Penakar hujan otomatis dan pias Hellmann, suhu tanah, evaporimeter Piche, radiasi Matahari, pengamatan agroklimat, pengambilan sampel partikulat (TSP, PM10, PM2,5), penimbangan filter, kimia air hujan, ISPU dan baku mutu udara, serta pengelolaan data dan keselamatan",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Penakar hujan Hellmann berbeda dari penakar OBS karena …",
+   "o": [
+    "mencatat jumlah dan waktu hujan secara kontinu pada pias",
+    "hanya dibaca sekali seminggu",
+    "tidak memerlukan corong",
+    "mengukur penguapan",
+    "mengukur arah angin"
+   ],
+   "p": "Dari pias Hellmann dapat diketahui intensitas dan waktu mulai serta berakhirnya hujan."
+  },
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Garis pena pada pias Hellmann yang naik lalu turun tegak lurus ke nol menunjukkan …",
+   "o": [
+    "sifon bekerja mengosongkan tabung pelampung",
+    "hujan berhenti tiba-tiba sehingga pelampung jatuh kembali ke posisi awal",
+    "alat rusak",
+    "penguapan besar",
+    "pena kehabisan tinta"
+   ],
+   "p": "Setiap sifon menandakan tabung penuh (misalnya 10 mm); jumlah hujan adalah jumlah sifon dikali kapasitas ditambah kenaikan sisa."
+  },
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Pada pias Hellmann berkapasitas 10 mm per sifon, tercatat 3 kali sifon dan kenaikan akhir 4,5 mm. Curah hujan totalnya adalah …",
+   "o": [
+    "34,5 mm",
+    "30,0 mm",
+    "13,5 mm",
+    "4,5 mm",
+    "45,0 mm"
+   ],
+   "p": "3 × 10 + 4,5 = 34,5 mm."
+  },
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Intensitas hujan dari pias Hellmann dihitung dari …",
+   "o": [
+    "kemiringan garis pena terhadap sumbu waktu",
+    "panjang pias",
+    "warna tinta",
+    "jumlah sifon saja tanpa memperhatikan waktu terjadinya hujan",
+    "ketebalan garis"
+   ],
+   "p": "Garis yang curam berarti banyak hujan dalam waktu singkat, sehingga intensitasnya tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Perbedaan total hujan harian antara pias Hellmann dan penakar OBS di lokasi sama sebaiknya …",
+   "o": [
+    "dicatat dan diperiksa penyebabnya, dengan OBS sebagai acuan jumlah",
+    "diabaikan",
+    "dirata-ratakan",
+    "selalu memakai nilai Hellmann",
+    "dihapus keduanya"
+   ],
+   "p": "OBS lazim dipakai sebagai acuan total harian; Hellmann untuk distribusi waktu dan intensitas."
+  },
+  {
+   "k": "T",
+   "t": "Curah hujan",
+   "q": "Penakar hujan otomatis tipping bucket dengan resolusi 0,2 mm mencatat 87 kali jungkitan. Curah hujannya adalah …",
+   "o": [
+    "17,4 mm",
+    "8,7 mm",
+    "87 mm",
+    "43,5 mm",
+    "0,2 mm"
+   ],
+   "p": "87 × 0,2 = 17,4 mm."
+  },
+  {
+   "k": "T",
+   "t": "Suhu tanah",
+   "q": "Termometer suhu tanah di stasiun klimatologi umumnya dipasang pada kedalaman …",
+   "o": [
+    "0, 2, 5, 10, 20, 50, dan 100 cm",
+    "hanya 1 m",
+    "hanya di permukaan",
+    "setiap 1 m hingga 10 m agar profil suhu tanah dalam ikut terukur",
+    "di dalam sangkar cuaca"
+   ],
+   "p": "Kedalaman bertingkat menunjukkan perambatan panas harian ke dalam tanah."
+  },
+  {
+   "k": "T",
+   "t": "Suhu tanah",
+   "q": "Amplitudo suhu harian tanah pada kedalaman 50 cm dibanding di permukaan …",
+   "o": [
+    "jauh lebih kecil dan puncaknya terlambat",
+    "lebih besar",
+    "sama",
+    "lebih besar dan lebih awal karena tanah menyimpan panas lebih baik",
+    "selalu nol"
+   ],
+   "p": "Gelombang panas harian teredam dan tertunda saat merambat ke bawah."
+  },
+  {
+   "k": "T",
+   "t": "Suhu tanah",
+   "q": "Permukaan tanah di sekitar termometer tanah sebaiknya …",
+   "o": [
+    "dijaga gundul tanpa rumput sesuai ketentuan",
+    "ditutup beton",
+    "ditanami pohon",
+    "diberi atap",
+    "disiram setiap jam agar suhu tanah tetap stabil"
+   ],
+   "p": "Kondisi permukaan yang konsisten menjaga data suhu tanah dapat dibandingkan antarstasiun."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan",
+   "q": "Evaporimeter Piche mengukur penguapan dari …",
+   "o": [
+    "kertas saring basah yang terhubung tabung berskala",
+    "panci terbuka berdiameter besar yang diletakkan di atas rangka kayu",
+    "permukaan danau",
+    "daun tanaman",
+    "permukaan tanah"
+   ],
+   "p": "Piche biasanya dipasang di dalam sangkar cuaca sehingga hasilnya lebih kecil dari panci terbuka."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan",
+   "q": "Pembacaan panci penguapan kelas A hari ini 52,0 mm dan kemarin 55,0 mm, tanpa hujan dan tanpa penambahan air. Penguapannya adalah …",
+   "o": [
+    "3,0 mm",
+    "52,0 mm",
+    "107,0 mm",
+    "55,0 mm",
+    "1,5 mm"
+   ],
+   "p": "Penurunan muka air 55,0 − 52,0 = 3,0 mm."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan",
+   "q": "Bila terjadi hujan 10 mm dan muka air panci naik 6 mm, penguapan hari itu adalah …",
+   "o": [
+    "4 mm",
+    "6 mm",
+    "10 mm",
+    "16 mm",
+    "0 mm"
+   ],
+   "p": "Penguapan = hujan − kenaikan muka air = 10 − 6 = 4 mm (bila air tidak meluap)."
+  },
+  {
+   "k": "T",
+   "t": "Penguapan",
+   "q": "Air di panci penguapan sebaiknya dijaga pada ketinggian tertentu di bawah bibir panci karena …",
+   "o": [
+    "air terlalu tinggi mudah terpercik dan terlalu rendah mengurangi penguapan",
+    "panci akan berkarat",
+    "burung tidak minum",
+    "angin berhenti",
+    "termometer rusak"
+   ],
+   "p": "Ketentuan ketinggian muka air menjaga konsistensi pengukuran."
+  },
+  {
+   "k": "T",
+   "t": "Radiasi",
+   "q": "Pyranometer dengan sensitivitas 10 µV per W/m² menghasilkan keluaran 8 mV. Radiasi globalnya adalah …",
+   "o": [
+    "800 W/m²",
+    "80 W/m²",
+    "8 W/m²",
+    "8.000 W/m²",
+    "0,8 W/m²"
+   ],
+   "p": "8.000 µV / 10 µV per W/m² = 800 W/m²."
+  },
+  {
+   "k": "T",
+   "t": "Radiasi",
+   "q": "Kubah kaca pyranometer harus dibersihkan secara rutin karena …",
+   "o": [
+    "debu dan embun mengurangi radiasi yang sampai ke sensor",
+    "kaca akan pecah",
+    "sensor akan terlalu panas",
+    "data menjadi terlalu tinggi karena kaca kotor memantulkan panas ke sensor",
+    "tidak perlu dibersihkan"
+   ],
+   "p": "Pembersihan biasanya dilakukan setiap pagi sebelum Matahari tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Radiasi",
+   "q": "Pyranometer harus dipasang …",
+   "o": [
+    "rata air tanpa bayangan dari benda sekitar",
+    "miring ke arah utara 45° agar menghadap Matahari",
+    "di dalam sangkar cuaca",
+    "di bawah pohon",
+    "menghadap ke bawah"
+   ],
+   "p": "Waterpass pada alat dipakai untuk memastikan sensor horizontal."
+  },
+  {
+   "k": "T",
+   "t": "Radiasi",
+   "q": "Radiasi global harian 20 MJ/m² setara dengan sekitar …",
+   "o": [
+    "5,6 kWh/m²",
+    "20 kWh/m²",
+    "0,2 kWh/m²",
+    "56 kWh/m²",
+    "2 kWh/m²"
+   ],
+   "p": "1 kWh = 3,6 MJ, sehingga 20 / 3,6 ≈ 5,6 kWh/m²."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Pengukuran kelembapan tanah dengan metode gravimetri dilakukan dengan …",
+   "o": [
+    "menimbang sampel tanah sebelum dan sesudah dikeringkan dalam oven",
+    "menyentuh tanah dengan tangan",
+    "mengukur suhu tanah",
+    "melihat warna tanah",
+    "menghitung curah hujan"
+   ],
+   "p": "Kadar air = (berat basah − berat kering) / berat kering. Metode ini menjadi acuan kalibrasi sensor kelembapan tanah."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Sampel tanah untuk gravimetri dikeringkan di oven pada suhu sekitar …",
+   "o": [
+    "105 °C selama sekitar 24 jam",
+    "30 °C selama 1 jam",
+    "300 °C selama 5 menit agar air dan bahan organik hilang",
+    "0 °C",
+    "60 °C selama 1 menit"
+   ],
+   "p": "Suhu 105 °C menguapkan air tanpa membakar bahan organik secara berarti."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Pengamatan fenologi tanaman di stasiun agroklimat mencatat …",
+   "o": [
+    "tahap pertumbuhan tanaman dan waktunya",
+    "jumlah petani",
+    "harga hasil panen",
+    "warna langit",
+    "jenis pupuk yang dijual di kios pertanian sekitar stasiun"
+   ],
+   "p": "Data fenologi dihubungkan dengan cuaca untuk memahami pengaruh iklim terhadap tanaman."
+  },
+  {
+   "k": "T",
+   "t": "Agroklimat",
+   "q": "Lisimeter adalah alat untuk mengukur …",
+   "o": [
+    "evapotranspirasi dari blok tanah bervegetasi",
+    "suhu udara",
+    "arah angin",
+    "kualitas udara",
+    "kecerahan Matahari di atas kebun percobaan stasiun agroklimat"
+   ],
+   "p": "Lisimeter timbang mengukur perubahan berat tanah dan tanaman akibat air yang hilang atau masuk."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "High Volume Air Sampler (HVAS) dipakai untuk mengambil sampel …",
+   "o": [
+    "partikel tersuspensi total (TSP) dengan menyedot udara melalui filter",
+    "gas CO₂",
+    "air hujan",
+    "suhu udara",
+    "radiasi"
+   ],
+   "p": "Laju alir sekitar 1,1–1,7 m³/menit selama 24 jam; filter ditimbang sebelum dan sesudah."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Filter HVAS bertambah berat 120 mg setelah 24 jam dengan laju alir rata-rata 1,2 m³/menit. Konsentrasi TSP adalah sekitar …",
+   "o": [
+    "69 µg/m³",
+    "120 µg/m³",
+    "1.728 µg/m³",
+    "6,9 µg/m³",
+    "100 µg/m³"
+   ],
+   "p": "Volume = 1,2 × 1.440 = 1.728 m³. Konsentrasi = 120.000 µg / 1.728 m³ ≈ 69 µg/m³."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Sebelum ditimbang, filter sampel partikulat dikondisikan terlebih dahulu dalam ruang dengan suhu dan kelembapan terkendali karena …",
+   "o": [
+    "berat filter dipengaruhi uap air yang diserap",
+    "filter akan berubah warna",
+    "debu akan hilang",
+    "neraca tidak menyala",
+    "peraturan melarang menimbang filter langsung setelah diambil dari alat"
+   ],
+   "p": "Kondisi baku (misalnya sekitar 20–23 °C dan 30–40% RH selama 24 jam) mengurangi kesalahan akibat kelembapan."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Filter sampel harus dipegang dengan …",
+   "o": [
+    "pinset bersih dan sarung tangan",
+    "tangan telanjang",
+    "kertas koran",
+    "jepitan logam berkarat yang tersedia di gudang stasiun",
+    "kain basah"
+   ],
+   "p": "Minyak dan kotoran dari tangan menambah berat dan mencemari analisis kimia."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "PM2,5 adalah partikulat dengan diameter aerodinamis …",
+   "o": [
+    "2,5 µm atau lebih kecil",
+    "lebih dari 2,5 mm sehingga dapat dilihat mata",
+    "tepat 25 µm",
+    "lebih dari 10 µm",
+    "2,5 cm"
+   ],
+   "p": "PM2,5 dapat masuk jauh ke saluran pernapasan; PM10 adalah partikel ≤ 10 µm."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Prinsip kerja Beta Attenuation Monitor (BAM) untuk PM adalah …",
+   "o": [
+    "mengukur pelemahan sinar beta oleh partikel yang terkumpul pada pita filter",
+    "menimbang filter dengan neraca manual",
+    "mengukur warna langit",
+    "menghitung partikel dengan mata",
+    "mengukur suhu filter"
+   ],
+   "p": "BAM memberi data per jam secara otomatis sehingga cocok untuk pemantauan kontinu."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Pemanas pada saluran masuk BAM atau sensor PM berfungsi untuk …",
+   "o": [
+    "mengurangi pengaruh kelembapan tinggi pada pengukuran",
+    "membakar partikel",
+    "mempercepat aliran",
+    "mengukur suhu udara",
+    "menghemat listrik"
+   ],
+   "p": "Partikel higroskopis menyerap air pada kelembapan tinggi sehingga massa terukur menjadi lebih besar."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Menurut Permen LHK 14/2020, kategori ISPU 101–200 adalah …",
+   "o": [
+    "tidak sehat",
+    "baik",
+    "sedang",
+    "sangat tidak sehat",
+    "berbahaya"
+   ],
+   "p": "Baik 0–50, sedang 51–100, tidak sehat 101–200, sangat tidak sehat 201–300, berbahaya > 300."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Baku mutu udara ambien nasional PM2,5 rata-rata 24 jam menurut PP 22/2021 adalah …",
+   "o": [
+    "55 µg/m³",
+    "15 µg/m³",
+    "150 µg/m³",
+    "5 µg/m³",
+    "500 µg/m³"
+   ],
+   "p": "Baku mutu PM10 rata-rata 24 jam adalah 75 µg/m³; nilai tahunan PM2,5 15 µg/m³."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Peningkatan konsentrasi PM di Papua bagian selatan pada musim kemarau tertentu dapat disebabkan oleh …",
+   "o": [
+    "asap kebakaran hutan dan lahan",
+    "salju",
+    "gempa bumi",
+    "tsunami",
+    "pasang laut yang membawa garam ke daratan pada malam hari"
+   ],
+   "p": "Kebakaran lahan saat kemarau panjang, terutama tahun El Niño, menurunkan kualitas udara secara regional."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Konsentrasi polutan dekat permukaan sering tertinggi pada pagi hari karena …",
+   "o": [
+    "lapisan inversi malam membatasi pencampuran vertikal",
+    "angin pagi selalu kencang",
+    "Matahari membersihkan udara dari polutan pada siang hari",
+    "hujan pagi",
+    "tidak ada kendaraan"
+   ],
+   "p": "Setelah Matahari memanaskan permukaan, lapisan batas menebal dan polutan terencerkan."
+  },
+  {
+   "k": "T",
+   "t": "Kualitas udara",
+   "q": "Lokasi pengambilan sampel kualitas udara ambien sebaiknya …",
+   "o": [
+    "mewakili udara sekitar dan tidak terlalu dekat sumber pencemar langsung",
+    "tepat di samping knalpot",
+    "di dalam gedung",
+    "di bawah pohon rimbun",
+    "di dekat genset stasiun"
+   ],
+   "p": "Representativitas lokasi menentukan kegunaan data untuk menilai paparan masyarakat."
+  },
+  {
+   "k": "T",
+   "t": "Kimia air hujan",
+   "q": "pH air hujan alami tanpa pencemaran sekitar …",
+   "o": [
+    "5,6",
+    "7,0",
+    "3,0",
+    "9,0",
+    "1,0"
+   ],
+   "p": "CO₂ terlarut membentuk asam karbonat lemah. Hujan dengan pH < 5,6 disebut hujan asam."
+  },
+  {
+   "k": "T",
+   "t": "Kimia air hujan",
+   "q": "Penampung air hujan wet-only untuk analisis kimia dirancang agar …",
+   "o": [
+    "tutup terbuka hanya saat hujan sehingga debu kering tidak tercampur",
+    "selalu terbuka",
+    "selalu tertutup",
+    "menampung air dari atap",
+    "menyimpan air bertahun-tahun"
+   ],
+   "p": "Deposisi basah dan kering dipisahkan agar komposisi kimia hujan terukur dengan benar."
+  },
+  {
+   "k": "T",
+   "t": "Kimia air hujan",
+   "q": "Sampel air hujan untuk analisis kimia sebaiknya …",
+   "o": [
+    "segera disimpan dingin dalam botol bersih berlabel",
+    "dibiarkan di bawah Matahari",
+    "dicampur dengan air keran",
+    "disimpan di botol bekas minuman manis",
+    "dibuang setelah diukur volumenya"
+   ],
+   "p": "Suhu rendah memperlambat perubahan kimia dan biologis sebelum analisis di laboratorium."
+  },
+  {
+   "k": "T",
+   "t": "Kimia air hujan",
+   "q": "Daya hantar listrik (DHL) air hujan yang tinggi menunjukkan …",
+   "o": [
+    "banyak ion terlarut dari pencemaran atau garam laut",
+    "air sangat murni",
+    "pH tepat 7",
+    "hujan sangat sedikit sehingga sampel terlalu kecil untuk diukur",
+    "alat rusak"
+   ],
+   "p": "DHL dipakai sebagai pemeriksaan cepat bersama pH sebelum analisis ion rinci."
+  },
+  {
+   "k": "T",
+   "t": "Kimia air hujan",
+   "q": "Elektroda pH meter harus dikalibrasi sebelum pengukuran dengan …",
+   "o": [
+    "larutan penyangga (buffer) pH standar",
+    "air keran",
+    "air hujan sampel yang akan diukur pada hari yang sama",
+    "air laut",
+    "alkohol"
+   ],
+   "p": "Kalibrasi dua atau tiga titik (misalnya pH 4, 7, dan 10) menjamin ketelitian."
+  },
+  {
+   "k": "T",
+   "t": "Aerosol",
+   "q": "Sun photometer dipakai untuk mengukur …",
+   "o": [
+    "ketebalan optik aerosol di kolom atmosfer",
+    "suhu udara permukaan di bawah alat yang terpapar Matahari",
+    "arah angin",
+    "curah hujan",
+    "tekanan udara"
+   ],
+   "p": "Pengukuran radiasi Matahari langsung pada beberapa panjang gelombang menghasilkan Aerosol Optical Depth (AOD)."
+  },
+  {
+   "k": "T",
+   "t": "Gas",
+   "q": "Ozon permukaan terbentuk terutama dari …",
+   "o": [
+    "reaksi fotokimia NOx dan senyawa organik volatil di bawah sinar Matahari",
+    "pembakaran langsung",
+    "letusan gunung api saja",
+    "hujan",
+    "garam laut"
+   ],
+   "p": "Ozon permukaan biasanya tertinggi siang hingga sore di wilayah dengan sumber prekursor."
+  },
+  {
+   "k": "T",
+   "t": "Gas",
+   "q": "Gas pencemar utama dari pembakaran bahan bakar fosil kendaraan yang diukur dalam ISPU antara lain …",
+   "o": [
+    "CO dan NO₂",
+    "argon",
+    "helium",
+    "neon",
+    "nitrogen murni"
+   ],
+   "p": "Parameter ISPU: PM10, PM2,5, CO, SO₂, NO₂, O₃, dan HC."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Data kualitas udara per jam yang kurang dari 75% dalam satu hari sebaiknya …",
+   "o": [
+    "tidak dipakai untuk rata-rata harian atau ditandai tidak lengkap",
+    "dipakai seperti biasa",
+    "dikalikan dua",
+    "diisi nol",
+    "disalin dari hari lain"
+   ],
+   "p": "Kriteria kelengkapan mencegah rata-rata yang tidak mewakili seluruh hari."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Pencatatan metadata sampel partikulat yang wajib antara lain …",
+   "o": [
+    "nomor filter, waktu mulai-selesai, laju alir, dan kondisi cuaca",
+    "warna baju petugas",
+    "nama pengemudi",
+    "harga filter",
+    "nomor telepon pribadi"
+   ],
+   "p": "Metadata yang lengkap diperlukan untuk menghitung konsentrasi dan menilai mutu data."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Kalibrasi laju alir HVAS dilakukan dengan …",
+   "o": [
+    "orifice transfer standard yang terkalibrasi",
+    "melihat jarum secara kira-kira",
+    "menghitung waktu dengan jam tangan saja tanpa alat pembanding",
+    "menimbang filter kosong",
+    "mengukur suhu motor"
+   ],
+   "p": "Laju alir yang salah langsung menyebabkan konsentrasi salah karena volume udara dihitung darinya."
+  },
+  {
+   "k": "T",
+   "t": "Data",
+   "q": "Kesalahan laju alir 10% lebih rendah dari nilai sebenarnya pada perhitungan akan menyebabkan konsentrasi …",
+   "o": [
+    "terhitung sekitar 11% lebih tinggi",
+    "tepat",
+    "10% lebih rendah",
+    "dua kali lebih tinggi dari nilai sebenarnya",
+    "nol"
+   ],
+   "p": "Volume dianggap 0,9 kali sebenarnya, sehingga konsentrasi = massa / (0,9 V) ≈ 1,11 kali nilai benar."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Normal curah hujan bulanan suatu stasiun dihitung dari …",
+   "o": [
+    "rata-rata 30 tahun pada periode standar",
+    "satu tahun terakhir",
+    "data model",
+    "rata-rata seluruh Indonesia",
+    "nilai tertinggi yang pernah tercatat di stasiun"
+   ],
+   "p": "Normal menjadi acuan untuk menilai sifat hujan bulanan atau musiman."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Sifat hujan bulanan 'atas normal' menurut BMKG berarti curah hujan …",
+   "o": [
+    "lebih dari 115% normal",
+    "kurang dari 85% normal",
+    "tepat 100% normal",
+    "antara 85 dan 115% normal",
+    "lebih dari 300 mm"
+   ],
+   "p": "Bawah normal < 85%, normal 85–115%, atas normal > 115%."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Curah hujan bulan Maret 260 mm dengan normal 200 mm. Persentase terhadap normal dan sifatnya adalah …",
+   "o": [
+    "130%, atas normal",
+    "77%, bawah normal",
+    "100%, normal",
+    "60%, bawah normal",
+    "130%, normal"
+   ],
+   "p": "260 / 200 = 130% sehingga termasuk atas normal."
+  },
+  {
+   "k": "T",
+   "t": "Klimatologi",
+   "q": "Hari tanpa hujan (HTH) berturut-turut dihitung sampai …",
+   "o": [
+    "terjadi hari dengan curah hujan yang memenuhi ambang hari hujan",
+    "akhir bulan",
+    "pergantian tahun",
+    "ada awan",
+    "kelembapan turun"
+   ],
+   "p": "Kategori HTH dipakai untuk peringatan dini kekeringan meteorologis."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Pemeliharaan rutin pias dan pena Hellmann meliputi …",
+   "o": [
+    "mengganti pias tepat waktu, memeriksa tinta, dan menyetel waktu",
+    "mengganti corong setiap hari",
+    "mengecat penakar setiap minggu",
+    "membongkar sifon setiap jam",
+    "mencuci pias"
+   ],
+   "p": "Waktu pada pias harus disetel ulang terhadap jam acuan agar distribusi waktu hujan benar."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Motor HVAS yang memakai sikat karbon perlu diperiksa berkala karena …",
+   "o": [
+    "sikat aus menurunkan laju alir dan dapat merusak motor",
+    "sikat menyerap partikel",
+    "sikat menambah berat filter",
+    "sikat mengukur kelembapan",
+    "tidak ada pengaruh"
+   ],
+   "p": "Penggantian sikat sesuai jam operasi menjaga stabilitas laju alir."
+  },
+  {
+   "k": "T",
+   "t": "Pemeliharaan",
+   "q": "Corong penakar hujan yang tersumbat daun menyebabkan …",
+   "o": [
+    "curah hujan tercatat terlalu rendah",
+    "curah hujan terlalu tinggi karena air meluap dari corong",
+    "tidak ada pengaruh",
+    "penguapan berkurang",
+    "suhu naik"
+   ],
+   "p": "Pemeriksaan corong setiap hari mencegah kehilangan data."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Bahan kimia di laboratorium kualitas udara harus disimpan …",
+   "o": [
+    "sesuai label dan lembar data keselamatan (SDS) di lemari yang tepat",
+    "di bawah meja tanpa label",
+    "dicampur dalam satu wadah",
+    "di dekat sumber api",
+    "di kulkas makanan"
+   ],
+   "p": "SDS menjelaskan bahaya, penyimpanan, dan penanganan tumpahan."
+  },
+  {
+   "k": "T",
+   "t": "Keselamatan",
+   "q": "Petugas yang mengambil sampel saat kabut asap tebal sebaiknya memakai …",
+   "o": [
+    "masker respirator yang sesuai seperti N95",
+    "masker kain tipis",
+    "tidak perlu masker",
+    "kacamata hitam saja agar mata tidak perih terkena asap",
+    "topi"
+   ],
+   "p": "Paparan PM2,5 tinggi berbahaya bagi kesehatan pernapasan petugas."
+  },
+  {
+   "k": "T",
+   "t": "Informasi",
+   "q": "Informasi kualitas udara kepada masyarakat sebaiknya disertai …",
+   "o": [
+    "anjuran aktivitas sesuai kategori, terutama bagi kelompok rentan",
+    "angka mentah saja",
+    "rumus perhitungan",
+    "nama alat",
+    "data satu bulan lalu"
+   ],
+   "p": "Kelompok rentan seperti anak, lansia, dan penderita penyakit pernapasan perlu anjuran khusus."
+  },
+  {
+   "k": "T",
+   "t": "Informasi",
+   "q": "Pengamat menerima pertanyaan warga tentang asap tebal di kota. Informasi yang paling tepat adalah …",
+   "o": [
+    "data kualitas udara terkini, prakiraan arah angin, dan anjuran kesehatan",
+    "dugaan pribadi tentang sumber asap",
+    "menyuruh menunggu berita",
+    "angka bulan lalu",
+    "menyebut asap tidak berbahaya"
+   ],
+   "p": "Informasi berbasis data dan anjuran membantu warga melindungi diri."
+  },
+  {
+   "k": "T",
+   "t": "Informasi",
+   "q": "Produk 'sebaran titik panas' (hotspot) dari satelit berguna untuk …",
+   "o": [
+    "memantau potensi kebakaran hutan dan lahan",
+    "mengukur curah hujan",
+    "menentukan gempa",
+    "mengukur arah angin permukaan dari pergerakan asap",
+    "mengukur tekanan udara"
+   ],
+   "p": "Titik panas menunjukkan anomali suhu permukaan yang mungkin berasal dari api; tingkat kepercayaan perlu diperhatikan."
+  },
+  {
+   "k": "T",
+   "t": "Waktu",
+   "q": "Pengamatan klimatologi harian di stasiun yang memakai waktu setempat dilakukan pada pukul …",
+   "o": [
+    "07.00, 13.00, dan 18.00 waktu setempat",
+    "00, 06, 12, 18 UTC saja",
+    "setiap jam tanpa jeda",
+    "hanya pukul 12.00",
+    "sesuai keinginan pengamat yang bertugas pada hari itu"
+   ],
+   "p": "Jam pengamatan klimatologi baku dipakai untuk menghitung rata-rata harian dengan rumus BMKG."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Pranata MKG jenjang Mahir termasuk kategori jabatan fungsional …",
+   "o": [
+    "keterampilan",
+    "keahlian",
+    "struktural",
+    "pimpinan tinggi",
+    "pelaksana umum"
+   ],
+   "p": "Jenjang keterampilan: Pemula, Terampil, Mahir, Penyelia."
+  },
+  {
+   "k": "T",
+   "t": "Regulasi",
+   "q": "Undang-undang yang mengatur perlindungan dan pengelolaan lingkungan hidup termasuk kualitas udara adalah …",
+   "o": [
+    "UU 32/2009",
+    "UU 31/2009",
+    "UU 24/2007",
+    "UU 5/2014",
+    "UU 14/2008"
+   ],
+   "p": "UU 31/2009 mengatur meteorologi, klimatologi, dan geofisika; UU 32/2009 mengatur lingkungan hidup."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Filter sampel jatuh dan kotor sebelum ditimbang. Rekan menyarankan menimbangnya seperti biasa. Anda …",
+   "o": [
+    "Mencatat kejadian dan menandai sampel tidak valid",
+    "Menimbang seperti biasa",
+    "Membersihkan lalu menimbang tanpa catatan",
+    "Membuang tanpa catatan",
+    "Mengganti dengan filter lain lalu mencatatnya sebagai sampel asli"
+   ],
+   "p": "Kejujuran data."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Data hujan sehari hilang karena Anda lupa membaca penakar. Anda …",
+   "o": [
+    "Melaporkan dan menandai data hilang",
+    "Mengisi dengan perkiraan",
+    "Menyalin dari stasiun tetangga tanpa keterangan",
+    "Mengisi nol",
+    "Mengisi data AWS dan mencatatnya sebagai pembacaan manual"
+   ],
+   "p": "Kejujuran pencatatan."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Pabrik di dekat stasiun meminta data kualitas udara 'dihaluskan' sebelum dilaporkan. Anda …",
+   "o": [
+    "Menolak dan melaporkan permintaan tersebut",
+    "Menuruti",
+    "Menghaluskan sebagian",
+    "Menunda laporan sampai pabrik selesai memperbaiki cerobongnya",
+    "Menerima permintaan asalkan tidak melanggar baku mutu"
+   ],
+   "p": "Integritas data publik."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Dinas lingkungan hidup ingin memasang alat kualitas udara di taman alat stasiun. Anda …",
+   "o": [
+    "Melaporkan ke pimpinan dan membantu koordinasi teknis",
+    "Menolak",
+    "Mengizinkan tanpa koordinasi",
+    "Mengabaikan",
+    "Meminta imbalan sewa lahan"
+   ],
+   "p": "Koordinasi antarinstansi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Rekan sering lupa mengganti pias Hellmann saat bertugas. Anda …",
+   "o": [
+    "Mengingatkan dan mengusulkan daftar periksa serah terima",
+    "Mengganti diam-diam selalu",
+    "Melapor langsung",
+    "Membiarkan",
+    "Menegurnya di depan semua pegawai"
+   ],
+   "p": "Kerja sama dan perbaikan sistem."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Laboratorium pusat meminta sampel air hujan dikirim tepat waktu. Anda …",
+   "o": [
+    "Menyiapkan jadwal pengiriman dan kemasan sesuai prosedur",
+    "Mengirim bila sempat",
+    "Mengirim tanpa pendingin",
+    "Menunda",
+    "Meminta laboratorium mengambil sendiri"
+   ],
+   "p": "Disiplin kerja sama."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Warga panik melihat angka ISPU tinggi di media sosial. Anda …",
+   "o": [
+    "Menjelaskan arti kategori dan anjuran yang sesuai",
+    "Menyatakan asap tidak berbahaya agar warga tidak panik",
+    "Mengabaikan",
+    "Menyalahkan media",
+    "Menyuruh warga mengungsi"
+   ],
+   "p": "Komunikasi tenang dan akurat."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Petani bertanya mengapa data hujan stasiun berbeda dengan di sawahnya. Anda …",
+   "o": [
+    "Menjelaskan sifat hujan lokal dengan contoh sederhana",
+    "Menyalahkan petani",
+    "Menolak menjawab",
+    "Memberi data mentah",
+    "Menyatakan data stasiun selalu benar untuk semua tempat"
+   ],
+   "p": "Edukasi sederhana."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Sekolah meminta penjelasan tentang alat kualitas udara. Anda …",
+   "o": [
+    "Memberi penjelasan sederhana dan kunjungan terpandu",
+    "Menolak",
+    "Memberi brosur teknis",
+    "Menyuruh membaca internet",
+    "Menjelaskan seluruh rumus perhitungan konsentrasi partikulat"
+   ],
+   "p": "Edukasi publik."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Banyak sampel partikulat tidak valid karena listrik padam. Anda …",
+   "o": [
+    "Mengusulkan catu daya cadangan dan mencatat kejadian",
+    "Membiarkan",
+    "Mengisi data perkiraan",
+    "Menghentikan pengamatan",
+    "Menyalahkan PLN di laporan bulanan sebagai penyebab tunggal data hilang"
+   ],
+   "p": "Solusi untuk perbaikan."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Rekapitulasi data agroklimat sering terlambat. Anda …",
+   "o": [
+    "Menyusun format digital dan jadwal kerja yang jelas",
+    "Lembur setiap akhir bulan",
+    "Menunda",
+    "Mengabaikan",
+    "Meminta pusat mengurangi data yang diminta"
+   ],
+   "p": "Perbaikan proses."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Hasil uji banding menunjukkan neraca analitik stasiun menyimpang. Anda …",
+   "o": [
+    "Mengusulkan kalibrasi dan menandai data terdampak",
+    "Mengabaikan",
+    "Mengoreksi data tanpa dasar agar sesuai dengan stasiun lain",
+    "Menyembunyikan",
+    "Menunggu audit"
+   ],
+   "p": "Mutu data."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Mahasiswa meminta data hujan 10 tahun untuk skripsi. Anda …",
+   "o": [
+    "Menjelaskan prosedur layanan data",
+    "Menolak",
+    "Memberi salinan buku langsung",
+    "Meminta imbalan",
+    "Mengirim data tanpa pemeriksaan agar cepat"
+   ],
+   "p": "Layanan sesuai prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Puskesmas meminta informasi kualitas udara saat kabut asap. Anda …",
+   "o": [
+    "Memberikan data terkini dan anjuran secara rutin",
+    "Menolak",
+    "Memberi sekali saja",
+    "Menunggu surat resmi",
+    "Mengarahkan ke situs web tanpa penjelasan"
+   ],
+   "p": "Layanan untuk kesehatan masyarakat."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Kelompok tani meminta pelatihan membaca penakar hujan sederhana. Anda …",
+   "o": [
+    "Mengusulkan kegiatan pelatihan sesuai program",
+    "Menolak",
+    "Menyuruh belajar sendiri dari video di internet",
+    "Mengabaikan",
+    "Meminta imbalan"
+   ],
+   "p": "Pemberdayaan masyarakat."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum pernah mengoperasikan BAM yang baru dipasang. Anda …",
+   "o": [
+    "Mempelajari manual dan meminta pendampingan teknisi",
+    "Menunggu pelatihan",
+    "Mengoperasikan coba-coba",
+    "Menghindari",
+    "Meminta rekan mengoperasikan selamanya"
+   ],
+   "p": "Belajar proaktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Pengamat baru belum memahami cara membaca pias Hellmann. Anda …",
+   "o": [
+    "Mengajarinya dengan contoh pias nyata",
+    "Membiarkan",
+    "Membacakan untuknya",
+    "Menegur",
+    "Memberikan buku panduan dan memintanya belajar sendiri"
+   ],
+   "p": "Pembinaan."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menemukan cara lebih cepat merekap data penguapan. Anda …",
+   "o": [
+    "Membagikan kepada rekan setelah diuji",
+    "Menyimpan sendiri",
+    "Langsung mengganti prosedur resmi tanpa persetujuan",
+    "Mengabaikan",
+    "Memakainya diam-diam"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Penakar manual akan diganti penakar otomatis. Anda …",
+   "o": [
+    "Mendukung pengamatan paralel sesuai arahan",
+    "Menolak",
+    "Berhenti membaca penakar manual",
+    "Mengabaikan",
+    "Membaca penakar otomatis saja tanpa mencatat perbandingan"
+   ],
+   "p": "Transisi terkelola."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Format pelaporan kualitas udara berubah ke sistem daring. Anda …",
+   "o": [
+    "Mempelajari dan menerapkannya",
+    "Tetap memakai format lama",
+    "Menunggu",
+    "Mengeluh",
+    "Meminta rekan mengisi sistem baru untuk Anda"
+   ],
+   "p": "Adaptasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Hujan lebat disertai petir saat jadwal mengganti filter HVAS. Anda …",
+   "o": [
+    "Menunda sampai aman dan mencatat perubahan waktu",
+    "Tetap keluar",
+    "Membatalkan pengambilan sampel bulan itu seluruhnya",
+    "Mengisi data perkiraan",
+    "Meminta rekan yang lebih muda keluar"
+   ],
+   "p": "Keselamatan diutamakan."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Pendingin sampel air hujan rusak menjelang pengiriman. Anda …",
+   "o": [
+    "Memakai alternatif pendingin dan melaporkan kondisinya",
+    "Mengirim tanpa pendingin tanpa catatan",
+    "Membuang sampel",
+    "Menunda sebulan",
+    "Menyimpan sampel di lemari biasa"
+   ],
+   "p": "Keputusan dengan menjaga mutu."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta menandatangani daftar hadir pelatihan yang tidak Anda ikuti. Anda …",
+   "o": [
+    "Menolak dan menjelaskan alasannya",
+    "Menandatangani",
+    "Menandatangani lalu belajar sendiri",
+    "Meminta rekan menandatangani",
+    "Menandatangani karena pelatihan tersebut hanya formalitas administrasi"
+   ],
+   "p": "Kejujuran administrasi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Teknisi belum datang memperbaiki BAM yang rusak seminggu. Anda …",
+   "o": [
+    "Menghubungi kembali dan mencatat dampak terhadap data",
+    "Menunggu",
+    "Memperbaiki sendiri tanpa izin",
+    "Mengeluh",
+    "Mematikan alat sampai teknisi datang tanpa memberi tahu pusat"
+   ],
+   "p": "Koordinasi aktif."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Dua jadwal penting bertabrakan: pengiriman sampel dan pengamatan sinoptik. Anda …",
+   "o": [
+    "Membagi tugas dengan rekan sesuai prioritas",
+    "Mengabaikan salah satu",
+    "Menunda keduanya",
+    "Mengerjakan bergantian sambil terburu-buru",
+    "Memilih tugas yang paling mudah dikerjakan lebih dulu dan menunda yang lain"
+   ],
+   "p": "Keputusan berbasis prioritas."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga sekitar stasiun mengeluhkan suara HVAS di malam hari. Anda …",
+   "o": [
+    "Mendengarkan dan mencari solusi bersama",
+    "Mengabaikan",
+    "Mematikan alat diam-diam setiap malam tanpa catatan",
+    "Membantah",
+    "Meminta warga pindah"
+   ],
+   "p": "Hubungan baik dengan warga."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Petani lokal memiliki penanda tradisional musim tanam. Anda …",
+   "o": [
+    "Mempelajari dan menghormatinya dalam penyuluhan",
+    "Menganggap takhayul",
+    "Mengabaikan",
+    "Melarang",
+    "Menyarankan meninggalkan cara tradisional"
+   ],
+   "p": "Menghargai kearifan lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan dari daerah lain belum terbiasa dengan makanan dan bahasa setempat. Anda …",
+   "o": [
+    "Membantunya beradaptasi",
+    "Menertawakan",
+    "Membiarkan",
+    "Menghindari",
+    "Menyarankannya membawa makanan sendiri"
+   ],
+   "p": "Kepedulian."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kerja bakti di stasiun hanya melibatkan pegawai dari satu kelompok. Anda …",
+   "o": [
+    "Mengajak semua pegawai terlibat",
+    "Membiarkan",
+    "Ikut kelompok",
+    "Tidak hadir",
+    "Membuat kerja bakti terpisah untuk kelompok lain"
+   ],
+   "p": "Kebersamaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta informasi kualitas udara dalam bahasa daerah. Anda …",
+   "o": [
+    "Bekerja sama dengan tokoh lokal untuk menyampaikannya",
+    "Menolak",
+    "Mengabaikan",
+    "Memakai istilah teknis",
+    "Meminta warga belajar bahasa Indonesia"
+   ],
+   "p": "Komunikasi lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pengamat perempuan diminta tidak bertugas lapangan. Anda …",
+   "o": [
+    "Mendukung pembagian tugas yang adil sesuai kompetensi",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Memberinya tugas kebersihan kantor sebagai pengganti tugas lapangan"
+   ],
+   "p": "Kesetaraan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda agama merayakan hari raya, sementara jadwal piket padat. Anda …",
+   "o": [
+    "Menawarkan tukar jadwal",
+    "Menolak",
+    "Mengabaikan",
+    "Menyindir",
+    "Memintanya tetap bertugas"
+   ],
+   "p": "Toleransi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Grup percakapan kantor dipakai menyebar hoaks yang menyudutkan agama tertentu. Anda …",
+   "o": [
+    "Mengingatkan dan meluruskan",
+    "Ikut menyebar",
+    "Diam",
+    "Keluar",
+    "Membalas dengan hoaks lain tentang kelompok mereka"
+   ],
+   "p": "Menjaga kerukunan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anak-anak kampung sering bermain di sekitar taman alat. Anda …",
+   "o": [
+    "Memberi edukasi ramah dan memasang pembatas yang aman",
+    "Mengusir dengan kasar",
+    "Membiarkan",
+    "Melapor ke polisi",
+    "Mengunci gerbang dan memarahi orang tua mereka"
+   ],
+   "p": "Pendekatan ramah."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tokoh adat meminta stasiun ikut acara kampung. Anda …",
+   "o": [
+    "Hadir sebagai bentuk penghormatan",
+    "Menolak",
+    "Mengabaikan",
+    "Mengirim pesan singkat",
+    "Hadir hanya bila ada makanan dan hiburan"
+   ],
+   "p": "Membangun hubungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai muda dari Papua ragu mengikuti seleksi pelatihan nasional. Anda …",
+   "o": [
+    "Mendorong dan membantu persiapannya",
+    "Membiarkan",
+    "Meragukan",
+    "Mengabaikan",
+    "Menyarankannya menunggu beberapa tahun lagi"
+   ],
+   "p": "Dukungan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga pendatang dan warga asli saling curiga soal pembagian air saat kemarau. Anda …",
+   "o": [
+    "Memberi informasi iklim yang adil kepada semua pihak",
+    "Memihak",
+    "Mengabaikan",
+    "Menyebarkan rumor",
+    "Menyarankan pembagian menurut suku"
+   ],
+   "p": "Netral."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan mengejek logat pengamat dari daerah lain. Anda …",
+   "o": [
+    "Mengingatkannya untuk saling menghargai",
+    "Ikut tertawa",
+    "Diam",
+    "Menyebarkan",
+    "Melapor ke atasan tanpa berbicara dengannya"
+   ],
+   "p": "Saling menghargai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kegiatan sosialisasi iklim tidak melibatkan kelompok perempuan petani. Anda …",
+   "o": [
+    "Mengusulkan pelibatan mereka",
+    "Membiarkan",
+    "Mengundang suaminya saja sebagai wakil keluarga",
+    "Menunda",
+    "Mengabaikan"
+   ],
+   "p": "Inklusi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kepala kampung meminta lahan stasiun dipakai untuk acara adat. Anda …",
+   "o": [
+    "Berkoordinasi agar acara berjalan tanpa mengganggu alat",
+    "Menolak",
+    "Mengizinkan tanpa batas",
+    "Meminta aparat",
+    "Mengizinkan bila ada imbalan"
+   ],
+   "p": "Menghormati adat dan menjaga alat."
+  }
+ ]
+}
