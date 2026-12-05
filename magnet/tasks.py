@@ -172,9 +172,10 @@ KINDEX_SENT_KEY = 'kindex-jyp-telegram-sent'
 def send_kindex_jyp_telegram_task(force=False):
     """Kirim grafik indeks K & A JYP 7 hari (hitung lokal) ke grup Telegram, sekali per hari baru.
 
-    Dijalankan tiap jam. Grafik berakhir di hari terakhir yang nilai K-nya sudah tetap, yaitu
-    setelah server punya 4 jam pertama hari berikutnya (biasanya sekitar 04:30 UTC = 13:30 WIT,
-    dari salinan upload.bat yang dikirim LEMIRawSync). Hari yang sudah dikirim tidak dikirim lagi (`force` untuk ulang).
+    Dijalankan sekali sehari pukul 04:30 UTC = 13:30 WIT. Grafik berakhir di hari terakhir yang
+    nilai K-nya sudah tetap, yaitu setelah server punya 4 jam pertama hari berikutnya (dari
+    salinan upload.bat yang dikirim LEMIRawSync). Hari yang sudah dikirim tidak dikirim lagi
+    (`force` untuk ulang).
     Citra yang sama disimpan ke cache halaman publik /magnetbumi/indeks-k-a/.
     """
     import datetime as _dt

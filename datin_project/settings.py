@@ -347,9 +347,10 @@ CELERY_BEAT_SCHEDULE = {
     },
     'send-kindex-jyp-daily': {
         'task': 'magnet.tasks.send_kindex_jyp_telegram_task',
-        # Tiap jam :30; kirim sekali saat ada hari baru yang nilai K-nya tetap (4 jam hari
-        # berikutnya sudah di server: kemarin terkirim ~04:30 UTC = 13:30 WIT).
-        'schedule': crontab(minute=30),
+        # Sekali sehari 04:30 UTC = 13:30 WIT: hari kemarin sudah final setelah server
+        # menerima 4 jam pertama hari ini (~04:15 UTC) dan dihitung ulang oleh
+        # compute-kindex-jyp-hourly pada :20.
+        'schedule': crontab(minute=30, hour=4),
     },
     # Pembanding: citra BMKG pusat (dataweb.bmkg.go.id) tetap disimpan, tidak dikirim ke Telegram.
     'fetch-fmi-indices-daily': {
