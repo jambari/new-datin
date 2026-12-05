@@ -1,0 +1,1309 @@
+{
+ "nomor": 17,
+ "judul": "Jaringan Komunikasi, Sistem TIK, dan Catu Daya Stasiun",
+ "jabatan": "instrumentasi",
+ "jenjang": "ahli_muda",
+ "tema": "Model jaringan dan protokol, pengalamatan dan routing, VPN dan keamanan, tautan radio dan satelit, administrasi server Linux, pemantauan sistem, cadangan data dan RAID, sinkronisasi waktu, perhitungan catu daya surya, baterai, genset, serta kelistrikan stasiun",
+ "soal": [
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Pada model OSI, protokol TCP dan UDP berada pada lapisan …",
+   "o": [
+    "transport",
+    "jaringan (network) yang menangani pengalamatan IP dan routing antarsubnet",
+    "data link",
+    "aplikasi",
+    "fisik"
+   ],
+   "p": "Lapisan 4 (transport) menangani pengiriman ujung ke ujung. IP di lapisan 3, Ethernet di lapisan 2."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Perbedaan utama TCP dan UDP adalah …",
+   "o": [
+    "TCP menjamin urutan dan pengiriman ulang, UDP tidak",
+    "UDP selalu lebih andal karena memakai jabat tangan tiga arah",
+    "TCP tidak memakai nomor port",
+    "UDP hanya untuk jaringan lokal",
+    "keduanya identik"
+   ],
+   "p": "TCP berorientasi koneksi dengan acknowledgement dan retransmisi. UDP lebih ringan sehingga dipakai untuk aliran yang toleran kehilangan atau punya mekanisme sendiri."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Port TCP standar yang dipakai layanan SeedLink adalah …",
+   "o": [
+    "18000",
+    "22 yang juga dipakai layanan SSH untuk akses jarak jauh",
+    "80",
+    "123",
+    "443"
+   ],
+   "p": "SeedLink lazim berjalan di port 18000, sedangkan ArcLink 18001. Port 22 untuk SSH, 123 untuk NTP."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Alamat IP 10.20.30.40/16 termasuk dalam …",
+   "o": [
+    "rentang alamat privat RFC 1918",
+    "alamat publik yang dapat dirutekan di internet",
+    "alamat loopback",
+    "alamat multicast",
+    "alamat link-local"
+   ],
+   "p": "Rentang privat: 10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Subnet 192.168.5.0/26 memiliki jumlah alamat host yang dapat dipakai sebanyak …",
+   "o": [
+    "62",
+    "64",
+    "254",
+    "30",
+    "126"
+   ],
+   "p": "/26 menyisakan 6 bit host: 2⁶ = 64 alamat, dikurangi alamat jaringan dan broadcast menjadi 62."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Fungsi NAT pada router stasiun adalah …",
+   "o": [
+    "menerjemahkan alamat privat menjadi alamat publik saat keluar ke internet",
+    "mengenkripsi seluruh lalu lintas sehingga tidak perlu VPN",
+    "membagi pita frekuensi radio",
+    "menyimpan data seismik sementara",
+    "menentukan waktu GPS"
+   ],
+   "p": "NAT memungkinkan banyak perangkat beralamat privat berbagi satu alamat publik."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Fungsi DNS adalah …",
+   "o": [
+    "menerjemahkan nama domain menjadi alamat IP",
+    "memberikan alamat IP otomatis kepada perangkat yang baru tersambung",
+    "menyinkronkan waktu",
+    "mengenkripsi lalu lintas web",
+    "memblokir virus"
+   ],
+   "p": "Pemberian alamat IP otomatis adalah tugas DHCP. Kegagalan DNS sering membuat layanan terlihat 'putus' padahal IP masih terhubung."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "VLAN dipakai di jaringan kantor untuk …",
+   "o": [
+    "memisahkan lalu lintas secara logis dalam satu perangkat switch",
+    "mempercepat kabel tembaga hingga 10 kali lipat tanpa mengganti perangkat",
+    "menggantikan router",
+    "menyimpan cadangan data",
+    "menyalurkan listrik"
+   ],
+   "p": "VLAN (IEEE 802.1Q) memisahkan jaringan operasional, perkantoran, dan tamu walaupun memakai switch yang sama."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Gejala MTU yang tidak sesuai pada jalur VPN biasanya adalah …",
+   "o": [
+    "koneksi tersambung tetapi transfer data besar macet",
+    "ping gagal ke semua alamat",
+    "perangkat tidak mendapat alamat IP dari server DHCP di kantor pusat",
+    "lampu link switch mati",
+    "kabel menjadi panas"
+   ],
+   "p": "Paket kecil lolos, tetapi paket besar terfragmentasi atau dibuang sehingga sesi tampak 'menggantung'. Penurunan MTU atau MSS clamping mengatasinya."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Perintah Linux untuk melihat jalur hop demi hop menuju server adalah …",
+   "o": [
+    "traceroute",
+    "ifconfig yang menampilkan konfigurasi antarmuka jaringan lokal",
+    "chmod",
+    "df",
+    "top"
+   ],
+   "p": "traceroute (atau mtr) menunjukkan setiap router yang dilewati dan latensinya, berguna untuk melokalisasi gangguan."
+  },
+  {
+   "k": "T",
+   "t": "Jaringan",
+   "q": "Perintah yang tepat untuk memeriksa apakah port 18000 di server pusat dapat dijangkau dari stasiun adalah …",
+   "o": [
+    "nc -zv server 18000",
+    "ping -p 18000 server",
+    "ls 18000",
+    "cat /etc/18000",
+    "mount server:18000"
+   ],
+   "p": "netcat (nc) atau telnet menguji koneksi TCP ke port tertentu. ping memakai ICMP dan tidak menguji port."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "VPN seperti WireGuard atau OpenVPN dipakai untuk menghubungkan stasiun ke pusat karena …",
+   "o": [
+    "membuat terowongan terenkripsi di atas jaringan publik",
+    "meningkatkan bandwidth fisik satelit",
+    "menggantikan GPS",
+    "menghilangkan kebutuhan listrik",
+    "membuat data lebih kecil"
+   ],
+   "p": "VPN melindungi data dan akses perangkat stasiun yang melewati internet atau jaringan operator."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "Praktik keamanan yang paling penting untuk digitizer dan router di stasiun adalah …",
+   "o": [
+    "mengganti kata sandi bawaan pabrik",
+    "membuka semua port agar mudah diakses teknisi dari mana saja",
+    "mematikan firewall",
+    "memakai satu kata sandi untuk semua perangkat",
+    "menulis kata sandi pada perangkat"
+   ],
+   "p": "Kata sandi bawaan adalah celah paling sering dieksploitasi. Akses juga dibatasi melalui VPN dan firewall."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "Autentikasi SSH berbasis kunci publik lebih aman dibanding kata sandi karena …",
+   "o": [
+    "tidak rentan ditebak dengan serangan brute force",
+    "tidak memerlukan enkripsi sama sekali",
+    "kunci dapat dibagikan bebas termasuk kunci privat",
+    "lebih cepat mengetik",
+    "tidak memerlukan server"
+   ],
+   "p": "Kunci privat tetap di klien dan kunci publik di server. Login dengan kata sandi dapat dinonaktifkan."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "Prinsip least privilege berarti …",
+   "o": [
+    "setiap pengguna hanya diberi hak akses minimum yang dibutuhkan",
+    "semua pengguna diberi hak administrator agar pekerjaan tidak terhambat",
+    "hak akses dibagikan berdasarkan senioritas",
+    "tidak ada pengguna yang boleh mengakses sistem",
+    "kata sandi dibuat sesingkat mungkin"
+   ],
+   "p": "Membatasi hak mengurangi dampak bila akun disalahgunakan."
+  },
+  {
+   "k": "T",
+   "t": "Keamanan",
+   "q": "fail2ban pada server Linux berfungsi untuk …",
+   "o": [
+    "memblokir alamat IP yang berulang kali gagal login",
+    "mempercepat transfer data dengan memprioritaskan lalu lintas SSH",
+    "membuat cadangan otomatis",
+    "menyinkronkan waktu",
+    "memantau suhu CPU"
+   ],
+   "p": "fail2ban membaca log autentikasi dan menambahkan aturan firewall sementara bagi sumber serangan."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Zona Fresnel pertama pada tautan radio microwave harus …",
+   "o": [
+    "bebas halangan setidaknya sekitar 60%",
+    "terhalang penuh agar sinyal fokus",
+    "berada di bawah tanah",
+    "diisi pepohonan untuk meredam derau",
+    "diabaikan karena tidak berpengaruh"
+   ],
+   "p": "Halangan di zona Fresnel menimbulkan difraksi dan pelemahan, walaupun garis pandang optis tampak bersih."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Free space path loss pada tautan radio akan meningkat bila …",
+   "o": [
+    "jarak atau frekuensi bertambah",
+    "jarak berkurang",
+    "antena dinaikkan gain-nya di kedua ujung tautan radio",
+    "kabel dipersingkat",
+    "daya pemancar dinaikkan"
+   ],
+   "p": "FSPL (dB) = 20 log d + 20 log f + konstanta. Jarak dua kali menambah sekitar 6 dB redaman."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Fade margin pada link budget adalah …",
+   "o": [
+    "selisih antara daya terima dan sensitivitas penerima sebagai cadangan",
+    "lebar pita kanal",
+    "jumlah antena",
+    "tinggi menara",
+    "panjang kabel"
+   ],
+   "p": "Margin 10–20 dB atau lebih menjaga tautan tetap hidup saat hujan, multipath, atau perubahan atmosfer."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Latensi satu arah tipikal komunikasi satelit geostasioner adalah …",
+   "o": [
+    "sekitar 250–300 ms",
+    "sekitar 1–5 ms seperti serat optik dalam kota",
+    "sekitar 10 detik",
+    "nol",
+    "sekitar 30 menit"
+   ],
+   "p": "Satelit GEO di ketinggian sekitar 35.786 km sehingga perjalanan naik-turun sinyal memerlukan sekitar seperempat detik; round trip lebih dari 500 ms."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Redaman hujan (rain fade) paling berpengaruh pada tautan satelit pita …",
+   "o": [
+    "Ka dan Ku",
+    "L",
+    "VHF yang dipakai untuk komunikasi radio penerbangan",
+    "HF",
+    "LF"
+   ],
+   "p": "Frekuensi tinggi lebih mudah diserap dan dihamburkan butir hujan. Hujan tropis lebat dapat memutus tautan Ka/Ku sementara."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Satelit orbit rendah (LEO) untuk internet memberi keunggulan dibanding GEO terutama pada …",
+   "o": [
+    "latensi yang jauh lebih rendah",
+    "tidak membutuhkan antena",
+    "jangkauan yang terbatas hanya di kota besar",
+    "tidak terpengaruh cuaca sama sekali",
+    "tidak membutuhkan listrik"
+   ],
+   "p": "Ketinggian ratusan kilometer menurunkan latensi menjadi puluhan milidetik, berguna untuk stasiun terpencil."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Untuk koneksi seluler 4G di stasiun dengan sinyal lemah, cara paling efektif meningkatkan kualitas adalah …",
+   "o": [
+    "antena eksternal terarah ke BTS dengan kabel pendek",
+    "memindahkan modem ke dalam lemari logam tertutup",
+    "menambah panjang kabel antena hingga 50 meter",
+    "mematikan modem setiap jam",
+    "memakai dua kartu SIM bersamaan dalam satu slot"
+   ],
+   "p": "Antena luar dengan gain dan arah yang tepat meningkatkan RSRP/SINR. Kabel panjang menambah redaman."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Parameter kualitas sinyal LTE yang menyatakan perbandingan sinyal terhadap interferensi dan derau adalah …",
+   "o": [
+    "SINR",
+    "IMEI",
+    "APN",
+    "MAC",
+    "SSID"
+   ],
+   "p": "RSRP menyatakan kuat sinyal dan SINR kualitas sinyal. SINR rendah menurunkan throughput walaupun RSRP cukup."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Serat optik single-mode dipilih untuk tautan panjang antar-gedung karena …",
+   "o": [
+    "redaman dan dispersi rendah untuk jarak jauh",
+    "lebih murah dari kabel UTP untuk jarak 10 meter",
+    "dapat menyalurkan listrik",
+    "tidak memerlukan konektor",
+    "lebih tahan dibengkokkan tajam"
+   ],
+   "p": "Single-mode dapat mencapai puluhan kilometer. Serat juga kebal terhadap induksi petir, berguna di stasiun yang rawan sambaran."
+  },
+  {
+   "k": "T",
+   "t": "Komunikasi",
+   "q": "Panjang maksimum kabel UTP kategori 5e/6 untuk Ethernet menurut standar adalah …",
+   "o": [
+    "100 m",
+    "500 m",
+    "10 m",
+    "2 km",
+    "1 km"
+   ],
+   "p": "Batas 100 m (90 m kabel permanen + patch cord). Di atas itu perlu switch perantara atau serat optik."
+  },
+  {
+   "k": "T",
+   "t": "Waktu",
+   "q": "Server NTP yang mengambil waktu langsung dari penerima GPS berada pada stratum …",
+   "o": [
+    "1",
+    "0",
+    "2",
+    "3",
+    "16"
+   ],
+   "p": "Stratum 0 adalah sumber acuan (GPS). Server yang terhubung langsung ke sana stratum 1, kliennya stratum 2, dan seterusnya. Stratum 16 berarti tidak sinkron."
+  },
+  {
+   "k": "T",
+   "t": "Waktu",
+   "q": "Perintah untuk memeriksa status sinkronisasi chrony pada server Linux adalah …",
+   "o": [
+    "chronyc tracking",
+    "systemctl reboot",
+    "date -s",
+    "hwclock --systohc saja",
+    "timedatectl set-timezone"
+   ],
+   "p": "chronyc tracking dan chronyc sources menampilkan offset, stratum, dan sumber waktu. date -s hanya menyetel manual."
+  },
+  {
+   "k": "T",
+   "t": "Waktu",
+   "q": "Sinyal PPS (pulse per second) dari penerima GPS dipakai digitizer untuk …",
+   "o": [
+    "menyelaraskan awal detik dengan ketelitian tinggi",
+    "memberi daya kepada digitizer saat baterai stasiun padam",
+    "mengirim data ke pusat",
+    "mengukur suhu",
+    "menyimpan data"
+   ],
+   "p": "Pesan NMEA memberi tanggal dan jam, sedangkan PPS memberi tepi detik yang presisi."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Perintah untuk melihat status dan log sebuah layanan systemd adalah …",
+   "o": [
+    "systemctl status nama dan journalctl -u nama",
+    "chmod 777 nama",
+    "rm -rf /var/log",
+    "cat /etc/passwd",
+    "kill -9 1"
+   ],
+   "p": "systemctl status menampilkan keadaan dan cuplikan log; journalctl -u menampilkan log lengkap unit."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Perintah untuk memeriksa sisa kapasitas disk server arsip adalah …",
+   "o": [
+    "df -h",
+    "ps aux",
+    "uname -a",
+    "whoami",
+    "history"
+   ],
+   "p": "df -h menampilkan pemakaian setiap sistem berkas. du -sh menunjukkan ukuran direktori tertentu."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Entri cron '0 2 * * *' berarti tugas dijalankan …",
+   "o": [
+    "setiap hari pukul 02.00",
+    "setiap 2 menit sekali sepanjang hari",
+    "setiap 2 jam",
+    "setiap tanggal 2",
+    "setiap hari Selasa"
+   ],
+   "p": "Urutan kolom cron: menit, jam, tanggal, bulan, hari dalam minggu."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "rsync lebih efisien daripada menyalin ulang seluruh berkas karena …",
+   "o": [
+    "hanya mentransfer bagian yang berubah",
+    "selalu mengompres hingga 100 kali lipat",
+    "tidak memerlukan jaringan",
+    "menghapus berkas sumber",
+    "memakai port khusus satelit"
+   ],
+   "p": "Algoritma delta rsync membandingkan blok sehingga cocok untuk sinkronisasi arsip SDS secara berkala."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Nilai load average 8,0 pada server dengan 4 inti CPU menunjukkan …",
+   "o": [
+    "antrean proses melebihi kapasitas CPU",
+    "server hampir tidak terpakai sehingga dapat ditambah layanan baru",
+    "disk hampir penuh",
+    "jaringan putus",
+    "memori kosong"
+   ],
+   "p": "Load average di atas jumlah inti berarti proses menunggu giliran CPU atau I/O."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Inode penuh pada sistem berkas dapat menyebabkan penulisan gagal walaupun …",
+   "o": [
+    "ruang disk masih tersisa",
+    "disk sudah penuh dan semua sektor terpakai",
+    "server mati",
+    "jaringan putus",
+    "CPU penuh"
+   ],
+   "p": "Jutaan berkas kecil (misalnya potongan data atau log) dapat menghabiskan inode. Periksa dengan df -i."
+  },
+  {
+   "k": "T",
+   "t": "Server Linux",
+   "q": "Rotasi log (logrotate) diperlukan pada server pengolahan karena …",
+   "o": [
+    "mencegah berkas log memenuhi disk",
+    "mempercepat CPU",
+    "meningkatkan bandwidth",
+    "menggantikan cadangan data karena log lama sudah dikompres",
+    "menyinkronkan waktu"
+   ],
+   "p": "Log yang tumbuh tanpa batas dapat menghentikan layanan saat disk penuh."
+  },
+  {
+   "k": "T",
+   "t": "Kontainer",
+   "q": "Keunggulan kontainer Docker untuk layanan pengolahan data adalah …",
+   "o": [
+    "lingkungan perangkat lunak yang konsisten dan mudah dipindahkan",
+    "tidak memerlukan sistem operasi host",
+    "menggantikan perangkat keras",
+    "selalu lebih cepat dari aplikasi biasa",
+    "tidak memerlukan pembaruan keamanan"
+   ],
+   "p": "Kontainer mengemas aplikasi dan dependensinya sehingga perilaku sama di server uji dan produksi."
+  },
+  {
+   "k": "T",
+   "t": "Kontainer",
+   "q": "Data yang harus bertahan saat kontainer Docker dibuat ulang sebaiknya disimpan di …",
+   "o": [
+    "volume atau bind mount",
+    "lapisan image kontainer",
+    "memori sementara",
+    "variabel lingkungan",
+    "log kontainer"
+   ],
+   "p": "Lapisan tulis kontainer hilang saat kontainer dihapus. Volume memisahkan data dari siklus hidup kontainer."
+  },
+  {
+   "k": "T",
+   "t": "Penyimpanan",
+   "q": "RAID 1 memberikan …",
+   "o": [
+    "cerminan data pada dua disk sehingga tahan satu disk rusak",
+    "penggabungan disk tanpa redundansi untuk kecepatan",
+    "cadangan di lokasi lain",
+    "kompresi data",
+    "enkripsi data"
+   ],
+   "p": "RAID 0 tanpa redundansi; RAID 1 cermin; RAID 5 paritas (tahan satu disk); RAID 6 tahan dua disk."
+  },
+  {
+   "k": "T",
+   "t": "Penyimpanan",
+   "q": "Lima disk 4 TB dalam RAID 5 memberikan kapasitas pakai sekitar …",
+   "o": [
+    "16 TB",
+    "20 TB",
+    "12 TB",
+    "4 TB",
+    "10 TB"
+   ],
+   "p": "RAID 5 memakai kapasitas satu disk untuk paritas: (5 − 1) × 4 = 16 TB."
+  },
+  {
+   "k": "T",
+   "t": "Penyimpanan",
+   "q": "Pernyataan yang benar tentang RAID dan cadangan data adalah …",
+   "o": [
+    "RAID bukan cadangan karena penghapusan atau kerusakan logis ikut tereplikasi",
+    "RAID sudah cukup sebagai cadangan",
+    "cadangan tidak perlu bila memakai RAID 6",
+    "RAID melindungi dari kebakaran",
+    "cadangan hanya perlu untuk server baru"
+   ],
+   "p": "RAID melindungi dari kegagalan disk, bukan dari salah hapus, ransomware, atau bencana lokasi."
+  },
+  {
+   "k": "T",
+   "t": "Penyimpanan",
+   "q": "Aturan cadangan 3-2-1 berarti …",
+   "o": [
+    "3 salinan data, 2 jenis media, 1 salinan di luar lokasi",
+    "3 server, 2 disk, 1 kantor",
+    "cadangan 3 kali sehari, 2 kali seminggu, 1 kali sebulan",
+    "3 administrator, 2 kata sandi, 1 kunci",
+    "3 TB, 2 TB, 1 TB"
+   ],
+   "p": "Salinan di luar lokasi melindungi dari kebakaran, banjir, atau pencurian."
+  },
+  {
+   "k": "T",
+   "t": "Penyimpanan",
+   "q": "Atribut SMART pada disk yang menandakan disk mulai rusak adalah peningkatan …",
+   "o": [
+    "Reallocated Sector Count",
+    "Power On Hours",
+    "jumlah partisi",
+    "kapasitas disk",
+    "kecepatan putar disk yang tertera di label"
+   ],
+   "p": "Sektor realokasi dan pending yang bertambah merupakan tanda awal kegagalan disk."
+  },
+  {
+   "k": "T",
+   "t": "Pemantauan",
+   "q": "Protokol yang lazim dipakai sistem pemantauan untuk membaca status router, UPS, dan switch adalah …",
+   "o": [
+    "SNMP",
+    "SMTP",
+    "FTP",
+    "POP3",
+    "HTTP saja tanpa agen"
+   ],
+   "p": "SNMP menyediakan OID untuk tegangan, suhu, trafik, dan status antarmuka."
+  },
+  {
+   "k": "T",
+   "t": "Pemantauan",
+   "q": "Ambang peringatan pada sistem pemantauan (misalnya Zabbix) sebaiknya diatur agar …",
+   "o": [
+    "memicu tindakan sebelum layanan gagal tanpa terlalu banyak alarm palsu",
+    "selalu berbunyi setiap menit",
+    "hanya berbunyi setelah layanan mati sehari",
+    "tidak pernah berbunyi",
+    "dikirim ke semua pegawai"
+   ],
+   "p": "Ambang bertingkat (warning dan critical) dan penundaan singkat mengurangi alarm berlebihan."
+  },
+  {
+   "k": "T",
+   "t": "Pemantauan",
+   "q": "Latensi data SeedLink yang naik perlahan dari beberapa detik menjadi puluhan menit menunjukkan …",
+   "o": [
+    "bandwidth tidak cukup sehingga antrean data menumpuk",
+    "sensor rusak total",
+    "GPS hilang",
+    "gempa besar",
+    "data sudah sempurna"
+   ],
+   "p": "Data terkirim lebih lambat daripada dihasilkan. Periksa throughput tautan, pembagian bandwidth, dan laju sampel kanal."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Kontroler surya MPPT lebih efisien daripada PWM karena …",
+   "o": [
+    "mengoperasikan panel pada titik daya maksimumnya",
+    "tidak memerlukan baterai",
+    "mengubah DC menjadi AC",
+    "menaikkan tegangan baterai di atas batas aman",
+    "menghilangkan kebutuhan pentanahan"
+   ],
+   "p": "MPPT mengonversi tegangan panel yang lebih tinggi menjadi arus pengisian lebih besar, umumnya 10–30% lebih efisien."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Beban stasiun 20 W selama 24 jam, sun hours setempat 4 jam, dan efisiensi sistem 70%. Kebutuhan panel surya minimum sekitar …",
+   "o": [
+    "170 Wp",
+    "120 Wp",
+    "480 Wp",
+    "20 Wp",
+    "80 Wp"
+   ],
+   "p": "Energi harian 20 × 24 = 480 Wh. Panel = 480 / (4 × 0,7) ≈ 171 Wp."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Kebutuhan energi 480 Wh/hari, otonomi 3 hari, DoD 50%, sistem 12 V. Kapasitas baterai yang dibutuhkan sekitar …",
+   "o": [
+    "240 Ah",
+    "120 Ah",
+    "40 Ah",
+    "480 Ah",
+    "80 Ah"
+   ],
+   "p": "480 × 3 / 0,5 = 2.880 Wh; dibagi 12 V = 240 Ah."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Keunggulan baterai LiFePO4 dibanding baterai timbal-asam VRLA untuk stasiun adalah …",
+   "o": [
+    "siklus hidup lebih panjang dan DoD lebih dalam",
+    "lebih murah di awal",
+    "tidak memerlukan pengatur pengisian (BMS)",
+    "dapat diisi pada suhu di bawah 0 °C tanpa batas",
+    "lebih berat"
+   ],
+   "p": "LiFePO4 mencapai ribuan siklus pada DoD 80% atau lebih, tetapi memerlukan BMS dan biaya awal lebih tinggi."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Umur baterai timbal-asam berkurang drastis bila …",
+   "o": [
+    "sering dikosongkan dalam dan dioperasikan pada suhu tinggi",
+    "diisi penuh secara teratur",
+    "disimpan pada suhu 20–25 °C",
+    "dipakai dengan DoD dangkal",
+    "diperiksa tegangannya"
+   ],
+   "p": "Sebagai acuan, setiap kenaikan 10 °C di atas 25 °C dapat memangkas umur sekitar setengahnya, dan pengosongan dalam mempercepat sulfasi."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Genset 10 kVA dengan faktor daya 0,8 dapat menyuplai daya aktif sekitar …",
+   "o": [
+    "8 kW",
+    "10 kW",
+    "12,5 kW",
+    "0,8 kW",
+    "80 kW"
+   ],
+   "p": "P = S × cos φ = 10 × 0,8 = 8 kW."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Automatic Transfer Switch (ATS) pada kantor stasiun berfungsi …",
+   "o": [
+    "memindahkan beban ke genset saat listrik PLN padam",
+    "menaikkan tegangan PLN",
+    "mengisi baterai panel surya",
+    "mengukur tahanan pentanahan",
+    "menyaring data jaringan"
+   ],
+   "p": "ATS mendeteksi kegagalan PLN, menyalakan genset, lalu memindahkan beban, dan sebaliknya saat PLN kembali."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "UPS tipe online (double conversion) memberikan …",
+   "o": [
+    "daya bersih tanpa waktu peralihan saat PLN padam",
+    "listrik hanya saat PLN padam dengan jeda beberapa detik",
+    "daya tanpa baterai",
+    "tegangan DC ke beban AC",
+    "perlindungan petir langsung"
+   ],
+   "p": "Beban selalu disuplai dari inverter sehingga gangguan tegangan dan frekuensi tidak sampai ke beban."
+  },
+  {
+   "k": "T",
+   "t": "Catu daya",
+   "q": "Waktu cadangan UPS 1.500 VA dengan beban 600 W bergantung terutama pada …",
+   "o": [
+    "kapasitas baterai dan efisiensi inverter",
+    "warna casing UPS",
+    "panjang kabel data",
+    "jumlah port jaringan yang tersedia di bagian belakang UPS",
+    "merek server"
+   ],
+   "p": "Energi baterai (Wh) dibagi beban dengan efisiensi memberikan perkiraan runtime. Penambahan baterai eksternal memperpanjangnya."
+  },
+  {
+   "k": "T",
+   "t": "Kelistrikan",
+   "q": "Penurunan tegangan (voltage drop) pada kabel DC panjang dari panel surya dapat dikurangi dengan …",
+   "o": [
+    "memperbesar penampang kabel atau menaikkan tegangan sistem",
+    "memperpanjang kabel",
+    "memakai kabel lebih kecil",
+    "menurunkan tegangan sistem",
+    "menambah sambungan"
+   ],
+   "p": "ΔV = I × R. Penampang besar menurunkan R; tegangan sistem lebih tinggi menurunkan arus untuk daya yang sama."
+  },
+  {
+   "k": "T",
+   "t": "Kelistrikan",
+   "q": "Alat pengaman yang memutus listrik bila ada arus bocor ke tanah untuk melindungi manusia adalah …",
+   "o": [
+    "RCD/ELCB",
+    "MCB yang hanya mengamankan beban lebih dan hubung singkat",
+    "SPD",
+    "kapasitor",
+    "trafo"
+   ],
+   "p": "RCD (sekitar 30 mA) memutus saat selisih arus fasa-netral menunjukkan kebocoran."
+  },
+  {
+   "k": "T",
+   "t": "Kelistrikan",
+   "q": "Ground loop pada sistem data dapat menyebabkan …",
+   "o": [
+    "derau dan arus tak diinginkan karena perbedaan potensial pentanahan",
+    "kenaikan bandwidth",
+    "jam GPS lebih akurat",
+    "baterai lebih awet",
+    "sinyal lebih kuat"
+   ],
+   "p": "Pentanahan titik tunggal (single-point grounding) dan isolasi galvanik mengurangi ground loop."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen",
+   "q": "Dalam ITIL, perbedaan incident dan problem adalah …",
+   "o": [
+    "incident adalah gangguan layanan, problem adalah akar penyebabnya",
+    "keduanya sama",
+    "problem lebih kecil dari incident",
+    "incident hanya untuk perangkat keras",
+    "problem hanya untuk perangkat lunak"
+   ],
+   "p": "Incident management memulihkan layanan secepatnya; problem management mencari dan menghilangkan penyebab berulang."
+  },
+  {
+   "k": "T",
+   "t": "Manajemen",
+   "q": "Perubahan konfigurasi pada router pusat sebaiknya dilakukan dengan …",
+   "o": [
+    "rencana perubahan, cadangan konfigurasi, dan rencana pemulihan",
+    "langsung di jam sibuk tanpa catatan",
+    "tanpa memberi tahu pengguna",
+    "menghapus konfigurasi lama dulu",
+    "meminta vendor tanpa pengawasan"
+   ],
+   "p": "Change management mengurangi risiko gangguan dan memudahkan rollback."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Vendor menawarkan bonus pribadi agar Anda merekomendasikan produk modem mereka. Anda …",
+   "o": [
+    "Menolak dan menilai produk berdasarkan spesifikasi",
+    "Menerima",
+    "Menerima lalu merekomendasikan",
+    "Menunda jawaban",
+    "Menerima tetapi tetap menilai objektif dan tidak memberi tahu siapa pun"
+   ],
+   "p": "Rekomendasi teknis harus bebas dari kepentingan pribadi."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda tidak sengaja menghapus konfigurasi server dan layanan terganggu satu jam. Anda …",
+   "o": [
+    "Melaporkan, memulihkan, dan mencatat pelajarannya",
+    "Menyembunyikan",
+    "Menyalahkan listrik",
+    "Mengatakan serangan hacker",
+    "Memulihkan diam-diam lalu mengubah log agar tidak terlihat"
+   ],
+   "p": "Kejujuran dan perbaikan prosedur."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Rekan meminta kata sandi administrator Anda untuk mempercepat pekerjaan. Anda …",
+   "o": [
+    "Menolak dan membantu meminta akses sesuai prosedur",
+    "Memberikan",
+    "Memberikan sementara",
+    "Menuliskannya di kertas",
+    "Memberikan kata sandi lalu menggantinya keesokan harinya"
+   ],
+   "p": "Kredensial bersifat pribadi."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Gangguan jaringan stasiun berasal dari operator telekomunikasi. Anda …",
+   "o": [
+    "Melapor dengan data teknis dan memantau penanganan bersama",
+    "Menunggu",
+    "Menyalahkan operator di media",
+    "Mengganti operator",
+    "Meminta teknisi stasiun memperbaiki perangkat operator sendiri"
+   ],
+   "p": "Koordinasi berbasis data mempercepat penanganan."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Tim analis mengeluhkan sering kehilangan data dari satu stasiun. Anda …",
+   "o": [
+    "Bekerja sama menganalisis pola gangguan dan menindaklanjuti",
+    "Menyatakan stasiun normal karena indikator di ruang server menunjukkan hijau",
+    "Menyalahkan analis",
+    "Mengabaikan",
+    "Menunggu"
+   ],
+   "p": "Kerjasama lintas tim."
+  },
+  {
+   "k": "M",
+   "t": "Kerjasama",
+   "q": "Pemda menawarkan berbagi menara dan listrik untuk stasiun baru. Anda …",
+   "o": [
+    "Mengkaji kelayakan teknis dan menyusun perjanjian resmi",
+    "Menolak",
+    "Langsung memasang",
+    "Menunggu pusat",
+    "Menerima tawaran secara lisan tanpa kajian karena menara sudah tersedia"
+   ],
+   "p": "Kerjasama dengan dasar teknis dan administrasi."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pimpinan nonteknis bertanya mengapa perlu anggaran VPN dan firewall baru. Anda …",
+   "o": [
+    "Menjelaskan risiko dan manfaat dengan bahasa sederhana",
+    "Memberi spesifikasi teknis",
+    "Mengatakan semua instansi memakainya",
+    "Menolak menjelaskan",
+    "Menyerahkan brosur vendor"
+   ],
+   "p": "Komunikasi disesuaikan dengan audiens."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Pemeliharaan server akan memutus layanan dua jam. Anda …",
+   "o": [
+    "Mengumumkan jadwal dan dampaknya kepada pengguna lebih dulu",
+    "Langsung melakukan",
+    "Memberi tahu setelah selesai",
+    "Tidak memberi tahu",
+    "Memberi tahu hanya atasan langsung karena pengguna lain tidak perlu mengetahui"
+   ],
+   "p": "Pemberitahuan mencegah kebingungan."
+  },
+  {
+   "k": "M",
+   "t": "Komunikasi",
+   "q": "Teknisi stasiun tidak memahami petunjuk konfigurasi yang Anda kirim. Anda …",
+   "o": [
+    "Menjelaskan ulang langkah demi langkah dan menyempurnakan petunjuk",
+    "Menyalahkan teknisi",
+    "Mengerjakan sendiri",
+    "Mengabaikan",
+    "Mengirim ulang petunjuk yang sama"
+   ],
+   "p": "Komunikasi efektif dan perbaikan dokumen."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Ketersediaan data stasiun turun karena sering padam listrik. Anda …",
+   "o": [
+    "Menghitung ulang kebutuhan catu daya dan mengusulkan perbaikan",
+    "Menunggu PLN",
+    "Menyalahkan PLN",
+    "Menutup stasiun",
+    "Menambah satu baterai bekas yang tersedia tanpa menghitung kebutuhan"
+   ],
+   "p": "Solusi berbasis analisis."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Anda menemukan pengecekan stasiun dilakukan manual setiap hari. Anda …",
+   "o": [
+    "Membuat pemantauan otomatis dan notifikasi",
+    "Tetap manual",
+    "Menghentikan pengecekan karena stasiun jarang bermasalah",
+    "Menyerahkan ke analis",
+    "Menunggu instruksi"
+   ],
+   "p": "Otomatisasi meningkatkan efektivitas."
+  },
+  {
+   "k": "M",
+   "t": "Orientasi pada Hasil",
+   "q": "Target perbaikan gangguan stasiun maksimal 3 hari sering terlewati. Anda …",
+   "o": [
+    "Mengidentifikasi hambatan seperti suku cadang dan menyiapkan stok",
+    "Mengubah target",
+    "Menyalahkan cuaca",
+    "Mengabaikan",
+    "Melaporkan gangguan sebagai selesai sebelum teknisi benar-benar memperbaikinya"
+   ],
+   "p": "Perbaikan proses untuk mencapai target."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Peneliti meminta akses data waveform melalui server Anda. Anda …",
+   "o": [
+    "Memberikan akses sesuai kebijakan data",
+    "Menolak",
+    "Memberikan akses administrator agar peneliti dapat mengunduh sendiri",
+    "Meminta imbalan",
+    "Mengirim seluruh arsip"
+   ],
+   "p": "Layanan sesuai kebijakan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Situs informasi gempa lambat saat terjadi gempa besar. Anda …",
+   "o": [
+    "Menyiapkan kapasitas tambahan dan cache untuk lonjakan akses",
+    "Mematikan situs",
+    "Menunggu reda",
+    "Membatasi akses publik",
+    "Meminta masyarakat mengakses situs di lain waktu ketika pengunjung sudah sepi"
+   ],
+   "p": "Layanan publik tetap tersedia saat dibutuhkan."
+  },
+  {
+   "k": "M",
+   "t": "Pelayanan Publik",
+   "q": "Unit lain meminta bantuan konfigurasi jaringan di luar tugas Anda. Anda …",
+   "o": [
+    "Membantu sesuai kemampuan dan prosedur",
+    "Menolak",
+    "Meminta imbalan",
+    "Menunda",
+    "Mengerjakan seluruhnya tanpa mencatat perubahan"
+   ],
+   "p": "Semangat melayani."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda belum menguasai administrasi kontainer Docker. Anda …",
+   "o": [
+    "Belajar melalui lab uji dan dokumentasi resmi",
+    "Menghindari",
+    "Menunggu pelatihan",
+    "Meminta rekan mengerjakan",
+    "Mencoba langsung pada server produksi agar cepat memahami"
+   ],
+   "p": "Belajar mandiri dengan aman."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Teknisi junior belum mampu membaca log jaringan. Anda …",
+   "o": [
+    "Mengajarinya dengan kasus gangguan nyata",
+    "Membiarkan",
+    "Mengerjakan sendiri setiap kali ada gangguan agar cepat selesai",
+    "Menegur",
+    "Memindahkan"
+   ],
+   "p": "Pembinaan berbasis kasus."
+  },
+  {
+   "k": "M",
+   "t": "Pengembangan Diri dan Orang Lain",
+   "q": "Anda menulis skrip otomatisasi yang berguna. Anda …",
+   "o": [
+    "Mendokumentasikan dan membagikannya kepada tim",
+    "Menyimpan sendiri",
+    "Menjualnya",
+    "Menghapus",
+    "Membagikan skrip tanpa dokumentasi karena kodenya sudah cukup jelas"
+   ],
+   "p": "Berbagi pengetahuan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Organisasi beralih dari VSAT ke satelit LEO. Anda …",
+   "o": [
+    "Melakukan uji coba di beberapa stasiun sebelum peralihan penuh",
+    "Menolak",
+    "Mengganti semua sekaligus",
+    "Menunggu",
+    "Mempertahankan VSAT di semua stasiun sampai teknologi baru terbukti di instansi lain"
+   ],
+   "p": "Perubahan bertahap dengan uji."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Kebijakan baru mewajibkan autentikasi dua faktor. Rekan mengeluh repot. Anda …",
+   "o": [
+    "Menjelaskan manfaat dan membantu pengaturan",
+    "Ikut mengeluh",
+    "Menonaktifkan diam-diam untuk rekan yang mengeluh",
+    "Mengabaikan",
+    "Membagikan kode"
+   ],
+   "p": "Mendukung perubahan."
+  },
+  {
+   "k": "M",
+   "t": "Mengelola Perubahan",
+   "q": "Sistem operasi server lama akan berakhir dukungannya. Anda …",
+   "o": [
+    "Menyusun rencana migrasi dan pengujian",
+    "Membiarkan",
+    "Menunggu rusak",
+    "Memutus internet",
+    "Menunda migrasi karena server masih berjalan normal dan belum pernah bermasalah"
+   ],
+   "p": "Perencanaan migrasi."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Disk server arsip hampir penuh pada malam hari. Anda …",
+   "o": [
+    "Memindahkan data lama ke penyimpanan cadangan sesuai prosedur",
+    "Menghapus data acak",
+    "Mematikan server",
+    "Menunggu pagi",
+    "Menghapus berkas log sistem"
+   ],
+   "p": "Keputusan cepat tanpa kehilangan data."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Anggaran hanya cukup untuk satu: UPS server pusat atau panel surya untuk dua stasiun. Anda …",
+   "o": [
+    "Menimbang dampak terhadap layanan dan risiko lalu mengusulkan prioritas",
+    "Memilih yang lebih murah",
+    "Membagi rata",
+    "Menunda",
+    "Memilih yang diminta stasiun yang paling sering mengeluh"
+   ],
+   "p": "Prioritas berbasis dampak."
+  },
+  {
+   "k": "M",
+   "t": "Pengambilan Keputusan",
+   "q": "Terdeteksi upaya login mencurigakan ke server operasional. Anda …",
+   "o": [
+    "Memblokir sumber, memeriksa log, dan melapor",
+    "Mematikan semua server",
+    "Mengabaikan",
+    "Menunggu serangan berhasil",
+    "Mengganti kata sandi saja"
+   ],
+   "p": "Respons insiden yang tepat."
+  },
+  {
+   "k": "M",
+   "t": "Integritas",
+   "q": "Anda diminta memasang perangkat lunak bajakan di komputer kantor. Anda …",
+   "o": [
+    "Menolak dan mengusulkan alternatif berlisensi atau sumber terbuka",
+    "Memasang",
+    "Memasang di satu komputer",
+    "Meminta rekan memasang",
+    "Memasang sementara"
+   ],
+   "p": "Kepatuhan hukum."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga di sekitar stasiun ingin ikut memakai internet stasiun. Anda …",
+   "o": [
+    "Menjelaskan aturan dengan santun dan membantu informasi akses alternatif",
+    "Membagikan kata sandi",
+    "Mengusir",
+    "Mengabaikan",
+    "Menerima imbalan dari warga agar mereka dapat memakai jaringan stasiun"
+   ],
+   "p": "Menjaga aturan dengan sikap baik."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Teknisi dari daerah berbeda saling ejek soal logat dalam grup kerja. Anda …",
+   "o": [
+    "Mengingatkan untuk saling menghargai",
+    "Ikut",
+    "Diam",
+    "Keluar grup",
+    "Mengadukan ke atasan tanpa berbicara dengan mereka terlebih dahulu"
+   ],
+   "p": "Menjaga suasana saling menghargai."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pemasangan menara ditolak warga karena khawatir radiasi. Anda …",
+   "o": [
+    "Berdialog bersama tokoh masyarakat dengan penjelasan ilmiah",
+    "Memasang paksa",
+    "Membatalkan",
+    "Meminta aparat",
+    "Memasang menara di malam hari ketika warga sedang tidur"
+   ],
+   "p": "Dialog membangun kepercayaan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Anda bertugas di stasiun yang mayoritas warganya berbeda agama. Anda …",
+   "o": [
+    "Menghormati kebiasaan setempat",
+    "Menjaga jarak",
+    "Memaksakan kebiasaan sendiri",
+    "Mengabaikan",
+    "Membatasi pergaulan hanya dengan pegawai lain"
+   ],
+   "p": "Hormat pada keberagaman."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Penjaga stasiun lokal tidak dilibatkan dalam pelatihan perawatan. Anda …",
+   "o": [
+    "Mengusulkan agar dilibatkan",
+    "Membiarkan",
+    "Mengajari diam-diam",
+    "Mengabaikan",
+    "Menganggap penjaga tidak perlu memahami alat"
+   ],
+   "p": "Pelibatan masyarakat lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pegawai dari Indonesia timur diragukan kemampuan teknisnya. Anda …",
+   "o": [
+    "Menilai berdasarkan kinerja dan memberi kesempatan",
+    "Setuju",
+    "Diam",
+    "Menyebarkan anggapan",
+    "Memberinya tugas ringan saja agar tidak membuat kesalahan"
+   ],
+   "p": "Kesempatan setara."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Tanah lokasi stasiun adalah tanah ulayat. Anda …",
+   "o": [
+    "Mengikuti mekanisme adat dan administrasi yang berlaku",
+    "Mengabaikan",
+    "Meminta aparat",
+    "Membayar perorangan",
+    "Memindahkan"
+   ],
+   "p": "Menghormati hak ulayat."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan menyebarkan lelucon SARA di grup kantor. Anda …",
+   "o": [
+    "Mengingatkan secara pribadi",
+    "Tertawa",
+    "Menyebarkan",
+    "Diam",
+    "Menegurnya dengan keras di grup agar menjadi pelajaran bagi semua anggota"
+   ],
+   "p": "Teguran santun."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Masyarakat meminta stasiun diberi nama lokal. Anda …",
+   "o": [
+    "Menyampaikan usulan sesuai prosedur",
+    "Menolak",
+    "Mengabaikan",
+    "Mengubah sendiri nama stasiun pada papan dan metadata",
+    "Menertawakan"
+   ],
+   "p": "Menghargai identitas lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Saat bencana, jaringan stasiun bisa membantu komunikasi darurat warga. Anda …",
+   "o": [
+    "Mengusulkan pemanfaatan sesuai aturan dan kapasitas",
+    "Menolak",
+    "Membuka tanpa batas",
+    "Mengabaikan",
+    "Membuka akses hanya untuk kenalan Anda"
+   ],
+   "p": "Kepedulian dengan tetap menjaga layanan."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan berbeda suku kesulitan beradaptasi di kantor baru. Anda …",
+   "o": [
+    "Membantu dan mengajak bergaul",
+    "Membiarkan",
+    "Menertawakan",
+    "Menghindari",
+    "Menyarankan pindah ke unit yang lebih sesuai"
+   ],
+   "p": "Membantu adaptasi."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Pertemuan teknis memakai istilah bahasa asing yang tidak dipahami peserta daerah. Anda …",
+   "o": [
+    "Menjelaskan istilah dengan bahasa Indonesia yang mudah",
+    "Membiarkan",
+    "Mengejek",
+    "Melanjutkan",
+    "Meminta peserta daerah mencari arti istilah tersebut sendiri setelah rapat"
+   ],
+   "p": "Komunikasi inklusif."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Warga meminta pekerjaan saat pembangunan stasiun. Anda …",
+   "o": [
+    "Mengusulkan pelibatan tenaga lokal sesuai ketentuan",
+    "Menolak",
+    "Mengabaikan",
+    "Menjanjikan",
+    "Mengusir"
+   ],
+   "p": "Pelibatan masyarakat lokal."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Rekan perempuan tidak diberi kesempatan tugas lapangan. Anda …",
+   "o": [
+    "Mendorong pembagian tugas berdasarkan kompetensi",
+    "Setuju",
+    "Diam",
+    "Mengejek",
+    "Menyarankan rekan perempuan cukup bekerja di kantor karena lapangan berbahaya"
+   ],
+   "p": "Kesetaraan gender."
+  },
+  {
+   "k": "S",
+   "t": "Perekat Bangsa",
+   "q": "Kepala kampung tersinggung karena tidak diberi tahu kunjungan teknisi. Anda …",
+   "o": [
+    "Meminta maaf dan memperbaiki koordinasi",
+    "Mengabaikan",
+    "Membela diri karena jadwal kunjungan dibuat mendadak oleh pusat",
+    "Melapor",
+    "Pergi"
+   ],
+   "p": "Menghormati tokoh lokal."
+  }
+ ]
+}
