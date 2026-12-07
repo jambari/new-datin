@@ -277,16 +277,41 @@ def landing(request):
     })
 
 
+def _tanggal_get(request, nama):
+    """Tanggal YYYY-MM-DD dari query string; None bila kosong atau tidak valid."""
+    try:
+        return datetime.date.fromisoformat((request.GET.get(nama) or '').strip())
+    except ValueError:
+        return None
+
+
 def public_shakemap_list(request):
+    """Daftar shakemap, dengan filter rentang tanggal (?dari=&sampai=, tanggal UTC seperti kolom waktu)."""
     from repository.models import FeltEarthquake
     from django.core.paginator import Paginator
+    from django.db.models import Max, Min
+    from urllib.parse import urlencode
+
+    dari, sampai = _tanggal_get(request, 'dari'), _tanggal_get(request, 'sampai')
+    if dari and sampai and dari > sampai:
+        dari, sampai = sampai, dari
     qs = FeltEarthquake.objects.order_by('-event_datetime')
+    if dari:
+        qs = qs.filter(event_datetime__gte=datetime.datetime.combine(dari, datetime.time.min, datetime.timezone.utc))
+    if sampai:
+        qs = qs.filter(event_datetime__lt=datetime.datetime.combine(sampai + datetime.timedelta(days=1),
+                                                                    datetime.time.min, datetime.timezone.utc))
     paginator = Paginator(qs, 15)
     page_obj = paginator.get_page(request.GET.get('page', 1))
+    batas = FeltEarthquake.objects.aggregate(awal=Min('event_datetime'), akhir=Max('event_datetime'))
+    filter_qs = urlencode({k: v.isoformat() for k, v in (('dari', dari), ('sampai', sampai)) if v})
     return render(request, 'public_shakemap_list.html', {
         'shakemap_list': page_obj.object_list,
         'page_obj': page_obj,
         'record_count': paginator.count,
+        'dari': dari, 'sampai': sampai,
+        'filter_qs': filter_qs + '&' if filter_qs else '',
+        'tgl_awal': batas['awal'], 'tgl_akhir': batas['akhir'],
     })
 
 

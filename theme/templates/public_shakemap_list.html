@@ -64,6 +64,22 @@
   .pager .current { background: #1d4ed8; color: #fff; border-color: #1d4ed8; font-weight: 700; }
   .pager .disabled { color: #9ca3af; pointer-events: none; }
 
+  .shk-filter { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.6rem; background:#fff; border-radius:10px;
+                box-shadow:0 1px 4px rgba(0,0,0,0.06); padding:.85rem 1rem; margin-bottom:1rem; }
+  .shk-filter label { display:flex; flex-direction:column; gap:.2rem; font-size:.65rem; font-weight:700;
+                      letter-spacing:.08em; text-transform:uppercase; color:#6b7280; }
+  .shk-filter input[type=date] { border:1px solid #d1d5db; border-radius:6px; padding:.4rem .55rem; font-size:.85rem;
+                                 color:#111827; background:#fff; font-family:inherit; }
+  .shk-filter input[type=date]:focus { outline:none; border-color:#1d4ed8; box-shadow:0 0 0 3px rgba(29,78,216,.15); }
+  .shk-btn { border:1px solid #1d4ed8; background:#1d4ed8; color:#fff; border-radius:6px; padding:.45rem .9rem;
+             font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; line-height:1.2; }
+  .shk-btn.ghost { background:#fff; color:#374151; border-color:#d1d5db; }
+  .shk-btn:hover { filter:brightness(1.06); }
+  .shk-cepat { display:flex; gap:.35rem; flex-wrap:wrap; margin-left:auto; }
+  .shk-cepat button { border:1px solid #e5e7eb; background:#f9fafb; color:#374151; border-radius:999px; padding:.3rem .7rem;
+                      font-size:.75rem; cursor:pointer; }
+  .shk-cepat button:hover { border-color:#1d4ed8; color:#1d4ed8; background:#eff6ff; }
+
   #site-footer {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
     height: 36px; background: rgba(255,255,255,0.96);
@@ -77,7 +93,25 @@
 {% block content %}
 <div class="page-wrap">
   <h1 class="page-title">Daftar Shakemap</h1>
-  <p class="page-sub">{{ record_count }} event &nbsp;·&nbsp; halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</p>
+  <p class="page-sub">{{ record_count }} event{% if dari or sampai %} pada {% if dari %}{{ dari|date:"d M Y" }}{% else %}awal{% endif %} – {% if sampai %}{{ sampai|date:"d M Y" }}{% else %}sekarang{% endif %}{% endif %} &nbsp;·&nbsp; halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</p>
+
+  <form class="shk-filter" method="get" id="shk-filter" role="search" aria-label="Filter rentang tanggal">
+    <label>Dari tanggal (UTC)
+      <input type="date" name="dari" value="{{ dari|date:'Y-m-d' }}">
+    </label>
+    <label>Sampai tanggal (UTC)
+      <input type="date" name="sampai" value="{{ sampai|date:'Y-m-d' }}">
+    </label>
+    <button type="submit" class="shk-btn">Cari</button>
+    {% if dari or sampai %}<a href="{% url 'public_shakemap_list' %}" class="shk-btn ghost">Reset</a>{% endif %}
+    {% if tgl_awal %}<span class="meta" style="align-self:center">Data tersedia {{ tgl_awal|date:"d M Y" }} – {{ tgl_akhir|date:"d M Y" }}</span>{% endif %}
+    <div class="shk-cepat" aria-label="Rentang cepat">
+      <button type="button" data-hari="30">30 hari</button>
+      <button type="button" data-hari="90">3 bulan</button>
+      <button type="button" data-hari="365">1 tahun</button>
+      <button type="button" data-tahun="ini">Tahun ini</button>
+    </div>
+  </form>
 
   <table class="shk-table">
     <thead>
@@ -109,7 +143,7 @@
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" style="text-align:center;padding:3rem;color:#9ca3af;font-style:italic;">Tidak ada data shakemap.</td></tr>
+      <tr><td colspan="5" style="text-align:center;padding:3rem;color:#9ca3af;font-style:italic;">{% if dari or sampai %}Tidak ada shakemap pada rentang tanggal ini.{% else %}Tidak ada data shakemap.{% endif %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
@@ -117,20 +151,20 @@
   {% if page_obj.paginator.num_pages > 1 %}
   <div class="pager">
     {% if page_obj.has_previous %}
-      <a href="?page=1">&laquo;</a>
-      <a href="?page={{ page_obj.previous_page_number }}">&lsaquo;</a>
+      <a href="?{{ filter_qs }}page=1">&laquo;</a>
+      <a href="?{{ filter_qs }}page={{ page_obj.previous_page_number }}">&lsaquo;</a>
     {% else %}
       <span class="disabled">&laquo;</span>
       <span class="disabled">&lsaquo;</span>
     {% endif %}
     {% for num in page_obj.paginator.page_range %}
       {% if num == page_obj.number %}<span class="current">{{ num }}</span>
-      {% elif num >= page_obj.number|add:"-3" and num <= page_obj.number|add:"3" %}<a href="?page={{ num }}">{{ num }}</a>
+      {% elif num >= page_obj.number|add:"-3" and num <= page_obj.number|add:"3" %}<a href="?{{ filter_qs }}page={{ num }}">{{ num }}</a>
       {% endif %}
     {% endfor %}
     {% if page_obj.has_next %}
-      <a href="?page={{ page_obj.next_page_number }}">&rsaquo;</a>
-      <a href="?page={{ page_obj.paginator.num_pages }}">&raquo;</a>
+      <a href="?{{ filter_qs }}page={{ page_obj.next_page_number }}">&rsaquo;</a>
+      <a href="?{{ filter_qs }}page={{ page_obj.paginator.num_pages }}">&raquo;</a>
     {% else %}
       <span class="disabled">&rsaquo;</span>
       <span class="disabled">&raquo;</span>
@@ -138,6 +172,25 @@
   </div>
   {% endif %}
 </div>
+
+<script>
+(function () {
+  var f = document.getElementById('shk-filter');
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  f.querySelectorAll('.shk-cepat button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var kini = new Date(), awal;
+      if (b.dataset.tahun) awal = new Date(Date.UTC(kini.getUTCFullYear(), 0, 1));
+      else { awal = new Date(kini); awal.setUTCDate(awal.getUTCDate() - (+b.dataset.hari) + 1); }
+      f.dari.value = iso(awal); f.sampai.value = iso(kini);
+      f.submit();
+    });
+  });
+  f.addEventListener('submit', function () {        // jangan kirim parameter kosong
+    [f.dari, f.sampai].forEach(function (i) { i.disabled = !i.value; });
+  });
+})();
+</script>
 
 <footer id="site-footer">
   <span>Stasiun Geofisika Kelas I Jayapura &copy; 2026</span>

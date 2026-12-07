@@ -401,3 +401,32 @@ class DashboardPdfMenuTest(TestCase):
             self.assertContains(resp, reverse('utilitas:alat', args=[s]))
         self.assertNotContains(resp, reverse('utilitas:alat', args=['kompres-foto']))   # grup Gambar
 
+
+
+class ShakemapDateRangeTest(TestCase):
+    def setUp(self):
+        from repository.models import FeltEarthquake
+        mk = lambda d, w: FeltEarthquake.objects.create(
+            event_datetime=datetime.datetime(*d, tzinfo=datetime.timezone.utc), latitude=-2.5, longitude=140.7,
+            magnitude=5.0, depth_km=10, wilayah=w)
+        mk((2026, 1, 10, 23, 30), 'Januari')
+        mk((2026, 6, 1, 0, 10), 'Juni')
+        mk((2026, 11, 30, 12, 0), 'November')
+
+    def wilayah(self, **q):
+        r = self.client.get(reverse('public_shakemap_list'), q)
+        self.assertEqual(r.status_code, 200)
+        return [e.wilayah for e in r.context['shakemap_list']]
+
+    def test_rentang(self):
+        self.assertEqual(self.wilayah(), ['November', 'Juni', 'Januari'])
+        self.assertEqual(self.wilayah(dari='2026-01-10', sampai='2026-06-01'), ['Juni', 'Januari'])   # inklusif
+        self.assertEqual(self.wilayah(dari='2026-06-02'), ['November'])
+        self.assertEqual(self.wilayah(sampai='2026-01-10'), ['Januari'])
+        self.assertEqual(self.wilayah(dari='2026-12-31', sampai='2026-06-01'), ['November', 'Juni'])  # ditukar
+        self.assertEqual(self.wilayah(dari='bukan-tanggal'), ['November', 'Juni', 'Januari'])
+
+    def test_paginasi_membawa_filter(self):
+        r = self.client.get(reverse('public_shakemap_list'), {'dari': '2026-01-01'})
+        self.assertEqual(r.context['filter_qs'], 'dari=2026-01-01&')
+        self.assertContains(r, 'name="dari" value="2026-01-01"')
