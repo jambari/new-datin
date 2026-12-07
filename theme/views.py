@@ -583,6 +583,20 @@ def public_gempa_merusak_detail(request, pk):
     })
 
 
+def public_peta_sesar(request):
+    """Peta Sesar di Indonesia: sesar aktif PuSGeN 2024, spesifikasi, skenario guncangan, gempa merusak sekitar."""
+    from .peta_sesar import data, daftar_wilayah
+    d = data()
+    return render(request, 'public_peta_sesar.html', {
+        'info': {'sesar': d['sesar'], 'gempa': d['gempa'], 'radius': d['radius']},
+        'mega': d['mega'],
+        'jumlah_sesar': len({s['n'] for s in d['sesar']}),
+        'jumlah_segmen': len(d['sesar']),
+        'radius': d['radius'],
+        'wilayah': daftar_wilayah(d),
+    })
+
+
 def public_skala_mmi(request):
     return render(request, 'public_skala_mmi.html', {})
 

@@ -21,6 +21,7 @@ HALAMAN = [
     ('Beranda publik', 'landing', 'home landing utama'),
     ('Daftar Gempa', 'gempa_public', 'gempabumi earthquake katalog'),
     ('Gempa Merusak', 'public_gempa_merusak', 'gempabumi merusak destructive'),
+    ('Peta Sesar di Indonesia', 'public_peta_sesar', 'peta sesar aktif patahan fault pusgen megathrust'),
     ('Shakemap', 'public_shakemap_list', 'guncangan intensitas gempa'),
     ('Spectra Acceleration', 'public_spectra_list', 'spektra percepatan respons'),
     ('Skala MMI', 'public_skala_mmi', 'intensitas modified mercalli'),

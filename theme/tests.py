@@ -537,3 +537,44 @@ class GempaCsvEmailTest(TestCase):
         r = self.client.post(reverse('gempa_public_csv_minta'), {'email': 'a@b.co', 'qs': ''})
         with mock.patch('theme.views.GEMPA_CSV_TOKEN_DETIK', -1):
             self.assertEqual(self.client.get(r['Location']).status_code, 302)
+
+
+class PetaSesarTest(TestCase):
+    """Halaman publik /peta-sesar/: data per sesar, gempa merusak di sekitar, menu, sitemap."""
+
+    def setUp(self):
+        from django.core.cache import cache
+        from repository.models import GempaMemusak
+        cache.delete('theme:peta_sesar:v1')
+        from gempa import faults as F
+        props, segs = F._lines()
+        self.i = next(i for i, p in enumerate(props) if p['nama'] == 'Sorong Fault')
+        x1, y1, *_ = next(s for s in segs if s[4] == self.i)
+        GempaMemusak.objects.create(no=9001, tanggal_text='1 Januari 2000', wilayah='Uji <dekat>', latitude=y1,
+                                    longitude=x1, depth_km=10, magnitude=6.5, tsunami=False,
+                                    korban_kerusakan='Rumah rusak')
+        GempaMemusak.objects.create(no=9002, tanggal_text='2 Januari 2000', wilayah='Uji dalam', latitude=y1,
+                                    longitude=x1, depth_km=150, magnitude=6.0)
+        self.dekat = GempaMemusak.objects.get(no=9001).pk
+        self.dalam = GempaMemusak.objects.get(no=9002).pk
+
+    def test_hitung(self):
+        from theme.peta_sesar import hitung
+        d = hitung()
+        s = d['sesar'][self.i]
+        self.assertEqual(s['n'], 'Sesar Sorong')
+        self.assertIn([self.dekat, 0], s['g'])
+        self.assertNotIn(self.dalam, [pk for pk, _ in s['g']])            # kedalaman ≥ 60 km
+        self.assertEqual([x['km'] for x in s['mmi']], [0, 25, 50])
+        self.assertIn(self.dekat, d['gempa'])
+        self.assertEqual(len(d['mega']['features']), 14)
+
+    def test_halaman(self):
+        r = self.client.get(reverse('public_peta_sesar'))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'id="ps-info"')
+        self.assertContains(r, 'Sesar Sorong')
+        self.assertNotContains(r, 'Uji <dekat>')                          # di-escape oleh json_script
+        self.assertContains(r, 'gjson/indofaults.js')
+        self.assertContains(self.client.get(reverse('landing')), reverse('public_peta_sesar'))
+        self.assertIn('/peta-sesar/', self.client.get('/sitemap.xml').content.decode())

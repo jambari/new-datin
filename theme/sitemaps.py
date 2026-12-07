@@ -20,6 +20,7 @@ class StaticViewSitemap(_Base):
         ('public_shakemap_list', 0.8),
         ('berita:list', 0.8),
         ('public_gempa_merusak', 0.8),
+        ('public_peta_sesar', 0.7),
         ('isoseismal:scenario_list', 0.7),
         ('public_spectra_list', 0.6),
         ('public_skala_mmi', 0.6),
