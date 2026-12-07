@@ -11,25 +11,30 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --blue:#1d4ed8;
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --blue:#1d4ed8; --bg:#f8fafc; --card:#fff;
+          --soft:#f1f5f9; --hover:#f8fafc; --teks2:#374151; --input:#d1d5db;
           --geser:#dc2626; --naik:#2563eb; --turun:#16a34a; --mega:#7c3aed; }
-  body { background:#f8fafc; }
+  [data-theme="dark"] { --ink:#e2e8f0; --muted:#94a3b8; --line:#1e293b; --blue:#60a5fa; --bg:#0f172a; --card:#1e293b;
+          --soft:#334155; --hover:#273449; --teks2:#cbd5e1; --input:#475569;
+          --geser:#f87171; --naik:#60a5fa; --turun:#4ade80; --mega:#a78bfa; }
+  body { background:var(--bg); }
   .ps-wrap { max-width:1240px; margin:80px auto 50px; padding:0 1.25rem; color:var(--ink); }
   .ps-title { font-size:1.45rem; font-weight:700; margin:0 0 .25rem; }
   .ps-sub { font-size:.86rem; color:var(--muted); margin:0 0 1rem; line-height:1.55; max-width:62rem; }
   .ps-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.7rem; }
   .ps-cari { position:relative; flex:1 1 280px; max-width:420px; }
-  .ps-cari input { width:100%; box-sizing:border-box; padding:.5rem .75rem .5rem 2rem; border:1px solid #d1d5db;
-                   border-radius:8px; font-size:.88rem; background:#fff; color:var(--ink); color-scheme:light; }
+  .ps-cari input { width:100%; box-sizing:border-box; padding:.5rem .75rem .5rem 2rem; border:1px solid var(--input);
+                   border-radius:8px; font-size:.88rem; background:var(--card); color:var(--ink); color-scheme:light; }
+  [data-theme="dark"] .ps-cari input { color-scheme:dark; }
   .ps-cari input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
   .ps-cari svg { position:absolute; left:.6rem; top:50%; transform:translateY(-50%); color:#9ca3af; }
   .ps-hint { font-size:.75rem; color:var(--muted); }
   #ps-map .leaflet-pane > svg { pointer-events:none; }   /* simbol gigi (SVG) tidak menutupi kanvas */
   #ps-map { height:72vh; min-height:460px; border-radius:12px; border:1px solid var(--line);
-            box-shadow:0 1px 3px rgba(0,0,0,.06); background:#e5e7eb; }
+            box-shadow:0 1px 3px rgba(0,0,0,.06); background:var(--soft); }
 
   .leaflet-tooltip.ps-tip { font-size:.78rem; font-weight:600; padding:3px 8px; border-radius:6px; }
-  .ps-legend { background:#fff; padding:.55rem .75rem; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.18);
+  .ps-legend { background:var(--card); padding:.55rem .75rem; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.18);
                font-size:.74rem; line-height:1.7; color:var(--ink); }
   .ps-legend b { display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
   .ps-legend i { display:inline-block; width:20px; vertical-align:middle; margin-right:6px; }
@@ -43,7 +48,7 @@
   .ps-pop .seg { color:var(--muted); font-size:.75rem; margin:2px 0 8px; }
   .ps-chip { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.7rem; font-weight:600; color:#fff; }
   .ps-pop table { width:100%; border-collapse:collapse; margin:6px 0 4px; }
-  .ps-pop td { padding:3px 0; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  .ps-pop td { padding:3px 0; border-bottom:1px solid var(--soft); vertical-align:top; }
   .ps-pop td:first-child { color:var(--muted); width:46%; }
   .ps-pop td:last-child { font-weight:600; }
   .ps-pop .judul { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
@@ -53,9 +58,9 @@
                padding:1px 4px; color:#fff; }
   .ps-mmi .km { flex:0 0 4.6rem; color:var(--muted); font-size:.74rem; }
   .ps-mmi .d { font-size:.74rem; line-height:1.35; }
-  .ps-gm { max-height:190px; overflow:auto; border:1px solid #f1f5f9; border-radius:6px; }
-  .ps-gm a { display:block; padding:5px 7px; border-bottom:1px solid #f1f5f9; color:inherit; text-decoration:none; }
-  .ps-gm a:hover { background:#f8fafc; }
+  .ps-gm { max-height:190px; overflow:auto; border:1px solid var(--soft); border-radius:6px; }
+  .ps-gm a { display:block; padding:5px 7px; border-bottom:1px solid var(--soft); color:inherit; text-decoration:none; }
+  .ps-gm a:hover { background:var(--hover); }
   .ps-gm .t { font-weight:600; }
   .ps-gm .m { color:#c2410c; font-weight:700; }
   .ps-gm .k { display:block; color:var(--muted); font-size:.72rem; line-height:1.35; margin-top:1px; }
@@ -64,10 +69,11 @@
   .ps-cat { color:var(--muted); font-size:.69rem; margin-top:6px; line-height:1.4; }
 
   .ps-info { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1.4rem 0; }
-  .ps-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1rem 1.1rem; font-size:.84rem; line-height:1.6; }
+  .ps-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.1rem; font-size:.84rem; line-height:1.6; }
   .ps-card h2 { font-size:.95rem; margin:0 0 .4rem; }
-  .ps-card p { margin:0 0 .5rem; color:#374151; }
-  .ps-list details { background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:.5rem; }
+  .ps-card p { margin:0 0 .5rem; color:var(--teks2); }
+  .ps-card a { color:var(--blue); }
+  .ps-list details { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:.5rem; }
   .ps-list summary { cursor:pointer; padding:.65rem 1rem; font-weight:600; font-size:.88rem; }
   .ps-list summary span { color:var(--muted); font-weight:400; font-size:.78rem; }
   .ps-list ul { list-style:none; margin:0; padding:0 1rem .8rem; columns:3 240px; column-gap:1.5rem; }
@@ -75,6 +81,19 @@
   .ps-list button { background:none; border:0; padding:0; color:var(--blue); cursor:pointer; font:inherit; text-align:left; }
   .ps-list button:hover { text-decoration:underline; }
   .ps-list small { color:var(--muted); }
+  /* ── mode gelap: kontrol, popup, tooltip Leaflet ── */
+  [data-theme="dark"] .ps-gm .m { color:#fb923c; }
+  [data-theme="dark"] .ps-ts { background:#1e3a5f; color:#93c5fd; }
+  [data-theme="dark"] #ps-map .leaflet-popup-content-wrapper,
+  [data-theme="dark"] #ps-map .leaflet-popup-tip { background:#1e293b; color:var(--ink); box-shadow:0 3px 14px rgba(0,0,0,.6); }
+  [data-theme="dark"] #ps-map .leaflet-popup-close-button { color:#94a3b8; }
+  [data-theme="dark"] #ps-map .leaflet-tooltip { background:#0f172a; color:#f1f5f9; border-color:#334155; }
+  [data-theme="dark"] #ps-map .leaflet-tooltip-top:before { border-top-color:#334155; }
+  [data-theme="dark"] #ps-map .leaflet-bar a,
+  [data-theme="dark"] #ps-map .leaflet-control-layers { background:#1e293b; color:#e2e8f0; border-color:#334155; }
+  [data-theme="dark"] #ps-map .leaflet-control-layers-toggle { filter:invert(1) hue-rotate(180deg); }
+  [data-theme="dark"] #ps-map .leaflet-control-attribution { background:rgba(15,23,42,.8); color:#94a3b8; }
+  [data-theme="dark"] #ps-map .leaflet-control-attribution a { color:#93c5fd; }
   @media (max-width:640px) { .ps-title { font-size:1.15rem; } #ps-map { height:64vh; } }
 </style>
 {% endblock %}
@@ -150,7 +169,14 @@
   'use strict';
   var INFO = JSON.parse(document.getElementById('ps-info').textContent);
   var MEGA = JSON.parse(document.getElementById('ps-mega').textContent);
-  var WARNA = { geser: '#dc2626', naik: '#2563eb', turun: '#16a34a' };
+  var TERANG = { geser: '#dc2626', naik: '#2563eb', turun: '#16a34a', palung: '#334155', mega: '#7c3aed' };
+  var GELAP  = { geser: '#f87171', naik: '#60a5fa', turun: '#4ade80', palung: '#e2e8f0', mega: '#a78bfa' };
+  function gelap() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  var WARNA = gelap() ? GELAP : TERANG;
+  var UBIN = {
+    terang: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    gelap: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+  };
   var DETAIL = "{% url 'public_gempa_merusak_detail' 0 %}".replace(/0\/$/, '');
 
   function esc(s) {
@@ -165,8 +191,8 @@
   }
 
   var map = L.map('ps-map', { center: [-2.5, 118], zoom: 5, minZoom: 4, worldCopyJump: true });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors · Sesar: PuSGeN 2024', maxZoom: 13,
+  var ubin = L.tileLayer(gelap() ? UBIN.gelap : UBIN.terang, {
+    attribution: '&copy; OpenStreetMap contributors &copy; Esri · Sesar: PuSGeN 2024', maxZoom: 13,
     referrerPolicy: 'strict-origin-when-cross-origin',
   }).addTo(map);
   [['palung', 340], ['sesar', 360]].forEach(function (p) {
@@ -219,7 +245,7 @@
     var h = '<div class="ps-pop"><h3>' + esc(s.n) + '</h3><div class="seg">' +
       (s.s ? 'Segmen ' + esc(s.s) + ' · ' : '') + esc(s.w) +
       (jumlahSeg > 1 ? ' · 1 dari ' + jumlahSeg + ' segmen' : '') + '</div>' +
-      '<span class="ps-chip" style="background:' + (WARNA[s.j] || '#475569') + '">' + esc(s.t) + '</span>' +
+      '<span class="ps-chip" style="background:' + (TERANG[s.j] || '#475569') + '">' + esc(s.t) + '</span>' +
       '<table>' +
       '<tr><td>Magnitudo maksimum (Mmaks)</td><td>' + (s.m ? 'M ' + angka(s.m, 1) : '—') + '</td></tr>' +
       '<tr><td>Laju geser</td><td>' + (s.sr != null ? angka(s.sr, s.sr < 1 ? 2 : 1) + ' mm/tahun' : '—') + '</td></tr>' +
@@ -262,7 +288,7 @@
   /* ── megathrust & palung ── */
   var mega = L.geoJSON(MEGA, {
     pane: 'sesar', renderer: renderer,
-    style: { color: '#7c3aed', weight: 1, dashArray: '4 3', fillColor: '#7c3aed', fillOpacity: 0.08 },
+    style: function () { return { color: WARNA.mega, weight: 1, dashArray: '4 3', fillColor: WARNA.mega, fillOpacity: 0.08 }; },
     onEachFeature: function (f, layer) {
       var p = f.properties;
       layer.bindTooltip(esc(p.n), { sticky: true, className: 'ps-tip' });
@@ -271,7 +297,7 @@
       layer.on('click', function (e) {
         L.popup({ maxWidth: 360 }).setLatLng(e.latlng).setContent(
           '<div class="ps-pop"><h3>' + esc(p.n) + '</h3><div class="seg">Zona sumber gempa megathrust · PuSGeN 2024</div>' +
-          '<span class="ps-chip" style="background:#7c3aed">megathrust (subduksi)</span>' +
+          '<span class="ps-chip" style="background:' + TERANG.mega + '">megathrust (subduksi)</span>' +
           '<p style="margin:8px 0 0;line-height:1.5">Bidang kontak antara lempeng samudra yang menunjam dan lempeng di atasnya. ' +
           'Gempa di zona ini dapat sangat besar dan membangkitkan tsunami.</p>' +
           '<div class="judul">Gempa merusak berepisenter di zona ini · ' + p.g.length + ' kejadian</div>' +
@@ -300,26 +326,44 @@
   }).addTo(map);
 
   var palung = L.pusgenLayer(subDuksi, { pane: 'palung', interactive: false,
-    style: { color: '#334155', weight: 1.8, opacity: 0.85 } }).addTo(map);
+    style: { color: WARNA.palung, weight: 1.8, opacity: 0.85 } }).addTo(map);
 
   L.control.layers(null, {
     'Sesar aktif': sesar, 'Zona megathrust': mega, 'Palung subduksi': palung,
   }, { collapsed: true }).addTo(map);
 
   var legenda = L.control({ position: 'bottomleft' });
-  legenda.onAdd = function () {
-    var d = L.DomUtil.create('div', 'ps-legend');
+  function isiLegenda(d) {
     d.innerHTML = '<b>Sesar aktif</b>' +
-      '<div><i class="ln" style="border-color:#dc2626"></i>Sesar geser</div>' +
-      '<div><i class="ln" style="border-color:#2563eb"></i>Sesar naik</div>' +
-      '<div><i class="ln" style="border-color:#16a34a"></i>Sesar turun</div>' +
-      '<div><i class="ln" style="border-color:#334155"></i>Palung subduksi</div>' +
+      '<div><i class="ln" style="border-color:' + WARNA.geser + '"></i>Sesar geser</div>' +
+      '<div><i class="ln" style="border-color:' + WARNA.naik + '"></i>Sesar naik</div>' +
+      '<div><i class="ln" style="border-color:' + WARNA.turun + '"></i>Sesar turun</div>' +
+      '<div><i class="ln" style="border-color:' + WARNA.palung + '"></i>Palung subduksi</div>' +
       '<div><i class="bx"></i>Zona megathrust</div>' +
       '<div><i class="dt"></i>Gempa merusak (saat dipilih)</div>';
-    L.DomEvent.disableClickPropagation(d);
-    return d;
+  }
+  var legendaDiv;
+  legenda.onAdd = function () {
+    legendaDiv = L.DomUtil.create('div', 'ps-legend');
+    isiLegenda(legendaDiv);
+    L.DomEvent.disableClickPropagation(legendaDiv);
+    return legendaDiv;
   };
   legenda.addTo(map);
+
+  /* ── ganti tema (tombol 🌙/☀️ di navbar) ── */
+  function terapkanTema(dark) {
+    WARNA = dark ? GELAP : TERANG;
+    ubin.setUrl(dark ? UBIN.gelap : UBIN.terang);
+    Object.keys(perNama).forEach(function (n) {
+      perNama[n].forEach(function (l) { l.setStyle({ color: WARNA[l.feature.properties.tipe] || '#94a3b8' }); });
+    });
+    sesar.setStyle({});                         // gambar ulang simbol gigi dengan warna baru
+    palung.setStyle({ color: WARNA.palung });
+    mega.setStyle({ color: WARNA.mega, fillColor: WARNA.mega });
+    isiLegenda(legendaDiv);
+  }
+  document.addEventListener('pn:themechange', function (e) { terapkanTema(e.detail.dark); });
 
   /* ── pencarian & daftar ── */
   var nama = Object.keys(perNama).sort(function (a, b) { return a.localeCompare(b, 'id'); });
