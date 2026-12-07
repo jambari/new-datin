@@ -430,3 +430,13 @@ class ShakemapDateRangeTest(TestCase):
         r = self.client.get(reverse('public_shakemap_list'), {'dari': '2026-01-01'})
         self.assertEqual(r.context['filter_qs'], 'dari=2026-01-01&')
         self.assertContains(r, 'name="dari" value="2026-01-01"')
+
+    def test_urutan(self):
+        self.assertEqual(self.wilayah(urut='lama'), ['Januari', 'Juni', 'November'])
+        self.assertEqual(self.wilayah(urut='baru'), ['November', 'Juni', 'Januari'])
+        self.assertEqual(self.wilayah(urut='aneh'), ['November', 'Juni', 'Januari'])
+        self.assertEqual(self.wilayah(urut='lama', dari='2026-06-01'), ['Juni', 'November'])
+        r = self.client.get(reverse('public_shakemap_list'), {'urut': 'lama', 'dari': '2026-06-01'})
+        self.assertEqual(r.context['filter_qs'], 'dari=2026-06-01&urut=lama&')
+        self.assertEqual(r.context['urut_balik_qs'], 'dari=2026-06-01&urut=baru')
+        self.assertContains(r, 'aria-sort="ascending"')

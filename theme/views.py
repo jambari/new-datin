@@ -286,7 +286,8 @@ def _tanggal_get(request, nama):
 
 
 def public_shakemap_list(request):
-    """Daftar shakemap, dengan filter rentang tanggal (?dari=&sampai=, tanggal UTC seperti kolom waktu)."""
+    """Daftar shakemap, dengan filter rentang tanggal (?dari=&sampai=, tanggal UTC seperti kolom waktu) dan
+    urutan waktu (?urut=lama untuk terlama dulu; bawaan terbaru dulu)."""
     from repository.models import FeltEarthquake
     from django.core.paginator import Paginator
     from django.db.models import Max, Min
@@ -295,7 +296,8 @@ def public_shakemap_list(request):
     dari, sampai = _tanggal_get(request, 'dari'), _tanggal_get(request, 'sampai')
     if dari and sampai and dari > sampai:
         dari, sampai = sampai, dari
-    qs = FeltEarthquake.objects.order_by('-event_datetime')
+    urut = 'lama' if request.GET.get('urut') == 'lama' else 'baru'
+    qs = FeltEarthquake.objects.order_by('event_datetime' if urut == 'lama' else '-event_datetime', 'pk')
     if dari:
         qs = qs.filter(event_datetime__gte=datetime.datetime.combine(dari, datetime.time.min, datetime.timezone.utc))
     if sampai:
@@ -305,12 +307,16 @@ def public_shakemap_list(request):
     page_obj = paginator.get_page(request.GET.get('page', 1))
     batas = FeltEarthquake.objects.aggregate(awal=Min('event_datetime'), akhir=Max('event_datetime'))
     filter_qs = urlencode({k: v.isoformat() for k, v in (('dari', dari), ('sampai', sampai)) if v})
+    tanggal_qs = filter_qs
+    if urut == 'lama':
+        filter_qs = (filter_qs + '&' if filter_qs else '') + 'urut=lama'
     return render(request, 'public_shakemap_list.html', {
         'shakemap_list': page_obj.object_list,
         'page_obj': page_obj,
         'record_count': paginator.count,
-        'dari': dari, 'sampai': sampai,
+        'dari': dari, 'sampai': sampai, 'urut': urut,
         'filter_qs': filter_qs + '&' if filter_qs else '',
+        'urut_balik_qs': (tanggal_qs + '&' if tanggal_qs else '') + ('urut=baru' if urut == 'lama' else 'urut=lama'),
         'tgl_awal': batas['awal'], 'tgl_akhir': batas['akhir'],
     })
 

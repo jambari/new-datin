@@ -75,6 +75,9 @@
              font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; line-height:1.2; }
   .shk-btn.ghost { background:#fff; color:#374151; border-color:#d1d5db; }
   .shk-btn:hover { filter:brightness(1.06); }
+  .shk-sort { color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:.35rem; }
+  .shk-sort span { color:#1d4ed8; font-size:.7rem; }
+  .shk-sort:hover { color:#1d4ed8; }
   .shk-cepat { display:flex; gap:.35rem; flex-wrap:wrap; margin-left:auto; }
   .shk-cepat button { border:1px solid #e5e7eb; background:#f9fafb; color:#374151; border-radius:999px; padding:.3rem .7rem;
                       font-size:.75rem; cursor:pointer; }
@@ -93,7 +96,7 @@
 {% block content %}
 <div class="page-wrap">
   <h1 class="page-title">Daftar Shakemap</h1>
-  <p class="page-sub">{{ record_count }} event{% if dari or sampai %} pada {% if dari %}{{ dari|date:"d M Y" }}{% else %}awal{% endif %} – {% if sampai %}{{ sampai|date:"d M Y" }}{% else %}sekarang{% endif %}{% endif %} &nbsp;·&nbsp; halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</p>
+  <p class="page-sub">{{ record_count }} event{% if dari or sampai %} pada {% if dari %}{{ dari|date:"d M Y" }}{% else %}awal{% endif %} – {% if sampai %}{{ sampai|date:"d M Y" }}{% else %}sekarang{% endif %}{% endif %} &nbsp;·&nbsp; {% if urut == 'lama' %}terlama dulu{% else %}terbaru dulu{% endif %} &nbsp;·&nbsp; halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</p>
 
   <form class="shk-filter" method="get" id="shk-filter" role="search" aria-label="Filter rentang tanggal">
     <label>Dari tanggal (UTC)
@@ -102,6 +105,7 @@
     <label>Sampai tanggal (UTC)
       <input type="date" name="sampai" value="{{ sampai|date:'Y-m-d' }}">
     </label>
+    {% if urut == 'lama' %}<input type="hidden" name="urut" value="lama">{% endif %}
     <button type="submit" class="shk-btn">Cari</button>
     {% if dari or sampai %}<a href="{% url 'public_shakemap_list' %}" class="shk-btn ghost">Reset</a>{% endif %}
     {% if tgl_awal %}<span class="meta" style="align-self:center">Data tersedia {{ tgl_awal|date:"d M Y" }} – {{ tgl_akhir|date:"d M Y" }}</span>{% endif %}
@@ -116,7 +120,11 @@
   <table class="shk-table">
     <thead>
       <tr>
-        <th>Waktu (UTC)</th>
+        <th aria-sort="{% if urut == 'lama' %}ascending{% else %}descending{% endif %}">
+          <a class="shk-sort" href="?{{ urut_balik_qs }}" title="{% if urut == 'lama' %}Urutkan terbaru dulu{% else %}Urutkan terlama dulu{% endif %}">
+            Waktu (UTC) <span aria-hidden="true">{% if urut == 'lama' %}▲{% else %}▼{% endif %}</span>
+          </a>
+        </th>
         <th>Wilayah</th>
         <th>Mag</th>
         <th>Kedalaman</th>
