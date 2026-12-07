@@ -10,15 +10,17 @@
 {% block extra_head %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'repository/js/gmt_relief.js' %}?v=8"></script>
 <style>
   :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --blue:#1d4ed8; --bg:#f8fafc; --card:#fff;
           --soft:#f1f5f9; --hover:#f8fafc; --teks2:#374151; --input:#d1d5db;
-          --geser:#dc2626; --naik:#2563eb; --turun:#16a34a; --mega:#7c3aed; }
+          --geser:#dc2626; --naik:#1d4ed8; --turun:#047857; --mega:#6d28d9; }
   [data-theme="dark"] { --ink:#e2e8f0; --muted:#94a3b8; --line:#1e293b; --blue:#60a5fa; --bg:#0f172a; --card:#1e293b;
           --soft:#334155; --hover:#273449; --teks2:#cbd5e1; --input:#475569;
           --geser:#f87171; --naik:#60a5fa; --turun:#4ade80; --mega:#a78bfa; }
   body { background:var(--bg); }
-  .ps-wrap { max-width:1240px; margin:80px auto 50px; padding:0 1.25rem; color:var(--ink); }
+  .ps-wrap { max-width:1240px; margin:0 auto 50px; padding:0 1.25rem; color:var(--ink); }
+  .ps-wrap.ps-atas { margin:80px auto 0; }
   .ps-title { font-size:1.45rem; font-weight:700; margin:0 0 .25rem; }
   .ps-sub { font-size:.86rem; color:var(--muted); margin:0 0 1rem; line-height:1.55; max-width:62rem; }
   .ps-bar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.7rem; }
@@ -30,8 +32,9 @@
   .ps-cari svg { position:absolute; left:.6rem; top:50%; transform:translateY(-50%); color:#9ca3af; }
   .ps-hint { font-size:.75rem; color:var(--muted); }
   #ps-map .leaflet-pane > svg { pointer-events:none; }   /* simbol gigi (SVG) tidak menutupi kanvas */
-  #ps-map { height:72vh; min-height:460px; border-radius:12px; border:1px solid var(--line);
-            box-shadow:0 1px 3px rgba(0,0,0,.06); background:var(--soft); }
+  /* peta selebar layar (di luar .ps-wrap) */
+  #ps-map { width:100%; height:78vh; min-height:480px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+            background:var(--soft); }
 
   .leaflet-tooltip.ps-tip { font-size:.78rem; font-weight:600; padding:3px 8px; border-radius:6px; }
   .ps-legend { background:var(--card); padding:.55rem .75rem; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.18);
@@ -99,7 +102,8 @@
 {% endblock %}
 
 {% block content %}
-<main class="ps-wrap">
+<main>
+<div class="ps-wrap ps-atas">
   <h1 class="ps-title">Peta Sesar di Indonesia</h1>
   <p class="ps-sub">{{ jumlah_sesar }} sesar aktif ({{ jumlah_segmen }} segmen) dan zona megathrust dari model sumber gempa
     PuSGeN 2024. Arahkan kursor ke garis sesar untuk melihat namanya, lalu klik untuk membuka spesifikasi, perkiraan
@@ -113,8 +117,11 @@
     </label>
     <span class="ps-hint">Garis tipis sulit disentuh? Perbesar peta, atau ketuk di dekat garis.</span>
   </div>
+</div>
 
-  <div id="ps-map" role="application" aria-label="Peta sesar aktif Indonesia"></div>
+<div id="ps-map" role="application" aria-label="Peta sesar aktif Indonesia"></div>
+
+<div class="ps-wrap">
 
   <section class="ps-info">
     <div class="ps-card">
@@ -154,7 +161,9 @@
     {% endfor %}
   </section>
   <p class="ps-sub" style="margin-top:1rem;font-size:.75rem;">Sumber: Pusat Studi Gempa Nasional (PuSGeN), Peta Sumber dan Bahaya
-    Gempa Indonesia Tahun 2024; Katalog Gempa Merusak BMKG. Peta dasar © OpenStreetMap contributors.</p>
+    Gempa Indonesia Tahun 2024; Katalog Gempa Merusak BMKG. Peta dasar terang: GMT Earth Relief / SRTM15+
+    (Tozer dkk., 2019); peta dasar gelap: © Esri, © OpenStreetMap contributors.</p>
+</div>
 </main>
 {% endblock %}
 
@@ -169,14 +178,17 @@
   'use strict';
   var INFO = JSON.parse(document.getElementById('ps-info').textContent);
   var MEGA = JSON.parse(document.getElementById('ps-mega').textContent);
-  var TERANG = { geser: '#dc2626', naik: '#2563eb', turun: '#16a34a', palung: '#334155', mega: '#7c3aed' };
+  var TERANG = { geser: '#dc2626', naik: '#1d4ed8', turun: '#047857', palung: '#1e293b', mega: '#6d28d9' };
   var GELAP  = { geser: '#f87171', naik: '#60a5fa', turun: '#4ade80', palung: '#e2e8f0', mega: '#a78bfa' };
   function gelap() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   var WARNA = gelap() ? GELAP : TERANG;
-  var UBIN = {
-    terang: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    gelap: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  };
+  /* terang: relief bergaya GMT (tile statis server, sama dengan Laporan Bulanan); gelap: Esri Dark Gray */
+  function petaDasar(dark) {
+    return dark ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri &copy; OpenStreetMap contributors', maxZoom: 13,
+      referrerPolicy: 'strict-origin-when-cross-origin',
+    }) : gmtReliefLayer();
+  }
   var DETAIL = "{% url 'public_gempa_merusak_detail' 0 %}".replace(/0\/$/, '');
 
   function esc(s) {
@@ -191,10 +203,8 @@
   }
 
   var map = L.map('ps-map', { center: [-2.5, 118], zoom: 5, minZoom: 4, worldCopyJump: true });
-  var ubin = L.tileLayer(gelap() ? UBIN.gelap : UBIN.terang, {
-    attribution: '&copy; OpenStreetMap contributors &copy; Esri · Sesar: PuSGeN 2024', maxZoom: 13,
-    referrerPolicy: 'strict-origin-when-cross-origin',
-  }).addTo(map);
+  map.attributionControl.addAttribution('Sesar: PuSGeN 2024');
+  var ubin = petaDasar(gelap()).addTo(map);
   [['palung', 340], ['sesar', 360]].forEach(function (p) {
     map.createPane(p[0]).style.zIndex = p[1];
   });
@@ -354,7 +364,8 @@
   /* ── ganti tema (tombol 🌙/☀️ di navbar) ── */
   function terapkanTema(dark) {
     WARNA = dark ? GELAP : TERANG;
-    ubin.setUrl(dark ? UBIN.gelap : UBIN.terang);
+    map.removeLayer(ubin);
+    ubin = petaDasar(dark).addTo(map);
     Object.keys(perNama).forEach(function (n) {
       perNama[n].forEach(function (l) { l.setStyle({ color: WARNA[l.feature.properties.tipe] || '#94a3b8' }); });
     });
