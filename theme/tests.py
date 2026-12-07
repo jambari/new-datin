@@ -386,3 +386,18 @@ class PrakiraanCuacaProxyTest(TestCase):
             resp = self.client.get(reverse('landing'))
         self.assertNotContains(resp, 'api.bmkg.go.id/publik/prakiraan-cuaca')
         self.assertContains(resp, reverse('public_prakiraan_cuaca_data'))
+
+
+class DashboardPdfMenuTest(TestCase):
+    def test_semua_alat_pdf_di_dropdown(self):
+        from utilitas.jobs import TOOLS
+        from theme.views import PDF_GRUP
+        user = User.objects.create_user('pdfmenu', password='rahasia12345')
+        self.client.force_login(user)
+        resp = self.client.get(reverse('dashboard'))
+        pdf = [s for s, t in TOOLS.items() if t['grup'] in PDF_GRUP]
+        self.assertGreaterEqual(len(pdf), 20)
+        for s in pdf:
+            self.assertContains(resp, reverse('utilitas:alat', args=[s]))
+        self.assertNotContains(resp, reverse('utilitas:alat', args=['kompres-foto']))   # grup Gambar
+

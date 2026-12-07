@@ -346,23 +346,6 @@
                     </table>
                 </div>
 
-                <!-- ── Modal info fitur baru: muncul setelah halaman selesai dimuat ── -->
-                <div class="reminder-overlay" id="fitur-reminder"
-                     role="dialog" aria-modal="true" aria-labelledby="fitur-reminder-title">
-                    <div class="reminder-box">
-                        <div class="reminder-icon">🧰</div>
-                        <h2 class="reminder-title" id="fitur-reminder-title">Fitur Baru: Utilitas PDF</h2>
-                        <p class="reminder-text">
-                            Sekarang bisa <strong>kompres, gabung, pisah</strong>, ubah <strong>Word ↔ PDF</strong>,
-                            <strong>JPG/PNG → PDF</strong>, dan <strong>PDF → JPG</strong> langsung di situs ini.
-                            Gratis, dan berkas tidak keluar dari server stasiun.
-                        </p>
-                        <a href="{% url 'utilitas:index' %}" class="reminder-btn" id="fitur-reminder-coba" style="display:block;box-sizing:border-box;text-decoration:none;">Coba sekarang 🚀</a>
-                        <button type="button" class="reminder-btn" id="fitur-reminder-close" style="background:#e5e7eb;color:#111827;margin-top:8px;">Nanti saja</button>
-                        <p class="reminder-hint">Ada di menu Operasional › Utilitas PDF · Tekan Esc atau klik di luar kotak untuk menutup</p>
-                    </div>
-                </div>
-
                 <!-- Muncul kalau hasil ping sirene = OFF -->
                 <div class="reminder-overlay" id="sirene-off-modal"
                      role="dialog" aria-modal="true" aria-labelledby="sirene-off-title">
@@ -409,49 +392,6 @@
             }
         }
         if(s) { s.addEventListener('change', toggle); toggle(); }
-
-        // --- Modal info fitur baru (Utilitas PDF): tampil setelah halaman 100% termuat ---
-        (function () {
-            // window 'load' = seluruh aset (gambar/CSS) selesai dimuat,
-            // bukan sekadar DOMContentLoaded.
-            window.addEventListener('load', function () {
-                const overlay = document.getElementById('fitur-reminder');
-                if (!overlay) return;
-
-                const closeBtn = document.getElementById('fitur-reminder-close');
-                let lastFocused = null;
-
-                function openReminder() {
-                    lastFocused = document.activeElement;
-                    overlay.classList.add('show');
-                    if (closeBtn) closeBtn.focus();
-                }
-
-                function closeReminder() {
-                    overlay.classList.remove('show');
-                    if (lastFocused && typeof lastFocused.focus === 'function') {
-                        lastFocused.focus();
-                    }
-                }
-
-                // Beri jeda singkat supaya transisi render tidak terpotong.
-                setTimeout(openReminder, 300);
-
-                if (closeBtn) closeBtn.addEventListener('click', closeReminder);
-
-                // Klik area gelap di luar kotak
-                overlay.addEventListener('click', function (e) {
-                    if (e.target === overlay) closeReminder();
-                });
-
-                // Tombol Esc
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape' && overlay.classList.contains('show')) {
-                        closeReminder();
-                    }
-                });
-            });
-        })();
 
         // --- AJAX Fetch Data ---
         window.fetchLogs = function(page = 1) {

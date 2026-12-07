@@ -30,6 +30,9 @@ def bartington_form_open(now=None):
     return moment.astimezone(WIT_TZ).weekday() in BARTINGTON_BUTTON_DAYS
 
 
+PDF_GRUP = ('atur', 'optimalkan', 'ke_pdf', 'dari_pdf', 'edit', 'keamanan')   # grup alat PDF di dropdown dashboard
+
+
 @never_cache
 @login_required
 def dashboard(request):
@@ -180,6 +183,13 @@ def dashboard(request):
         'bulletin_ada':        bulletin_ada,
         'bartington_form_open': bartington_form_open(now_wit_dt),
     }
+    # Dropdown "PDF Utilities": semua alat PDF dari utilitas/jobs.py per grup (tanpa Gambar dan utilitas interaktif)
+    from utilitas.views import grup_alat, _alat
+    from utilitas import jobs as utilitas_jobs
+    alat_pdf = [_alat(s) for s, t in utilitas_jobs.TOOLS.items() if t['grup'] in PDF_GRUP]
+    context['pdf_alat'] = [(nama, [{'judul': x['judul'], 'url': x['url']} for x in daftar])
+                           for nama, daftar in grup_alat(alat_pdf) if daftar]
+    context['pdf_jumlah'] = len(alat_pdf)
     cache.set(_cache_key, context, 120)  # cache for 120 seconds
     return render(request, 'dashboard.html', context)
 

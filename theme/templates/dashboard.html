@@ -178,22 +178,27 @@
           .lc-has-menu:hover, .lc-has-menu:focus-within { border-radius:10px 10px 0 0; z-index:31; }
           .lc-menu a { display:block; padding:9px 12px; font-size:14px; color:#374151; text-decoration:none; border-radius:6px; }
           .lc-menu a:hover, .lc-menu a:focus { background:#eef2ff; color:#3730a3; }
+          .lc-menu-pdf { right:auto; width:min(640px,calc(100vw - 48px)); max-height:min(70vh,560px); overflow-y:auto;
+                         display:none; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:2px 8px; border-radius:0 10px 10px 10px; border-top:1px solid #a5b4fc; }
+          .lc-has-menu:hover .lc-menu-pdf, .lc-has-menu:focus-within .lc-menu-pdf { display:grid; }
+          .lc-grp { display:flex; flex-direction:column; }
+          .lc-grp-h { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; padding:8px 12px 2px; }
+          .lc-menu-pdf a { padding:6px 12px; font-size:13.5px; }
+          .lc-menu-pdf .lc-all { grid-column:1 / -1; font-weight:600; color:#4f46e5; border-top:1px solid #e5e7eb; border-radius:0; margin-top:4px; }
         </style>
         <div style="background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:20px;">
           <h2 style="font-size:14px;font-weight:700;color:#374151;margin-bottom:14px;">Lapbul dan Infografis</h2>
           <div class="lc-grid">
             <div class="lc-card lc-has-menu" tabindex="0" aria-haspopup="true">
               <span class="lc-icon" style="background:#e11d481a;color:#e11d48;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5h1.2a1.3 1.3 0 000-2.6H8.5V16m4.5-5.1V16h.8a2 2 0 002-2v-1.1a2 2 0 00-2-2H13z"/></svg></span>
-              <a href="{% url 'utilitas:index' %}" class="lc-text" style="color:inherit;text-decoration:none;"><span class="lc-title">PDF Utilities</span><span class="lc-desc">Kompres, gabung, pisah &amp; konversi</span></a>
+              <a href="{% url 'utilitas:index' %}" class="lc-text" style="color:inherit;text-decoration:none;"><span class="lc-title">PDF Utilities</span><span class="lc-desc">{{ pdf_jumlah }} alat: kompres, gabung, edit, konversi &amp; keamanan</span></a>
               <span class="lc-caret">&#9662;</span>
-              <div class="lc-menu" role="menu">
-                <a href="{% url 'utilitas:alat' 'kompres-pdf' %}">Compress PDF</a>
-                <a href="{% url 'utilitas:alat' 'word-ke-pdf' %}">Word to PDF</a>
-                <a href="{% url 'utilitas:alat' 'gabung-pdf' %}">Combine PDF</a>
-                <a href="{% url 'utilitas:alat' 'gambar-ke-pdf' %}">JPG/PNG to PDF</a>
-                <a href="{% url 'utilitas:alat' 'pisah-pdf' %}">Split PDF</a>
-                <a href="{% url 'utilitas:alat' 'pdf-ke-word' %}">PDF to Word</a>
-                <a href="{% url 'utilitas:alat' 'pdf-ke-jpg' %}">PDF to JPG</a>
+              <div class="lc-menu lc-menu-pdf" role="menu">
+                {% for grup, daftar in pdf_alat %}<div class="lc-grp">
+                  <span class="lc-grp-h">{{ grup }}</span>
+                  {% for a in daftar %}<a href="{{ a.url }}" role="menuitem">{{ a.judul }}</a>{% endfor %}
+                </div>{% endfor %}
+                <a href="{% url 'utilitas:index' %}" class="lc-all" role="menuitem">Semua utilitas →</a>
               </div>
             </div>
             <a href="{% url 'event_browser' %}" class="lc-card">
