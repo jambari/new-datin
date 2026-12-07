@@ -440,3 +440,54 @@ class ShakemapDateRangeTest(TestCase):
         self.assertEqual(r.context['filter_qs'], 'dari=2026-06-01&urut=lama&')
         self.assertEqual(r.context['urut_balik_qs'], 'dari=2026-06-01&urut=baru')
         self.assertContains(r, 'aria-sort="ascending"')
+
+
+class GempaPublicSaringUrutTest(TestCase):
+    """Filter magnitudo/kedalaman dan urutan kolom di /gempa/ (tabel, peta, CSV)."""
+
+    def setUp(self):
+        import datetime as dt
+        from qc_review.models import Event
+        utc = dt.timezone.utc
+        today = timezone.now().date()
+        hari = lambda n: dt.datetime.combine(today - dt.timedelta(days=n), dt.time(6, 0), tzinfo=utc)
+        for pid, n, mag, dalam in (('e_a', 1, 2.5, 10), ('e_b', 2, 5.4, 120), ('e_c', 3, 3.8, 35),
+                                   ('e_d', 4, None, 400)):
+            Event.objects.create(public_id=pid, origin_time=hari(n), latitude=-2.5, longitude=140.7,
+                                 depth_km=dalam, magnitude=mag, region='Papua')
+
+    def ids(self, **q):
+        r = self.client.get(reverse('gempa_public'), q)
+        self.assertEqual(r.status_code, 200)
+        return [e.public_id for e in r.context['page_obj']]
+
+    def test_saring(self):
+        self.assertEqual(self.ids(), ['e_a', 'e_b', 'e_c', 'e_d'])
+        self.assertEqual(self.ids(mag_min='3'), ['e_b', 'e_c'])
+        self.assertEqual(self.ids(mag_min='3', mag_max='5'), ['e_c'])
+        self.assertEqual(self.ids(mag_min='5', mag_max='3'), ['e_c'])            # ditukar
+        self.assertEqual(self.ids(mag_min='3,5'), ['e_b', 'e_c'])                 # koma desimal
+        self.assertEqual(self.ids(dalam_max='60'), ['e_a', 'e_c'])
+        self.assertEqual(self.ids(dalam_min='100', mag_min='5'), ['e_b'])
+        self.assertEqual(self.ids(mag_min='abc', dalam_max='9999'), ['e_a', 'e_b', 'e_c', 'e_d'])  # diabaikan
+
+    def test_urut(self):
+        self.assertEqual(self.ids(urut='waktu'), ['e_d', 'e_c', 'e_b', 'e_a'])
+        self.assertEqual(self.ids(urut='-mag'), ['e_b', 'e_c', 'e_a', 'e_d'])   # tanpa magnitudo di akhir
+        self.assertEqual(self.ids(urut='mag'), ['e_a', 'e_c', 'e_b', 'e_d'])
+        self.assertEqual(self.ids(urut='-dalam'), ['e_d', 'e_b', 'e_c', 'e_a'])
+        self.assertEqual(self.ids(urut='dalam'), ['e_a', 'e_c', 'e_b', 'e_d'])
+        self.assertEqual(self.ids(urut='aneh'), ['e_a', 'e_b', 'e_c', 'e_d'])
+
+    def test_tautan_peta_csv_membawa_filter(self):
+        import csv, io, json
+        r = self.client.get(reverse('gempa_public'), {'mag_min': '3', 'urut': '-mag'})
+        self.assertEqual([e['id'] for e in json.loads(r.context['events_json'])], ['e_b', 'e_c'])
+        self.assertIn('mag_min=3', r.context['csv_qs'])
+        self.assertIn('urut=-mag', r.context['pager_qs'])
+        self.assertIn('urut=mag', r.context['urut_link']['mag'])                 # klik lagi membalik
+        self.assertIn('urut=-dalam', r.context['urut_link']['dalam'])
+        self.assertContains(r, 'aria-sort="descending"')
+        resp = self.client.get(reverse('gempa_public_csv') + '?' + r.context['csv_qs'])
+        rows = list(csv.reader(io.StringIO(resp.content.decode('utf-8-sig'))))
+        self.assertEqual([x[0] for x in rows[1:]], ['e_b', 'e_c'])

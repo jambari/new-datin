@@ -102,6 +102,19 @@
     font-size: 0.82rem; color: var(--ink); background: #f9fafb; color-scheme: light;
   }
   .filter-bar input[type="date"]:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .filter-bar input[type="number"] {
+    width: 5.2rem; box-sizing: border-box; padding: 0.35rem 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;
+    font-size: 0.82rem; color: var(--ink); background: #f9fafb; color-scheme: light;
+  }
+  .filter-bar input[type="number"]:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .rentang { display: flex; align-items: center; gap: 4px; }
+  .rentang span { color: var(--muted); font-size: 0.8rem; }
+  .btn-filter.btn-reset { background: #fff; color: var(--ink); border: 1px solid #d1d5db; text-decoration: none; display: inline-block; }
+  .btn-filter.btn-reset:hover { background: #f3f4f6; }
+  .th-urut { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .th-urut:hover { color: var(--blue); }
+  .th-urut .pa { font-size: 0.65rem; color: var(--blue); }
+  .th-urut .pa.mati { color: #cbd5e1; }
   .btn-filter { padding: 0.4rem 1rem; background: var(--blue); color: #fff; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
   .btn-filter:hover { background: #1e40af; }
   .btn-csv { background: #15803d; text-decoration: none; display: inline-block; }
@@ -138,7 +151,7 @@
 
 <div class="page-wrap">
   <h1 class="page-title">Daftar Gempabumi</h1>
-  <p class="page-sub">{{ start_date|date:"d M Y" }} — {{ end_date|date:"d M Y" }} &nbsp;·&nbsp; {{ page_obj.paginator.count }} event</p>
+  <p class="page-sub">{{ start_date|date:"d M Y" }} — {{ end_date|date:"d M Y" }} &nbsp;·&nbsp; {{ page_obj.paginator.count }} event{% if saring.mag_min and saring.mag_max %} &nbsp;·&nbsp; M {{ saring.mag_min }}–{{ saring.mag_max }}{% elif saring.mag_min %} &nbsp;·&nbsp; M ≥ {{ saring.mag_min }}{% elif saring.mag_max %} &nbsp;·&nbsp; M ≤ {{ saring.mag_max }}{% endif %}{% if saring.dalam_min and saring.dalam_max %} &nbsp;·&nbsp; kedalaman {{ saring.dalam_min }}–{{ saring.dalam_max }} km{% elif saring.dalam_min %} &nbsp;·&nbsp; kedalaman ≥ {{ saring.dalam_min }} km{% elif saring.dalam_max %} &nbsp;·&nbsp; kedalaman ≤ {{ saring.dalam_max }} km{% endif %}</p>
 
   <form method="get" action="" id="filter-form">
     <div class="filter-bar">
@@ -150,8 +163,26 @@
         <label for="inp-end">Tanggal Akhir</label>
         <input type="date" id="inp-end" name="end" value="{{ end_date|date:'Y-m-d' }}" max="{% now 'Y-m-d' %}">
       </div>
+      <div>
+        <label for="inp-mag-min">Magnitudo</label>
+        <div class="rentang">
+          <input type="number" id="inp-mag-min" name="mag_min" value="{{ saring.mag_min }}" min="0" max="10" step="0.1" placeholder="min" inputmode="decimal" aria-label="Magnitudo minimal">
+          <span>–</span>
+          <input type="number" id="inp-mag-max" name="mag_max" value="{{ saring.mag_max }}" min="0" max="10" step="0.1" placeholder="maks" inputmode="decimal" aria-label="Magnitudo maksimal">
+        </div>
+      </div>
+      <div>
+        <label for="inp-dalam-min">Kedalaman (km)</label>
+        <div class="rentang">
+          <input type="number" id="inp-dalam-min" name="dalam_min" value="{{ saring.dalam_min }}" min="0" max="800" step="1" placeholder="min" inputmode="numeric" aria-label="Kedalaman minimal (km)">
+          <span>–</span>
+          <input type="number" id="inp-dalam-max" name="dalam_max" value="{{ saring.dalam_max }}" min="0" max="800" step="1" placeholder="maks" inputmode="numeric" aria-label="Kedalaman maksimal (km)">
+        </div>
+      </div>
+      {% if urut != '-waktu' %}<input type="hidden" name="urut" value="{{ urut }}">{% endif %}
       <button type="submit" class="btn-filter">Tampilkan</button>
-      <a class="btn-filter btn-csv" href="{% url 'gempa_public_csv' %}?start={{ start_date|date:'Y-m-d' }}&amp;end={{ end_date|date:'Y-m-d' }}"
+      {% if ada_saring %}<a class="btn-filter btn-reset" href="?{{ reset_qs }}">Reset filter</a>{% endif %}
+      <a class="btn-filter btn-csv" href="{% url 'gempa_public_csv' %}?{{ csv_qs }}"
          title="Unduh semua gempa {{ start_date|date:'d M Y' }} — {{ end_date|date:'d M Y' }} ({{ page_obj.paginator.count }} event)">⬇ Export CSV</a>
       <span class="filter-note">Maksimal 31 hari</span>
     </div>
@@ -168,10 +199,19 @@
     <table class="quake-table">
       <thead>
         <tr>
-          <th>Waktu (UTC)</th>
+          <th aria-sort="{% if urut == '-waktu' %}descending{% elif urut == 'waktu' %}ascending{% else %}none{% endif %}">
+            <a class="th-urut" href="?{{ urut_link.waktu }}" title="Urutkan menurut waktu (utc)">Waktu (UTC)
+              {% if urut == '-waktu' %}<span class="pa">▼</span>{% elif urut == 'waktu' %}<span class="pa">▲</span>{% else %}<span class="pa mati">▼</span>{% endif %}</a>
+          </th>
           <th>Waktu (WIT)</th>
-          <th>Mag</th>
-          <th>Kedalaman</th>
+          <th aria-sort="{% if urut == '-mag' %}descending{% elif urut == 'mag' %}ascending{% else %}none{% endif %}">
+            <a class="th-urut" href="?{{ urut_link.mag }}" title="Urutkan menurut mag">Mag
+              {% if urut == '-mag' %}<span class="pa">▼</span>{% elif urut == 'mag' %}<span class="pa">▲</span>{% else %}<span class="pa mati">▼</span>{% endif %}</a>
+          </th>
+          <th aria-sort="{% if urut == '-dalam' %}descending{% elif urut == 'dalam' %}ascending{% else %}none{% endif %}">
+            <a class="th-urut" href="?{{ urut_link.dalam }}" title="Urutkan menurut kedalaman">Kedalaman
+              {% if urut == '-dalam' %}<span class="pa">▼</span>{% elif urut == 'dalam' %}<span class="pa">▲</span>{% else %}<span class="pa mati">▼</span>{% endif %}</a>
+          </th>
           <th>Lokasi</th>
           <th>Koordinat</th>
         </tr>
@@ -199,13 +239,13 @@
           <td class="depth">{{ event.latitude|floatformat:2 }}, {{ event.longitude|floatformat:2 }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--muted);font-style:italic;">Tidak ada data</td></tr>
+        <tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--muted);font-style:italic;">{% if ada_saring %}Tidak ada gempa yang cocok dengan filter magnitudo/kedalaman.{% else %}Tidak ada data{% endif %}</td></tr>
         {% endfor %}
       </tbody>
     </table>
 
     {% if page_obj.paginator.num_pages > 1 %}
-    {% with dp="start="|add:start_date|date:"Y-m-d"|add:"&end="|add:end_date|date:"Y-m-d" %}
+    {% with dp=pager_qs %}
     <div class="pager">
       {% if page_obj.has_previous %}
         <a href="?{{ dp }}&page=1">&laquo;</a>

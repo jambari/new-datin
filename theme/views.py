@@ -616,12 +616,60 @@ def _gempa_public_melebihi(request):
     return (end - start).days > 30
 
 
-def _gempa_public_qs(start_date, end_date):
+# Filter magnitudo/kedalaman dan urutan halaman /gempa/ (juga dipakai peta dan Export CSV)
+GEMPA_SARING = {'mag_min': (0, 10), 'mag_max': (0, 10), 'dalam_min': (0, 800), 'dalam_max': (0, 800)}
+GEMPA_URUT = {'waktu': 'origin_time', 'mag': 'magnitude', 'dalam': 'depth_km'}
+
+
+def _gempa_public_saring(request):
+    """{'mag_min': float|None, ...} dari query string; di luar batas/tidak valid -> None; min>max ditukar."""
+    d = {}
+    for k, (lo, hi) in GEMPA_SARING.items():
+        try:
+            v = float((request.GET.get(k) or '').replace(',', '.'))
+            d[k] = v if lo <= v <= hi else None
+        except ValueError:
+            d[k] = None
+    for a, b in (('mag_min', 'mag_max'), ('dalam_min', 'dalam_max')):
+        if d[a] is not None and d[b] is not None and d[a] > d[b]:
+            d[a], d[b] = d[b], d[a]
+    return d
+
+
+def _gempa_public_urut(request):
+    """'waktu' | '-waktu' | 'mag' | '-mag' | 'dalam' | '-dalam'; bawaan '-waktu' (terbaru dulu)."""
+    u = request.GET.get('urut', '')
+    return u if u.lstrip('-') in GEMPA_URUT else '-waktu'
+
+
+def _gempa_public_qs(start_date, end_date, saring=None, urut='-waktu'):
+    from django.db.models import F
     from qc_review.models import Event as QCEvent
-    return QCEvent.objects.filter(
+    qs = QCEvent.objects.filter(
         origin_time__date__gte=start_date,
         origin_time__date__lte=end_date,
-    ).order_by('-origin_time')
+    )
+    saring = saring or {}
+    for k, lookup in (('mag_min', 'magnitude__gte'), ('mag_max', 'magnitude__lte'),
+                      ('dalam_min', 'depth_km__gte'), ('dalam_max', 'depth_km__lte')):
+        if saring.get(k) is not None:
+            qs = qs.filter(**{lookup: saring[k]})
+    kolom = F(GEMPA_URUT[urut.lstrip('-')])
+    urutan = kolom.desc(nulls_last=True) if urut.startswith('-') else kolom.asc(nulls_last=True)
+    return qs.order_by(urutan, '-origin_time')
+
+
+def _angka_qs(v):
+    return f'{v:g}'
+
+
+def _gempa_public_qs_string(start_date, end_date, saring, urut=None):
+    from urllib.parse import urlencode
+    q = {'start': start_date.isoformat(), 'end': end_date.isoformat()}
+    q.update({k: _angka_qs(v) for k, v in saring.items() if v is not None})
+    if urut and urut != '-waktu':
+        q['urut'] = urut
+    return urlencode(q)
 
 
 def gempa_public_csv(request):
@@ -630,6 +678,7 @@ def gempa_public_csv(request):
     from django.http import HttpResponse
 
     start_date, end_date = _gempa_public_range(request)
+    saring, urut = _gempa_public_saring(request), _gempa_public_urut(request)
     wit = zoneinfo.ZoneInfo('Asia/Jayapura')
     resp = HttpResponse(content_type='text/csv; charset=utf-8')
     resp['Content-Disposition'] = (f'attachment; filename="gempa-{start_date:%Y%m%d}-{end_date:%Y%m%d}.csv"')
@@ -637,7 +686,7 @@ def gempa_public_csv(request):
     w = csv.writer(resp)
     w.writerow(['event_id', 'waktu_utc', 'waktu_wit', 'lintang', 'bujur', 'kedalaman_km',
                 'magnitudo', 'tipe_magnitudo', 'lokasi'])
-    for e in _gempa_public_qs(start_date, end_date).only(
+    for e in _gempa_public_qs(start_date, end_date, saring, urut).only(
             'public_id', 'origin_time', 'latitude', 'longitude', 'depth_km',
             'magnitude', 'magnitude_type', 'region').iterator():
         w.writerow([
@@ -661,7 +710,8 @@ def gempa_public(request):
 
     start_date, end_date = _gempa_public_range(request)
     melebihi_batas = _gempa_public_melebihi(request)
-    qs = _gempa_public_qs(start_date, end_date)
+    saring, urut = _gempa_public_saring(request), _gempa_public_urut(request)
+    qs = _gempa_public_qs(start_date, end_date, saring, urut)
     paginator = Paginator(qs, 20)
     page_obj = paginator.get_page(request.GET.get('page', 1))
 
@@ -685,7 +735,12 @@ def gempa_public(request):
     felt_qs = FeltEarthquake.objects.filter(
         event_datetime__date__gte=start_date,
         event_datetime__date__lte=end_date,
-    ).values('latitude', 'longitude', 'magnitude', 'depth_km', 'wilayah', 'dirasakan', 'event_datetime')
+    )
+    for k, lookup in (('mag_min', 'magnitude__gte'), ('mag_max', 'magnitude__lte'),
+                      ('dalam_min', 'depth_km__gte'), ('dalam_max', 'depth_km__lte')):
+        if saring[k] is not None:
+            felt_qs = felt_qs.filter(**{lookup: saring[k]})
+    felt_qs = felt_qs.values('latitude', 'longitude', 'magnitude', 'depth_km', 'wilayah', 'dirasakan', 'event_datetime')
     felt_json = json.dumps([
         {
             'lat':       f['latitude'],
@@ -707,6 +762,15 @@ def gempa_public(request):
         'events_json': events_json,
         'felt_json':   felt_json,
         'melebihi_batas': melebihi_batas,
+        'saring': {k: (_angka_qs(v) if v is not None else '') for k, v in saring.items()},
+        'ada_saring': any(v is not None for v in saring.values()),
+        'urut': urut,
+        # tautan judul kolom: klik pertama terbesar/terbaru dulu, klik lagi membalik
+        'urut_link': {c: _gempa_public_qs_string(start_date, end_date, saring,
+                                                 c if urut == '-' + c else '-' + c) for c in GEMPA_URUT},
+        'pager_qs': _gempa_public_qs_string(start_date, end_date, saring, urut),
+        'csv_qs': _gempa_public_qs_string(start_date, end_date, saring, urut),
+        'reset_qs': _gempa_public_qs_string(start_date, end_date, {}, None),
     })
 
 
