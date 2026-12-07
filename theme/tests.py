@@ -233,7 +233,11 @@ class GempaPublicCsvTest(TestCase):
 
     def _csv(self, **params):
         import csv, io
-        resp = self.client.get(reverse('gempa_public_csv'), params)
+        from urllib.parse import urlencode
+        minta = self.client.post(reverse('gempa_public_csv_minta'),
+                                 {'email': 'Pengguna@Contoh.com', 'qs': urlencode(params)})
+        self.assertEqual(minta.status_code, 303)
+        resp = self.client.get(minta['Location'])
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp['Content-Type'].startswith('text/csv'))
         teks = resp.content.decode('utf-8-sig')
@@ -258,7 +262,7 @@ class GempaPublicCsvTest(TestCase):
 
     def test_button_on_page_keeps_dates(self):
         page = self.client.get(reverse('gempa_public'), {'start': '2026-11-01', 'end': '2026-11-20'})
-        self.assertContains(page, reverse('gempa_public_csv') + '?start=2026-11-01&amp;end=2026-11-20')
+        self.assertContains(page, 'name="qs" value="start=2026-11-01&amp;end=2026-11-20"')
         self.assertContains(page, 'Export CSV')
 
 
@@ -488,6 +492,48 @@ class GempaPublicSaringUrutTest(TestCase):
         self.assertIn('urut=mag', r.context['urut_link']['mag'])                 # klik lagi membalik
         self.assertIn('urut=-dalam', r.context['urut_link']['dalam'])
         self.assertContains(r, 'aria-sort="descending"')
-        resp = self.client.get(reverse('gempa_public_csv') + '?' + r.context['csv_qs'])
+        minta = self.client.post(reverse('gempa_public_csv_minta'), {'email': 'a@b.co', 'qs': r.context['csv_qs']})
+        resp = self.client.get(minta['Location'])
         rows = list(csv.reader(io.StringIO(resp.content.decode('utf-8-sig'))))
         self.assertEqual([x[0] for x in rows[1:]], ['e_b', 'e_c'])
+
+
+
+class GempaCsvEmailTest(TestCase):
+    """Export CSV /gempa/ hanya setelah email diisi di pop-up; unduhan tercatat."""
+
+    def test_tanpa_token_kembali_ke_popup(self):
+        r = self.client.get(reverse('gempa_public_csv'), {'start': '2026-11-01', 'end': '2026-11-20'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r['Location'], reverse('gempa_public') + '?start=2026-11-01&end=2026-11-20&unduh=1')
+        r = self.client.get(reverse('gempa_public_csv'), {'t': 'palsu'})
+        self.assertIn('unduh=1', r['Location'])
+        page = self.client.get(r['Location'])
+        self.assertContains(page, 'id="csv-email"')
+        self.assertContains(page, 'bukaCsvEmail();')
+
+    def test_email_tercatat_dan_unduh(self):
+        from theme.models import GempaCsvUnduhan
+        qs = 'start=2026-11-01&end=2026-11-20&mag_min=4&urut=-mag'
+        r = self.client.post(reverse('gempa_public_csv_minta'), {'email': ' Ani@Contoh.COM ', 'qs': qs})
+        self.assertEqual(r.status_code, 303)
+        u = GempaCsvUnduhan.objects.get()
+        self.assertEqual((u.email, str(u.tanggal_mulai), str(u.tanggal_akhir)), ('ani@contoh.com', '2026-11-01', '2026-11-20'))
+        self.assertEqual(u.filter, 'mag_min=4&urut=-mag')
+        csv = self.client.get(r['Location'])
+        self.assertEqual(csv.status_code, 200)
+        self.assertTrue(csv['Content-Type'].startswith('text/csv'))
+
+    def test_email_tidak_valid(self):
+        from theme.models import GempaCsvUnduhan
+        r = self.client.post(reverse('gempa_public_csv_minta'), {'email': 'bukan-email', 'qs': 'start=2026-11-01'})
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(r['Location'].endswith('start=2026-11-01&unduh=email'))
+        self.assertEqual(GempaCsvUnduhan.objects.count(), 0)
+        self.assertContains(self.client.get(r['Location']), 'Alamat email tidak valid')
+
+    def test_token_kedaluwarsa(self):
+        from unittest import mock
+        r = self.client.post(reverse('gempa_public_csv_minta'), {'email': 'a@b.co', 'qs': ''})
+        with mock.patch('theme.views.GEMPA_CSV_TOKEN_DETIK', -1):
+            self.assertEqual(self.client.get(r['Location']).status_code, 302)

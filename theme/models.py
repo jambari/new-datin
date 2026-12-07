@@ -27,3 +27,24 @@ class ActivityLog(models.Model):
 
     def __str__(self):
         return f"[{self.timestamp:%Y-%m-%d %H:%M}] {self.username} — {self.get_action_display()} {self.description}"
+
+
+class GempaCsvUnduhan(models.Model):
+    """Catatan unduhan Export CSV di halaman publik /gempa/: siapa (email), data apa (rentang + filter), kapan.
+
+    Email diminta lewat pop-up sebelum unduhan; tidak diverifikasi. Dipakai untuk statistik pengguna data.
+    """
+    email = models.EmailField('email')
+    tanggal_mulai = models.DateField('tanggal mulai')
+    tanggal_akhir = models.DateField('tanggal akhir')
+    filter = models.CharField('filter dan urutan', max_length=300, blank=True)
+    ip_address = models.GenericIPAddressField('alamat IP', null=True, blank=True)
+    waktu = models.DateTimeField('waktu', auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-waktu']
+        verbose_name = 'Unduhan CSV gempa'
+        verbose_name_plural = 'Unduhan CSV gempa'
+
+    def __str__(self):
+        return f'{self.email} · {self.tanggal_mulai}–{self.tanggal_akhir}'

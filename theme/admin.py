@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import ActivityLog
+from .models import ActivityLog, GempaCsvUnduhan
 
 
 @admin.register(ActivityLog)
@@ -19,3 +19,14 @@ class ActivityLogAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return request.user.is_superuser
+
+
+@admin.register(GempaCsvUnduhan)
+class GempaCsvUnduhanAdmin(admin.ModelAdmin):
+    list_display = ('waktu', 'email', 'tanggal_mulai', 'tanggal_akhir', 'filter', 'ip_address')
+    search_fields = ('email',)
+    date_hierarchy = 'waktu'
+    readonly_fields = ('email', 'tanggal_mulai', 'tanggal_akhir', 'filter', 'ip_address', 'waktu')
+
+    def has_add_permission(self, request):
+        return False

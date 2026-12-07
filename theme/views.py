@@ -5,6 +5,8 @@ from django.conf import settings
 from django.utils import timezone
 from django.db.models import Sum, Max, Count
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
+from django.urls import reverse
 from django.core.cache import cache
 import datetime
 import time
@@ -663,6 +665,15 @@ def _angka_qs(v):
     return f'{v:g}'
 
 
+def _gempa_saring_string(saring, urut=None):
+    """Filter magnitudo/kedalaman + urutan saja (tanpa tanggal), mis. 'mag_min=4&urut=-mag'."""
+    from urllib.parse import urlencode
+    q = {k: _angka_qs(v) for k, v in saring.items() if v is not None}
+    if urut and urut != '-waktu':
+        q['urut'] = urut
+    return urlencode(q)
+
+
 def _gempa_public_qs_string(start_date, end_date, saring, urut=None):
     from urllib.parse import urlencode
     q = {'start': start_date.isoformat(), 'end': end_date.isoformat()}
@@ -672,10 +683,66 @@ def _gempa_public_qs_string(start_date, end_date, saring, urut=None):
     return urlencode(q)
 
 
+GEMPA_CSV_SALT = 'gempa-csv-unduh'
+GEMPA_CSV_TOKEN_DETIK = 600
+
+
+def _gempa_csv_qs_tanpa_token(request):
+    q = request.GET.copy()
+    q.pop('t', None)
+    q.pop('unduh', None)
+    return q.urlencode()
+
+
+@require_POST
+def gempa_public_csv_minta(request):
+    """Pop-up Export CSV: catat email, lalu teruskan ke CSV dengan token bertanda tangan (10 menit)."""
+    from django.core import signing
+    from django.core.exceptions import ValidationError
+    from django.core.validators import validate_email
+    from django.http import HttpResponseRedirect, QueryDict
+    from logbook.access import client_ip
+    from .models import GempaCsvUnduhan
+
+    qs = (request.POST.get('qs') or '')[:600]
+    kembali = reverse('gempa_public') + '?' + qs
+    email = (request.POST.get('email') or '').strip().lower()[:254]
+    try:
+        validate_email(email)
+    except ValidationError:
+        return HttpResponseRedirect(kembali + ('&' if qs else '') + 'unduh=email')
+    q = QueryDict(qs, mutable=True)
+    for k in ('t', 'unduh', 'page'):
+        q.pop(k, None)
+
+    class _R:                                   # _gempa_public_range/_saring membaca request.GET
+        GET = q
+    start_date, end_date = _gempa_public_range(_R)
+    saring, urut = _gempa_public_saring(_R), _gempa_public_urut(_R)
+    ip = client_ip(request)
+    u = GempaCsvUnduhan.objects.create(
+        email=email, tanggal_mulai=start_date, tanggal_akhir=end_date,
+        filter=_gempa_saring_string(saring, urut),
+        ip_address=str(ip) if ip else None)
+    token = signing.dumps(u.pk, salt=GEMPA_CSV_SALT)
+    tujuan = reverse('gempa_public_csv') + '?' + _gempa_public_qs_string(start_date, end_date, saring, urut)
+    return HttpResponseRedirect(f'{tujuan}&t={token}', status=303)
+
+
 def gempa_public_csv(request):
-    """Tombol "Export CSV" di /gempa/: semua gempa pada rentang tanggal yang sedang ditampilkan."""
+    """Tombol "Export CSV" di /gempa/: semua gempa pada rentang tanggal yang sedang ditampilkan.
+
+    Hanya dengan token dari gempa_public_csv_minta (email sudah diisi); tanpa token diarahkan ke pop-up email.
+    """
     import csv
-    from django.http import HttpResponse
+    from django.core import signing
+    from django.http import HttpResponse, HttpResponseRedirect
+
+    try:
+        signing.loads(request.GET.get('t', ''), salt=GEMPA_CSV_SALT, max_age=GEMPA_CSV_TOKEN_DETIK)
+    except signing.BadSignature:
+        qs = _gempa_csv_qs_tanpa_token(request)
+        return HttpResponseRedirect(reverse('gempa_public') + '?' + qs + ('&' if qs else '') + 'unduh=1')
 
     start_date, end_date = _gempa_public_range(request)
     saring, urut = _gempa_public_saring(request), _gempa_public_urut(request)

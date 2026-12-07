@@ -129,6 +129,25 @@
   .range-alert-head { background: #d97706; color: #fff; font-weight: 700; padding: 0.7rem 1rem; font-size: 0.9rem; }
   .range-alert-body { padding: 1rem; font-size: 0.88rem; line-height: 1.5; color: var(--ink); }
   .range-alert-foot { padding: 0 1rem 0.9rem; text-align: right; }
+  #csv-email { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(15,23,42,0.45);
+               align-items: center; justify-content: center; padding: 1rem; }
+  #csv-email .ce-box { background: #fff; width: min(440px, 100%); border-radius: 12px; overflow: hidden;
+                       box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+  #csv-email .ce-head { background: #15803d; color: #fff; font-weight: 700; padding: 0.75rem 1rem; font-size: 0.92rem; }
+  #csv-email form { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  #csv-email .ce-info { font-size: 0.82rem; color: var(--ink); line-height: 1.5; margin: 0; }
+  #csv-email .ce-info small { color: var(--muted); display: block; margin-top: 2px; }
+  #csv-email label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+  #csv-email input[type=email] { width: 100%; box-sizing: border-box; padding: 0.5rem 0.65rem; border: 1px solid #d1d5db;
+                                 border-radius: 6px; font-size: 0.9rem; color: var(--ink); background: #fff; color-scheme: light; }
+  #csv-email input[type=email]:focus { outline: none; border-color: #15803d; box-shadow: 0 0 0 3px rgba(21,128,61,0.15); }
+  #csv-email .ce-err { color: #b91c1c; font-size: 0.8rem; margin: 0; }
+  #csv-email .ce-priv { font-size: 0.72rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  #csv-email .ce-foot { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.2rem; }
+  #csv-email .ce-foot button { padding: 0.45rem 1.1rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+  #csv-email .ce-batal { background: #fff; border-color: #d1d5db !important; color: var(--ink); }
+  #csv-email .ce-unduh { background: #15803d; color: #fff; }
+  #csv-email .ce-unduh:hover { background: #166534; }
   .range-alert-foot button { padding: 0.4rem 1.2rem; background: var(--blue); color: #fff; border: none;
                              border-radius: 6px; font-weight: 600; cursor: pointer; }
 
@@ -362,6 +381,27 @@
   </div>
 </div>
 
+<div id="csv-email" role="dialog" aria-modal="true" aria-labelledby="csv-email-title"
+     onclick="if (event.target === this) tutupCsvEmail()">
+  <div class="ce-box">
+    <div class="ce-head" id="csv-email-title">⬇ Unduh data gempa (CSV)</div>
+    <form method="post" action="{% url 'gempa_public_csv_minta' %}" id="csv-email-form">
+      {% csrf_token %}
+      <input type="hidden" name="qs" value="{{ csv_qs }}">
+      <p class="ce-info"><b>{{ page_obj.paginator.count }} event</b>, {{ start_date|date:"d M Y" }} — {{ end_date|date:"d M Y" }}
+        <small>Masukkan alamat email Anda untuk mengunduh. Unduhan dimulai setelah Anda menekan tombol Unduh.</small></p>
+      <label for="csv-email-in">Alamat email</label>
+      <input type="email" id="csv-email-in" name="email" required maxlength="254" autocomplete="email" placeholder="nama@contoh.com">
+      {% if request.GET.unduh == 'email' %}<p class="ce-err" role="alert">Alamat email tidak valid. Periksa kembali.</p>{% endif %}
+      <p class="ce-priv">Email dicatat bersama rentang data yang diunduh untuk statistik pengguna data Stasiun Geofisika Kelas I Jayapura, dan tidak dibagikan ke pihak lain.</p>
+      <div class="ce-foot">
+        <button type="button" class="ce-batal" onclick="tutupCsvEmail()">Batal</button>
+        <button type="submit" class="ce-unduh">Unduh CSV</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <footer id="site-footer">
   <span>© {% now "Y" %} Stasiun Geofisika Kelas I Jayapura — BMKG</span>
 </footer>
@@ -374,6 +414,20 @@ function showRangeAlert() {
   document.getElementById('range-alert-ok').focus();
 }
 function closeRangeAlert() { document.getElementById('range-alert').style.display = 'none'; }
+/* ── pop-up email sebelum Export CSV ── */
+function bukaCsvEmail() {
+  var m = document.getElementById('csv-email'), inp = document.getElementById('csv-email-in');
+  try { if (!inp.value) inp.value = localStorage.getItem('gempa:csv-email') || ''; } catch (e) {}
+  m.style.display = 'flex';
+  inp.focus(); inp.select();
+}
+function tutupCsvEmail() { document.getElementById('csv-email').style.display = 'none'; }
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') tutupCsvEmail(); });
+document.getElementById('csv-email-form').addEventListener('submit', function () {
+  var inp = document.getElementById('csv-email-in');
+  try { localStorage.setItem('gempa:csv-email', inp.value.trim()); } catch (e) {}
+  setTimeout(tutupCsvEmail, 400);          // unduhan berjalan; halaman tetap di sini
+});
 document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeRangeAlert(); });
 (function(){
   var s = document.getElementById('inp-start');
@@ -393,7 +447,11 @@ document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') clos
   e.addEventListener('change', cek);
   form.addEventListener('submit', function(ev){ if (melebihi()) { ev.preventDefault(); showRangeAlert(); } });
   var csv = document.querySelector('.btn-csv');
-  if (csv) csv.addEventListener('click', function(ev){ if (melebihi()) { ev.preventDefault(); showRangeAlert(); } });
+  if (csv) csv.addEventListener('click', function(ev){
+    ev.preventDefault();
+    if (melebihi()) showRangeAlert(); else bukaCsvEmail();
+  });
+  {% if request.GET.unduh %}bukaCsvEmail();{% endif %}
   {% if melebihi_batas %}showRangeAlert();{% endif %}
 })();
 
