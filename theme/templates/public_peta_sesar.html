@@ -36,6 +36,12 @@
   #ps-map { width:100%; height:78vh; min-height:480px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
             background:var(--soft); }
 
+  .ps-lbl { background:none; border:0; }
+  .ps-lbl span { display:block; white-space:nowrap; font:600 11px/16px system-ui,-apple-system,sans-serif; color:#111827;
+                 text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff; cursor:pointer; text-align:center; }
+  .ps-lbl span:hover, .ps-lbl.aktif span { color:#b91c1c; }
+  [data-theme="dark"] .ps-lbl span { color:#f1f5f9; text-shadow:0 0 2px #0f172a,0 0 2px #0f172a,0 0 3px #0f172a,0 0 4px #0f172a; }
+  [data-theme="dark"] .ps-lbl span:hover, [data-theme="dark"] .ps-lbl.aktif span { color:#fca5a5; }
   .leaflet-tooltip.ps-tip { font-size:.78rem; font-weight:600; padding:3px 8px; border-radius:6px; }
   .ps-legend { background:var(--card); padding:.55rem .75rem; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.18);
                font-size:.74rem; line-height:1.7; color:var(--ink); }
@@ -45,8 +51,15 @@
   .ps-legend .bx { height:10px; border:1px dashed var(--mega); background:rgba(124,58,237,.12); }
   .ps-legend .dt { width:10px; height:10px; border-radius:50%; background:#f97316; border:1.5px solid #7c2d12; margin:0 11px 0 4px; }
 
-  .leaflet-popup-content { margin:12px 14px; }
-  .ps-pop { width:330px; max-width:calc(100vw - 90px); font-size:.8rem; color:var(--ink); }
+  /* kotak spesifikasi melayang (pengganti popup Leaflet: selalu utuh di dalam peta) */
+  #ps-kotak { position:absolute; z-index:800; display:none; width:340px; max-width:calc(100% - 20px); overflow:auto;
+              background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px;
+              box-shadow:0 10px 30px rgba(15,23,42,.28); padding:12px 14px; box-sizing:border-box; }
+  #ps-kotak.tahan { border-color:var(--blue); }
+  #ps-kotak .tutup { position:absolute; top:6px; right:8px; border:0; background:none; font-size:18px; line-height:1;
+                     color:var(--muted); cursor:pointer; padding:2px 4px; }
+  #ps-kotak .tutup:hover { color:var(--ink); }
+  .ps-pop { font-size:.8rem; color:var(--ink); padding-right:10px; }
   .ps-pop h3 { font-size:.98rem; margin:0; line-height:1.3; }
   .ps-pop .seg { color:var(--muted); font-size:.75rem; margin:2px 0 8px; }
   .ps-chip { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.7rem; font-weight:600; color:#fff; }
@@ -87,9 +100,8 @@
   /* ── mode gelap: kontrol, popup, tooltip Leaflet ── */
   [data-theme="dark"] .ps-gm .m { color:#fb923c; }
   [data-theme="dark"] .ps-ts { background:#1e3a5f; color:#93c5fd; }
-  [data-theme="dark"] #ps-map .leaflet-popup-content-wrapper,
-  [data-theme="dark"] #ps-map .leaflet-popup-tip { background:#1e293b; color:var(--ink); box-shadow:0 3px 14px rgba(0,0,0,.6); }
-  [data-theme="dark"] #ps-map .leaflet-popup-close-button { color:#94a3b8; }
+  [data-theme="dark"] #ps-kotak { box-shadow:0 10px 30px rgba(0,0,0,.6); border-color:#334155; }
+  [data-theme="dark"] #ps-kotak.tahan { border-color:#60a5fa; }
   [data-theme="dark"] #ps-map .leaflet-tooltip { background:#0f172a; color:#f1f5f9; border-color:#334155; }
   [data-theme="dark"] #ps-map .leaflet-tooltip-top:before { border-top-color:#334155; }
   [data-theme="dark"] #ps-map .leaflet-bar a,
@@ -106,8 +118,8 @@
 <div class="ps-wrap ps-atas">
   <h1 class="ps-title">Peta Sesar di Indonesia</h1>
   <p class="ps-sub">{{ jumlah_sesar }} sesar aktif ({{ jumlah_segmen }} segmen) dan zona megathrust dari model sumber gempa
-    PuSGeN 2024. Arahkan kursor ke garis sesar untuk melihat namanya, lalu klik untuk membuka spesifikasi, perkiraan
-    guncangan, dan riwayat gempa merusak di sekitarnya.</p>
+    PuSGeN 2024. Nama sesar tampil di peta (makin banyak saat diperbesar). Arahkan kursor ke garis atau nama sesar
+    untuk melihat spesifikasi, perkiraan guncangan, dan riwayat gempa merusak di sekitarnya; klik agar kotaknya tetap terbuka.</p>
 
   <div class="ps-bar">
     <label class="ps-cari">
@@ -115,7 +127,7 @@
       <input id="ps-cari" list="ps-nama" type="search" placeholder="Cari sesar, mis. Sorong, Palu Koro, Lembang…" aria-label="Cari sesar" autocomplete="off">
       <datalist id="ps-nama"></datalist>
     </label>
-    <span class="ps-hint">Garis tipis sulit disentuh? Perbesar peta, atau ketuk di dekat garis.</span>
+    <span class="ps-hint">Di ponsel: ketuk garis atau nama sesar.</span>
   </div>
 </div>
 
@@ -243,7 +255,63 @@
         .addTo(sorot);
     });
   }
-  map.on('popupclose', function () { sorot.clearLayers(); resetSorot(); });
+  /* ── kotak spesifikasi: terbuka saat hover, tetap terbuka saat kursor di atasnya, klik = tahan ── */
+  var kotak = L.DomUtil.create('div', '', map.getContainer());
+  kotak.id = 'ps-kotak';
+  kotak.setAttribute('role', 'dialog');
+  L.DomEvent.disableClickPropagation(kotak);
+  L.DomEvent.disableScrollPropagation(kotak);
+  var tahan = false, kunciPop = null, jangkar = null, tutupT = null, bukaT = null;
+
+  function letakkan() {
+    if (!jangkar || kotak.style.display === 'none') return;
+    var ukuran = map.getSize(), p = map.latLngToContainerPoint(jangkar), JARAK = 16, TEPI = 10;
+    kotak.style.maxHeight = (ukuran.y - 2 * TEPI) + 'px';
+    var w = kotak.offsetWidth, h = kotak.offsetHeight;
+    var x = p.x + JARAK;                                           // utamakan kanan titik
+    if (x + w > ukuran.x - TEPI) x = p.x - JARAK - w;             // tidak muat: kiri
+    if (x < TEPI) x = Math.max(TEPI, Math.min(ukuran.x - w - TEPI, p.x - w / 2));
+    var y = Math.max(TEPI, Math.min(ukuran.y - h - TEPI, p.y - h / 2));
+    kotak.style.left = x + 'px';
+    kotak.style.top = y + 'px';
+  }
+  function bukaKotak(kunci, latlng, html, pks, nama, pin) {
+    clearTimeout(tutupT); clearTimeout(bukaT);
+    if (tahan && !pin && kunciPop !== kunci) return;      // kotak yang ditahan tidak diganti oleh hover
+    if (kunciPop !== kunci || kotak.style.display === 'none') {
+      kotak.innerHTML = '<button type="button" class="tutup" aria-label="Tutup">×</button>' + html;
+      kotak.querySelector('.tutup').addEventListener('click', tutupKotak);
+      kotak.scrollTop = 0;
+      kotak.style.display = 'block';
+      jangkar = latlng; kunciPop = kunci;
+      letakkan();
+      tandaiGempa(pks);
+      if (nama) soroti(nama); else resetSorot();
+    }
+    if (pin) { tahan = true; kotak.classList.add('tahan'); }
+  }
+  function tutupKotak() {
+    clearTimeout(tutupT); clearTimeout(bukaT);
+    kotak.style.display = 'none';
+    kotak.classList.remove('tahan');
+    tahan = false; kunciPop = null; jangkar = null;
+    sorot.clearLayers(); resetSorot(); tandaiLabel(null);
+  }
+  function hoverKotak(kunci, latlng, html, pks, nama) {
+    clearTimeout(tutupT); clearTimeout(bukaT);
+    bukaT = setTimeout(function () { bukaKotak(kunci, latlng, html, pks, nama, false); }, 120);
+  }
+  function jadwalTutup() {
+    clearTimeout(bukaT);
+    if (tahan) return;
+    clearTimeout(tutupT);
+    tutupT = setTimeout(tutupKotak, 350);
+  }
+  kotak.addEventListener('mouseenter', function () { clearTimeout(tutupT); });
+  kotak.addEventListener('mouseleave', jadwalTutup);
+  map.on('move zoom resize', letakkan);
+  map.on('click', function () { if (kotak.style.display !== 'none') tutupKotak(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupKotak(); });
 
   /* ── sesar aktif ── */
   var fitur = indoFaults[0].features;
@@ -289,11 +357,9 @@
     if (aktif === nama) return;
     resetSorot();
     aktif = nama;
+    tandaiLabel(nama);
     (perNama[nama] || []).forEach(function (l) { l.setStyle({ weight: 5, opacity: 1 }); l.bringToFront(); });
   }
-  var popupTerbuka = false;
-  map.on('popupopen', function () { popupTerbuka = true; });
-  map.on('popupclose', function () { popupTerbuka = false; });
 
   /* ── megathrust & palung ── */
   var mega = L.geoJSON(MEGA, {
@@ -305,14 +371,13 @@
       layer.on('mouseover', function () { layer.setStyle({ fillOpacity: 0.18, weight: 2 }); });
       layer.on('mouseout', function () { layer.setStyle({ fillOpacity: 0.08, weight: 1 }); });
       layer.on('click', function (e) {
-        L.popup({ maxWidth: 360 }).setLatLng(e.latlng).setContent(
+        bukaKotak('mega' + p.n, e.latlng,
           '<div class="ps-pop"><h3>' + esc(p.n) + '</h3><div class="seg">Zona sumber gempa megathrust · PuSGeN 2024</div>' +
           '<span class="ps-chip" style="background:' + TERANG.mega + '">megathrust (subduksi)</span>' +
           '<p style="margin:8px 0 0;line-height:1.5">Bidang kontak antara lempeng samudra yang menunjam dan lempeng di atasnya. ' +
           'Gempa di zona ini dapat sangat besar dan membangkitkan tsunami.</p>' +
           '<div class="judul">Gempa merusak berepisenter di zona ini · ' + p.g.length + ' kejadian</div>' +
-          daftarGempa(p.g.map(function (pk) { return { pk: pk }; }), null) + '</div>').openOn(map);
-        tandaiGempa(p.g);
+          daftarGempa(p.g.map(function (pk) { return { pk: pk }; }), null) + '</div>', p.g, null, true);
       });
     },
   }).addTo(map);
@@ -321,22 +386,73 @@
     onEachFeature: function (f, layer) {
       var i = f.properties._i, s = INFO.sesar[i];
       (perNama[s.n] = perNama[s.n] || []).push(layer);
-      layer.bindTooltip(esc(s.n) + (s.s ? ' <span style="font-weight:400">· ' + esc(s.s) + '</span>' : ''),
-                        { sticky: true, direction: 'top', className: 'ps-tip', offset: [0, -6] });
-      layer.on('mouseover', function () { if (!popupTerbuka) soroti(s.n); });
-      layer.on('mouseout', function () { if (!popupTerbuka) resetSorot(); });
+      var pks = s.g.map(function (x) { return x[0]; });
+      layer.on('mouseover', function (e) { hoverKotak('s' + i, e.latlng, popupSesar(i), pks, s.n); });
+      layer.on('mouseout', jadwalTutup);
       layer.on('click', function (e) {
         L.DomEvent.stopPropagation(e);
-        layer.closeTooltip();
-        L.popup({ maxWidth: 360, autoPanPadding: [30, 30] }).setLatLng(e.latlng).setContent(popupSesar(i)).openOn(map);
-        soroti(s.n);
-        tandaiGempa(s.g.map(function (x) { return x[0]; }));
+        bukaKotak('s' + i, e.latlng, popupSesar(i), pks, s.n, true);
       });
     },
   }).addTo(map);
 
   var palung = L.pusgenLayer(subDuksi, { pane: 'palung', interactive: false,
     style: { color: WARNA.palung, weight: 1.8, opacity: 0.85 } }).addTo(map);
+
+  /* ── label nama sesar (permanen; yang bertabrakan disembunyikan, prioritas Mmaks lalu panjang) ── */
+  map.createPane('label').style.zIndex = 450;
+  var ukur = document.createElement('canvas').getContext('2d');
+  ukur.font = '600 11px system-ui, -apple-system, sans-serif';
+  var labelGrup = L.layerGroup().addTo(map), labelPerNama = {};
+  var label = Object.keys(perNama).map(function (n) {
+    var ls = perNama[n], wakil = ls[0], total = 0, mmax = 0;
+    ls.forEach(function (l) {
+      var x = INFO.sesar[l.feature.properties._i];
+      total += x.p || 0; mmax = Math.max(mmax, x.m || 0);
+      if ((x.p || 0) > (INFO.sesar[wakil.feature.properties._i].p || 0)) wakil = l;
+    });
+    var ll = wakil.getLatLngs(), pts = Array.isArray(ll[0]) ? ll[0] : ll;
+    var titik = pts[Math.floor(pts.length / 2)], i = wakil.feature.properties._i;
+    var w = Math.ceil(ukur.measureText(n).width) + 6;
+    var m = L.marker(titik, {
+      pane: 'label', keyboard: false, riseOnHover: true,
+      icon: L.divIcon({ className: 'ps-lbl', html: '<span>' + esc(n) + '</span>', iconSize: [w, 16], iconAnchor: [w / 2, 19] }),
+    });
+    var pks = INFO.sesar[i].g.map(function (x) { return x[0]; });
+    m.on('mouseover', function () { hoverKotak('s' + i, titik, popupSesar(i), pks, n); });
+    m.on('mouseout', jadwalTutup);
+    m.on('click', function () { bukaKotak('s' + i, titik, popupSesar(i), pks, n, true); });
+    var o = { n: n, ll: titik, w: w, prio: mmax * 10000 + total, m: m };
+    labelPerNama[n] = o;
+    return o;
+  }).sort(function (a, b) { return b.prio - a.prio; });
+
+  function aturLabel() {
+    var tampil = map.hasLayer(sesar), b = map.getBounds().pad(0.05), kotak = [];
+    label.forEach(function (o) {
+      var ok = false;
+      if (tampil && b.contains(o.ll)) {
+        var p = map.latLngToContainerPoint(o.ll);
+        var k = [p.x - o.w / 2 - 3, p.y - 21, p.x + o.w / 2 + 3, p.y - 1];
+        ok = !kotak.some(function (q) { return k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1]; });
+        if (ok) kotak.push(k);
+      }
+      if (ok && !labelGrup.hasLayer(o.m)) labelGrup.addLayer(o.m);
+      else if (!ok && labelGrup.hasLayer(o.m)) labelGrup.removeLayer(o.m);
+    });
+  }
+  function tandaiLabel(n) {
+    label.forEach(function (o) {
+      var el = o.m.getElement();
+      if (el) el.classList.toggle('aktif', o.n === n);
+    });
+    if (n && labelPerNama[n] && !labelGrup.hasLayer(labelPerNama[n].m)) {
+      labelGrup.addLayer(labelPerNama[n].m);              // sesar terpilih selalu berlabel
+      labelPerNama[n].m.getElement().classList.add('aktif');
+    }
+  }
+  map.on('zoomend moveend overlayadd overlayremove', aturLabel);
+  aturLabel();
 
   L.control.layers(null, {
     'Sesar aktif': sesar, 'Zona megathrust': mega, 'Palung subduksi': palung,
@@ -385,8 +501,8 @@
     if (!ls) return false;
     var b = L.latLngBounds([]);
     ls.forEach(function (l) { b.extend(l.getBounds()); });
-    map.closePopup();
-    map.fitBounds(b, { padding: [40, 40], maxZoom: 9 });
+    tutupKotak();
+    map.fitBounds(b, { padding: [40, 40], maxZoom: 9, animate: false });
     var l = ls[0], ll = l.getLatLngs(), pts = Array.isArray(ll[0]) ? ll[0] : ll;
     var titik = pts[Math.floor(pts.length / 2)];
     setTimeout(function () { l.fire('click', { latlng: titik }); }, 350);
