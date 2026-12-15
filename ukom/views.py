@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 from logbook.access import client_ip
 from utilitas.views import _abs, _interaktif, _ld, PENYEDIA
 
-from . import penilaian, peserta as psr, sertifikat as srt
+from . import pdf_pembahasan as pdfb, penilaian, peserta as psr, sertifikat as srt
 from .models import Paket, Percobaan, Sertifikat, Soal
 
 WARNA_JABATAN = {'analis_geofisika': '#b91c1c', 'analis_mk': '#0369a1', 'instrumentasi': '#7c3aed', 'pranata': '#0f766e'}
@@ -141,7 +141,8 @@ def selesai(request, nomor):
     except ValueError:
         return JsonResponse({'error': 'Format tidak valid.'}, status=400)
     p = get_object_or_404(Paket.objects.prefetch_related('soal'), nomor=nomor, terbit=True)
-    hasil = penilaian.nilai(p, isi.get('jawaban') if isinstance(isi, dict) else {})
+    jawaban = isi.get('jawaban') if isinstance(isi, dict) else {}
+    hasil = penilaian.nilai(p, jawaban)
     org = psr.peserta_sesi(request)
     if org:
         psr.simpan(org, p, psr.ringkas(hasil))
@@ -149,7 +150,20 @@ def selesai(request, nomor):
     else:
         psr.tunda(request, p, hasil)
         hasil['peserta'] = None
+    pilihan = {str(r['n']): r['pilih'] for r in hasil['rincian'] if r['pilih']}    # jawaban yang sudah dibersihkan
+    hasil['pdf'] = reverse('ukom:pembahasan_pdf', args=[p.nomor]) + '?t=' + pdfb.buat_token(pdfb.SALT_UKOM, p.nomor, pilihan)
     return JsonResponse(hasil)
+
+
+def pembahasan_pdf(request, nomor):
+    """PDF nilai, kunci, dan pembahasan dari jawaban di token `t` (dibuat `selesai`). Tidak menyimpan apa pun."""
+    d = pdfb.baca_token(pdfb.SALT_UKOM, request.GET.get('t'), nomor)
+    if d is None:
+        raise Http404('Tautan PDF tidak sah atau kedaluwarsa.')
+    p = get_object_or_404(Paket.objects.prefetch_related('soal'), nomor=nomor, terbit=True)
+    org = psr.peserta_sesi(request)
+    pdf = pdfb.buat_ukom(p, penilaian.nilai(p, d['j']), d, nama=org.nama if org else None, aksen=WARNA_JABATAN[p.jabatan])
+    return pdfb.respons_pdf(pdf, f'pembahasan-ukom-paket-{p.nomor:02d}.pdf')
 
 
 def _info_peserta(org, paket=None):

@@ -172,6 +172,7 @@ window.IELTS = (function () {
       ' dari tabel konversi skor IELTS Academic. Pembahasan tampil di bawah setiap soal' +
       (JENIS === 'listening' ? ', dan transkrip audio ada di setiap part.' : ', dan bukti jawabannya ditandai kuning di bacaan.') + '</div>' +
       '<div class="rinci">' + bagian.join('') + '</div><div class="aksi">' +
+      (h.pdf ? '<a class="ie-btn kecil" href="' + esc(h.pdf) + '" download>⤓ Unduh PDF kunci &amp; pembahasan</a>' : '') +
       '<label class="ie-toggle"><input type="checkbox" id="ie-salah"> Tampilkan hanya yang salah</label>' +
       '<button class="ie-btn ghost kecil" id="ie-ulang" type="button">Ulangi dari awal</button>' +
       '<a class="ie-btn kecil" href="' + root.dataset.ujian + '">Kembali ke Test ' + NOMOR + '</a></div>' +
@@ -186,7 +187,7 @@ window.IELTS = (function () {
     try {
       var semua = JSON.parse(localStorage.getItem('ielts:hasil') || '{}');
       semua[NOMOR] = semua[NOMOR] || {};
-      semua[NOMOR][JENIS] = {band: h.band, skor: h.skor, total: h.total, t: Date.now()};
+      semua[NOMOR][JENIS] = {band: h.band, skor: h.skor, total: h.total, t: Date.now(), pdf: h.pdf || ''};
       localStorage.setItem('ielts:hasil', JSON.stringify(semua));
       localStorage.removeItem(KDRAF);
     } catch (e) {}
@@ -218,6 +219,20 @@ window.IELTS = (function () {
         .then(function (j) { sertBox(j.peserta); }).catch(function () { location.reload(); });
     }});
   }
+
+  // ---- hasil terakhir: PDF pembahasan tetap bisa diunduh setelah halaman dimuat ulang ----
+  try {
+    var akhir = ((JSON.parse(localStorage.getItem('ielts:hasil') || '{}'))[NOMOR] || {})[JENIS], intro = document.getElementById('ie-intro');
+    if (akhir && akhir.pdf && intro) {
+      var tgl = new Date(akhir.t).toLocaleString('id-ID', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+      var box = document.createElement('div');
+      box.className = 'ie-sert'; box.id = 'ie-terakhir'; box.style.marginTop = '16px';
+      box.innerHTML = '<div class="n"><b>Hasil terakhir Anda: ' + akhir.skor + '/' + akhir.total + ' · Band ' + esc(akhir.band) +
+        '</b><small>Dikerjakan ' + esc(tgl) + '. Kunci jawaban dan pembahasan sesuai jawaban Anda tersedia dalam PDF.</small></div>' +
+        '<a class="ie-btn kecil" href="' + esc(akhir.pdf) + '" download>⤓ Unduh PDF pembahasan</a>';
+      intro.appendChild(box);
+    }
+  } catch (e) {}
 
   // ---- awal ----
   var d = draf();

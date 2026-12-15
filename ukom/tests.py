@@ -152,6 +152,24 @@ class ViewTest(TestCase):
         self.assertEqual(self.client.post(url, json.dumps({'x': 'a' * 40000}),
                                           content_type='application/json').status_code, 413)
 
+    def test_pdf_pembahasan(self):
+        buat_paket()
+        buat_paket(nomor=7)
+        d = self.client.post(reverse('ukom:selesai', args=[99]), json.dumps({'jawaban': {'1': 'C', '3': 'Z', '4': 'B'}}),
+                             content_type='application/json').json()
+        self.assertTrue(d['pdf'].startswith(reverse('ukom:pembahasan_pdf', args=[99]) + '?t='))
+        r = self.client.get(d['pdf'])               # tanpa sesi/cookie apa pun: cukup token di URL
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r['Content-Type'], 'application/pdf')
+        self.assertIn('attachment', r['Content-Disposition'])
+        self.assertTrue(r.content.startswith(b'%PDF'))
+        from . import pdf_pembahasan as pdfb
+        t = d['pdf'].split('?t=')[1]
+        self.assertEqual(pdfb.baca_token(pdfb.SALT_UKOM, t, 99)['j'], {'1': 'C', '4': 'B'})   # pilihan tak sah dibuang
+        self.assertEqual(self.client.get(d['pdf'] + 'x').status_code, 404)                    # token diubah
+        self.assertEqual(self.client.get(reverse('ukom:pembahasan_pdf', args=[7]) + '?t=' + t).status_code, 404)
+        self.assertEqual(self.client.get(reverse('ukom:pembahasan_pdf', args=[99])).status_code, 404)
+
     def test_tidak_terbit_404(self):
         p = buat_paket()
         p.terbit = False

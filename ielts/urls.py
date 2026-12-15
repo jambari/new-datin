@@ -13,4 +13,5 @@ urlpatterns = [
     path('utilitas/ielts/<int:nomor>/peserta/', views.status_peserta, name='status_peserta'),
     path('utilitas/ielts/<int:nomor>/<str:jenis>/', views.modul, name='modul'),
     path('utilitas/ielts/<int:nomor>/<str:jenis>/selesai/', views.selesai, name='selesai'),
+    path('utilitas/ielts/<int:nomor>/<str:jenis>/pembahasan.pdf', views.pembahasan_pdf, name='pembahasan_pdf'),
 ]

@@ -102,6 +102,21 @@ class ViewTest(TestCase):
         self.assertEqual(d['naskah'][0]['baris'], [{'nama': 'Agent', 'teks': 'The answer is Davenport.'}])
         self.assertEqual(self.client.post(url, 'bukan json', content_type='application/json').status_code, 400)
 
+    def test_pdf_pembahasan(self):
+        buat_modul()
+        jawab = {'1': 'Davenport', '2': 'four', '3': 'D', '4': 'A', '5': 'NOT GIVEN'}
+        d = self.client.post(reverse('ielts:selesai', args=[99, 'listening']), json.dumps({'jawaban': jawab}),
+                             content_type='application/json').json()
+        self.assertTrue(d['pdf'].startswith(reverse('ielts:pembahasan_pdf', args=[99, 'listening']) + '?t='))
+        r = self.client.get(d['pdf'])
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r['Content-Type'], 'application/pdf')
+        self.assertTrue(r.content.startswith(b'%PDF'))
+        t = d['pdf'].split('?t=')[1]
+        self.assertEqual(self.client.get(d['pdf'][:-3]).status_code, 404)                                  # token rusak
+        self.assertEqual(self.client.get(reverse('ielts:pembahasan_pdf', args=[99, 'reading']) + '?t=' + t).status_code, 404)
+        self.assertEqual(self.client.get(reverse('ielts:pembahasan_pdf', args=[99, 'writing']) + '?t=' + t).status_code, 404)
+
     def test_tidak_terbit_404(self):
         u, _ = buat_modul()
         u.terbit = False

@@ -38,6 +38,7 @@
         {% if sebelum %}<a class="uk-btn ghost kecil" href="{{ sebelum.get_absolute_url }}">← Paket {{ sebelum.nomor }}</a>{% endif %}
         {% if sesudah %}<a class="uk-btn ghost kecil" href="{{ sesudah.get_absolute_url }}">Paket {{ sesudah.nomor }} →</a>{% endif %}
       </div>
+      <div class="uk-sert" id="uk-terakhir" style="margin-top:14px" hidden></div>
       {% include 'ukom/_peserta.html' %}
       <p class="uk-catatan" style="margin-bottom:0">Latihan tidak resmi. Soal resmi uji kompetensi JF MKG disusun dan diselenggarakan Pusbin JF MKG.</p>
     </div>
@@ -240,6 +241,7 @@
       '</tbody></table></details>' +
       '<div id="uk-sert-box" style="margin-top:14px"></div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">' +
+      (h.pdf ? '<a class="uk-btn kecil" href="' + esc(h.pdf) + '" download>⤓ Unduh PDF kunci &amp; pembahasan</a>' : '') +
       '<label class="uk-catatan"><input type="checkbox" id="uk-salah"> Tampilkan hanya yang belum benar / belum 5 poin</label>' +
       '<button class="uk-btn ghost kecil" id="uk-ulang" type="button">Ulangi paket ini</button>' +
       '<a class="uk-btn kecil" href="' + '{% url "ukom:index" %}' + '">Paket lain</a></div></div>';
@@ -252,7 +254,7 @@
     document.getElementById('uk-prog').hidden = true;
     try {
       var semua = JSON.parse(localStorage.getItem('ukom:hasil') || '{}');
-      semua[NOMOR] = {akhir: Math.round(h.akhir * 10) / 10, lulus: h.lulus, t: Date.now()};
+      semua[NOMOR] = {akhir: Math.round(h.akhir * 10) / 10, lulus: h.lulus, t: Date.now(), pdf: h.pdf || ''};
       localStorage.setItem('ukom:hasil', JSON.stringify(semua));
       localStorage.removeItem(KDRAF);
     } catch (e) {}
@@ -277,6 +279,20 @@
       '</b><small>Isi nama lengkap dan email, lalu masukkan kode verifikasi. Nilai paket ini ikut tersimpan.</small></div></div>';
     window.ukomPeserta(document.getElementById('uk-sert-form'), {paket: NOMOR, selesai: function (o) { sertBox(o, h); }});
   }
+
+  // ---- hasil terakhir: PDF pembahasan tetap bisa diunduh setelah halaman dimuat ulang ----
+  try {
+    var akhir = (JSON.parse(localStorage.getItem('ukom:hasil') || '{}'))[NOMOR];
+    if (akhir && akhir.pdf) {
+      var tgl = new Date(akhir.t).toLocaleString('id-ID', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+      var box = document.getElementById('uk-terakhir');
+      box.innerHTML = '<div class="n"><b>Hasil terakhir Anda: nilai ' + String(akhir.akhir).replace('.', ',') + ' · ' +
+        (akhir.lulus ? 'memenuhi' : 'belum memenuhi') + '</b><small>Dikerjakan ' + esc(tgl) +
+        '. Kunci jawaban dan pembahasan sesuai jawaban Anda tersedia dalam PDF.</small></div>' +
+        '<a class="uk-btn kecil" href="' + esc(akhir.pdf) + '" download>⤓ Unduh PDF pembahasan</a>';
+      box.hidden = false;
+    }
+  } catch (e) {}
 
   // ---- pulihkan draf ----
   var d = draf();

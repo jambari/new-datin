@@ -21,7 +21,8 @@ from ukom import peserta as akun
 from ukom import sertifikat as srt_ukom
 from utilitas.views import _abs, _interaktif, _ld, PENYEDIA
 
-from . import penilaian, peserta as psr, sertifikat as srt
+from . import pdf_pembahasan as pdfb, penilaian, peserta as psr, sertifikat as srt
+from ukom import pdf_pembahasan as pdf_umum
 from .models import Bagian, Kelompok, Modul, Percobaan, Sertifikat, Soal, Ujian
 
 SUMBER_RESMI = [
@@ -280,6 +281,9 @@ def selesai(request, nomor, jenis):
         hasil['peserta'] = psr.info(org, m.ujian) if org else None
         if jenis == 'listening':
             hasil['naskah'] = [{'nomor': b.nomor, 'konteks': b.konteks, 'baris': _naskah(b)} for b in bagian]
+        isian = {str(r['n']): r['isian'] for r in hasil['rincian'] if r['isian']}
+        hasil['pdf'] = (reverse('ielts:pembahasan_pdf', args=[nomor, jenis]) + '?t=' +
+                        pdf_umum.buat_token(pdfb.SALT, nomor, isian, {'m': jenis}))
         return JsonResponse(hasil)
     if jenis == 'writing':
         return JsonResponse({'tugas': [{'nomor': b.nomor, 'model': b.teks, 'poin': b.data.get('poin', []),
@@ -287,6 +291,25 @@ def selesai(request, nomor, jenis):
     return JsonResponse({'bagian': [{'nomor': b.nomor, 'pertanyaan': b.data.get('pertanyaan', []),
                                      'model': b.teks, 'kosakata': b.data.get('kosakata', []),
                                      'tips': b.data.get('tips', [])} for b in bagian]})
+
+
+def pembahasan_pdf(request, nomor, jenis):
+    """PDF skor, kunci, dan pembahasan Listening/Reading dari jawaban di token `t`. Tidak menyimpan apa pun."""
+    if jenis not in ('listening', 'reading'):
+        raise Http404
+    d = pdf_umum.baca_token(pdfb.SALT, request.GET.get('t'), nomor, m=jenis)
+    if d is None:
+        raise Http404('Tautan PDF tidak sah atau kedaluwarsa.')
+    m = get_object_or_404(Modul.objects.select_related('ujian').prefetch_related(
+        Prefetch('bagian', queryset=Bagian.objects.order_by('nomor')),
+        Prefetch('bagian__kelompok', queryset=Kelompok.objects.order_by('urutan')),
+        Prefetch('bagian__kelompok__soal', queryset=Soal.objects.order_by('nomor'))),
+        ujian__nomor=nomor, ujian__terbit=True, jenis=jenis)
+    naskah = ([{'nomor': b.nomor, 'konteks': b.konteks, 'baris': _naskah(b)} for b in m.bagian.all()]
+              if jenis == 'listening' else None)
+    org = akun.peserta_sesi(request)
+    pdf = pdfb.buat(m, penilaian.nilai(m, d['j']), d, naskah=naskah, nama=org.nama if org else None, aksen=WARNA[jenis])
+    return pdf_umum.respons_pdf(pdf, f'ielts-{jenis}-test-{nomor:02d}-answer-key.pdf')
 
 
 # --- peserta: riwayat dan sertifikat latihan -------------------------------------------------------------
