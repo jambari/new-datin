@@ -21,6 +21,7 @@ MAX_ANTREAN = 20                 # pekerjaan menunggu/berjalan di seluruh server
 BATAS_PER_JAM = 40               # pekerjaan per IP per jam
 
 PDF = {"ext": (".pdf",), "label": "PDF"}
+HEIF_MEREK = (b"heic", b"heix", b"heim", b"heis", b"hevc", b"hevx", b"hevm", b"hevs", b"mif1", b"msf1")
 GRUP = {"atur": "Atur PDF", "optimalkan": "Optimalkan PDF", "ke_pdf": "Konversi ke PDF",
         "dari_pdf": "Konversi dari PDF", "edit": "Edit PDF", "keamanan": "Keamanan PDF",
         "gambar": "Gambar", "kebumian": "Kebumian", "astronomi": "Astronomi", "belajar": "Belajar"}
@@ -76,9 +77,31 @@ TEKS_BEBAS = {"rentang": 200, "target_lain": 6, "warna": 7,    # opsi isian beba
 RAHASIA = ("sandi",)            # dihapus dari status.json begitu pekerjaan mulai diproses
 TOOLS = {
     "kompres-pdf": {
-        "seo_judul": "Compress PDF Gratis – Kompres & Perkecil Ukuran PDF Online",
-        "seo_desc": "Kompres PDF gratis tanpa daftar dan tanpa watermark. Perkecil ukuran berkas PDF untuk email, unggah SIASN, atau WhatsApp, dengan tiga tingkat kompresi.",
-        "seo_kata": "compress pdf, kompres pdf, perkecil ukuran pdf, kecilkan pdf, compress pdf gratis, kompres pdf online",
+        "seo_judul": "Compress PDF Gratis – Kompres & Perkecil Ukuran PDF Online (Free)",
+        "seo_desc": "Kompres PDF gratis tanpa daftar dan tanpa watermark. Perkecil ukuran berkas PDF untuk email, unggah SIASN, atau WhatsApp. Free online PDF compressor: reduce PDF file size, no sign-up.",
+        "seo_kata": "compress pdf, kompres pdf, perkecil ukuran pdf, kecilkan pdf, compress pdf gratis, kompres pdf online, "
+                    "kompres pdf 1mb, kompres pdf 500kb, free pdf compressor, reduce pdf size, compress pdf online free, "
+                    "make pdf smaller, shrink pdf",
+        "faq": [
+            ("Bagaimana cara memperkecil PDF agar di bawah 1 MB atau 500 KB?",
+             "Pilih tingkat kompresi Kuat. Tingkat ini menurunkan resolusi gambar di dalam PDF sehingga ukurannya "
+             "turun paling banyak; teks tetap tajam. Hasil terbaik untuk PDF berisi foto atau hasil pindaian."),
+        ],
+        "en": {
+            "judul": "Compress PDF online for free",
+            "isi": "Reduce the file size of a PDF for email, WhatsApp, or online application forms. Choose one of "
+                   "three compression levels; text stays sharp while embedded images are optimized. Free, no sign-up, "
+                   "no watermark, and files are deleted automatically after one hour.",
+            "langkah": ["Choose or drop a PDF file into the upload box.", "Pick a compression level.",
+                        "Click Compress PDF and download the smaller file."],
+            "faq": [
+                ("Is this PDF compressor free?", "Yes. It is completely free, with no account, no daily limit, and no watermark."),
+                ("How do I make a PDF smaller than 1 MB?", "Choose the strong compression level. It lowers the resolution "
+                 "of images inside the PDF, which gives the largest reduction for scanned documents and photo-heavy files."),
+                ("Are my files safe?", "Files are processed on the BMKG Jayapura Geophysics Station server, are not sent "
+                 "to third parties, can only be downloaded from your browser, and are deleted automatically after one hour."),
+            ],
+        },
         "judul": "Compress PDF", "ikon": "kompres", "warna": "#dc2626", "fungsi": tools.kompres,
         "desc": "Perkecil ukuran berkas PDF dengan tetap menjaga keterbacaan.",
         "terima": PDF, "multi": False, "grup": "optimalkan", "opsi": True,
@@ -151,12 +174,43 @@ TOOLS = {
         "terima": PDF, "multi": False, "grup": "dari_pdf",
     },
     "kompres-foto": {
-        "seo_judul": "Kompres Foto Gratis – Perkecil JPG/PNG ke 100 KB, 200 KB, 500 KB",
-        "seo_desc": "Kompres foto JPG, PNG, atau WebP ke ukuran target (misalnya maks 100 KB atau 200 KB) untuk syarat unggah CPNS, SIASN, beasiswa, atau pendaftaran sekolah. Gratis, tanpa daftar, tanpa watermark.",
-        "seo_kata": "kompres foto, kompres foto 100kb, kompres foto 200kb, perkecil ukuran foto, compress jpg, kompres gambar online, kecilkan foto cpns",
+        "seo_judul": "Kompres Foto Gratis (Compress Photo) – JPG, PNG, HEIC ke 100 KB, 200 KB",
+        "seo_desc": "Kompres foto JPG, PNG, WebP, atau HEIC iPhone ke ukuran target (maks 100 KB, 200 KB, 500 KB) untuk syarat unggah CPNS, SIASN, beasiswa, atau sekolah. Free online photo compressor, no sign-up, no watermark.",
+        "seo_kata": "kompres foto, compress foto, kompres foto 100kb, kompres foto 200kb, kompres foto 300kb, perkecil ukuran foto, "
+                    "kecilkan foto cpns, kompres gambar online, kompres foto iphone, heic ke jpg, compress photo, "
+                    "compress image to 100kb, compress jpg, reduce image size, compress heic, heic to jpg, "
+                    "free image compressor",
         "judul": "Kompres Foto", "ikon": "foto", "warna": "#db2777", "fungsi": tools.kompres_foto,
-        "desc": "Perkecil foto JPG/PNG ke ukuran target, misalnya maks 100 KB atau 200 KB untuk syarat unggah.",
-        "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp"), "label": "JPG, PNG, WebP"}, "multi": True,
+        "desc": "Perkecil foto JPG, PNG, atau HEIC iPhone ke ukuran target, misalnya maks 100 KB atau 200 KB untuk syarat unggah.",
+        "terima": {"ext": (".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"), "label": "JPG, PNG, WebP, HEIC"}, "multi": True,
+        "faq": [
+            ("Bisakah mengompres foto HEIC dari iPhone?",
+             "Bisa. Foto HEIC/HEIF dari iPhone atau iPad langsung diterima tanpa perlu diubah dulu; hasilnya berupa JPG "
+             "yang bisa diunggah ke situs pendaftaran mana pun. Arah foto (potret/lanskap) mengikuti data kamera."),
+            ("Bagaimana cara mengompres foto menjadi 100 KB atau 200 KB?",
+             "Pilih target ukuran 100 KB atau 200 KB (atau isi angka sendiri), lalu klik Kompres Foto. Kualitas JPG "
+             "tertinggi yang masih muat dalam target dipilih otomatis; bila belum cukup, dimensi foto dikecilkan sedikit."),
+            ("Berapa banyak foto yang bisa dikompres sekaligus?",
+             "Hingga 30 foto sekali proses. Bila lebih dari satu foto, hasilnya diunduh dalam satu berkas ZIP."),
+        ],
+        "en": {
+            "judul": "Compress photos online for free",
+            "isi": "Reduce JPG, PNG, WebP, and iPhone HEIC photos to a target file size such as 100 KB, 200 KB, or "
+                   "500 KB for job, scholarship, or school application uploads. The highest JPG quality that fits the "
+                   "target is chosen automatically. Free, no sign-up, no watermark, and photos are deleted "
+                   "automatically after one hour.",
+            "langkah": ["Choose or drop up to 30 photos (JPG, PNG, WebP, or HEIC).",
+                        "Pick a target size (for example 100 KB or 200 KB) and an optional maximum dimension.",
+                        "Click Kompres Foto and download the result: a JPG, or a ZIP for several photos."],
+            "faq": [
+                ("How do I compress a photo to 100 KB?", "Select the 100 KB target and click Kompres Foto. The tool "
+                 "finds the best JPG quality under 100 KB and only reduces the dimensions if needed."),
+                ("Can I compress HEIC photos from an iPhone?", "Yes. HEIC and HEIF photos are accepted directly and "
+                 "converted to JPG, so there is no need to convert them first."),
+                ("Is it free and are my photos safe?", "It is completely free. Photos are processed on the BMKG "
+                 "Jayapura Geophysics Station server, are not shared with third parties, and are deleted after one hour."),
+            ],
+        },
         "min": 1, "max": 30, "grup": "gambar",
     },
     "hapus-latar": {
@@ -405,6 +459,8 @@ def _cek_isi(path, ext):
         return head.startswith(b"\x89PNG\r\n\x1a\n")
     if ext == ".webp":
         return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    if ext in (".heic", ".heif"):                     # kotak ISO-BMFF "ftyp" dengan merek HEIF
+        return head[4:8] == b"ftyp" and head[8:12] in HEIF_MEREK
     return False
 
 

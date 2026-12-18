@@ -275,6 +275,15 @@
 
     {% include 'utilitas/_faq.html' %}
 
+    {% if t.en %}
+    <section class="ut-panel ut-faq" lang="en" id="english">
+      <h2>{{ t.en.judul }}</h2>
+      <p>{{ t.en.isi }}</p>
+      <ol class="ut-langkah">{% for l in t.en.langkah %}<li>{{ l }}</li>{% endfor %}</ol>
+      {% for q, a in t.en.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </section>
+    {% endif %}
+
     <section class="ut-panel">
       <h2>Utilitas gratis lainnya</h2>
       <div class="ut-chips">{% for a in alat %}{% if a.slug != t.slug %}<a href="{{ a.url }}">{{ a.judul }}</a>{% endif %}{% endfor %}</div>

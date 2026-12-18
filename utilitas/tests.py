@@ -1,4 +1,6 @@
 import io
+import json
+import re
 import shutil
 import tempfile
 import zipfile
@@ -127,6 +129,24 @@ class ToolsTest(TempRootMixin, TestCase):
                 self.assertLessEqual(max(Image.open(io.BytesIO(z.read(n))).size), 800)
         with self.assertRaisesRegex(tools.GagalKonversi, "antara 10"):
             tools.kompres_foto([a], {"target": "lain", "target_lain": "3"}, self.outdir())
+
+    def test_kompres_foto_heic_iphone(self):
+        if not tools._heif():
+            self.skipTest("pillow-heif tidak terpasang")
+        im = Image.new("RGB", (1200, 900), "navy")
+        exif = Image.Exif()
+        exif[0x0112] = 6                                          # orientasi kamera: putar 90°
+        buf = io.BytesIO()
+        im.save(buf, "HEIF", exif=exif.tobytes())
+        self.assertEqual(buf.getvalue()[4:8], b"ftyp")
+        a = self.tulis("IMG_0001.heic", buf.getvalue())
+        self.assertTrue(jobs._cek_isi(a, ".heic"))
+        self.assertFalse(jobs._cek_isi(self.tulis("palsu.heic", img_bytes("PNG")), ".heic"))
+        out, _ = tools.kompres_foto([a], {"target": "100"}, self.outdir())
+        hasil = Image.open(out)
+        self.assertEqual((out.name, hasil.format), ("IMG_0001-100kb.jpg", "JPEG"))
+        self.assertEqual(hasil.size, (900, 1200))                 # rotasi EXIF diterapkan, tidak dobel
+        self.assertLessEqual(out.stat().st_size, 100 * 1024)
 
     @skipUnless(tools.lo_tersedia("Excel"), "LibreOffice Calc tidak ada")
     def test_excel_ke_pdf(self):
@@ -345,6 +365,21 @@ class ToolsPdfTest(TempRootMixin, TestCase):
 
 @override_settings(CELERY_TASK_ALWAYS_EAGER=True)
 class ViewTest(TempRootMixin, TestCase):
+    def test_seo_dwibahasa_kompres_foto(self):
+        r = self.client.get(reverse("utilitas:alat", args=["kompres-foto"]))
+        self.assertContains(r, 'accept=".jpg,.jpeg,.png,.webp,.heic,.heif"')
+        self.assertContains(r, 'lang="en"')
+        self.assertContains(r, "Compress photos online for free")
+        self.assertContains(r, "Bisakah mengompres foto HEIC dari iPhone?")
+        html = r.content.decode()
+        ld = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        semua = [o for x in ld for o in (x if isinstance(x, list) else [x])]
+        app = next(o for o in semua if o.get("@type") == "WebApplication")
+        self.assertEqual(app["inLanguage"], ["id", "en"])
+        tanya = [q["name"] for o in semua if o.get("@type") == "FAQPage" for q in o["mainEntity"]]
+        self.assertIn("How do I compress a photo to 100 KB?", tanya)
+        self.assertIn("Bisakah mengompres foto HEIC dari iPhone?", tanya)
+
     def kirim(self, slug, files, **data):
         with mock.patch("utilitas.tasks.proses.delay", side_effect=lambda job_id: jobs.run(job_id)):
             return self.client.post(reverse("utilitas:alat", args=[slug]), {"berkas": files, **data},

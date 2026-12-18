@@ -73,7 +73,7 @@ def faq(t=None):
          "Tidak. Kata sandi hanya dipakai sekali saat berkas diproses, lalu dihapus dari server sebelum proses "
          "selesai, dan tidak pernah dicatat. Unlock PDF tidak membobol kata sandi: Anda harus mengetahuinya, "
          "dan gunakan hanya untuk dokumen milik Anda sendiri."),
-    ] if t and t.get("slug") in ("kunci-pdf", "buka-kunci-pdf") else [])
+    ] if t and t.get("slug") in ("kunci-pdf", "buka-kunci-pdf") else []) + list((t or {}).get("faq", []))
 
 
 def _ld(*objs):
@@ -93,7 +93,7 @@ def _jsonld(request, t=None, tanya_jawab=None):
               {"@type": "ListItem", "position": 2, "name": "Utilitas", "item": index_url}]
     tanya = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-        for q, a in (tanya_jawab or faq(t))]}
+        for q, a in (tanya_jawab or faq(t) + list((t or {}).get("en", {}).get("faq", [])))]}
     if t is None:
         app = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Utilitas Gratis: PDF dan Foto",
                "url": index_url, "isAccessibleForFree": True, "publisher": PENYEDIA,
@@ -107,6 +107,8 @@ def _jsonld(request, t=None, tanya_jawab=None):
                "operatingSystem": "Semua (berbasis peramban)", "browserRequirements": "Requires JavaScript",
                "isAccessibleForFree": True, "inLanguage": "id", "provider": PENYEDIA,
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}}
+        if t.get("en"):                                # halaman dwibahasa: ringkasan Inggris di halaman yang sama
+            app.update(inLanguage=["id", "en"], alternateName=t["en"]["judul"])
     return _ld(app, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs},
                {"@context": "https://schema.org", **tanya})
 

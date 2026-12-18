@@ -288,9 +288,21 @@ SISI_MAKS = {"asli": None, "2048": 2048, "1600": 1600, "1280": 1280, "1024": 102
 SISI_MIN = 160
 
 
+def _heif():
+    """Daftarkan pembuka HEIC/HEIF (foto iPhone) ke Pillow bila pillow-heif terpasang."""
+    try:
+        import pillow_heif
+    except ImportError:
+        return False
+    pillow_heif.register_heif_opener()
+    return True
+
+
 def _buka_foto(path):
-    """Foto RGB setelah rotasi EXIF; transparansi diganti latar putih (hasilnya JPG)."""
+    """Foto RGB setelah rotasi EXIF; transparansi diganti latar putih (hasilnya JPG). HEIC/HEIF ikut didukung."""
     from PIL import Image, ImageOps
+    if path.suffix.lower() in (".heic", ".heif"):
+        _heif()
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         try:
