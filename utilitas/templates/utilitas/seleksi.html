@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{% if nomor %}Paket {{ nomor }} · {% endif %}{{ t.seo_judul }}{% endblock %}
+{% block meta_description %}{{ t.seo_desc }}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}{% endblock %}
+{% block extra_head %}{% include 'ukom/_gaya.html' %}
+<style>
+  .sl { --c:{{ t.warna }}; }
+  .sl .uk-hero { background:radial-gradient(1000px 360px at 85% -10%,color-mix(in srgb,{{ t.warna }} 55%,transparent),transparent 60%),
+                 linear-gradient(135deg,#0f172a 0%,#13294b 55%,color-mix(in srgb,{{ t.warna }} 70%,#0f172a) 100%); }
+  .sl .uk-card .mat { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+  .sl .uk-card .mat span { font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--ut-soft);
+                           border:1px solid var(--ut-border); }
+  .sl .uk-opsi button { all:unset; box-sizing:border-box; display:flex; gap:12px; align-items:flex-start; padding:10px 14px;
+                        border:1px solid var(--ut-border); border-radius:12px; cursor:pointer; line-height:1.55; font-size:.95rem; }
+  .sl .uk-opsi button:hover { border-color:var(--c); }
+  .sl .uk-opsi button:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
+  .sl .uk-opsi button[aria-pressed="true"] .h { background:var(--c); border-color:var(--c); color:#fff; }
+  .sl .uk-opsi button[aria-pressed="true"] span:last-child { font-weight:600; }
+  .sl .uk-opsi button.kunci { border-color:var(--uk-ok); background:color-mix(in srgb,var(--uk-ok) 9%,transparent); }
+  .sl .uk-opsi button.salah { border-color:var(--uk-no); background:color-mix(in srgb,var(--uk-no) 8%,transparent); }
+  .sl .uk-opsi .poin { margin-left:auto; flex:none; font-size:.72rem; font-weight:800; color:var(--ut-muted); }
+  .sl .uk-rev .uk-opsi button { cursor:default; }
+  .sl .gbr { margin:4px 0 16px; padding:8px; border-radius:12px; background:#fff; border:1px solid var(--ut-border); }
+  .sl .gbr:empty { display:none; }
+  .sl .ambang { position:relative; }
+  .sl .ambang s { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ut-text); opacity:.55; }
+  .sl .uk-card .kaki b { white-space:nowrap; }
+  .sl .materi-btn { display:flex; gap:8px; flex-wrap:wrap; }
+  .sl .lanjut { border-left:4px solid var(--uk-ragu); margin-bottom:14px; }
+  .sl #sl-intro[hidden], .sl #sl-cat[hidden], .sl #sl-hasil[hidden], .sl .uk-bar [hidden] { display:none !important; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ut uk sl" id="sl">
+{% if not nomor %}
+  <section class="uk-hero"><div class="w">
+    <div class="ut-crumb"><a href="{% url 'utilitas:index' %}" style="color:inherit">Utilitas</a> / Belajar</div>
+    <h1>{{ t.judul }}</h1>
+    <p>{{ t.desc }}</p>
+    <div class="uk-stat"><span>30 paket</span><span>{{ jumlah }} soal per paket</span><span>{{ menit }} menit</span>
+      <span>Maksimum {{ maks }} poin</span><span>Pembahasan + PDF</span></div>
+  </div></section>
+  <div class="uk-wrap">
+    <div class="uk-panel">
+      {% if slug == 'skd' %}
+      <p style="margin-top:0">Format sama dengan SKD CAT BKN untuk CPNS dan Sekolah Kedinasan: <b>30 TWK, 35 TIU, dan 45 TKP</b> dalam
+      <b>100 menit</b>. Jawaban benar TWK dan TIU bernilai 5, salah atau kosong 0. Setiap pilihan TKP bernilai 1–5.</p>
+      <table class="uk-tbl" style="max-width:520px"><thead><tr><th>Materi</th><th>Soal</th><th>Nilai maks.</th><th>Ambang batas</th></tr></thead>
+        <tbody>{% for m in materi %}<tr><td>{{ m.nama }}</td><td>{{ m.n }}</td><td>{{ m.maks }}</td><td>{{ m.ambang }}</td></tr>{% endfor %}</tbody></table>
+      <p class="uk-catatan" style="margin-bottom:0">Ambang batas mengikuti nilai umum seleksi CPNS beberapa tahun terakhir; nilai resmi
+      ditetapkan Menteri PANRB setiap periode seleksi dan dapat berbeda per formasi atau instansi kedinasan.</p>
+      {% else %}
+      <p style="margin-top:0">Simulasi <b>100 soal dalam 90 menit</b>: 35 Matematika, 35 Fisika (termasuk soal bergambar: bangun ruang,
+      grafik, rangkaian listrik, diagram gaya), dan 30 Bahasa Inggris. Jawaban benar bernilai 5, salah atau kosong 0.</p>
+      <p class="uk-catatan" style="margin-bottom:0">Materi dan bobot SKB resmi berbeda menurut formasi dan instansi; latihan ini mengikuti
+      pola tes akademik umum sekolah kedinasan bidang sains.</p>
+      {% endif %}
+    </div>
+    <h2 class="uk-h2">Pilih paket</h2>
+    <div class="uk-grid">
+      {% for i, url in paket %}
+      <article class="uk-card" data-paket="{{ i }}">
+        <div class="uk-no">Paket {{ i|stringformat:"02d" }}</div>
+        <h3><a href="{{ url }}">Tryout {{ slug|upper }} Paket {{ i }}</a></h3>
+        <div class="mat">{% for m in materi %}<span>{{ m.n }} {{ m.nama }}</span>{% endfor %}</div>
+        <div class="kaki"><span>{{ jumlah }} soal · {{ menit }} menit</span><b class="skor"></b></div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="uk-catatan" style="margin-top:16px">Soal latihan orisinal, bukan soal resmi BKN. Sebagian soal muncul di beberapa paket.
+    Jawaban dan nilai hanya tersimpan di peramban Anda.</p>
+  </div>
+  <script>
+  try {
+    const h = JSON.parse(localStorage.getItem('seleksi:hasil:{{ slug }}') || '{}');
+    document.querySelectorAll('[data-paket]').forEach(c => {
+      const r = h[c.dataset.paket]; if (!r) return;
+      const b = c.querySelector('.skor'); b.textContent = r.skor + ' / ' + r.maks; c.querySelector('.kaki span').textContent = 'Nilai terakhir';
+      if (r.lulus !== null && r.lulus !== undefined) b.className = 'skor ' + (r.lulus ? 'lulus' : 'gagal');
+    });
+  } catch (e) {}
+  </script>
+{% else %}
+  <div class="uk-bar"><div class="w">
+    <a href="{% url slug %}" class="uk-btn ghost kecil" aria-label="Kembali ke daftar paket">←</a>
+    <div class="nm">{{ slug|upper }} · Paket {{ nomor }}<small id="sl-mode">{{ jumlah }} soal · {{ menit }} menit</small></div>
+    <span class="sp"></span>
+    <span class="uk-prog" id="sl-prog" hidden></span>
+    <span class="uk-timer" id="sl-timer" hidden>--:--</span>
+    <button class="uk-btn kecil" id="sl-kirim" type="button" hidden>Selesai</button>
+  </div></div>
+  <div class="uk-main">
+    <div class="uk-intro uk-panel" id="sl-intro">
+      <div class="uk-sert lanjut" id="sl-lanjut" hidden><div class="n"><b>Latihan belum selesai</b><small id="sl-lanjut-info"></small></div>
+        <button class="uk-btn kecil" id="sl-lanjut-btn" type="button">Lanjutkan</button>
+        <button class="uk-btn ghost kecil" id="sl-buang" type="button">Mulai ulang</button></div>
+      <div class="uk-no">{{ t.judul }}</div>
+      <h1>Paket {{ nomor }}</h1>
+      <ul>
+        <li><b>{{ jumlah }} soal</b>: {% for m in materi %}{{ m.n }} {{ m.nama }}{% if not forloop.last %}, {% endif %}{% endfor %}. Waktu <b>{{ menit }} menit</b>.</li>
+        <li>Satu soal per layar seperti CAT. Pindah dengan tombol, grid nomor, atau tombol ← →; pilih jawaban dengan tombol A–E.</li>
+        <li>Tandai <b>Ragu-ragu</b> untuk ditinjau lagi. Jawaban tersimpan otomatis di peramban, aman bila halaman termuat ulang.</li>
+        {% if slug == 'skd' %}<li>Lulus ambang batas bila TWK ≥ 65, TIU ≥ 80, <b>dan</b> TKP ≥ 166.</li>{% endif %}
+        <li>Setelah selesai: nilai per materi, kunci, pembahasan setiap soal, dan PDF pembahasan.</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="uk-btn" id="sl-mulai" type="button">Mulai simulasi lengkap · {{ menit }}:00</button>
+        {% if nomor > 1 %}<a class="uk-btn ghost kecil" href="{% url slug|add:'_paket' nomor|add:'-1' %}">← Paket {{ nomor|add:'-1' }}</a>{% endif %}
+        {% if nomor < 30 %}<a class="uk-btn ghost kecil" href="{% url slug|add:'_paket' nomor|add:'1' %}">Paket {{ nomor|add:'1' }} →</a>{% endif %}
+      </div>
+      <h2 class="uk-h2" style="margin-top:22px">Latihan per materi (tanpa batas waktu)</h2>
+      <div class="materi-btn">{% for name, rows in bank.items %}<button class="uk-btn ghost kecil" type="button" data-materi="{{ name }}">{{ name }} · {{ rows|length }} soal</button>{% endfor %}</div>
+      <p class="uk-catatan" style="margin-bottom:0">Soal latihan orisinal, bukan soal resmi BKN. Hasil hanya untuk evaluasi diri.</p>
+    </div>
+
+    <div id="sl-hasil" hidden></div>
+
+    <div class="uk-cat" id="sl-cat" hidden>
+      <div>
+        <section class="uk-soal" id="sl-soal">
+          <div class="kepala"><span class="no" id="sl-no"></span><span class="uk-komp" id="sl-komp"></span></div>
+          <p class="uk-teks" id="sl-teks"></p>
+          <div class="gbr" id="sl-gbr"></div>
+          <div class="uk-opsi" id="sl-opsi" role="radiogroup"></div>
+        </section>
+        <div class="uk-langkah" id="sl-langkah">
+          <button class="uk-btn ghost" id="sl-prev" type="button">← Sebelumnya</button>
+          <button class="uk-btn ragu" id="sl-ragu" type="button">Ragu-ragu</button>
+          <button class="uk-btn" id="sl-next" type="button">Berikutnya →</button>
+        </div>
+      </div>
+      <aside class="uk-side"><div class="uk-panel">
+        <div class="uk-gridn" id="sl-grid"></div>
+        <div class="uk-legenda"><span><i style="background:var(--c)"></i>Dijawab</span><span><i style="background:var(--uk-ragu)"></i>Ragu-ragu</span><span><i style="border:1px solid var(--ut-border)"></i>Belum</span></div>
+      </div></aside>
+    </div>
+  </div>
+  {{ bank|json_script:"sl-bank" }}
+  {{ materi|json_script:"sl-materi" }}
+  <script>
+  (() => {
+  const $ = id => document.getElementById(id);
+  const BANK = JSON.parse($('sl-bank').textContent), MATERI = JSON.parse($('sl-materi').textContent);
+  const SLUG = '{{ slug }}', NOMOR = {{ nomor }}, MENIT = {{ menit }}, PDF = '{{ pdf }}', HURUF = 'ABCDE';
+  const KDRAF = 'seleksi:draf:' + SLUG + ':' + NOMOR, KHASIL = 'seleksi:hasil:' + SLUG;
+  let soal = [], st = null, pos = 0, tId = null, yakinT = null;
+
+  function el(tag, cls, teks) { const n = document.createElement(tag); if (cls) n.className = cls; if (teks !== undefined) n.textContent = teks; return n; }
+  function semua(materi) {
+    return Object.entries(BANK).filter(([m]) => !materi || m === materi)
+      .flatMap(([m, list]) => list.map(([q, opts, why, order, fig]) => ({m, q, opts, why, order, fig})));
+  }
+  function simpan() { try { localStorage.setItem(KDRAF, JSON.stringify(st)); } catch (e) {} }
+  function poin(s, k) { if (k === null || k === undefined) return 0; return s.m === 'TKP' ? 5 - k : (k === 0 ? 5 : 0); }
+
+  // ---- mulai / lanjutkan ----
+  function mulai(materi, lama) {
+    st = lama || {materi: materi || null, mulai: Date.now(), jawab: {}, ragu: [], pos: 0};
+    soal = semua(st.materi);
+    $('sl-intro').hidden = true; $('sl-hasil').hidden = true; $('sl-cat').hidden = false;
+    $('sl-prog').hidden = false; $('sl-kirim').hidden = false; $('sl-kirim').disabled = false; $('sl-kirim').textContent = 'Selesai';
+    $('sl-mode').textContent = st.materi ? 'Latihan ' + st.materi + ' · tanpa batas waktu' : 'Simulasi lengkap';
+    grid(); tampil(st.pos || 0); simpan();
+    clearInterval(tId);
+    if (!st.materi) {
+      const akhir = st.mulai + MENIT * 60000, t = $('sl-timer');
+      const tik = () => {
+        const s = Math.max(0, Math.round((akhir - Date.now()) / 1000));
+        t.textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + String(Math.floor(s % 3600 / 60)).padStart(s >= 3600 ? 2 : 1, '0') + ':' + String(s % 60).padStart(2, '0');
+        t.classList.toggle('akhir', s <= 300); if (s <= 0) selesai();
+      };
+      t.hidden = false; tik(); tId = setInterval(tik, 1000);
+    } else $('sl-timer').hidden = true;
+  }
+  $('sl-mulai').onclick = () => mulai(null);
+  document.querySelectorAll('[data-materi]').forEach(b => b.onclick = () => mulai(b.dataset.materi));
+  try {
+    const d = JSON.parse(localStorage.getItem(KDRAF) || 'null');
+    if (d && d.jawab && (d.materi || Date.now() - d.mulai < MENIT * 60000)) {
+      $('sl-lanjut').hidden = false;
+      $('sl-lanjut-info').textContent = (d.materi ? 'Latihan ' + d.materi : 'Simulasi lengkap, sisa waktu ' + Math.ceil((d.mulai + MENIT * 60000 - Date.now()) / 60000) + ' menit') +
+        ' · ' + Object.keys(d.jawab).length + ' soal terjawab';
+      $('sl-lanjut-btn').onclick = () => mulai(d.materi, d);
+      $('sl-buang').onclick = () => { localStorage.removeItem(KDRAF); $('sl-lanjut').hidden = true; };
+    } else if (d) localStorage.removeItem(KDRAF);
+  } catch (e) {}
+
+  // ---- tampilan soal ----
+  function grid() {
+    const g = $('sl-grid'); g.replaceChildren(); let m0 = null;
+    soal.forEach((s, i) => {
+      if (s.m !== m0) { m0 = s.m; g.append(el('span', 'sep', s.m)); }
+      const b = el('button', '', String(i + 1)); b.type = 'button'; b.setAttribute('aria-label', 'Soal ' + (i + 1));
+      b.onclick = () => st.selesai ? document.getElementById('rev-' + i).scrollIntoView({behavior: 'smooth'}) : tampil(i);
+      g.append(b);
+    });
+  }
+  function segar() {
+    const n = Object.keys(st.jawab).length;
+    $('sl-prog').textContent = n + ' / ' + soal.length + ' dijawab';
+    [...$('sl-grid').querySelectorAll('button')].forEach((b, i) => {
+      b.classList.toggle('isi', st.jawab[i] !== undefined && !st.ragu.includes(i));
+      b.classList.toggle('ragu', st.ragu.includes(i));
+      b.classList.toggle('kini', i === pos);
+    });
+    $('sl-ragu').textContent = st.ragu.includes(pos) ? 'Batal ragu' : 'Ragu-ragu';
+    return n;
+  }
+  function tampil(i) {
+    pos = Math.max(0, Math.min(soal.length - 1, i)); st.pos = pos;
+    const s = soal[pos];
+    $('sl-no').textContent = 'Soal ' + (pos + 1) + ' dari ' + soal.length;
+    $('sl-komp').textContent = s.m;
+    $('sl-teks').textContent = s.q;
+    $('sl-gbr').innerHTML = s.fig || '';
+    const o = $('sl-opsi'); o.replaceChildren();
+    s.order.forEach((k, j) => {
+      const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-pressed', st.jawab[pos] === k);
+      b.append(el('span', 'h', HURUF[j]), el('span', '', s.opts[k]));
+      b.onclick = () => { st.jawab[pos] = k; simpan(); tampil(pos); };
+      o.append(b);
+    });
+    $('sl-prev').disabled = pos === 0; $('sl-next').disabled = pos === soal.length - 1;
+    segar(); simpan();
+  }
+  $('sl-prev').onclick = () => tampil(pos - 1);
+  $('sl-next').onclick = () => tampil(pos + 1);
+  $('sl-ragu').onclick = () => { const r = st.ragu.indexOf(pos); r < 0 ? st.ragu.push(pos) : st.ragu.splice(r, 1); simpan(); segar(); };
+  document.addEventListener('keydown', e => {
+    if (!st || st.selesai || $('sl-cat').hidden || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const j = HURUF.indexOf(e.key.toUpperCase());
+    if (j >= 0) { const b = $('sl-opsi').children[j]; if (b) { e.preventDefault(); b.click(); } }
+    else if (e.key === 'ArrowRight') tampil(pos + 1);
+    else if (e.key === 'ArrowLeft') tampil(pos - 1);
+  });
+  $('sl-kirim').onclick = () => {
+    const kosong = soal.length - segar(), ragu = st.ragu.length, b = $('sl-kirim');
+    if ((kosong || ragu) && !b.dataset.yakin) {
+      b.dataset.yakin = 1; b.textContent = (kosong ? kosong + ' kosong' : ragu + ' ragu') + ' · klik lagi';
+      clearTimeout(yakinT); yakinT = setTimeout(() => { delete b.dataset.yakin; b.textContent = 'Selesai'; }, 4000);
+      return;
+    }
+    selesai();
+  };
+
+  // ---- hasil ----
+  function selesai() {
+    clearInterval(tId); clearTimeout(yakinT);
+    st.selesai = true; localStorage.removeItem(KDRAF);
+    $('sl-cat').hidden = true; $('sl-timer').hidden = true; $('sl-prog').hidden = true;
+    const per = {}, maks = {};
+    soal.forEach((s, i) => { per[s.m] = (per[s.m] || 0) + poin(s, st.jawab[i]); maks[s.m] = (maks[s.m] || 0) + 5; });
+    const total = Object.values(per).reduce((a, b) => a + b, 0), totMaks = soal.length * 5;
+    const lengkap = !st.materi, ambang = Object.fromEntries(MATERI.map(m => [m.nama, m.ambang]));
+    const pakaiAmbang = lengkap && SLUG === 'skd';
+    const lulus = pakaiAmbang ? Object.keys(per).every(m => per[m] >= ambang[m]) : null;
+    const box = $('sl-hasil'); box.replaceChildren(); box.hidden = false;
+    const panel = el('div', 'uk-panel'), atas = el('div', 'uk-hasil');
+    const ring = el('div', 'uk-cincin');
+    ring.style.setProperty('--p', total / totMaks * 100);
+    ring.style.setProperty('--warna', lulus === false ? 'var(--uk-no)' : lulus ? 'var(--uk-ok)' : 'var(--c)');
+    ring.append(el('b', '', String(total)), el('small', '', 'dari ' + totMaks));
+    const kanan = el('div');
+    if (pakaiAmbang) kanan.append(el('span', 'uk-status ' + (lulus ? 'lulus' : 'gagal'), lulus ? 'Lulus ambang batas' : 'Belum lulus ambang batas'));
+    else kanan.append(el('b', '', st.materi ? 'Latihan ' + st.materi : 'Simulasi lengkap'));
+    Object.keys(per).forEach(m => {
+      const w = el('div'); w.style.margin = '10px 0';
+      const k = el('div'); k.style.cssText = 'display:flex;justify-content:space-between;font-size:.86rem';
+      const a = pakaiAmbang ? ambang[m] : null;
+      k.append(el('span', '', m + (a ? ' (ambang ' + a + ')' : '')), el('b', '', per[m] + ' / ' + maks[m]));
+      const bar = el('div', 'uk-batang ambang'), isi = el('i');
+      isi.style.width = (per[m] / maks[m] * 100) + '%';
+      if (a) { isi.style.background = per[m] >= a ? 'var(--uk-ok)' : 'var(--uk-no)'; const s = el('s'); s.style.left = (a / maks[m] * 100) + '%'; bar.append(isi, s); }
+      else bar.append(isi);
+      w.append(k, bar); kanan.append(w);
+    });
+    const n = Object.keys(st.jawab).length;
+    kanan.append(el('div', 'uk-catatan', n + ' terjawab · ' + (soal.length - n) + ' kosong' +
+      (pakaiAmbang ? ' · lulus bila ketiga materi mencapai ambang batas.' : '')));
+    atas.append(ring, kanan);
+    const aksi = el('div'); aksi.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px';
+    const pdf = el('a', 'uk-btn kecil', '⤓ Unduh PDF pembahasan'); pdf.href = PDF + (st.materi ? '?materi=' + encodeURIComponent(st.materi) : ''); pdf.setAttribute('download', '');
+    const lbl = el('label', 'uk-catatan'), cb = el('input'); cb.type = 'checkbox';
+    cb.onchange = () => $('sl').classList.toggle('hanya-salah', cb.checked);
+    lbl.append(cb, ' Tampilkan hanya yang belum benar');
+    const ulang = el('button', 'uk-btn ghost kecil', 'Ulangi'); ulang.type = 'button'; ulang.onclick = () => location.reload();
+    const lain = el('a', 'uk-btn ghost kecil', 'Paket lain'); lain.href = '{% url slug %}';
+    aksi.append(pdf, lbl, ulang, lain);
+    panel.append(atas, aksi);
+    box.append(panel, el('h2', 'uk-h2', 'Kunci dan pembahasan'));
+    const rev = el('div', 'uk-rev');
+    soal.forEach((s, i) => {
+      const k = st.jawab[i], p = poin(s, k), sec = el('section', 'uk-soal ' + (p === 5 ? 'benar' : 'kurang')); sec.id = 'rev-' + i;
+      const kp = el('div', 'kepala'); kp.append(el('span', 'no', 'Soal ' + (i + 1)), el('span', 'uk-komp', s.m),
+        el('span', 'uk-catatan', k === undefined ? 'Tidak dijawab · 0 poin' : p + ' poin'));
+      sec.append(kp, el('p', 'uk-teks', s.q));
+      if (s.fig) { const g = el('div', 'gbr'); g.innerHTML = s.fig; sec.append(g); }
+      const o = el('div', 'uk-opsi');
+      s.order.forEach((x, j) => {
+        const b = el('button', x === 0 ? 'kunci' : x === k ? 'salah' : ''); b.type = 'button'; b.tabIndex = -1;
+        b.setAttribute('aria-pressed', x === k);
+        b.append(el('span', 'h', HURUF[j]), el('span', '', s.opts[x]));
+        if (s.m === 'TKP') b.append(el('span', 'poin', (5 - x) + ' poin'));
+        o.append(b);
+      });
+      const bh = el('div', 'uk-bahas'); bh.append(el('b', '', s.m === 'TKP' ? 'Pilihan terbaik: ' + s.opts[0] : 'Kunci: ' + s.opts[0]), s.why);
+      sec.append(o, bh); rev.append(sec);
+    });
+    box.append(rev);
+    [...$('sl-grid').querySelectorAll('button')].forEach((b, i) => {
+      b.classList.remove('isi', 'ragu', 'kini'); const p = poin(soal[i], st.jawab[i]);
+      b.classList.add(p === 5 ? 'ok' : p > 0 ? 'sebagian' : 'no');
+    });
+    $('sl-kirim').hidden = true;
+    if (lengkap) try {
+      const h = JSON.parse(localStorage.getItem(KHASIL) || '{}');
+      h[NOMOR] = {skor: total, maks: totMaks, lulus, t: Date.now()}; localStorage.setItem(KHASIL, JSON.stringify(h));
+    } catch (e) {}
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  })();
+  </script>
+{% endif %}
+</div>
+{% endblock %}

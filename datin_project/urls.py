@@ -47,6 +47,7 @@ sitemaps = {
     'ukom': UkomSitemap,
 }
 
+from utilitas import psikotes, seleksi
 urlpatterns = [
     path('robots.txt', TemplateView.as_view(
         template_name='robots.txt', content_type='text/plain'
@@ -93,6 +94,14 @@ urlpatterns = [
     path('', include('buletin.urls')),
     path('', include('ielts.urls')),       # sebelum utilitas: utilitas/<slug>/ menangkap semua
     path('', include('ukom.urls')),        # sebelum utilitas, alasan sama
+    path("utilitas/skd/", seleksi.index, {"slug": "skd"}, name="skd"),
+    path("utilitas/skb/", seleksi.index, {"slug": "skb"}, name="skb"),
+    path("utilitas/skd/<int:nomor>/", seleksi.index, {"slug": "skd"}, name="skd_paket"),
+    path("utilitas/skb/<int:nomor>/", seleksi.index, {"slug": "skb"}, name="skb_paket"),
+    path("utilitas/psikotes/", psikotes.index, name="psikotes"),
+    path("utilitas/psikotes/<slug:bagian>/", psikotes.index, name="psikotes_bagian"),
+    path("utilitas/skd/<int:nomor>/pembahasan.pdf", seleksi.pembahasan, {"slug": "skd"}, name="skd_pdf"),
+    path("utilitas/skb/<int:nomor>/pembahasan.pdf", seleksi.pembahasan, {"slug": "skb"}, name="skb_pdf"),
     path('', include('utilitas.urls')),
 ]
 

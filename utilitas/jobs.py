@@ -38,6 +38,26 @@ INTERAKTIF = {
         "seo_kata": "kalender fase bulan, jadwal purnama 2026, bulan purnama hari ini, gerhana bulan 2026, gerhana "
                     "matahari 2026, hisab hilal, ijtimak, fase bulan jayapura",
     },
+    "skd": {
+        "judul": "Tryout SKD (CAT BKN)", "ikon": "skd", "warna": "#2455ab", "grup": "belajar",
+        "url_name": "skd", "desc": "30 paket tryout bersama untuk CPNS dan Sekolah Kedinasan dengan bank soal TWK, TIU, dan TKP.",
+        "seo_judul": "Tryout SKD CAT BKN CPNS dan Sekolah Kedinasan – 30 Paket", "seo_desc": "Latihan SKD CPNS dan Sekolah Kedinasan dengan 30 paket CAT 110 soal (30 TWK, 35 TIU, 45 TKP) seperti SKD BKN, lengkap dengan pembahasan PDF.", "seo_kata": "SKD, CAT BKN, CPNS, sekolah kedinasan, tryout",
+    },
+    "skb": {
+        "judul": "Latihan Seleksi Kompetensi Bidang (SKB)", "ikon": "skb", "warna": "#743cac", "grup": "belajar",
+        "url_name": "skb", "desc": "30 paket tryout Matematika, Fisika, dan Bahasa Inggris dengan pembahasan.",
+        "seo_judul": "Latihan Seleksi Kompetensi Bidang (SKB)", "seo_desc": "30 paket tryout SKB 100 soal Matematika, Fisika, Bahasa Inggris dan pembahasan PDF.", "seo_kata": "SKB, matematika, fisika, bahasa Inggris",
+    },
+    "psikotes": {
+        "judul": "Latihan Psikotes & Tes Kepribadian", "ikon": "psikotes", "warna": "#0f766e", "grup": "belajar",
+        "url_name": "psikotes",
+        "desc": "Tes kepribadian Big Five, simulasi Kraepelin/Pauli, deret angka dan huruf, serta tes ketelitian.",
+        "seo_judul": "Latihan Psikotes Online Gratis – Tes Kraepelin, Deret Angka & Tes Kepribadian",
+        "seo_desc": "Latihan psikotes gratis untuk CPNS, sekolah kedinasan, dan kerja: simulasi tes Kraepelin/Pauli dengan "
+                    "grafik, deret angka dan huruf, tes ketelitian, serta tes kepribadian Big Five dengan profil diri.",
+        "seo_kata": "latihan psikotes, psikotes online, tes kraepelin, tes pauli, tes koran, deret angka, tes ketelitian, "
+                    "tes kepribadian, big five, psikotes cpns, psikotes sekolah kedinasan",
+    },
     "ielts": {
         "judul": "IELTS Practice", "ikon": "ielts", "warna": "#be123c", "grup": "belajar",
         "url_name": "ielts:index",

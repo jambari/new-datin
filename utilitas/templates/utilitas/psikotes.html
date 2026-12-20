@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+{% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
+{% block seo_title %}{% if b %}{{ b.judul }} · Latihan Psikotes Gratis{% else %}{{ t.seo_judul }}{% endif %}{% endblock %}
+{% block meta_description %}{% if b %}{{ b.desc }}{% else %}{{ t.seo_desc }}{% endif %}{% endblock %}
+{% block meta_keywords %}{{ t.seo_kata }}{% endblock %}
+{% block content %}
+<style>
+#ps{max-width:900px;margin:45px auto;padding:20px;color:#163350;font:16px/1.6 system-ui}
+#ps header{background:linear-gradient(120deg,#102d50,{{ t.warna }});color:white;border-radius:20px;padding:28px}
+#ps header a{color:#dbeafe}
+#ps h1{color:white;font-size:clamp(23px,4vw,34px);line-height:1.2;margin:12px 0}
+#ps article{padding:20px;border:1px solid #d5e1ee;border-radius:16px;background:white;margin:16px 0}
+#ps h2{font-size:21px;line-height:1.4;margin:6px 0 12px}
+#ps h3{font-size:17px;margin:14px 0 4px}
+#ps button,#ps select{font:inherit;color:#17385b;background:white;border:1px solid #b8cada;padding:9px 14px;border-radius:10px;margin:4px;cursor:pointer}
+#ps button:hover,#ps .aktif{background:{{ t.warna }};color:white;border-color:{{ t.warna }}}
+#ps button:disabled{opacity:.45;cursor:not-allowed}
+#ps .kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#ps .kartu a{display:block;padding:16px;border-radius:14px;background:#f1f5fb;color:#163350;text-decoration:none;border:1px solid #d5e1ee}
+#ps .kartu a:hover{border-color:{{ t.warna }}}
+#ps .kartu b{display:block;color:{{ t.warna }};font-size:17px}
+#ps .kartu small{color:#64748b}
+#ps .catatan{color:#64748b;font-size:14px}
+#ps .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+#ps .likert button{margin:0;padding:10px 4px;font-size:14px;line-height:1.25}
+#ps .bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:4px 0 2px}
+#ps .bar i{display:block;height:100%;background:{{ t.warna }}}
+#ps .angka{font-size:64px;font-weight:800;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.1em}
+#ps .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:10px auto}
+#ps .pad button{margin:0;padding:14px 0;font-size:22px;font-weight:700}
+#ps .info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+#ps time{font-variant-numeric:tabular-nums;font-weight:800}
+#ps .pindah{background:#fef3c7;color:#92400e;text-align:center;border-radius:10px;padding:4px;font-weight:800}
+#ps table{border-collapse:collapse;width:100%;font-size:15px}
+#ps td,#ps th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left}
+#ps .pasang{display:grid;grid-template-columns:1fr 1fr;gap:10px;font:20px/1.4 ui-monospace,Consolas,monospace;margin:12px 0}
+#ps .pasang div{background:#f1f5fb;border-radius:10px;padding:12px;text-align:center;word-break:break-all}
+#ps .ok{color:#15803d}#ps .no{color:#b91c1c}
+#ps [hidden]{display:none!important}
+</style>
+<div id="ps">
+<header><a href="{% url 'utilitas:index' %}">← Utilitas</a> / {% if b %}<a href="{% url 'psikotes' %}">Psikotes</a>{% else %}Belajar{% endif %}
+<h1>{% if b %}{{ b.judul }}{% else %}{{ t.judul }}{% endif %}</h1>{% if b %}{{ b.desc }}{% else %}{{ t.desc }}{% endif %}</header>
+
+{% if not bagian %}
+<article>
+<h2>Pilih latihan</h2>
+<div class="kartu">{% for k, v, url in daftar %}<a href="{{ url }}"><b>{{ v.judul }}</b>{{ v.desc }}<br><small>{{ v.menit }}</small></a>{% endfor %}</div>
+</article>
+<article>
+<h2>Tentang latihan ini</h2>
+<p>Psikotes dipakai pada seleksi sekolah kedinasan, CPNS formasi tertentu, dan rekrutmen kerja. Umumnya terdiri atas
+<b>tes kemampuan</b> (Kraepelin/Pauli, deret, ketelitian, logika) dan <b>tes kepribadian</b>.</p>
+<ul>
+<li><b>Tes kemampuan bisa dilatih.</b> Membiasakan diri dengan format dan ritme membuat Anda lebih tenang dan stabil saat tes sebenarnya.</li>
+<li><b>Tes kepribadian tidak punya jawaban benar.</b> Jawablah jujur: pola jawaban yang dibuat-buat mudah terlihat tidak konsisten. Latihan di sini membantu mengenali diri, bukan mencari “jawaban aman”.</li>
+<li>Tes kepribadian di sini memakai butir <i>IPIP Big-Five Factor Markers</i> yang berlisensi bebas. Tes resmi seperti EPPS atau PAPI Kostick berhak cipta dan ditafsirkan oleh psikolog.</li>
+<li>Semua jawaban dan hasil hanya diproses di peramban Anda, tidak dikirim atau disimpan di server.</li>
+</ul>
+<p class="catatan">Latihan mandiri, bukan alat diagnosis psikologis dan bukan bagian dari seleksi resmi.</p>
+</article>
+
+{% elif bagian == 'kepribadian' %}
+<article id="awal">
+<h2>Petunjuk</h2>
+<p>Ada 50 pernyataan. Pilih seberapa sesuai pernyataan itu menggambarkan diri Anda <b>sehari-hari</b>, bukan diri yang Anda inginkan. Tidak ada jawaban benar atau salah, dan tidak ada batas waktu; jawab dengan spontan.</p>
+<button class="aktif" id="mulai">Mulai tes</button>
+</article>
+<article id="tes" hidden>
+<div class="info"><span id="no"></span><span id="terjawab"></span></div>
+<div class="bar"><i id="maju" style="width:0"></i></div>
+<h2 id="teks" style="margin-top:18px"></h2>
+<div class="likert" id="skala"></div>
+<button id="kembali">← Sebelumnya</button>
+</article>
+<div id="hasil"></div>
+
+{% elif bagian == 'kraepelin' %}
+<article id="awal">
+<h2>Petunjuk</h2>
+<p>Dua angka ditampilkan. Ketik <b>angka terakhir</b> dari hasil penjumlahannya (contoh 7 + 8 = 15, ketik <b>5</b>) dengan papan ketik atau tombol di layar. Setiap kali waktu kolom habis, muncul tanda <b>PINDAH</b> dan Anda lanjut ke kolom baru. Bekerjalah secepat dan seteliti mungkin sampai kolom terakhir.</p>
+<label>Jumlah kolom <select id="kolom"><option value="10">10 (latihan singkat)</option><option value="20" selected>20</option><option value="40">40 (mendekati tes asli)</option></select></label>
+<label>Waktu per kolom <select id="detik"><option value="15" selected>15 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select></label>
+<br><button class="aktif" id="mulai">Mulai</button>
+</article>
+<article id="tes" hidden>
+<div class="info"><span>Kolom <span id="kolNo"></span></span><time id="sisa"></time></div>
+<div class="pindah" id="pindah" hidden>PINDAH ↑ kolom berikutnya</div>
+<div class="angka" id="atas"></div><div class="angka" id="bawah"></div>
+<div class="pad" id="pad"></div>
+<p class="catatan" style="text-align:center">Dikerjakan di kolom ini: <b id="kolHitung">0</b></p>
+</article>
+<div id="hasil"></div>
+
+{% elif bagian == 'deret' %}
+<article id="awal">
+<h2>Petunjuk</h2>
+<p>Tentukan angka atau huruf berikutnya dari setiap deret. Ada 20 soal dengan waktu 10 menit. Soal dibuat acak setiap kali Anda memulai.</p>
+<button class="aktif" id="mulai">Mulai</button>
+</article>
+<article id="tes" hidden>
+<div class="info"><span id="no"></span><time id="sisa"></time></div>
+<h2 id="teks" class="angka" style="font-size:30px;letter-spacing:.04em;margin:18px 0"></h2>
+<div id="opsi"></div>
+<button id="kembali">← Sebelumnya</button><button id="lanjut">Berikutnya →</button><button class="aktif" id="selesai">Selesai</button>
+</article>
+<div id="hasil"></div>
+
+{% elif bagian == 'ketelitian' %}
+<article id="awal">
+<h2>Petunjuk</h2>
+<p>Bandingkan data di kiri dan kanan. Tekan <b>Sama</b> bila persis sama, atau <b>Beda</b> bila ada satu karakter pun yang berbeda. Kerjakan sebanyak mungkin dalam 3 menit. Pintasan papan ketik: <b>S</b> = Sama, <b>D</b> = Beda.</p>
+<button class="aktif" id="mulai">Mulai</button>
+</article>
+<article id="tes" hidden>
+<div class="info"><span id="no"></span><time id="sisa"></time></div>
+<div class="pasang"><div id="kiri"></div><div id="kanan"></div></div>
+<div style="text-align:center"><button id="sama" style="min-width:140px">Sama (S)</button><button id="beda" style="min-width:140px">Beda (D)</button></div>
+</article>
+<div id="hasil"></div>
+{% endif %}
+
+{% if bagian %}<p class="catatan"><a href="{% url 'psikotes' %}">← Semua latihan psikotes</a> · Latihan mandiri, hasil hanya tersimpan di peramban selama halaman terbuka.</p>{% endif %}
+</div>
+{% if bagian == 'kepribadian' %}{{ butir|json_script:"ps-butir" }}{{ dimensi|json_script:"ps-dimensi" }}{% endif %}
+<script>
+(() => {
+const BAGIAN = '{{ bagian|default:"" }}';
+if (!BAGIAN) return;
+const $ = id => document.getElementById(id);
+function el(tag, attr, ...isi) {
+  const n = document.createElement(tag);
+  Object.entries(attr || {}).forEach(([k, v]) => k === 'onclick' ? n.onclick = v : n.setAttribute(k, v));
+  isi.forEach(x => n.append(x));
+  return n;
+}
+function acak(n) { return Math.floor(Math.random() * n); }
+function kocok(a) { for (let i = a.length - 1; i > 0; i--) { const j = acak(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function waktu(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function hitungMundur(detik, tiap, habis) {
+  const akhir = Date.now() + detik * 1000;
+  const id = setInterval(() => { const s = (akhir - Date.now()) / 1000; tiap(s); if (s <= 0) { clearInterval(id); habis(); } }, 200);
+  tiap(detik);
+  return id;
+}
+function mulaiTes() { $('awal').hidden = true; $('tes').hidden = false; $('hasil').replaceChildren(); window.scrollTo({top: 0}); }
+function ulang(lagi) {
+  return el('button', {class: 'aktif', onclick: () => { $('hasil').replaceChildren(); $('awal').hidden = false; lagi && lagi(); }}, 'Ulangi latihan');
+}
+
+// ---------- Kepribadian ----------
+if (BAGIAN === 'kepribadian') {
+  const BUTIR = JSON.parse($('ps-butir').textContent), DIM = JSON.parse($('ps-dimensi').textContent);
+  const SKALA = ['Sangat tidak sesuai', 'Tidak sesuai', 'Netral', 'Sesuai', 'Sangat sesuai'];
+  let jawab = [], pos = 0;
+  function tampil(i) {
+    pos = i;
+    $('no').textContent = 'Pernyataan ' + (i + 1) + ' dari ' + BUTIR.length;
+    $('terjawab').textContent = jawab.filter(x => x).length + ' terjawab';
+    $('maju').style.width = (jawab.filter(x => x).length / BUTIR.length * 100) + '%';
+    $('teks').textContent = BUTIR[i][0];
+    $('skala').replaceChildren(...SKALA.map((s, k) => el('button', {class: jawab[i] === k + 1 ? 'aktif' : '', onclick: () => {
+      jawab[i] = k + 1;
+      const kosong = BUTIR.findIndex((_, j) => !jawab[j]);
+      kosong < 0 ? hasil() : tampil(i + 1 < BUTIR.length && !jawab[i + 1] ? i + 1 : kosong);
+    }}, s)));
+    $('kembali').disabled = i === 0;
+  }
+  $('kembali').onclick = () => tampil(Math.max(0, pos - 1));
+  $('mulai').onclick = () => { jawab = []; mulaiTes(); tampil(0); };
+  function hasil() {
+    $('tes').hidden = true;
+    const skor = {};
+    BUTIR.forEach(([_, d, arah], i) => { skor[d] = (skor[d] || 0) + (arah > 0 ? jawab[i] : 6 - jawab[i]); });
+    const box = el('article', {}, el('h2', {}, 'Profil kepribadian Anda'),
+      el('p', {class: 'catatan'}, 'Skor 10–50 per dimensi, ditampilkan sebagai persen dari rentang skala. Ini cerminan jawaban Anda sendiri, bukan perbandingan dengan norma populasi dan bukan penilaian baik atau buruk.'));
+    ['O', 'C', 'E', 'A', 'N'].forEach(d => {
+      const p = Math.round((skor[d] - 10) / 40 * 100), info = DIM[d];
+      const tingkat = p >= 60 ? 'cenderung tinggi' : p <= 40 ? 'cenderung rendah' : 'seimbang';
+      const uraian = p >= 60 ? info.tinggi : p <= 40 ? info.rendah : 'Berada di tengah: Anda bisa menyesuaikan diri di kedua sisi dimensi ini tergantung situasi.';
+      const bar = el('div', {class: 'bar'}, el('i', {style: 'width:' + p + '%'}));
+      box.append(el('h3', {}, info.nama + ' · ' + p + '% (' + tingkat + ')'), bar,
+        el('div', {class: 'catatan'}, 'Mengukur ' + info.inti + '.'), el('p', {}, uraian));
+    });
+    box.append(el('p', {class: 'catatan'}, 'Butir: IPIP Big-Five Factor Markers (Goldberg, 1992), domain publik, ipip.ori.org; diterjemahkan untuk latihan ini. Hasil tidak disimpan.'),
+      el('button', {onclick: () => window.print()}, 'Cetak / simpan PDF'), ulang());
+    $('hasil').replaceChildren(box);
+    window.scrollTo({top: 0});
+  }
+}
+
+// ---------- Kraepelin ----------
+if (BAGIAN === 'kraepelin') {
+  let kol, detik, data, k, i, jalan, idWaktu, tunggu = false;
+  const pad = $('pad');
+  for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]) pad.append(el('button', {onclick: () => isi(d)}, String(d)));
+  function angkaBaru() {
+    $('atas').textContent = data[k].angka[i]; $('bawah').textContent = data[k].angka[i + 1];
+    $('kolHitung').textContent = data[k].jawab;
+  }
+  function isi(d) {
+    if (!jalan || tunggu) return;
+    const c = data[k];
+    if ((c.angka[i] + c.angka[i + 1]) % 10 !== d) c.salah++;
+    c.jawab++; i++;
+    if (i + 1 >= c.angka.length) c.angka.push(...Array.from({length: 40}, () => acak(10)));
+    angkaBaru();
+  }
+  document.addEventListener('keydown', e => { if (jalan && /^[0-9]$/.test(e.key)) { e.preventDefault(); isi(+e.key); } });
+  function kolomBaru() {
+    k++;
+    if (k >= kol) return selesai();
+    i = 0; data.push({angka: Array.from({length: 60}, () => acak(10)), jawab: 0, salah: 0});
+    $('kolNo').textContent = (k + 1) + ' / ' + kol;
+    if (k > 0) { tunggu = true; $('pindah').hidden = false; setTimeout(() => { tunggu = false; $('pindah').hidden = true; }, 600); }
+    angkaBaru();
+    idWaktu = hitungMundur(detik, s => $('sisa').textContent = Math.max(0, Math.ceil(s)) + ' dtk', kolomBaru);
+  }
+  $('mulai').onclick = () => { kol = +$('kolom').value; detik = +$('detik').value; data = []; k = -1; jalan = true; mulaiTes(); kolomBaru(); };
+  function grafik(nilai, salah) {
+    const W = 640, H = 200, maks = Math.max(...nilai, 1), x = j => 30 + j * (W - 40) / Math.max(1, nilai.length - 1), y = v => H - 25 - v / maks * (H - 45);
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('style', 'width:100%;height:auto');
+    const garis = (pts, warna) => { const p = document.createElementNS(ns, 'polyline'); p.setAttribute('points', pts); p.setAttribute('fill', 'none'); p.setAttribute('stroke', warna); p.setAttribute('stroke-width', '2.5'); svg.append(p); };
+    const teks = (tx, ty, s, w) => { const t = document.createElementNS(ns, 'text'); t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('font-size', '12'); t.setAttribute('fill', w || '#64748b'); t.textContent = s; svg.append(t); };
+    garis(nilai.map((v, j) => x(j) + ',' + y(v)).join(' '), '{{ t.warna }}');
+    garis(salah.map((v, j) => x(j) + ',' + y(v)).join(' '), '#dc2626');
+    teks(2, y(maks) + 4, maks); teks(2, y(0) + 4, 0);
+    teks(30, H - 6, 'kolom 1'); teks(W - 60, H - 6, 'kolom ' + nilai.length);
+    teks(W - 200, 14, '— dikerjakan', '{{ t.warna }}'); teks(W - 100, 14, '— salah', '#dc2626');
+    return svg;
+  }
+  function selesai() {
+    jalan = false; clearInterval(idWaktu); $('tes').hidden = true;
+    const n = data.map(c => c.jawab), s = data.map(c => c.salah), total = n.reduce((a, b) => a + b, 0), salah = s.reduce((a, b) => a + b, 0);
+    const rata = total / n.length, rentang = Math.max(...n) - Math.min(...n);
+    const separuh = Math.floor(n.length / 2), awal = n.slice(0, separuh).reduce((a, b) => a + b, 0) / Math.max(1, separuh),
+          akhir = n.slice(separuh).reduce((a, b) => a + b, 0) / Math.max(1, n.length - separuh);
+    const tepat = total ? (1 - salah / total) * 100 : 0, tren = akhir - awal;
+    const baris = (a, b, c) => el('tr', {}, el('td', {}, el('b', {}, a)), el('td', {}, b), el('td', {class: 'catatan'}, c));
+    $('hasil').replaceChildren(el('article', {}, el('h2', {}, 'Hasil Kraepelin'),
+      grafik(n, s),
+      el('table', {}, el('tbody', {},
+        baris('Kecepatan', rata.toFixed(1) + ' per kolom', 'Rata-rata jumlah penjumlahan per kolom (' + detik + ' detik). Total ' + total + '.'),
+        baris('Ketelitian', tepat.toFixed(1) + '% benar', salah + ' jawaban salah. Ketelitian yang baik umumnya di atas 95%.'),
+        baris('Keajegan', 'rentang ' + rentang, 'Selisih kolom tercepat dan terlambat. Makin kecil, makin stabil ritme kerja Anda.'),
+        baris('Ketahanan', (tren >= 0 ? '+' : '') + tren.toFixed(1) + ' per kolom', 'Perbandingan paruh akhir dengan paruh awal. Nilai negatif besar menandakan kelelahan atau konsentrasi menurun.'))),
+      el('p', {class: 'catatan'}, 'Tes asli biasanya 40–50 kolom dengan aba-aba pindah dari penguji, dan dinilai dengan norma oleh psikolog. Angka di sini untuk memantau kemajuan latihan Anda sendiri.'),
+      ulang()));
+    window.scrollTo({top: 0});
+  }
+}
+
+// ---------- Deret ----------
+if (BAGIAN === 'deret') {
+  const HURUF = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const POLA = [
+    () => { const a = acak(20) + 1, b = acak(9) + 2; return [[0, 1, 2, 3, 4].map(j => a + j * b), a + 5 * b, 'Deret aritmetika: setiap suku ditambah ' + b + '.']; },
+    () => { const a = acak(4) + 1, r = acak(2) + 2; return [[0, 1, 2, 3, 4].map(j => a * r ** j), a * r ** 5, 'Deret geometri: setiap suku dikali ' + r + '.']; },
+    () => { const a = acak(10) + 1, b = acak(3) + 1; let v = a, d = b; const s = [v]; for (let j = 0; j < 4; j++) { v += d; d += b; s.push(v); } return [s, v + d, 'Selisih bertambah ' + b + ' setiap langkah (deret bertingkat).']; },
+    () => { const a = acak(9) + 1, b = acak(9) + 10, p = acak(3) + 2, q = acak(3) + 1; return [[a, b, a + p, b - q, a + 2 * p, b - 2 * q], a + 3 * p, 'Dua deret berselang: suku ganjil +' + p + ', suku genap −' + q + '.']; },
+    () => { const a = acak(5) + 1, b = acak(5) + 2; const s = [a, b]; for (let j = 0; j < 4; j++) s.push(s.at(-1) + s.at(-2)); return [s, s.at(-1) + s.at(-2), 'Setiap suku adalah jumlah dua suku sebelumnya (pola Fibonacci).']; },
+    () => { const a = acak(6) + 1, b = acak(4) + 2; let v = a; const s = [v]; for (let j = 0; j < 4; j++) { v = j % 2 ? v + b : v * 2; s.push(v); } return [s, 4 % 2 ? v + b : v * 2, 'Pola bergantian: dikali 2, lalu ditambah ' + b + '.']; },
+    () => { const a = acak(5) + 1; return [[a, a + 1, a + 2, a + 3, a + 4].map(v => v * v), (a + 5) ** 2, 'Bilangan kuadrat berurutan: ' + a + '², ' + (a + 1) + '², …']; },
+    () => { const a = acak(5), b = acak(3) + 2; return [[0, 1, 2, 3, 4].map(j => HURUF[a + j * b]), HURUF[a + 5 * b], 'Deret huruf: setiap huruf melompat ' + b + ' posisi alfabet.']; },
+    () => { const a = acak(6), p = acak(2) + 1, q = acak(2) + 2; return [[HURUF[a], HURUF[25 - a], HURUF[a + p], HURUF[25 - a - q], HURUF[a + 2 * p], HURUF[25 - a - 2 * q]], HURUF[a + 3 * p], 'Dua deret huruf berselang: dari depan alfabet maju ' + p + ', dari belakang mundur ' + q + '.']; },
+    () => { const a = acak(5) + 2; const s = [a]; for (let j = 1; j < 5; j++) s.push(s.at(-1) + (j % 2 ? 3 : -1)); return [s, s.at(-1) + 3, 'Pola bergantian: +3, −1, +3, −1, …']; },
+  ];
+  let soal, pos, idWaktu;
+  function buat() {
+    const urut = kocok([...POLA, ...POLA]).slice(0, 20);
+    return urut.map(f => {
+      const [deret, kunci, alasan] = f();
+      const huruf = typeof kunci === 'string';
+      const salah = new Set();
+      while (salah.size < 4) {
+        const d = acak(9) - 4 || 5;
+        const v = huruf ? HURUF[(HURUF.indexOf(kunci) + d + 26) % 26] : kunci + d * (Math.abs(kunci) > 40 ? acak(4) + 1 : 1);
+        if (v !== kunci) salah.add(v);
+      }
+      return {deret, kunci, alasan, opsi: kocok([kunci, ...salah]), jawab: null};
+    });
+  }
+  function tampil(i) {
+    pos = i; const s = soal[i];
+    $('no').textContent = 'Soal ' + (i + 1) + ' / ' + soal.length;
+    $('teks').textContent = s.deret.join(', ') + ', …';
+    $('opsi').replaceChildren(...s.opsi.map((o, j) => el('button', {class: s.jawab === o ? 'aktif' : '', style: 'min-width:80px;font-size:20px', onclick: () => { s.jawab = o; tampil(i < soal.length - 1 ? i + 1 : i); }}, 'ABCDE'[j] + '. ' + o)));
+    $('kembali').disabled = i === 0; $('lanjut').disabled = i === soal.length - 1;
+  }
+  $('kembali').onclick = () => tampil(pos - 1);
+  $('lanjut').onclick = () => tampil(pos + 1);
+  $('selesai').onclick = () => selesai();
+  $('mulai').onclick = () => { soal = buat(); mulaiTes(); tampil(0); idWaktu = hitungMundur(600, s => $('sisa').textContent = waktu(s), selesai); };
+  function selesai() {
+    clearInterval(idWaktu); $('tes').hidden = true;
+    const benar = soal.filter(s => s.jawab === s.kunci).length;
+    $('hasil').replaceChildren(el('article', {}, el('h2', {}, 'Skor ' + benar + ' / ' + soal.length),
+      ...soal.map((s, i) => el('p', {}, el('b', {class: s.jawab === s.kunci ? 'ok' : 'no'}, (i + 1) + '. ' + (s.jawab === s.kunci ? '✓ ' : '✗ ')),
+        s.deret.join(', ') + ', … → kunci ', el('b', {}, String(s.kunci)), s.jawab !== null && s.jawab !== s.kunci ? ' (jawaban Anda ' + s.jawab + ')' : s.jawab === null ? ' (kosong)' : '',
+        el('br'), el('span', {class: 'catatan'}, s.alasan))),
+      ulang()));
+    window.scrollTo({top: 0});
+  }
+}
+
+// ---------- Ketelitian ----------
+if (BAGIAN === 'ketelitian') {
+  const NAMA = ['Sutrisno', 'Wahyuningsih', 'Kristiani', 'Mandacan', 'Rumbiak', 'Hutapea', 'Situmorang', 'Pattiasina', 'Lumbantobing', 'Kurniawati', 'Prasetyo', 'Nainggolan'];
+  const JALAN = ['Jl. Ahmad Yani', 'Jl. Raya Abepura', 'Jl. Sam Ratulangi', 'Jl. Pattimura', 'Jl. Merdeka', 'Jl. Diponegoro', 'Jl. Kartini'];
+  const MIRIP = {'0': 'O', 'O': '0', '1': 'l', 'l': '1', '5': 'S', 'S': '5', '8': 'B', 'B': '8', '6': 'G', 'G': '6', 'm': 'n', 'n': 'm', 'a': 'o', 'o': 'a', 'e': 'c', 'i': 'l', 'u': 'v', 'r': 'n'};
+  const angka = n => Array.from({length: n}, () => acak(10)).join('');
+  const BENTUK = [
+    () => 'NIP ' + angka(8) + ' ' + angka(6) + ' ' + angka(1) + ' ' + angka(3),
+    () => NAMA[acak(NAMA.length)] + ' ' + NAMA[acak(NAMA.length)],
+    () => JALAN[acak(JALAN.length)] + ' No. ' + (acak(180) + 1) + ' RT ' + String(acak(12) + 1).padStart(3, '0'),
+    () => 'KD-' + Array.from({length: 7}, () => 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789'[acak(33)]).join(''),
+    () => '0' + (acak(3) + 8) + angka(2) + '-' + angka(4) + '-' + angka(4),
+    () => 'Rp ' + (acak(900) + 100) + '.' + angka(3) + '.' + angka(3),
+  ];
+  function ubah(s) {
+    const pos = [...s].map((c, j) => j).filter(j => /[A-Za-z0-9]/.test(s[j]));
+    const j = pos[acak(pos.length)], c = s[j];
+    let g = MIRIP[c];
+    if (!g || Math.random() < 0.4) {
+      if (/[0-9]/.test(c)) g = String((+c + acak(9) + 1) % 10);
+      else if (Math.random() < 0.5 && j + 1 < s.length && /[A-Za-z0-9]/.test(s[j + 1]) && s[j + 1] !== c) return s.slice(0, j) + s[j + 1] + c + s.slice(j + 2);
+      else g = c === c.toUpperCase() ? 'ABCDEFGHIJKLMNOPRSTUVWXYZ'.replace(c, '')[acak(24)] : 'abcdefghijklmnoprstuvwxyz'.replace(c, '')[acak(24)];
+    }
+    return s.slice(0, j) + g + s.slice(j + 1);
+  }
+  let item, n, benar, salah, jalan, idWaktu, catat;
+  function baru() {
+    const kiri = BENTUK[acak(BENTUK.length)](), sama = Math.random() < 0.5;
+    item = {kiri, kanan: sama ? kiri : ubah(kiri), sama};
+    $('kiri').textContent = item.kiri; $('kanan').textContent = item.kanan;
+    $('no').textContent = 'Dikerjakan ' + n + ' · benar ' + benar;
+  }
+  function jawab(sama) {
+    if (!jalan) return;
+    n++;
+    if (sama === item.sama) benar++; else { salah++; if (catat.length < 15) catat.push(item); }
+    baru();
+  }
+  $('sama').onclick = () => jawab(true); $('beda').onclick = () => jawab(false);
+  document.addEventListener('keydown', e => { if (!jalan) return; const k = e.key.toLowerCase(); if (k === 's' || k === 'd') { e.preventDefault(); jawab(k === 's'); } });
+  $('mulai').onclick = () => { n = benar = salah = 0; catat = []; jalan = true; mulaiTes(); baru(); idWaktu = hitungMundur(180, s => $('sisa').textContent = waktu(s), selesai); };
+  function selesai() {
+    jalan = false; clearInterval(idWaktu); $('tes').hidden = true;
+    const box = el('article', {}, el('h2', {}, benar + ' benar dari ' + n + ' (' + (n ? Math.round(benar / n * 100) : 0) + '%)'),
+      el('p', {}, 'Kecepatan ' + (n / 3).toFixed(1) + ' pasang per menit · ' + salah + ' salah.'));
+    if (catat.length) {
+      box.append(el('h3', {}, 'Pasangan yang terlewat'));
+      catat.forEach(c => box.append(el('p', {style: 'font-family:ui-monospace,monospace'}, c.kiri + '  |  ' + c.kanan + '  → ', el('b', {}, c.sama ? 'Sama' : 'Beda'))));
+    }
+    box.append(el('p', {class: 'catatan'}, 'Perhatikan karakter yang mirip: 0/O, 1/l, 5/S, 8/B, m/n, serta huruf yang tertukar urutannya.'), ulang());
+    $('hasil').replaceChildren(box);
+    window.scrollTo({top: 0});
+  }
+}
+})();
+</script>
+{% endblock %}
