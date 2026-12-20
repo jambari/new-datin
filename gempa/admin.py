@@ -104,6 +104,15 @@ class GempaChangeList(ChangeList):
 
 # ── Top-bar filter mixin (replaces sidebar list_filter entirely) ──────────────
 
+class TerdampakTerasaMixin:
+    """Kolom terdampak yang diisi berarti gempa dirasakan: centang terasa ikut diset agar template
+    (Peta/SMS/Press), kolom Terasa, dan statistik dirasakan konsisten. Tidak pernah menghapus centang."""
+    def save_model(self, request, obj, form, change):
+        if (obj.terdampak or '').strip():
+            obj.terasa = True
+        super().save_model(request, obj, form, change)
+
+
 class TopFilterMixin:
     """All filtering via GET params rendered in a top bar; no sidebar."""
     change_list_template = 'admin/gempa/change_list.html'
@@ -362,7 +371,7 @@ class GmtMapMixin:
 # ── Gempa JAY ─────────────────────────────────────────────────────────────────
 
 @admin.register(Gempa, site=gempa_admin_site)
-class GempaAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
+class GempaAdmin(TerdampakTerasaMixin, GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
     report_source = 'JAY'
 
     def get_changeform_initial_data(self, request):
@@ -531,7 +540,7 @@ class BalaigempaForm(forms.ModelForm):
         }
 
 @admin.register(Balaigempa, site=gempa_admin_site)
-class BalaigempaAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
+class BalaigempaAdmin(TerdampakTerasaMixin, GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
     report_source = 'PGR5'
 
     class Media:
@@ -650,7 +659,7 @@ class BalaigempaAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
 # ── Gempasorong SWI ───────────────────────────────────────────────────────────
 
 @admin.register(Gempasorong, site=gempa_admin_site)
-class GempasorongAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
+class GempasorongAdmin(TerdampakTerasaMixin, GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
     report_source = 'SWI'
 
     class Media:
@@ -748,7 +757,7 @@ class GempasorongAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
 # ── Gempanabire NBPI ──────────────────────────────────────────────────────────
 
 @admin.register(Gempanabire, site=gempa_admin_site)
-class GempanahireAdmin(GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
+class GempanahireAdmin(TerdampakTerasaMixin, GmtMapMixin, TopFilterMixin, ExportMixin, VersionAdmin):
     report_source = 'NBPI'
 
     class Media:
@@ -852,7 +861,7 @@ class SatudatagempaAdmin(TopFilterMixin, ExportMixin, VersionAdmin):
 # ── Gempanganjuk NGJ ──────────────────────────────────────────────────────────
 
 @admin.register(Gempanganjuk, site=gempa_admin_site)
-class GempanganjukAdmin(TopFilterMixin, ExportMixin, VersionAdmin):
+class GempanganjukAdmin(TerdampakTerasaMixin, TopFilterMixin, ExportMixin, VersionAdmin):
     class Media:
         css = {"all": ("https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css",)}
         js = (

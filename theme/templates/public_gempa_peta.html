@@ -52,7 +52,7 @@
       <div id="streetmap-baru" style="width:100%;">
         <img src="{% static 'images/header-balai-sep-2024.png' %}" alt="header" width="100%">
         <div id="map-baru" style="width:100%;height:500px;"></div>
-        <p class="text-center" id="info-gempa"><strong>Info Gempa Mag:{% if mag is not None %}{{ mag|stringformat:".1f" }}{% else %}-{% endif %}, <span id="tz-date">{{ tanggal_indo }}</span> <span id="tz-time">{{ jam_wit }}</span> <span id="tz-label">WIT</span>, Lok:{{ lat }} - {{ lon }} ({{ ket }}), Kedlmn:{{ depth }} Km{% if katalog.terasa %} {{ katalog.terdampak|default:"" }}{% endif %} ::BMKG-JAY</strong></p>
+        <p class="text-center" id="info-gempa"><strong>Info Gempa Mag:{% if mag is not None %}{{ mag|stringformat:".1f" }}{% else %}-{% endif %}, <span id="tz-date">{{ tanggal_indo }}</span> <span id="tz-time">{{ jam_wit }}</span> <span id="tz-label">WIT</span>, Lok:{{ lat }} - {{ lon }} ({{ ket }}), Kedlmn:{{ depth }} Km{% if katalog.terdampak %} {{ katalog.terdampak }}{% endif %} ::BMKG-JAY</strong></p>
       </div>
       <div class="peta-copy-bar">
         <button type="button" id="btn-copy-info" class="peta-btn"

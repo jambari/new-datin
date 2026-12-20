@@ -1762,3 +1762,42 @@ class PusgenLayerSymbolTest(TestCase):
         self.assertIn('js/pusgen_layer.js?v=', body)
         self.assertIn('L.pusgenLayer(indoFaults', body)
         self.assertIn('L.pusgenLayer(subDuksi', body)
+
+
+class TerdampakTest(TestCase):
+    """Kolom terdampak yang diisi lewat Edit harus tampil di template Peta/SMS/Press, walaupun centang
+    Terasa belum dicentang (kasus JAY: terdampak diisi, terasa tertinggal False)."""
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser('root', 'r@example.com', 'pass12345')
+        self.client.force_login(self.admin)
+
+    def test_template_menampilkan_terdampak_tanpa_centang(self):
+        jay = make_event(Gempa, terasa=False, terdampak='II-III MMI di Manokwari')
+        pgr = make_event(Balaigempa, terasa=False, terdampak='III MMI Sarmi')
+        for url, teks in ((reverse('gempa_admin:gempa-template-balai', args=[jay.pk]), 'II-III MMI di Manokwari'),
+                          (reverse('gempa_admin:gempa-template-balai', args=[jay.pk]) + '?gfz=1', 'II-III MMI di Manokwari'),
+                          (reverse('gempa_admin:gempa-press', args=[jay.pk]), 'DIRASAKAN DI II-III MMI di Manokwari'),
+                          (reverse('gempa_admin:balaigempa-sms', args=[pgr.pk]), 'III MMI Sarmi')):
+            self.assertContains(self.client.get(url), teks, msg_prefix=url)
+
+    def test_tanpa_terdampak_tidak_ada_teks_tambahan(self):
+        jay = make_event(Gempa, terasa=False, terdampak='')
+        html = self.client.get(reverse('gempa_admin:gempa-template-balai', args=[jay.pk])).content.decode()
+        self.assertIn('Kedlmn:10 Km ::BMKG-JAY', html)
+
+    def test_edit_mengisi_terdampak_menyalakan_terasa(self):
+        from .admin import GempaAdmin
+        from django.test import RequestFactory
+        jay = make_event(Gempa, terasa=False)
+        jay.terdampak = 'II MMI Jayapura'
+        ma = GempaAdmin(Gempa, gempa_admin_site)
+        req = RequestFactory().post('/'); req.user = self.admin
+        form = type('F', (), {'cleaned_data': {}})()
+        ma.save_model(req, jay, form, True)
+        jay.refresh_from_db()
+        self.assertTrue(jay.terasa)
+        jay.terdampak = ''                  # mengosongkan terdampak tidak menghapus centang yang sudah ada
+        ma.save_model(req, jay, form, True)
+        jay.refresh_from_db()
+        self.assertTrue(jay.terasa)

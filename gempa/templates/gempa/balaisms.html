@@ -36,7 +36,7 @@
               data-target="info-gempa">Copy Info Gempa</button>
       <span id="peta-action-msg" class="peta-msg"></span>
     </div>
-    <p class="text-center" id="info-gempa"><strong>Info Gempa Mag:{{ mag|stringformat:".1f" }}, <span id="tz-date">{{ tanggal_indo }}</span> <span id="tz-time">{{ jam_wit }}</span> <span id="tz-label">WIT</span>, Lok:{{ lat }} - {{ lon }} ({{ event.ket|default:"-" }}), Kedlmn:{{ event.depth }} Km{% if event.terasa %} {{ event.terdampak }}{% endif %} ::BMKG-PGR-V</strong></p>
+    <p class="text-center" id="info-gempa"><strong>Info Gempa Mag:{{ mag|stringformat:".1f" }}, <span id="tz-date">{{ tanggal_indo }}</span> <span id="tz-time">{{ jam_wit }}</span> <span id="tz-label">WIT</span>, Lok:{{ lat }} - {{ lon }} ({{ event.ket|default:"-" }}), Kedlmn:{{ event.depth }} Km{% if event.terdampak %} {{ event.terdampak }}{% endif %} ::BMKG-PGR-V</strong></p>
   </div>
   <script src="{% static_v 'js/peta_copy_info.js' %}" defer></script>
 
