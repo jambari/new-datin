@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% load static static_v %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
@@ -50,7 +50,7 @@
   .cg-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
 </style>
 {% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut">
   <section class="ut-hero" style="background:linear-gradient(135deg,#1e293b,#b91c1c);">
     <div class="w">

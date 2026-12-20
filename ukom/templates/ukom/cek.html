@@ -1,9 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}Cek Sertifikat Latihan Uji Kompetensi · BMKG Jayapura{% endblock %}
 {% block meta_description %}Pemeriksaan keaslian sertifikat latihan uji kompetensi JF MKG.{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% include 'ukom/_gaya.html' %}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut uk">
   <div class="uk-wrap" style="padding-top:24px;max-width:720px">
     <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'ukom:index' %}">Latihan Uji Kompetensi</a> › Cek sertifikat</nav>

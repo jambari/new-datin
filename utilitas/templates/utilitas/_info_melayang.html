@@ -1,0 +1,98 @@
+<aside id="utf" class="utf" aria-label="Info gempa, cuaca, dan kalender">
+  <button type="button" class="utf-pil" id="utf-pil" aria-expanded="true" aria-controls="utf-isi" title="Tampilkan / ciutkan info">
+    {% if g %}<span class="utf-m {{ g.kelas }}">{{ g.mag|floatformat:1 }}</span>{% endif %}
+    <span class="utf-wd-dot" id="utf-pil-wd" hidden></span>
+    <span class="utf-pil-doy" id="utf-pil-doy">DOY</span>
+    <span class="utf-pil-ikon" aria-hidden="true">▾</span>
+  </button>
+  <div class="utf-isi" id="utf-isi">
+    <section class="utf-box">
+      <h4 class="kuning"><span class="utf-live" aria-hidden="true"></span>Gempa terakhir · Papua</h4>
+      {% if g %}
+      <a class="utf-gempa" href="{% url 'public_gempa_detail' g.id %}">
+        <span class="utf-m besar {{ g.kelas }}">{{ g.mag|floatformat:1 }}</span>
+        <span class="utf-teks"><b>{{ g.wilayah }}</b><small>{{ g.waktu }}</small>
+          <small>Kedalaman {{ g.dalam }} km · <span data-lalu="{{ g.iso }}"></span></small></span>
+      </a>
+      {% if g.felt_pk %}<a class="utf-felt" href="{% url 'public_shakemap_detail' g.felt_pk %}"><b>Dirasakan</b>{{ g.dirasakan }}</a>{% endif %}
+      {% else %}<p class="utf-kosong">Belum ada data gempa.</p>{% endif %}
+      <a class="utf-link" href="{% url 'gempa_public' %}">Gempa terkini →</a>
+    </section>
+    <section class="utf-box">
+      <h4 class="oranye">⚠ Peringatan dini cuaca · Papua</h4>
+      <div id="utf-wd" class="utf-kosong">Memuat…</div>
+    </section>
+    <section class="utf-box utf-doy">
+      <h4 class="kuning">Day of year · WIT</h4>
+      <div class="utf-doy-n"><b id="utf-doy">—</b><span id="utf-tahun"></span></div>
+      <div class="utf-row"><span id="utf-tgl">—</span><span id="utf-jam">—</span></div>
+      <div class="utf-bar" aria-hidden="true"><i id="utf-bar"></i></div>
+      <div class="utf-row kecil"><span id="utf-minggu">—</span><span id="utf-sisa">—</span></div>
+    </section>
+  </div>
+</aside>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), box = $('utf'), pil = $('utf-pil'), K = 'utilitas:info-ciut';
+  // ciut bawaan bila layar tidak cukup lebar (panel akan menutupi konten); pilihan pengguna diingat
+  const simpan = localStorage.getItem(K);
+  const ciut = c => { box.classList.toggle('ciut', c); pil.setAttribute('aria-expanded', String(!c)); };
+  ciut(simpan === null ? !matchMedia('(min-width:1560px)').matches : simpan === '1');
+  pil.onclick = () => { const c = !box.classList.contains('ciut'); ciut(c); localStorage.setItem(K, c ? '1' : '0'); };
+
+  const lalu = iso => {
+    const m = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 60000));
+    return m < 1 ? 'baru saja' : m < 60 ? m + ' menit lalu' : m < 1440 ? Math.floor(m / 60) + ' jam lalu' : Math.floor(m / 1440) + ' hari lalu';
+  };
+  const segarLalu = () => document.querySelectorAll('#utf [data-lalu]').forEach(s => s.textContent = lalu(s.dataset.lalu));
+
+  // Day of year menurut tanggal WIT (Asia/Jayapura), bukan zona waktu peramban
+  const HARI = {Sunday: 'Minggu', Monday: 'Senin', Tuesday: 'Selasa', Wednesday: 'Rabu', Thursday: 'Kamis', Friday: 'Jumat', Saturday: 'Sabtu'};
+  const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jayapura', year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'long'});
+  let hari0 = null;
+  function tik() {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    const y = +p.year, mo = +p.month, d = +p.day;
+    $('utf-jam').textContent = (p.hour === '24' ? '00' : p.hour) + ':' + p.minute + ' WIT';
+    if (d !== hari0) {
+      hari0 = d;
+      const t = Date.UTC(y, mo - 1, d), doy = Math.round((t - Date.UTC(y, 0, 1)) / 864e5) + 1;
+      const n = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+      const dow = (new Date(t).getUTCDay() + 6) % 7, kamis = new Date(t + (3 - dow) * 864e5);   // ISO-8601
+      const minggu = Math.ceil(((kamis - Date.UTC(kamis.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+      $('utf-doy').textContent = String(doy).padStart(3, '0');
+      $('utf-pil-doy').textContent = 'DOY ' + String(doy).padStart(3, '0');
+      $('utf-tahun').textContent = '/ ' + n + ' · ' + y;
+      $('utf-tgl').textContent = (HARI[p.weekday] || p.weekday) + ', ' + d + ' ' + BLN[mo - 1];
+      $('utf-bar').style.width = (doy / n * 100).toFixed(1) + '%';
+      $('utf-minggu').textContent = 'Minggu ke-' + minggu;
+      $('utf-sisa').textContent = (n - doy) + ' hari lagi';
+    }
+    segarLalu();
+  }
+  tik(); setInterval(tik, 15000);
+
+  fetch('{% url "public_peringatan_dini_data" %}').then(r => r.json()).then(d => {
+    const w = $('utf-wd'), items = d.items || [];
+    w.replaceChildren();
+    if (d.error && !items.length) { w.textContent = 'Data peringatan sedang tidak dapat dimuat.'; return; }
+    if (!items.length) { w.innerHTML = '<span class="utf-ok">✓</span> Tidak ada peringatan aktif'; return; }
+    w.className = '';
+    $('utf-pil-wd').hidden = false;
+    items.slice(0, 3).forEach(it => {
+      const a = document.createElement(it.link ? 'a' : 'div');
+      a.className = 'utf-wd';
+      if (it.link) { a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; }
+      const t = document.createElement('span'); t.className = 'utf-teks';
+      const b = document.createElement('b'); b.textContent = it.event || 'Peringatan dini';
+      const s = document.createElement('small'); s.textContent = it.province || '';
+      const z = document.createElement('small'); z.dataset.lalu = it.pubDate || '';
+      t.append(b, s, z); a.append(Object.assign(document.createElement('span'), {className: 'utf-wd-dot'}), t); w.append(a);
+    });
+    if (items.length > 3) w.append(Object.assign(document.createElement('small'), {className: 'utf-kosong', textContent: '+' + (items.length - 3) + ' peringatan lain'}));
+    segarLalu();
+  }).catch(() => { $('utf-wd').textContent = 'Data peringatan tidak tersedia.'; });
+})();
+</script>

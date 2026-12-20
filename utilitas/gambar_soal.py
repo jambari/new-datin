@@ -1,4 +1,4 @@
-"""Soal bergambar SKB (Matematika dan Fisika): bangun ruang/datar, grafik, rangkaian listrik, dan diagram gaya.
+"""Soal bergambar: SKB (Matematika, Fisika: bangun ruang/datar, grafik, rangkaian, diagram gaya) dan TIU figural SKD.
 
 Setiap gambar adalah daftar primitif sederhana pada kanvas LEBAR × TINGGI (y ke bawah), lalu dirender menjadi:
   * SVG untuk halaman web (svg());
@@ -26,9 +26,18 @@ def _panah(x1, y1, x2, y2, k=9):
             (x2 - k * math.cos(a + 0.4), y2 - k * math.sin(a + 0.4))]
 
 
-def svg(gambar):
-    out = [f'<svg viewBox="0 0 {LEBAR} {TINGGI}" xmlns="http://www.w3.org/2000/svg" role="img" '
-           f'style="width:100%;max-width:420px;height:auto;display:block;margin:6px auto" '
+def _kanvas(gambar):
+    """Ukuran kanvas: primitif pertama ('kanvas', w, h) bila ada, selain itu LEBAR × TINGGI."""
+    if gambar and gambar[0][0] == 'kanvas':
+        return gambar[0][1], gambar[0][2], gambar[1:]
+    return LEBAR, TINGGI, gambar
+
+
+def svg(gambar, label=''):
+    w, h, gambar = _kanvas(gambar)
+    out = [f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" '
+           + (f'aria-label="{escape(label)}" ' if label else '')
+           + f'style="width:100%;max-width:{round(w * 1.31)}px;height:auto;display:block;margin:6px auto" '
            f'font-family="system-ui,sans-serif">']
     for jenis, *a in gambar:
         o = a[-1] if a and isinstance(a[-1], dict) else {}
@@ -63,8 +72,9 @@ def drawing(gambar, skala=0.75):
 
     from isoseismal.pdf import FONT, _fonts
     _fonts()
-    d = Drawing(LEBAR * skala, TINGGI * skala)
-    Y = lambda y: (TINGGI - y) * skala
+    lebar, tinggi, gambar = _kanvas(gambar)
+    d = Drawing(lebar * skala, tinggi * skala)
+    Y = lambda y: (tinggi - y) * skala
     X = lambda x: x * skala
     for jenis, *a in gambar:
         o = a[-1] if a and isinstance(a[-1], dict) else {}
@@ -316,3 +326,225 @@ def lensa(n):
 
 MATEMATIKA = (balok, tabung, kerucut, segitiga, trapesium, garis_lurus, sudut_lingkaran)
 FISIKA = (rangkaian, bidang_miring, grafik_vt, gaya_balok, tuas, lensa)
+
+
+# --- TIU figural (SKD) ------------------------------------------------------------------------------------
+# Pilihan jawaban berupa gambar. Motif sengaja tidak simetris (kiral), sehingga setiap putaran dan bayangan
+# cermin tampak berbeda dan pengecoh tidak pernah identik dengan kunci. Generator mengembalikan
+# (soal, alasan, gambar soal atau None, [(deskripsi, gambar pilihan)] dengan kunci di indeks 0).
+
+UBIN, ISI = 80, '#334155'
+MOTIF = {   # koordinat satuan (jari-jari ±1), y ke bawah
+    'bendera': [('garis', -0.4, 1, -0.4, -1, {'tebal': 3}), ('garis', -0.75, 1, -0.05, 1, {'tebal': 3}),
+                ('poli', [(-0.4, -1), (0.75, -0.6), (-0.4, -0.2)], {'isi': ISI})],
+    'huruf F': [('poli', [(-0.5, -1), (0.6, -1), (0.6, -0.6), (-0.1, -0.6), (-0.1, -0.2), (0.4, -0.2), (0.4, 0.2),
+                          (-0.1, 0.2), (-0.1, 1), (-0.5, 1)], {'isi': ISI})],
+    'siku bertitik': [('poli', [(-0.7, -1), (-0.3, -1), (-0.3, 0.6), (0.7, 0.6), (0.7, 1), (-0.7, 1)], {'isi': 'white', 'tebal': 2.4}),
+                      ('lingkaran', 0.45, -0.55, 0.22, {'isi': ISI})],
+    'panah kait': [('poli', [(-0.7, 0.9), (-0.7, -0.45), (0.45, -0.45)], {'tutup': False, 'tebal': 3.2}),
+                   ('poli', [(0.85, -0.45), (0.35, -0.8), (0.35, -0.1)], {'isi': ISI}),
+                   ('lingkaran', -0.7, 0.9, 0.16, {'isi': ISI})],
+}
+NAMA_MOTIF = tuple(MOTIF)
+
+
+def _ubah(x, y, rot, cermin):
+    if cermin:
+        x = -x
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return x * c - y * s, x * s + y * c       # rot positif = searah jarum jam di layar
+
+
+def motif(nama, cx, cy, rot=0, cermin=False, r=27):
+    out = []
+    for jenis, *a in MOTIF[nama]:
+        o = a[-1]
+        if jenis == 'poli':
+            out.append(('poli', [(cx + r * u, cy + r * v) for u, v in (_ubah(x, y, rot, cermin) for x, y in a[0])], o))
+        elif jenis == 'garis':
+            (u1, v1), (u2, v2) = _ubah(a[0], a[1], rot, cermin), _ubah(a[2], a[3], rot, cermin)
+            out.append(('garis', cx + r * u1, cy + r * v1, cx + r * u2, cy + r * v2, o))
+        elif jenis == 'lingkaran':
+            u, v = _ubah(a[0], a[1], rot, cermin)
+            out.append(('lingkaran', cx + r * u, cy + r * v, r * a[2], o))
+    return out
+
+
+def _deret(ubin, tanya=True):
+    """Gambar soal: deret ubin berbingkai (masing-masing daftar primitif berpusat 0,0) + ubin '?'."""
+    n = len(ubin) + tanya
+    g = [('kanvas', UBIN * n, UBIN)]
+    for i in range(n):
+        g.append(('kotak', i * UBIN + 4, 4, UBIN - 8, UBIN - 8, {'tebal': 1, 'warna': '#94a3b8'}))
+    for i, isi in enumerate(ubin):
+        g += _geser(isi, i * UBIN + UBIN / 2, UBIN / 2)
+    if tanya:
+        g.append(('teks', (n - 0.5) * UBIN, UBIN / 2 + 11, '?', {'ukuran': 32, 'warna': BIRU}))
+    return g
+
+
+def _geser(isi, dx, dy):
+    out = []
+    for jenis, *a in isi:
+        if jenis == 'poli':
+            out.append(('poli', [(x + dx, y + dy) for x, y in a[0]], a[1]))
+        elif jenis in ('garis', 'panah'):
+            out.append((jenis, a[0] + dx, a[1] + dy, a[2] + dx, a[3] + dy, a[4]))
+        elif jenis in ('lingkaran', 'teks'):
+            out.append((jenis, a[0] + dx, a[1] + dy, *a[2:]))
+        elif jenis == 'kotak':
+            out.append(('kotak', a[0] + dx, a[1] + dy, *a[2:]))
+    return out
+
+
+def _opsi(isi):
+    return [('kanvas', UBIN, UBIN)] + _geser(isi, UBIN / 2, UBIN / 2)
+
+
+def _sudut(rot):
+    rot %= 360
+    return 'posisi awal' if rot == 0 else f'diputar {rot}° searah jarum jam'
+
+
+def _desk(nama, rot, cermin):
+    return f'{nama} {"dicerminkan, " if cermin else ""}{_sudut(rot)}'
+
+
+def _beda_semua(calon, kunci, n=4):
+    out = []
+    for c in calon:
+        if c != kunci and c not in out:
+            out.append(c)
+    return out[:n]
+
+
+def rotasi(n):
+    nama = NAMA_MOTIF[n % 4]
+    step = (90, 45, -90, 135, -45)[n // 4 % 5]
+    a0 = 45 * (n % 8) if abs(step) != 90 else 90 * (n % 4)
+    seri = [(a0 + k * step) % 360 for k in range(5)]
+    kunci = (seri[4], False)
+    calon = [(seri[4], True)] + [((a0 + k * step) % 360, False) for k in (3, 5, 2, 6)] + [((seri[4] + 180) % 360, False)]
+    pilih = [kunci] + _beda_semua(calon, kunci)
+    arah = 'searah' if step > 0 else 'berlawanan arah'
+    return ("Perhatikan deret gambar berikut. Gambar yang tepat untuk mengisi tanda tanya adalah …",
+            f"Setiap langkah {nama} diputar {abs(step)}° {arah} jarum jam, tanpa dicerminkan. Gambar kelima adalah "
+            f"gambar pertama yang diputar {abs(4 * step) % 360}° {arah} jarum jam.",
+            _deret([motif(nama, 0, 0, a) for a in seri[:4]]),
+            [(_desk(nama, r, c), _opsi(motif(nama, 0, 0, r, c))) for r, c in pilih])
+
+
+def _segi(sisi, hitam, r=26):
+    titik = [(r * math.sin(2 * math.pi * k / sisi), -r * math.cos(2 * math.pi * k / sisi)) for k in range(sisi)]
+    return [('poli', titik, {'isi': ISI if hitam else 'white', 'tebal': 2.2})]
+
+
+def sisi(n):
+    n0, hitam0 = 3 + n % 3, n % 2 == 0
+    seri = [(n0 + k, hitam0 if k % 2 == 0 else not hitam0) for k in range(5)]
+    kunci = seri[4]
+    salah = lambda x: not x
+    calon = [(kunci[0], salah(kunci[1])), (kunci[0] + 1, kunci[1]), (kunci[0] - 1, kunci[1]), (kunci[0] + 1, salah(kunci[1])),
+             (kunci[0] - 1, salah(kunci[1]))]
+    pilih = [kunci] + _beda_semua(calon, kunci)
+    warna = lambda h: 'hitam' if h else 'putih'
+    return ("Perhatikan deret gambar berikut. Gambar yang tepat untuk mengisi tanda tanya adalah …",
+            f"Dua pola berjalan bersamaan: jumlah sisi bertambah satu ({n0}, {n0 + 1}, {n0 + 2}, {n0 + 3}, lalu {n0 + 4}) "
+            f"dan warna berselang-seling, sehingga gambar kelima segi-{n0 + 4} {warna(kunci[1])}.",
+            _deret([_segi(k, h) for k, h in seri[:4]]),
+            [(f'segi-{k} {warna(h)}', _opsi(_segi(k, h))) for k, h in pilih])
+
+
+def beda(n):
+    nama = NAMA_MOTIF[(n + 1) % 4]
+    dasar = 45 * (n % 8)
+    putar = [(dasar + d) % 360 for d in (0, 90, 180, 270)]
+    kunci = ((dasar + 45 * (1 + n % 3)) % 360, True)
+    pilih = [kunci] + [(r, False) for r in putar]
+    return ("Empat dari lima gambar pilihan berikut adalah gambar yang sama dalam posisi berbeda. "
+            "Gambar yang tidak termasuk kelompoknya adalah …",
+            f"Empat gambar dapat diperoleh hanya dengan memutar {nama}. Satu gambar adalah bayangan cerminnya: "
+            "seberapa pun diputar, bentuknya tidak akan sama dengan yang lain.",
+            None,
+            [(_desk(nama, r, c), _opsi(motif(nama, 0, 0, r, c))) for r, c in pilih])
+
+
+UBAH = {(90, False): 'diputar 90° searah jarum jam', (270, False): 'diputar 90° berlawanan arah jarum jam',
+        (180, False): 'diputar 180°', (0, True): 'dicerminkan terhadap garis tegak',
+        (180, True): 'dicerminkan terhadap garis mendatar'}
+
+
+def analogi(n):
+    a, b = NAMA_MOTIF[n % 4], NAMA_MOTIF[(n + 1 + n // 4) % 4]
+    if a == b:
+        b = NAMA_MOTIF[(n + 2) % 4]
+    ubah = list(UBAH)[n % 5]
+    r0 = 90 * (n // 5 % 4)
+    # transformasi diterapkan pada gambar yang sudah berputar r0: putaran menambah sudut, cermin tegak
+    # membalik sudut (M·R(a) = R(−a)·M), cermin mendatar = cermin tegak lalu putar 180°.
+    def kena(t, r):
+        rot, cer = t
+        return ((r + rot) % 360, False) if not cer else ((rot - r) % 360, True)
+    kunci = kena(ubah, r0)
+    calon = [(r0, False)] + [kena(t, r0) for t in UBAH if t != ubah]
+    pilih = [kunci] + _beda_semua(calon, kunci)
+    sep = [('teks', 0, 9, '=', {'ukuran': 28, 'warna': BIRU})]
+    g = _deret([motif(a, 0, 0, r0), motif(a, 0, 0, *kena(ubah, r0)), sep, motif(b, 0, 0, r0)])
+    g = [x for x in g if not (x[0] == 'kotak' and 2 * UBIN < x[1] < 3 * UBIN)]   # ubin '=' tanpa bingkai
+    return ("Gambar pertama berhubungan dengan gambar kedua. Dengan hubungan yang sama, gambar ketiga "
+            "berpasangan dengan …",
+            f"Gambar kedua adalah gambar pertama yang {UBAH[ubah]}. Perlakuan yang sama pada {b} menghasilkan kunci.",
+            g,
+            [(_desk(b, r, c), _opsi(motif(b, 0, 0, r, c))) for r, c in pilih])
+
+
+def cermin(n):
+    nama = NAMA_MOTIF[(n + 2) % 4]
+    a = (0, 90, 45, 270, 135, 180, 315, 225)[n % 8]
+    kunci = ((-a) % 360, True)
+    calon = [(a, False), ((180 - a) % 360, True), ((a + 180) % 360, False), ((90 - a) % 360, True), ((270 - a) % 360, True)]
+    pilih = [kunci] + _beda_semua(calon, kunci)
+    g = [('kanvas', 2 * UBIN, UBIN), ('kotak', 4, 4, UBIN - 8, UBIN - 8, {'tebal': 1, 'warna': '#94a3b8'}),
+         ('garis', UBIN, 2, UBIN, UBIN - 2, {'putus': True, 'tebal': 2, 'warna': MERAH})]
+    g += _geser(motif(nama, 0, 0, a), UBIN / 2, UBIN / 2)
+    g.append(('teks', 1.5 * UBIN, UBIN / 2 + 11, '?', {'ukuran': 32, 'warna': BIRU}))
+    return ("Garis putus-putus merah adalah cermin tegak. Bayangan gambar di sebelah kiri pada cermin tersebut "
+            "adalah …",
+            "Pada cermin tegak, bagian kiri dan kanan bertukar sedangkan atas dan bawah tetap. Bayangan cermin "
+            "tidak dapat diperoleh dengan memutar gambar.",
+            g,
+            [(_desk(nama, r, c), _opsi(motif(nama, 0, 0, r, c))) for r, c in pilih])
+
+
+SEL = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]   # tepi 3×3 searah jarum jam
+
+
+def _petak(c, k, d=20):
+    g = [('kotak', -1.5 * d, -1.5 * d, 3 * d, 3 * d, {'tebal': 1.2, 'warna': '#64748b'})]
+    for i in (-0.5, 0.5):
+        g += [('garis', i * d, -1.5 * d, i * d, 1.5 * d, {'tebal': 0.8, 'warna': '#94a3b8'}),
+              ('garis', -1.5 * d, i * d, 1.5 * d, i * d, {'tebal': 0.8, 'warna': '#94a3b8'})]
+    (x, y), (u, v) = SEL[k % 8], SEL[c % 8]
+    g.append(('kotak', x * d - 7.5, y * d - 7.5, 15, 15, {'tebal': 2.4, 'warna': MERAH}))
+    g.append(('lingkaran', u * d, v * d, 5, {'isi': HITAM}))
+    return g
+
+
+def titik(n):
+    c0, k0, s1 = n % 8, (n * 3 + 4) % 8, 1 + n % 2
+    pos = lambda t: ((c0 + s1 * t) % 8, (k0 - t) % 8)
+    kunci = pos(4)
+    calon = [(pos(4)[0], pos(3)[1]), (pos(3)[0], pos(4)[1]), (pos(5)[0], pos(4)[1]), (pos(4)[0], pos(5)[1]),
+             (pos(4)[1], pos(4)[0]), pos(3), pos(5)]
+    pilih = [kunci] + _beda_semua(calon, kunci)
+    tempat = ('kiri atas', 'tengah atas', 'kanan atas', 'kanan tengah', 'kanan bawah', 'tengah bawah', 'kiri bawah',
+              'kiri tengah')
+    return ("Perhatikan perpindahan titik hitam dan persegi merah pada deret berikut. Gambar yang tepat untuk "
+            "mengisi tanda tanya adalah …",
+            f"Titik hitam berpindah {s1} kotak searah jarum jam dan persegi merah berpindah 1 kotak berlawanan arah "
+            "jarum jam pada setiap langkah, menyusuri tepi petak.",
+            _deret([_petak(*pos(t)) for t in range(4)]),
+            [(f'titik {tempat[c]}, persegi {tempat[k]}', _opsi(_petak(c, k))) for c, k in pilih])
+
+
+FIGURAL = (rotasi, sisi, beda, analogi, cermin, titik)

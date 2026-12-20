@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
 {% block meta_description %}{{ t.seo_desc }}{% endblock %}
@@ -8,7 +8,7 @@
 {% block twitter_title %}{{ t.seo_judul }}{% endblock %}
 {% block twitter_description %}{{ t.seo_desc }}{% endblock %}
 {% block extra_head %}{% include 'ukom/_gaya.html' %}{{ jsonld }}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut uk">
   <section class="uk-hero">
     <div class="w">

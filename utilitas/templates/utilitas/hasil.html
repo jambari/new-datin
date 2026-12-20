@@ -1,9 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}{{ t.judul }} · Utilitas Gratis{% endblock %}
 {% block meta_robots %}noindex, nofollow{% endblock %}
 {% block extra_head %}{% include 'utilitas/_gaya.html' %}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut">
   <section class="ut-hero">
     <div class="w">

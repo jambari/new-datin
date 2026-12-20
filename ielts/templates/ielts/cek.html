@@ -1,9 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}Verify Practice Certificate · IELTS Practice · BMKG Jayapura{% endblock %}
 {% block meta_description %}Pemeriksaan keaslian sertifikat latihan IELTS Practice.{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% include 'ielts/_gaya.html' %}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut ie">
   <div class="ie-wrap" style="max-width:720px">
     <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'ielts:index' %}">IELTS Practice</a> › Cek sertifikat</nav>

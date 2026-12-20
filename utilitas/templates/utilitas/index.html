@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}Utilitas Gratis – PDF, Word, Excel, PowerPoint & Kompres Foto · BMKG Jayapura{% endblock %}
 {% block meta_description %}Alat gratis tanpa daftar dan tanpa watermark: kompres PDF, gabung dan pisah PDF, Word/Excel/PowerPoint ke PDF, PDF ke Word, PDF ke JPG, JPG ke PDF, dan kompres foto ke 100–200 KB. Diproses aman di server Stasiun Geofisika Jayapura BMKG.{% endblock %}
@@ -8,7 +8,7 @@
 {% block twitter_title %}Utilitas Gratis: PDF & Foto · BMKG Jayapura{% endblock %}
 {% block twitter_description %}Kompres, gabung, pisah, dan konversi PDF serta kompres foto secara gratis, tanpa daftar dan tanpa watermark.{% endblock %}
 {% block extra_head %}{% include 'utilitas/_gaya.html' %}{{ jsonld }}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut">
   <section class="ut-hero">
     <div class="w">

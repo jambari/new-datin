@@ -41,12 +41,16 @@ INTERAKTIF = {
     "skd": {
         "judul": "Tryout SKD (CAT BKN)", "ikon": "skd", "warna": "#2455ab", "grup": "belajar",
         "url_name": "skd", "desc": "30 paket tryout bersama untuk CPNS dan Sekolah Kedinasan dengan bank soal TWK, TIU, dan TKP.",
-        "seo_judul": "Tryout SKD CAT BKN CPNS dan Sekolah Kedinasan – 30 Paket", "seo_desc": "Latihan SKD CPNS dan Sekolah Kedinasan dengan 30 paket CAT 110 soal (30 TWK, 35 TIU, 45 TKP) seperti SKD BKN, lengkap dengan pembahasan PDF.", "seo_kata": "SKD, CAT BKN, CPNS, sekolah kedinasan, tryout",
+        "seo_judul": "Tryout SKD CPNS & Sekolah Kedinasan Gratis – 30 Paket CAT BKN + Pembahasan",
+        "seo_desc": "Tryout SKD CAT BKN online gratis: 30 paket 110 soal (30 TWK, 35 TIU termasuk figural, 45 TKP), timer 100 menit, nilai dan status passing grade TWK 65, TIU 80, TKP 166, kunci, pembahasan, dan PDF.",
+        "seo_kata": "tryout SKD, tryout SKD gratis, tryout CPNS, simulasi CAT BKN, soal TWK, soal TIU, soal TKP, TIU figural, passing grade SKD, sekolah kedinasan, tryout kedinasan",
     },
     "skb": {
         "judul": "Latihan Seleksi Kompetensi Bidang (SKB)", "ikon": "skb", "warna": "#743cac", "grup": "belajar",
         "url_name": "skb", "desc": "30 paket tryout Matematika, Fisika, dan Bahasa Inggris dengan pembahasan.",
-        "seo_judul": "Latihan Seleksi Kompetensi Bidang (SKB)", "seo_desc": "30 paket tryout SKB 100 soal Matematika, Fisika, Bahasa Inggris dan pembahasan PDF.", "seo_kata": "SKB, matematika, fisika, bahasa Inggris",
+        "seo_judul": "Latihan Soal SKB Gratis – Matematika, Fisika, Bahasa Inggris (30 Paket + Pembahasan)",
+        "seo_desc": "Latihan SKB dan tes akademik sekolah kedinasan gratis: 30 paket 100 soal Matematika, Fisika, dan Bahasa Inggris dengan soal bergambar (bangun ruang, grafik, rangkaian listrik), timer 90 menit, dan pembahasan PDF.",
+        "seo_kata": "latihan SKB, soal SKB, tes akademik kedinasan, soal matematika kedinasan, soal fisika, soal bahasa Inggris, tryout SKB, STMKG",
     },
     "psikotes": {
         "judul": "Latihan Psikotes & Tes Kepribadian", "ikon": "psikotes", "warna": "#0f766e", "grup": "belajar",

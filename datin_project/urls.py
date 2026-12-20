@@ -31,7 +31,7 @@ from django.conf.urls.static import static
 from theme import seo_views
 from theme.sitemaps import (
     StaticViewSitemap, ShakemapSitemap, GempaMerusakSitemap, BeritaSitemap,
-    IsoseismalSitemap, SiaranPressSitemap, BulletinSitemap, UtilitasSitemap, IeltsSitemap, UkomSitemap,
+    IsoseismalSitemap, SiaranPressSitemap, BulletinSitemap, UtilitasSitemap, IeltsSitemap, UkomSitemap, LatihanSitemap,
 )
 
 sitemaps = {
@@ -45,6 +45,7 @@ sitemaps = {
     'utilitas': UtilitasSitemap,
     'ielts': IeltsSitemap,
     'ukom': UkomSitemap,
+    'latihan': LatihanSitemap,
 }
 
 from utilitas import psikotes, seleksi

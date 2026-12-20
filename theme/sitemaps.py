@@ -143,6 +143,19 @@ class UtilitasSitemap(_Base):
         return reverse('utilitas:alat', args=[item])
 
 
+class LatihanSitemap(_Base):
+    """Halaman latihan tanpa model: 4 tes psikotes dan 30 paket masing-masing Tryout SKD dan Latihan SKB."""
+    changefreq = 'monthly'
+    priority = 0.5
+
+    def items(self):
+        from utilitas.psikotes import BAGIAN
+        return [('psikotes_bagian', k) for k in BAGIAN] + [(s + '_paket', n) for s in ('skd', 'skb') for n in range(1, 31)]
+
+    def location(self, item):
+        return reverse(item[0], args=[item[1]])
+
+
 class IeltsSitemap(_Base):
     """30 Practice Test IELTS beserta halaman modulnya (Listening, Reading, Writing, Speaking)."""
     changefreq = 'monthly'

@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}IELTS Practice Test {{ u.nomor }}: {{ u.judul }} · BMKG Jayapura{% endblock %}
 {% block meta_description %}{{ desc }}{% endblock %}
@@ -24,7 +24,7 @@
   .ie-pn { display:flex; justify-content:space-between; margin-top:22px; gap:10px; }
 </style>
 {% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut ie">
   <section class="ie-hero">
     <div class="w">

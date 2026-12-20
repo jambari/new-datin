@@ -1,10 +1,10 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% load tz %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}Riwayat Latihan Uji Kompetensi · BMKG Jayapura{% endblock %}
 {% block meta_description %}Riwayat nilai dan sertifikat latihan uji kompetensi JF MKG.{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% include 'ukom/_gaya.html' %}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut uk">
   <div class="uk-wrap" style="padding-top:24px">
     <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › <a href="{% url 'ukom:index' %}">Latihan Uji Kompetensi</a> › Riwayat</nav>

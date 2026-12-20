@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}{{ judul }} · BMKG Jayapura{% endblock %}
 {% block meta_description %}{{ desc }}{% endblock %}
@@ -7,7 +7,7 @@
 {% block twitter_title %}{{ judul }}{% endblock %}
 {% block twitter_description %}{{ desc }}{% endblock %}
 {% block extra_head %}{% include 'ukom/_gaya.html' %}{{ jsonld }}{% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut uk" id="uk" style="--c:{{ warna }}" data-nomor="{{ p.nomor }}" data-url="{{ url_selesai }}"
      data-menit="{{ p.durasi }}" data-total="{{ soal|length }}">
   {% csrf_token %}

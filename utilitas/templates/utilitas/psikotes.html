@@ -1,202 +1,440 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
-{% block seo_title %}{% if b %}{{ b.judul }} · Latihan Psikotes Gratis{% else %}{{ t.seo_judul }}{% endif %}{% endblock %}
-{% block meta_description %}{% if b %}{{ b.desc }}{% else %}{{ t.seo_desc }}{% endif %}{% endblock %}
-{% block meta_keywords %}{{ t.seo_kata }}{% endblock %}
-{% block content %}
+{% block seo_title %}{% if b %}{{ b.seo_judul }}{% else %}{{ t.seo_judul }}{% endif %} · BMKG Jayapura{% endblock %}
+{% block meta_description %}{% if b %}{{ b.seo_desc }}{% else %}{{ t.seo_desc }}{% endif %}{% endblock %}
+{% block meta_keywords %}{% if b %}{{ b.seo_kata }}{% else %}{{ t.seo_kata }}{% endif %}{% endblock %}
+{% block og_title %}{% if b %}{{ b.seo_judul }}{% else %}{{ t.seo_judul }}{% endif %}{% endblock %}
+{% block og_description %}{% if b %}{{ b.seo_desc }}{% else %}{{ t.seo_desc }}{% endif %}{% endblock %}
+{% block twitter_title %}{% if b %}{{ b.seo_judul }}{% else %}{{ t.seo_judul }}{% endif %}{% endblock %}
+{% block twitter_description %}{% if b %}{{ b.seo_desc }}{% else %}{{ t.seo_desc }}{% endif %}{% endblock %}
+{% block extra_head %}{% include 'ukom/_gaya.html' %}{{ jsonld }}
 <style>
-#ps{max-width:900px;margin:45px auto;padding:20px;color:#163350;font:16px/1.6 system-ui}
-#ps header{background:linear-gradient(120deg,#102d50,{{ t.warna }});color:white;border-radius:20px;padding:28px}
-#ps header a{color:#dbeafe}
-#ps h1{color:white;font-size:clamp(23px,4vw,34px);line-height:1.2;margin:12px 0}
-#ps article{padding:20px;border:1px solid #d5e1ee;border-radius:16px;background:white;margin:16px 0}
-#ps h2{font-size:21px;line-height:1.4;margin:6px 0 12px}
-#ps h3{font-size:17px;margin:14px 0 4px}
-#ps button,#ps select{font:inherit;color:#17385b;background:white;border:1px solid #b8cada;padding:9px 14px;border-radius:10px;margin:4px;cursor:pointer}
-#ps button:hover,#ps .aktif{background:{{ t.warna }};color:white;border-color:{{ t.warna }}}
-#ps button:disabled{opacity:.45;cursor:not-allowed}
-#ps .kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-#ps .kartu a{display:block;padding:16px;border-radius:14px;background:#f1f5fb;color:#163350;text-decoration:none;border:1px solid #d5e1ee}
-#ps .kartu a:hover{border-color:{{ t.warna }}}
-#ps .kartu b{display:block;color:{{ t.warna }};font-size:17px}
-#ps .kartu small{color:#64748b}
-#ps .catatan{color:#64748b;font-size:14px}
-#ps .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
-#ps .likert button{margin:0;padding:10px 4px;font-size:14px;line-height:1.25}
-#ps .bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:4px 0 2px}
-#ps .bar i{display:block;height:100%;background:{{ t.warna }}}
-#ps .angka{font-size:64px;font-weight:800;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.1em}
-#ps .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:10px auto}
-#ps .pad button{margin:0;padding:14px 0;font-size:22px;font-weight:700}
-#ps .info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
-#ps time{font-variant-numeric:tabular-nums;font-weight:800}
-#ps .pindah{background:#fef3c7;color:#92400e;text-align:center;border-radius:10px;padding:4px;font-weight:800}
-#ps table{border-collapse:collapse;width:100%;font-size:15px}
-#ps td,#ps th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left}
-#ps .pasang{display:grid;grid-template-columns:1fr 1fr;gap:10px;font:20px/1.4 ui-monospace,Consolas,monospace;margin:12px 0}
-#ps .pasang div{background:#f1f5fb;border-radius:10px;padding:12px;text-align:center;word-break:break-all}
-#ps .ok{color:#15803d}#ps .no{color:#b91c1c}
-#ps [hidden]{display:none!important}
+  .ps { --c:{{ t.warna }}; }
+  .ps .uk-hero { background:radial-gradient(1000px 360px at 85% -10%,rgba(45,212,191,.40),transparent 60%),
+                 linear-gradient(135deg,#0f172a 0%,#134e4a 60%,#0f766e 100%); }
+  .ps .uk-hero.kecil { padding:26px 20px 24px; } .ps .uk-hero.kecil h1 { font-size:1.6rem; }
+  .ps .uk-hero a { color:inherit; }
+  .ps .ikon { font-size:1.6rem; line-height:1; margin-bottom:6px; }
+  .ps .uk-card .mulai { white-space:nowrap; font-weight:800; color:var(--c); font-size:.85rem; }
+  [data-theme="dark"] .ps .uk-card .mulai { color:#5eead4; }
+  .ps .uk-opsi button { all:unset; box-sizing:border-box; display:flex; gap:12px; align-items:center; padding:10px 14px;
+                        border:1px solid var(--ut-border); border-radius:12px; cursor:pointer; line-height:1.45; font-size:.95rem; }
+  .ps .uk-opsi button:hover { border-color:var(--c); }
+  .ps .uk-opsi button:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
+  .ps .uk-opsi button[aria-pressed="true"] .h { background:var(--c); border-color:var(--c); color:#fff; }
+  .ps .uk-opsi button[aria-pressed="true"] span:last-child { font-weight:700; }
+  .ps .uk-opsi button.kunci { border-color:var(--uk-ok); background:color-mix(in srgb,var(--uk-ok) 9%,transparent); }
+  .ps .uk-opsi button.salah { border-color:var(--uk-no); background:color-mix(in srgb,var(--uk-no) 8%,transparent); }
+  .ps .uk-opsi.baris { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .ps .uk-opsi.baris button { justify-content:center; font-size:1.15rem; font-weight:700; padding:12px 6px; }
+  @media (max-width:640px) { .ps .uk-opsi.baris { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .ps .pernyataan { font-size:1.3rem; line-height:1.5; font-weight:700; margin:6px 0 20px; min-height:3em; }
+  .ps .deret { font:800 1.7rem/1.4 ui-monospace,'JetBrains Mono',Consolas,monospace; letter-spacing:.03em; margin:8px 0 22px; word-break:break-word; }
+  .ps .uk-gridn.lima { grid-template-columns:repeat(5,1fr); }
+  .ps .catatan { font-size:.84rem; color:var(--ut-muted); }
+  .ps .contoh { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:12px 14px; border-radius:12px;
+                background:var(--ut-soft); border:1px dashed var(--ut-border); margin:6px 0 16px; font-size:.9rem; }
+  .ps .contoh code { font:800 1.05rem ui-monospace,monospace; background:var(--ut-card); border:1px solid var(--ut-border);
+                     border-radius:8px; padding:4px 10px; }
+  .ps .setel { display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 18px; }
+  .ps .setel label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; font-weight:700; color:var(--ut-muted); }
+  .ps .setel select { font:inherit; font-size:.9rem; color:var(--ut-text); background:var(--ut-card); border:1px solid var(--ut-border);
+                      border-radius:10px; padding:8px 10px; }
+  .ps .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .ps .tile { border:1px solid var(--ut-border); border-radius:14px; padding:12px 14px; background:var(--ut-card); }
+  .ps .tile small { display:block; font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ut-muted); }
+  .ps .tile b { display:block; font-size:1.5rem; font-weight:800; font-variant-numeric:tabular-nums; margin:2px 0; }
+  .ps .tile span { font-size:.78rem; color:var(--ut-muted); line-height:1.45; display:block; }
+  /* Kraepelin */
+  .ps .kr { max-width:520px; margin:0 auto; text-align:center; }
+  .ps .kr-kolom { display:flex; flex-direction:column; align-items:center; gap:2px; margin:6px 0 10px; }
+  .ps .kr-kolom .lalu { font:700 1.3rem/1.2 ui-monospace,monospace; color:var(--ut-muted); opacity:.45; }
+  .ps .kr-kolom .kini { font:800 3.6rem/1.05 ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+  .ps .kr-kolom .garis { width:90px; border-top:3px solid var(--c); margin:4px 0; }
+  .ps .pindah { background:#fef3c7; color:#92400e; border-radius:10px; padding:6px; font-weight:800; letter-spacing:.08em; }
+  [data-theme="dark"] .ps .pindah { background:#3a2a0b; color:#fde68a; }
+  .ps .pad { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px auto 4px; max-width:420px; }
+  .ps .pad button { font:800 1.4rem/1 system-ui,sans-serif; padding:14px 0; border-radius:12px; border:1px solid var(--ut-border);
+                    background:var(--ut-card); color:var(--ut-text); cursor:pointer; touch-action:manipulation; }
+  .ps .pad button:active { background:var(--c); color:#fff; border-color:var(--c); }
+  /* Ketelitian */
+  .ps .pasang { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 18px; }
+  .ps .pasang div { font:700 1.25rem/1.4 ui-monospace,'JetBrains Mono',Consolas,monospace; background:var(--ut-soft);
+                    border:1px solid var(--ut-border); border-radius:12px; padding:18px 12px; text-align:center; word-break:break-all; }
+  @media (max-width:640px) { .ps .pasang { grid-template-columns:1fr; } .ps .pasang div { font-size:1.05rem; padding:12px; } }
+  .ps .dua { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ps .dua .uk-btn { justify-content:center; padding:14px; font-size:1rem; }
+  /* Hasil kepribadian */
+  .ps .profil { display:grid; grid-template-columns:340px minmax(0,1fr); gap:22px; align-items:start; }
+  @media (max-width:760px) { .ps .profil { grid-template-columns:1fr; } }
+  .ps .radar { width:100%; max-width:340px; height:auto; display:block; margin:0 auto; }
+  .ps .dim { padding:12px 0; border-bottom:1px solid var(--ut-border); }
+  .ps .dim:last-child { border-bottom:0; }
+  .ps .dim .k { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .ps .dim h3 { margin:0; font-size:1rem; font-weight:800; } .ps .dim h3 small { font-weight:600; color:var(--ut-muted); font-size:.75rem; }
+  .ps .dim .uk-batang { margin:6px 0; height:10px; }
+  .ps .chip { font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--ut-soft); border:1px solid var(--ut-border); }
+  .ps .chip.tinggi { background:color-mix(in srgb,var(--c) 14%,transparent); border-color:var(--c); color:var(--c); }
+  [data-theme="dark"] .ps .chip.tinggi { color:#5eead4; }
+  .ps .dim p { margin:4px 0 0; font-size:.9rem; line-height:1.6; }
+  .ps .dim .saran { font-size:.84rem; color:var(--ut-muted); }
+  .ps .aksi { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  .ps.jalan .ps-luar { display:none; }
+  .ps .ps-luar .uk-panel p, .ps .ps-luar .uk-panel li { line-height:1.7; }
+  .ps [hidden] { display:none !important; }
+  .ps .uk-rev .uk-soal { padding:14px 18px; }
+  .ps .uk-rev .deret { font-size:1.15rem; margin:4px 0 8px; }
+  @media print {
+    .ps .uk-hero, .ps .ps-luar, .ps .aksi, .ps .uk-bar, #site-footer, .site-header, header, nav { display:none !important; }
+    .ps .uk-panel { border:0; }
+  }
 </style>
-<div id="ps">
-<header><a href="{% url 'utilitas:index' %}">← Utilitas</a> / {% if b %}<a href="{% url 'psikotes' %}">Psikotes</a>{% else %}Belajar{% endif %}
-<h1>{% if b %}{{ b.judul }}{% else %}{{ t.judul }}{% endif %}</h1>{% if b %}{{ b.desc }}{% else %}{{ t.desc }}{% endif %}</header>
-
+{% endblock %}
+{% block utilitas_isi %}
+<div class="ut uk ps" id="ps">
 {% if not bagian %}
-<article>
-<h2>Pilih latihan</h2>
-<div class="kartu">{% for k, v, url in daftar %}<a href="{{ url }}"><b>{{ v.judul }}</b>{{ v.desc }}<br><small>{{ v.menit }}</small></a>{% endfor %}</div>
-</article>
-<article>
-<h2>Tentang latihan ini</h2>
-<p>Psikotes dipakai pada seleksi sekolah kedinasan, CPNS formasi tertentu, dan rekrutmen kerja. Umumnya terdiri atas
-<b>tes kemampuan</b> (Kraepelin/Pauli, deret, ketelitian, logika) dan <b>tes kepribadian</b>.</p>
-<ul>
-<li><b>Tes kemampuan bisa dilatih.</b> Membiasakan diri dengan format dan ritme membuat Anda lebih tenang dan stabil saat tes sebenarnya.</li>
-<li><b>Tes kepribadian tidak punya jawaban benar.</b> Jawablah jujur: pola jawaban yang dibuat-buat mudah terlihat tidak konsisten. Latihan di sini membantu mengenali diri, bukan mencari “jawaban aman”.</li>
-<li>Tes kepribadian di sini memakai butir <i>IPIP Big-Five Factor Markers</i> yang berlisensi bebas. Tes resmi seperti EPPS atau PAPI Kostick berhak cipta dan ditafsirkan oleh psikolog.</li>
-<li>Semua jawaban dan hasil hanya diproses di peramban Anda, tidak dikirim atau disimpan di server.</li>
-</ul>
-<p class="catatan">Latihan mandiri, bukan alat diagnosis psikologis dan bukan bagian dari seleksi resmi.</p>
-</article>
+  <section class="uk-hero"><div class="w">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> › Psikotes</nav>
+    <h1>{{ t.judul }}</h1>
+    <p>Latihan psikotes online gratis untuk CPNS, sekolah kedinasan, TNI/Polri, dan rekrutmen kerja: tes kepribadian Big Five,
+       tes Kraepelin (tes koran), deret angka dan huruf, serta tes ketelitian. Tanpa daftar, langsung di peramban dan HP.</p>
+    <div class="uk-stat"><span>4 jenis tes</span><span>Soal acak setiap sesi</span><span>Hasil & pembahasan langsung</span><span>Tanpa daftar</span></div>
+  </div></section>
+  <div class="uk-wrap">
+    <h2 class="uk-h2" style="margin-top:0">Pilih latihan</h2>
+    <div class="uk-grid">
+      {% for k, v, url in daftar %}
+      <article class="uk-card">
+        <div class="ikon" aria-hidden="true">{{ v.ikon }}</div>
+        <div class="uk-no">{% if k == 'kepribadian' %}Kepribadian{% else %}Kemampuan{% endif %}</div>
+        <h3><a href="{{ url }}">{{ v.judul }}</a></h3>
+        <p>{{ v.desc }}</p>
+        <div class="kaki"><span>{{ v.jumlah }} · {{ v.menit }}</span><a class="mulai" href="{{ url }}">Mulai →</a></div>
+      </article>
+      {% endfor %}
+    </div>
+    <h2 class="uk-h2">Tentang psikotes</h2>
+    <div class="uk-panel">
+      <p style="margin-top:0">Psikotes dipakai pada seleksi sekolah kedinasan, CPNS formasi tertentu, TNI/Polri, dan rekrutmen kerja. Umumnya terdiri atas
+      <b>tes kemampuan</b> (Kraepelin/Pauli, deret, ketelitian, logika) dan <b>tes kepribadian</b>.</p>
+      <ul>
+        <li><b>Tes kemampuan bisa dilatih.</b> Terbiasa dengan format dan ritme membuat Anda lebih tenang dan hasilnya lebih stabil.</li>
+        <li><b>Tes kepribadian tidak punya jawaban benar.</b> Jawablah jujur; pola jawaban yang dibuat-buat biasanya tidak konsisten.</li>
+        <li>Butir tes kepribadian memakai <i>IPIP Big-Five Factor Markers</i> (domain publik). Tes resmi seperti EPPS atau PAPI Kostick berhak cipta dan ditafsirkan psikolog.</li>
+        <li>Jawaban dan hasil hanya diproses di peramban Anda, tidak dikirim ke server.</li>
+      </ul>
+      <p class="catatan" style="margin-bottom:0">Latihan lain: <a href="{% url 'skd' %}">Tryout SKD CAT BKN</a> · <a href="{% url 'skb' %}">Latihan SKB</a> ·
+      <a href="{% url 'ukom:index' %}">Uji Kompetensi JF MKG</a> · <a href="{% url 'ielts:index' %}">IELTS Practice</a></p>
+    </div>
+    {% include 'utilitas/_faq.html' %}
+  </div>
 
-{% elif bagian == 'kepribadian' %}
-<article id="awal">
-<h2>Petunjuk</h2>
-<p>Ada 50 pernyataan. Pilih seberapa sesuai pernyataan itu menggambarkan diri Anda <b>sehari-hari</b>, bukan diri yang Anda inginkan. Tidak ada jawaban benar atau salah, dan tidak ada batas waktu; jawab dengan spontan.</p>
-<button class="aktif" id="mulai">Mulai tes</button>
-</article>
-<article id="tes" hidden>
-<div class="info"><span id="no"></span><span id="terjawab"></span></div>
-<div class="bar"><i id="maju" style="width:0"></i></div>
-<h2 id="teks" style="margin-top:18px"></h2>
-<div class="likert" id="skala"></div>
-<button id="kembali">← Sebelumnya</button>
-</article>
-<div id="hasil"></div>
+{% else %}
+  <section class="uk-hero kecil ps-luar"><div class="w">
+    <nav class="ut-crumb" aria-label="Breadcrumb"><a href="{% url 'landing' %}">Beranda</a> › <a href="{% url 'utilitas:index' %}">Utilitas</a> ›
+      <a href="{% url 'psikotes' %}">Psikotes</a> › {{ b.singkat }}</nav>
+    <h1>{{ b.judul }}</h1>
+    <p>{{ b.desc }}</p>
+    <div class="uk-stat"><span>{{ b.jumlah }}</span><span>{{ b.menit }}</span><span>Gratis · tanpa daftar</span></div>
+  </div></section>
 
-{% elif bagian == 'kraepelin' %}
-<article id="awal">
-<h2>Petunjuk</h2>
-<p>Dua angka ditampilkan. Ketik <b>angka terakhir</b> dari hasil penjumlahannya (contoh 7 + 8 = 15, ketik <b>5</b>) dengan papan ketik atau tombol di layar. Setiap kali waktu kolom habis, muncul tanda <b>PINDAH</b> dan Anda lanjut ke kolom baru. Bekerjalah secepat dan seteliti mungkin sampai kolom terakhir.</p>
-<label>Jumlah kolom <select id="kolom"><option value="10">10 (latihan singkat)</option><option value="20" selected>20</option><option value="40">40 (mendekati tes asli)</option></select></label>
-<label>Waktu per kolom <select id="detik"><option value="15" selected>15 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select></label>
-<br><button class="aktif" id="mulai">Mulai</button>
-</article>
-<article id="tes" hidden>
-<div class="info"><span>Kolom <span id="kolNo"></span></span><time id="sisa"></time></div>
-<div class="pindah" id="pindah" hidden>PINDAH ↑ kolom berikutnya</div>
-<div class="angka" id="atas"></div><div class="angka" id="bawah"></div>
-<div class="pad" id="pad"></div>
-<p class="catatan" style="text-align:center">Dikerjakan di kolom ini: <b id="kolHitung">0</b></p>
-</article>
-<div id="hasil"></div>
+  <div class="uk-bar" id="ps-bar" hidden><div class="w">
+    <a href="{% url 'psikotes_bagian' bagian %}" class="uk-btn ghost kecil" aria-label="Keluar dari tes">←</a>
+    <div class="nm">{{ b.judul }}<small id="ps-sub"></small></div>
+    <span class="sp"></span>
+    <span class="uk-prog" id="ps-prog"></span>
+    <span class="uk-timer" id="ps-timer" hidden></span>
+    <button class="uk-btn kecil" id="ps-kirim" type="button" hidden>Selesai</button>
+  </div></div>
 
-{% elif bagian == 'deret' %}
-<article id="awal">
-<h2>Petunjuk</h2>
-<p>Tentukan angka atau huruf berikutnya dari setiap deret. Ada 20 soal dengan waktu 10 menit. Soal dibuat acak setiap kali Anda memulai.</p>
-<button class="aktif" id="mulai">Mulai</button>
-</article>
-<article id="tes" hidden>
-<div class="info"><span id="no"></span><time id="sisa"></time></div>
-<h2 id="teks" class="angka" style="font-size:30px;letter-spacing:.04em;margin:18px 0"></h2>
-<div id="opsi"></div>
-<button id="kembali">← Sebelumnya</button><button id="lanjut">Berikutnya →</button><button class="aktif" id="selesai">Selesai</button>
-</article>
-<div id="hasil"></div>
+  <div class="uk-main">
+    <div class="uk-intro uk-panel" id="ps-awal">
+      <div class="uk-sert lanjut" id="ps-lanjut" hidden style="border-left-color:var(--uk-ragu);margin-bottom:14px">
+        <div class="n"><b>Tes belum selesai</b><small id="ps-lanjut-info"></small></div>
+        <button class="uk-btn kecil" id="ps-lanjut-btn" type="button">Lanjutkan</button>
+        <button class="uk-btn ghost kecil" id="ps-buang" type="button">Mulai ulang</button>
+      </div>
+      <div class="uk-no">Petunjuk</div>
+      {% if bagian == 'kepribadian' %}
+      <h2 style="margin:4px 0 8px;font-size:1.3rem">Gambarkan diri Anda sehari-hari</h2>
+      <ul>
+        <li>Ada <b>50 pernyataan</b>. Pilih seberapa sesuai pernyataan itu dengan diri Anda <b>saat ini</b>, bukan diri yang Anda inginkan.</li>
+        <li>Tidak ada jawaban benar atau salah, dan tidak ada batas waktu. Jawab spontan; biasanya selesai dalam 6–10 menit.</li>
+        <li>Pintasan: tombol <b>1–5</b> untuk memilih, <b>← →</b> untuk berpindah. Jawaban tersimpan otomatis di peramban.</li>
+      </ul>
+      <div class="contoh"><span>Skala:</span><code>1</code> Sangat tidak sesuai <code>3</code> Netral <code>5</code> Sangat sesuai</div>
+      {% elif bagian == 'kraepelin' %}
+      <h2 style="margin:4px 0 8px;font-size:1.3rem">Jumlahkan, tulis angka satuannya</h2>
+      <ul>
+        <li>Dua angka ditampilkan bersusun. Ketik <b>angka terakhir</b> dari hasil penjumlahannya dengan papan ketik atau papan angka di layar.</li>
+        <li>Setiap kali waktu kolom habis muncul aba-aba <b>PINDAH</b>, dan Anda lanjut di kolom baru.</li>
+        <li>Kerjakan secepat dan seteliti mungkin dengan ritme stabil sampai kolom terakhir.</li>
+      </ul>
+      <div class="contoh"><span>Contoh:</span><code>7 + 8 = 15</code> → ketik <code>5</code><code>4 + 3 = 7</code> → ketik <code>7</code></div>
+      <div class="setel">
+        <label>Jumlah kolom <select id="kolom"><option value="10">10 (latihan singkat)</option><option value="20" selected>20</option><option value="40">40 (mendekati tes asli)</option></select></label>
+        <label>Waktu per kolom <select id="detik"><option value="15" selected>15 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select></label>
+      </div>
+      {% elif bagian == 'deret' %}
+      <h2 style="margin:4px 0 8px;font-size:1.3rem">Temukan suku berikutnya</h2>
+      <ul>
+        <li><b>20 soal</b> deret angka dan huruf dalam <b>10 menit</b>. Soal dibuat acak setiap kali Anda memulai.</li>
+        <li>Pintasan: tombol <b>A–E</b> untuk memilih, <b>← →</b> untuk berpindah. Setelah selesai, setiap soal dibahas polanya.</li>
+      </ul>
+      <div class="contoh"><span>Contoh:</span><code>2, 5, 8, 11, …</code> → <code>14</code> (setiap suku +3)</div>
+      {% elif bagian == 'ketelitian' %}
+      <h2 style="margin:4px 0 8px;font-size:1.3rem">Sama atau berbeda?</h2>
+      <ul>
+        <li>Bandingkan data di kiri dan kanan. Pilih <b>Sama</b> bila persis sama, atau <b>Beda</b> bila ada satu karakter pun yang berbeda.</li>
+        <li>Kerjakan sebanyak mungkin dalam <b>3 menit</b>. Pintasan papan ketik: <b>S</b> = Sama, <b>D</b> = Beda.</li>
+      </ul>
+      <div class="contoh"><span>Contoh:</span><code>KD-7B0Q1</code><code>KD-7BOQ1</code> → <b>Beda</b> (angka 0 dan huruf O)</div>
+      {% endif %}
+      <button class="uk-btn" id="ps-mulai" type="button">Mulai {{ b.singkat|lower }}</button>
+    </div>
 
-{% elif bagian == 'ketelitian' %}
-<article id="awal">
-<h2>Petunjuk</h2>
-<p>Bandingkan data di kiri dan kanan. Tekan <b>Sama</b> bila persis sama, atau <b>Beda</b> bila ada satu karakter pun yang berbeda. Kerjakan sebanyak mungkin dalam 3 menit. Pintasan papan ketik: <b>S</b> = Sama, <b>D</b> = Beda.</p>
-<button class="aktif" id="mulai">Mulai</button>
-</article>
-<article id="tes" hidden>
-<div class="info"><span id="no"></span><time id="sisa"></time></div>
-<div class="pasang"><div id="kiri"></div><div id="kanan"></div></div>
-<div style="text-align:center"><button id="sama" style="min-width:140px">Sama (S)</button><button id="beda" style="min-width:140px">Beda (D)</button></div>
-</article>
-<div id="hasil"></div>
+    <div id="ps-tes" hidden>
+      {% if bagian == 'kepribadian' or bagian == 'deret' %}
+      <div class="uk-cat">
+        <div>
+          <section class="uk-soal">
+            <div class="kepala"><span class="no" id="ps-no"></span></div>
+            {% if bagian == 'kepribadian' %}<p class="pernyataan" id="ps-teks"></p>{% else %}<p class="deret" id="ps-teks"></p>{% endif %}
+            <div class="uk-opsi{% if bagian == 'deret' %} baris{% endif %}" id="ps-opsi" role="radiogroup"></div>
+          </section>
+          <div class="uk-langkah">
+            <button class="uk-btn ghost" id="ps-prev" type="button">← Sebelumnya</button>
+            <button class="uk-btn" id="ps-next" type="button">Berikutnya →</button>
+          </div>
+        </div>
+        <aside class="uk-side"><div class="uk-panel">
+          <div class="uk-gridn{% if bagian == 'deret' %} lima{% endif %}" id="ps-grid"></div>
+          <div class="uk-legenda"><span><i style="background:var(--c)"></i>Dijawab</span><span><i style="border:1px solid var(--ut-border)"></i>Belum</span></div>
+        </div></aside>
+      </div>
+      {% elif bagian == 'kraepelin' %}
+      <section class="uk-soal kr">
+        <div class="pindah" id="pindah" hidden>PINDAH ↑ kolom berikutnya</div>
+        <div class="kr-kolom" aria-live="polite">
+          <span class="lalu" id="kr-lalu">&nbsp;</span>
+          <span class="kini" id="kr-atas"></span><span class="kini" id="kr-bawah"></span>
+          <span class="garis"></span>
+        </div>
+        <div class="pad" id="pad"></div>
+        <p class="catatan">Dikerjakan di kolom ini: <b id="kr-hitung">0</b> · ketik angka 0–9</p>
+      </section>
+      {% elif bagian == 'ketelitian' %}
+      <section class="uk-soal" style="max-width:760px;margin:0 auto">
+        <div class="kepala"><span class="no" id="ps-no"></span></div>
+        <div class="pasang"><div id="kiri"></div><div id="kanan"></div></div>
+        <div class="dua"><button class="uk-btn" id="sama" type="button">Sama (S)</button><button class="uk-btn ghost" id="beda" type="button">Beda (D)</button></div>
+      </section>
+      {% endif %}
+    </div>
+
+    <div id="ps-hasil"></div>
+
+    <div class="ps-luar" style="max-width:780px;margin:28px auto 0">
+      {% if bagian == 'kepribadian' %}
+      <h2 class="uk-h2">Lima dimensi kepribadian Big Five</h2>
+      <div class="uk-panel">
+        <p style="margin-top:0">Model Big Five (OCEAN) menggambarkan kepribadian dengan lima dimensi yang relatif menetap pada orang dewasa:</p>
+        <ul>{% for k, d in dimensi.items %}<li><b>{{ d.nama }}</b> ({{ d.en }}): {{ d.inti }}.</li>{% endfor %}</ul>
+        <p class="catatan" style="margin-bottom:0">Butir: IPIP Big-Five Factor Markers (Goldberg, 1992), domain publik, ipip.ori.org; diterjemahkan untuk latihan ini.
+        Hasil adalah cerminan jawaban Anda sendiri, bukan perbandingan dengan norma populasi dan bukan diagnosis psikologis.</p>
+      </div>
+      {% elif bagian == 'kraepelin' %}
+      <h2 class="uk-h2">Apa itu tes Kraepelin?</h2>
+      <div class="uk-panel">
+        <p style="margin-top:0">Tes Kraepelin, juga disebut tes Pauli atau tes koran, adalah tes penjumlahan angka satu digit yang berlangsung beberapa
+        kolom dengan batas waktu per kolom. Yang diukur bukan kemampuan matematika, melainkan <b>sikap kerja</b>: kecepatan, ketelitian,
+        keajegan (stabilitas), dan ketahanan menghadapi tugas berulang di bawah tekanan waktu.</p>
+        <p class="catatan" style="margin-bottom:0">Tes asli umumnya 40–50 kolom pada lembar kertas dan dinilai dengan norma oleh psikolog. Simulasi ini untuk memantau kemajuan latihan Anda.</p>
+      </div>
+      {% elif bagian == 'deret' %}
+      <h2 class="uk-h2">Pola deret yang sering muncul</h2>
+      <div class="uk-panel">
+        <ul style="margin:0">
+          <li><b>Aritmetika</b>: selisih tetap (3, 7, 11, 15, …).</li>
+          <li><b>Geometri</b>: rasio tetap (2, 6, 18, 54, …).</li>
+          <li><b>Bertingkat</b>: selisihnya membentuk deret (1, 2, 4, 7, 11, …).</li>
+          <li><b>Berselang</b>: suku ganjil dan genap punya pola sendiri (3, 20, 5, 18, 7, 16, …).</li>
+          <li><b>Fibonacci</b>, <b>kuadrat</b>, dan <b>lompatan huruf</b> pada alfabet (A, C, E, G, …).</li>
+        </ul>
+      </div>
+      {% elif bagian == 'ketelitian' %}
+      <h2 class="uk-h2">Tentang tes ketelitian</h2>
+      <div class="uk-panel">
+        <p style="margin:0">Tes ketelitian atau kecermatan mengukur kemampuan membaca detail dengan cepat dan tepat, penting untuk pekerjaan
+        administrasi, pengolahan data, dan pelayanan. Data latihan meniru format yang umum: NIP, nama, alamat, nomor telepon, kode, dan nominal rupiah.</p>
+      </div>
+      {% endif %}
+      {% include 'utilitas/_faq.html' %}
+      <p class="catatan" style="margin-top:14px"><a href="{% url 'psikotes' %}">← Semua latihan psikotes</a>{% for k, v, url in daftar %}{% if k != bagian %} · <a href="{{ url }}">{{ v.singkat }}</a>{% endif %}{% endfor %} · <a href="{% url 'skd' %}">Tryout SKD</a></p>
+    </div>
+  </div>
 {% endif %}
-
-{% if bagian %}<p class="catatan"><a href="{% url 'psikotes' %}">← Semua latihan psikotes</a> · Latihan mandiri, hasil hanya tersimpan di peramban selama halaman terbuka.</p>{% endif %}
 </div>
 {% if bagian == 'kepribadian' %}{{ butir|json_script:"ps-butir" }}{{ dimensi|json_script:"ps-dimensi" }}{% endif %}
+{% if bagian %}
 <script>
 (() => {
-const BAGIAN = '{{ bagian|default:"" }}';
-if (!BAGIAN) return;
+const BAGIAN = '{{ bagian }}', WARNA = '{{ t.warna }}';
 const $ = id => document.getElementById(id);
+const KDRAF = 'psikotes:draf:' + BAGIAN;
 function el(tag, attr, ...isi) {
   const n = document.createElement(tag);
-  Object.entries(attr || {}).forEach(([k, v]) => k === 'onclick' ? n.onclick = v : n.setAttribute(k, v));
-  isi.forEach(x => n.append(x));
+  Object.entries(attr || {}).forEach(([k, v]) => k === 'onclick' ? n.onclick = v : k === 'text' ? n.textContent = v : n.setAttribute(k, v));
+  isi.forEach(x => x !== null && x !== undefined && n.append(x));
   return n;
 }
-function acak(n) { return Math.floor(Math.random() * n); }
+const acak = n => Math.floor(Math.random() * n);
 function kocok(a) { for (let i = a.length - 1; i > 0; i--) { const j = acak(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function waktu(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+const waktu = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function hitungMundur(detik, tiap, habis) {
   const akhir = Date.now() + detik * 1000;
   const id = setInterval(() => { const s = (akhir - Date.now()) / 1000; tiap(s); if (s <= 0) { clearInterval(id); habis(); } }, 200);
-  tiap(detik);
-  return id;
+  tiap(detik); return id;
 }
-function mulaiTes() { $('awal').hidden = true; $('tes').hidden = false; $('hasil').replaceChildren(); window.scrollTo({top: 0}); }
-function ulang(lagi) {
-  return el('button', {class: 'aktif', onclick: () => { $('hasil').replaceChildren(); $('awal').hidden = false; lagi && lagi(); }}, 'Ulangi latihan');
+function mulaiTes() {
+  $('ps').classList.add('jalan'); $('ps-awal').hidden = true; $('ps-tes').hidden = false; $('ps-bar').hidden = false;
+  $('ps-hasil').replaceChildren(); window.scrollTo({top: 0});
 }
+function akhiriTes() {
+  $('ps-tes').hidden = true; $('ps-bar').hidden = true; $('ps').classList.remove('jalan'); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function aksi(...tambah) {
+  const lagi = el('button', {class: 'uk-btn', type: 'button', onclick: () => { $('ps-hasil').replaceChildren(); $('ps-awal').hidden = false; window.scrollTo({top: 0}); }}, 'Ulangi latihan');
+  const semua = el('a', {class: 'uk-btn ghost', href: '{% url "psikotes" %}'}, 'Tes lain');
+  return el('div', {class: 'aksi'}, ...tambah, lagi, semua);
+}
+const tile = (label, nilai, ket) => el('div', {class: 'tile'}, el('small', {text: label}), el('b', {text: nilai}), el('span', {text: ket}));
+const konfirmasi = (b, kosong, jalan) => {          // klik dua kali bila masih ada yang kosong, tanpa dialog
+  if (kosong && !b.dataset.yakin) {
+    b.dataset.yakin = 1; const teks = b.textContent; b.textContent = kosong + ' kosong · klik lagi';
+    setTimeout(() => { delete b.dataset.yakin; b.textContent = teks; }, 4000); return;
+  }
+  delete b.dataset.yakin; jalan();
+};
 
 // ---------- Kepribadian ----------
 if (BAGIAN === 'kepribadian') {
   const BUTIR = JSON.parse($('ps-butir').textContent), DIM = JSON.parse($('ps-dimensi').textContent);
   const SKALA = ['Sangat tidak sesuai', 'Tidak sesuai', 'Netral', 'Sesuai', 'Sangat sesuai'];
-  let jawab = [], pos = 0;
-  function tampil(i) {
-    pos = i;
-    $('no').textContent = 'Pernyataan ' + (i + 1) + ' dari ' + BUTIR.length;
-    $('terjawab').textContent = jawab.filter(x => x).length + ' terjawab';
-    $('maju').style.width = (jawab.filter(x => x).length / BUTIR.length * 100) + '%';
-    $('teks').textContent = BUTIR[i][0];
-    $('skala').replaceChildren(...SKALA.map((s, k) => el('button', {class: jawab[i] === k + 1 ? 'aktif' : '', onclick: () => {
-      jawab[i] = k + 1;
-      const kosong = BUTIR.findIndex((_, j) => !jawab[j]);
-      kosong < 0 ? hasil() : tampil(i + 1 < BUTIR.length && !jawab[i + 1] ? i + 1 : kosong);
-    }}, s)));
-    $('kembali').disabled = i === 0;
+  let jawab = [], pos = 0, lanjutT = null;
+  const n = () => jawab.filter(x => x).length;
+  const simpan = () => { try { localStorage.setItem(KDRAF, JSON.stringify({jawab, pos})); } catch (e) {} };
+  const grid = $('ps-grid');
+  BUTIR.forEach((_, i) => grid.append(el('button', {type: 'button', 'aria-label': 'Pernyataan ' + (i + 1), onclick: () => tampil(i)}, String(i + 1))));
+  function segar() {
+    $('ps-prog').textContent = n() + ' / ' + BUTIR.length + ' dijawab';
+    [...grid.children].forEach((b, i) => { b.classList.toggle('isi', !!jawab[i]); b.classList.toggle('kini', i === pos); });
+    $('ps-kirim').disabled = false;
   }
-  $('kembali').onclick = () => tampil(Math.max(0, pos - 1));
-  $('mulai').onclick = () => { jawab = []; mulaiTes(); tampil(0); };
-  function hasil() {
-    $('tes').hidden = true;
-    const skor = {};
-    BUTIR.forEach(([_, d, arah], i) => { skor[d] = (skor[d] || 0) + (arah > 0 ? jawab[i] : 6 - jawab[i]); });
-    const box = el('article', {}, el('h2', {}, 'Profil kepribadian Anda'),
-      el('p', {class: 'catatan'}, 'Skor 10–50 per dimensi, ditampilkan sebagai persen dari rentang skala. Ini cerminan jawaban Anda sendiri, bukan perbandingan dengan norma populasi dan bukan penilaian baik atau buruk.'));
-    ['O', 'C', 'E', 'A', 'N'].forEach(d => {
-      const p = Math.round((skor[d] - 10) / 40 * 100), info = DIM[d];
-      const tingkat = p >= 60 ? 'cenderung tinggi' : p <= 40 ? 'cenderung rendah' : 'seimbang';
-      const uraian = p >= 60 ? info.tinggi : p <= 40 ? info.rendah : 'Berada di tengah: Anda bisa menyesuaikan diri di kedua sisi dimensi ini tergantung situasi.';
-      const bar = el('div', {class: 'bar'}, el('i', {style: 'width:' + p + '%'}));
-      box.append(el('h3', {}, info.nama + ' · ' + p + '% (' + tingkat + ')'), bar,
-        el('div', {class: 'catatan'}, 'Mengukur ' + info.inti + '.'), el('p', {}, uraian));
+  function tampil(i) {
+    clearTimeout(lanjutT);
+    pos = Math.max(0, Math.min(BUTIR.length - 1, i));
+    $('ps-no').textContent = 'Pernyataan ' + (pos + 1) + ' dari ' + BUTIR.length;
+    $('ps-teks').textContent = BUTIR[pos][0];
+    $('ps-opsi').replaceChildren(...SKALA.map((s, k) => el('button', {type: 'button', role: 'radio', 'aria-pressed': String(jawab[pos] === k + 1),
+      onclick: () => pilih(k + 1)}, el('span', {class: 'h', text: String(k + 1)}), el('span', {text: s}))));
+    $('ps-prev').disabled = pos === 0; $('ps-next').disabled = pos === BUTIR.length - 1;
+    segar(); simpan();
+  }
+  function pilih(v) {
+    jawab[pos] = v; simpan(); tampil(pos);
+    const kosong = BUTIR.findIndex((_, j) => !jawab[j]);
+    if (kosong < 0) { $('ps-kirim').textContent = 'Lihat hasil'; return; }
+    lanjutT = setTimeout(() => tampil(pos + 1 < BUTIR.length && !jawab[pos + 1] ? pos + 1 : kosong), 220);
+  }
+  $('ps-prev').onclick = () => tampil(pos - 1);
+  $('ps-next').onclick = () => tampil(pos + 1);
+  document.addEventListener('keydown', e => {
+    if ($('ps-tes').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-5]$/.test(e.key)) { e.preventDefault(); pilih(+e.key); }
+    else if (e.key === 'ArrowRight') tampil(pos + 1);
+    else if (e.key === 'ArrowLeft') tampil(pos - 1);
+  });
+  function mulai(lama) {
+    jawab = lama ? lama.jawab : []; mulaiTes();
+    $('ps-sub').textContent = '50 pernyataan · tanpa batas waktu';
+    $('ps-kirim').hidden = false; $('ps-kirim').textContent = 'Lihat hasil';
+    tampil(lama ? lama.pos || 0 : 0);
+  }
+  $('ps-mulai').onclick = () => mulai();
+  $('ps-kirim').onclick = () => konfirmasi($('ps-kirim'), BUTIR.length - n(), hasil);
+  try {
+    const d = JSON.parse(localStorage.getItem(KDRAF) || 'null');
+    if (d && d.jawab && d.jawab.filter(x => x).length) {
+      $('ps-lanjut').hidden = false;
+      $('ps-lanjut-info').textContent = d.jawab.filter(x => x).length + ' dari 50 pernyataan sudah dijawab';
+      $('ps-lanjut-btn').onclick = () => { $('ps-lanjut').hidden = true; mulai(d); };
+      $('ps-buang').onclick = () => { localStorage.removeItem(KDRAF); $('ps-lanjut').hidden = true; };
+    }
+  } catch (e) {}
+  function radar(nilai) {           // nilai: [{nama, p}] 0..100
+    const ns = 'http://www.w3.org/2000/svg', W = 380, H = 280, cx = 190, cy = 146, R = 88;
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'radar'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Grafik profil: ' + nilai.map(v => v.nama + ' ' + v.p + '%').join(', '));
+    const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / nilai.length; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const add = (tag, at) => { const x = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => x.setAttribute(k, v)); svg.append(x); return x; };
+    const abu = getComputedStyle(document.documentElement).getPropertyValue('--ut-border') || '#cbd5e1';
+    for (const f of [0.25, 0.5, 0.75, 1])
+      add('polygon', {points: nilai.map((_, i) => pt(i, R * f).join(',')).join(' '), fill: 'none', stroke: abu.trim() || '#cbd5e1', 'stroke-width': 1});
+    nilai.forEach((_, i) => { const [x, y] = pt(i, R); add('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: abu.trim() || '#cbd5e1'}); });
+    add('polygon', {points: nilai.map((v, i) => pt(i, R * Math.max(4, v.p) / 100).join(',')).join(' '),
+      fill: WARNA, 'fill-opacity': .22, stroke: WARNA, 'stroke-width': 2.5, 'stroke-linejoin': 'round'});
+    nilai.forEach((v, i) => {
+      const [x, y] = pt(i, R * Math.max(4, v.p) / 100); add('circle', {cx: x, cy: y, r: 4, fill: WARNA});
+      const [lx, ly] = pt(i, R + 16), anc = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+      const y0 = ly < cy - R / 2 ? ly - 14 : ly > cy + R / 2 ? ly + 6 : ly - 2;
+      const t = add('text', {x: lx, y: y0, 'text-anchor': anc, 'font-size': 12, 'font-weight': 700, fill: 'currentColor'});
+      t.textContent = v.nama;
+      add('text', {x: lx, y: y0 + 14, 'text-anchor': anc, 'font-size': 12, 'font-weight': 800, fill: WARNA}).textContent = v.p + '%';
     });
-    box.append(el('p', {class: 'catatan'}, 'Butir: IPIP Big-Five Factor Markers (Goldberg, 1992), domain publik, ipip.ori.org; diterjemahkan untuk latihan ini. Hasil tidak disimpan.'),
-      el('button', {onclick: () => window.print()}, 'Cetak / simpan PDF'), ulang());
-    $('hasil').replaceChildren(box);
-    window.scrollTo({top: 0});
+    return svg;
+  }
+  function hasil() {
+    akhiriTes(); localStorage.removeItem(KDRAF);
+    const skor = {}, isi = {};
+    BUTIR.forEach(([_, d, arah], i) => { if (!jawab[i]) return; skor[d] = (skor[d] || 0) + (arah > 0 ? jawab[i] : 6 - jawab[i]); isi[d] = (isi[d] || 0) + 1; });
+    const urut = ['O', 'C', 'E', 'A', 'N'];
+    const nilai = urut.map(d => ({d, nama: DIM[d].pendek, p: isi[d] ? Math.round((skor[d] / isi[d] - 1) / 4 * 100) : 0}));
+    const daftar = el('div');
+    nilai.forEach(({d, p}) => {
+      const info = DIM[d], tingkat = p >= 60 ? 'tinggi' : p <= 40 ? 'rendah' : 'seimbang';
+      const uraian = tingkat === 'tinggi' ? info.tinggi : tingkat === 'rendah' ? info.rendah :
+        'Berada di tengah: Anda bisa bergerak ke kedua sisi dimensi ini sesuai situasi.';
+      const saran = tingkat === 'tinggi' ? info.saran_tinggi : tingkat === 'rendah' ? info.saran_rendah : '';
+      daftar.append(el('div', {class: 'dim'},
+        el('div', {class: 'k'}, el('h3', {}, info.nama + ' ', el('small', {text: info.en})),
+          el('span', {class: 'chip' + (tingkat === 'tinggi' ? ' tinggi' : ''), text: p + '% · ' + (tingkat === 'seimbang' ? 'seimbang' : 'cenderung ' + tingkat)})),
+        el('div', {class: 'uk-batang'}, el('i', {style: 'width:' + p + '%'})),
+        el('p', {text: uraian}), saran ? el('p', {class: 'saran', text: 'Saran: ' + saran}) : null));
+    });
+    const kosong = BUTIR.length - n();
+    const cetak = el('button', {class: 'uk-btn ghost', type: 'button', onclick: () => window.print()}, 'Cetak / simpan PDF');
+    $('ps-hasil').replaceChildren(el('div', {class: 'uk-panel'},
+      el('div', {class: 'uk-no', text: 'Hasil'}), el('h2', {style: 'margin:4px 0 4px;font-size:1.4rem', text: 'Profil kepribadian Anda'}),
+      el('p', {class: 'catatan', style: 'margin:0 0 16px', text: 'Persentase menunjukkan posisi rata-rata jawaban Anda pada skala 1–5 untuk setiap dimensi' +
+        (kosong ? ' (' + kosong + ' pernyataan tidak dijawab dan tidak dihitung)' : '') + '. Tidak ada profil yang lebih baik atau lebih buruk.'}),
+      el('div', {class: 'profil'}, radar(nilai), daftar),
+      el('p', {class: 'catatan', style: 'margin-top:14px', text: 'Butir IPIP Big-Five Factor Markers (Goldberg, 1992), domain publik. Latihan mandiri, bukan diagnosis psikologis. Hasil tidak disimpan di server.'}),
+      aksi(cetak)));
   }
 }
 
 // ---------- Kraepelin ----------
 if (BAGIAN === 'kraepelin') {
-  let kol, detik, data, k, i, jalan, idWaktu, tunggu = false;
+  let kol, detik, data, k, i, jalan = false, idWaktu, tunggu = false;
   const pad = $('pad');
-  for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]) pad.append(el('button', {onclick: () => isi(d)}, String(d)));
+  for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]) pad.append(el('button', {type: 'button', onclick: () => isi(d)}, String(d)));
   function angkaBaru() {
-    $('atas').textContent = data[k].angka[i]; $('bawah').textContent = data[k].angka[i + 1];
-    $('kolHitung').textContent = data[k].jawab;
+    const c = data[k];
+    $('kr-lalu').textContent = i > 0 ? c.angka[i - 1] : ' ';
+    $('kr-atas').textContent = c.angka[i]; $('kr-bawah').textContent = c.angka[i + 1];
+    $('kr-hitung').textContent = c.jawab;
   }
   function isi(d) {
     if (!jalan || tunggu) return;
@@ -211,43 +449,56 @@ if (BAGIAN === 'kraepelin') {
     k++;
     if (k >= kol) return selesai();
     i = 0; data.push({angka: Array.from({length: 60}, () => acak(10)), jawab: 0, salah: 0});
-    $('kolNo').textContent = (k + 1) + ' / ' + kol;
+    $('ps-prog').textContent = 'Kolom ' + (k + 1) + ' / ' + kol;
     if (k > 0) { tunggu = true; $('pindah').hidden = false; setTimeout(() => { tunggu = false; $('pindah').hidden = true; }, 600); }
     angkaBaru();
-    idWaktu = hitungMundur(detik, s => $('sisa').textContent = Math.max(0, Math.ceil(s)) + ' dtk', kolomBaru);
+    idWaktu = hitungMundur(detik, s => { $('ps-timer').textContent = Math.max(0, Math.ceil(s)) + ' dtk'; $('ps-timer').classList.toggle('akhir', s <= 3); }, kolomBaru);
   }
-  $('mulai').onclick = () => { kol = +$('kolom').value; detik = +$('detik').value; data = []; k = -1; jalan = true; mulaiTes(); kolomBaru(); };
+  $('ps-mulai').onclick = () => {
+    kol = +$('kolom').value; detik = +$('detik').value; data = []; k = -1; jalan = true;
+    mulaiTes(); $('ps-sub').textContent = kol + ' kolom × ' + detik + ' detik'; $('ps-timer').hidden = false; kolomBaru();
+  };
   function grafik(nilai, salah) {
-    const W = 640, H = 200, maks = Math.max(...nilai, 1), x = j => 30 + j * (W - 40) / Math.max(1, nilai.length - 1), y = v => H - 25 - v / maks * (H - 45);
+    const W = 640, H = 220, maks = Math.max(...nilai, 1), x = j => 40 + j * (W - 60) / Math.max(1, nilai.length - 1), y = v => H - 30 - v / maks * (H - 60);
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('style', 'width:100%;height:auto');
-    const garis = (pts, warna) => { const p = document.createElementNS(ns, 'polyline'); p.setAttribute('points', pts); p.setAttribute('fill', 'none'); p.setAttribute('stroke', warna); p.setAttribute('stroke-width', '2.5'); svg.append(p); };
-    const teks = (tx, ty, s, w) => { const t = document.createElementNS(ns, 'text'); t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('font-size', '12'); t.setAttribute('fill', w || '#64748b'); t.textContent = s; svg.append(t); };
-    garis(nilai.map((v, j) => x(j) + ',' + y(v)).join(' '), '{{ t.warna }}');
-    garis(salah.map((v, j) => x(j) + ',' + y(v)).join(' '), '#dc2626');
-    teks(2, y(maks) + 4, maks); teks(2, y(0) + 4, 0);
-    teks(30, H - 6, 'kolom 1'); teks(W - 60, H - 6, 'kolom ' + nilai.length);
-    teks(W - 200, 14, '— dikerjakan', '{{ t.warna }}'); teks(W - 100, 14, '— salah', '#dc2626');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('style', 'width:100%;max-width:760px;height:auto;display:block;margin:0 auto;color:inherit');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Grafik jumlah dikerjakan per kolom');
+    const add = (tag, at, teks) => { const t = document.createElementNS(ns, tag); Object.entries(at).forEach(([a, b]) => t.setAttribute(a, b)); if (teks !== undefined) t.textContent = teks; svg.append(t); return t; };
+    for (const f of [0, .5, 1]) { add('line', {x1: 40, x2: W - 20, y1: y(maks * f), y2: y(maks * f), stroke: 'currentColor', 'stroke-opacity': .12});
+      add('text', {x: 32, y: y(maks * f) + 4, 'font-size': 11, 'text-anchor': 'end', fill: 'currentColor', 'fill-opacity': .6}, Math.round(maks * f)); }
+    const rata = nilai.reduce((a, b) => a + b, 0) / nilai.length;
+    add('line', {x1: 40, x2: W - 20, y1: y(rata), y2: y(rata), stroke: WARNA, 'stroke-dasharray': '5 4', 'stroke-opacity': .7});
+    add('polyline', {points: nilai.map((v, j) => x(j) + ',' + y(v)).join(' '), fill: 'none', stroke: WARNA, 'stroke-width': 2.8, 'stroke-linejoin': 'round'});
+    add('polyline', {points: salah.map((v, j) => x(j) + ',' + y(v)).join(' '), fill: 'none', stroke: '#dc2626', 'stroke-width': 2});
+    add('text', {x: 40, y: H - 8, 'font-size': 11, fill: 'currentColor', 'fill-opacity': .6}, 'kolom 1');
+    add('text', {x: W - 20, y: H - 8, 'font-size': 11, 'text-anchor': 'end', fill: 'currentColor', 'fill-opacity': .6}, 'kolom ' + nilai.length);
+    add('text', {x: W - 20, y: 14, 'font-size': 12, 'text-anchor': 'end', fill: WARNA, 'font-weight': 700}, '— dikerjakan   - - rata-rata');
+    add('text', {x: W - 20, y: 30, 'font-size': 12, 'text-anchor': 'end', fill: '#dc2626', 'font-weight': 700}, '— salah');
     return svg;
   }
   function selesai() {
-    jalan = false; clearInterval(idWaktu); $('tes').hidden = true;
+    jalan = false; clearInterval(idWaktu); akhiriTes();
     const n = data.map(c => c.jawab), s = data.map(c => c.salah), total = n.reduce((a, b) => a + b, 0), salah = s.reduce((a, b) => a + b, 0);
     const rata = total / n.length, rentang = Math.max(...n) - Math.min(...n);
     const separuh = Math.floor(n.length / 2), awal = n.slice(0, separuh).reduce((a, b) => a + b, 0) / Math.max(1, separuh),
           akhir = n.slice(separuh).reduce((a, b) => a + b, 0) / Math.max(1, n.length - separuh);
     const tepat = total ? (1 - salah / total) * 100 : 0, tren = akhir - awal;
-    const baris = (a, b, c) => el('tr', {}, el('td', {}, el('b', {}, a)), el('td', {}, b), el('td', {class: 'catatan'}, c));
-    $('hasil').replaceChildren(el('article', {}, el('h2', {}, 'Hasil Kraepelin'),
+    const ajeg = rata ? rentang / rata : 0;
+    const kes = [];
+    kes.push(tepat >= 97 ? 'Ketelitian sangat baik.' : tepat >= 90 ? 'Ketelitian cukup; kurangi tergesa-gesa.' : 'Banyak salah: perlambat sedikit dan jaga ketepatan.');
+    kes.push(ajeg <= 0.35 ? 'Ritme kerja stabil antarkolom.' : 'Jumlah per kolom naik-turun cukup tajam; latih ritme yang tetap.');
+    kes.push(tren >= -0.5 ? 'Tidak tampak penurunan di kolom akhir.' : 'Hasil menurun di paruh akhir; latih ketahanan dengan jumlah kolom lebih banyak.');
+    $('ps-hasil').replaceChildren(el('div', {class: 'uk-panel'},
+      el('div', {class: 'uk-no', text: 'Hasil'}), el('h2', {style: 'margin:4px 0 10px;font-size:1.4rem', text: 'Hasil Kraepelin · ' + kol + ' kolom × ' + detik + ' detik'}),
       grafik(n, s),
-      el('table', {}, el('tbody', {},
-        baris('Kecepatan', rata.toFixed(1) + ' per kolom', 'Rata-rata jumlah penjumlahan per kolom (' + detik + ' detik). Total ' + total + '.'),
-        baris('Ketelitian', tepat.toFixed(1) + '% benar', salah + ' jawaban salah. Ketelitian yang baik umumnya di atas 95%.'),
-        baris('Keajegan', 'rentang ' + rentang, 'Selisih kolom tercepat dan terlambat. Makin kecil, makin stabil ritme kerja Anda.'),
-        baris('Ketahanan', (tren >= 0 ? '+' : '') + tren.toFixed(1) + ' per kolom', 'Perbandingan paruh akhir dengan paruh awal. Nilai negatif besar menandakan kelelahan atau konsentrasi menurun.'))),
-      el('p', {class: 'catatan'}, 'Tes asli biasanya 40–50 kolom dengan aba-aba pindah dari penguji, dan dinilai dengan norma oleh psikolog. Angka di sini untuk memantau kemajuan latihan Anda sendiri.'),
-      ulang()));
-    window.scrollTo({top: 0});
+      el('div', {class: 'tiles'},
+        tile('Kecepatan', rata.toFixed(1), 'rata-rata per kolom · total ' + total),
+        tile('Ketelitian', tepat.toFixed(1) + '%', salah + ' salah dari ' + total),
+        tile('Keajegan', String(rentang), 'selisih kolom tercepat dan terlambat; makin kecil makin stabil'),
+        tile('Ketahanan', (tren >= 0 ? '+' : '') + tren.toFixed(1), 'paruh akhir dibanding paruh awal per kolom')),
+      el('ul', {style: 'margin:0;padding-left:20px;line-height:1.7'}, ...kes.map(x => el('li', {text: x}))),
+      el('p', {class: 'catatan', text: 'Tes asli dinilai dengan norma oleh psikolog. Angka di sini untuk memantau kemajuan latihan Anda sendiri.'}),
+      aksi()));
   }
 }
 
@@ -260,19 +511,16 @@ if (BAGIAN === 'deret') {
     () => { const a = acak(10) + 1, b = acak(3) + 1; let v = a, d = b; const s = [v]; for (let j = 0; j < 4; j++) { v += d; d += b; s.push(v); } return [s, v + d, 'Selisih bertambah ' + b + ' setiap langkah (deret bertingkat).']; },
     () => { const a = acak(9) + 1, b = acak(9) + 10, p = acak(3) + 2, q = acak(3) + 1; return [[a, b, a + p, b - q, a + 2 * p, b - 2 * q], a + 3 * p, 'Dua deret berselang: suku ganjil +' + p + ', suku genap −' + q + '.']; },
     () => { const a = acak(5) + 1, b = acak(5) + 2; const s = [a, b]; for (let j = 0; j < 4; j++) s.push(s.at(-1) + s.at(-2)); return [s, s.at(-1) + s.at(-2), 'Setiap suku adalah jumlah dua suku sebelumnya (pola Fibonacci).']; },
-    () => { const a = acak(6) + 1, b = acak(4) + 2; let v = a; const s = [v]; for (let j = 0; j < 4; j++) { v = j % 2 ? v + b : v * 2; s.push(v); } return [s, 4 % 2 ? v + b : v * 2, 'Pola bergantian: dikali 2, lalu ditambah ' + b + '.']; },
+    () => { const a = acak(6) + 1, b = acak(4) + 2; let v = a; const s = [v]; for (let j = 0; j < 4; j++) { v = j % 2 ? v + b : v * 2; s.push(v); } return [s, v * 2, 'Pola bergantian: dikali 2, lalu ditambah ' + b + '.']; },
     () => { const a = acak(5) + 1; return [[a, a + 1, a + 2, a + 3, a + 4].map(v => v * v), (a + 5) ** 2, 'Bilangan kuadrat berurutan: ' + a + '², ' + (a + 1) + '², …']; },
     () => { const a = acak(5), b = acak(3) + 2; return [[0, 1, 2, 3, 4].map(j => HURUF[a + j * b]), HURUF[a + 5 * b], 'Deret huruf: setiap huruf melompat ' + b + ' posisi alfabet.']; },
     () => { const a = acak(6), p = acak(2) + 1, q = acak(2) + 2; return [[HURUF[a], HURUF[25 - a], HURUF[a + p], HURUF[25 - a - q], HURUF[a + 2 * p], HURUF[25 - a - 2 * q]], HURUF[a + 3 * p], 'Dua deret huruf berselang: dari depan alfabet maju ' + p + ', dari belakang mundur ' + q + '.']; },
     () => { const a = acak(5) + 2; const s = [a]; for (let j = 1; j < 5; j++) s.push(s.at(-1) + (j % 2 ? 3 : -1)); return [s, s.at(-1) + 3, 'Pola bergantian: +3, −1, +3, −1, …']; },
   ];
-  let soal, pos, idWaktu;
+  let soal = [], pos = 0, idWaktu;
   function buat() {
-    const urut = kocok([...POLA, ...POLA]).slice(0, 20);
-    return urut.map(f => {
-      const [deret, kunci, alasan] = f();
-      const huruf = typeof kunci === 'string';
-      const salah = new Set();
+    return kocok([...POLA, ...POLA]).slice(0, 20).map(f => {
+      const [deret, kunci, alasan] = f(), huruf = typeof kunci === 'string', salah = new Set();
       while (salah.size < 4) {
         const d = acak(9) - 4 || 5;
         const v = huruf ? HURUF[(HURUF.indexOf(kunci) + d + 26) % 26] : kunci + d * (Math.abs(kunci) > 40 ? acak(4) + 1 : 1);
@@ -281,33 +529,65 @@ if (BAGIAN === 'deret') {
       return {deret, kunci, alasan, opsi: kocok([kunci, ...salah]), jawab: null};
     });
   }
-  function tampil(i) {
-    pos = i; const s = soal[i];
-    $('no').textContent = 'Soal ' + (i + 1) + ' / ' + soal.length;
-    $('teks').textContent = s.deret.join(', ') + ', …';
-    $('opsi').replaceChildren(...s.opsi.map((o, j) => el('button', {class: s.jawab === o ? 'aktif' : '', style: 'min-width:80px;font-size:20px', onclick: () => { s.jawab = o; tampil(i < soal.length - 1 ? i + 1 : i); }}, 'ABCDE'[j] + '. ' + o)));
-    $('kembali').disabled = i === 0; $('lanjut').disabled = i === soal.length - 1;
+  const grid = $('ps-grid');
+  const n = () => soal.filter(s => s.jawab !== null).length;
+  function segar() {
+    $('ps-prog').textContent = n() + ' / ' + soal.length + ' dijawab';
+    [...grid.children].forEach((b, i) => { b.classList.toggle('isi', soal[i].jawab !== null); b.classList.toggle('kini', i === pos); });
   }
-  $('kembali').onclick = () => tampil(pos - 1);
-  $('lanjut').onclick = () => tampil(pos + 1);
-  $('selesai').onclick = () => selesai();
-  $('mulai').onclick = () => { soal = buat(); mulaiTes(); tampil(0); idWaktu = hitungMundur(600, s => $('sisa').textContent = waktu(s), selesai); };
+  function tampil(i) {
+    pos = Math.max(0, Math.min(soal.length - 1, i)); const s = soal[pos];
+    $('ps-no').textContent = 'Soal ' + (pos + 1) + ' dari ' + soal.length;
+    $('ps-teks').textContent = s.deret.join(', ') + ', …';
+    $('ps-opsi').replaceChildren(...s.opsi.map((o, j) => el('button', {type: 'button', role: 'radio', 'aria-pressed': String(s.jawab === o),
+      onclick: () => { s.jawab = o; tampil(pos); if (pos < soal.length - 1) setTimeout(() => tampil(pos + 1), 220); }},
+      el('span', {class: 'h', text: 'ABCDE'[j]}), el('span', {text: String(o)}))));
+    $('ps-prev').disabled = pos === 0; $('ps-next').disabled = pos === soal.length - 1;
+    segar();
+  }
+  $('ps-prev').onclick = () => tampil(pos - 1);
+  $('ps-next').onclick = () => tampil(pos + 1);
+  document.addEventListener('keydown', e => {
+    if ($('ps-tes').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const j = 'ABCDE'.indexOf(e.key.toUpperCase());
+    if (j >= 0 && $('ps-opsi').children[j]) { e.preventDefault(); $('ps-opsi').children[j].click(); }
+    else if (e.key === 'ArrowRight') tampil(pos + 1);
+    else if (e.key === 'ArrowLeft') tampil(pos - 1);
+  });
+  $('ps-kirim').onclick = () => konfirmasi($('ps-kirim'), soal.length - n(), selesai);
+  $('ps-mulai').onclick = () => {
+    soal = buat(); mulaiTes();
+    grid.replaceChildren(...soal.map((_, i) => el('button', {type: 'button', 'aria-label': 'Soal ' + (i + 1), onclick: () => tampil(i)}, String(i + 1))));
+    $('ps-sub').textContent = '20 soal · 10 menit'; $('ps-timer').hidden = false; $('ps-kirim').hidden = false;
+    idWaktu = hitungMundur(600, s => { $('ps-timer').textContent = waktu(s); $('ps-timer').classList.toggle('akhir', s <= 60); }, selesai);
+    tampil(0);
+  };
   function selesai() {
-    clearInterval(idWaktu); $('tes').hidden = true;
+    clearInterval(idWaktu); akhiriTes();
     const benar = soal.filter(s => s.jawab === s.kunci).length;
-    $('hasil').replaceChildren(el('article', {}, el('h2', {}, 'Skor ' + benar + ' / ' + soal.length),
-      ...soal.map((s, i) => el('p', {}, el('b', {class: s.jawab === s.kunci ? 'ok' : 'no'}, (i + 1) + '. ' + (s.jawab === s.kunci ? '✓ ' : '✗ ')),
-        s.deret.join(', ') + ', … → kunci ', el('b', {}, String(s.kunci)), s.jawab !== null && s.jawab !== s.kunci ? ' (jawaban Anda ' + s.jawab + ')' : s.jawab === null ? ' (kosong)' : '',
-        el('br'), el('span', {class: 'catatan'}, s.alasan))),
-      ulang()));
-    window.scrollTo({top: 0});
+    const rev = el('div', {class: 'uk-rev'});
+    soal.forEach((s, i) => {
+      const ok = s.jawab === s.kunci;
+      rev.append(el('section', {class: 'uk-soal'},
+        el('div', {class: 'kepala'}, el('span', {class: 'no', text: 'Soal ' + (i + 1)}),
+          el('span', {class: 'uk-komp', style: ok ? '' : 'background:color-mix(in srgb,var(--uk-no) 12%,transparent);color:var(--uk-no)', text: ok ? 'Benar' : s.jawab === null ? 'Kosong' : 'Salah'})),
+        el('p', {class: 'deret', text: s.deret.join(', ') + ', …'}),
+        el('div', {class: 'uk-opsi baris'}, ...s.opsi.map((o, j) => el('button', {type: 'button', tabindex: '-1', 'aria-pressed': String(s.jawab === o),
+          class: o === s.kunci ? 'kunci' : o === s.jawab ? 'salah' : ''}, el('span', {class: 'h', text: 'ABCDE'[j]}), el('span', {text: String(o)})))),
+        el('div', {class: 'uk-bahas'}, el('b', {text: 'Kunci: ' + s.kunci}), s.alasan)));
+    });
+    $('ps-hasil').replaceChildren(el('div', {class: 'uk-panel'},
+      el('div', {class: 'uk-no', text: 'Hasil'}), el('h2', {style: 'margin:4px 0 6px;font-size:1.4rem', text: 'Skor ' + benar + ' dari ' + soal.length}),
+      el('div', {class: 'tiles'}, tile('Benar', String(benar), Math.round(benar / soal.length * 100) + '% dari 20 soal'),
+        tile('Salah', String(n() - benar), 'pilihan yang tidak tepat'), tile('Kosong', String(soal.length - n()), 'belum dijawab')),
+      aksi()), el('h2', {class: 'uk-h2', text: 'Pembahasan'}), rev);
   }
 }
 
 // ---------- Ketelitian ----------
 if (BAGIAN === 'ketelitian') {
-  const NAMA = ['Sutrisno', 'Wahyuningsih', 'Kristiani', 'Mandacan', 'Rumbiak', 'Hutapea', 'Situmorang', 'Pattiasina', 'Lumbantobing', 'Kurniawati', 'Prasetyo', 'Nainggolan'];
-  const JALAN = ['Jl. Ahmad Yani', 'Jl. Raya Abepura', 'Jl. Sam Ratulangi', 'Jl. Pattimura', 'Jl. Merdeka', 'Jl. Diponegoro', 'Jl. Kartini'];
+  const NAMA = ['Sutrisno', 'Wahyuningsih', 'Kristiani', 'Mandacan', 'Rumbiak', 'Hutapea', 'Situmorang', 'Pattiasina', 'Lumbantobing', 'Kurniawati', 'Prasetyo', 'Nainggolan', 'Wenda', 'Kogoya', 'Ayomi', 'Wanggai'];
+  const JALAN = ['Jl. Ahmad Yani', 'Jl. Raya Abepura', 'Jl. Sam Ratulangi', 'Jl. Pattimura', 'Jl. Merdeka', 'Jl. Diponegoro', 'Jl. Kartini', 'Jl. Raya Sentani'];
   const MIRIP = {'0': 'O', 'O': '0', '1': 'l', 'l': '1', '5': 'S', 'S': '5', '8': 'B', 'B': '8', '6': 'G', 'G': '6', 'm': 'n', 'n': 'm', 'a': 'o', 'o': 'a', 'e': 'c', 'i': 'l', 'u': 'v', 'r': 'n'};
   const angka = n => Array.from({length: n}, () => acak(10)).join('');
   const BENTUK = [
@@ -329,12 +609,13 @@ if (BAGIAN === 'ketelitian') {
     }
     return s.slice(0, j) + g + s.slice(j + 1);
   }
-  let item, n, benar, salah, jalan, idWaktu, catat;
+  let item, n, benar, salah, jalan = false, idWaktu, catat;
   function baru() {
     const kiri = BENTUK[acak(BENTUK.length)](), sama = Math.random() < 0.5;
     item = {kiri, kanan: sama ? kiri : ubah(kiri), sama};
     $('kiri').textContent = item.kiri; $('kanan').textContent = item.kanan;
-    $('no').textContent = 'Dikerjakan ' + n + ' · benar ' + benar;
+    $('ps-no').textContent = 'Pasangan ke-' + (n + 1);
+    $('ps-prog').textContent = n + ' dikerjakan · ' + benar + ' benar';
   }
   function jawab(sama) {
     if (!jalan) return;
@@ -344,20 +625,30 @@ if (BAGIAN === 'ketelitian') {
   }
   $('sama').onclick = () => jawab(true); $('beda').onclick = () => jawab(false);
   document.addEventListener('keydown', e => { if (!jalan) return; const k = e.key.toLowerCase(); if (k === 's' || k === 'd') { e.preventDefault(); jawab(k === 's'); } });
-  $('mulai').onclick = () => { n = benar = salah = 0; catat = []; jalan = true; mulaiTes(); baru(); idWaktu = hitungMundur(180, s => $('sisa').textContent = waktu(s), selesai); };
+  $('ps-mulai').onclick = () => {
+    n = benar = salah = 0; catat = []; jalan = true; mulaiTes(); $('ps-sub').textContent = '3 menit';
+    $('ps-timer').hidden = false; baru();
+    idWaktu = hitungMundur(180, s => { $('ps-timer').textContent = waktu(s); $('ps-timer').classList.toggle('akhir', s <= 20); }, selesai);
+  };
   function selesai() {
-    jalan = false; clearInterval(idWaktu); $('tes').hidden = true;
-    const box = el('article', {}, el('h2', {}, benar + ' benar dari ' + n + ' (' + (n ? Math.round(benar / n * 100) : 0) + '%)'),
-      el('p', {}, 'Kecepatan ' + (n / 3).toFixed(1) + ' pasang per menit · ' + salah + ' salah.'));
+    jalan = false; clearInterval(idWaktu); akhiriTes();
+    const p = n ? Math.round(benar / n * 100) : 0;
+    const box = el('div', {class: 'uk-panel'},
+      el('div', {class: 'uk-no', text: 'Hasil'}), el('h2', {style: 'margin:4px 0 6px;font-size:1.4rem', text: benar + ' benar dari ' + n + ' pasangan'}),
+      el('div', {class: 'tiles'}, tile('Ketepatan', p + '%', benar + ' benar · ' + salah + ' salah'),
+        tile('Kecepatan', (n / 3).toFixed(1), 'pasangan per menit'), tile('Skor bersih', String(benar - salah), 'benar dikurangi salah')));
     if (catat.length) {
-      box.append(el('h3', {}, 'Pasangan yang terlewat'));
-      catat.forEach(c => box.append(el('p', {style: 'font-family:ui-monospace,monospace'}, c.kiri + '  |  ' + c.kanan + '  → ', el('b', {}, c.sama ? 'Sama' : 'Beda'))));
+      const tb = el('tbody');
+      catat.forEach(c => tb.append(el('tr', {}, el('td', {style: 'font-family:ui-monospace,monospace', text: c.kiri}),
+        el('td', {style: 'font-family:ui-monospace,monospace', text: c.kanan}), el('td', {}, el('b', {text: c.sama ? 'Sama' : 'Beda'})))));
+      box.append(el('h3', {style: 'margin:16px 0 6px;font-size:1rem', text: 'Pasangan yang terlewat'}),
+        el('table', {class: 'uk-tbl'}, el('thead', {}, el('tr', {}, el('th', {text: 'Kiri'}), el('th', {text: 'Kanan'}), el('th', {text: 'Kunci'}))), tb));
     }
-    box.append(el('p', {class: 'catatan'}, 'Perhatikan karakter yang mirip: 0/O, 1/l, 5/S, 8/B, m/n, serta huruf yang tertukar urutannya.'), ulang());
-    $('hasil').replaceChildren(box);
-    window.scrollTo({top: 0});
+    box.append(el('p', {class: 'catatan', text: 'Perhatikan karakter yang mirip: 0/O, 1/l, 5/S, 8/B, m/n, serta dua huruf yang tertukar urutannya.'}), aksi());
+    $('ps-hasil').replaceChildren(box);
   }
 }
 })();
 </script>
+{% endif %}
 {% endblock %}

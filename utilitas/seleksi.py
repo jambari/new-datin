@@ -106,7 +106,7 @@ def bank(slug, nomor):
     # (materi, jumlah soal, generator soal hitungan, jumlah soal tetap dari bank teks, generator soal bergambar,
     #  jumlah soal bergambar)
     for name, size, generator, tetap, bergambar, n_gambar in (
-        [("TWK", 30, None, 0, (), 0), ("TIU", 35, numerik, 15, (), 0), ("TKP", 45, None, 0, (), 0)]  # SKD CAT BKN: 110
+        [("TWK", 30, None, 0, (), 0), ("TIU", 35, numerik, 10, gambar_soal.FIGURAL, 10), ("TKP", 45, None, 0, (), 0)]  # SKD CAT BKN: 110
         if slug == "skd" else
         [("Matematika", 35, matematika, 5, gambar_soal.MATEMATIKA, 10),
          ("Fisika", 35, fisika, 5, gambar_soal.FISIKA, 9), ("Bahasa Inggris", 30, None, 0, (), 0)]
@@ -115,22 +115,30 @@ def bank(slug, nomor):
         rows = rng.sample(pool, min(size, tetap if generator else len(pool)))
         for j in range(n_gambar):                 # bangun ruang, grafik, rangkaian, diagram gaya, dll.
             buat = bergambar[(j + nomor) % len(bergambar)]
-            q, value, why, fig, keliru = buat(nomor + j + 31 * (j // len(bergambar)))
-            rows.append([q, pilihan(value, keliru, rng), why, fig])
+            hasil = buat(nomor + j + 31 * (j // len(bergambar)))
+            if len(hasil) == 4:                   # TIU figural: pilihan berupa gambar
+                q, why, fig, opsi = hasil
+                rows.append([q, [d for d, _ in opsi], why, fig, [g for _, g in opsi]])
+            else:
+                q, value, why, fig, keliru = hasil
+                rows.append([q, pilihan(value, keliru, rng), why, fig])
         if generator:
             for i in range(size - len(rows)):
                 variants = generator(nomor + 1 + 30 * (i // len(generator(1))))
                 q, value, why = variants[i % len(variants)]
                 rows.append([q, pilihan(value, (), rng), why])
         rng.shuffle(rows)
-        # baris: [soal, pilihan (kunci di indeks 0), alasan, urutan tampil, gambar atau None]
-        groups[name] = [row[:3] + [rng.sample(range(5), 5), row[3] if len(row) > 3 else None] for row in rows]
+        # baris: [soal, pilihan (kunci di indeks 0), alasan, urutan tampil, gambar soal atau None,
+        #         gambar tiap pilihan (urutan sama dengan pilihan) atau None]
+        groups[name] = [row[:3] + [rng.sample(range(5), 5), row[3] if len(row) > 3 else None,
+                                   row[4] if len(row) > 4 else None] for row in rows]
     return groups
 
 
 def bank_web(slug, nomor):
     """bank() dengan gambar sudah dirender menjadi SVG untuk halaman."""
-    return {name: [r[:4] + [gambar_soal.svg(r[4]) if r[4] else ""] for r in rows]
+    return {name: [r[:4] + [gambar_soal.svg(r[4]) if r[4] else "",
+                            [gambar_soal.svg(g, d) for d, g in zip(r[1], r[5])] if r[5] else None] for r in rows]
             for name, rows in bank(slug, nomor).items()}
 
 
@@ -142,10 +150,71 @@ FORMAT = {
 }
 
 
+FAQ = {
+    "skd": [
+        ("Berapa jumlah soal dan waktu SKD CAT BKN?",
+         "110 soal dalam 100 menit: 30 Tes Wawasan Kebangsaan (TWK), 35 Tes Intelegensia Umum (TIU), dan 45 Tes "
+         "Karakteristik Pribadi (TKP). Tryout di sini mengikuti format yang sama."),
+        ("Berapa nilai ambang batas (passing grade) SKD?",
+         "Pada seleksi CPNS beberapa tahun terakhir: TWK 65, TIU 80, dan TKP 166. Ketiganya harus terpenuhi. Nilai resmi "
+         "ditetapkan Kementerian PANRB setiap periode dan dapat berbeda untuk sekolah kedinasan."),
+        ("Bagaimana penilaian TWK, TIU, dan TKP?",
+         "Jawaban benar TWK dan TIU bernilai 5, salah atau kosong 0. Setiap pilihan TKP bernilai 1 sampai 5 sesuai "
+         "ketepatan sikap yang dipilih, sehingga tidak ada pilihan bernilai 0 kecuali tidak dijawab."),
+        ("Apakah ada soal TIU figural (gambar)?",
+         "Ada. Setiap paket memuat 10 soal TIU figural: seri rotasi, seri jumlah sisi, ketidaksamaan, analogi gambar, "
+         "pencerminan, dan seri posisi, selain soal verbal dan numerik."),
+        ("Apakah tryout SKD ini gratis dan ada pembahasannya?",
+         "Gratis tanpa daftar. Setelah selesai tampil nilai per materi, status ambang batas, kunci, dan pembahasan setiap "
+         "soal, serta PDF pembahasan yang bisa diunduh."),
+        ("Apakah soalnya soal asli BKN?",
+         "Bukan. Soal disusun orisinal untuk latihan dengan format dan tingkat kesulitan yang mendekati SKD CAT BKN."),
+    ],
+    "skb": [
+        ("Apa isi latihan SKB ini?",
+         "100 soal dalam 90 menit: 35 Matematika, 35 Fisika, dan 30 Bahasa Inggris, termasuk soal bergambar seperti "
+         "bangun ruang, grafik v–t, rangkaian listrik, bidang miring, tuas, dan lensa."),
+        ("Apakah materi SKB sama untuk semua formasi?",
+         "Tidak. SKB resmi berbeda menurut instansi dan formasi. Latihan ini mengikuti pola tes akademik umum sekolah "
+         "kedinasan bidang sains dan teknik."),
+        ("Apakah ada pembahasan?",
+         "Ada. Setiap soal dibahas setelah latihan selesai, dan pembahasan lengkap dengan gambar dapat diunduh sebagai PDF."),
+    ],
+}
+
+
+def _jsonld(request, slug, nomor, t):
+    from .views import PENYEDIA, _abs, _ld
+    akar = _abs(request, reverse(slug))
+    crumbs = [("Beranda", _abs(request, "/")), ("Utilitas", _abs(request, reverse("utilitas:index"))), (t["judul"], akar)]
+    if nomor:
+        url = _abs(request, reverse(slug + "_paket", args=[nomor]))
+        crumbs.append((f"Paket {nomor}", url))
+        utama = {"@context": "https://schema.org", "@type": "Quiz", "name": f"{t['judul']} Paket {nomor}", "url": url,
+                 "description": t["seo_desc"], "educationalLevel": "Umum", "inLanguage": "id",
+                 "isAccessibleForFree": True, "provider": PENYEDIA,
+                 "isPartOf": {"@type": "CollectionPage", "name": t["judul"], "url": akar}}
+    else:
+        utama = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["seo_judul"], "url": akar,
+                 "description": t["seo_desc"], "inLanguage": "id", "isAccessibleForFree": True, "publisher": PENYEDIA,
+                 "hasPart": [{"@type": "Quiz", "name": f"{t['judul']} Paket {i}",
+                              "url": _abs(request, reverse(slug + "_paket", args=[i]))} for i in range(1, 31)]}
+    return _ld(utama,
+               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                   {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]},
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                   {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                   for q, a in FAQ[slug]]})
+
+
 def index(request, slug, nomor=None):
     f = FORMAT[slug]
+    if nomor is not None and not 1 <= nomor <= 30:
+        raise Http404
+    t = INTERAKTIF[slug]
     return render(request, "utilitas/seleksi.html", {
-        "t": INTERAKTIF[slug], "slug": slug, "nomor": nomor, "menit": f["menit"],
+        "faq": FAQ[slug], "jsonld": _jsonld(request, slug, nomor, t),
+        "t": t, "slug": slug, "nomor": nomor, "menit": f["menit"],
         "materi": [{"nama": m, "n": n, "maks": n * 5, "ambang": a} for m, n, a in f["materi"]],
         "jumlah": sum(n for _, n, _ in f["materi"]), "maks": sum(n for _, n, _ in f["materi"]) * 5,
         "paket": [(i, reverse(slug+"_paket", args=[i])) for i in range(1, 31)],
@@ -155,7 +224,7 @@ def index(request, slug, nomor=None):
 
 
 def pembahasan(request, slug, nomor):
-    from reportlab.platypus import KeepTogether
+    from reportlab.platypus import KeepTogether, Table
     from ukom.pdf_pembahasan import dokumen, gaya, respons_pdf, teks
 
     groups = bank(slug, nomor)
@@ -169,11 +238,17 @@ def pembahasan(request, slug, nomor):
     for name, rows in groups.items():
         if section and section != name:
             continue
-        for q, opts, why, order, fig in rows:
+        for q, opts, why, order, fig, ogs in rows:
             number += 1
             block = [teks(f"{number}. {name} · {q}", style["h2"])]
             if fig:
                 block.append(gambar_soal.drawing(fig))
+            if ogs:                                # pilihan bergambar: satu baris lima ubin
+                block.append(Table([[f"{h}." for h in "ABCDE"], [gambar_soal.drawing(ogs[k], 0.6) for k in order]],
+                                   hAlign="LEFT", colWidths=[62] * 5))
+                block.append(teks(f"Kunci {'ABCDE'[order.index(0)]} ({opts[0]}) · {why}", style["body"], tebal=True))
+                flow.append(KeepTogether(block))
+                continue
             for letter, k in zip("ABCDE", order):
                 points = f" ({5-k} poin)" if name == "TKP" else ""
                 block.append(teks(f"{letter}. {opts[k]}{points}", style["body"]))

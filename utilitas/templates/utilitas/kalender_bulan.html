@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'utilitas/_dasar.html' %}
 {% block site_header %}{% include 'partials/_landing_header.html' with pn_spacer=1 %}{% endblock %}
 {% block seo_title %}{{ t.seo_judul }} · BMKG Jayapura{% endblock %}
 {% block meta_description %}{{ t.seo_desc }}{% endblock %}
@@ -42,7 +42,7 @@
   [data-theme="dark"] .moon-dark { fill:#0b1220; stroke:#334155; }
 </style>
 {% endblock %}
-{% block content %}
+{% block utilitas_isi %}
 <div class="ut">
   <section class="ut-hero" style="background:linear-gradient(135deg,#0f172a,#4338ca);">
     <div class="w">
