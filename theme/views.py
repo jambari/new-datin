@@ -269,7 +269,9 @@ def landing(request):
     )
 
     from utilitas.views import grup_alat
+    from .middleware import statistik_kunjungan
     return render(request, 'landing.html', {
+        'kunjungan': statistik_kunjungan(),
         'dock': [(nama, daftar) for nama, daftar in grup_alat() if daftar],
         'albums': albums,
         'events_json': events_json,

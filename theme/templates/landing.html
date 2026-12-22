@@ -105,8 +105,33 @@
   .dt-sun-lbl  { font-size: 0.56rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
   .dt-sun-val  { font-size: 0.72rem; font-weight: 700; color: #fbbf24; font-family: 'JetBrains Mono', monospace; }
 
+  /* ── Panel Pengunjung: 3 negara terlihat, sisanya digulir ── */
+  .vs-angka { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .vs-angka div { flex: 1; background: rgba(255,255,255,0.05); border-radius: 7px; padding: 0.35rem 0.45rem; }
+  .vs-angka b { display: block; font: 700 0.95rem/1.1 'JetBrains Mono', monospace; color: #f1f5f9; }
+  .vs-angka span { font-size: 0.56rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+  .vs-sub { display: flex; justify-content: space-between; font-size: 0.56rem; color: #64748b;
+            text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+  .vs-negara { list-style: none; margin: 0; padding: 0 4px 0 0; max-height: calc(3 * 26px); overflow-y: auto;
+               overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.4) transparent; }
+  .vs-negara::-webkit-scrollbar { width: 4px; }
+  .vs-negara::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 4px; }
+  .vs-negara li { height: 26px; display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 6px;
+                  position: relative; font-size: 0.66rem; }
+  .vs-negara li i { position: absolute; left: 26px; right: 0; bottom: 3px; height: 2px; border-radius: 2px;
+                    background: rgba(255,255,255,0.06); }
+  .vs-negara li i::after { content: ''; display: block; height: 100%; width: var(--p); border-radius: 2px;
+                           background: linear-gradient(90deg, #38bdf8, #22c55e); }
+  .vs-bendera { font-size: 0.9rem; line-height: 1; text-align: center; }
+  .vs-bendera.kode { font: 700 0.52rem/1 system-ui, sans-serif; color: #94a3b8; border: 1px solid rgba(255,255,255,0.15);
+                     border-radius: 3px; padding: 2px 0; }
+  .vs-nama { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e2e8f0; }
+  .vs-n { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #fbbf24; font-size: 0.64rem; }
+  .vs-kosong { font-size: 0.64rem; color: #64748b; margin: 0; }
+
   /* Shared card style for left panels */
   #info-panel,
+  #visitor-panel,
   #shakemap-panel {
     background: rgba(10, 20, 40, 0.88);
     backdrop-filter: blur(6px);
@@ -120,6 +145,7 @@
     width: 210px;
   }
   #info-panel h4,
+  #visitor-panel h4,
   #shakemap-panel h4 {
     font-size: 0.65rem;
     font-weight: 700;
@@ -464,7 +490,7 @@
   .popup-src b { display: block; color: #f1f5f9; font-size: 0.62rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
   @media (max-width: 768px) {
-    #info-panel { max-width: calc(100vw - 20px); }
+    #info-panel, #visitor-panel { max-width: calc(100vw - 20px); }
   }
   /* ── Dock Utilitas (gaya Dock macOS): satu folder per grup, kipas ikon bulat saat hover/ketuk ── */
   /* Latar kaca di #ut-dock (bukan .dock-bar): backdrop-filter membuat containing block, dan .dock-bar
@@ -672,6 +698,27 @@
         <div class="dt-sun-val" id="dt-sunset">—</div>
       </div>
     </div>
+  </div>
+
+  <!-- Pengunjung -->
+  <div id="visitor-panel">
+    <h4>Pengunjung · {{ kunjungan.negara|length }} negara</h4>
+    <div class="vs-angka">
+      <div><b>{{ kunjungan.hari_ini }}</b><span>Hari ini</span></div>
+      <div><b>{{ kunjungan.total }}</b><span>Total</span></div>
+    </div>
+    {% if kunjungan.negara %}
+    <div class="vs-sub"><span>Negara</span>{% if kunjungan.sejak %}<span>sejak {{ kunjungan.sejak|date:"d/m/Y" }}</span>{% endif %}</div>
+    <ul class="vs-negara" id="vs-negara" tabindex="0" aria-label="Pengunjung per negara">
+      {% with puncak=kunjungan.negara.0.1 %}
+      {% for kode, n in kunjungan.negara %}
+      <li data-kode="{{ kode }}"><span class="vs-bendera"></span><span class="vs-nama">{{ kode }}</span><span class="vs-n">{{ n }}</span><i style="--p:{% widthratio n puncak 100 %}%"></i></li>
+      {% endfor %}
+      {% endwith %}
+    </ul>
+    {% else %}
+    <p class="vs-kosong">Belum ada data kunjungan.</p>
+    {% endif %}
   </div>
 
 </div>
@@ -1304,6 +1351,33 @@
     if (ev.key === 'Escape' && island.classList.contains('open')) { setOpen(false); start(); pill.focus(); }
   });
   start();
+})();
+</script>
+<script>
+// Panel Pengunjung: nama negara (Bahasa Indonesia) dan bendera dari kode ISO
+(function () {
+  var fmt = new Intl.NumberFormat('id-ID');
+  document.querySelectorAll('#visitor-panel .vs-angka b, #visitor-panel .vs-n').forEach(function (el) {
+    var v = parseInt(el.textContent, 10); if (!isNaN(v)) el.textContent = fmt.format(v);
+  });
+  var items = document.querySelectorAll('#vs-negara li');
+  if (!items.length) return;
+  var nama = null;
+  try { nama = new Intl.DisplayNames(['id'], { type: 'region' }); } catch (e) {}
+  var KHUSUS = { XX: 'Tidak diketahui', T1: 'Jaringan Tor' };
+  // Windows tidak punya emoji bendera: pakai kode negara bila emoji tidak dirender sebagai satu glyph
+  var emoji = true, c = document.createElement('canvas').getContext('2d');
+  if (c) { c.font = '16px sans-serif'; emoji = c.measureText('🇮🇩').width < 24; }
+  items.forEach(function (li) {
+    var k = li.dataset.kode, b = li.querySelector('.vs-bendera'), teks = KHUSUS[k];
+    if (!teks && nama) { try { teks = nama.of(k); } catch (e) {} }
+    teks = teks || k;
+    li.querySelector('.vs-nama').textContent = teks;
+    li.title = teks + ' · ' + li.querySelector('.vs-n').textContent + ' pengunjung';
+    if (emoji && /^[A-Z]{2}$/.test(k) && !KHUSUS[k]) {
+      b.textContent = String.fromCodePoint.apply(null, k.split('').map(function (ch) { return 127397 + ch.charCodeAt(0); }));
+    } else { b.textContent = k === 'XX' ? '?' : k; b.classList.add('kode'); }
+  });
 })();
 </script>
 {% endblock %}

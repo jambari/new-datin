@@ -644,3 +644,61 @@ class GempaMerusakRingkasTests(TestCase):
         self.assertEqual(self.client.get(reverse('public_gempa_merusak_ringkas', args=[99999])).status_code, 404)
         # peta katalog membawa id untuk memuat detail
         self.assertContains(self.client.get(reverse('public_gempa_merusak')), '"id": %d' % e.pk)
+
+
+class PengunjungTests(TestCase):
+    """Penghitung pengunjung unik harian per negara (panel Pengunjung beranda)."""
+    UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
+
+    def setUp(self):
+        cache.clear()
+
+    def _get(self, url='/gempa-merusak/', ua=UA, negara='ID', ip='203.0.113.5', **extra):
+        return self.client.get(url, HTTP_USER_AGENT=ua, HTTP_CF_IPCOUNTRY=negara, REMOTE_ADDR=ip, **extra)
+
+    def _jumlah(self):
+        from theme.models import KunjunganHarian
+        return dict(KunjunganHarian.objects.values_list('negara', 'jumlah'))
+
+    def test_unik_per_hari_per_pengunjung_dan_negara(self):
+        self._get(); self._get(); self._get('/buku-tamu/')            # orang yang sama: sekali
+        self._get(negara='US', ip='198.51.100.7')
+        self._get(negara='', ip='198.51.100.8')                      # tanpa header -> XX
+        self._get(negara='<script>', ip='198.51.100.9')              # header aneh -> XX
+        self.assertEqual(self._jumlah(), {'ID': 1, 'US': 1, 'XX': 2})
+
+    def test_bot_api_dan_non_html_tidak_dihitung(self):
+        self._get(ua='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')
+        self._get(ua='')
+        self._get(ua='python-requests/2.32')
+        self._get('/peringatan-dini/', ip='198.51.100.10')            # JSON
+        self._get('/halaman-tidak-ada/', ip='198.51.100.11')          # 404
+        self._get(ip='198.51.100.12', HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        self._get(ip='198.51.100.13', HTTP_SEC_PURPOSE='prefetch')
+        self.assertEqual(self._jumlah(), {})
+
+    def test_tidak_ada_ip_tersimpan_dan_panel_beranda(self):
+        from theme.models import KunjunganHarian
+        self.assertEqual({f.name for f in KunjunganHarian._meta.fields}, {'id', 'tanggal', 'negara', 'jumlah'})
+        self._get(negara='JP', ip='198.51.100.20')
+        self._get(negara='JP', ip='198.51.100.21')
+        self._get(negara='SG', ip='198.51.100.22')
+        cache.delete('kunjungan:statistik:v1')
+        html = self._get('/', ip='198.51.100.23').content.decode()
+        self.assertIn('id="visitor-panel"', html)
+        self.assertIn('Pengunjung · 2 negara', html)
+        self.assertLess(html.index('data-kode="JP"'), html.index('data-kode="SG"'))   # urut terbanyak
+
+
+class ImporKunjunganAwalTests(TestCase):
+    def test_impor_idempoten_dan_tidak_mengubah_hari_ini(self):
+        from io import StringIO
+        from django.core.management import call_command
+        from theme.middleware import statistik_kunjungan
+        from theme.models import KunjunganHarian
+        for _ in range(2):
+            call_command('impor_kunjungan_awal', stdout=StringIO())
+        self.assertEqual(KunjunganHarian.objects.count(), 40)
+        s = statistik_kunjungan()
+        self.assertEqual((s['total'], s['hari_ini'], s['negara'][0]), (8828, 0, ('ID', 8022)))
+        self.assertEqual(str(s['sejak']), '2026-11-01')

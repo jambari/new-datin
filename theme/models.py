@@ -48,3 +48,22 @@ class GempaCsvUnduhan(models.Model):
 
     def __str__(self):
         return f'{self.email} · {self.tanggal_mulai}–{self.tanggal_akhir}'
+
+
+class KunjunganHarian(models.Model):
+    """Jumlah pengunjung unik per hari (WIT) per negara, untuk panel Pengunjung di beranda.
+
+    Hanya agregat: tidak ada IP atau identitas yang disimpan. Keunikan harian ditentukan di
+    middleware lewat hash bergaram di cache (kedaluwarsa setelah sehari). Negara dari header
+    CF-IPCountry Cloudflare; 'XX' bila tidak diketahui."""
+    tanggal = models.DateField(db_index=True)
+    negara  = models.CharField(max_length=2)
+    jumlah  = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['tanggal', 'negara'], name='kunjungan_harian_unik')]
+        verbose_name = 'Kunjungan harian'
+        verbose_name_plural = 'Kunjungan harian'
+
+    def __str__(self):
+        return f'{self.tanggal} {self.negara}: {self.jumlah}'

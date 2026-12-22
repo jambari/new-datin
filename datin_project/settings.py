@@ -121,6 +121,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "django_browser_reload.middleware.BrowserReloadMiddleware",
     'theme.middleware.ActivityLogMiddleware',
+    'theme.middleware.VisitorCountMiddleware',
 ]
 
 ROOT_URLCONF = 'datin_project.urls'
