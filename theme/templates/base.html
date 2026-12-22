@@ -37,13 +37,23 @@
       "@type": "GovernmentOrganization",
       "@id": "{{ SITE_URL }}/#organization",
       "name": "Stasiun Geofisika Kelas I Jayapura",
-      "alternateName": ["Stasiun Geofisika Jayapura", "BMKG Jayapura", "Stageof Jayapura"],
+      "alternateName": ["Stasiun Geofisika Jayapura", "BMKG Jayapura", "BMKG Papua", "Stageof Jayapura"],
       "email": "stageof.jayapura@bmkg.go.id",
       "url": "{{ SITE_URL }}",
       "logo": "{{ SITE_URL }}{% static 'repository/images/logo-bmkg.png' %}",
       "description": "Unit Pelaksana Teknis BMKG yang melaksanakan pengamatan gempabumi, magnetbumi, listrik udara di wilayah Papua.",
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Papua"},
+        {"@type": "AdministrativeArea", "name": "Papua Barat"},
+        {"@type": "AdministrativeArea", "name": "Papua Barat Daya"},
+        {"@type": "AdministrativeArea", "name": "Papua Tengah"},
+        {"@type": "AdministrativeArea", "name": "Papua Pegunungan"},
+        {"@type": "AdministrativeArea", "name": "Papua Selatan"}
+      ],
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Jl. Drs. Krisna Sunarya No. 26, Jayapura Utara",
+        "postalCode": "99613",
         "addressLocality": "Jayapura",
         "addressRegion": "Papua",
         "addressCountry": "ID"
@@ -62,7 +72,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Stasiun Geofisika Kelas I Jayapura",
-      "alternateName": ["Stasiun Geofisika Jayapura", "BMKG Jayapura"],
+      "alternateName": ["BMKG Papua", "BMKG Jayapura", "Stasiun Geofisika Jayapura"],
       "url": "{{ SITE_URL }}/",
       "inLanguage": "id-ID",
       "publisher": {"@id": "{{ SITE_URL }}/#organization"}

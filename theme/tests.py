@@ -179,6 +179,19 @@ class SeoTest(TestCase):
         mmi = self.client.get('/skala-mmi/').content.decode()
         self.assertIn('theme/favicon/favicon-48.png', mmi)
 
+    @_ovr(SITE_URL=SITE)
+    def test_landing_enam_provinsi(self):
+        import json, re
+        html = self.client.get('/').content.decode()
+        self.assertEqual(len(re.findall(r'<h1[ >]', html)), 1)
+        self.assertRegex(html, r'<title>BMKG Papua ')
+        self.assertIn(f'<link rel="canonical"    href="{self.SITE}/">', html)
+        provinsi = ['Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Tengah', 'Papua Pegunungan', 'Papua Selatan']
+        for nama in provinsi:
+            self.assertIn(f'<strong>BMKG {nama}</strong>', html)
+        ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        self.assertEqual([a['name'] for a in ld[0]['areaServed']], provinsi)
+
     def test_root_files(self):
         r = self.client.get('/favicon.ico')
         self.assertEqual(r.status_code, 301)

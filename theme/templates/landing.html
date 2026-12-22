@@ -2,13 +2,13 @@
 {% block site_header %}{% include 'partials/_landing_header.html' %}{% endblock %}
 {% load static static_v %}
 
-{% block seo_title %}Stasiun Geofisika Kelas I Jayapura · BMKG Papua{% endblock %}
-{% block meta_description %}Pantau gempa bumi real-time, shakemap, magnetbumi, dan peringatan dini cuaca ekstrem wilayah Papua. Data resmi dari Stasiun Geofisika Kelas I Jayapura BMKG.{% endblock %}
-{% block meta_keywords %}gempa bumi Papua, BMKG Jayapura, shakemap Papua, gempa hari ini Papua, geofisika Jayapura, peringatan dini Papua, magnetbumi{% endblock %}
-{% block og_title %}Stasiun Geofisika Kelas I Jayapura · BMKG Papua{% endblock %}
-{% block og_description %}Pantau gempa bumi real-time, shakemap, dan peringatan dini cuaca ekstrem wilayah Papua. Data resmi BMKG Jayapura.{% endblock %}
-{% block twitter_title %}Stasiun Geofisika Kelas I Jayapura · BMKG{% endblock %}
-{% block twitter_description %}Pantau gempa bumi real-time, shakemap, dan peringatan dini cuaca ekstrem wilayah Papua.{% endblock %}
+{% block seo_title %}BMKG Papua · Stasiun Geofisika Kelas I Jayapura | Info Gempa Papua{% endblock %}
+{% block meta_description %}Situs resmi BMKG Stasiun Geofisika Jayapura: info gempa bumi terkini, shakemap, dan peringatan dini untuk Papua, Papua Barat, Papua Barat Daya, Papua Tengah, Papua Pegunungan, dan Papua Selatan.{% endblock %}
+{% block meta_keywords %}BMKG Papua, BMKG Jayapura, BMKG Papua Barat, BMKG Papua Barat Daya, BMKG Papua Tengah, BMKG Papua Pegunungan, BMKG Papua Selatan, Stasiun Geofisika Jayapura, gempa Papua hari ini, gempa Jayapura, shakemap Papua, peringatan dini Papua, magnetbumi{% endblock %}
+{% block og_title %}BMKG Papua · Stasiun Geofisika Kelas I Jayapura{% endblock %}
+{% block og_description %}Situs resmi BMKG Stasiun Geofisika Jayapura: info gempa bumi terkini, shakemap, dan peringatan dini untuk Papua, Papua Barat, Papua Barat Daya, Papua Tengah, Papua Pegunungan, dan Papua Selatan.{% endblock %}
+{% block twitter_title %}BMKG Papua · Stasiun Geofisika Kelas I Jayapura{% endblock %}
+{% block twitter_description %}Situs resmi BMKG Stasiun Geofisika Jayapura: info gempa bumi terkini, shakemap, dan peringatan dini untuk Papua, Papua Barat, Papua Barat Daya, Papua Tengah, Papua Pegunungan, dan Papua Selatan.{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -65,6 +65,27 @@
     color: var(--ftr-text);
     letter-spacing: 0.04em;
   }
+
+  /* Judul halaman (h1) di footer; diklik membuka uraian situs ke atas, menutupi dock (z-index footer 1000) */
+  #tentang-situs summary {
+    display: flex; align-items: center; gap: 0.5em; height: 36px; padding: 0 10px; cursor: pointer; list-style: none;
+    white-space: nowrap; color: var(--ftr-text); font-size: 0.65rem; letter-spacing: 0.04em;
+  }
+  #tentang-situs summary::-webkit-details-marker { display: none; }
+  #tentang-situs summary::after { content: '\25B4'; }
+  #tentang-situs[open] summary::after { content: '\25BE'; }
+  #tentang-situs h1 { margin: 0; font-size: inherit; font-weight: 600; }
+  #tentang-situs .ts-isi {
+    position: fixed; left: 50%; bottom: 42px; transform: translateX(-50%); box-sizing: border-box;
+    width: min(640px, calc(100vw - 20px)); max-height: calc(100vh - 116px); overflow-y: auto; padding: 14px 18px;
+    background: var(--ftr-bg); color: var(--text-secondary); border: 1px solid var(--ftr-border); border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-size: 0.8rem; line-height: 1.55;
+  }
+  #tentang-situs .ts-isi p { margin: 0 0 0.6rem; }
+  #tentang-situs h2 { margin: 0.7rem 0 0.3rem; font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+  #tentang-situs ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+  #tentang-situs a { color: var(--nav-hover-fg); text-decoration: underline; }
+  @media (max-width: 480px) { #tentang-situs summary span { display: none; } }
 
   /* ── Left panels stack ───────────────────────────────────── */
   #left-panels {
@@ -801,7 +822,32 @@
 
 <!-- ── Footer ──────────────────────────────────────────────────────────── -->
 <footer id="site-footer">
-  <span>Stasiun Geofisika Kelas I Jayapura &copy; 2026</span>
+  <details id="tentang-situs">
+    <summary><h1>BMKG Papua · Stasiun Geofisika Kelas I Jayapura</h1><span>&copy; 2026 · Tentang situs ini</span></summary>
+    <div class="ts-isi">
+      <p><strong>Stasiun Geofisika Kelas I Jayapura</strong> adalah Unit Pelaksana Teknis BMKG di Jayapura yang mengamati
+        gempabumi, magnetbumi, dan petir. Situs ini menyajikan informasi geofisika untuk enam provinsi di Tanah Papua.
+        Alamat resminya <strong>stageof-jayapura.bmkg.go.id</strong>.</p>
+      <h2>Informasi gempa di Tanah Papua</h2>
+      <ul>
+        <li><strong>BMKG Papua</strong>: Jayapura, Sarmi, Biak, Kepulauan Yapen</li>
+        <li><strong>BMKG Papua Barat</strong>: Manokwari, Fakfak, Kaimana, Teluk Bintuni</li>
+        <li><strong>BMKG Papua Barat Daya</strong>: Sorong, Raja Ampat, Tambrauw, Maybrat</li>
+        <li><strong>BMKG Papua Tengah</strong>: Nabire, Mimika, Paniai, Puncak Jaya</li>
+        <li><strong>BMKG Papua Pegunungan</strong>: Wamena, Tolikara, Yahukimo, Pegunungan Bintang</li>
+        <li><strong>BMKG Papua Selatan</strong>: Merauke, Boven Digoel, Mappi, Asmat</li>
+      </ul>
+      <h2>Layanan</h2>
+      <p><a href="{% url 'gempa_public' %}">Daftar gempa terkini Papua</a> ·
+        <a href="{% url 'public_shakemap_list' %}">Shakemap gempa dirasakan</a> ·
+        <a href="{% url 'isoseismal:list' %}">Peta isoseismal</a> ·
+        <a href="{% url 'public_gempa_merusak' %}">Katalog gempa merusak</a> ·
+        <a href="{% url 'public_petir' %}">Data petir</a> ·
+        <a href="{% url 'public_magnetbumi' %}">Magnetbumi</a> ·
+        <a href="{% url 'berita:list' %}">Berita</a> ·
+        <a href="{% url 'public_about' %}">Profil stasiun dan kontak</a></p>
+    </div>
+  </details>
 </footer>
 
 <!-- ── Shakemap Lightbox ────────────────────────────────────────────────── -->
