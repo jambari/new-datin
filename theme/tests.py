@@ -621,3 +621,26 @@ class PeringatanDiniFetchTests(TestCase):
         data, _ = self._get(resp)
         self.assertEqual(data['items'], [])
         self.assertIn('403', data['error'])
+
+
+class GempaMerusakRingkasTests(TestCase):
+    """Detail ringkas untuk popup peta katalog gempa merusak."""
+
+    def test_ringkas_memuat_detail_dan_tautan(self):
+        from repository.models import GempaMemusak, GempaMemusakMedia
+        e = GempaMemusak.objects.create(
+            no=9001, tanggal_text='15 Agustus 2026', wilayah='Laut Flores', provinsi='Nusa Tenggara Timur',
+            latitude=-8.31, longitude=121.35, depth_km=10, magnitude=7.7, lokasi='Laut', tsunami=True,
+            origin_time=datetime.time(9, 3, 5), wilayah_merasakan='NTT <b>dan</b> Sulsel',
+            korban_kerusakan='Meninggal 135 jiwa', strike=80, dip=40, rake=90, tensor_source='USGS')
+        GempaMemusakMedia.objects.create(event=e, file='gempa_merusak/x.jpg', media_type='image', caption='rumah')
+        GempaMemusakMedia.objects.create(event=e, file='gempa_merusak/v.mp4', media_type='video')
+        d = self.client.get(reverse('public_gempa_merusak_ringkas', args=[e.pk])).json()
+        self.assertEqual((d['jam'], d['lokasi'], d['tsunami'], d['jumlah_foto']), ('09:03:05', 'Laut', True, 1))
+        self.assertEqual(d['mekanisme']['sumber'], 'USGS')
+        self.assertEqual(d['merasakan'], 'NTT <b>dan</b> Sulsel')     # di-escape di sisi klien (esc())
+        self.assertFalse(d['simulasi'])
+        self.assertEqual(d['url'], reverse('public_gempa_merusak_detail', args=[e.pk]))
+        self.assertEqual(self.client.get(reverse('public_gempa_merusak_ringkas', args=[99999])).status_code, 404)
+        # peta katalog membawa id untuk memuat detail
+        self.assertContains(self.client.get(reverse('public_gempa_merusak')), '"id": %d' % e.pk)

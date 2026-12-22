@@ -131,7 +131,7 @@ table.info td:first-child { color:var(--soft); width:150px; }
   {% endif %}
 
   {% with media=object.media.all %}
-  <div class="card">
+  <div class="card" id="galeri">
     <h2>Galeri Foto ({{ media.count }})</h2>
     {% if media %}
     <div class="gallery">

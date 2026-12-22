@@ -272,6 +272,42 @@ td { padding: .55rem .85rem; vertical-align: top; }
 @media (max-width: 640px) {
   .page-title { font-size: 1.1rem; }
 }
+/* popup peta */
+.gmp-wrap .leaflet-popup-content-wrapper { background:var(--bg-card); color:var(--text); border-radius:12px;
+  box-shadow:0 10px 30px rgba(2,6,23,.3); border:1px solid var(--border-input); }
+.gmp-wrap .leaflet-popup-tip { background:var(--bg-card); }
+.gmp-wrap .leaflet-popup-content { margin:12px 14px; }
+.gmp-wrap .leaflet-popup-scrolled { border:0; padding-right:4px; scrollbar-width:thin; }
+.gmp-wrap a.leaflet-popup-close-button { color:var(--text-muted); }
+.gmp { font-size:.78rem; line-height:1.5; }
+.gmp-kepala { display:flex; gap:10px; align-items:flex-start; padding-right:14px; }
+.gmp-m { flex:none; min-width:46px; height:46px; padding:0 4px; border-radius:10px; display:flex; align-items:center;
+  justify-content:center; color:#fff; font-weight:800; font-size:.95rem; }
+.gmp-judul { min-width:0; display:flex; flex-direction:column; }
+.gmp-judul b { font-size:.9rem; line-height:1.3; color:var(--text-title); }
+.gmp-judul small { color:var(--text-muted); font-size:.72rem; }
+.gmp-lencana { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0 6px; }
+.gmp-l { font-size:.66rem; font-weight:700; padding:1px 7px; border-radius:9px; background:var(--badge-loc-bg);
+  color:var(--badge-loc-fg); border:1px solid var(--border-input); }
+.gmp-l.ts { background:var(--badge-tsun-bg); color:var(--badge-tsun-fg); border-color:transparent; }
+.gmp-l.no { background:var(--badge-notsu-bg); color:var(--badge-notsu-fg); border-color:transparent; }
+.gmp-l.sim { color:#a855f7; border-color:#a855f7; background:transparent; }
+.gmp-par { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin:4px 0 8px; }
+.gmp-par div.pjg { grid-column:1 / -1; }
+.gmp-par dt { font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; }
+.gmp-par dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+.gmp-redup { color:var(--text-muted); font-weight:500; }
+.gmp-blok { border-top:1px solid var(--border-input); padding-top:6px; margin-top:6px; }
+.gmp-blok h5 { margin:0 0 2px; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); }
+.gmp-blok p { margin:0; white-space:pre-line; color:var(--text-korban); }
+.gmp-foto { display:flex; gap:5px; margin-top:8px; }
+.gmp-foto a { flex:1; min-width:0; }
+.gmp-foto img { width:100%; height:62px; object-fit:cover; border-radius:7px; display:block; }
+.gmp-foto a.gmp-lagi { flex:0 0 44px; display:flex; align-items:center; justify-content:center; border-radius:7px;
+  background:var(--bg-hover); color:var(--text-muted); font-weight:700; text-decoration:none; }
+.gmp-detail { display:block; margin:8px 0 2px; font-weight:700; color:var(--accent) !important; text-decoration:none; }
+.gmp-detail:hover { text-decoration:underline; }
+.gmp-muat { margin:6px 0 0; color:var(--text-muted); }
 </style>
 {% include 'partials/_favicon.html' %}
 </head>
@@ -464,6 +500,67 @@ function magRadius(m) {
   return 6;
 }
 
+// ── Popup detail (dimuat saat titik diklik) ─────────────────
+const DETAIL_CACHE = {};
+const RINGKAS_URL = '{% url "public_gempa_merusak_ringkas" 0 %}';
+function esc(t) {
+  return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function num(v, d) { return (v === null || v === undefined || v === '') ? null : parseFloat(v).toFixed(d); }
+function popupHtml(e, d) {
+  const mag = num(e.mag, 1), isTs = e.tsunami === true;
+  let h = '<div class="gmp">' +
+    '<div class="gmp-kepala"><span class="gmp-m" style="background:' + magColor(e.mag) + '">' + (mag ? 'M' + mag : '?') + '</span>' +
+    '<div class="gmp-judul"><b>' + esc(e.loc || '-') + '</b><small>' + esc(e.tgl || '') +
+    (d && d.jam ? ' · ' + esc(d.jam) : '') + '</small>' +
+    (e.prov ? '<small>' + esc(e.prov) + '</small>' : '') + '</div></div>' +
+    '<div class="gmp-lencana">' +
+    (isTs ? '<span class="gmp-l ts">Tsunami</span>' : (e.tsunami === false ? '<span class="gmp-l no">Tanpa tsunami</span>' : '')) +
+    (d && d.lokasi ? '<span class="gmp-l">' + esc(d.lokasi) + '</span>' : '') +
+    (d && d.simulasi ? '<span class="gmp-l sim">Simulasi gelombang</span>' : '') +
+    '<span class="gmp-l">No. ' + esc(e.no) + '</span></div>';
+  if (!d) return h + '<p class="gmp-muat">Memuat detail…</p></div>';
+  if (d.error) return h + '<p class="gmp-muat">Detail tidak dapat dimuat. <a href="' + esc(d.url) + '">Buka halaman detail →</a></p></div>';
+  const dep = num(d.depth, 0), lat = num(d.lat, 2), lng = num(d.lng, 2);
+  h += '<dl class="gmp-par">' +
+    '<div><dt>Kedalaman</dt><dd>' + (dep !== null ? dep + ' km' : '-') + '</dd></div>' +
+    '<div><dt>Koordinat</dt><dd>' + (lat !== null ? lat + ', ' + lng : '-') + '</dd></div>' +
+    (d.mekanisme ? '<div class="pjg"><dt>Mekanisme (strike/dip/rake)</dt><dd>' +
+      num(d.mekanisme.strike, 0) + '° / ' + num(d.mekanisme.dip, 0) + '° / ' + num(d.mekanisme.rake, 0) + '°' +
+      (d.mekanisme.sumber ? ' <span class="gmp-redup">' + esc(d.mekanisme.sumber) + '</span>' : '') + '</dd></div>' : '') +
+    (d.sumber ? '<div class="pjg"><dt>Sumber data</dt><dd>' + esc(d.sumber) + '</dd></div>' : '') +
+    '</dl>';
+  if (d.foto && d.foto.length) {
+    h += '<div class="gmp-foto">' + d.foto.map(function (f) {
+      return '<a href="' + esc(d.url) + '#galeri"><img loading="lazy" onerror="this.parentNode.remove()" src="' + esc(f.url) + '" alt="' + esc(f.caption || 'Foto dampak gempa') + '"></a>';
+    }).join('') + (d.jumlah_foto > d.foto.length ? '<a class="gmp-lagi" href="' + esc(d.url) + '">+' + (d.jumlah_foto - d.foto.length) + '</a>' : '') + '</div>';
+  }
+  h += '<a class="gmp-detail" href="' + esc(d.url) + '">Lihat detail lengkap, peta &amp; galeri →</a>';
+  if (d.merasakan) h += '<div class="gmp-blok"><h5>Wilayah merasakan</h5><p>' + esc(d.merasakan) + '</p></div>';
+  if (d.korban) h += '<div class="gmp-blok"><h5>Korban &amp; kerusakan</h5><p>' + esc(d.korban) + '</p></div>';
+  return h + '</div>';
+}
+function geserKePopup(popup) {        // isi popup bertambah setelah dimuat: geser peta agar popup utuh terlihat
+  const map = window._map, el = popup.getElement(); if (!el) return;
+  const pr = el.getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect(), pad = 12;
+  let dx = 0, dy = 0;
+  if (pr.top < mr.top + pad) dy = pr.top - mr.top - pad;
+  else if (pr.bottom > mr.bottom - pad) dy = pr.bottom - mr.bottom + pad;
+  if (pr.left < mr.left + pad) dx = pr.left - mr.left - pad;
+  else if (pr.right > mr.right - pad) dx = pr.right - mr.right + pad;
+  if (dx || dy) map.panBy([dx, dy]);
+}
+function muatDetail(e, popup) {
+  if (DETAIL_CACHE[e.id] && !DETAIL_CACHE[e.id].error) return;
+  fetch(RINGKAS_URL.replace('/0/', '/' + e.id + '/'))
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { DETAIL_CACHE[e.id] = d; })
+    .catch(function () { DETAIL_CACHE[e.id] = { error: true, url: RINGKAS_URL.replace('/0/ringkas/', '/' + e.id + '/') }; })
+    .then(function () { if (popup.isOpen()) { popup.setContent(popupHtml(e, DETAIL_CACHE[e.id])); popup.update(); geserKePopup(popup); } });
+}
+
 function initMap() {
   window._mapInit = true;
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -485,16 +582,10 @@ function initMap() {
       weight:      isTsunami ? 2.5 : 1,
       opacity: 1, fillOpacity: 0.7,
     });
-    const magStr = e.mag ? 'M' + parseFloat(e.mag).toFixed(1) : '?';
-    circle.bindPopup(
-      '<div style="font-size:0.82rem;line-height:1.6;">' +
-      '<b style="font-size:1rem;">' + magStr + '</b>' +
-      (isTsunami ? ' <span style="background:#1e3a5f;color:#38bdf8;padding:1px 6px;border-radius:9px;font-size:.7rem;">Tsunami</span>' : '') +
-      '<br><b>' + (e.loc || '') + '</b>' +
-      '<br>' + (e.prov ? '<span style="font-size:.7rem;color:#64748b;">' + e.prov + '</span><br>' : '') +
-      '<span style="color:#94a3b8;">' + (e.tgl || '') + '</span>' +
-      '</div>'
-    );
+    circle.bindPopup(function () { return popupHtml(e, DETAIL_CACHE[e.id]); },
+                     { maxWidth: 340, minWidth: 280, className: 'gmp-wrap', autoPanPadding: [12, 12],
+                       maxHeight: Math.max(220, Math.min(380, document.getElementById('merusak-map').clientHeight - 70)) });
+    circle.on('popupopen', function (ev) { muatDetail(e, ev.popup); });
     circle.addTo(window._map);
   });
 }

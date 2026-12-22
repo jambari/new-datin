@@ -542,12 +542,13 @@ def public_gempa_merusak(request):
     total_count = qs.count()
     # Map data uses ALL matching events (not just current page)
     events = list(qs.values(
-        'no', 'tanggal_text', 'tanggal', 'wilayah', 'provinsi',
+        'id', 'no', 'tanggal_text', 'tanggal', 'wilayah', 'provinsi',
         'latitude', 'longitude', 'depth_km', 'magnitude',
         'lokasi', 'tsunami', 'korban_kerusakan',
     ))
     map_data = json.dumps([
         {
+            'id':  e['id'],
             'no':  e['no'],
             'lat': e['latitude'],
             'lng': e['longitude'],
@@ -572,6 +573,34 @@ def public_gempa_merusak(request):
         'filter_provinsi':  provinsi,
         'filter_tsunami':   tsunami,
     })
+
+
+def public_gempa_merusak_ringkas(request, pk):
+    """Detail ringkas satu gempa merusak untuk popup peta katalog (dimuat saat titik diklik, karena teks
+    korban/kerusakan seluruh katalog terlalu besar untuk ditanam di halaman)."""
+    from django.http import JsonResponse
+    from django.urls import reverse
+    from repository.models import GempaMemusak, GempaMemusakMedia, WaveSimulation
+    e = get_object_or_404(GempaMemusak, pk=pk)
+    foto = [{'url': m.file.url, 'caption': m.caption}
+            for m in e.media.filter(media_type=GempaMemusakMedia.TYPE_IMAGE).order_by('id')[:3]]
+    mekanisme = None
+    if e.strike is not None and e.dip is not None and e.rake is not None:
+        mekanisme = {'strike': e.strike, 'dip': e.dip, 'rake': e.rake, 'sumber': e.tensor_source}
+    resp = JsonResponse({
+        'no': e.no, 'tanggal': e.tanggal_text,
+        'jam': e.origin_time.strftime('%H:%M:%S') if e.origin_time else '',
+        'wilayah': e.wilayah, 'provinsi': e.provinsi,
+        'lat': e.latitude, 'lng': e.longitude, 'depth': e.depth_km, 'mag': e.magnitude,
+        'lokasi': e.lokasi, 'tsunami': e.tsunami, 'sumber': e.sumber,
+        'merasakan': e.wilayah_merasakan.strip(), 'korban': e.korban_kerusakan.strip(),
+        'mekanisme': mekanisme,
+        'foto': foto, 'jumlah_foto': e.media.filter(media_type=GempaMemusakMedia.TYPE_IMAGE).count(),
+        'simulasi': WaveSimulation.objects.filter(event=e, status=WaveSimulation.STATUS_DONE).exists(),
+        'url': reverse('public_gempa_merusak_detail', args=[e.pk]),
+    })
+    resp['Cache-Control'] = 'public, max-age=600'
+    return resp
 
 
 def public_gempa_merusak_detail(request, pk):

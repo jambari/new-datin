@@ -17,6 +17,7 @@ urlpatterns = [
     path('gempa-merusak/', views.public_gempa_merusak, name='public_gempa_merusak'),
     path('peta-sesar/', views.public_peta_sesar, name='public_peta_sesar'),
     path('gempa-merusak/<int:pk>/', views.public_gempa_merusak_detail, name='public_gempa_merusak_detail'),
+    path('gempa-merusak/<int:pk>/ringkas/', views.public_gempa_merusak_ringkas, name='public_gempa_merusak_ringkas'),
     path('skala-mmi/', views.public_skala_mmi, name='public_skala_mmi'),
     path('shakemap/', views.public_shakemap_list, name='public_shakemap_list'),
     path('spectra-acceleration/', views.public_spectra_list, name='public_spectra_list'),
