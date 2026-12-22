@@ -49,3 +49,20 @@ class InfoMelayangTests(TestCase):
             r = Client().get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, 'id="utf"', count=1)
+
+
+class UtilitasLainTests(TestCase):
+    """Panel kanan "Utilitas gratis lainnya": semua utilitas per kategori, yang aktif ditandai."""
+
+    def test_panel_tampil_dengan_semua_utilitas_dan_penanda_aktif(self):
+        from utilitas.views import semua_alat
+        for url in ('/utilitas/', '/utilitas/kompres-foto/', '/utilitas/psikotes/', '/utilitas/skd/1/',
+                    '/utilitas/ukom/', '/utilitas/ielts/'):
+            html = self.client.get(url).content.decode()
+            self.assertIn('id="utk"', html, url)
+            self.assertEqual(html.count('class="utk-a'), len(semua_alat()), url)
+        html = self.client.get('/utilitas/kompres-foto/').content.decode()
+        self.assertEqual(html.count('utk-a ini'), 1)
+        self.assertRegex(html, r'href="/utilitas/kompres-foto/" class="utk-a ini"')
+        # halaman indeks bukan salah satu utilitas: tidak ada yang ditandai
+        self.assertNotIn('utk-a ini', self.client.get('/utilitas/').content.decode())

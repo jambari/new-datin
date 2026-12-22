@@ -47,3 +47,16 @@ def gempa_terakhir():
 @register.inclusion_tag("utilitas/_info_melayang.html")
 def info_utilitas():
     return {"g": gempa_terakhir()}
+
+
+@register.inclusion_tag("utilitas/_utilitas_lain.html", takes_context=True)
+def utilitas_lain(context):
+    """Panel melayang kanan "Utilitas gratis lainnya": semua utilitas per kategori dengan ikon, utilitas
+    yang sedang dibuka ditandai (cocok awalan URL terpanjang)."""
+    from django.urls import reverse
+    from ..views import grup_alat
+    grup = [(nama, daftar) for nama, daftar in grup_alat() if daftar]
+    path = getattr(context.get("request"), "path", "") or ""
+    cocok = [a for _, d in grup for a in d if path.startswith(a["url"])]
+    aktif = max(cocok, key=lambda a: len(a["url"]))["url"] if cocok else ""
+    return {"grup": grup, "aktif": aktif, "indeks": reverse("utilitas:index")}

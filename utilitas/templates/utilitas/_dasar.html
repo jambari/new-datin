@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load info_utilitas %}
 {% comment %}Kerangka semua halaman Utilitas: konten (block "utilitas_isi") + panel info melayang di kiri bawah
-(gempa terakhir, peringatan dini cuaca, day of year), bergaya panel kaca seperti beranda.{% endcomment %}
+(gempa terakhir, peringatan dini cuaca, day of year), bergaya panel kaca seperti beranda, dan panel kanan
+"Utilitas gratis lainnya" per kategori.{% endcomment %}
 {% block content %}
 {% block utilitas_isi %}{% endblock %}
 <style>
@@ -59,4 +60,5 @@
   @media print { .utf { display:none; } }
 </style>
 {% info_utilitas %}
+{% utilitas_lain %}
 {% endblock %}

@@ -1,0 +1,102 @@
+{% comment %}Panel melayang kanan: semua utilitas per kategori (ikon). Layar lebar: grid ikon terbuka dengan tooltip
+nama; layar sempit: tombol "Utilitas lain" yang membuka laci berlabel. Disembunyikan saat ujian/tes berjalan.{% endcomment %}
+<aside id="utk" class="utk" aria-label="Utilitas gratis lainnya">
+  <button type="button" class="utk-pil" id="utk-pil" aria-expanded="true" aria-controls="utk-isi">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span class="utk-pil-t">Utilitas lain</span><span class="utk-pil-x" aria-hidden="true">▸</span>
+  </button>
+  <div class="utk-isi" id="utk-isi">
+    <div class="utk-kepala"><b>Utilitas gratis lainnya</b><a href="{{ indeks }}">Semua →</a></div>
+    {% for nama, daftar in grup %}
+    <section class="utk-box{% if daftar|length > 2 %} lebar{% endif %}">
+      <h4>{{ nama }}</h4>
+      <div class="utk-grid">
+        {% for a in daftar %}
+        <a href="{{ a.url }}" class="utk-a{% if a.url == aktif %} ini{% endif %}{% if not a.tersedia %} off{% endif %}" data-nm="{{ a.judul }}" aria-label="{{ a.judul }}"{% if a.url == aktif %} aria-current="page"{% endif %}>
+          {% include 'utilitas/_ikon.html' %}<span class="utk-nm">{{ a.judul }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</aside>
+<style>
+  .utk { position:fixed; right:10px; top:92px; z-index:900; width:246px; display:flex; flex-direction:column; align-items:flex-end;
+         gap:6px; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; color:#e2e8f0; }
+  .utk a { color:inherit; text-decoration:none; }
+  .utk-pil, .utk-box, .utk-kepala { background:rgba(10,20,40,.88); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+         border:1px solid rgba(255,255,255,.1); border-radius:10px; box-shadow:0 6px 22px rgba(2,6,23,.28); }
+  .utk-pil { display:flex; align-items:center; gap:7px; padding:6px 10px; cursor:pointer; color:#e2e8f0;
+             font:700 .68rem/1 system-ui,sans-serif; }
+  .utk-pil svg { color:#93c5fd; }
+  .utk-pil-x { color:#94a3b8; transition:transform .2s; }
+  .utk:not(.ciut) .utk-pil-t::after { content:' · ciutkan'; color:#94a3b8; font-weight:600; }
+  .utk.ciut .utk-pil-x { transform:rotate(180deg); }
+  .utk-isi { width:100%; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:row dense; gap:6px; align-content:start; max-height:calc(100vh - 140px); overflow-y:auto;
+             scrollbar-width:thin; scrollbar-color:rgba(148,163,184,.35) transparent; }
+  .utk.ciut .utk-isi { display:none; }
+  .utk-kepala { grid-column:1 / -1; white-space:nowrap; display:flex; justify-content:space-between; align-items:center; padding:.5rem .75rem; font-size:.66rem; }
+  .utk-kepala b { color:#fbbf24; letter-spacing:.05em; text-transform:uppercase; font-size:.6rem; }
+  .utk-kepala a { color:#93c5fd !important; font-weight:700; }
+  .utk-box { padding:.4rem .5rem .5rem; min-width:0; }
+  .utk-box.lebar { grid-column:1 / -1; }
+  .utk h4 { margin:0 0 .35rem .1rem; font-size:.56rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#94a3b8; }
+  .utk-grid { display:flex; flex-wrap:wrap; gap:4px; }
+  .utk-a { display:flex; justify-content:center; border-radius:9px; padding:2px; transition:transform .15s, background .15s; }
+  .utk-a:hover, .utk-a:focus-visible { background:rgba(255,255,255,.1); transform:translateY(-1px); outline:none; }
+  .utk-a.ini { background:rgba(251,191,36,.16); box-shadow:inset 0 0 0 1.5px #fbbf24; }
+  .utk-a.off { opacity:.45; }
+  .utk .ut-ikon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; flex:none; }
+  .utk .ut-ikon svg { width:16px; height:16px; }
+  .utk-box.lebar .utk-a { padding:2px 3px; }
+  .utk-nm { display:none; }
+  /* tooltip nama di kiri panel: satu elemen fixed di luar wadah gulir agar tidak terpotong */
+  .utk-tip { position:fixed; z-index:901; pointer-events:none; white-space:nowrap; background:#0f172a; color:#f1f5f9;
+             font:600 .7rem/1.2 system-ui,sans-serif; padding:6px 10px; border-radius:7px; border:1px solid rgba(255,255,255,.12);
+             box-shadow:0 4px 14px rgba(2,6,23,.35); transform:translate(-100%,-50%); }
+  /* layar sempit: laci berlabel di kanan bawah, terbuka hanya bila diminta */
+  @media (max-width:1599px) {
+    .utk { top:auto; bottom:12px; flex-direction:column-reverse; }
+    .utk-isi { max-height:min(70vh, calc(100vh - 90px)); }
+    .utk-grid { grid-template-columns:1fr 1fr; gap:3px; }
+    .utk-a { justify-content:flex-start; align-items:center; gap:7px; padding:3px 4px; }
+    .utk .ut-ikon { width:26px; height:26px; border-radius:7px; } .utk .ut-ikon svg { width:14px; height:14px; }
+    .utk-nm { display:block; font-size:.64rem; line-height:1.2; font-weight:600; overflow:hidden; display:-webkit-box;
+              -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .utk-tip { display:none; }
+    .utk-isi { grid-template-columns:1fr; } .utk-grid { display:grid; }
+    .utk:not(.ciut) { width:min(320px, calc(100vw - 20px)); }
+  }
+  @media (max-width:640px) { .utk { right:8px; bottom:8px; } }
+  /* fokus ujian: sembunyikan saat tes berjalan (Psikotes, SKD/SKB, Ukom, IELTS) */
+  body:has(.ps.jalan, #sl-cat:not([hidden]), #uk-cat:not([hidden]), .ie-nav) .utk { display:none; }
+  @media (prefers-reduced-motion:reduce) { .utk-a, .utk-pil-x { transition:none; } }
+  @media print { .utk { display:none; } }
+</style>
+<script>
+(function () {
+  const box = document.getElementById('utk'), pil = document.getElementById('utk-pil'), K = 'utilitas:lain-ciut';
+  const lebar = matchMedia('(min-width:1600px)');
+  const ciut = c => { box.classList.toggle('ciut', c); pil.setAttribute('aria-expanded', String(!c)); };
+  // layar lebar: terbuka kecuali pengguna pernah menciutkannya; layar sempit: selalu mulai tertutup
+  const awal = () => ciut(lebar.matches ? localStorage.getItem(K) === '1' : true);
+  awal(); lebar.addEventListener('change', awal);
+  pil.onclick = () => { const c = !box.classList.contains('ciut'); ciut(c); if (lebar.matches) localStorage.setItem(K, c ? '1' : '0'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lebar.matches) ciut(true); });
+  const aktif = box.querySelector('.utk-a.ini');
+  // tooltip (hanya mode ikon / layar lebar)
+  const tip = document.createElement('div'); tip.className = 'utk-tip'; tip.hidden = true; box.appendChild(tip);
+  const tampil = a => { if (!lebar.matches) return; const r = a.getBoundingClientRect();
+    tip.textContent = a.dataset.nm; tip.style.left = (box.getBoundingClientRect().left - 8) + 'px'; tip.style.top = (r.top + r.height / 2) + 'px'; tip.hidden = false; };
+  box.querySelectorAll('.utk-a').forEach(a => {
+    a.addEventListener('mouseenter', () => tampil(a)); a.addEventListener('focus', () => tampil(a));
+    a.addEventListener('mouseleave', () => tip.hidden = true); a.addEventListener('blur', () => tip.hidden = true);
+  });
+  document.getElementById('utk-isi').addEventListener('scroll', () => tip.hidden = true);
+  if (aktif) {                       // gulir panel (bukan halaman) agar utilitas aktif terlihat
+    const isi = document.getElementById('utk-isi'), r = aktif.getBoundingClientRect(), ri = isi.getBoundingClientRect();
+    if (r.bottom > ri.bottom) isi.scrollTop += r.bottom - ri.bottom + 12;
+  }
+})();
+</script>
