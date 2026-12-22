@@ -185,6 +185,7 @@ class SeoTest(TestCase):
         html = self.client.get('/').content.decode()
         self.assertEqual(len(re.findall(r'<h1[ >]', html)), 1)
         self.assertRegex(html, r'<title>BMKG Papua ')
+        self.assertIn('<meta name="google-site-verification" content="crkf_-9RUsSJIOL-JaHqe4PvArgwD5mQmqGd4P3bbS8">', html.split('</head>')[0])
         self.assertIn(f'<link rel="canonical"    href="{self.SITE}/">', html)
         provinsi = ['Papua', 'Papua Barat', 'Papua Barat Daya', 'Papua Tengah', 'Papua Pegunungan', 'Papua Selatan']
         for nama in provinsi:
