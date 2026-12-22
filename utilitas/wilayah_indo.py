@@ -134,3 +134,21 @@ def nama_wilayah(lat, lon):
     if kec:
         bagian.insert(0, ("Distrik " if prov.startswith("Papua") else "Kec. ") + _judul(kec))
     return ", ".join(bagian)
+
+
+def daftar_kabkota():
+    """[[label, lat, lon], ...] semua kabupaten/kota Indonesia, mis. 'Kota Makassar, Sulawesi Selatan'.
+
+    Titiknya di dalam poligon terbesar; untuk nama yang tertukar di berkas batas dipakai koordinat kotanya.
+    """
+    out = []
+    for nama, g, _bb in _batas("kabupaten"):
+        if not nama:
+            continue
+        if nama in TERTUKAR:
+            _kota, lat, lon = TERTUKAR[nama]
+        else:
+            p = _utama(g).point_on_surface
+            lat, lon = round(p.y, 4), round(p.x, 4)
+        out.append([f"{_label_kab(nama)}, {_provinsi(nama)}", lat, lon])
+    return sorted(out)

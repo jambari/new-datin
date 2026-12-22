@@ -224,13 +224,14 @@ def cek(lat, lon):
     for f in sesar_sekitar(lat, lon, RADIUS_SESAR):
         if f.get("mmax"):
             mmi = mmi_aww14(float(f["mmax"]), f["jarak_km"])
-            f.update(mmi=round(mmi, 1), mmi_romawi=ROMAWI[int(round(mmi))], dampak=MMI_DAMPAK[int(round(mmi))])
+            skala = int(round(mmi))                     # sekali dari nilai asli: 5,47 → V (bukan 5,5 → VI)
+            f.update(mmi=round(mmi, 1), mmi_skala=skala, mmi_romawi=ROMAWI[skala], dampak=MMI_DAMPAK[skala])
         sesar.append(f)
     skenario = sorted((f for f in sesar if f.get("mmi")), key=lambda f: -f["mmi"])
     puncak = skenario[0] if skenario else None
     mega = zona_megathrust(lat, lon)
     if puncak:
-        level = tingkat(puncak["mmi"])
+        level = tingkat(puncak["mmi_skala"])
     else:
         level = {"kode": "rendah", "label": "Rendah"}
     if mega and level["kode"] == "rendah":

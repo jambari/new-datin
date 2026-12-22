@@ -549,6 +549,23 @@ class CekGempaTest(TestCase):
         ]:
             self.assertEqual(wilayah(lat, lon), nama)
 
+    def test_daftar_kabkota_kembali_ke_nama_yang_sama(self):
+        """Memilih tempat dari pencarian menghasilkan nama wilayah yang sama."""
+        from .gempa_lokasi import di_indonesia, wilayah
+        from .wilayah_indo import TERTUKAR, daftar_kabkota
+        daftar = daftar_kabkota()
+        self.assertEqual(len(daftar), 514)
+        self.assertEqual(len({d[0] for d in daftar}), 514)
+        kota = {n for n, _la, _lo in TERTUKAR.values()}
+        for label, lat, lon in daftar:
+            self.assertTrue(di_indonesia(lat, lon), label)
+            hasil = wilayah(lat, lon)
+            nama = label.split(",")[0].split(" ", 1)[1]
+            if nama in kota and hasil.startswith("Sekitar"):
+                self.assertEqual(hasil, f"Sekitar {nama}, Jawa Timur")
+            else:
+                self.assertTrue(hasil.endswith(label), (label, hasil))
+
     def test_nama_wilayah_jawa_timur_yang_tertukar(self):
         """Berkas batas menamai pusat Surabaya 'Bangkalan'; yang tampil harus kota yang benar."""
         from .gempa_lokasi import wilayah
@@ -587,6 +604,14 @@ class CekGempaTest(TestCase):
         self.assertEqual(tingkat(5.6)["kode"], "sedang")      # tampil VI
         self.assertEqual(tingkat(5.4)["kode"], "rendah")      # tampil V
 
+    def test_tingkat_tidak_dibulatkan_dua_kali(self):
+        """Makassar: MMI 5,467 tampil V, jadi 'Rendah'; dulu 5,467 → 5,5 → 6 menjadi 'Sedang'."""
+        from .gempa_lokasi import ROMAWI, cek
+        d = cek(-5.1462, 119.4757)
+        self.assertEqual((d["puncak"]["mmi"], d["puncak"]["mmi_romawi"], d["tingkat"]["kode"]), (5.5, "V", "rendah"))
+        for f in d["sesar"]:
+            self.assertEqual(ROMAWI[f["mmi_skala"]], f["mmi_romawi"])
+
     def test_api_validasi(self):
         url = reverse("utilitas:cek_gempa_api")
         self.assertEqual(self.client.post(url, data='{"lat": "x"}', content_type="application/json").status_code, 400)
@@ -610,6 +635,8 @@ class CekGempaTest(TestCase):
         r = self.client.get(reverse("utilitas:cek_gempa"))
         self.assertContains(r, "Cek Risiko Gempa di Lokasi Saya")
         self.assertContains(r, 'id="cg-tempat-data"')
+        for teks in ("Kota Surabaya, Jawa Timur", "Kota Banda Aceh, Aceh", "Kab. Merauke, Papua Selatan", '"Sentani"'):
+            self.assertContains(r, teks)
         self.assertContains(r, "FAQPage")
         self.assertContains(self.client.get(reverse("utilitas:index")), reverse("utilitas:cek_gempa"))
         self.assertIn("/utilitas/cek-risiko-gempa/", self.client.get("/sitemap.xml").content.decode())

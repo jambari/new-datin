@@ -4,6 +4,7 @@ Perlindungan karena publik: batas ukuran/jumlah berkas, batas pekerjaan per IP p
 pemeriksaan tanda tangan berkas, dan hasil hanya bisa diambil oleh sesi pengunggah.
 """
 import json
+import logging
 import math
 import re
 
@@ -19,6 +20,8 @@ from django.views.decorators.http import require_POST
 from logbook.access import client_ip
 
 from . import jobs
+
+logger = logging.getLogger(__name__)
 
 SESI = "utilitas_jobs"
 
@@ -252,27 +255,33 @@ def cek_gempa(request):
     return render(request, "utilitas/cek_gempa.html", {
         "t": t, "alat": semua_alat(), "faq": faq_gempa(), "jsonld": _jsonld(request, t, faq_gempa()),
         "radius": {"sesar": gl.RADIUS_SESAR, "sejarah": gl.RADIUS_SEJARAH, "katalog": gl.RADIUS_KATALOG},
-        "tempat": _tempat_papua(),
+        "tempat": _tempat(),
     })
 
 
-def _tempat_papua():
-    """[[label, lat, lon], ...] kabupaten/kota dan distrik di Tanah Papua untuk pencarian di peramban."""
-    hasil = cache.get("utilitas:tempat_papua")
+def _tempat():
+    """[[label, lat, lon], ...] untuk pencarian di peramban: semua kabupaten/kota Indonesia, ditambah distrik dan
+    nama kota/kampung di Tanah Papua."""
+    hasil = cache.get("utilitas:tempat_indo")
     if hasil is None:
         try:
             from isoseismal.felt import ALIASES, gazetteer
-            seen, hasil = set(), []
+            from .wilayah_indo import daftar_kabkota
+            hasil = daftar_kabkota() + [["Jakarta", -6.1754, 106.8272]]
+            seen = set()
             for key, (label, level, lon, lat) in sorted(gazetteer().items()):
+                if level == "kabupaten":                  # sudah ada di daftar_kabkota()
+                    continue
                 # nama kota/kampung dari ALIASES (Sentani, Waena, Timika) ditulis apa adanya
-                teks = label if level == "kabupaten" or key in ALIASES else f"Distrik {label}"
+                teks = label if key in ALIASES else f"Distrik {label}"
                 if teks not in seen:
                     seen.add(teks)
                     hasil.append([teks, lat, lon])
             hasil.sort(key=lambda x: x[0])
+            cache.set("utilitas:tempat_indo", hasil, 24 * 3600)
         except Exception:                                 # noqa: BLE001 — pencarian hanya pelengkap
+            logger.exception("Daftar tempat pencarian gagal dibuat")
             hasil = []
-        cache.set("utilitas:tempat_papua", hasil, 24 * 3600)
     return hasil
 
 

@@ -65,7 +65,7 @@
       <div class="cg-peta">
         <div class="cg-bar">
           <button type="button" class="cg-btn" id="cg-gps">📍 Gunakan lokasi saya</button>
-          <input list="cg-tempat" id="cg-cari" class="ut-in" placeholder="Cari distrik / kabupaten di Papua, mis. Sentani">
+          <input list="cg-tempat" id="cg-cari" class="ut-in" placeholder="Cari kota / kabupaten, mis. Surabaya" aria-label="Cari kota atau kabupaten">
           <datalist id="cg-tempat"></datalist>
         </div>
         <div id="cg-map" role="application" aria-label="Peta pemilihan lokasi"></div>
@@ -148,10 +148,31 @@
   const dl = document.getElementById('cg-tempat');
   TEMPAT.forEach(t => { const o = document.createElement('option'); o.value = t[0]; dl.appendChild(o); });
   const cari = document.getElementById('cg-cari');
-  cari.addEventListener('change', () => {
-    const t = TEMPAT.find(x => x[0].toLowerCase() === cari.value.trim().toLowerCase());
-    if (t) pilih(t[1], t[2], t[0]);
-  });
+  const persis = q => TEMPAT.find(x => x[0].toLowerCase() === q);
+  // Kecocokan terbaik untuk ketikan sebagian: nama sama → berawalan → mengandung; kota didahulukan.
+  function cocok(q) {
+    if (q.length < 3) return null;
+    let terbaik = null, skor = 0;
+    TEMPAT.forEach(t => {
+      const penuh = t[0].toLowerCase(), nama = penuh.split(',')[0].replace(/^(kota|kab\.|distrik) /, '');
+      let s = nama === q ? 30 : penuh.startsWith(q) || nama.startsWith(q) ? 20 : penuh.includes(q) ? 10 : 0;
+      if (s) s += penuh.startsWith('kota ') ? 3 : penuh.startsWith('kab.') ? 2 : penuh.startsWith('distrik ') ? 0 : 1;
+      if (s > skor) { skor = s; terbaik = t; }
+    });
+    return terbaik;
+  }
+  let terakhir = '';
+  function cariTempat(longgar) {
+    const q = cari.value.trim().toLowerCase();
+    if (!q || q === terakhir) return;
+    const t = persis(q) || (longgar ? cocok(q) : null);
+    if (!t) { if (longgar) pesan('Tempat tidak ditemukan. Coba nama kabupaten/kota lain atau klik peta.'); return; }
+    cari.value = t[0]; terakhir = t[0].toLowerCase();
+    pilih(t[1], t[2], t[0]);
+  }
+  cari.addEventListener('input', () => { terakhir = ''; });
+  cari.addEventListener('change', () => cariTempat(false));
+  cari.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); setTimeout(() => cariTempat(true), 50); } });
 
   document.getElementById('cg-gps').addEventListener('click', () => {
     if (!navigator.geolocation) { pesan('Peramban Anda tidak mendukung lokasi otomatis. Klik peta atau cari nama tempat.'); return; }
@@ -172,7 +193,7 @@
   }
   function pesan(teks) { hasil.replaceChildren(el('h2', {}, 'Hasil'), el('p', { class: 'cg-empty' }, teks)); }
   const MMI_WARNA = ['#fff', '#fff', '#bfccff', '#a0e6ff', '#80ffff', '#7aff93', '#ffff00', '#ffc800', '#ff9100', '#ff0000', '#c80000'];
-  function badgeMmi(romawi, mmi) { return el('span', { class: 'cg-mmi', style: 'background:' + MMI_WARNA[Math.round(mmi)] }, romawi); }
+  function badgeMmi(romawi, skala) { return el('span', { class: 'cg-mmi', style: 'background:' + MMI_WARNA[skala] }, romawi); }
   function fmtTgl(iso) { try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } }
 
   // ── Ambil hasil ────────────────────────────────────────
@@ -214,7 +235,7 @@
                           : 'Tidak ada sesar aktif PuSGeN dalam radius ' + d.radius.sesar + ' km.')));
     const isi = [el('h2', {}, 'Hasil'),
       el('p', { class: 'm', style: 'margin:-4px 0 10px;font-size:.82rem;color:var(--ut-muted)' },
-        (label && !(d.wilayah || '').startsWith(label) ? label + ' · ' : '') + (d.wilayah ? d.wilayah + ' · ' : '') +
+        (label && !(d.wilayah || '').includes(label) ? label + ' · ' : '') + (d.wilayah ? d.wilayah + ' · ' : '') +
         koordinat),
       kepala];
     if (p) isi.push(el('p', { style: 'font-size:.86rem;margin:10px 0 0' }, 'Dampak pada skala ' + p.mmi_romawi + ': ' + p.dampak));
@@ -224,7 +245,7 @@
     // Sesar
     const ls = el('ul', { class: 'cg-list' });
     (d.sesar || []).forEach(f => ls.append(el('li', {},
-      el('div', {}, el('b', {}, f.nama), f.segmen ? ' · segmen ' + f.segmen : '', ' ', f.mmi ? badgeMmi(f.mmi_romawi, f.mmi) : ''),
+      el('div', {}, el('b', {}, f.nama), f.segmen ? ' · segmen ' + f.segmen : '', ' ', f.mmi ? badgeMmi(f.mmi_romawi, f.mmi_skala) : ''),
       el('div', { class: 'm' }, f.tipe + ' · ±' + Math.round(f.jarak_km) + ' km · Mmax ' + (f.mmax ?? '–') +
         (f.sliprate ? ' · laju geser ' + f.sliprate + ' mm/th' : '')))));
     isi.push(el('div', { class: 'cg-sec' }, el('h3', {}, 'Sesar aktif terdekat (' + d.jumlah_sesar + ' dalam ' + d.radius.sesar + ' km)'),
