@@ -393,6 +393,7 @@ class PrakiraanCuacaProxyTest(TestCase):
             self.assertEqual(self.client.get(url).json(), {'cuaca': cuaca})
             self.client.get(url)
             self.assertEqual(get.call_count, 1)                       # kedua dari cache
+            self.assertIn('DatinGeofisikaJayapura', get.call_args.kwargs['headers']['User-Agent'])   # tanpa ini 403
         cache.delete('prakiraan_cuaca_91.71.01.1002')
         with mock.patch('requests.get', side_effect=OSError('putus')):
             self.assertEqual(self.client.get(url).json(), {'cuaca': cuaca})   # salinan terakhir

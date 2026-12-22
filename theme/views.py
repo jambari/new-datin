@@ -1050,7 +1050,11 @@ def public_prakiraan_cuaca_data(request):
     if cuaca is None:
         try:
             resp = http_req.get('https://api.bmkg.go.id/publik/prakiraan-cuaca', params={'adm4': PRAKIRAAN_ADM4},
-                                timeout=8, headers={'Accept': 'application/json'})
+                                timeout=8, headers={
+                                    # Tanpa User-Agent yang wajar BMKG membalas 403 (lihat public_peringatan_dini_data).
+                                    'User-Agent': 'Mozilla/5.0 (compatible; DatinGeofisikaJayapura/1.0)',
+                                    'Accept': 'application/json',
+                                })
             resp.raise_for_status()
             cuaca = ((resp.json().get('data') or [{}])[0]).get('cuaca') or []
             cache.set(kunci, cuaca, 1800)
