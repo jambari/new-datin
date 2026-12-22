@@ -970,6 +970,7 @@
   }
 
   // ── Plot markers ──────────────────────────────────────────
+  let latestMarker = null;
   EVENTS.forEach(function (e, idx) {
     const locLabel = e.loc || 'Papua';
     const popupHtml =
@@ -990,7 +991,7 @@
         iconAnchor: [13, 13],
         popupAnchor: [0, -16],
       });
-      L.marker([e.lat, e.lng], { icon: starIcon })
+      latestMarker = L.marker([e.lat, e.lng], { icon: starIcon, zIndexOffset: 1000 })
         .bindPopup('<div style="font-size:0.65rem;color:#dc2626;font-weight:700;margin-bottom:2px;">&#9733; Gempa Terbaru</div>' + popupHtml)
         .addTo(map);
     } else {
@@ -1004,6 +1005,28 @@
       }).bindPopup(popupHtml).addTo(map);
     }
   });
+
+  // Detail gempa terbaru langsung terbuka saat halaman dimuat. Peta digeser seperlunya agar popup
+  // tidak tertutup panel melayang kiri/kanan dan berita di atas (panel yang tersembunyi diabaikan).
+  if (latestMarker) {
+    const tepi = function () {
+      const vis = function (id) { const el = document.getElementById(id);
+        if (!el || getComputedStyle(el).display === 'none') return null;   // fixed: offsetParent selalu null
+        const r = el.getBoundingClientRect(); return r.width && r.height ? r : null; };
+      const kiri = vis('left-panels'), kanan = vis('right-panels'), w = window.innerWidth;
+      const pl = kiri && kiri.right < w * 0.7 ? kiri.right + 10 : 10;
+      const pr = kanan && kanan.left > w * 0.55 ? w - kanan.left + 10 : 10;
+      return { tl: [pl, 120], br: [pr, 90], lebar: w - pl - pr };
+    };
+    setTimeout(function () {
+      const p = tepi(), pop = latestMarker.getPopup();
+      if (p.lebar < 130) return;                 // tidak ada ruang di samping panel: jangan menutupi apa pun
+      pop.options.autoPanPaddingTopLeft = p.tl;
+      pop.options.autoPanPaddingBottomRight = p.br;
+      if (p.lebar < 300) { pop.options.maxWidth = p.lebar - 30; pop.options.minWidth = Math.min(50, p.lebar - 30); }
+      latestMarker.openPopup();
+    }, 500);
+  }
 
 })();
 </script>
