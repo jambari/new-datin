@@ -534,6 +534,31 @@ class CekGempaTest(TestCase):
         self.assertEqual(d["merusak"][0]["tahun"], 2023)
         self.assertEqual(r["Cache-Control"], "no-store")
 
+    def test_nama_wilayah_seluruh_indonesia(self):
+        from .gempa_lokasi import wilayah
+        for lat, lon, nama in [
+            (-2.5333, 140.7167, "Distrik Jayapura Utara, Kota Jayapura, Papua"),
+            (-0.876, 131.255, "Distrik Sorong Kota, Kota Sorong, Papua Barat Daya"),
+            (-6.1754, 106.8272, "Kec. Gambir, Kota Jakarta Pusat, DKI Jakarta"),
+            (5.548, 95.323, "Kec. Baiturrahman, Kota Banda Aceh, Aceh"),
+            (-8.507, 115.263, "Kec. Ubud, Kab. Gianyar, Bali"),
+            (-7.7956, 110.3695, "Kec. Danurejan, Kota Yogyakarta, DI Yogyakarta"),
+            (2.84, 117.365, "Kab. Bulungan, Kalimantan Utara"),          # celah kecil antarpoligon
+            (-9.5, 105.0, "±282 km dari Kab. Pandeglang, Banten"),
+            (-5.5, 110.5, "±28 km dari Kab. Jepara, Jawa Tengah"),       # laut
+        ]:
+            self.assertEqual(wilayah(lat, lon), nama)
+
+    def test_nama_wilayah_jawa_timur_yang_tertukar(self):
+        """Berkas batas menamai pusat Surabaya 'Bangkalan'; yang tampil harus kota yang benar."""
+        from .gempa_lokasi import wilayah
+        from .wilayah_indo import TERTUKAR
+        for kota, lat, lon in TERTUKAR.values():
+            self.assertIn(kota, wilayah(lat, lon))
+            self.assertTrue(wilayah(lat, lon).endswith("Jawa Timur"))
+        self.assertEqual(wilayah(-7.27, 112.68), "Sekitar Surabaya, Jawa Timur")
+        self.assertEqual(wilayah(-8.17, 113.70), "Kec. Patrang, Kab. Jember, Jawa Timur")
+
     def test_radius_sejarah_membesar_untuk_gempa_besar(self):
         from .gempa_lokasi import RADIUS_SEJARAH, radius_sejarah
         self.assertEqual(radius_sejarah(None), RADIUS_SEJARAH)

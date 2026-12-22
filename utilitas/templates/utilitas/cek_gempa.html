@@ -176,13 +176,13 @@
   function fmtTgl(iso) { try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } }
 
   // ── Ambil hasil ────────────────────────────────────────
-  let permintaan = 0;
+  let permintaan = 0, titik = null;
   function pilih(lat, lon, label) {
     const id = ++permintaan;
     lapisan.clearLayers();
     L.circle([lat, lon], { radius: R, color: '#2563eb', weight: 1, fill: false, dashArray: '4 6' }).addTo(lapisan);
     L.circle([lat, lon], { radius: RK, color: '#2563eb', weight: 1, fillOpacity: 0.04 }).addTo(lapisan);
-    L.circleMarker([lat, lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(lapisan);
+    titik = L.circleMarker([lat, lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(lapisan);
     map.setView([lat, lon], Math.max(map.getZoom(), 7));
     pesan('Menghitung…');
     fetch(API, { method: 'POST', credentials: 'same-origin',
@@ -202,6 +202,9 @@
       radius: 6 + Math.max(0, (g.m || 5) - 5) * 2, color: '#7f1d1d', weight: 1.5, fillColor: '#dc2626', fillOpacity: 0.8
     }).bindPopup('<b>' + escapeHtml(g.tanggal) + '</b><br>M' + (g.m ?? '–') + ' · ' + escapeHtml(g.wilayah || '')).addTo(lapisan));
 
+    const koordinat = d.lat.toFixed(4) + ', ' + d.lon.toFixed(4);
+    if (titik) titik.bindPopup('<b>' + escapeHtml(d.wilayah || 'Lokasi terpilih') + '</b><br>' + koordinat).openPopup();
+
     const lv = d.tingkat;
     const p = d.puncak;
     const kepala = el('div', { class: 'cg-level ' + lv.kode },
@@ -212,7 +215,7 @@
     const isi = [el('h2', {}, 'Hasil'),
       el('p', { class: 'm', style: 'margin:-4px 0 10px;font-size:.82rem;color:var(--ut-muted)' },
         (label && !(d.wilayah || '').startsWith(label) ? label + ' · ' : '') + (d.wilayah ? d.wilayah + ' · ' : '') +
-        d.lat.toFixed(4) + ', ' + d.lon.toFixed(4)),
+        koordinat),
       kepala];
     if (p) isi.push(el('p', { style: 'font-size:.86rem;margin:10px 0 0' }, 'Dampak pada skala ' + p.mmi_romawi + ': ' + p.dampak));
     if (d.megathrust) isi.push(el('div', { class: 'cg-warn' }, '⚠ Lokasi berada di atas zona ' + d.megathrust +

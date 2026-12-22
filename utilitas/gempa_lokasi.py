@@ -11,10 +11,13 @@ Yang dihitung (semuanya dari data yang sudah ada di server, tanpa layanan luar):
     (repository.FeltEarthquake) dalam RADIUS_KATALOG km.
 Lokasi pengguna tidak disimpan.
 """
+import logging
 import math
 import re
 
 from django.core.cache import cache
+
+logger = logging.getLogger(__name__)
 
 RADIUS_SESAR = 150
 RADIUS_SEJARAH = 150
@@ -75,24 +78,12 @@ def di_papua(lat, lon):
 
 
 def wilayah(lat, lon):
-    """'Distrik X, Kota Jayapura' bila di Tanah Papua, selain itu None."""
-    if not di_papua(lat, lon):
-        return None
+    """Nama kecamatan/distrik, kabupaten/kota, dan provinsi di seluruh Indonesia; None bila gagal."""
     try:
-        import json
-        from django.contrib.gis.geos import GEOSGeometry, Point
-        from isoseismal.felt import _kab_label, regions
-        pt = Point(lon, lat)
-        nama = {}
-        for level in ("kecamatan", "kabupaten"):
-            for name, geom, bb in regions(level):
-                if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and GEOSGeometry(json.dumps(geom)).contains(pt):
-                    nama[level] = name.title() if level == "kecamatan" else _kab_label(name)
-                    break
-        bagian = ([f"Distrik {nama['kecamatan']}"] if "kecamatan" in nama else []) + \
-                 ([nama["kabupaten"]] if "kabupaten" in nama else [])
-        return ", ".join(bagian) or None
+        from .wilayah_indo import nama_wilayah
+        return nama_wilayah(lat, lon)
     except Exception:                                   # noqa: BLE001 — nama wilayah hanya pelengkap
+        logger.exception("Nama wilayah gagal dicari")
         return None
 
 
