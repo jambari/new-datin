@@ -1080,6 +1080,11 @@
       .then(function(data) {
         loadEl.style.display = 'none';
         var items = data.items || [];
+        if (data.error) {
+          emptyEl.textContent = 'Data peringatan sedang tidak dapat dimuat.';
+          emptyEl.style.display = 'block';
+          return;
+        }
         if (!items.length) {
           emptyEl.style.display = 'block';
           return;
@@ -1100,6 +1105,7 @@
       })
       .catch(function() {
         loadEl.style.display = 'none';
+        emptyEl.textContent = 'Data peringatan sedang tidak dapat dimuat.';
         emptyEl.style.display = 'block';
       });
   })();

@@ -578,3 +578,46 @@ class PetaSesarTest(TestCase):
         self.assertContains(r, 'gjson/indofaults.js')
         self.assertContains(self.client.get(reverse('landing')), reverse('public_peta_sesar'))
         self.assertIn('/peta-sesar/', self.client.get('/sitemap.xml').content.decode())
+
+
+class PeringatanDiniFetchTests(TestCase):
+    """Feed nowcast BMKG: wajib kirim User-Agent jujur (tanpa itu BMKG membalas 403 JSON),
+    dan kegagalan dilaporkan sebagai error, bukan 'tidak ada peringatan'."""
+
+    RSS = b'''<?xml version="1.0"?><rss><channel>
+      <item><title>Hujan Lebat di Papua</title><pubDate>%s</pubDate>
+      <description>uji</description><link>https://x/1</link></item>
+      <item><title>Angin Kencang di Jawa Barat</title><pubDate>%s</pubDate></item>
+    </channel></rss>'''
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.delete('peringatan_dini_papua')
+
+    def _get(self, resp):
+        from unittest import mock
+        with mock.patch('requests.get', return_value=resp) as m:
+            data = self.client.get('/peringatan-dini/').json()
+        return data, m
+
+    def test_kirim_user_agent_dan_ambil_item_papua(self):
+        from unittest import mock
+        from email.utils import format_datetime
+        import datetime as dt_
+        now = format_datetime(dt_.datetime.now(dt_.timezone.utc)).encode()
+        resp = mock.Mock(status_code=200, content=self.RSS % (now, now))
+        resp.raise_for_status.return_value = None
+        data, m = self._get(resp)
+        ua = m.call_args.kwargs['headers']['User-Agent']
+        self.assertIn('DatinGeofisikaJayapura', ua)
+        self.assertEqual([i['province'] for i in data['items']], ['Papua'])
+        self.assertNotIn('error', data)
+
+    def test_403_dilaporkan_sebagai_error(self):
+        import requests
+        from unittest import mock
+        resp = mock.Mock(status_code=403, content=b'{"status": 403}')
+        resp.raise_for_status.side_effect = requests.HTTPError('403 Forbidden')
+        data, _ = self._get(resp)
+        self.assertEqual(data['items'], [])
+        self.assertIn('403', data['error'])

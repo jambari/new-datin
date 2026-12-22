@@ -1046,7 +1046,13 @@ def public_peringatan_dini_data(request):
         return JsonResponse({'items': cached})
 
     try:
-        resp = http_req.get('https://www.bmkg.go.id/alerts/nowcast/id', timeout=6)
+        # Server BMKG menolak klien tanpa User-Agent yang wajar (python-requests -> 403 JSON).
+        # Identitas jujur, pola yang sama dengan fetch_fmi_indices.
+        resp = http_req.get('https://www.bmkg.go.id/alerts/nowcast/id', timeout=6, headers={
+            'User-Agent': 'Mozilla/5.0 (compatible; DatinGeofisikaJayapura/1.0)',
+            'Accept': 'application/rss+xml, application/xml, text/xml',
+        })
+        resp.raise_for_status()
         root = ET.fromstring(resp.content)
         channel = root.find('channel')
         cutoff = dt_.datetime.now(dt_.timezone.utc) - dt_.timedelta(hours=4)
