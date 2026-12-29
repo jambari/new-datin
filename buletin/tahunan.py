@@ -28,6 +28,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from . import builder, figures, wilayah
+from . import tahunan_teks as teks
 from .data import BULAN, MAG_CLASSES, DEPTH_CLASSES, felt_entries, rapikan_region, romawi
 
 logger = logging.getLogger(__name__)
@@ -48,8 +49,13 @@ MAG_COLORS = ["#2E86C1", "#F39C12", "#27AE60"]
 MAG_BULAN_COLORS = ["#5DADE2", "#F5B041", "#58D68D", "#EC7063"]
 DEPTH_COLORS = ["#C0392B", "#F1C40F", "#27AE60"]
 NAVY = "#1F3864"
-PETA_REGION = [133.0, 142.6, -10.6, 2.2]          # W, E, S, N: tiga provinsi + laut ± 100 km
+PETA_REGION = [133.0, wilayah.PNG_BUJUR_TIMUR, -10.6, 2.2]   # W, E, S, N: tiga provinsi + laut + PNG perbatasan
 GMT_TIMEOUT = 300
+# Susunan redaksi bawaan (sama dengan berkas buletin 2026); bisa diganti di form.
+TEMPLATE_KEPALA = "Herlambang Hudha, S,Si, M.Si"      # nama Kepala Stasiun di template (salah ketik "S,Si")
+REDAKSI_BAWAAN = {"kepala": "Herlambang Hudha, S.Si, M.Si", "editor": "Jambari, S.Tr, M.Si",
+                  "tim": ["Achmad Prasetia Budi, S.Tr.Geof, M.Sc", "Richard M Pangkali, S.Tr.Geof",
+                          "Gregorius Juan P.P. Halawa, S.Tr.Geof"]}
 SOFFICE_TIMEOUT = 420
 
 
@@ -98,6 +104,29 @@ def list_editions():
                 out.append({"year": y, "sumber": s, "laut_km": km, "label": label(y, s, km),
                             **status(y, s, km)})
     return out
+
+
+ARAH = {"timurlaut": "timur laut", "baratlaut": "barat laut", "baratdaya": "barat daya", "tenggara": "tenggara",
+        "utara": "utara", "selatan": "selatan", "timur": "timur", "barat": "barat"}
+
+
+def arah_rapi(lokasi):
+    """'64 km TimurLaut Kobagma' → '64 km timur laut Kobagma'."""
+    return re.sub(r"(\d+\s*km\s+)([A-Za-z]+)", lambda m: m.group(1) + ARAH.get(m.group(2).lower(), m.group(2)),
+                  lokasi or "")
+
+
+def waktu_wit(iso_utc):
+    """'2026-09-02T00:04:55' (UTC) → '2 September 2026 pukul 09.04 WIT'."""
+    t = datetime.datetime.fromisoformat(str(iso_utc)[:19]).replace(tzinfo=datetime.timezone.utc).astimezone(WIT)
+    return f"{t.day} {BULAN[t.month]} {t.year} pukul {t:%H.%M} WIT"
+
+
+def nama_rapi(nama):
+    """'JAMBARI, S.Tr, M.Si' → 'Jambari, S.Tr, M.Si' (gelar tidak diubah)."""
+    nama = " ".join((nama or "").split())
+    inti, sep, gelar = nama.partition(",")
+    return inti.title() + (sep + gelar if sep else "")
 
 
 def ribu(v):
@@ -158,7 +187,7 @@ def collect(year, sumber, laut_km):
         mag_bulan[next(i for i, (_l, lo, hi) in enumerate(MAG_BULAN) if _in(e["mag"], lo, hi))][m] += 1
         depth_bulan[next(i for i, (_l, lo, hi) in enumerate(DEPTH_CLASSES) if _in(e["depth"], lo, hi))][m] += 1
     provinsi = []
-    for p in wilayah.PROVINSI:
+    for p in wilayah.WILAYAH:
         darat = sum(1 for e in events if e["provinsi"] == p and e["zona"] == "darat")
         laut = sum(1 for e in events if e["provinsi"] == p and e["zona"] == "laut")
         provinsi.append({"nama": p, "darat": darat, "laut": laut, "total": darat + laut})
@@ -173,7 +202,7 @@ def collect(year, sumber, laut_km):
         "laut_km": laut_km, "label": label(year, sumber, laut_km),
         "n_sumber": len(semua), "n": n,
         "darat": sum(1 for e in events if e["zona"] == "darat"), "laut": sum(1 for e in events if e["zona"] == "laut"),
-        "provinsi": provinsi,
+        "provinsi": provinsi, "png": sum(1 for e in events if e["provinsi"] == wilayah.PNG),
         "month": month, "mag_bulan": mag_bulan, "depth_bulan": depth_bulan,
         "busiest": {"bulan": BULAN[busiest + 1], "n": month[busiest]} if busiest is not None else None,
         "mag_dist": [[lab, sum(1 for m in mags if _in(m, lo, hi))] for lab, lo, hi in MAG_CLASSES],
@@ -215,8 +244,10 @@ def _map_cfg(d, felt_only=False):
         "felt": [{"lon": f["lon"], "lat": f["lat"], "mag": f["mag"], "no": f["no"]} for f in d["felt"]],
         "faults": str(js / "indofaults.js"), "subduction": str(js / "subduksi.js"),
         "boundaries": str(wilayah.DATA), "boundaries_label": "Batas tiga provinsi",
+        "mask_outside": True, "outside_label": "Di luar tiga provinsi",
         "source_label": (f"Data gempabumi: {d['sumber_desc']}, Stasiun Geofisika Kelas I Jayapura; "
-                         f"episenter darat tiga provinsi dan laut hingga {d['laut_km']} km dari garis pantai"),
+                         f"darat tiga provinsi dan laut hingga {d['laut_km']} km dari garis pantai, serta Papua Nugini "
+                         f"di sekitar perbatasan"),
     }
     if felt_only:
         cfg["felt_only"] = True
@@ -318,14 +349,110 @@ def _set_par_text(p_el, text):
         col.getparent().remove(col)
 
 
+def _ganti_tahun(el, ganti):
+    """Ganti tahun 4 digit di tiap paragraf `el`, juga bila angkanya terpecah ke beberapa run (format run tetap).
+    `ganti(tahun:int) -> int`."""
+    for p in el.iter(_w("w:p")):
+        ts = [t for r in p.findall(_w("w:r")) for t in r.findall(_w("w:t"))]
+        full = "".join(t.text or "" for t in ts)
+        new = re.sub(r"(?<!\d)20\d\d(?!\d)", lambda m: str(ganti(int(m.group(0)))), full)
+        if new == full:
+            continue
+        pos = 0
+        for t in ts:
+            n = len(t.text or "")
+            t.text = new[pos:pos + n]
+            pos += n
+
+
+def _own_text(p_el):
+    """Teks run langsung paragraf (tanpa isi kotak teks yang ditambatkan di paragraf itu)."""
+    return "".join(t.text or "" for r in p_el.findall(_w("w:r")) for t in r.findall(_w("w:t")))
+
+
+def _set_rich_text(p_el, text):
+    """Isi paragraf dengan teks bermarkah **tebal** / *miring*; format dasar dari run terpanjang paragraf."""
+    import copy as _copy
+    runs = [r for r in p_el.findall(_w("w:r")) if r.find(_w("w:t")) is not None]
+    if not runs:
+        return
+    base = max(runs, key=lambda r: len(_text(r)))
+    rpr = base.find(_w("w:rPr"))
+    rpr = _copy.deepcopy(rpr) if rpr is not None else base.makeelement(_w("w:rPr"), {})
+    for tag in ("w:b", "w:bCs", "w:i", "w:iCs"):
+        for e in rpr.findall(_w(tag)):
+            rpr.remove(e)
+    col = rpr.find(_w("w:color"))
+    if col is not None and col.get(_w("w:val"), "").upper() in ("EE0000", "FF0000", "C00000"):
+        rpr.remove(col)
+    where = p_el.index(runs[0])
+    for r in runs:
+        p_el.remove(r)
+    bold = ital = False
+    for tok in re.split(r"(\*\*|\*)", text):
+        if tok == "**":
+            bold = not bold
+            continue
+        if tok == "*":
+            ital = not ital
+            continue
+        if not tok:
+            continue
+        run = base.makeelement(_w("w:r"), {})
+        rp = _copy.deepcopy(rpr)
+        pos = sum(1 for e in rp if e.tag in (_w("w:rStyle"), _w("w:rFonts")))
+        for flag, tags in ((ital, ("w:iCs", "w:i")), (bold, ("w:bCs", "w:b"))):
+            if flag:
+                for tag in tags:
+                    rp.insert(pos, rp.makeelement(_w(tag), {}))
+        run.append(rp)
+        t = run.makeelement(_w("w:t"), {})
+        t.text = tok
+        t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        run.append(t)
+        p_el.insert(where, run)
+        where += 1
+
+
+def _tcpr(cell):
+    return cell._tc.get_or_add_tcPr()
+
+
+def _arsir(cell, fill):
+    tcpr = _tcpr(cell)
+    shd = tcpr.makeelement(_w("w:shd"), {_w("w:val"): "clear", _w("w:color"): "auto", _w("w:fill"): fill})
+    tcpr.append(shd)
+
+
+def _garis_bawah(cell, color="BFBFBF", val="dotted", sz=6):
+    tcpr = _tcpr(cell)
+    b = tcpr.find(_w("w:tcBorders"))
+    if b is None:
+        b = tcpr.makeelement(_w("w:tcBorders"), {})
+        tcpr.append(b)
+    b.append(b.makeelement(_w("w:bottom"), {_w("w:val"): val, _w("w:sz"): str(sz), _w("w:space"): "0",
+                                            _w("w:color"): color}))
+
+
+def _tanpa_garis(table):
+    tblpr = table._tbl.tblPr
+    b = tblpr.makeelement(_w("w:tblBorders"), {})
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b.append(b.makeelement(_w(f"w:{side}"), {_w("w:val"): "none", _w("w:sz"): "0", _w("w:space"): "0",
+                                                 _w("w:color"): "auto"}))
+    tblpr.append(b)
+
+
 class TahunanDoc:
     """Dokumen Word dari template: halaman depan dipertahankan, bagian data disusun ulang."""
 
     FONT = "Calibri"
 
-    def __init__(self, d, figs, imgdir):
+    def __init__(self, d, figs, imgdir, redaksi=None, halaman=None):
         from docx import Document
         self.d, self.figs, self.imgdir = d, figs, imgdir
+        self.redaksi = redaksi or None
+        self.halaman = halaman or {}
         self.doc = Document(str(TEMPLATE))
         self.body = self.doc.element.body
         self.sect = self.body.find(_w("w:sectPr"))
@@ -338,7 +465,7 @@ class TahunanDoc:
         self.front = kids[:start]
         for el in kids[start:]:
             self.body.remove(el)
-        self.fig_no = 0
+        self.fig_no = 2                  # Gambar 1 dan 2 ada di bab Kondisi Geologi (template)
         self.tab_no = 0
 
     # ---------------------------------------------------------------- dasar
@@ -474,36 +601,237 @@ class TahunanDoc:
         d, y = self.d, self.d["year"]
         if y != TEMPLATE_YEAR:
             for el in self.front:
-                for t in el.iter(_w("w:t")):
-                    if t.text and re.search(r"\b20(2[6-7])\b", t.text):
-                        t.text = re.sub(r"\b(2026|2027)\b", lambda m: str(y + int(m.group(1)) - TEMPLATE_YEAR),
-                                        t.text)
+                _ganti_tahun(el, lambda t: y + t - TEMPLATE_YEAR if t in (TEMPLATE_YEAR, TEMPLATE_YEAR + 1) else t)
         md = dict(d["mag_dist"])
-        felt_part = (f"Selain itu, sebanyak {ribu(len(d['felt']))} gempabumi dirasakan masyarakat"
+        png = (f", termasuk {ribu(d['png'])} kejadian di wilayah Papua Nugini dekat perbatasan"
+               if d.get("png") else "")
+        felt_part = (f"Selain itu, {ribu(len(d['felt']))} gempabumi dilaporkan dirasakan oleh masyarakat"
                      + (f", terbanyak pada bulan {d['felt_busiest']['bulan']} ({d['felt_busiest']['n']} kejadian)."
                         if d["felt_busiest"] else "."))
-        kata = (f"Selama tahun {y}, Stasiun Geofisika Jayapura mencatat sebanyak {ribu(d['n'])} kejadian gempabumi "
-                f"di wilayah Provinsi Papua, Papua Pegunungan, dan Papua Selatan beserta laut di sekitarnya. Dari jumlah "
-                f"tersebut, gempabumi dengan magnitudo < 3 tercatat sebanyak {ribu(md.get('M < 3,0', 0))} kejadian, "
-                f"magnitudo 3 ≤ M < 5 sebanyak {ribu(md.get('3,0 ≤ M < 5,0', 0))} kejadian, dan magnitudo ≥ 5 "
-                f"sebanyak {ribu(md.get('M ≥ 5,0', 0))} kejadian. {felt_part}")
-        for el in self.front:
-            for p in el.iter(_w("w:p")):
-                if _text(p).strip().startswith(f"Selama tahun {y}") or _text(p).strip().startswith("Selama tahun 20"):
-                    _set_par_text(p, kata)
-                    break
-        # Nomor halaman Daftar Isi tidak bisa dihitung di sini: dikosongkan untuk bagian yang disusun ulang.
-        for el in self.front:
-            if el.tag != _w("w:tbl"):
+        kata = (f"Sepanjang tahun {y}, Stasiun Geofisika Kelas I Jayapura mencatat {ribu(d['n'])} kejadian gempabumi "
+                f"di wilayah Provinsi Papua, Papua Pegunungan, dan Papua Selatan beserta perairan di sekitarnya{png}. "
+                f"Gempabumi dengan magnitudo kurang dari 3 (M < 3) tercatat sebanyak {ribu(md.get('M < 3,0', 0))} "
+                f"kejadian, magnitudo 3 hingga kurang dari 5 (3 ≤ M < 5) sebanyak {ribu(md.get('3,0 ≤ M < 5,0', 0))} "
+                f"kejadian, dan magnitudo 5 atau lebih (M ≥ 5) sebanyak {ribu(md.get('M ≥ 5,0', 0))} kejadian. "
+                f"{felt_part}")
+        kepala = (self.redaksi or {}).get("kepala") or REDAKSI_BAWAAN["kepala"]
+        pengantar = next((el for el in self.front if el.tag == _w("w:tbl") and _text(el).startswith("Kata Pengantar")),
+                         None)
+        if pengantar is not None:
+            for p in pengantar.iter(_w("w:p")):
+                tx = " ".join(_own_text(p).split())
+                if tx.startswith("Puji syukur"):
+                    _set_rich_text(p, teks.PENGANTAR_PEMBUKA.format(y=y))
+                elif tx.startswith("Selama tahun") or tx.startswith("Sepanjang tahun"):
+                    _set_rich_text(p, kata)
+                elif tx.startswith("Kami menyadari"):
+                    _set_rich_text(p, teks.PENGANTAR_PENUTUP)
+                elif tx.startswith("Jayapura,"):
+                    _set_rich_text(p, re.sub(r"\s+", " ", tx))
+                elif tx.startswith("Herlambang") or tx == " ".join(TEMPLATE_KEPALA.split()):
+                    _set_rich_text(p, kepala)
+        self._ganti_teks()
+        self._rapikan_depan()
+        self._daftar_isi()
+
+    def _ganti_teks(self):
+        """Paragraf template Kondisi Geologi diganti teks suntingan (tahunan_teks.GEOLOGI; kunci terpanjang menang)."""
+        geologi = next((i for i, el in enumerate(self.front) if "Kondisi Geologi" in _text(el)), None)
+        if geologi is None:
+            return
+        for el in self.front[geologi + 1:]:
+            if el.tag != _w("w:p"):
                 continue
-            rows = el.findall(_w("w:tr"))
-            if not any(_text(r).startswith(("3Catatan", "Catatan")) or "Catatan Gempabumi" in _text(r) for r in rows):
-                continue
-            for r in rows:
-                cells = r.findall(_w("w:tc"))
-                if len(cells) >= 2 and re.fullmatch(r"\s*\d*\s*", _text(cells[0]) or ""):
-                    for t in cells[0].iter(_w("w:t")):
-                        t.text = ""
+            tx = " ".join(_own_text(el).split())
+            cocok = [(k, v) for k, v in teks.GEOLOGI if tx == k or tx.startswith(k)]
+            if cocok:
+                _set_rich_text(el, max(cocok, key=lambda kv: len(kv[0]))[1])
+
+    def _daftar_isi(self):
+        """Halaman Daftar Isi disusun ulang: tabel isi (nomor halaman dari cetak pertama, self.halaman) dan
+        susunan redaksi. Kotak teks melayang template (penyebab tumpang tindih) dibuang."""
+        from docx.enum.table import WD_TABLE_ALIGNMENT
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        from docx.shared import Pt
+        y, h = self.d["year"], self.halaman
+        body = self.body
+        kids = list(body.iterchildren())
+        try:
+            i_isi = next(i for i, el in enumerate(kids) if el.tag == _w("w:tbl") and _text(el).startswith("Daftar Isi"))
+            i_ist = next(i for i in range(i_isi + 1, len(kids)) if "Daftar Istilah" in _text(kids[i]))
+        except StopIteration:
+            return
+        for el in kids[i_isi + 1:i_ist]:
+            body.remove(el)
+        n_awal = len(list(body.iterchildren()))
+
+        def hal(key):
+            v = h.get(key) if h else None
+            return str(v) if v else ""
+
+        def isi_sel(cell, text, size=11, bold=False, color=NAVY, align="left", after=0):
+            p = cell.paragraphs[0]
+            p.alignment = {"left": WD_ALIGN_PARAGRAPH.LEFT, "right": WD_ALIGN_PARAGRAPH.RIGHT,
+                           "center": WD_ALIGN_PARAGRAPH.CENTER}[align]
+            p.paragraph_format.space_before = Pt(3)
+            p.paragraph_format.space_after = Pt(3 + after)
+            if text:
+                self._font(p.add_run(text), size, bold, color=color)
+            return p
+
+        self.para("", after=10)
+        baris = [("grup", "Pendahuluan"),
+                 ("item", "Kata Pengantar", hal("kata")), ("item", "Daftar Isi", hal("isi")),
+                 ("item", "Daftar Istilah", hal("istilah")),
+                 ("item", "Kondisi Geologi dan Tektonik Wilayah Papua", hal("geologi")),
+                 ("grup", f"Catatan Gempabumi {y}"),
+                 ("item", "Peta Seismisitas dan Statistik Gempabumi", hal("catatan")),
+                 ("item", "Gempabumi Dirasakan", hal("dirasakan")),
+                 ("item", "Gempabumi Dalam Angka", hal("angka")),
+                 ("grup", "Gempabumi Dirasakan per Bulan")]
+        for m in range(1, 7):
+            baris.append(("bulan", (BULAN[m], hal(m)), (BULAN[m + 6], hal(m + 6))))
+        t = self.doc.add_table(rows=len(baris), cols=4)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        self.fix_widths(t, [70, 22, 70, 22])
+        _tanpa_garis(t)
+        for r, b in enumerate(baris):
+            cells = t.rows[r].cells
+            if b[0] == "grup":
+                c = cells[0].merge(cells[3])
+                _arsir(c, "336666")
+                isi_sel(c, b[1].upper(), 10.5, True, "FFFFFF")
+                if r:
+                    c.paragraphs[0].paragraph_format.space_before = Pt(3)
+            elif b[0] == "item":
+                c = cells[0].merge(cells[2])
+                isi_sel(c, b[1], 11.5)
+                isi_sel(cells[3], b[2], 11.5, True, "336666", "right")
+                for c2 in (c, cells[3]):
+                    _garis_bawah(c2)
+            else:
+                for k, (nama, nomor) in enumerate(b[1:]):
+                    isi_sel(cells[2 * k], nama, 11.5)
+                    isi_sel(cells[2 * k + 1], nomor, 11.5, True, "336666", "right")
+                    _garis_bawah(cells[2 * k])
+                    _garis_bawah(cells[2 * k + 1])
+
+        red = self.redaksi or REDAKSI_BAWAAN
+        self.para("", after=14)
+        self.heading("Susunan Redaksi", 14)
+        rows = [("Penanggung Jawab", [(red.get("kepala") or REDAKSI_BAWAAN["kepala"], True),
+                                      ("Kepala Stasiun Geofisika Kelas I Jayapura", False)]),
+                ("Editor", [(red.get("editor") or "–", True)]),
+                ("Tim Redaksi", [(n, False) for n in (red.get("tim") or ["–"])])]
+        t = self.doc.add_table(rows=len(rows), cols=2)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        self.fix_widths(t, [52, 132])
+        _tanpa_garis(t)
+        for r, (label_, isi) in enumerate(rows):
+            kiri, kanan = t.rows[r].cells
+            _arsir(kiri, "EAF1F1")
+            isi_sel(kiri, label_, 11, True, "336666")
+            for k, (teks_, tebal) in enumerate(isi):
+                p = kanan.paragraphs[0] if k == 0 else kanan.add_paragraph()
+                p.paragraph_format.space_before = Pt(3 if k == 0 else 0)
+                p.paragraph_format.space_after = Pt(3 if k == len(isi) - 1 else 1)
+                self._font(p.add_run(teks_), 11 if tebal or label_ == "Tim Redaksi" else 9.5, tebal,
+                           color="262626" if tebal or label_ == "Tim Redaksi" else "595959")
+            for c in (kiri, kanan):
+                _garis_bawah(c, "FFFFFF", "single", 8)
+        self.page_break()
+        baru = list(body.iterchildren())[n_awal - 1:-1]
+        anchor = kids[i_isi]
+        for el in baru:
+            anchor.addnext(el)
+            anchor = el
+        lama = set(self.front) | set(baru)
+        self.front = [el for el in body.iterchildren() if el in lama]
+
+    def _rapikan_depan(self):
+        """Gambar geologi melayang (wrap square) dijadikan inline di atas keterangannya; spasi kosong
+        pengganjal dihapus; spasi Kata Pengantar dirapatkan agar tanda tangan muat satu halaman."""
+        from docx.enum.text import WD_ALIGN_PARAGRAPH  # noqa: F401
+        body = self.body
+
+        def kosong(el):
+            return (el.tag == _w("w:p") and not _text(el).replace("\xa0", "").strip()
+                    and el.find(".//" + _w("w:drawing")) is None and el.find(".//" + _w("w:sectPr")) is None
+                    and el.find(".//" + _w("w:pict")) is None)
+
+        geologi = next((i for i, el in enumerate(self.front) if "Kondisi Geologi" in _text(el)), None)
+        if geologi is not None:
+            for el in self.front[geologi + 1:]:
+                for anchor in list(el.iter(_w("wp:anchor"))):
+                    if anchor.find(_w("wp:wrapSquare")) is None:
+                        continue
+                    inline = anchor.makeelement(_w("wp:inline"), {"distT": "0", "distB": "0", "distL": "0",
+                                                                  "distR": "0"})
+                    for tag in ("wp:extent", "wp:effectExtent", "wp:docPr", "wp:cNvGraphicFramePr", "a:graphic"):
+                        child = anchor.find(_w(tag))
+                        if child is not None:
+                            inline.append(child)
+                    ext = inline.find(_w("wp:extent"))
+                    maks = 112 * 36000                                  # 112 mm: keterangan muat satu halaman
+                    if ext is not None and int(ext.get("cx")) > maks:
+                        f = maks / int(ext.get("cx"))
+                        cy = str(int(int(ext.get("cy")) * f))
+                        ext.set("cx", str(maks))
+                        ext.set("cy", cy)
+                        for e in inline.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}ext"):
+                            if e.get("cx"):
+                                e.set("cx", str(maks))
+                                e.set("cy", cy)
+                    anchor.getparent().replace(anchor, inline)
+                    ppr = el.find(_w("w:pPr"))
+                    if ppr is None:
+                        ppr = el.makeelement(_w("w:pPr"), {})
+                        el.insert(0, ppr)
+                    jc = ppr.find(_w("w:jc"))
+                    if jc is None:
+                        jc = ppr.makeelement(_w("w:jc"), {})
+                        ppr.append(jc)
+                    jc.set(_w("w:val"), "center")
+                    nxt = el.getnext()
+                    while nxt is not None and kosong(nxt):
+                        after = nxt.getnext()
+                        body.remove(nxt)
+                        nxt = after
+            # Paragraf kosong di akhir bab geologi (dulu pengganjal halaman) tidak diperlukan.
+            last = body.find(_w("w:sectPr")).getprevious()
+            while last is not None and kosong(last):
+                prev = last.getprevious()
+                body.remove(last)
+                last = prev
+            self.front = [el for el in self.front if el.getparent() is not None]
+        for el in self.front:
+            if el.tag == _w("w:tbl") and _text(el).startswith("Kata Pengantar"):
+                for sp in el.iter(_w("w:spacing")):
+                    if sp.get(_w("w:line")) == "360":
+                        sp.set(_w("w:line"), "276")
+                # Paragraf pertama turun sedikit agar tidak tertimpa hiasan heksagon di pojok kanan atas.
+                pembuka = next((p for p in el.iter(_w("w:p")) if _own_text(p).strip().startswith("Puji syukur")), None)
+                if pembuka is not None:
+                    sp = pembuka.find(_w("w:pPr") + "/" + _w("w:spacing"))
+                    if sp is not None:
+                        sp.set(_w("w:before"), "560")
+                # Kotak tanda tangan dilebarkan (nama Kepala UPT tidak terpotong ke baris kedua).
+                for anchor in el.iter(_w("wp:anchor")):
+                    if anchor.find(".//" + _w("w:txbxContent")) is None or "Kepala Stasiun" not in _text(anchor):
+                        continue
+                    lebar, geser = 76 * 36000, 6 * 36000
+                    ext = anchor.find(_w("wp:extent"))
+                    tambah = lebar - int(ext.get("cx"))
+                    if tambah <= 0:
+                        continue
+                    ext.set("cx", str(lebar))
+                    for e in anchor.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}ext"):
+                        if e.get("cx"):
+                            e.set("cx", str(lebar))
+                    off = anchor.find(_w("wp:positionH") + "/" + _w("wp:posOffset"))
+                    if off is not None:
+                        off.text = str(max(0, int(off.text) - min(geser, tambah)))
+                break
 
     # ---------------------------------------------------------------- isi
     def catatan(self):
@@ -516,41 +844,47 @@ class TahunanDoc:
                 run.getparent().remove(run)
         for p in box.iter(_w("w:p")):
             tx = _text(p)
-            if re.search(r"Gempabumi\s+20\d\d", tx):
-                for t in p.iter(_w("w:t")):
-                    t.text = re.sub(r"20\d\d", str(y), t.text or "")
+            if re.search(r"Gempabumi\s*20\d\d", tx) or re.fullmatch(r"\s*20\d\d\s*", tx):
+                _ganti_tahun(p, lambda _t: y)
             elif tx.startswith("Data dan informasi"):
+                png = (f", serta wilayah Papua Nugini di sekitar perbatasan ({ribu(d['png'])} kejadian)"
+                       if d.get("png") else "")
                 _set_par_text(p, (
-                    f"Data dan informasi gempabumi diperoleh dari {d['sumber_desc']} di Stasiun Geofisika Kelas I "
-                    f"Jayapura. Berdasarkan hasil monitoring selama Tahun {y}, tercatat {ribu(d['n'])} kejadian "
-                    f"gempabumi di wilayah Provinsi Papua, Papua Pegunungan, dan Papua Selatan, terdiri dari "
-                    f"{ribu(d['darat'])} episenter di darat dan {ribu(d['laut'])} episenter di laut (hingga "
-                    f"{d['laut_km']} km dari garis pantai). Selama periode tersebut, {ribu(len(d['felt']))} gempabumi "
+                    f"Data dan informasi gempabumi dalam buletin ini bersumber dari {d['sumber_desc']} Stasiun "
+                    f"Geofisika Kelas I Jayapura. Sepanjang tahun {y} tercatat {ribu(d['n'])} kejadian gempabumi di "
+                    f"wilayah Provinsi Papua, Papua Pegunungan, dan Papua Selatan beserta perairan hingga "
+                    f"{d['laut_km']} km dari garis pantai{png}, terdiri atas {ribu(d['darat'])} episenter di darat dan "
+                    f"{ribu(d['laut'])} episenter di laut. Pada periode yang sama, {ribu(len(d['felt']))} gempabumi "
                     f"dilaporkan dirasakan oleh masyarakat."))
         self.page_break()
         self._append(box)
-        self.para("", after=4)
-        self.figure("peta", f"Peta sebaran gempabumi di wilayah Papua, Papua Pegunungan, dan Papua Selatan tahun {y}.")
+        self.page_break()
+        self.figure("peta", f"Peta sebaran gempabumi di wilayah Papua, Papua Pegunungan, Papua Selatan, dan sekitarnya "
+                    f"tahun {y} (daerah abu-abu: di luar tiga provinsi).", 150)
         md = d["mag_dist"]
         if d["n"]:
             b = d["biggest"]
+            pct = [koma(100 * v / d["n"]) for _lab, v in md]
             self.para(
-                f"Berdasarkan hasil pengamatan, tercatat {ribu(d['n'])} kejadian gempabumi yang terdiri dari "
-                f"{ribu(md[0][1])} kejadian dengan magnitudo kurang dari 3 (M < 3), {ribu(md[1][1])} kejadian dengan "
-                f"magnitudo antara 3 hingga kurang dari 5 (3 ≤ M < 5), dan {ribu(md[2][1])} kejadian gempabumi dengan "
-                f"magnitudo 5 atau lebih (M ≥ 5). Magnitudo terkecil {koma(d['mag_min'])} dan terbesar "
-                f"{koma(d['mag_max'])}; gempabumi terbesar terjadi pada {b['time'][:10]} pukul {b['time'][11:19]} UTC "
-                f"di {b['location'] or b['provinsi']} dengan kedalaman {b['depth']} km. Jumlah kejadian terbanyak "
-                f"tercatat pada bulan {d['busiest']['bulan']} ({ribu(d['busiest']['n'])} kejadian).")
+                f"Berdasarkan magnitudonya, {ribu(md[0][1])} kejadian ({pct[0]}%) bermagnitudo kurang dari 3 (M < 3), "
+                f"{ribu(md[1][1])} kejadian ({pct[1]}%) bermagnitudo 3 hingga kurang dari 5 (3 ≤ M < 5), dan "
+                f"{ribu(md[2][1])} kejadian ({pct[2]}%) bermagnitudo 5 atau lebih (M ≥ 5). Magnitudo terkecil yang "
+                f"tercatat adalah {koma(d['mag_min'])} dan terbesar {koma(d['mag_max'])}. Gempabumi terbesar terjadi "
+                f"pada {waktu_wit(b['time'])}, berlokasi {arah_rapi(b['location']) or b['provinsi']}, dengan "
+                f"kedalaman {b['depth']} km. Aktivitas tertinggi terjadi pada bulan {d['busiest']['bulan']} dengan "
+                f"{ribu(d['busiest']['n'])} kejadian.")
         else:
             self.para(f"Tidak ada gempabumi tercatat di wilayah buletin pada tahun {y} dari sumber {d['sumber_desc']}.")
+        self.page_break()
         self.figure("mag", f"Grafik distribusi dan persentase gempabumi berdasarkan magnitudo tahun {y}.", 165)
         dd = d["depth_dist"]
         if d["n"]:
+            dalam = (f"{ribu(dd[2][1])} kejadian ({koma(100 * dd[2][1] / d['n'])}%) gempabumi dalam (> 300 km)"
+                     if dd[2][1] else "tidak ada gempabumi dalam (> 300 km)")
             self.para(
                 f"Berdasarkan kedalamannya, {ribu(dd[0][1])} kejadian ({koma(100 * dd[0][1] / d['n'])}%) merupakan "
-                f"gempabumi dangkal (< 60 km), {ribu(dd[1][1])} kejadian menengah (60–300 km), dan {ribu(dd[2][1])} "
-                f"kejadian dalam (> 300 km).")
+                f"gempabumi dangkal (< 60 km), {ribu(dd[1][1])} kejadian ({koma(100 * dd[1][1] / d['n'])}%) gempabumi "
+                f"menengah (60–300 km), dan {dalam}.")
         self.figure("depth", f"Grafik distribusi dan persentase gempabumi berdasarkan kedalaman tahun {y}.", 165)
 
     def dirasakan(self):
@@ -558,30 +892,31 @@ class TahunanDoc:
         self.page_break()
         self.heading("GEMPABUMI DIRASAKAN", 15, fill="4472C4")
         felt = d["felt"]
-        self.figure("peta_felt", f"Peta gempabumi dirasakan tahun {y} (nomor sesuai urutan pada daftar bulanan).")
+        self.figure("peta_felt", f"Peta gempabumi dirasakan tahun {y} (nomor sesuai urutan pada daftar bulanan).", 100)
         if felt:
             s = d["felt_strongest"]
             mmi = (f", dengan intensitas maksimum skala {d['felt_mmi_max_romawi']} MMI"
                    if d["felt_mmi_max"] else "")
             self.para(
-                f"Jumlah gempabumi yang dirasakan oleh masyarakat di wilayah buletin sebanyak {ribu(len(felt))} "
-                f"kejadian{mmi}. Gempabumi dirasakan terkuat berkekuatan M{koma(s['mag'])} pada {s['tanggal']} {y} "
-                f"pukul {s['time_wit'][11:16]} WIT, berlokasi {s['lokasi']}"
-                + (f", dirasakan {s['dirasakan']}." if s["dirasakan"] else ".")
+                f"Sepanjang tahun {y}, {ribu(len(felt))} gempabumi di wilayah buletin dilaporkan dirasakan oleh "
+                f"masyarakat{mmi}. Gempabumi dirasakan terkuat bermagnitudo {koma(s['mag'])} terjadi pada "
+                f"{s['tanggal']} {y} pukul {s['time_wit'][11:16].replace(':', '.')} WIT, berlokasi "
+                f"{arah_rapi(s['lokasi'])}"
+                + (f", dan dirasakan dengan intensitas {s['dirasakan']}." if s["dirasakan"] else ".")
                 + (f" Gempabumi dirasakan terbanyak terjadi pada bulan {d['felt_busiest']['bulan']} "
                    f"({d['felt_busiest']['n']} kejadian)." if d["felt_busiest"] else "")
-                + (f" Seluruh data dirasakan di menu Shakemap tahun ini: {d['felt_total']} kejadian; yang lain berada "
-                   f"di luar wilayah buletin." if d["felt_total"] > len(felt) else ""))
+                + (f" Dari {d['felt_total']} gempabumi dirasakan yang tercatat di menu Shakemap tahun ini, "
+                   f"{d['felt_total'] - len(felt)} kejadian lainnya berada di luar wilayah buletin."
+                   if d["felt_total"] > len(felt) else ""))
         else:
             self.para(f"Tidak ada gempabumi dirasakan di wilayah buletin pada tahun {y}.")
-        self.figure("felt_bulan", f"Grafik jumlah gempabumi dirasakan per bulan tahun {y}.", 165)
+        self.figure("felt_bulan", f"Grafik jumlah gempabumi dirasakan per bulan tahun {y}.", 128)
 
     def dalam_angka(self):
         d, y = self.d, self.d["year"]
         self.page_break()
         for el in self.angka_title:
-            for t in el.iter(_w("w:t")):
-                t.text = re.sub(r"\b20\d\d\b", str(y), t.text or "")
+            _ganti_tahun(el, lambda _t: y)
             self._append(el)
         self.para("", after=6)
         bulan = BULAN[1:]
@@ -589,7 +924,7 @@ class TahunanDoc:
                    [[i + 1, bulan[i], ribu(d["month"][i]), d["felt_bulan"][i]] for i in range(12)],
                    [12, 40, 30, 30], f"Jumlah kejadian gempabumi per bulan tahun {y}",
                    total=["", "Jumlah", ribu(d["n"]), len(d["felt"])], align_left=(1,))
-        self.figure("bulan", f"Grafik jumlah gempabumi per bulan tahun {y}.", 165)
+        self.figure("bulan", f"Grafik jumlah gempabumi per bulan tahun {y}.", 150)
         self.page_break()
         mb = d["mag_bulan"]
         self.table(["No", "Bulan"] + [lab for lab, _lo, _hi in MAG_BULAN] + ["Jumlah"],
@@ -597,7 +932,7 @@ class TahunanDoc:
                     for i in range(12)],
                    [12, 34, 24, 24, 24, 24, 24], "Jumlah kejadian gempabumi per bulan berdasarkan magnitudo",
                    total=["", "Jumlah"] + [ribu(sum(r)) for r in mb] + [ribu(d["n"])], align_left=(1,))
-        self.figure("mag_bulan", "Histogram jumlah gempabumi per bulan berdasarkan magnitudo.", 165)
+        self.figure("mag_bulan", "Histogram jumlah gempabumi per bulan berdasarkan magnitudo.", 160)
         self.page_break()
         db = d["depth_bulan"]
         self.table(["No", "Bulan", "Dangkal (< 60 km)", "Menengah (60–300 km)", "Dalam (> 300 km)", "Jumlah"],
@@ -605,11 +940,11 @@ class TahunanDoc:
                    [12, 34, 32, 34, 32, 24], "Jumlah gempabumi per bulan berdasarkan kedalaman",
                    total=["", "Jumlah"] + [ribu(sum(r)) for r in db] + [ribu(d["n"])], align_left=(1,),
                    header_fill="BF8F00", band="FFF2CC")
-        self.figure("depth_bulan", "Histogram jumlah gempabumi per bulan berdasarkan kedalaman.", 165)
-        self.table(["Provinsi", "Episenter darat", f"Episenter laut (≤ {d['laut_km']} km)", "Jumlah"],
+        self.figure("depth_bulan", "Histogram jumlah gempabumi per bulan berdasarkan kedalaman.", 160)
+        self.table(["Wilayah", "Episenter darat", f"Episenter laut (≤ {d['laut_km']} km)", "Jumlah"],
                    [[p["nama"], ribu(p["darat"]), ribu(p["laut"]), ribu(p["total"])] for p in d["provinsi"]],
-                   [50, 36, 44, 30], f"Jumlah gempabumi per provinsi tahun {y} (episenter laut dicatat pada provinsi "
-                   f"dengan garis pantai terdekat)",
+                   [50, 36, 44, 30], f"Jumlah gempabumi per wilayah tahun {y} (episenter laut dicatat pada wilayah "
+                   f"dengan garis pantai terdekat; Papua Nugini sampai {koma(wilayah.PNG_BUJUR_TIMUR)}° BT)",
                    total=["Jumlah", ribu(d["darat"]), ribu(d["laut"]), ribu(d["n"])], align_left=(0,))
 
     def bulanan(self):
@@ -627,35 +962,59 @@ class TahunanDoc:
                 self.para(f"Tidak ada gempabumi dirasakan di wilayah buletin pada bulan {BULAN[m]} {y}.", after=14)
                 continue
             self.para(f"Gempabumi dirasakan bulan {BULAN[m]} {y}: {len(rows)} kejadian.", after=4)
-            self.table(["No", "Waktu (WIT)", "Lintang", "Bujur", "M", "Kedalaman (km)", "Lokasi",
+            self.table(["No", "Waktu (WIT)", "Lintang", "Bujur", "M", "Dalam (km)", "Lokasi",
                         "Dirasakan (MMI)"],
                        [[f["no"], f"{f['time_wit'][8:10]}-{f['time_wit'][5:7]} {f['time_wit'][11:19]}",
                          f"{koma(abs(f['lat']), 2)}° {'LS' if f['lat'] < 0 else 'LU'}", f"{koma(f['lon'], 2)}° BT",
                          koma(f["mag"]), f["depth"], f["lokasi"], f["dirasakan"] or "–"] for f in rows],
-                       [9, 22, 17, 18, 9, 16, 44, 49], size=8, align_left=(6, 7))
+                       [9, 20, 17, 19, 10, 15, 46, 48], size=8, align_left=(6, 7))
             imgs = [f for f in rows if self.figs.get(f"shakemap_{f['no']}")]
-            for i in range(0, len(imgs), 2):
-                pair = imgs[i:i + 2]
-                t = self.doc.add_table(rows=1, cols=2)
+            per_baris = 3
+            for i in range(0, len(imgs), per_baris):
+                pair = imgs[i:i + per_baris]
+                t = self.doc.add_table(rows=1, cols=per_baris)
                 t.alignment = WD_TABLE_ALIGNMENT.CENTER
-                self.fix_widths(t, [91, 91])
-                for c_i in range(2):
+                self.fix_widths(t, [60.6] * per_baris)
+                trpr = t.rows[0]._tr.get_or_add_trPr()
+                trpr.append(trpr.makeelement(_w("w:cantSplit"), {}))
+                for c_i in range(per_baris):
                     cell = t.cell(0, c_i)
-                    cell.width = Mm(91)
                     p = cell.paragraphs[0]
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     if c_i >= len(pair):
                         continue
                     f = pair[c_i]
-                    p.add_run().add_picture(str(self.imgdir / self.figs[f"shakemap_{f['no']}"]), width=Mm(86))
+                    p.add_run().add_picture(str(self.imgdir / self.figs[f"shakemap_{f['no']}"]), width=Mm(52))
                     self.fig_no += 1
                     cap = cell.add_paragraph()
                     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     cap.paragraph_format.space_after = Pt(8)
                     jenis = "Shakemap" if f["is_shakemap"] else "Peta lokasi"
                     self._font(cap.add_run(f"Gambar {self.fig_no}. {jenis} gempabumi {f['tanggal']} {y} "
-                                           f"M{koma(f['mag'])} (no. {f['no']})"), 8.5, italic=True)
+                                           f"M{koma(f['mag'])} (no. {f['no']})"), 7.5, italic=True)
             self.para("", after=6)
+
+    def _pindah_page_break(self):
+        """Paragraf yang isinya hanya page break dibuang; elemen sesudahnya diberi pageBreakBefore. Paragraf
+        pemisah bisa jatuh ke halaman baru bila halaman sebelumnya pas penuh, menyisakan halaman kosong."""
+        for p in list(self.body.iterchildren(_w("w:p"))):
+            brs = list(p.iter(_w("w:br")))
+            if (len(brs) != 1 or brs[0].get(_w("w:type")) != "page" or _text(p).strip()
+                    or p.find(".//" + _w("w:drawing")) is not None or p.find(".//" + _w("w:sectPr")) is not None):
+                continue
+            nxt = p.getnext()
+            target = nxt
+            if nxt is not None and nxt.tag == _w("w:tbl"):
+                target = next(nxt.iter(_w("w:p")), None)
+            if target is None or target.tag != _w("w:p"):
+                continue
+            ppr = target.find(_w("w:pPr"))
+            if ppr is None:
+                ppr = target.makeelement(_w("w:pPr"), {})
+                target.insert(0, ppr)
+            pos = sum(1 for e in ppr if e.tag in (_w("w:pStyle"), _w("w:keepNext"), _w("w:keepLines")))
+            ppr.insert(pos, ppr.makeelement(_w("w:pageBreakBefore"), {}))
+            self.body.remove(p)
 
     def _drop_orphan_images(self):
         """Gambar template yang tidak dipakai lagi (grafik lama) dibuang dari paket Word."""
@@ -671,12 +1030,41 @@ class TahunanDoc:
         self.dirasakan()
         self.dalam_angka()
         self.bulanan()
+        self._pindah_page_break()
         self._drop_orphan_images()
         self.doc.save(str(path))
 
 
-def build_docx(d, figs, imgdir, path):
-    TahunanDoc(d, figs, imgdir).save(path)
+def build_docx(d, figs, imgdir, path, redaksi=None, halaman=None):
+    TahunanDoc(d, figs, imgdir, redaksi, halaman).save(path)
+
+
+def halaman_bagian(pdf_path, year):
+    """Halaman awal tiap entri Daftar Isi dari teks PDF (pdftotext): {'kata', 'isi', 'istilah', 'geologi',
+    'catatan', 'dirasakan', 'angka', 1..12: hal}. Halaman fisik = nomor 'Hal' di kaki halaman. Halaman Daftar Isi
+    sendiri memuat judul yang sama, jadi pencarian judul lain dimulai sesudahnya."""
+    proc = subprocess.run(["pdftotext", str(pdf_path), "-"], capture_output=True, text=True, timeout=120)
+    pages = [[" ".join(ln.split()) for ln in pg.splitlines() if ln.strip()] for pg in proc.stdout.split("\f")]
+    out = {}
+
+    def cari(key, judul, mulai, syarat=None):
+        for i in range(mulai, len(pages) + 1):
+            if judul in pages[i - 1] and (syarat is None or syarat(pages[i - 1])):
+                out[key] = i
+                return i
+        return None
+
+    cari("kata", "Kata Pengantar", 1)
+    isi = cari("isi", "Daftar Isi", 1) or 0
+    cari("istilah", "Daftar Istilah", isi + 1)
+    cari("geologi", "Kondisi Geologi", isi + 1)
+    catatan = cari("catatan", "Catatan", isi + 1, lambda ls: any(ln.startswith("Data dan informasi") for ln in ls))
+    if catatan:
+        cari("dirasakan", "GEMPABUMI DIRASAKAN", catatan)
+        cari("angka", "Dalam Angka", catatan)
+        for m in range(1, 13):
+            cari(m, f"{BULAN[m]} {year}", catatan + 1)
+    return out
 
 
 def docx_to_pdf(docx_path, pdf_path):
@@ -696,7 +1084,7 @@ def docx_to_pdf(docx_path, pdf_path):
 
 
 # --------------------------------------------------------------------- utama
-def build(year, sumber, laut_km):
+def build(year, sumber, laut_km, redaksi=None):
     """Bangun edisi; selalu meninggalkan status.json ready/error. Mengembalikan True bila berhasil."""
     outdir = edisi_dir(year, sumber, laut_km)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -712,20 +1100,28 @@ def build(year, sumber, laut_km):
         figs = make_figures(d, outdir, warn, on_step=step)
         if year == datetime.date.today().year:
             warn.append(f"Tahun {year} belum berakhir: data sampai {datetime.date.today():%d-%m-%Y}.")
-        warn.append("Nomor halaman Daftar Isi untuk bagian data dikosongkan; isi setelah penyuntingan akhir.")
         d["_figs"] = figs
         builder.write_json(outdir / "data.json", {k: v for k, v in d.items() if k != "events_map"})
         step("Menyusun dokumen Word")
-        build_docx(d, figs, outdir / "img", outdir / DOCX_NAME)
+        build_docx(d, figs, outdir / "img", outdir / DOCX_NAME, redaksi)
         step("Mencetak PDF")
         try:
             docx_to_pdf(outdir / DOCX_NAME, outdir / PDF_NAME)
+            # Cetak kedua: nomor halaman Daftar Isi diisi dari hasil cetak pertama (tata letak tidak berubah).
+            halaman = halaman_bagian(outdir / PDF_NAME, year)
+            if halaman:
+                step("Mengisi nomor halaman Daftar Isi")
+                build_docx(d, figs, outdir / "img", outdir / DOCX_NAME, redaksi, halaman)
+                docx_to_pdf(outdir / DOCX_NAME, outdir / PDF_NAME)
+            else:
+                warn.append("Nomor halaman Daftar Isi tidak terbaca dari PDF; isi manual di berkas Word.")
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
             logger.warning("Buletin tahunan %s: PDF gagal: %s", d["label"], exc)
             (outdir / PDF_NAME).unlink(missing_ok=True)
             warn.append(f"PDF tidak bisa dibuat ({str(exc)[:200]}); unduh versi Word.")
         set_status(year, sumber, laut_km, state="ready", step="Selesai", warnings=warn,
-                   finished=timezone.now().isoformat(), n=d["n"], felt=len(d["felt"]))
+                   finished=timezone.now().isoformat(), n=d["n"], felt=len(d["felt"]),
+                   redaksi=redaksi or REDAKSI_BAWAAN)
         return True
     except Exception as exc:                      # noqa: BLE001 — status error untuk halaman
         logger.exception("Buletin tahunan %s gagal", edisi_key(year, sumber, laut_km))

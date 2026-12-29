@@ -16,7 +16,7 @@ def build_lapbul_datin(year, month):
 
 
 @shared_task
-def build_buletin_tahunan(year, sumber, laut_km):
+def build_buletin_tahunan(year, sumber, laut_km, redaksi=None):
     """Siapkan Buletin Tahunan Gempa (Word + PDF). Lihat buletin/tahunan.py."""
     from .tahunan import build
-    return build(year, sumber, laut_km)
+    return build(year, sumber, laut_km, redaksi)

@@ -10,6 +10,8 @@ input.json:
   faults, subduction         path berkas .js/.geojson (opsional)
   boundaries                 path GeoJSON batas wilayah (poligon, opsional; Buletin Tahunan Gempa)
   boundaries_label           teks legenda batas wilayah
+  mask_outside               true: daratan di luar poligon `boundaries` digambar abu-abu (relief tetap terbaca)
+  outside_label              teks legenda daerah abu-abu
   source_label               teks sumber data gempabumi
   felt_only                  true: peta gempabumi dirasakan saja (Lapbul Datin), bintang diberi label
 
@@ -76,15 +78,41 @@ def main(inp, out):
     span = max(region[1] - region[0], region[3] - region[2])
     res = "30s" if span <= 6 else "01m" if span <= 20 else "02m"
     relief = pygmt.datasets.load_earth_relief(resolution=res, region=region)
-    pygmt.makecpt(cmap="dem2", series=[0, 5000])
-    fig.grdimage(relief, region=region, projection=proj, shading="+a315+nt0.7", cmap=True,
-                 frame=["WSne", "xa2f1", "ya2f1"])
+    masked = None
+    if cfg.get("mask_outside") and cfg.get("boundaries"):
+        poly = tmp / "mask.gmt"
+        if write_lines(load_geojson(cfg["boundaries"]), poly, region):
+            mask = pygmt.grdmask(data=str(poly), region=region, spacing=res, outside="NaN", edge=1, inside=1)
+            # Nama dimensi grdmask (x/y) berbeda dengan relief (lon/lat): samakan dulu sebelum disejajarkan.
+            mask = mask.rename({a: b for a, b in zip(mask.dims, relief.dims)})
+            mask = mask.reindex({dim: relief[dim] for dim in relief.dims}, method="nearest", tolerance=0.05)
+            masked = relief.where(mask.notnull())
+    if masked is not None:
+        # Satu grid, satu CPT gabungan: di dalam wilayah warna dem2 (0..5000 m), di luar wilayah elevasi digeser
+        # +GESER dan diwarnai abu-abu. Bayangan bukit dari relief asli sehingga bentuk medan tetap terbaca.
+        GESER = 20000
+        gabung = masked.fillna(relief.clip(min=-500) + GESER)
+        pygmt.makecpt(cmap="dem2", series=[0, 5000], output=str(tmp / "dem.cpt"))
+        pygmt.makecpt(cmap="gray", series=[GESER - 3000, GESER + 6000], reverse=True, output=str(tmp / "abu.cpt"))
+        def isi(path):
+            return [ln for ln in path.read_text().splitlines() if ln.strip() and not ln.startswith(("#", "B", "F", "N"))]
+        cpt = tmp / "gabung.cpt"
+        bfn = [ln for ln in (tmp / "dem.cpt").read_text().splitlines() if ln.startswith(("B", "F", "N"))]
+        celah = f"5000 white {GESER - 3000} white"                  # CPT tidak boleh berlubang; nilai ini tak terpakai
+        cpt.write_text("\n".join(isi(tmp / "dem.cpt") + [celah] + isi(tmp / "abu.cpt") + bfn) + "\n")
+        shade = pygmt.grdgradient(grid=relief, azimuth=315, normalize="t0.7")
+        fig.grdimage(gabung, region=region, projection=proj, shading=shade, cmap=str(cpt),
+                     frame=["WSne", "xa2f1", "ya2f1"])
+    else:
+        pygmt.makecpt(cmap="dem2", series=[0, 5000])
+        fig.grdimage(relief, region=region, projection=proj, shading="+a315+nt0.7", cmap=True,
+                     frame=["WSne", "xa2f1", "ya2f1"])
     fig.coast(water=SEA, shorelines="0.25p,gray30", borders="1/0.6p,black,-", resolution="h")
     fig.text(position="TC", text=cfg.get("title", ""), offset="0c/0.75c", no_clip=True,
              font="14p,Helvetica-Bold,black", justify="BC")
 
     files = {}
-    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black"), ("boundaries", "1.1p,blue3,-")):
+    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black"), ("boundaries", "1.3p,red")):
         if cfg.get(key):
             p = tmp / f"{key}.gmt"
             if write_lines(load_geojson(cfg[key]), p, region):
@@ -152,7 +180,9 @@ def main(inp, out):
     if "subduction" in files:
         rows.append("S 0.3c - 0.5c - 1.6p,purple 0.7c Zona subduksi")
     if "boundaries" in files:
-        rows.append(f"S 0.3c - 0.5c - 1.1p,blue3,- 0.7c {cfg.get('boundaries_label') or 'Batas wilayah'}")
+        rows.append(f"S 0.3c - 0.5c - 1.3p,red 0.7c {cfg.get('boundaries_label') or 'Batas wilayah'}")
+        if masked is not None:
+            rows.append(f"S 0.3c r 0.45c/0.3c gray70 0.3p,gray40 0.7c {cfg.get('outside_label') or 'Di luar wilayah'}")
     leg.write_text("\n".join(rows) + "\n")
     fig.legend(spec=str(leg), position="jBL+o0.3c/0.3c+w5.2c", box="+gwhite@10+p0.4p,gray40+r")
 

@@ -31,10 +31,16 @@ class WilayahTest(TestCase):
         self.assertEqual(self.p.bagi(-0.70, 136.10), ("Papua", "laut"))              # utara Biak
         self.assertEqual(self.p.bagi(-9.30, 140.20), ("Papua Selatan", "laut"))      # Laut Arafura
 
+    def test_papua_nugini(self):
+        self.assertEqual(self.p.bagi(-2.68, 141.30), (wilayah.PNG, "darat"))    # Vanimo
+        self.assertEqual(self.p.bagi(-6.10, 141.60), (wilayah.PNG, "darat"))    # pedalaman Western Province
+        self.assertEqual(self.p.bagi(-2.30, 141.80), (wilayah.PNG, "laut"))     # laut utara Vanimo
+        self.assertEqual(self.p.bagi(-2.60, 140.62), ("Papua", "darat"))        # Abepura (Jayapura) tetap Papua
+
     def test_di_luar_wilayah(self):
         self.assertIsNone(self.p.bagi(-0.86, 134.06))     # Manokwari (darat Papua Barat)
         self.assertIsNone(self.p.bagi(-3.37, 135.50))     # Nabire (darat Papua Tengah)
-        self.assertIsNone(self.p.bagi(-2.68, 141.40))     # Vanimo, PNG
+        self.assertIsNone(self.p.bagi(-3.55, 143.63))     # Wewak, PNG: di timur tepi peta buletin
         self.assertIsNone(self.p.bagi(1.80, 140.00))      # Samudra Pasifik > 100 km dari pantai
         self.assertIsNone(self.p.bagi("x", None))
 
@@ -90,7 +96,7 @@ class CollectTest(TestCase):
             d = tahunan.collect(2026, "qc", 100)
         self.assertEqual((d["n_sumber"], d["n"], d["darat"], d["laut"]), (4, 3, 2, 1))
         self.assertEqual(d["month"][:3], [2, 0, 1])
-        self.assertEqual([p["total"] for p in d["provinsi"]], [2, 1, 0])
+        self.assertEqual([p["total"] for p in d["provinsi"]], [2, 1, 0, 0])   # + Papua Nugini
         self.assertEqual(dict(d["mag_dist"]), {"M < 3,0": 1, "3,0 ≤ M < 5,0": 1, "M ≥ 5,0": 1})
         self.assertEqual([r[0] for r in d["mag_bulan"]], [1, 0, 0, 1])
         self.assertEqual([r[2] for r in d["depth_bulan"]], [0, 0, 1])
@@ -112,13 +118,13 @@ class DocxTest(TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
 
-    def _build(self, year):
+    def _build(self, year, **kw):
         from docx import Document
         with mock.patch.object(tahunan, "_events", return_value=[dict(e, time=f"{year}" + e["time"][4:])
                                                                 for e in _events()]):
             d = tahunan.collect(year, "integrasi", 100)
         figs = {"bulan": tahunan.figures.month_bars(self.tmp / "per-bulan.png", d["month"], "#8EA9C9")}
-        tahunan.build_docx(d, figs, self.tmp, self.tmp / "b.docx")
+        tahunan.build_docx(d, figs, self.tmp, self.tmp / "b.docx", **kw)
         doc = Document(str(self.tmp / "b.docx"))
         text = "\n".join(t.text or "" for t in doc.element.body.iter(tahunan._w("w:t")))
         return doc, text
@@ -127,7 +133,11 @@ class DocxTest(TestCase):
         doc, text = self._build(2026)
         self.assertIn("Kata Pengantar", text)                              # halaman depan dari template
         self.assertIn("Kondisi Geologi", text)
-        self.assertIn("mencatat sebanyak 3 kejadian gempabumi", text)      # Kata Pengantar diperbarui
+        self.assertIn("mencatat 3 kejadian gempabumi", text)               # Kata Pengantar diperbarui
+        self.assertIn("kritik dan saran yang membangun", text)             # teks suntingan
+        self.assertIn("Zona Sesar Wapoga", text)                           # ejaan nama sesar diperbaiki
+        self.assertNotIn("Waipoga", text)
+        self.assertNotIn("S,Si", text)
         self.assertNotIn("4.512", text)                                    # angka template lama tidak tersisa
         self.assertIn("Gempabumi Dalam Angka".split()[0], text)
         for bulan in ("Januari 2026", "Desember 2026"):
@@ -139,12 +149,41 @@ class DocxTest(TestCase):
         images = [p.partname for p in doc.part.package.iter_parts() if "image" in p.content_type]
         self.assertNotIn("/word/media/image21.png", images)
 
+    def test_redaksi_dan_daftar_isi(self):
+        doc, text = self._build(2026, redaksi={"kepala": "Lidya N. Hutapea, S.Si",
+                                               "editor": "Alif Muhammad Annabal, S.Tr.Inst, M.Sc",
+                                               "tim": ["Rivaldo Marcelino Sihombing, S.Tr.Inst"]},
+                                halaman={"kata": 1, "catatan": 12, "dirasakan": 14, 1: 21, 12: 39})
+        self.assertIn("Alif Muhammad Annabal", text)
+        self.assertIn("Rivaldo Marcelino Sihombing", text)
+        self.assertNotIn("Achmad Prasetia Budi", text)                    # redaksi template dibuang
+        self.assertNotIn("Herlambang", text)                              # Kepala UPT dari pilihan
+        self.assertEqual(text.count("Lidya N. Hutapea, S.Si"), 3)          # tanda tangan (2 salinan) + redaksi
+        toc = next(t for t in doc.tables if "PENDAHULUAN" in t.cell(0, 0).text)
+        sel = [c.text.strip() for r in toc.rows for c in r.cells]
+        nomor = {sel[k]: sel[k + 1] for k in range(0, len(sel) - 1)}
+        self.assertEqual(nomor["Kata Pengantar"], "1")
+        self.assertEqual(nomor["Peta Seismisitas dan Statistik Gempabumi"], "12")
+        self.assertEqual(nomor["Gempabumi Dirasakan"], "14")
+        self.assertEqual((nomor["Januari"], nomor["Desember"], nomor["Juni"]), ("21", "39", ""))
+        # Kotak teks melayang lama di halaman Daftar Isi tidak ada lagi.
+        self.assertNotIn("Ketua Tim Kerja Observasi", text)
+
+    def test_nama_rapi(self):
+        self.assertEqual(tahunan.nama_rapi("JAMBARI, S.Tr, M.Si"), "Jambari, S.Tr, M.Si")
+        self.assertEqual(tahunan.nama_rapi(" LIDYA  N. HUTAPEA "), "Lidya N. Hutapea")
+
     def test_tahun_lain(self):
         _doc, text = self._build(2025)
         self.assertIn("Catatan", text)
         self.assertIn("Januari 2025", text)
-        self.assertIn("Selama tahun 2025", text)
-        self.assertNotIn("Januari 2026", text)
+        self.assertIn("Sepanjang tahun 2025", text)
+        self.assertIn("Jayapura, 4 Januari 2026", text)                  # tanggal terbit = tahun berikutnya
+        flat = text.replace("\n", "")
+        self.assertIn("Gempabumi 2025", flat)                              # judul Catatan (run terpecah)
+        self.assertNotIn("Gempabumi 2026", flat)
+        self.assertNotIn("tahun 2026", flat.lower())
+        self.assertNotIn("\nJanuari 2026\n", text)                       # judul bulanan ikut tahun edisi
 
 
 @override_settings(PRIVATE_MEDIA_ROOT=tempfile.mkdtemp(prefix="bt-test-"))
@@ -174,7 +213,7 @@ class ViewTest(TestCase):
         self.assertRedirects(r, reverse("buletin:tahunan_index"))
         with mock.patch("buletin.tasks.build_buletin_tahunan.delay") as delay:
             r = self.client.post(url, {"year": 2026, "sumber": "qc", "laut_km": 100})
-        delay.assert_called_once_with(2026, "qc", 100)
+        delay.assert_called_once_with(2026, "qc", 100, None)
         self.assertRedirects(r, reverse("buletin:tahunan_pratinjau", args=[2026, "qc", 100]),
                              fetch_redirect_response=False)
         self.assertEqual(tahunan.status(2026, "qc", 100)["state"], "building")
@@ -182,6 +221,26 @@ class ViewTest(TestCase):
         self.assertContains(r, 'name="sumber" value="qc"')                 # halaman proses
         r = self.client.get(reverse("buletin:tahunan_unduh", args=[2026, "qc", 100, "pdf"]))
         self.assertEqual(r.status_code, 404)
+
+    def test_redaksi_dipilih(self):
+        from jadwal.models import Pegawai
+        ed = Pegawai.objects.create(nama="JAMBARI, S.Tr, M.Si", jabatan="PMG Muda", urutan=1, nip="1")
+        a = Pegawai.objects.create(nama="RICHARD MILHOUS PANGKALI, S.Tr.Geof", jabatan="PMG Pertama", urutan=2, nip="2")
+        b = Pegawai.objects.create(nama="GREGORIUS JUAN P. P. HALAWA, S.Tr.Geof", jabatan="PMG Pertama", urutan=3, nip="3")
+        r = self.client.get(reverse("buletin:tahunan_index"))
+        self.assertContains(r, 'name="editor"')
+        self.assertContains(r, f'value="{ed.pk}" selected')               # bawaan dari susunan redaksi 2026
+        self.assertContains(r, f'value="{a.pk}" checked')                 # cocok lewat nama depan
+        with mock.patch("buletin.tasks.build_buletin_tahunan.delay") as delay:
+            self.client.post(reverse("buletin:tahunan_siapkan"),
+                             {"year": 2026, "sumber": "qc", "laut_km": 100, "editor": a.pk, "tim": [b.pk, ed.pk]})
+        redaksi = {"kepala": tahunan.REDAKSI_BAWAAN["kepala"], "editor": "Richard Milhous Pangkali, S.Tr.Geof",
+                   "tim": ["Gregorius Juan P. P. Halawa, S.Tr.Geof", "Jambari, S.Tr, M.Si"]}
+        delay.assert_called_once_with(2026, "qc", 100, redaksi)
+        self.assertEqual(tahunan.status(2026, "qc", 100)["redaksi"], redaksi)
+        r = self.client.get(reverse("buletin:tahunan_index"))
+        self.assertContains(r, f'<option value="{a.pk}" selected')        # pilihan terakhir dipakai lagi
+        self.assertNotContains(r, f'value="{a.pk}" checked')
 
     def test_pilihan_tidak_valid(self):
         for args in ([2026, "xx", 100], [2026, "qc", 75], [2019, "qc", 100]):

@@ -1,13 +1,17 @@
-"""Wilayah Buletin Tahunan Gempa: tiga provinsi (Papua, Papua Pegunungan, Papua Selatan) beserta lautnya.
+"""Wilayah Buletin Tahunan Gempa: tiga provinsi (Papua, Papua Pegunungan, Papua Selatan) beserta lautnya,
+ditambah wilayah Papua Nugini (PNG) di sekitar perbatasan.
 
 Batas darat: shapefile batas provinsi (SHP_Papua_3_Provinsi), disederhanakan dan disimpan di
 buletin/data/wilayah_buletin_tahunan.geojson oleh `manage.py impor_wilayah_buletin <zip|folder>`.
 
 Pembagian kejadian (lihat `Pembagi.bagi`):
   1. Episenter di dalam salah satu dari tiga provinsi → provinsi itu (darat).
-  2. Episenter di daratan tetangga (Papua Tengah, Papua Barat, Papua Barat Daya; batas dari
-     batas_provinsi_papua.js lewat buletin.sesar) atau di sisi PNG garis batas RI–PNG → tidak masuk.
-  3. Selain itu dianggap di laut: masuk bila jarak ke garis pantai tiga provinsi ≤ `laut_km` dan
+  2. Episenter di sisi PNG garis batas RI–PNG, sampai bujur PNG_BUJUR_TIMUR (tepi timur peta buletin) →
+     "Papua Nugini": darat bila di daratan PNG (data/png_darat.geojson, GMT DCW), laut bila ≤ `laut_km`
+     dari pantai PNG. Lebih ke timur → tidak masuk.
+  3. Episenter di daratan tetangga (Papua Tengah, Papua Barat, Papua Barat Daya; batas dari
+     batas_provinsi_papua.js lewat buletin.sesar) → tidak masuk.
+  4. Selain itu dianggap di laut: masuk bila jarak ke garis pantai tiga provinsi ≤ `laut_km` dan
      tidak lebih dekat ke daratan provinsi tetangga (laut dibagi menurut daratan terdekat, mis. di
      Teluk Cenderawasih). Kejadian laut dicatat pada provinsi terdekat.
 """
@@ -20,8 +24,12 @@ from django.contrib.gis.geos import GEOSGeometry, Point, Polygon
 from django.contrib.gis.geos.prepared import PreparedGeometry  # noqa: F401  (tipe hasil .prepared)
 
 DATA = Path(__file__).resolve().parent / "data" / "wilayah_buletin_tahunan.geojson"
+PNG_DATA = Path(__file__).resolve().parent / "data" / "png_darat.geojson"
+PNG = "Papua Nugini"
+PNG_BUJUR_TIMUR = 142.6          # sama dengan tepi timur peta buletin (tahunan.PETA_REGION)
 PNG_BORDER = Path(__file__).resolve().parents[1] / "repository" / "static" / "repository" / "js" / "batasinapng.js"
 PROVINSI = ["Papua", "Papua Pegunungan", "Papua Selatan"]
+WILAYAH = PROVINSI + [PNG]       # urutan baris tabel per wilayah
 TETANGGA = ["Papua Tengah", "Papua Barat", "Papua Barat Daya"]
 LAUT_KM_PILIHAN = [50, 100, 150, 200]
 LAUT_KM_BAWAAN = 100
@@ -88,6 +96,10 @@ class Pembagi:
         self.other_land = [g.prepared for g in others]
         self.other_land_m = [_to_m(g) for g in others]
         self.png = _png_side().prepared
+        png_land = GEOSGeometry(json.dumps(json.loads(PNG_DATA.read_text(encoding="utf-8"))["features"][0]["geometry"]),
+                                srid=4326)
+        self.png_land = png_land.prepared
+        self.png_land_m = _to_m(png_land)
         self.ct = _proj()
         bbox = None
         for _n, _p, g in self.prov:
@@ -103,7 +115,15 @@ class Pembagi:
         for nama, prep, _g in self.prov:
             if prep.contains(pt):
                 return nama, "darat"
-        if self.png.contains(pt) or any(p.contains(pt) for p in self.other_land):
+        if self.png.contains(pt) or self.png_land.contains(pt):
+            if pt.x > PNG_BUJUR_TIMUR:
+                return None
+            if self.png_land.contains(pt):
+                return PNG, "darat"
+            pm = pt.clone()
+            pm.transform(self.ct)
+            return (PNG, "laut") if self.png_land_m.distance(pm) <= self.laut_m else None
+        if any(p.contains(pt) for p in self.other_land):
             return None
         pm = pt.clone()
         pm.transform(self.ct)
@@ -124,7 +144,7 @@ def pembagi(laut_km=LAUT_KM_BAWAAN):
 
 
 def saring(events, laut_km=LAUT_KM_BAWAAN, lat="latitude", lon="longitude"):
-    """Kejadian di wilayah buletin; tiap dict diberi 'provinsi' dan 'zona' ('darat'/'laut')."""
+    """Kejadian di wilayah buletin; tiap dict diberi 'provinsi' (salah satu WILAYAH) dan 'zona' ('darat'/'laut')."""
     p = pembagi(laut_km)
     out = []
     for e in events:

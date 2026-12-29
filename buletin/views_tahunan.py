@@ -16,6 +16,7 @@ from .views import DOCX
 
 FILES = {"pdf": (tahunan.PDF_NAME, "application/pdf", "PDF"), "docx": (tahunan.DOCX_NAME, DOCX, "Word")}
 TITLE = "Buletin Tahunan Gempa"
+KEPALA_BAWAAN = "bawaan"         # nilai form untuk Kepala Stasiun bawaan (tidak ada di daftar Pegawai jadwal)
 
 
 def _prod():
@@ -32,6 +33,38 @@ def _check(year, sumber, laut):
         raise Http404("Pilihan buletin tahunan tidak valid")
 
 
+def _pegawai():
+    from django.db.models import Q
+    from jadwal.models import Pegawai
+    today = datetime.date.today()
+    return list(Pegawai.objects.filter(Q(tanggal_keluar__isnull=True) | Q(tanggal_keluar__gt=today))
+                .order_by("urutan", "nama"))
+
+
+def _cocok(nama, daftar):
+    """Pegawai untuk nama redaksi tersimpan: nama persis, atau kata pertama nama (tanpa gelar) sama."""
+    def depan(n):
+        return (n or "").split(",")[0].split()[:1]
+    persis = next((p for p in daftar if tahunan.nama_rapi(p.nama) == nama), None)
+    return persis or next((p for p in daftar if depan(nama) and
+                           [w.upper() for w in depan(p.nama)] == [w.upper() for w in depan(nama)]), None)
+
+
+def _redaksi_post(request):
+    """Redaksi dari form (id Pegawai; Kepala UPT juga boleh KEPALA_BAWAAN) → {'kepala', 'editor', 'tim'};
+    None bila form tidak mengirim pilihan."""
+    if not any(k in request.POST for k in ("kepala", "editor", "tim")):
+        return None
+    by_id = {str(p.pk): p for p in _pegawai()}
+    kepala = request.POST.get("kepala", "")
+    editor = by_id.get(request.POST.get("editor", ""))
+    tim = [by_id[i] for i in request.POST.getlist("tim") if i in by_id]
+    return {"kepala": (tahunan.REDAKSI_BAWAAN["kepala"] if kepala == KEPALA_BAWAAN or kepala not in by_id
+                       else tahunan.nama_rapi(by_id[kepala].nama)),
+            "editor": tahunan.nama_rapi(editor.nama) if editor else "",
+            "tim": [tahunan.nama_rapi(p.nama) for p in tim]}
+
+
 def _args(year, sumber, laut):
     return [year, sumber, laut]
 
@@ -45,6 +78,15 @@ def index(request):
     today = datetime.date.today()
     default_year = today.year if today.month == 12 else today.year - 1
     editions = tahunan.list_editions()
+    pegawai = _pegawai()
+    dipakai = [e for e in editions if e.get("redaksi")]
+    terakhir = (max(dipakai, key=lambda e: e.get("started") or "")["redaksi"] if dipakai
+                else tahunan.REDAKSI_BAWAAN)
+    editor = _cocok(terakhir.get("editor"), pegawai)
+    kepala_nama = terakhir.get("kepala") or tahunan.REDAKSI_BAWAAN["kepala"]
+    kepala = (None if kepala_nama == tahunan.REDAKSI_BAWAAN["kepala"]
+              else next((p for p in pegawai if tahunan.nama_rapi(p.nama) == kepala_nama), None))
+    tim_ids = {p.pk for p in (_cocok(n, pegawai) for n in terakhir.get("tim", [])) if p}
     for e in editions:
         a = _args(e["year"], e["sumber"], e["laut_km"])
         e["pratinjau_url"] = reverse("buletin:tahunan_pratinjau", args=a)
@@ -56,6 +98,9 @@ def index(request):
         "sumber": list(tahunan.SUMBER_DESC.items()), "default_sumber": "qc",
         "laut_pilihan": wilayah.LAUT_KM_PILIHAN, "default_laut": wilayah.LAUT_KM_BAWAAN,
         "provinsi": wilayah.PROVINSI,
+        "pegawai": [(p.pk, tahunan.nama_rapi(p.nama), p.jabatan) for p in pegawai],
+        "editor_id": editor.pk if editor else None, "tim_ids": tim_ids,
+        "kepala_bawaan": (KEPALA_BAWAAN, tahunan.REDAKSI_BAWAAN["kepala"]), "kepala_id": kepala.pk if kepala else None,
     })
 
 
@@ -70,13 +115,14 @@ def siapkan(request):
         messages.error(request, "Pilih tahun, sumber repositori, dan jarak laut yang tersedia.")
         return redirect("buletin:tahunan_index")
     st = tahunan.status(year, sumber, laut)
+    redaksi = _redaksi_post(request) or st.get("redaksi")
     if st.get("state") == "building" and not builder.is_stale(st, datetime.timedelta(minutes=45)):
         return redirect("buletin:tahunan_pratinjau", year=year, sumber=sumber, laut=laut)
     tahunan.set_status(year, sumber, laut, state="building", step="Menunggu antrean", error="", warnings=[],
-                       started=timezone.now().isoformat(), by=request.user.get_username())
+                       started=timezone.now().isoformat(), by=request.user.get_username(), redaksi=redaksi)
     from . import tasks
     try:
-        tasks.build_buletin_tahunan.delay(year, sumber, laut)
+        tasks.build_buletin_tahunan.delay(year, sumber, laut, redaksi)
     except Exception as exc:                     # noqa: BLE001 — broker (redis) mati
         tahunan.set_status(year, sumber, laut, state="error", error=f"Antrean pekerjaan tidak tersedia: {exc}")
         messages.error(request, "Antrean pekerjaan (Celery) tidak tersedia. Coba lagi beberapa saat.")

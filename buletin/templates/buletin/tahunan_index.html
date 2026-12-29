@@ -42,6 +42,33 @@
               </select>
             </label>
           </div>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            <div class="space-y-4">
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Kepala UPT (Penanggung Jawab)</span>
+              <select name="kepala" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="{{ kepala_bawaan.0 }}"{% if not kepala_id %} selected{% endif %}>{{ kepala_bawaan.1 }} (Kepala Stasiun)</option>
+                {% for pk, nama, jabatan in pegawai %}<option value="{{ pk }}"{% if pk == kepala_id %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Editor</span>
+              <select name="editor" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="">– tanpa editor –</option>
+                {% for pk, nama, jabatan in pegawai %}<option value="{{ pk }}"{% if pk == editor_id %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+              </select>
+            </label>
+            </div>
+            <div class="md:col-span-2">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Tim Redaksi (Penanggung Jawab Data)</span>
+              <div class="grid gap-x-4 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 md:grid-cols-2" style="max-height:11rem;overflow-y:auto">
+                {% for pk, nama, jabatan in pegawai %}
+                <label class="flex items-center gap-2 py-0.5"><input type="checkbox" name="tim" value="{{ pk }}"{% if pk in tim_ids %} checked{% endif %}> <span>{{ nama }}</span></label>
+                {% endfor %}
+              </div>
+              <p class="mt-1 text-xs text-gray-500">Urutan di buletin mengikuti urutan pegawai. Pilihan terakhir dipakai lagi saat Generate ulang.</p>
+            </div>
+          </div>
           <p class="mt-4 text-xs text-gray-500">Wilayah: episenter di darat Papua, Papua Pegunungan, atau Papua Selatan; episenter di laut
             masuk bila jaraknya ke garis pantai ketiga provinsi tidak melebihi pilihan di atas dan tidak lebih dekat ke daratan
             Papua Tengah, Papua Barat, atau Papua Barat Daya; sisi PNG garis batas RI–PNG tidak dihitung.
