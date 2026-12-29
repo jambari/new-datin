@@ -1014,6 +1014,15 @@ class TahunanDoc:
                 target.insert(0, ppr)
             pos = sum(1 for e in ppr if e.tag in (_w("w:pStyle"), _w("w:keepNext"), _w("w:keepLines")))
             ppr.insert(pos, ppr.makeelement(_w("w:pageBreakBefore"), {}))
+            # Paragraf spasi kosong tepat sebelum pemisah juga dibuang: bila jatuh di halaman baru (halaman
+            # sebelumnya pas penuh), ia menyisakan halaman kosong sebelum pageBreakBefore.
+            prev = p.getprevious()
+            while (prev is not None and prev.tag == _w("w:p") and not _text(prev).strip()
+                   and prev.find(".//" + _w("w:drawing")) is None and prev.find(".//" + _w("w:sectPr")) is None
+                   and prev.find(".//" + _w("w:br")) is None and prev.find(".//" + _w("w:pict")) is None):
+                before = prev.getprevious()
+                self.body.remove(prev)
+                prev = before
             self.body.remove(p)
 
     def _drop_orphan_images(self):
