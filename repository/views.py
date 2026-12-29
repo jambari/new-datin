@@ -1510,10 +1510,6 @@ def gmt_seismicity_png(start, end, pegawai=None, timeout=25, felt_only=False):
     Dipakai Event Browser dan Buletin. felt_only=True: peta gempabumi dirasakan saja (Lapbul Datin),
     bintang bernomor sesuai urutan waktu. Mengembalikan Path; RuntimeError bila gagal.
     """
-    import hashlib
-    import os
-    import subprocess
-    import tempfile
     events = [] if felt_only else _qc_map_entries_by_date(start, end, pegawai=pegawai)
     felt = FeltEarthquake.objects.filter(event_datetime__date__gte=start, event_datetime__date__lte=end) \
         .order_by('event_datetime')
@@ -1544,7 +1540,19 @@ def gmt_seismicity_png(start, end, pegawai=None, timeout=25, felt_only=False):
     if felt_only:
         cfg['felt_only'] = True
         cfg['source_label'] = 'Data gempabumi dirasakan: BMKG, Stasiun Geofisika Kelas I Jayapura'
+    return gmt_render(cfg, timeout=timeout)
 
+
+def gmt_render(cfg, timeout=25):
+    """Jalankan scripts/gmt/seismicity_map.py untuk cfg (lihat docstring skrip); PNG di-cache menurut isi cfg.
+
+    Dipakai gmt_seismicity_png dan Buletin Tahunan Gempa (daftar kejadian sendiri + batas wilayah).
+    Mengembalikan Path; RuntimeError bila gagal.
+    """
+    import hashlib
+    import os
+    import subprocess
+    import tempfile
     payload = json.dumps(cfg, sort_keys=True)
     key = hashlib.sha1((payload + GMT_SCRIPT.read_text()).encode()).hexdigest()[:20]
     cache_dir = Path(settings.MEDIA_ROOT) / 'gmt_cache'

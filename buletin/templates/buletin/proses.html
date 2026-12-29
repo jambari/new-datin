@@ -24,7 +24,8 @@
           {% endif %}
           <form method="post" action="{{ prod.siapkan_url }}" class="mt-4" {% if st.state == 'building' %}style="display:none"{% endif %} id="bl-retry">
             {% csrf_token %}
-            <input type="hidden" name="year" value="{{ year }}"><input type="hidden" name="month" value="{{ month }}">
+            {% if fields %}{% for k, v in fields %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+            {% else %}<input type="hidden" name="year" value="{{ year }}"><input type="hidden" name="month" value="{{ month }}">{% endif %}
             <button type="submit" class="rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan {{ prod.title }} {{ label }}</button>
             <a href="{{ prod.index_url }}" class="ml-3 text-sm text-blue-700 hover:underline">Kembali</a>
           </form>

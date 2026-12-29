@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="text-3xl font-bold text-gray-800">{{ prod.title }}</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-500">Buletin Gempabumi Tahunan Stasiun Geofisika Kelas I Jayapura (Word dan PDF).
+          Kejadian disaring ke wilayah Provinsi {{ provinsi|join:", " }} menurut batas provinsi, termasuk episenter di laut
+          sekitarnya; gempabumi dirasakan dan shakemap diambil dari menu Shakemap dengan saringan wilayah yang sama.
+          Halaman depan, daftar istilah, dan kondisi geologi mengikuti berkas buletin 2026.</p>
+
+        {% for message in messages %}
+          <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post" action="{{ prod.siapkan_url }}" target="_blank" class="mb-6 rounded-xl bg-white p-6 shadow">
+          {% csrf_token %}
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan {{ prod.title }}</h2>
+          <div class="grid gap-4 md:grid-cols-3">
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Tahun</span>
+              <select name="year" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                {% for y in years %}<option value="{{ y }}"{% if y == default_year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Sumber repositori</span>
+              <select name="sumber" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                {% for kode, nama in sumber %}<option value="{{ kode }}"{% if kode == default_sumber %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Episenter laut</span>
+              <select name="laut_km" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                {% for km in laut_pilihan %}<option value="{{ km }}"{% if km == default_laut %} selected{% endif %}>hingga {{ km }} km dari garis pantai</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <p class="mt-4 text-xs text-gray-500">Wilayah: episenter di darat Papua, Papua Pegunungan, atau Papua Selatan; episenter di laut
+            masuk bila jaraknya ke garis pantai ketiga provinsi tidak melebihi pilihan di atas dan tidak lebih dekat ke daratan
+            Papua Tengah, Papua Barat, atau Papua Barat Daya; sisi PNG garis batas RI–PNG tidak dihitung.
+            Repositori Angkasa tersedia mulai 2026, Integrasi mulai 2025.</p>
+          <p class="mt-2 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 2–5 menit: {{ prod.proses }}). Menyiapkan ulang pilihan yang sama akan menimpa hasil sebelumnya. Progres dan pratinjau terbuka di tab baru.</p>
+          <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan {{ prod.title }}</button>
+        </form>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Edisi yang sudah disiapkan</h2>
+          {% if editions %}
+          <table class="w-full text-sm text-gray-700">
+            <thead><tr class="border-b text-left text-gray-500"><th class="py-2">Edisi</th><th>Status</th><th>Selesai</th><th class="text-right">Aksi</th></tr></thead>
+            <tbody>
+            {% for e in editions %}
+              <tr class="border-b">
+                <td class="py-2">{{ e.label }}{% if e.n is not None %}<div class="text-xs text-gray-500">{{ e.n }} gempabumi · {{ e.felt }} dirasakan</div>{% endif %}</td>
+                <td>
+                  {% if e.state == 'ready' %}<span class="text-green-700">Siap</span>{% if e.warnings %} <span class="text-yellow-700">· {{ e.warnings|length }} catatan</span>{% endif %}
+                  {% elif e.state == 'building' %}<span class="text-blue-700">Sedang disiapkan…</span>
+                  {% elif e.state == 'error' %}<span class="text-red-700" title="{{ e.error }}">Gagal</span>
+                  {% else %}{{ e.state }}{% endif %}
+                </td>
+                <td class="text-gray-500">{{ e.finished|slice:":16"|cut:"T"|default:"–" }}{% if e.by %} · {{ e.by }}{% endif %}</td>
+                <td class="text-right" style="white-space:nowrap">
+                  <a class="text-blue-700 hover:underline" href="{{ e.pratinjau_url }}" target="_blank" rel="noopener">Pratinjau ↗</a>
+                  {% if e.state == 'ready' %}{% for fmt in e.unduh %}
+                  · <a class="{% if fmt.kode == 'pdf' %}text-red-700{% else %}text-blue-700{% endif %} hover:underline" href="{{ fmt.url }}">{{ fmt.label }}</a>
+                  {% endfor %}{% endif %}
+                  <form method="post" action="{{ prod.siapkan_url }}" target="_blank" style="display:inline;margin-left:8px;"
+                        onsubmit="return confirm('Generate ulang {{ prod.title }} {{ e.label }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">
+                    {% csrf_token %}
+                    <input type="hidden" name="year" value="{{ e.year }}"><input type="hidden" name="sumber" value="{{ e.sumber }}"><input type="hidden" name="laut_km" value="{{ e.laut_km }}">
+                    <button type="submit" {% if e.state == 'building' %}disabled title="Sedang disiapkan"{% endif %}
+                            style="padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;border:none;background:{% if e.state == 'building' %}#9ca3af;cursor:not-allowed{% else %}#374151;cursor:pointer{% endif %};">↻ Generate ulang</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="text-sm text-gray-500">Belum ada edisi. Pilih tahun dan sumber di atas lalu tekan <b>Siapkan {{ prod.title }}</b>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -64,6 +64,26 @@ def rapikan_region(region):
 
 
 # --------------------------------------------------------------------- gempabumi
+def felt_entries(felt_qs, shakemap_qs):
+    """Gempabumi dirasakan (menu Shakemap: FeltEarthquake + gambar ShakemapEvent yang event_id-nya
+    waktu WIB 'YYYYmmddHHMMSS'), urut waktu. Tanpa shakemap: peta lokasi FeltEarthquake bila ada."""
+    shk = {s.event_id: s for s in shakemap_qs}
+    out = []
+    for f in felt_qs.order_by("event_datetime"):
+        s = shk.get(f.event_datetime.astimezone(WIB).strftime("%Y%m%d%H%M%S"))
+        image = s.shakemap_image if s and s.shakemap_image else (f.img_loc_map or None)
+        wit = f.event_datetime.astimezone(WIT)
+        out.append({
+            "time_utc": f.event_datetime.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+            "time_wit": wit.strftime("%Y-%m-%d %H:%M:%S"), "tanggal": tanggal(wit), "month": wit.month,
+            "lat": round(f.latitude, 2), "lon": round(f.longitude, 2), "mag": round(f.magnitude, 1),
+            "depth": round(f.depth_km), "lokasi": rapikan_lokasi(f.wilayah), "dirasakan": (f.dirasakan or "").strip(),
+            "mmi": mmi_max(f.dirasakan), "image_path": image.path if image else None,
+            "is_shakemap": bool(s and s.shakemap_image),
+        })
+    return out
+
+
 def _gempa(year, month):
     from repository.models import FeltEarthquake, ShakemapEvent
     from repository.views import _qc_map_entries_by_date
@@ -77,22 +97,8 @@ def _gempa(year, month):
         return (lo is None or v >= lo) and (hi is None or v < hi)
 
     biggest = max(events, key=lambda e: e["magnitude"]) if events else None
-    shk = {s.event_id: s for s in ShakemapEvent.objects.filter(event_time__year=year, event_time__month=month)}
-    felt = []
-    for f in FeltEarthquake.objects.filter(event_datetime__year=year, event_datetime__month=month) \
-            .order_by("event_datetime"):
-        s = shk.get(f.event_datetime.astimezone(WIB).strftime("%Y%m%d%H%M%S"))
-        image = s.shakemap_image if s and s.shakemap_image else (f.img_loc_map or None)
-        wit = f.event_datetime.astimezone(WIT)
-        lokasi = rapikan_lokasi(f.wilayah)
-        felt.append({
-            "time_utc": f.event_datetime.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
-            "time_wit": wit.strftime("%Y-%m-%d %H:%M:%S"), "tanggal": tanggal(wit),
-            "lat": round(f.latitude, 2), "lon": round(f.longitude, 2), "mag": round(f.magnitude, 1),
-            "depth": round(f.depth_km), "lokasi": lokasi, "dirasakan": (f.dirasakan or "").strip(),
-            "mmi": mmi_max(f.dirasakan), "image_path": image.path if image else None,
-            "is_shakemap": bool(s and s.shakemap_image),
-        })
+    felt = felt_entries(FeltEarthquake.objects.filter(event_datetime__year=year, event_datetime__month=month),
+                        ShakemapEvent.objects.filter(event_time__year=year, event_time__month=month))
     mmi = max((f["mmi"] for f in felt), default=0)
     # Rekap harian (tanggal UTC): [total, M<3, 3≤M<5, M≥5, dangkal, menengah, dalam]
     daily = {day: [0] * 7 for day in range(1, end.day + 1)}

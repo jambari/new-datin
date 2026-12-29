@@ -8,6 +8,8 @@ input.json:
   events   [{lon, lat, depth, mag}]
   felt     [{lon, lat, mag}] gempabumi dirasakan (bintang)
   faults, subduction         path berkas .js/.geojson (opsional)
+  boundaries                 path GeoJSON batas wilayah (poligon, opsional; Buletin Tahunan Gempa)
+  boundaries_label           teks legenda batas wilayah
   source_label               teks sumber data gempabumi
   felt_only                  true: peta gempabumi dirasakan saja (Lapbul Datin), bintang diberi label
 
@@ -82,7 +84,7 @@ def main(inp, out):
              font="14p,Helvetica-Bold,black", justify="BC")
 
     files = {}
-    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black")):
+    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black"), ("boundaries", "1.1p,blue3,-")):
         if cfg.get(key):
             p = tmp / f"{key}.gmt"
             if write_lines(load_geojson(cfg[key]), p, region):
@@ -149,6 +151,8 @@ def main(inp, out):
         rows.append("S 0.3c - 0.5c - 0.45p,black 0.7c Sesar")
     if "subduction" in files:
         rows.append("S 0.3c - 0.5c - 1.6p,purple 0.7c Zona subduksi")
+    if "boundaries" in files:
+        rows.append(f"S 0.3c - 0.5c - 1.1p,blue3,- 0.7c {cfg.get('boundaries_label') or 'Batas wilayah'}")
     leg.write_text("\n".join(rows) + "\n")
     fig.legend(spec=str(leg), position="jBL+o0.3c/0.3c+w5.2c", box="+gwhite@10+p0.4p,gray40+r")
 

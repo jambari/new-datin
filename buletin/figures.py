@@ -257,3 +257,48 @@ def hist_pie(path, items, colors, navy="#1F2937", title="", w=165, h=62):
     a2.set_aspect("equal")
     a2.axis("off")
     return _save(fig, path)
+
+
+BULAN_SINGKAT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+
+def month_bars(path, values, color, navy="#1F2937", ylabel="Jumlah kejadian", w=170, h=62):
+    """Batang per bulan (Jan–Des) dengan label nilai di atas batang (Buletin Tahunan Gempa)."""
+    fig, ax = _fig(w, h)
+    x = list(range(12))
+    ax.bar(x, values, color=color, width=0.62)
+    top = max(list(values) + [1]) * 1.16
+    for i, v in enumerate(values):
+        ax.text(i, v + top * 0.015, fmt(v, 0), ha="center", va="bottom", fontsize=6.4, color=navy, fontweight="bold")
+    ax.set_ylim(0, top)
+    ax.set_xticks(x)
+    ax.set_xticklabels(BULAN_SINGKAT, fontsize=6.6)
+    ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="y", labelsize=6)
+    ax.set_ylabel(ylabel, fontsize=6.4)
+    ax.spines["bottom"].set_color(navy)
+    return _save(fig, path)
+
+
+def grouped_month_bars(path, series, navy="#1F2937", ylabel="Jumlah kejadian", w=170, h=70):
+    """Batang berkelompok per bulan; series = [(label, [12 nilai], warna), ...]."""
+    fig, ax = _fig(w, h)
+    k = len(series)
+    width = 0.8 / max(k, 1)
+    top = max([max(v) for _l, v, _c in series] + [1]) * 1.12
+    for j, (label, vals, color) in enumerate(series):
+        xs = [i - 0.4 + width * (j + 0.5) for i in range(12)]
+        ax.bar(xs, vals, width=width * 0.92, color=color, label=label)
+        for xx, v in zip(xs, vals):
+            if v:
+                ax.text(xx, v + top * 0.01, fmt(v, 0), ha="center", va="bottom", fontsize=4.6, color=navy,
+                        rotation=90 if k > 2 else 0)
+    ax.set_ylim(0, top * (1.12 if k > 2 else 1))
+    ax.set_xticks(range(12))
+    ax.set_xticklabels(BULAN_SINGKAT, fontsize=6.6)
+    ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="y", labelsize=6)
+    ax.set_ylabel(ylabel, fontsize=6.4)
+    ax.spines["bottom"].set_color(navy)
+    ax.legend(fontsize=6, frameon=False, ncol=k, loc="upper center", bbox_to_anchor=(0.5, 1.12))
+    return _save(fig, path)

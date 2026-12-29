@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      <div class="mx-auto" style="max-width:72rem">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <a href="{{ prod.index_url }}" class="text-sm text-blue-700 hover:underline">← {{ prod.title }}</a>
+          <h1 class="text-2xl font-bold text-gray-800">{{ prod.title }} {{ label }}</h1>
+          <span class="flex-1"></span>
+          {% for f in unduh %}
+          <a href="{{ f.url }}" class="rounded-lg px-4 py-2 text-sm font-semibold" style="color:#fff;background:{% if f.kode == 'pdf' %}#b91c1c{% else %}#1d4ed8{% endif %}">Unduh {{ f.label }}</a>
+          {% endfor %}
+          <form method="post" action="{{ prod.siapkan_url }}" onsubmit="return confirm('Generate ulang dengan data terbaru? Hasil sebelumnya akan ditimpa.');">
+            {% csrf_token %}{% for k, v in fields %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+            <button type="submit" class="rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800">↻ Generate ulang</button>
+          </form>
+        </div>
+
+        {% if st.warnings %}
+        <div class="mb-4 rounded-lg border border-yellow-400 bg-yellow-50 px-4 py-3 text-sm" style="color:#5c4400">
+          <b>Perlu dicek:</b>
+          <ul class="mt-1" style="margin-left:1.25rem;list-style:disc;color:#5c4400">{% for w in st.warnings %}<li style="color:#5c4400">{{ w }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+
+        <div class="mb-4 grid gap-4 md:grid-cols-4">
+          <div class="rounded-xl bg-white p-4 shadow"><div class="text-xs text-gray-500">Gempabumi di wilayah</div><div class="text-2xl font-bold text-gray-800">{{ d.n }}</div><div class="text-xs text-gray-500">dari {{ d.n_sumber }} di {{ d.sumber_label }}</div></div>
+          <div class="rounded-xl bg-white p-4 shadow"><div class="text-xs text-gray-500">Episenter darat / laut</div><div class="text-2xl font-bold text-gray-800">{{ d.darat }} / {{ d.laut }}</div><div class="text-xs text-gray-500">laut ≤ {{ d.laut_km }} km dari garis pantai</div></div>
+          <div class="rounded-xl bg-white p-4 shadow"><div class="text-xs text-gray-500">Magnitudo</div><div class="text-2xl font-bold text-gray-800">{% if d.mag_max is not None %}{{ d.mag_min }} – {{ d.mag_max }}{% else %}–{% endif %}</div><div class="text-xs text-gray-500">{% for lab, n in d.mag_dist %}{{ lab }}: {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</div></div>
+          <div class="rounded-xl bg-white p-4 shadow"><div class="text-xs text-gray-500">Gempabumi dirasakan</div><div class="text-2xl font-bold text-gray-800">{{ d.felt|length }}</div><div class="text-xs text-gray-500">dari {{ d.felt_total }} di menu Shakemap{% if d.felt_mmi_max %} · maks. {{ d.felt_mmi_max_romawi }} MMI{% endif %}</div></div>
+        </div>
+
+        <div class="mb-4 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl bg-white p-4 shadow">
+            <h2 class="mb-2 text-sm font-semibold text-gray-700">Per provinsi</h2>
+            <table class="w-full text-sm text-gray-700">
+              <thead><tr class="border-b text-left text-gray-500"><th class="py-1">Provinsi</th><th class="text-right">Darat</th><th class="text-right">Laut</th><th class="text-right">Jumlah</th></tr></thead>
+              <tbody>{% for p in d.provinsi %}<tr class="border-b"><td class="py-1">{{ p.nama }}</td><td class="text-right">{{ p.darat }}</td><td class="text-right">{{ p.laut }}</td><td class="text-right font-semibold">{{ p.total }}</td></tr>{% endfor %}</tbody>
+            </table>
+          </div>
+          <div class="rounded-xl bg-white p-4 shadow">
+            <h2 class="mb-2 text-sm font-semibold text-gray-700">Per bulan</h2>
+            <table class="w-full text-sm text-gray-700">
+              <thead><tr class="border-b text-left text-gray-500"><th class="py-1">Bulan</th><th class="text-right">Gempabumi</th><th class="text-right">Dirasakan</th></tr></thead>
+              <tbody>{% for nama, n, f in bulan %}<tr class="border-b"><td class="py-0.5">{{ nama }}</td><td class="text-right">{{ n }}</td><td class="text-right">{{ f }}</td></tr>{% endfor %}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white p-2 shadow">
+          {% if pdf_url %}
+          <iframe src="{{ pdf_url }}" title="Pratinjau PDF" style="width:100%;height:85vh;border:0;"></iframe>
+          {% else %}
+          <p class="p-4 text-sm text-gray-600">PDF tidak tersedia untuk edisi ini; unduh berkas Word untuk melihat isinya.</p>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
