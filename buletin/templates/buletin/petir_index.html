@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+  {% include 'partials/_sidebar.html' %}
+
+  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    {% include 'partials/_topbar.html' %}
+
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+      <div class="mx-auto max-w-5xl">
+        <h1 class="text-3xl font-bold text-gray-800">{{ prod.title }}</h1>
+        <p class="mt-1 mb-6 text-sm text-gray-500">Buletin Tahunan Listrik Udara Stasiun Geofisika Kelas I Jayapura (Word dan PDF):
+          sambaran petir awan ke tanah (CG+ dan CG−) di kotak 1° × 1° sekitar stasiun (2,01°–3,01° LS; 140,20°–141,20° BT),
+          rekap tahunan, satu bab per bulan, peta kerapatan Kota Jayapura, dan jumlah per distrik. Data dari tabel sambaran
+          NexStorm; rekaman kembar (waktu, koordinat, dan jenis sama) dihitung sekali.</p>
+
+        {% for message in messages %}
+          <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post" action="{{ prod.siapkan_url }}" target="_blank" class="mb-6 rounded-xl bg-white p-6 shadow">
+          {% csrf_token %}
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Siapkan {{ prod.title }}</h2>
+          <div class="grid gap-4 md:grid-cols-3">
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Tahun</span>
+              <select name="year" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                {% for y in years %}<option value="{{ y }}"{% if y == default_year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Tanggal tanda tangan Kata Pengantar</span>
+              <input type="date" name="ttd" value="{{ today }}" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            </label>
+          </div>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            <div class="space-y-4">
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Kepala UPT (Penanggung Jawab)</span>
+              <select name="kepala" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="{{ kepala_bawaan.0 }}"{% if not kepala_id %} selected{% endif %}>{{ kepala_bawaan.1 }} (Kepala Stasiun)</option>
+                {% for pk, nama, jabatan in pegawai %}<option value="{{ pk }}"{% if pk == kepala_id %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Editor</span>
+              <select name="editor" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <option value="">– tanpa editor –</option>
+                {% for pk, nama, jabatan in pegawai %}<option value="{{ pk }}"{% if pk == editor_id %} selected{% endif %}>{{ nama }}</option>{% endfor %}
+              </select>
+            </label>
+            </div>
+            <div class="md:col-span-2">
+              <span class="mb-1 block text-sm font-medium text-gray-700">Tim Redaksi (Penanggung Jawab Data)</span>
+              <div class="grid gap-x-4 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 md:grid-cols-2" style="max-height:11rem;overflow-y:auto">
+                {% for pk, nama, jabatan in pegawai %}
+                <label class="flex items-center gap-2 py-0.5"><input type="checkbox" name="tim" value="{{ pk }}"{% if pk in tim_ids %} checked{% endif %}> <span>{{ nama }}</span></label>
+                {% endfor %}
+              </div>
+              <p class="mt-1 text-xs text-gray-500">Urutan di buletin mengikuti urutan pegawai. Pilihan terakhir dipakai lagi saat Generate ulang.</p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-gray-500">Satu edisi per tahun. Hari = tanggal WIT (UTC+9). Tahun berjalan boleh disiapkan, tetapi
+            datanya belum lengkap; generate ulang setelah 31 Desember.</p>
+          <p class="mt-2 text-xs text-gray-500">Penyiapan berjalan di latar belakang (± 2–4 menit: {{ prod.proses }}). Menyiapkan ulang pilihan yang sama akan menimpa hasil sebelumnya. Progres dan pratinjau terbuka di tab baru.</p>
+          <button type="submit" class="mt-4 rounded-lg bg-gray-800 px-5 py-2 text-sm font-semibold text-white hover:bg-gray-900">Siapkan {{ prod.title }}</button>
+        </form>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">Edisi yang sudah disiapkan</h2>
+          {% if editions %}
+          <table class="w-full text-sm text-gray-700">
+            <thead><tr class="border-b text-left text-gray-500"><th class="py-2">Edisi</th><th>Status</th><th>Selesai</th><th class="text-right">Aksi</th></tr></thead>
+            <tbody>
+            {% for e in editions %}
+              <tr class="border-b">
+                <td class="py-2">Tahun {{ e.year }}{% if e.total_teks %}<div class="text-xs text-gray-500">{{ e.total_teks }} sambaran CG{% if e.akhir_data %} · data s.d. {{ e.akhir_data }}{% endif %}</div>{% endif %}</td>
+                <td>
+                  {% if e.state == 'ready' %}<span class="text-green-700">Siap</span>{% if e.warnings %} <span class="text-yellow-700">· {{ e.warnings|length }} catatan</span>{% endif %}
+                  {% elif e.state == 'building' %}<span class="text-blue-700">Sedang disiapkan…</span>
+                  {% elif e.state == 'error' %}<span class="text-red-700" title="{{ e.error }}">Gagal</span>
+                  {% else %}{{ e.state }}{% endif %}
+                </td>
+                <td class="text-gray-500">{{ e.finished|slice:":16"|cut:"T"|default:"–" }}{% if e.by %} · {{ e.by }}{% endif %}</td>
+                <td class="text-right" style="white-space:nowrap">
+                  <a class="text-blue-700 hover:underline" href="{{ e.pratinjau_url }}" target="_blank" rel="noopener">Pratinjau ↗</a>
+                  {% if e.state == 'ready' %}{% for fmt in e.unduh %}
+                  · <a class="{% if fmt.kode == 'pdf' %}text-red-700{% else %}text-blue-700{% endif %} hover:underline" href="{{ fmt.url }}">{{ fmt.label }}</a>
+                  {% endfor %}{% endif %}
+                  <form method="post" action="{{ prod.siapkan_url }}" target="_blank" style="display:inline;margin-left:8px;"
+                        onsubmit="return confirm('Generate ulang {{ prod.title }} {{ e.year }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">
+                    {% csrf_token %}
+                    <input type="hidden" name="year" value="{{ e.year }}">
+                    <button type="submit" {% if e.state == 'building' %}disabled title="Sedang disiapkan"{% endif %}
+                            style="padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;border:none;background:{% if e.state == 'building' %}#9ca3af;cursor:not-allowed{% else %}#374151;cursor:pointer{% endif %};">↻ Generate ulang</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="text-sm text-gray-500">Belum ada edisi. Pilih tahun di atas lalu tekan <b>Siapkan {{ prod.title }}</b>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

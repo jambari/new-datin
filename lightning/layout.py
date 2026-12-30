@@ -86,7 +86,7 @@ def _hillshade(smap, ax):
         ax.imshow(layer, extent=(x0, x1, y1, y0), interpolation="bilinear", zorder=2.5)
 
 
-def _density(cells):
+def _density(cells, batas=(5, 10)):
     """Grid kelas 0/1/2 (NaN = tanpa warna), diperhalus 16×, baris 0 = selatan."""
     idw = np.zeros((N, N))
     hit = np.zeros((N, N))
@@ -98,18 +98,28 @@ def _density(cells):
     near = ndimage.gaussian_filter(hit, sigma=1.3)
     idw_f = ndimage.zoom(ndimage.gaussian_filter(idw, sigma=0.8), 16, order=3)
     near_f = ndimage.zoom(near, 16, order=3)
-    cls = np.digitize(idw_f, [5, 10]).astype(float)
+    cls = np.digitize(idw_f, list(batas)).astype(float)
     cls[near_f < 0.05] = np.nan
     return cls
 
 
-def render_layout(year, month, cells):
+def kelas_label(batas):
+    """(5, 10) → [("Rendah (0–5)", warna), ("Sedang (5–10)", …), ("Tinggi (>10)", …)]."""
+    a, b = (f"{v:g}".replace(".", ",") for v in batas)
+    return [(f"Rendah (0–{a})", CLASSES[0][1]), (f"Sedang ({a}–{b})", CLASSES[1][1]), (f"Tinggi (>{b})", CLASSES[2][1])]
+
+
+def render_layout(year, month, cells, batas=None, periode=None):
+    """month=None dengan periode, mis. "TAHUN 2025", untuk peta tahunan; batas = ambang kelas kerapatan (IDW)."""
     # Gaya bawaan matplotlib: modul lain (reporting.charts) mengubah rcParams global (spine, warna).
     with plt.style.context("default"):
-        return _render(year, month, cells)
+        return _render(year, month, cells, batas, periode)
 
 
-def _render(year, month, cells):
+def _render(year, month, cells, batas=None, periode=None):
+    classes = kelas_label(batas) if batas else CLASSES
+    periode = periode or f"{BULAN[month]} TAHUN {year}"
+    sumber = f"{BULAN_TITLE[month]} {year}" if month else f"Tahun {year}"
     feats = _features()
     union = feats[0][1]
     for _n, g in feats[1:]:
@@ -135,7 +145,7 @@ def _render(year, month, cells):
     tax.set_xticks([]), tax.set_yticks([])
     for s in tax.spines.values():
         s.set_linewidth(1.2)
-    tax.text(0.5, 0.5, f"PETA KERAPATAN SAMBARAN PETIR WILAYAH KOTA JAYAPURA\nPERIODE {BULAN[month]} TAHUN {year}",
+    tax.text(0.5, 0.5, f"PETA KERAPATAN SAMBARAN PETIR WILAYAH KOTA JAYAPURA\nPERIODE {periode}",
              ha="center", va="center", fontsize=13, fontweight="bold", linespacing=1.45)
 
     # Peta utama
@@ -145,10 +155,10 @@ def _render(year, month, cells):
     city = PathPatch(_path([r for _n, g in feats for r in _rings(g)], smap), fc="white", alpha=0.55, ec="none",
                      zorder=1)
     ax.add_patch(city)
-    cls = _density(cells)
+    cls = _density(cells, batas or (5, 10))
     if not np.all(np.isnan(cls)):
         rgba = np.zeros(cls.shape + (4,))
-        for i, (_lab, color) in enumerate(CLASSES):
+        for i, (_lab, color) in enumerate(classes):
             rgba[cls == i] = (*matplotlib.colors.to_rgb(color), 0.85)
         gx0, gy0 = smap.project(LAT0 + N * GRID - GRID / 2, LON0 - GRID / 2)      # sudut barat laut grid
         gx1, gy1 = smap.project(LAT0 - GRID / 2, LON0 + N * GRID - GRID / 2)      # sudut tenggara grid
@@ -206,15 +216,15 @@ def _render(year, month, cells):
     pax.text(bx + bar_frac, 0.588, "Kilometer", ha="right", fontsize=7)
 
     pax.text(0.06, 0.54, "Legenda", fontsize=11, fontweight="bold")
-    for i, (lab, color) in enumerate(CLASSES):
+    for i, (lab, color) in enumerate(classes):
         y = 0.50 - i * 0.035
         pax.add_patch(Rectangle((0.08, y), 0.09, 0.022, fc=color, ec="#6b7280", lw=0.6))
         pax.text(0.23, y + 0.011, lab, va="center", fontsize=8.5)
-    y = 0.50 - len(CLASSES) * 0.035
+    y = 0.50 - len(classes) * 0.035
     pax.add_patch(Rectangle((0.08, y), 0.09, 0.022, fc="none", ec="#4b5563", lw=0.9))
     pax.text(0.23, y + 0.011, "Batas kecamatan", va="center", fontsize=8.5)
 
-    pax.text(0.06, 0.345, f"Sumber Data :\nData Listrik Udara {BULAN_TITLE[month]} {year}\n"
+    pax.text(0.06, 0.345, f"Sumber Data :\nData Listrik Udara {sumber}\n"
              "Stasiun Geofisika Kelas I Jayapura", fontsize=7.5, va="top", linespacing=1.4)
     pax.text(0.06, 0.255, "Inset Peta", fontsize=9.5, fontweight="bold")
 

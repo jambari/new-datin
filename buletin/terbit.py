@@ -487,6 +487,8 @@ def _field(par, instr, size=None):
 
 
 class TerbitDoc:
+    KEPALA = "Buletin Terbit dan Terbenam Matahari Tahun {year}"      # teks kepala halaman
+
     def __init__(self, d, imgdir, fmt="menit", redaksi=None, ttd=None, halaman=None):
         from docx import Document
         from docx.shared import Pt
@@ -643,7 +645,7 @@ class TerbitDoc:
         section.footer.is_linked_to_previous = False
         hp = section.header.paragraphs[0]
         hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        r = hp.add_run(f"Buletin Terbit dan Terbenam Matahari Tahun {self.d['year']}")
+        r = hp.add_run(self.KEPALA.format(year=self.d["year"]))
         r.italic, r.bold = True, True
         r.font.size = Pt(9.5)
         r.font.color.rgb = RGBColor.from_string(NAVY)

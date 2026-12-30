@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_tahunan, views_terbit
+from . import views, views_petir, views_tahunan, views_terbit
 
 app_name = 'buletin'
 
@@ -28,6 +28,11 @@ urlpatterns = [
     path('lapbul/buletin-terbit-terbenam/<int:year>/', views_terbit.pratinjau, name='terbit_pratinjau'),
     path('lapbul/buletin-terbit-terbenam/<int:year>/status/', views_terbit.status, name='terbit_status'),
     path('lapbul/buletin-terbit-terbenam/<int:year>/unduh/<str:fmt>/', views_terbit.unduh, name='terbit_unduh'),
+    path('lapbul/buletin-petir/', views_petir.index, name='petir_index'),
+    path('lapbul/buletin-petir/siapkan/', views_petir.siapkan, name='petir_siapkan'),
+    path('lapbul/buletin-petir/<int:year>/', views_petir.pratinjau, name='petir_pratinjau'),
+    path('lapbul/buletin-petir/<int:year>/status/', views_petir.status, name='petir_status'),
+    path('lapbul/buletin-petir/<int:year>/unduh/<str:fmt>/', views_petir.unduh, name='petir_unduh'),
 
     # Lapbul Datin (bahan Data & Informasi Laporan Bulanan, Word)
     path('lapbul/datin/', views.index, {'kind': 'lapbul_datin'}, name='datin_index'),
