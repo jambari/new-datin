@@ -189,26 +189,32 @@ def _alt(observer, body, t):
 
 def gerhana_bulan(tahun, c):
     from skyfield import eclipselib
-    from skyfield.api import wgs84
     ts, eph = _eph()
     t, jenis, det = eclipselib.lunar_eclipses(ts.utc(tahun, 1, 1), ts.utc(tahun + 1, 1, 1), eph)
-    obs = eph["earth"] + wgs84.latlon(c["lat"], c["lon"])
     out = []
     for i, ti in enumerate(t):
-        sekitar = ts.tt_jd([ti.tt - 1.5 / 24, ti.tt, ti.tt + 1.5 / 24])
-        alt = _alt(obs, eph["moon"], sekitar)
-        if alt[1] > 0:
-            lihat = "terlihat" if min(alt) > 0 else "terlihat sebagian (Bulan terbit/terbenam saat gerhana)"
-        else:
-            lihat = "terlihat sebagian (Bulan terbit/terbenam saat gerhana)" if max(alt) > 0 else "tidak terlihat"
         nama = {0: "Gerhana Bulan Penumbra", 1: "Gerhana Bulan Sebagian", 2: "Gerhana Bulan Total"}[int(jenis[i])]
         out.append({
             "jenis": "bulan", "nama": nama, "kode": ["penumbra", "sebagian", "total"][int(jenis[i])],
             "puncak": _wit(ti).isoformat(), "magnitudo_umbra": round(float(det["umbral_magnitude"][i]), 3),
             "magnitudo_penumbra": round(float(det["penumbral_magnitude"][i]), 3),
-            "lokal": {"status": lihat, "tinggi_bulan": round(float(alt[1]), 1)},
+            "lokal": _lokal_bulan(ti, c),
         })
     return out
+
+
+def _lokal_bulan(ti, c):
+    """Keterlihatan gerhana Bulan dari satu titik: tinggi Bulan 1,5 jam sebelum, saat, dan sesudah puncak."""
+    from skyfield.api import wgs84
+    ts, eph = _eph()
+    obs = eph["earth"] + wgs84.latlon(c["lat"], c["lon"])
+    sekitar = ts.tt_jd([ti.tt - 1.5 / 24, ti.tt, ti.tt + 1.5 / 24])
+    alt = _alt(obs, eph["moon"], sekitar)
+    if alt[1] > 0:
+        lihat = "terlihat" if min(alt) > 0 else "terlihat sebagian (Bulan terbit/terbenam saat gerhana)"
+    else:
+        lihat = "terlihat sebagian (Bulan terbit/terbenam saat gerhana)" if max(alt) > 0 else "tidak terlihat"
+    return {"status": lihat, "tinggi_bulan": round(float(alt[1]), 1)}
 
 
 # --- Gerhana Matahari ---------------------------------------------------------------------------------------
@@ -342,35 +348,81 @@ def hilal(tahun, bulan, nama_kota):
     hasil = cache.get(kunci)
     if hasil is not None:
         return hasil
-    from skyfield import almanac
-    from skyfield.api import wgs84
-    ts, eph = _eph()
     c = kota(nama_kota)
     awal = dt.date(tahun, bulan, 1)
     akhir = awal + dt.timedelta(days=calendar.monthrange(tahun, bulan)[1])
-    topo = wgs84.latlon(c["lat"], c["lon"])
-    obs = eph["earth"] + topo
     hasil = []
     for waktu, k in fase_utama(_ts_wit(awal), _ts_wit(akhir)):
         if k != 0:
             continue
-        hari = waktu.date()
-        t_set, ok = almanac.find_settings(obs, eph["sun"], _ts_wit(hari, 12), _ts_wit(hari + dt.timedelta(days=1)))
-        if not len(t_set):
-            continue
-        ts_ = t_set[0]
-        o = obs.at(ts_)
-        bulan_ap = o.observe(eph["moon"]).apparent()
-        alt = float(bulan_ap.altaz("standard")[0].degrees)
-        geo = eph["earth"].at(ts_)                     # elongasi geosentrik, sesuai kriteria MABIMS
-        elong = float(geo.observe(eph["sun"]).apparent().separation_from(geo.observe(eph["moon"]).apparent()).degrees)
-        umur = (_wit(ts_) - waktu).total_seconds() / 3600
-        th, bl, _ = hijriah_tabular(hari + dt.timedelta(days=2))
-        hasil.append({
-            "ijtimak": waktu.isoformat(), "maghrib": _wit(ts_).isoformat(), "tinggi": round(alt, 2),
-            "elongasi": round(elong, 2), "umur_jam": round(umur, 1),
-            "mabims": alt >= 3 and elong >= 6.4, "ijtimak_sebelum_maghrib": umur > 0,
-            "bulan_hijriah": f"{HIJRIAH[bl]} {th} H",
-        })
+        h = hilal_lokasi(waktu, c)
+        if h:
+            hasil.append(h)
     cache.set(kunci, hasil, 30 * 86400)
     return hasil
+
+
+def hilal_lokasi(waktu, c):
+    """Data hisab hilal pada hari ijtimak `waktu` (datetime WIT) untuk titik c {'lat', 'lon'}: saat Matahari terbenam,
+    tinggi pusat Bulan toposentrik (refraksi standar), elongasi geosentrik, umur Bulan, terbenam Bulan, lama hilal di
+    atas ufuk, dan iluminasi. None bila Matahari tidak terbenam pada hari itu."""
+    from skyfield import almanac
+    from skyfield.api import wgs84
+    ts, eph = _eph()
+    obs = eph["earth"] + wgs84.latlon(c["lat"], c["lon"])
+    hari = waktu.date()
+    t_set, _ok = almanac.find_settings(obs, eph["sun"], _ts_wit(hari, 12), _ts_wit(hari + dt.timedelta(days=1)))
+    if not len(t_set):
+        return None
+    ts_ = t_set[0]
+    o = obs.at(ts_)
+    bulan_ap = o.observe(eph["moon"]).apparent()
+    alt = float(bulan_ap.altaz("standard")[0].degrees)
+    geo = eph["earth"].at(ts_)                         # elongasi geosentrik, sesuai kriteria MABIMS
+    elong = float(geo.observe(eph["sun"]).apparent().separation_from(geo.observe(eph["moon"]).apparent()).degrees)
+    umur = (_wit(ts_) - waktu).total_seconds() / 3600
+    # hari ijtimak: Bulan terbenam paling lama beberapa jam dari Matahari, cukup dicari ±6 jam
+    m_set, _ok = almanac.find_settings(obs, eph["moon"], ts.tt_jd(ts_.tt - 0.25), ts.tt_jd(ts_.tt + 0.25))
+    terbenam_bulan = None
+    if len(m_set):
+        terbenam_bulan = min(m_set, key=lambda t: abs(t.tt - ts_.tt))
+    iluminasi = float(almanac.fraction_illuminated(eph, "moon", ts_)) * 100
+    th, bl, _ = hijriah_tabular(hari + dt.timedelta(days=2))
+    return {
+        "ijtimak": waktu.isoformat(), "maghrib": _wit(ts_).isoformat(), "tinggi": round(alt, 2),
+        "elongasi": round(elong, 2), "umur_jam": round(umur, 1),
+        "mabims": alt >= 3 and elong >= 6.4, "ijtimak_sebelum_maghrib": umur > 0,
+        "bulan_hijriah": f"{HIJRIAH[bl]} {th} H",
+        "terbenam_bulan": _wit(terbenam_bulan).isoformat() if terbenam_bulan is not None else None,
+        "lama_menit": round((terbenam_bulan.tt - ts_.tt) * 1440, 1) if terbenam_bulan is not None else None,
+        "iluminasi": round(iluminasi, 2),
+    }
+
+
+def gerhana_lokasi(tahun, daftar):
+    """Semua gerhana pada tahun ini dengan keadaan lokal untuk setiap titik di daftar ([{'lat', 'lon', ...}]):
+    [{'jenis', 'nama', 'kode', 'puncak', 'lokal': [keadaan per titik, urutan sama dengan daftar]}]."""
+    from skyfield import eclipselib
+    ts, eph = _eph()
+    out = []
+    t, jenis, det = eclipselib.lunar_eclipses(ts.utc(tahun, 1, 1), ts.utc(tahun + 1, 1, 1), eph)
+    for i, ti in enumerate(t):
+        out.append({
+            "jenis": "bulan", "kode": ["penumbra", "sebagian", "total"][int(jenis[i])],
+            "nama": {0: "Gerhana Bulan Penumbra", 1: "Gerhana Bulan Sebagian", 2: "Gerhana Bulan Total"}[int(jenis[i])],
+            "puncak": _wit(ti).isoformat(), "magnitudo_umbra": round(float(det["umbral_magnitude"][i]), 3),
+            "magnitudo_penumbra": round(float(det["penumbral_magnitude"][i]), 3),
+            "lokal": [_lokal_bulan(ti, c) for c in daftar],
+        })
+    for waktu, k in fase_utama(ts.utc(tahun, 1, 1), ts.utc(tahun + 1, 1, 1)):
+        if k != 0:
+            continue
+        g = _global_matahari(ts.from_datetime(waktu))
+        if not g:
+            continue
+        out.append({"jenis": "matahari", "kode": g["jenis"],
+                    "nama": {"total": "Gerhana Matahari Total", "cincin": "Gerhana Matahari Cincin",
+                             "sebagian": "Gerhana Matahari Sebagian"}[g["jenis"]],
+                    "puncak": _wit(g["puncak"]).isoformat(),
+                    "lokal": [_lokal_matahari(g["puncak"], c) for c in daftar]})
+    return sorted(out, key=lambda g: g["puncak"])

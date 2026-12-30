@@ -20,3 +20,10 @@ def build_buletin_tahunan(year, sumber, laut_km, redaksi=None):
     """Siapkan Buletin Tahunan Gempa (Word + PDF). Lihat buletin/tahunan.py."""
     from .tahunan import build
     return build(year, sumber, laut_km, redaksi)
+
+
+@shared_task
+def build_buletin_terbit(year, fmt="menit", redaksi=None, ttd=None):
+    """Siapkan Buletin Terbit Terbenam Matahari (Word + PDF). Lihat buletin/terbit.py."""
+    from .terbit import build
+    return build(year, fmt, redaksi, ttd)
