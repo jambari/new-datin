@@ -635,17 +635,27 @@ class TahunanDoc:
         self._daftar_isi()
 
     def _ganti_teks(self):
-        """Paragraf template Kondisi Geologi diganti teks suntingan (tahunan_teks.GEOLOGI; kunci terpanjang menang)."""
+        """Paragraf template Daftar Istilah dan Kondisi Geologi diganti teks suntingan (tahunan_teks.ISTILAH,
+        tahunan_teks.GEOLOGI; kunci terpanjang menang)."""
+        def cari(judul, mulai=0):
+            return next((i for i in range(mulai, len(self.front))
+                         if self.front[i].tag == _w("w:p") and _text(self.front[i]).strip().startswith(judul)), None)
+
+        def ganti(els, daftar):
+            for el in els:
+                if el.tag != _w("w:p"):
+                    continue
+                tx = " ".join(_own_text(el).split())
+                cocok = [(k, v) for k, v in daftar if tx == k or tx.startswith(k)]
+                if cocok:
+                    _set_rich_text(el, max(cocok, key=lambda kv: len(kv[0]))[1])
+
         geologi = next((i for i, el in enumerate(self.front) if "Kondisi Geologi" in _text(el)), None)
-        if geologi is None:
-            return
-        for el in self.front[geologi + 1:]:
-            if el.tag != _w("w:p"):
-                continue
-            tx = " ".join(_own_text(el).split())
-            cocok = [(k, v) for k, v in teks.GEOLOGI if tx == k or tx.startswith(k)]
-            if cocok:
-                _set_rich_text(el, max(cocok, key=lambda kv: len(kv[0]))[1])
+        istilah = cari("Daftar Istilah")
+        if istilah is not None:
+            ganti(self.front[istilah + 1:geologi], teks.ISTILAH)
+        if geologi is not None:
+            ganti(self.front[geologi + 1:], teks.GEOLOGI)
 
     def _daftar_isi(self):
         """Halaman Daftar Isi disusun ulang: tabel isi (nomor halaman dari cetak pertama, self.halaman) dan

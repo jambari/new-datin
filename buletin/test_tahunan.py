@@ -137,6 +137,12 @@ class DocxTest(TestCase):
         self.assertIn("kritik dan saran yang membangun", text)             # teks suntingan
         self.assertIn("Zona Sesar Wapoga", text)                           # ejaan nama sesar diperbaiki
         self.assertNotIn("Waipoga", text)
+        self.assertIn("Modified Mercalli Intensity", text)                 # Daftar Istilah disunting
+        self.assertIn("Mw:\n magnitudo momen, dihitung dari momen seismik", text)
+        self.assertIn("Gap Azimut:\n celah azimut terbesar", text)
+        self.assertIn("Gempabumi Merusak:\n gempabumi yang menimbulkan", text)
+        for salah in ("Marcalli", "momen seismic", "dibawah", "Azimuth: Jarak"):
+            self.assertNotIn(salah, text)
         self.assertNotIn("S,Si", text)
         self.assertNotIn("4.512", text)                                    # angka template lama tidak tersisa
         self.assertIn("Gempabumi Dalam Angka".split()[0], text)

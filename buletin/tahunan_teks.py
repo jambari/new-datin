@@ -140,3 +140,44 @@ GEOLOGI = [
      "perubahan polaritas subduksi. Gempabumi di zona ini umumnya terjadi di sekitar Palung New Guinea, di lepas "
      "pantai utara Pulau Papua."),
 ]
+
+# Daftar Istilah: (awal teks paragraf template, teks pengganti). Kunci berakhir titik dua agar
+# "Gempabumi:" tidak tertukar dengan "Gempabumi Merusak:".
+ISTILAH = [
+    ("Gempabumi:",
+     "**Gempabumi:** guncangan tiba-tiba di permukaan bumi akibat pelepasan energi ketika batuan yang kaku tidak "
+     "lagi mampu menahan tekanan sehingga patah atau bergeser. Guncangan ini dapat pula terjadi akibat pergeseran "
+     "tiba-tiba lapisan batuan di bawah permukaan bumi pada kedalaman tertentu."),
+    ("OT (Origin Time):",
+     "**OT (*Origin Time*):** waktu terjadinya gempabumi di hiposenter, yaitu saat sejumlah besar energi mulai "
+     "dilepaskan dari sumber gempabumi."),
+    ("Episenter:",
+     "**Episenter:** titik di permukaan bumi yang berada tepat di atas hiposenter."),
+    ("Magnitudo:",
+     "**Magnitudo:** ukuran kekuatan gempabumi, yaitu ekspresi energi yang dipancarkan oleh sumber gempabumi dalam "
+     "bentuk gelombang seismik."),
+    ("Gempabumi Merusak:",
+     "**Gempabumi Merusak:** gempabumi yang menimbulkan kerusakan bangunan dan infrastruktur lainnya, dan dapat "
+     "menimbulkan korban jiwa."),
+    ("Hiposenter:",
+     "**Hiposenter:** titik sumber gempabumi di dalam bumi; kedalamannya dinyatakan dalam kilometer (km)."),
+    ("Lintang:",
+     "**Lintang:** koordinat lintang tempat terjadinya gempabumi (°); lintang selatan (LS) bertanda minus (−), "
+     "lintang utara (LU) tanpa tanda."),
+    ("Bujur:",
+     "**Bujur:** koordinat bujur tempat terjadinya gempabumi (°); bujur timur (BT) atau bujur barat (BB)."),
+    ("MMI:",
+     "**MMI:** *Modified Mercalli Intensity*, skala intensitas gempabumi yang ditentukan berdasarkan dampak yang "
+     "dirasakan dan ditimbulkan di suatu tempat."),
+    ("Remark:",
+     "**Remark:** lokasi tempat gempabumi dirasakan."),
+    ("MB:",
+     "**mb:** magnitudo yang dihitung dari gelombang badan (*body wave*)."),
+    ("ML:",
+     "**ML:** magnitudo lokal, dihitung dari gelombang seismik yang terekam pada jarak dekat."),
+    ("M W:",
+     "**Mw:** magnitudo momen, dihitung dari momen seismik sumber gempabumi."),
+    ("Azimuth:",
+     "**Gap Azimut:** celah azimut terbesar antara dua stasiun pencatat yang berurutan, dilihat dari episenter, "
+     "dalam derajat (°)."),
+]
