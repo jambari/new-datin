@@ -150,6 +150,8 @@ class DokumenTest(TestCase):
                          {"kata": 1, "isi": 2, "b1": 8})
         doc = Document(str(self.tmp / "b.docx"))
         teks = "\n".join(p.text for p in doc.paragraphs)
+        self.assertEqual(doc.paragraphs[0].text, "KATA PENGANTAR")                  # tanpa sampul
+        self.assertEqual(len(doc.sections), 1)
         sel = "\n".join(c.text for t in doc.tables for row in t.rows for c in row.cells)
         for judul in ("KATA PENGANTAR", "DAFTAR ISI", "BAB I  PENDAHULUAN", "BAB II  DATA DAN METODE",
                       "BAB III  ANALISIS SAMBARAN PETIR TAHUN 2025", "BAB IV  ANALISIS BULANAN", "4.1  JANUARI 2025",
@@ -161,7 +163,7 @@ class DokumenTest(TestCase):
         self.assertIn("4.1  Januari 2025", sel)                       # Daftar Isi
         self.assertIn("1.800", sel)                                    # tabel rekap / harian
         self.assertIn("Rata-rata per hari", sel)
-        self.assertEqual(doc.sections[1].header.paragraphs[0].text, "Buletin Tahunan Listrik Udara Tahun 2025")
+        self.assertEqual(doc.sections[0].header.paragraphs[0].text, "Buletin Tahunan Listrik Udara Tahun 2025")
         # tabel harian: judul + 31 hari + jumlah + rata-rata
         harian = [t for t in doc.tables if t.rows[0].cells[0].text == "No" and len(t.columns) == 5]
         self.assertEqual(len(harian), 12)

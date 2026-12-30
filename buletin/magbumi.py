@@ -497,25 +497,6 @@ def teks_bulan_k(b, year):
 class MagnetDoc(PetirDoc):
     KEPALA = "Buletin Tahunan Magnet Bumi Tahun {year}"
 
-    def cover(self):
-        from docx.enum.text import WD_ALIGN_PARAGRAPH
-        from docx.shared import Mm
-        from .terbit import LOGO
-        y = self.d["year"]
-        self.par(before=70)
-        if LOGO.is_file():
-            p = self.doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.add_run().add_picture(str(LOGO), width=Mm(32))
-        self.par("BULETIN TAHUNAN", 16, True, align="c", before=26, color=NAVY)
-        self.par("MAGNET BUMI", 24, True, align="c", before=4, color=NAVY)
-        self.par(f"TAHUN {y}", 22, True, align="c", before=4, color="C55A11")
-        self.par("Indeks K dan A serta Pengukuran Absolut Observatorium Magnet Bumi Jayapura", 12, align="c",
-                 before=18, italic=True)
-        self.par(before=150)
-        self.par("BADAN METEOROLOGI, KLIMATOLOGI, DAN GEOFISIKA", 11, align="c", color=NAVY)
-        self.par("STASIUN GEOFISIKA KELAS I JAYAPURA", 12, True, align="c", before=2, color=NAVY)
-
     def kata_pengantar(self):
         from docx.shared import Pt
         y = self.d["year"]
@@ -857,21 +838,16 @@ class MagnetDoc(PetirDoc):
         self.widths(tbl, [42, 128])
 
     def build(self, figs=None):
-        from docx.enum.section import WD_SECTION
         from docx.oxml import OxmlElement
         from .terbit import _w
-        self.setup()
-        self.cover()
-        sec = self.doc.add_section(WD_SECTION.NEW_PAGE)
+        self.setup()                                  # tanpa sampul: halaman 1 = Kata Pengantar
+        sec = self.doc.sections[0]
         pg = sec._sectPr.find(_w("w:pgNumType"))
         if pg is None:
             pg = OxmlElement("w:pgNumType")
             sec._sectPr.append(pg)
         pg.set(_w("w:start"), "1")
         self.header_footer(sec)
-        first = self.doc.sections[0]
-        first.header.is_linked_to_previous = False
-        first.footer.is_linked_to_previous = False
         self.kata_pengantar()
         self.daftar_isi()
         self.pendahuluan()
