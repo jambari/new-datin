@@ -164,6 +164,35 @@ class DokumenTest(TestCase):
         self.assertEqual([c.text for c in k_tabel[0].rows[1].cells][:9], ["1", "6", "6", "6", "7", "7", "8", "6", "4"])
 
 
+    def test_bulan_kosong_dan_mingeo(self):
+        from docx import Document
+        raw = _raw()
+        raw["abs"] = [o for o in raw["abs"] if o["tanggal"][5:7] not in ("05", "06")]
+        mg = _obs("2025-07-11", "Session 1", 2.87, -21.98, 39300, pk=500)      # sesi ganda: impor lama dipakai
+        raw["abs"].append({**mg, "jenis": "mingeo"})
+        raw["abs"].append({**_obs("2025-07-20", "Session 1", 2.87, -21.98, 39300, pk=501), "jenis": "mingeo"})
+        raw["abs"].append({**_obs("2025-08-13", "Session 3", 2.87, -21.98, 39300, pk=502), "jenis": "mingeo"})  # pk 999 menyimpang
+        with mock.patch.dict(magbumi.KETERANGAN_ABSOLUT, {"2025-06": "Peralihan alat uji."}):
+            d = magbumi.olah(2025, raw, [])
+            self.assertNotIn(500, [o["pk"] for o in d["absolut"]["pakai"]])
+            self.assertIn(501, [o["pk"] for o in d["absolut"]["pakai"]])
+            self.assertIn(502, [o["pk"] for o in d["absolut"]["pakai"]])
+            self.assertIn("sesi ini memakai hasil reduksi MinGeo",
+                          next(o for o in d["absolut"]["tolak"] if o["pk"] == 999)["alasan"])
+            self.assertEqual(d["absolut"]["bulan"][5]["ket"], "Peralihan alat uji.")
+            figs = magbumi.figures_semua(d, self.tmp, [])
+            magbumi.build_docx(d, figs, self.tmp, self.tmp / "b.docx", None, datetime.date(2026, 12, 30), {})
+        doc = Document(str(self.tmp / "b.docx"))
+        teks = "\n".join(p.text for p in doc.paragraphs)
+        sel = "\n".join(c.text for t in doc.tables for row in t.rows for c in row.cells)
+        self.assertIn("Pada bulan Mei 2025 tidak ada pengukuran absolut.", teks)
+        self.assertIn("Pada bulan Juni 2025 tidak ada pengukuran absolut. Peralihan alat uji.", teks)
+        self.assertIn("* Juni 2025: Peralihan alat uji.", teks)
+        self.assertIn("Juni*", sel)
+        self.assertIn("theodolit MinGeo (skala grad) direduksi dari bacaan lingkaran", teks)
+        self.assertIn("98°45′31″", teks)
+
+
 @override_settings(PRIVATE_MEDIA_ROOT=tempfile.mkdtemp(prefix="bmagnet-view-"))
 class ViewTest(TestCase):
     def setUp(self):

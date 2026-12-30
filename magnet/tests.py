@@ -1275,3 +1275,55 @@ class KIndexPublishedDayTest(TestCase):
             send_kindex_jyp_telegram_task()
             self.assertIn(f'{yesterday:%Y%m%d}', send.call_args_list[2].args[1])
         self.assertIsNone(cache.get(png_cache_key('k', today)))
+
+
+class ReduksiMinGeoTests(TestCase):
+    """Bacaan nyata 13 Agustus 2025 sesi 1 (grad); CL awal tercatat 109,7 (salah ketik untuk 309,7)."""
+    DEK = {"WU": {"hh": "9", "mm": "1", "ss": "6", "circ": "302.6"}, "ED": {"hh": "9", "mm": "1", "ss": "7", "circ": "303.5"},
+           "WD": {"hh": "9", "mm": "1", "ss": "7", "circ": "103.7"}, "EU": {"hh": "9", "mm": "1", "ss": "8", "circ": "102.8"}}
+    INK = {"NU": {"circ": "175.7", "ftotal": "39215.25"}, "SD": {"circ": "375.8", "ftotal": "39214.25"},
+           "ND": {"circ": "224.6", "ftotal": "39215.25"}, "SU": {"circ": "24.6", "ftotal": "39215.39"}}
+
+    def test_rumus(self):
+        from .reduksi import reduksi_mingeo
+        h = reduksi_mingeo(109.7, 109.7, 109.7, 309.7, self.DEK, self.INK)
+        self.assertAlmostEqual(h["declination"], 2.8636, places=3)
+        self.assertAlmostEqual(h["inclination"], -21.9825, places=3)
+        self.assertAlmostEqual(h["total_intensity"], 39215.04, places=2)
+        self.assertIsNone(reduksi_mingeo(109.7, 309.7, 109.7, 309.7, {**self.DEK, "EU": {"circ": ""}}, self.INK))
+        self.assertIsNone(reduksi_mingeo(None, None, None, None, self.DEK, self.INK))
+
+    def test_save_mingeo(self):
+        from decimal import Decimal
+        o = MagneticObservation.objects.create(
+            observation_date=datetime.date(2025, 8, 13), observer="X", session="Session 1",
+            cr_awal=Decimal("109.7"), cl_awal=Decimal("309.7"), cr_akhir=Decimal("109.7"), cl_akhir=Decimal("309.7"),
+            deklinasi_readings=self.DEK, inklinasi_readings=self.INK)
+        o.refresh_from_db()
+        self.assertTrue(o.is_mingeo)
+        self.assertFalse(o.is_bartington)
+        self.assertAlmostEqual(float(o.declination), 2.8636, places=3)
+        self.assertAlmostEqual(float(o.horizontal_intensity), 36364.0, delta=0.5)
+
+    def test_impor_lama_tidak_crash(self):
+        o = MagneticObservation(observation_date=datetime.date(2025, 2, 3), observer="X", session="Session 1",
+                                deklinasi_readings={"is_legacy": True})
+        self.assertFalse(o.is_bartington)
+        self.assertFalse(o.is_mingeo)
+        o.save()
+
+    def test_perintah(self):
+        from io import StringIO
+        from django.core.management import call_command
+        MagneticObservation.objects.bulk_create([MagneticObservation(
+            observation_date=datetime.date(2025, 8, 13), observer="X", session="Session 1",
+            cr_awal=109.7, cl_awal=309.7, cr_akhir=109.7, cl_akhir=309.7,
+            deklinasi_readings=self.DEK, inklinasi_readings=self.INK)])
+        out = StringIO()
+        call_command("reduksi_mingeo", stdout=out)
+        self.assertIsNone(MagneticObservation.objects.get().declination)       # tanpa --simpan
+        call_command("reduksi_mingeo", "--simpan", stdout=out)
+        o = MagneticObservation.objects.get()
+        self.assertAlmostEqual(float(o.declination), 2.8636, places=3)
+        self.assertIsNotNone(o.east_component)
+        self.assertIn("1 disimpan", out.getvalue())

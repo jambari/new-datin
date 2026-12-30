@@ -38,6 +38,10 @@ KOMPONEN = [("declination", "D"), ("inclination", "I"), ("total_intensity", "F")
 # Batas minimum simpangan dari median tahunan sebelum hasil absolut dianggap salah catat (D, I dalam derajat; F nT).
 BATAS_SIMPANG = {"D": 0.3, "I": 0.3, "F": 150.0}
 KALI_MAD = 5
+# Keterangan bulan tanpa pengukuran absolut, kunci "YYYY-MM".
+KETERANGAN_ABSOLUT = {
+    "2026-02": "Peralihan dari MinGeo ke Bartington karena MinGeo sedang dalam pemeliharaan lensa.",
+}
 
 
 # --------------------------------------------------------------------- edisi
@@ -76,6 +80,12 @@ def list_editions():
 def nilai(v, digits=1):
     """Angka bertanda dengan minus tipografis: −14.708,8."""
     return "–" if v is None else angka(v, digits).replace("-", "−")
+
+
+def derajat_menit_detik(v):
+    """98°45′31″."""
+    t = round(abs(v) * 3600)
+    return f"{'−' if v < 0 else ''}{t // 3600}°{t % 3600 // 60:02d}′{t % 60:02d}″"
 
 
 def derajat_menit(v, digits=1):
@@ -216,6 +226,15 @@ def _rata(obs):
     return out
 
 
+def _unik(pakai, tolak=()):
+    """Sesi yang tercatat dua kali (form MinGeo/Bartington dan impor lama) dipakai sekali: impor lama didahulukan,
+    kecuali bila hasil impor lama itu menyimpang. Mengembalikan (pakai, {(tanggal, sesi) yang diganti})."""
+    lama = {(o["tanggal"], o["sesi"]) for o in pakai if o["jenis"] == "legacy"}
+    pakai = [o for o in pakai if o["jenis"] == "legacy" or (o["tanggal"], o["sesi"]) not in lama]
+    ada = {(o["tanggal"], o["sesi"]) for o in pakai}
+    return pakai, {(o["tanggal"], o["sesi"]) for o in tolak if (o["tanggal"], o["sesi"]) in ada}
+
+
 def olah(year, raw, warn):
     days = _hari_k(year, raw["k"])
     bulan = []
@@ -232,13 +251,18 @@ def olah(year, raw, warn):
     lalu = _rekap_k(_hari_k(year - 1, raw.get("k_lalu") or [])) if raw.get("k_lalu") else None
 
     pakai, tanpa, tolak, batas = saring(raw["abs"])
+    pakai, ganti = _unik(pakai, tolak)
+    tolak = [{**o, "alasan": o["alasan"] + "; sesi ini memakai hasil reduksi MinGeo"}
+             if (o["tanggal"], o["sesi"]) in ganti and o["jenis"] == "legacy" else o for o in tolak]
+    tanpa = [o for o in tanpa if (o["tanggal"], o["sesi"]) not in {(p["tanggal"], p["sesi"]) for p in pakai}]
     ab_bulan = []
     for m in range(1, 13):
         ob = [o for o in pakai if int(o["tanggal"][5:7]) == m]
         ab_bulan.append({"bulan": m, "nama": BULAN[m], **_rata(ob),
+                         "ket": KETERANGAN_ABSOLUT.get(f"{year}-{m:02d}"),
                          "tanpa": sum(1 for o in tanpa if int(o["tanggal"][5:7]) == m),
                          "tolak": sum(1 for o in tolak if int(o["tanggal"][5:7]) == m)})
-    pakai_lalu = saring(raw.get("abs_lalu") or [])[0]
+    pakai_lalu = _unik(saring(raw.get("abs_lalu") or [])[0])[0]
     absolut = {"pakai": pakai, "tanpa": len(tanpa), "tanpa_bulan": sorted({o["tanggal"][:7] for o in tanpa}),
                "tolak": tolak, "batas": batas, "bulan": ab_bulan, "tahun": _rata(pakai),
                "lalu": _rata(pakai_lalu) if len(pakai_lalu) >= 10 else None,
@@ -586,10 +610,12 @@ class MagnetDoc(PetirDoc):
             self.isi(s)
         self.subjudul("2.2  Pengukuran Absolut", before=6)
         alat = []
+        if "mingeo" in ab["jenis"]:
+            alat.append("theodolit DI-flux MinGeo")
+        elif "legacy" in ab["jenis"] or not ab["jenis"]:
+            alat.append("theodolit DI-flux")
         if "bartington" in ab["jenis"]:
             alat.append("theodolit DI-flux dengan sensor Bartington")
-        if "legacy" in ab["jenis"] or "mingeo" in ab["jenis"] or not alat:
-            alat.append("theodolit DI-flux")
         for s in (
             f"Pengukuran absolut dilakukan beberapa kali setiap bulan, umumnya dua sesi pada setiap hari pengamatan, "
             f"menggunakan {daftar(dict.fromkeys(alat))} untuk mengukur deklinasi (D) dan inklinasi (I), serta "
@@ -601,6 +627,13 @@ class MagnetDoc(PetirDoc):
             "memiliki hasil reduksi di basis data juga tidak disertakan.",
         ):
             self.isi(s)
+        if "mingeo" in ab["jenis"]:
+            from magnet.reduksi import AZIMUT_TT
+            self.isi("Pengamatan dengan theodolit MinGeo (skala grad) direduksi dari bacaan lingkaran. Deklinasi "
+                     "diperoleh dari rata-rata empat posisi sensor terhadap rata-rata bacaan titik tetap, ditambah "
+                     f"azimut titik tetap {derajat_menit_detik(AZIMUT_TT)}; inklinasi dari rata-rata empat posisi "
+                     "sensor; dan intensitas total dari rata-rata empat bacaan magnetometer proton. Hasilnya berupa "
+                     "nilai sesaat pada waktu pengukuran, tanpa koreksi baseline variometer.")
 
     def tahunan(self):
         d, y, t = self.d, self.d["year"], self.d["tahun"]
@@ -765,6 +798,9 @@ class MagnetDoc(PetirDoc):
                            f"(Tabel {tab + 2})")
         if catatan:
             self.isi("Selain itu, " + "; ".join(catatan) + ".")
+        for b in self._bulan_kosong():
+            self.isi(f"Pada bulan {b['nama']} {y} tidak ada pengukuran absolut"
+                     + (f". {b['ket']}" if b["ket"] else ".") )
         self.isi(f"Nilai setiap pengukuran disajikan pada Gambar {self.gambar_no + 1} dan Tabel {tab + 1}.")
         self.absolut_bulan_tabel()
         self.gambar("absolut", f"Deklinasi (D), inklinasi (I), dan intensitas total (F) hasil pengukuran absolut "
@@ -772,6 +808,12 @@ class MagnetDoc(PetirDoc):
         self.absolut_daftar()
         if ab["tolak"]:
             self.absolut_tolak()
+
+    def _bulan_kosong(self):
+        """Bulan tanpa pengukuran yang dipakai, sampai bulan terakhir berdata (sisa tahun berjalan tidak disebut)."""
+        bulan = self.d["absolut"]["bulan"]
+        akhir = max((b["bulan"] for b in bulan if b["n"]), default=0)
+        return [b for b in bulan if not b["n"] and (b["bulan"] < akhir or b["ket"])]
 
     def absolut_bulan_tabel(self):
         y, ab = self.d["year"], self.d["absolut"]
@@ -787,12 +829,15 @@ class MagnetDoc(PetirDoc):
                     [nilai(r[s]) for s in ("F", "H", "Z", "X", "Y")]
             return [(x, bold) for x in v] if bold else v
 
-        rows = [baris(b["nama"], b) for b in ab["bulan"]]
+        ket = [b for b in ab["bulan"] if b["ket"]]
+        rows = [baris(b["nama"] + ("*" if b["ket"] else ""), b) for b in ab["bulan"]]
         rows.append(baris(f"Rata-rata {y}", ab["tahun"], "DEEAF6"))
         if ab.get("lalu"):
             rows.append(baris(f"Rata-rata {y - 1}", ab["lalu"], "F2F2F2"))
         self.tabel(["Bulan", "n", "D", "I", "F (nT)", "H (nT)", "Z (nT)", "X (nT)", "Y (nT)"], rows,
                    [26, 9, 19, 21, 19, 19, 19, 19, 19], size=8.5, align="lcccccccc")
+        for b in ket:
+            self.par(f"* {b['nama']} {y}: {b['ket']}", 8, italic=True, before=3)
 
     def absolut_daftar(self):
         y, ab = self.d["year"], self.d["absolut"]

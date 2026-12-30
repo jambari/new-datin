@@ -46,13 +46,23 @@ class MagneticObservation(models.Model):
     def __str__(self):
         return f"Observation on {self.observation_date} by {self.observer} ({self.session})"
 
-    @property
-    def is_bartington(self):
-        if self.deklinasi_readings:
+    def _jenis_bacaan(self):
+        """'deg' (Bartington), 'circ' (MinGeo, grad), atau None (impor lama / kosong)."""
+        if isinstance(self.deklinasi_readings, dict):
             for key, val in self.deklinasi_readings.items():
                 if not key.startswith('_'):
-                    return 'deg' in val
-        return False
+                    if not isinstance(val, dict):      # impor lama: {"is_legacy": true}
+                        return None
+                    return 'deg' if 'deg' in val else 'circ' if 'circ' in val else None
+        return None
+
+    @property
+    def is_bartington(self):
+        return self._jenis_bacaan() == 'deg'
+
+    @property
+    def is_mingeo(self):
+        return self._jenis_bacaan() == 'circ'
 
     def save(self, *args, **kwargs):
         """
@@ -125,6 +135,16 @@ class MagneticObservation(models.Model):
             if len(f_totals) == 4:
                 f_avg = Decimal(str(sum(f_totals))) / Decimal('4')
                 self.total_intensity = Decimal(str(round(f_avg, 2)))
+
+        elif self.is_mingeo:
+            # Reduksi bacaan lingkaran MinGeo (grad) — lihat magnet/reduksi.py
+            from .reduksi import reduksi_mingeo
+            hasil = reduksi_mingeo(self.cr_awal, self.cl_awal, self.cr_akhir, self.cl_akhir,
+                                   self.deklinasi_readings, self.inklinasi_readings)
+            if hasil:
+                self.declination = Decimal(str(hasil['declination']))
+                self.inclination = Decimal(str(hasil['inclination']))
+                self.total_intensity = Decimal(str(hasil['total_intensity']))
 
         # ==========================================================
         # 4. HITUNG KOMPONEN TURUNAN (H, Z, X, Y)
