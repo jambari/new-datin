@@ -112,7 +112,7 @@ def main(inp, out):
              font="14p,Helvetica-Bold,black", justify="BC")
 
     files = {}
-    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black"), ("boundaries", "1.3p,red")):
+    for key, pen in (("subduction", "1.6p,purple"), ("faults", "0.45p,black"), ("boundaries", "0.6p,red")):
         if cfg.get(key):
             p = tmp / f"{key}.gmt"
             if write_lines(load_geojson(cfg[key]), p, region):
@@ -180,7 +180,7 @@ def main(inp, out):
     if "subduction" in files:
         rows.append("S 0.3c - 0.5c - 1.6p,purple 0.7c Zona subduksi")
     if "boundaries" in files:
-        rows.append(f"S 0.3c - 0.5c - 1.3p,red 0.7c {cfg.get('boundaries_label') or 'Batas wilayah'}")
+        rows.append(f"S 0.3c - 0.5c - 0.6p,red 0.7c {cfg.get('boundaries_label') or 'Batas wilayah'}")
         if masked is not None:
             rows.append(f"S 0.3c r 0.45c/0.3c gray70 0.3p,gray40 0.7c {cfg.get('outside_label') or 'Di luar wilayah'}")
     leg.write_text("\n".join(rows) + "\n")

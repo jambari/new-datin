@@ -67,10 +67,18 @@ def rapikan_region(region):
 def felt_entries(felt_qs, shakemap_qs):
     """Gempabumi dirasakan (menu Shakemap: FeltEarthquake + gambar ShakemapEvent yang event_id-nya
     waktu WIB 'YYYYmmddHHMMSS'), urut waktu. Tanpa shakemap: peta lokasi FeltEarthquake bila ada."""
-    shk = {s.event_id: s for s in shakemap_qs}
+    from repository.shakemap_lookup import candidate_ids
+    shk = {}                      # id WIB 14 digit (format baru dan id XML lama) -> record, yang bergambar diutamakan
+    for s in shakemap_qs:
+        key = s.event_id[:14]
+        if key not in shk or (s.shakemap_image and not shk[key].shakemap_image):
+            shk[key] = s
     out = []
     for f in felt_qs.order_by("event_datetime"):
-        s = shk.get(f.event_datetime.astimezone(WIB).strftime("%Y%m%d%H%M%S"))
+        # origin SeisComP bisa selisih 1–5 detik dari waktu BMKG
+        cocok = [shk[c] for c in candidate_ids(f.event_datetime.astimezone(WIB).strftime("%Y%m%d%H%M%S"))
+                 if c in shk]
+        s = next((x for x in cocok if x.shakemap_image), cocok[0] if cocok else None)
         image = s.shakemap_image if s and s.shakemap_image else (f.img_loc_map or None)
         wit = f.event_datetime.astimezone(WIT)
         out.append({

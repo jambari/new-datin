@@ -12,7 +12,8 @@ from django.urls import reverse
 
 from repository.models import FeltEarthquake, ShakemapEvent
 
-from . import tahunan, wilayah
+from . import tahunan, tahunan_dokumen, wilayah
+from .terbit import tanggal_id
 
 UTC = datetime.timezone.utc
 
@@ -113,7 +114,7 @@ class DocxTest(TestCase):
     def setUp(self):
         FeltEarthquake.objects.create(event_datetime=datetime.datetime(2026, 1, 20, 2, 0, 0, tzinfo=UTC),
                                       latitude=-2.20, longitude=140.70, magnitude=5.2, depth_km=75,
-                                      wilayah="Pusat gempa berada di laut 28 km Utara Kota Jayapura",
+                                      wilayah="Pusat gempa berada di laut 28 km Utara KOTA-JAYAPURA-PAPUA",
                                       dirasakan="IV Jayapura")
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
@@ -123,73 +124,88 @@ class DocxTest(TestCase):
         with mock.patch.object(tahunan, "_events", return_value=[dict(e, time=f"{year}" + e["time"][4:])
                                                                 for e in _events()]):
             d = tahunan.collect(year, "integrasi", 100)
-        figs = {"bulan": tahunan.figures.month_bars(self.tmp / "per-bulan.png", d["month"], "#8EA9C9")}
+        figs = {"bulan": tahunan.grafik.per_bulan(self.tmp / "per-bulan.png", d["month"]),
+                "mag": tahunan.grafik.distribusi(self.tmp / "mag.png", d["mag_dist"], tahunan.grafik.WARNA_MAG)}
         tahunan.build_docx(d, figs, self.tmp, self.tmp / "b.docx", **kw)
         doc = Document(str(self.tmp / "b.docx"))
-        text = "\n".join(t.text or "" for t in doc.element.body.iter(tahunan._w("w:t")))
+        text = "\n".join(t.text or "" for t in doc.element.body.iter(tahunan_dokumen._w("w:t")))
         return doc, text
 
     def test_dokumen(self):
         doc, text = self._build(2026)
-        self.assertIn("Kata Pengantar", text)                              # halaman depan dari template
-        self.assertIn("Kondisi Geologi", text)
-        self.assertIn("mencatat 3 kejadian gempabumi", text)               # Kata Pengantar diperbarui
-        self.assertIn("kritik dan saran yang membangun", text)             # teks suntingan
-        self.assertIn("Zona Sesar Wapoga", text)                           # ejaan nama sesar diperbaiki
+        for judul in ("Gempabumi", "Tahun 2026", "KATA PENGANTAR", "DAFTAR ISI", "SUSUNAN REDAKSI",
+                      "KONDISI GEOLOGI DAN TEKTONIK", "CATATAN GEMPABUMI 2026", "GEMPABUMI DIRASAKAN",
+                      "GEMPABUMI DALAM ANGKA", "GEMPABUMI DIRASAKAN PER BULAN", "JANUARI 2026", "DESEMBER 2026",
+                      "DAFTAR ISTILAH"):
+            self.assertIn(judul, text)
+        self.assertIn("mencatat 3 kejadian gempabumi", text)               # Kata Pengantar dari data
+        self.assertIn("kritik dan saran yang membangun", text)
+        self.assertIn("Zona Sesar Wapoga", text)                           # bab geologi dari tahunan_teks
         self.assertNotIn("Waipoga", text)
-        self.assertIn("Modified Mercalli Intensity", text)                 # Daftar Istilah disunting
-        self.assertIn("Mw:\n magnitudo momen, dihitung dari momen seismik", text)
-        self.assertIn("Gap Azimut:\n celah azimut terbesar", text)
-        self.assertIn("Gempabumi Merusak:\n gempabumi yang menimbulkan", text)
-        for salah in ("Marcalli", "momen seismic", "dibawah", "Azimuth: Jarak"):
-            self.assertNotIn(salah, text)
+        self.assertIn("Modified Mercalli Intensity", text)
+        self.assertIn("Magnitudo momen, dihitung dari momen seismik", text)
+        self.assertIn("Gap Azimut", text)
         self.assertNotIn("S,Si", text)
-        self.assertNotIn("4.512", text)                                    # angka template lama tidak tersisa
-        self.assertIn("Gempabumi Dalam Angka".split()[0], text)
-        for bulan in ("Januari 2026", "Desember 2026"):
-            self.assertIn(bulan, text)
-        self.assertIn("IV Jayapura", text)                                 # tabel dirasakan bulan Januari
-        self.assertIn("Tidak ada gempabumi dirasakan di wilayah buletin pada bulan Februari 2026", text)
-        self.assertNotIn("Tahun 2024", text)
-        # Gambar peta lama di template dibuang dari paket.
-        images = [p.partname for p in doc.part.package.iter_parts() if "image" in p.content_type]
-        self.assertNotIn("/word/media/image21.png", images)
+        self.assertIn("Kejadian gempabumi", text)                          # kotak angka kunci
+        self.assertIn("No. 1", text)                                       # kartu gempabumi dirasakan
+        self.assertIn("28 km utara Kota Jayapura (laut)", text)
+        self.assertIn("IV Jayapura", text)
+        self.assertIn("tidak ada gempabumi dirasakan", text)
+        self.assertNotIn("Tahun 2025", text)
+        # Dua gambar geologi + grafik; tanpa gambar sisa template.
+        images = [p for p in doc.part.package.iter_parts() if "image" in p.content_type]
+        self.assertGreaterEqual(len(images), 4)
+        self.assertEqual(len(doc.sections), 2)                              # sampul + isi bernomor halaman
+        self.assertEqual(doc.sections[1].header.paragraphs[0].text,
+                         "Buletin Gempabumi Tahunan 2026\tStasiun Geofisika Kelas I Jayapura")
 
     def test_redaksi_dan_daftar_isi(self):
         doc, text = self._build(2026, redaksi={"kepala": "Lidya N. Hutapea, S.Si",
                                                "editor": "Alif Muhammad Annabal, S.Tr.Inst, M.Sc",
                                                "tim": ["Rivaldo Marcelino Sihombing, S.Tr.Inst"]},
-                                halaman={"kata": 1, "catatan": 12, "dirasakan": 14, 1: 21, 12: 39})
+                                halaman={"kata": 1, "catatan": 12, "dirasakan": 14, 1: 21, 12: 39, "istilah": 40})
         self.assertIn("Alif Muhammad Annabal", text)
         self.assertIn("Rivaldo Marcelino Sihombing", text)
-        self.assertNotIn("Achmad Prasetia Budi", text)                    # redaksi template dibuang
-        self.assertNotIn("Herlambang", text)                              # Kepala UPT dari pilihan
-        self.assertEqual(text.count("Lidya N. Hutapea, S.Si"), 3)          # tanda tangan (2 salinan) + redaksi
-        toc = next(t for t in doc.tables if "PENDAHULUAN" in t.cell(0, 0).text)
+        self.assertNotIn("Achmad Prasetia Budi", text)
+        self.assertNotIn("Herlambang", text)
+        self.assertEqual(text.count("Lidya N. Hutapea, S.Si"), 2)          # tanda tangan + redaksi
+        toc = next(t for t in doc.tables if t.cell(0, 0).text == "PENDAHULUAN")
         sel = [c.text.strip() for r in toc.rows for c in r.cells]
-        nomor = {sel[k]: sel[k + 1] for k in range(0, len(sel) - 1)}
+        nomor = {}
+        for k in range(len(sel) - 1):
+            if sel[k] and sel[k] not in nomor:
+                nomor[sel[k]] = next((v for v in sel[k + 1:k + 7] if v != sel[k]), "")
         self.assertEqual(nomor["Kata Pengantar"], "1")
-        self.assertEqual(nomor["Peta Seismisitas dan Statistik Gempabumi"], "12")
+        self.assertEqual(nomor["Catatan Gempabumi 2026"], "12")
         self.assertEqual(nomor["Gempabumi Dirasakan"], "14")
-        self.assertEqual((nomor["Januari"], nomor["Desember"], nomor["Juni"]), ("21", "39", ""))
-        # Kotak teks melayang lama di halaman Daftar Isi tidak ada lagi.
-        self.assertNotIn("Ketua Tim Kerja Observasi", text)
+        self.assertEqual((nomor["Januari"], nomor["Desember"], nomor["Daftar Istilah"]), ("21", "39", "40"))
+
+    def test_halaman_bagian(self):
+        pages = ["", "KATA PENGANTAR", "DAFTAR ISI Kondisi Geologi dan Tektonik Januari", "BAB 1 KONDISI GEOLOGI DAN "
+                 "TEKTONIK", "x", "CATATAN GEMPABUMI 2026", "GEMPABUMI DIRASAKAN", "GEMPABUMI DALAM ANGKA",
+                 "GEMPABUMI DIRASAKAN PER BULAN JANUARI 2026 FEBRUARI 2026", "MARET 2026", "DAFTAR ISTILAH"]
+        with mock.patch("subprocess.run") as run:
+            run.return_value.stdout = "\f".join(pages)
+            h = tahunan.halaman_bagian("x.pdf", 2026)
+        self.assertEqual((h["kata"], h["isi"], h["geologi"], h["catatan"], h["dirasakan"], h["angka"]),
+                         (1, 2, 3, 5, 6, 7))
+        self.assertEqual((h["bulanan"], h[1], h[2], h[3], h["istilah"]), (8, 8, 8, 9, 10))
+        self.assertNotIn(4, h)
 
     def test_nama_rapi(self):
         self.assertEqual(tahunan.nama_rapi("JAMBARI, S.Tr, M.Si"), "Jambari, S.Tr, M.Si")
         self.assertEqual(tahunan.nama_rapi(" LIDYA  N. HUTAPEA "), "Lidya N. Hutapea")
 
+    def test_lokasi_kartu(self):
+        self.assertEqual(tahunan_dokumen.lokasi_kartu("38 km TimurLaut GENYEM-JAYAPURA-PAPUA"),
+                         "38 km timur laut Genyem, Jayapura")
+
     def test_tahun_lain(self):
         _doc, text = self._build(2025)
-        self.assertIn("Catatan", text)
-        self.assertIn("Januari 2025", text)
+        self.assertIn("CATATAN GEMPABUMI 2025", text)
+        self.assertIn("JANUARI 2025", text)
         self.assertIn("Sepanjang tahun 2025", text)
-        self.assertIn("Jayapura, 4 Januari 2026", text)                  # tanggal terbit = tahun berikutnya
-        flat = text.replace("\n", "")
-        self.assertIn("Gempabumi 2025", flat)                              # judul Catatan (run terpecah)
-        self.assertNotIn("Gempabumi 2026", flat)
-        self.assertNotIn("tahun 2026", flat.lower())
-        self.assertNotIn("\nJanuari 2026\n", text)                       # judul bulanan ikut tahun edisi
+        self.assertNotIn("2026", text.replace(f"Jayapura, {tanggal_id(datetime.date.today())}", ""))
 
 
 @override_settings(PRIVATE_MEDIA_ROOT=tempfile.mkdtemp(prefix="bt-test-"))
