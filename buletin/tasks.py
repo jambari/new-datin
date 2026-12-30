@@ -34,3 +34,10 @@ def build_buletin_petir(year, redaksi=None, ttd=None):
     """Siapkan Buletin Tahunan Petir (Word + PDF). Lihat buletin/petir.py."""
     from .petir import build
     return build(year, redaksi, ttd)
+
+
+@shared_task
+def build_buletin_magnet(year, redaksi=None, ttd=None):
+    """Siapkan Buletin Tahunan Magnet Bumi (Word + PDF). Lihat buletin/magbumi.py."""
+    from .magbumi import build
+    return build(year, redaksi, ttd)

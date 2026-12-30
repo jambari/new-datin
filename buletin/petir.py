@@ -956,15 +956,11 @@ def build_docx(d, figs, imgdir, path, redaksi=None, ttd=None, halaman=None):
     PetirDoc(d, imgdir, figs, redaksi, ttd, halaman).save(path)
 
 
-def halaman_bagian(pdf_path, d):
-    """Nomor halaman (cetak) tiap entri Daftar Isi: halaman 'Hal' = halaman fisik − 1 (sampul)."""
+def cari_halaman(pdf_path, urutan):
+    """{kunci: nomor halaman cetak} untuk judul [(kunci, teks baris judul)] yang dicari berurutan di teks PDF;
+    halaman 'Hal' = halaman fisik − 1 (sampul)."""
     proc = subprocess.run(["pdftotext", str(pdf_path), "-"], capture_output=True, text=True, timeout=120)
     pages = [[" ".join(ln.split()) for ln in pg.splitlines() if ln.strip()] for pg in proc.stdout.split("\f")]
-    y = d["year"]
-    urutan = [("kata", "KATA PENGANTAR"), ("isi", "DAFTAR ISI"), ("pendahuluan", "BAB I PENDAHULUAN"),
-              ("metode", "BAB II DATA DAN METODE"), ("tahunan", f"BAB III ANALISIS SAMBARAN PETIR TAHUN {y}")]
-    urutan += [(f"b{b['bulan']}", f"4.{b['bulan']} {b['nama'].upper()} {y}") for b in d["bulan"]]
-    urutan += [("tips", "TIPS MENGHINDARI RISIKO TERSAMBAR PETIR"), ("istilah", "DAFTAR ISTILAH")]
     out, mulai = {}, 2
     for key, judul in urutan:
         for i in range(mulai, len(pages) + 1):
@@ -972,7 +968,17 @@ def halaman_bagian(pdf_path, d):
                 out[key] = i - 1
                 mulai = i
                 break
-    return out, len(urutan)
+    return out
+
+
+def halaman_bagian(pdf_path, d):
+    """Nomor halaman tiap entri Daftar Isi dan jumlah entri yang dicari."""
+    y = d["year"]
+    urutan = [("kata", "KATA PENGANTAR"), ("isi", "DAFTAR ISI"), ("pendahuluan", "BAB I PENDAHULUAN"),
+              ("metode", "BAB II DATA DAN METODE"), ("tahunan", f"BAB III ANALISIS SAMBARAN PETIR TAHUN {y}")]
+    urutan += [(f"b{b['bulan']}", f"4.{b['bulan']} {b['nama'].upper()} {y}") for b in d["bulan"]]
+    urutan += [("tips", "TIPS MENGHINDARI RISIKO TERSAMBAR PETIR"), ("istilah", "DAFTAR ISTILAH")]
+    return cari_halaman(pdf_path, urutan), len(urutan)
 
 
 # --------------------------------------------------------------------- utama
