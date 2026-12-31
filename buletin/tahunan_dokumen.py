@@ -1,7 +1,8 @@
 """Dokumen Word Buletin Tahunan Gempa, disusun seluruhnya dari kode (tema "modern report").
 
 Tata letak: sampul (tanpa kepala/kaki halaman), lalu bagian bernomor halaman 1 dst.: Kata Pengantar, Daftar Isi +
-Susunan Redaksi, lima bab dengan halaman pembuka berpita warna, dan Daftar Istilah. Huruf Noto Sans; satu warna
+Susunan Redaksi, enam bab dengan halaman pembuka berpita warna (bab 3: seismisitas dan statistik per provinsi,
+urutan Papua, Papua Pegunungan, Papua Selatan), dan Daftar Istilah. Huruf Noto Sans; satu warna
 utama (biru) dan satu aksen (jingga); kotak angka kunci; tabel berkepala warna, baris belang tipis, tanpa garis
 tegak; gempabumi dirasakan per bulan sebagai kartu shakemap tiga kolom.
 
@@ -426,6 +427,9 @@ class GempaDoc:
                  ("grup", "Isi")]
         for no, judul, key in self.BAB:
             baris.append(("bab", f"{no:02d}", judul.format(y=y), hal(key)))
+            if key == "provinsi":
+                for i, nama in enumerate(wilayah.PROVINSI, 1):
+                    baris.append(("sub", f"{no}.{i}", f"Provinsi {nama}", hal(f"prov_{T.slug(nama)}")))
         for m in range(1, 7):
             baris.append(("bulan", (BULAN[m], hal(m)), (BULAN[m + 6], hal(m + 6))))
         baris += [("grup", "Lampiran"), ("item", "Daftar Istilah", hal("istilah"))]
@@ -446,6 +450,13 @@ class GempaDoc:
                     self.cell(a, nama, 9.5, color=TEKS, before=2, after=2)
                     self.cell(cells[3] if k == 0 else cells[5], nomor, 9.5, True, color=PRIMER, align="r",
                               before=2, after=2)
+                continue
+            if b[0] == "sub":
+                no, judul, nomor = b[1:]
+                self.cell(cells[0], "", 9.5)
+                c = cells[1].merge(cells[4])
+                self.cell(c, f"{no}  {judul}", 9.5, color=TEKS, before=2, after=2)
+                self.cell(cells[5], nomor, 9.5, True, color=PRIMER, align="r", before=2, after=2)
                 continue
             if b[0] == "bab":
                 no, judul, nomor = b[1:]
@@ -486,8 +497,12 @@ class GempaDoc:
 
     # ---------------------------------------------------------------- bab
     BAB = [(1, "Kondisi Geologi dan Tektonik", "geologi"), (2, "Catatan Gempabumi {y}", "catatan"),
-           (3, "Gempabumi Dirasakan", "dirasakan"), (4, "Gempabumi Dalam Angka", "angka"),
-           (5, "Gempabumi Dirasakan per Bulan", "bulanan")]
+           (3, "Seismisitas per Provinsi", "provinsi"), (4, "Gempabumi Dirasakan", "dirasakan"),
+           (5, "Gempabumi Dalam Angka", "angka"), (6, "Gempabumi Dirasakan per Bulan", "bulanan")]
+
+    @classmethod
+    def no(cls, key):
+        return next(n for n, _j, k in cls.BAB if k == key)
 
     def geologi(self):
         self.bab(1, "Kondisi Geologi dan Tektonik", "Wilayah Papua dan sekitarnya")
@@ -502,7 +517,7 @@ class GempaDoc:
 
     def catatan(self):
         d, y = self.d, self.d["year"]
-        self.bab(2, f"Catatan Gempabumi {y}", "Seismisitas dan statistik gempabumi")
+        self.bab(self.no("catatan"), f"Catatan Gempabumi {y}", "Seismisitas dan statistik gempabumi")
         md = dict(d["mag_dist"])
         b = d["biggest"]
         self.angka_kunci([
@@ -548,10 +563,73 @@ class GempaDoc:
                      f"menengah (60–300 km), dan {dalam}.")
         self.gambar("depth", f"Jumlah dan persentase gempabumi berdasarkan kedalaman tahun {y}.", 150)
 
+    def provinsi(self):
+        d, y = self.d, self.d["year"]
+        no = self.no("provinsi")
+        self.bab(no, "Seismisitas per Provinsi", f"Peta seismisitas dan statistik gempabumi per provinsi tahun {y}")
+        self.isi(f"Bab ini merinci seismisitas tahun {y} untuk setiap provinsi, berurutan Papua, Papua Pegunungan, dan "
+                 f"Papua Selatan. Setiap provinsi mencakup episenter di daratan provinsi dan di laut hingga "
+                 f"{d['laut_km']} km dari garis pantainya; episenter laut dicatat pada provinsi dengan garis pantai "
+                 "terdekat.")
+        bulan = BULAN[1:]
+        for i, p in enumerate(d.get("per_provinsi", []), 1):
+            nama, k = p["nama"], T.slug(p["nama"])
+            if i > 1:
+                self.page_break()
+            judul = self.par("", before=6 if i == 1 else 0, after=8, keep=True)
+            self.run(judul, f"{no}.{i}  ", 14, True, color=AKSEN)
+            self.run(judul, f"PROVINSI {nama.upper()}", 14, True, color=PRIMER)
+            _border(judul._p.get_or_add_pPr(), "bottom", GARIS, 6, 3)
+            md = dict(p["mag_dist"])
+            b = p["biggest"]
+            self.angka_kunci([
+                (T.ribu(p["n"]), "Kejadian gempabumi", f"{T.ribu(p['darat'])} darat · {T.ribu(p['laut'])} laut"),
+                (T.ribu(md.get("M ≥ 5,0", 0)), "Gempabumi M ≥ 5", None),
+                (f"M {T.koma(b['mag'])}" if b else "–", "Gempabumi terbesar",
+                 T.waktu_wit(b["time"]).split(" pukul")[0] if b else None),
+                (T.ribu(len(p["felt"])), "Gempabumi dirasakan", None),
+            ])
+            if not p["n"]:
+                self.isi(f"Tidak ada gempabumi tercatat di Provinsi {nama} pada tahun {y}.")
+                continue
+            pct = 100 * p["n"] / d["n"] if d["n"] else 0
+            md_l, dd = p["mag_dist"], p["depth_dist"]
+            self.isi(f"Sepanjang tahun {y} tercatat {T.ribu(p['n'])} kejadian gempabumi di Provinsi {nama} "
+                     f"({T.koma(pct)}% dari seluruh kejadian di wilayah buletin), terdiri atas {T.ribu(p['darat'])} "
+                     f"episenter di darat dan {T.ribu(p['laut'])} episenter di laut. Magnitudo berkisar "
+                     f"{T.koma(p['mag_min'])}–{T.koma(p['mag_max'])}: {T.ribu(md_l[0][1])} kejadian M < 3, "
+                     f"{T.ribu(md_l[1][1])} kejadian 3 ≤ M < 5, dan {T.ribu(md_l[2][1])} kejadian M ≥ 5. Menurut "
+                     f"kedalaman, {T.ribu(dd[0][1])} kejadian dangkal (< 60 km), {T.ribu(dd[1][1])} menengah "
+                     f"(60–300 km), dan {T.ribu(dd[2][1])} dalam (> 300 km). Gempabumi terbesar bermagnitudo "
+                     f"{T.koma(b['mag'])} terjadi pada {T.waktu_wit(b['time'])}, berlokasi "
+                     f"{T.arah_rapi(b['location']) or nama}, dengan kedalaman {b['depth']} km. Aktivitas tertinggi "
+                     f"terjadi pada bulan {p['busiest']['bulan']} ({T.ribu(p['busiest']['n'])} kejadian)"
+                     + (f"; {T.ribu(len(p['felt']))} gempabumi dilaporkan dirasakan." if p["felt"] else "."))
+            self.gambar(f"peta_{k}", f"Peta seismisitas Provinsi {nama} tahun {y} (daerah abu-abu: di luar "
+                                     f"Provinsi {nama}).", 150)
+            self.gambar(f"mag_{k}", f"Jumlah dan persentase gempabumi berdasarkan magnitudo, Provinsi {nama} "
+                                    f"tahun {y}.", 140)
+            self.gambar(f"depth_{k}", f"Jumlah dan persentase gempabumi berdasarkan kedalaman, Provinsi {nama} "
+                                      f"tahun {y}.", 140)
+            mb, db = p["mag_bulan"], p["depth_bulan"]
+            self.tabel(["Bulan"] + [lab for lab, _lo, _hi in T.MAG_BULAN] + ["Dangkal", "Menengah", "Dalam",
+                                                                               "Jumlah", "Dirasakan"],
+                       [[bulan[m]] + [T.ribu(mb[c][m]) for c in range(len(T.MAG_BULAN))]
+                        + [T.ribu(db[c][m]) for c in range(3)] + [T.ribu(p["month"][m]), p["felt_bulan"][m]]
+                        for m in range(12)],
+                       [24, 14, 14, 14, 14, 18, 21, 15, 17, 23],
+                       f"Jumlah gempabumi per bulan berdasarkan magnitudo dan kedalaman, Provinsi {nama} tahun {y} "
+                       "(dangkal < 60 km, menengah 60–300 km, dalam > 300 km).",
+                       total=["Jumlah"] + [T.ribu(sum(r)) for r in mb] + [T.ribu(sum(r)) for r in db]
+                       + [T.ribu(p["n"]), len(p["felt"])], size=8)
+            self.gambar(f"bulan_{k}", f"Jumlah gempabumi per bulan berdasarkan magnitudo, Provinsi {nama} tahun {y}.",
+                        165)
+
     def dirasakan(self):
         d, y = self.d, self.d["year"]
         felt = d["felt"]
-        self.bab(3, "Gempabumi Dirasakan", f"Laporan gempabumi yang dirasakan masyarakat tahun {y}")
+        self.bab(self.no("dirasakan"), "Gempabumi Dirasakan",
+                 f"Laporan gempabumi yang dirasakan masyarakat tahun {y}")
         s = d["felt_strongest"]
         self.angka_kunci([
             (T.ribu(len(felt)), "Gempabumi dirasakan", None),
@@ -565,7 +643,7 @@ class GempaDoc:
             self.isi(f"Sepanjang tahun {y}, {T.ribu(len(felt))} gempabumi di wilayah buletin dilaporkan dirasakan oleh "
                      f"masyarakat{mmi}. Gempabumi dirasakan terkuat bermagnitudo {T.koma(s['mag'])} terjadi pada "
                      f"{s['tanggal']} {y} pukul {s['time_wit'][11:16].replace(':', '.')} WIT, berlokasi "
-                     f"{T.arah_rapi(s['lokasi'])}"
+                     f"{lokasi_kartu(s['lokasi'])}"
                      + (f", dan dirasakan dengan intensitas {s['dirasakan']}." if s["dirasakan"] else ".")
                      + (f" Gempabumi dirasakan terbanyak terjadi pada bulan {d['felt_busiest']['bulan']} "
                         f"({d['felt_busiest']['n']} kejadian)." if d["felt_busiest"] else "")
@@ -574,12 +652,13 @@ class GempaDoc:
                         if d["felt_total"] > len(felt) else ""))
         else:
             self.isi(f"Tidak ada gempabumi dirasakan di wilayah buletin pada tahun {y}.")
-        self.gambar("peta_felt", f"Peta gempabumi dirasakan tahun {y}; nomor sesuai urutan pada Bab 5.", 120)
+        self.gambar("peta_felt", f"Peta gempabumi dirasakan tahun {y}; nomor sesuai urutan pada "
+                                 f"Bab {self.no('bulanan')}.", 120)
         self.gambar("felt_bulan", f"Jumlah gempabumi dirasakan per bulan tahun {y}.", 150)
 
     def dalam_angka(self):
         d, y = self.d, self.d["year"]
-        self.bab(4, "Gempabumi Dalam Angka", f"Rekapitulasi bulanan dan per wilayah tahun {y}")
+        self.bab(self.no("angka"), "Gempabumi Dalam Angka", f"Rekapitulasi bulanan dan per wilayah tahun {y}")
         bulan = BULAN[1:]
         self.tabel(["Bulan", "Jumlah gempabumi", "Dirasakan"],
                    [[bulan[i], T.ribu(d["month"][i]), d["felt_bulan"][i]] for i in range(12)],
@@ -608,7 +687,7 @@ class GempaDoc:
     def bulanan(self):
         from docx.shared import Mm
         d, y = self.d, self.d["year"]
-        self.bab(5, "Gempabumi Dirasakan per Bulan", "Shakemap dan keterangan setiap kejadian")
+        self.bab(self.no("bulanan"), "Gempabumi Dirasakan per Bulan", "Shakemap dan keterangan setiap kejadian")
         kolom, jarak = 3, 4
         lebar = (LEBAR - jarak * (kolom - 1)) / kolom
         mm = [lebar, jarak, lebar, jarak, lebar]
@@ -685,6 +764,7 @@ class GempaDoc:
         self.daftar_isi()
         self.geologi()
         self.catatan()
+        self.provinsi()
         self.dirasakan()
         self.dalam_angka()
         self.bulanan()
@@ -702,7 +782,10 @@ def halaman_bagian(pdf_path, year):
     proc = subprocess.run(["pdftotext", str(pdf_path), "-"], capture_output=True, text=True, timeout=120)
     pages = [" ".join(pg.split()) for pg in proc.stdout.split("\f")]
     urutan = [("kata", "KATA PENGANTAR"), ("isi", "DAFTAR ISI")]
-    urutan += [(key, judul.format(y=year).upper()) for _no, judul, key in GempaDoc.BAB]
+    for _no, judul, key in GempaDoc.BAB:
+        urutan.append((key, judul.format(y=year).upper()))
+        if key == "provinsi":
+            urutan += [(f"prov_{T.slug(p)}", f"PROVINSI {p.upper()}") for p in wilayah.PROVINSI]
     urutan += [(m, f"{BULAN[m]} {year}".upper()) for m in range(1, 13)]
     urutan += [("istilah", "DAFTAR ISTILAH")]
     out, mulai = {}, 2

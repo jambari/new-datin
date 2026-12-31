@@ -108,6 +108,46 @@ class CollectTest(TestCase):
         self.assertEqual(d["felt_bulan"][0], 2)
         self.assertTrue(d["felt"][1]["is_shakemap"])
         self.assertEqual(d["felt_mmi_max_romawi"], "IV")
+        # Per provinsi (urutan Papua, Papua Pegunungan, Papua Selatan), dirasakan ikut provinsinya.
+        self.assertEqual([(p["nama"], p["n"], len(p["felt"])) for p in d["per_provinsi"]],
+                         [("Papua", 2, 2), ("Papua Pegunungan", 1, 0), ("Papua Selatan", 0, 0)])
+        self.assertEqual(d["per_provinsi"][1]["depth_dist"][2][1], 1)
+        self.assertEqual(d["per_provinsi"][0]["biggest"]["mag"], 5.2)
+        self.assertEqual(len(d["events"]), 3)
+        self.assertEqual(d["dikecualikan"], [])
+
+    def test_kejadian_dikecualikan(self):
+        ev = _events() + [{"lat": -6.35, "lon": 140.83, "mag": 3.1, "depth": 10, "time": "2026-01-28 03:07:55",
+                           "location": "65 Km Tenggara Bovendigoel"},
+                          {"lat": -6.56, "lon": 139.31, "mag": 3.5, "depth": 10, "time": "2026-02-12 13:11:09",
+                           "location": "Mappi"}]
+        with mock.patch.object(tahunan, "_events", return_value=ev):
+            d = tahunan.collect(2026, "qc", 100)
+        # Selisih 1 detik dari daftar: dikecualikan; selisih 3 detik: tetap dihitung.
+        self.assertEqual([e["time"] for e in d["dikecualikan"]], ["2026-01-28 03:07:55"])
+        self.assertEqual(d["n"], 4)
+        self.assertEqual(d["per_provinsi"][2]["n"], 1)
+
+    def test_excel(self):
+        from openpyxl import load_workbook
+        from . import tahunan_excel
+        with mock.patch.object(tahunan, "_events", return_value=_events()):
+            d = tahunan.collect(2026, "qc", 100)
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        tahunan_excel.buat(d, tmp / "b.xlsx")
+        wb = load_workbook(tmp / "b.xlsx")
+        self.assertEqual(wb.sheetnames, ["Ringkasan", "Daftar Kejadian", "Gempabumi Dirasakan", "Statistik", "Papua",
+                                         "Papua Pegunungan", "Papua Selatan"])
+        daftar = wb["Daftar Kejadian"]
+        self.assertEqual(daftar.max_row, 4)                                 # kepala + 3 kejadian
+        self.assertEqual(daftar["J3"].value, "Papua")
+        self.assertEqual(daftar["C2"].value, datetime.datetime(2026, 1, 5, 10, 0))   # WIT = UTC + 9
+        self.assertEqual(wb["Gempabumi Dirasakan"].max_row, 3)
+        self.assertEqual(len(wb["Statistik"]._charts), 5)
+        self.assertEqual(wb["Statistik"]["B5"].value, 2)                    # Januari
+        self.assertEqual(wb["Papua Pegunungan"]["B7"].value, 1)             # Maret
+        self.assertEqual(len(wb["Ringkasan"]._charts), 1)
 
 
 class DocxTest(TestCase):
@@ -134,7 +174,8 @@ class DocxTest(TestCase):
     def test_dokumen(self):
         doc, text = self._build(2026)
         for judul in ("Gempabumi", "Tahun 2026", "KATA PENGANTAR", "DAFTAR ISI", "SUSUNAN REDAKSI",
-                      "KONDISI GEOLOGI DAN TEKTONIK", "CATATAN GEMPABUMI 2026", "GEMPABUMI DIRASAKAN",
+                      "KONDISI GEOLOGI DAN TEKTONIK", "CATATAN GEMPABUMI 2026", "SEISMISITAS PER PROVINSI",
+                      "PROVINSI PAPUA", "PROVINSI PAPUA PEGUNUNGAN", "PROVINSI PAPUA SELATAN", "GEMPABUMI DIRASAKAN",
                       "GEMPABUMI DALAM ANGKA", "GEMPABUMI DIRASAKAN PER BULAN", "JANUARI 2026", "DESEMBER 2026",
                       "DAFTAR ISTILAH"):
             self.assertIn(judul, text)
@@ -151,6 +192,9 @@ class DocxTest(TestCase):
         self.assertIn("28 km utara Kota Jayapura (laut)", text)
         self.assertIn("IV Jayapura", text)
         self.assertIn("tidak ada gempabumi dirasakan", text)
+        self.assertIn("Tidak ada gempabumi tercatat di Provinsi Papua Selatan", text)
+        self.assertIn("BAB 6\nGEMPABUMI DIRASAKAN PER BULAN", text)
+        self.assertIn("berlokasi 28 km utara Kota Jayapura (laut), dan dirasakan", text)
         self.assertNotIn("Tahun 2025", text)
         # Dua gambar geologi + grafik; tanpa gambar sisa template.
         images = [p for p in doc.part.package.iter_parts() if "image" in p.content_type]
@@ -163,7 +207,8 @@ class DocxTest(TestCase):
         doc, text = self._build(2026, redaksi={"kepala": "Lidya N. Hutapea, S.Si",
                                                "editor": "Alif Muhammad Annabal, S.Tr.Inst, M.Sc",
                                                "tim": ["Rivaldo Marcelino Sihombing, S.Tr.Inst"]},
-                                halaman={"kata": 1, "catatan": 12, "dirasakan": 14, 1: 21, 12: 39, "istilah": 40})
+                                halaman={"kata": 1, "catatan": 12, "prov_papua-pegunungan": 13, "dirasakan": 14, 1: 21,
+                                         12: 39, "istilah": 40})
         self.assertIn("Alif Muhammad Annabal", text)
         self.assertIn("Rivaldo Marcelino Sihombing", text)
         self.assertNotIn("Achmad Prasetia Budi", text)
@@ -178,18 +223,23 @@ class DocxTest(TestCase):
         self.assertEqual(nomor["Kata Pengantar"], "1")
         self.assertEqual(nomor["Catatan Gempabumi 2026"], "12")
         self.assertEqual(nomor["Gempabumi Dirasakan"], "14")
+        self.assertEqual(nomor["3.2  Provinsi Papua Pegunungan"], "13")
+        self.assertIn("Seismisitas per Provinsi", sel)
         self.assertEqual((nomor["Januari"], nomor["Desember"], nomor["Daftar Istilah"]), ("21", "39", "40"))
 
     def test_halaman_bagian(self):
         pages = ["", "KATA PENGANTAR", "DAFTAR ISI Kondisi Geologi dan Tektonik Januari", "BAB 1 KONDISI GEOLOGI DAN "
-                 "TEKTONIK", "x", "CATATAN GEMPABUMI 2026", "GEMPABUMI DIRASAKAN", "GEMPABUMI DALAM ANGKA",
-                 "GEMPABUMI DIRASAKAN PER BULAN JANUARI 2026 FEBRUARI 2026", "MARET 2026", "DAFTAR ISTILAH"]
+                 "TEKTONIK", "x", "CATATAN GEMPABUMI 2026", "SEISMISITAS PER PROVINSI 3.1 PROVINSI PAPUA",
+                 "3.2 PROVINSI PAPUA PEGUNUNGAN", "3.3 PROVINSI PAPUA SELATAN", "GEMPABUMI DIRASAKAN",
+                 "GEMPABUMI DALAM ANGKA", "GEMPABUMI DIRASAKAN PER BULAN JANUARI 2026 FEBRUARI 2026", "MARET 2026",
+                 "DAFTAR ISTILAH"]
         with mock.patch("subprocess.run") as run:
             run.return_value.stdout = "\f".join(pages)
             h = tahunan.halaman_bagian("x.pdf", 2026)
-        self.assertEqual((h["kata"], h["isi"], h["geologi"], h["catatan"], h["dirasakan"], h["angka"]),
-                         (1, 2, 3, 5, 6, 7))
-        self.assertEqual((h["bulanan"], h[1], h[2], h[3], h["istilah"]), (8, 8, 8, 9, 10))
+        self.assertEqual((h["kata"], h["isi"], h["geologi"], h["catatan"], h["provinsi"]), (1, 2, 3, 5, 6))
+        self.assertEqual((h["prov_papua"], h["prov_papua-pegunungan"], h["prov_papua-selatan"]), (6, 7, 8))
+        self.assertEqual((h["dirasakan"], h["angka"], h["bulanan"], h[1], h[2], h[3], h["istilah"]),
+                         (9, 10, 11, 11, 11, 12, 13))
         self.assertNotIn(4, h)
 
     def test_nama_rapi(self):
@@ -288,5 +338,14 @@ class ViewTest(TestCase):
         self.assertTrue(r["Content-Disposition"].startswith("inline"))
         r = self.client.get(reverse("buletin:tahunan_unduh", args=[2026, "integrasi", 50, "docx"]))
         self.assertTrue(r["Content-Disposition"].startswith("attachment"))
+        r = self.client.get(reverse("buletin:tahunan_pratinjau", args=[2026, "integrasi", 50]))
+        self.assertContains(r, "Berkas Excel belum ada")
+        self.assertEqual(self.client.get(reverse("buletin:tahunan_unduh", args=[2026, "integrasi", 50, "xlsx"]))
+                         .status_code, 404)
+        (out / tahunan.XLSX_NAME).write_bytes(b"PK contoh")
+        r = self.client.get(reverse("buletin:tahunan_pratinjau", args=[2026, "integrasi", 50]))
+        self.assertContains(r, "Unduh Excel")
+        r = self.client.get(reverse("buletin:tahunan_unduh", args=[2026, "integrasi", 50, "xlsx"]))
+        self.assertIn(".xlsx", r["Content-Disposition"])
         r = self.client.get(reverse("buletin:tahunan_index"))
         self.assertContains(r, "2026 · Integrasi · laut ≤ 50 km")

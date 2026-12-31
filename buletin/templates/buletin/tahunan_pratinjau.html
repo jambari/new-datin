@@ -38,7 +38,7 @@
 
         <div class="mb-4 grid gap-4 md:grid-cols-2">
           <div class="rounded-xl bg-white p-4 shadow">
-            <h2 class="mb-2 text-sm font-semibold text-gray-700">Per provinsi</h2>
+            <h2 class="mb-2 text-sm font-semibold text-gray-700">Per wilayah</h2>
             <table class="w-full text-sm text-gray-700">
               <thead><tr class="border-b text-left text-gray-500"><th class="py-1">Provinsi</th><th class="text-right">Darat</th><th class="text-right">Laut</th><th class="text-right">Jumlah</th></tr></thead>
               <tbody>{% for p in d.provinsi %}<tr class="border-b"><td class="py-1">{{ p.nama }}</td><td class="text-right">{{ p.darat }}</td><td class="text-right">{{ p.laut }}</td><td class="text-right font-semibold">{{ p.total }}</td></tr>{% endfor %}</tbody>
@@ -51,6 +51,18 @@
               <tbody>{% for nama, n, f in bulan %}<tr class="border-b"><td class="py-0.5">{{ nama }}</td><td class="text-right">{{ n }}</td><td class="text-right">{{ f }}</td></tr>{% endfor %}</tbody>
             </table>
           </div>
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center gap-4 rounded-xl bg-white p-4 shadow" style="border-left:4px solid #15803d">
+          <div class="flex-1" style="min-width:16rem">
+            <h2 class="text-sm font-semibold text-gray-800">Data Excel: daftar kejadian dan statistik</h2>
+            <p class="mt-1 text-xs text-gray-500">Lembar Ringkasan, Daftar Kejadian ({{ d.n }} gempabumi, waktu UTC dan WIT, provinsi, darat/laut), Gempabumi Dirasakan, Statistik tiga provinsi, serta Statistik per provinsi (Papua, Papua Pegunungan, Papua Selatan): tabel per bulan, magnitudo, kedalaman, dan wilayah, masing-masing dengan grafik batang.</p>
+          </div>
+          {% if xlsx_url %}
+          <a href="{{ xlsx_url }}" class="rounded-lg px-4 py-2 text-sm font-semibold" style="color:#fff;background:#15803d">Unduh Excel</a>
+          {% else %}
+          <span class="text-xs text-gray-500">Berkas Excel belum ada untuk edisi ini; tekan <b>Generate ulang</b>.</span>
+          {% endif %}
         </div>
 
         <div class="rounded-xl bg-white p-2 shadow">

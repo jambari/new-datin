@@ -10,7 +10,7 @@
     <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
       <div class="mx-auto max-w-5xl">
         <h1 class="text-3xl font-bold text-gray-800">{{ prod.title }}</h1>
-        <p class="mt-1 mb-6 text-sm text-gray-500">Buletin Gempabumi Tahunan Stasiun Geofisika Kelas I Jayapura (Word dan PDF).
+        <p class="mt-1 mb-6 text-sm text-gray-500">Buletin Gempabumi Tahunan Stasiun Geofisika Kelas I Jayapura (Word dan PDF), beserta berkas Excel daftar kejadian dan statistik.
           Kejadian disaring ke wilayah Provinsi {{ provinsi|join:", " }} menurut batas provinsi, termasuk episenter di laut
           sekitarnya; gempabumi dirasakan dan shakemap diambil dari menu Shakemap dengan saringan wilayah yang sama.
           Halaman depan, daftar istilah, dan kondisi geologi mengikuti berkas buletin 2026.</p>
@@ -96,7 +96,7 @@
                 <td class="text-right" style="white-space:nowrap">
                   <a class="text-blue-700 hover:underline" href="{{ e.pratinjau_url }}" target="_blank" rel="noopener">Pratinjau ↗</a>
                   {% if e.state == 'ready' %}{% for fmt in e.unduh %}
-                  · <a class="{% if fmt.kode == 'pdf' %}text-red-700{% else %}text-blue-700{% endif %} hover:underline" href="{{ fmt.url }}">{{ fmt.label }}</a>
+                  · <a class="{% if fmt.kode == 'pdf' %}text-red-700{% elif fmt.kode == 'xlsx' %}text-green-700{% else %}text-blue-700{% endif %} hover:underline" href="{{ fmt.url }}">{{ fmt.label }}</a>
                   {% endfor %}{% endif %}
                   <form method="post" action="{{ prod.siapkan_url }}" target="_blank" style="display:inline;margin-left:8px;"
                         onsubmit="return confirm('Generate ulang {{ prod.title }} {{ e.label }}? Hasil sebelumnya akan ditimpa dengan data terbaru.');">

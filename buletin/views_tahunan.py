@@ -1,5 +1,6 @@
 """Lapbul dan Infografis › Buletin Tahunan Gempa: pilih tahun, sumber repositori, jarak laut; siapkan (Celery),
-tinjau (PDF di halaman), unduh Word/PDF. Penyusunan dokumen: buletin/tahunan.py."""
+tinjau (PDF di halaman), unduh Word/PDF dan Excel (daftar kejadian + statistik).
+Penyusunan dokumen: buletin/tahunan.py."""
 import datetime
 
 from django.contrib import messages
@@ -14,7 +15,9 @@ from django.views.decorators.http import require_POST
 from . import builder, tahunan, wilayah
 from .views import DOCX
 
-FILES = {"pdf": (tahunan.PDF_NAME, "application/pdf", "PDF"), "docx": (tahunan.DOCX_NAME, DOCX, "Word")}
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+FILES = {"pdf": (tahunan.PDF_NAME, "application/pdf", "PDF"), "docx": (tahunan.DOCX_NAME, DOCX, "Word"),
+         "xlsx": (tahunan.XLSX_NAME, XLSX, "Excel")}
 TITLE = "Buletin Tahunan Gempa"
 KEPALA_BAWAAN = "bawaan"         # nilai form untuk Kepala Stasiun bawaan (tidak ada di daftar Pegawai jadwal)
 
@@ -90,8 +93,9 @@ def index(request):
     for e in editions:
         a = _args(e["year"], e["sumber"], e["laut_km"])
         e["pratinjau_url"] = reverse("buletin:tahunan_pratinjau", args=a)
+        outdir = tahunan.edisi_dir(*a)
         e["unduh"] = [{"kode": fmt, "label": lab, "url": reverse("buletin:tahunan_unduh", args=a + [fmt])}
-                      for fmt, (_f, _c, lab) in FILES.items()]
+                      for fmt, (f, _c, lab) in FILES.items() if fmt != "xlsx" or (outdir / f).is_file()]
     return render(request, "buletin/tahunan_index.html", {
         "prod": _prod(), "editions": editions,
         "years": range(today.year, tahunan.TAHUN_AWAL - 1, -1), "default_year": max(default_year, tahunan.TAHUN_AWAL),
@@ -152,10 +156,11 @@ def pratinjau(request, year, sumber, laut):
             "fields": [("year", year), ("sumber", sumber), ("laut_km", laut)],
         })
     unduh = [{"kode": fmt, "label": l, "url": reverse("buletin:tahunan_unduh", args=a + [fmt])}
-             for fmt, (f, _c, l) in FILES.items() if (outdir / f).is_file()]
+             for fmt, (f, _c, l) in FILES.items() if (outdir / f).is_file() and fmt != "xlsx"]
+    xlsx = (reverse("buletin:tahunan_unduh", args=a + ["xlsx"]) if (outdir / tahunan.XLSX_NAME).is_file() else "")
     pdf = (outdir / tahunan.PDF_NAME).is_file()
     return render(request, "buletin/tahunan_pratinjau.html", {
-        "prod": _prod(), "label": lab, "st": st, "d": d, "unduh": unduh,
+        "prod": _prod(), "label": lab, "st": st, "d": d, "unduh": unduh, "xlsx_url": xlsx,
         "pdf_url": reverse("buletin:tahunan_unduh", args=a + ["pdf"]) + "?inline=1" if pdf else "",
         "fields": [("year", year), ("sumber", sumber), ("laut_km", laut)],
         "bulan": list(zip(tahunan.BULAN[1:], d["month"], d["felt_bulan"])),

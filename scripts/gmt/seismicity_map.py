@@ -14,6 +14,7 @@ input.json:
   outside_label              teks legenda daerah abu-abu
   source_label               teks sumber data gempabumi
   felt_only                  true: peta gempabumi dirasakan saja (Lapbul Datin), bintang diberi label
+  scalebar_km                panjang skala batang (km, bawaan 200)
 
 Relief: GMT Earth Relief (SRTM15+, Tozer dkk. 2019) dengan iluminasi; laut diberi warna datar.
 """
@@ -147,7 +148,8 @@ def main(inp, out):
     from pygmt.params import Box, Position
     fig.directional_rose(position=Position("TL", cstype="inside", offset=(0.4, 0.4)), width="1.5c", fancy=2,
                          labels=["B", "T", "S", "U"])
-    fig.scalebar(length="200k", position=Position("BR", cstype="inside", offset=(0.5, 2.6)), fancy=True,
+    fig.scalebar(length=f"{cfg.get('scalebar_km', 200)}k", position=Position("BR", cstype="inside", offset=(0.5, 2.6)),
+                 fancy=True,
                  label="km", scale_loc=True, box=Box(fill="white@15", pen="0.3p,gray40", clearance="4p"))
 
     # Ringkasan (kanan atas)
